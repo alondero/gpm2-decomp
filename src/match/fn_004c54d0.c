@@ -1,15 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c54d0.
 
+#include "event.h"
 #include "team.h"
 
-extern unsigned char DAT_005ca094;
-extern char DAT_005ca184[];
-extern char DAT_005ca18c[];
-extern char DAT_005ca190[];
-extern char DAT_005ca194[];
-extern char DAT_005ca198[];
-extern short DAT_00645d02;
+extern unsigned char event_index;
+extern short page_context;
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
@@ -20,14 +16,14 @@ extern int show_main_page();
 extern int show_message();
 extern int book_payment();
 extern int money_text();
-extern int FUN_004c3df0();
+extern int next_event();
 extern int FUN_004c59e0();
-extern int FUN_004e59b0();
+extern int add_news();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
 extern int sprintf();
 
-void FUN_004c54d0(void)
+void fia_notice_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -51,15 +47,15 @@ void FUN_004c54d0(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = *(int *)(DAT_005ca190 + DAT_005ca094 * 0x2c);
-    _f.local_4 = *(int *)(DAT_005ca194 + DAT_005ca094 * 0x2c);
-    _f.local_c = *(int *)(DAT_005ca198 + DAT_005ca094 * 0x2c);
+    _f.local_8 = events[event_index].values[3];
+    _f.local_4 = events[event_index].values[4];
+    _f.local_c = events[event_index].values[5];
     switch (active_control) {
         return;
     case 1:
-        if (*(int *)(DAT_005ca184 + DAT_005ca094 * 0x2c) != 2) {
-            if (DAT_00645d02 == 0xa) {
-                FUN_004c3df0();
+        if (events[event_index].values[0] != 2) {
+            if (page_context == 0xa) {
+                next_event();
             }
             else {
                 show_main_page();
@@ -74,7 +70,7 @@ void FUN_004c54d0(void)
             _f.local_14c = (int)text_buffer;
             if (show_message(main_window, _f.local_14c, _f.local_148, 4) == 6) {
                 _f.local_144 = rand() * 6 / 0x7fff;
-                _f.local_140 = *(int *)(DAT_005ca18c + DAT_005ca094 * 0x2c);
+                _f.local_140 = events[event_index].values[2];
                 switch (_f.local_144) {
                 case 0:
                     LoadStringA(app_instance, 0x2199, (int)title_buffer, 0xff);
@@ -138,10 +134,10 @@ void FUN_004c54d0(void)
             _f.local_10 = 2;
         }
         if (_f.local_10 != -1) {
-            FUN_004e59b0(0x10, player_team, rand() * 0xa / 0x7fff << 2 | _f.local_10);
+            add_news(0x10, player_team, rand() * 0xa / 0x7fff << 2 | _f.local_10);
         }
-        if (DAT_00645d02 == 0xa) {
-            FUN_004c3df0();
+        if (page_context == 0xa) {
+            next_event();
         }
         else {
             show_main_page();

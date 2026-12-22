@@ -28,7 +28,7 @@ int FUN_00429f90(void);
 int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
 int sprintf();
 
-void FUN_004f2290(void)
+void draw_security_contract_page(void)
 {
     struct frame {
         char *slot7;

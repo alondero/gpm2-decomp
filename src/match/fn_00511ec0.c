@@ -9,7 +9,7 @@
 extern int unused_0;
 extern char weather_now;
 extern char target_weather;
-extern short DAT_0067d9d6;
+extern short two_cars_view_on;
 extern unsigned char text_buffer;
 extern char text_colour;
 extern int app_instance;
@@ -22,7 +22,7 @@ unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int par
 int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int sprintf();
 
-void FUN_00511ec0(void)
+void draw_weather_report_panel(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -61,7 +61,7 @@ void FUN_00511ec0(void)
     f.table[0x17] = 2;
     f.table[0x18] = 2;
     text_colour = 0xb;
-    if (DAT_0067d9d6 != 0) {
+    if (two_cars_view_on != 0) {
         sprintf(f.name, s_weatpic_d_pcx_0071bee0, target_weather + 1);
         f.x = 0x11a;
         f.y = 0xd4;

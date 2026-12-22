@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f54e0.
 
-int FUN_004f5770();
+int redraw_window();
 
 void FUN_004f54e0(int a1)
 {
-    FUN_004f5770(a1);
+    redraw_window(a1);
 }

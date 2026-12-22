@@ -9,7 +9,7 @@ extern unsigned int app_instance;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int draw_panel_title(int param_1);
 
-void FUN_0043d340(void)
+void draw_customise_game_panel(void)
 {
     int iVar1;
 

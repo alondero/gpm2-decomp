@@ -7,7 +7,7 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
-extern char DAT_00511610[];
+extern char compare_unsigned[];
 extern unsigned char DAT_005ca000;
 extern char DAT_005ca0a0[];
 extern char DAT_005ca0b0[];
@@ -56,7 +56,7 @@ extern int find_driver();
 extern int book_payment();
 extern int FUN_004c3230();
 extern int send_mail();
-extern int FUN_004e59b0();
+extern int add_news();
 extern int FUN_004e5ae0();
 extern int FUN_004e9b20();
 extern int FUN_005115b0();
@@ -310,51 +310,51 @@ void FUN_004c5be0(void)
     for (local_40_c = 0; local_40_c < 0x4e; local_40_c++) {
         if (local_40_c < 0xd && teams[local_40_c].control != 2) {
             if (teams[local_40_c].position == 0 && (race_index == 6 || race_index == 9 || race_index == 0xe)) {
-                FUN_004e59b0(7, local_40_c, 0);
+                add_news(7, local_40_c, 0);
             }
             if ((race_index == 4 || race_index == 7 || race_index == 0xc) && teams[local_40_c].control == 1 && teams[local_40_c].last_position + 2 < teams[local_40_c].position) {
-                FUN_004e59b0(0xe, local_40_c, 0);
+                add_news(0xe, local_40_c, 0);
             }
             if ((race_index == 7 || race_index == 8 || race_index == 0xd) && teams[local_40_c].control == 1 && teams[local_40_c].points > 0 && teams[local_40_c].last_position - 2 > teams[local_40_c].position) {
-                FUN_004e59b0(0xf, local_40_c, 0);
+                add_news(0xf, local_40_c, 0);
             }
             if (*(short *)DAT_0066dc42 == local_40_c && race_results[1].team == local_40_c) {
-                FUN_004e59b0(0x13, local_40_c, 0);
+                add_news(0x13, local_40_c, 0);
             }
         }
         if (pole_driver == local_40_c) {
             if (drivers[local_40_c].result[race_index] == 0) {
-                FUN_004e59b0(0x12, local_40_c, 0);
+                add_news(0x12, local_40_c, 0);
             }
             else {
                 if (drivers[local_40_c].latest_points == 0) {
-                    FUN_004e59b0(0x11, local_40_c, rand() * 0xa / 0x7fff);
+                    add_news(0x11, local_40_c, rand() * 0xa / 0x7fff);
                 }
             }
         }
         if (drivers[local_40_c].result[race_index] == 1 && drivers[local_40_c].wins == 0) {
-            FUN_004e59b0(0x30, local_40_c, rand() * 0xa / 0x7fff);
+            add_news(0x30, local_40_c, rand() * 0xa / 0x7fff);
         }
         if (teams[drivers[local_40_c].team].control == 1 && drivers[local_40_c].seat == 1 && drivers[local_40_c].season_points == 0 && (race_index == 6 || race_index == 0xa || race_index == 0xc)) {
-            FUN_004e59b0(2, local_40_c, rand() * 0x14 / 0x7fff);
+            add_news(2, local_40_c, rand() * 0x14 / 0x7fff);
         }
         if (teams[drivers[local_40_c].team].control == 1 && drivers[local_40_c].seat == 0 && drivers[local_40_c].season_points == 0 && (race_index == 0xa || race_index == 0xe)) {
-            FUN_004e59b0(0x31, local_40_c, rand() * 0x14 / 0x7fff);
+            add_news(0x31, local_40_c, rand() * 0x14 / 0x7fff);
         }
         if (teams[drivers[local_40_c].team].control == 1 && drivers[local_40_c].latest_points == drivers[local_40_c].points && drivers[local_40_c].latest_points != 0) {
-            FUN_004e59b0(0x32, local_40_c, rand() * 0x14 / 0x7fff);
+            add_news(0x32, local_40_c, rand() * 0x14 / 0x7fff);
         }
         else {
             if (teams[drivers[local_40_c].team].control == 1 && drivers[local_40_c].latest_points == drivers[local_40_c].season_points && drivers[local_40_c].latest_points != 0 && race_index >= 3) {
-                FUN_004e59b0(3, local_40_c, rand() * 0x14 / 0x7fff);
+                add_news(3, local_40_c, rand() * 0x14 / 0x7fff);
             }
         }
         if (drivers[local_40_c].result[race_index] == 0 && drivers[local_40_c].wins == 1) {
-            FUN_004e59b0(4, local_40_c, rand() * 0x14 / 0x7fff);
+            add_news(4, local_40_c, rand() * 0x14 / 0x7fff);
         }
         else {
             if ((race_index > 2 || (local_40_c < 0xe && teams[drivers[local_40_c].team].control == 1)) && drivers[local_40_c].result[race_index] == 0 && drivers[local_40_c].season_wins == 1) {
-                FUN_004e59b0(0x33, local_40_c, rand() * 0x14 / 0x7fff);
+                add_news(0x33, local_40_c, rand() * 0x14 / 0x7fff);
             }
         }
         if (race_index >= 3 && drivers[local_40_c].result[(unsigned int)race_index - 2] == 0 && drivers[local_40_c].result[(unsigned int)race_index - 1] == 0 && drivers[local_40_c].result[race_index] == 0) {
@@ -364,16 +364,16 @@ void FUN_004c5be0(void)
                 local_64_d--;
                 local_68_d++;
             }
-            FUN_004e59b0(6, local_40_c, local_68_d);
+            add_news(6, local_40_c, local_68_d);
         }
         if (races_in_season - 1 == race_index && drivers[local_40_c].position == 0 && teams[drivers[local_40_c].team].control != 2 && drivers[local_40_c].seat < 2) {
             (drivers[local_40_c].championships)++;
             (teams[drivers[local_40_c].team].field_e46)++;
             if (drivers[local_40_c].championships == 1) {
-                FUN_004e59b0(0xa, local_40_c, 0);
+                add_news(0xa, local_40_c, 0);
             }
             else {
-                FUN_004e59b0(9, local_40_c, 0);
+                add_news(9, local_40_c, 0);
             }
         }
         if ((char)drivers[local_40_c].absence_races != 0) {
@@ -411,7 +411,7 @@ void FUN_004c5be0(void)
                         *(char *)(local_80_d + local_70_d * 6) = (char)local_14_b;
                         *(int *)(local_84_d + local_70_d * 6) = local_6c_c;
                     }
-                    qsort((int)local_84_d, 3, 6, (int)DAT_00511610);
+                    qsort((int)local_84_d, 3, 6, (int)compare_unsigned);
                     for (local_70_d = 0; local_70_d < 3; local_70_d++) {
                         if (*(int *)(local_84_d + local_70_d * 6) != 0) {
                             drivers[*(unsigned char *)(local_80_d + local_70_d * 6) - 1].seat = (char)local_70_d;
@@ -441,7 +441,7 @@ void FUN_004c5be0(void)
                         }
                         else {
                             for (local_2c_a = 0; local_2c_a < 0x1e; local_2c_a++) {
-                                if (*(short *)(DAT_006b1ca2 + local_2c_a * 0x1a) == local_40_c) {
+                                if (qualifying_times[local_2c_a].driver == local_40_c) {
                                     switch (*(short *)(DAT_006b1cb2 + local_2c_a * 0x1a)) {
                                     case 1:
                                         if (drivers[local_40_c].result[race_index] == 0xff) {
@@ -539,6 +539,6 @@ void FUN_004c5be0(void)
         }
     }
     if (FUN_004e5ae0() == 0) {
-        FUN_004e59b0(0x36, 0, 0);
+        add_news(0x36, 0, 0);
     }
 }

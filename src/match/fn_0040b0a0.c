@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0040b0a0.
 
 extern int network_mode;
-extern short DAT_00645d02;
+extern short page_context;
 extern short race_index;
 extern char DAT_006b4710;
 extern short DAT_006b4724;
@@ -30,7 +30,7 @@ int show_page(int a1);
 int disable_control(int param_1);
 int add_icon_bar();
 int FUN_004ab610(void);
-int FUN_004b3bb0(void);
+int random_music(void);
 
 void show_main_page(void)
 {
@@ -44,9 +44,9 @@ void show_main_page(void)
     }
     DAT_006b9550 = race_index & 7;
     DAT_006ba6e3 = 0;
-    FUN_004b3bb0();
+    random_music();
     DAT_006ba645 = 0;
-    DAT_00645d02 = 0;
+    page_context = 0;
     open_page((void *)FUN_0040b2f0, (void *)FUN_0040b310, (void *)FUN_0040bc70);
     for (; local_8 < 9; local_8 = local_8 + 1) {
         if ((unsigned char)(&DAT_00716fc0)[local_8] > 1) {

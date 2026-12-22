@@ -12,21 +12,21 @@ extern short race_team;
 extern unsigned short focus_car;
 extern unsigned int DAT_00651108;
 extern unsigned int DAT_0066d1a8;
-extern unsigned short DAT_0066d40a;
+extern unsigned short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern short DAT_0067db2c;
+extern short race_seat;
 extern unsigned int DAT_0071b634;
 extern unsigned int _DAT_0066d3b8;
-int FUN_004805b0(void);
-int FUN_004a2080(code *param_1, int param_2);
+int show_race_page(void);
+int change_screen(code *param_1, int param_2);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
-int FUN_0052bcb0(void);
+int open_two_cars_page(void);
 int FUN_00531520(int param_1);
 int FUN_00531890(int param_1, unsigned int param_2);
-int FUN_00533c90(int param_1);
+int set_window_title(int param_1);
 
-void FUN_00480420(void)
+void open_race_page(void)
 {
     struct {
         int loop;
@@ -34,7 +34,7 @@ void FUN_00480420(void)
     } f;
 
     if (DAT_0054df34 != 0) {
-        FUN_0052bcb0();
+        open_two_cars_page();
     }
     else {
         if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
@@ -52,11 +52,11 @@ void FUN_00480420(void)
             }
         }
         if (network_mode != 0) {
-            FUN_00533c90(0);
+            set_window_title(0);
         }
-        focus_car = race_team * 3 + DAT_0067db2c;
-        DAT_0066d40a = 1;
-        FUN_004a2080(FUN_004805b0, 1);
+        focus_car = race_team * 3 + race_seat;
+        race_view_on = 1;
+        change_screen(show_race_page, 1);
         DAT_0066d1a8 = 0;
         DAT_00651108 = 0;
         _DAT_0066d3b8 = 1;

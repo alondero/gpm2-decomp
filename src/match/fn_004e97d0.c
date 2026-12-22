@@ -24,7 +24,7 @@ int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, u
 int sprintf();
 int strcpy();
 
-void FUN_004e97d0(void)
+void draw_constructors_championship_page(void)
 {
     struct {
         int cc;

@@ -15,7 +15,7 @@ extern unsigned char DAT_0067dc30;
 extern unsigned char DAT_0067dc2e;
 extern char DAT_0067dc40;
 extern int page_choice_3;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned char title_buffer;
@@ -34,13 +34,13 @@ int find_control(int param_1);
 void disable_control(int param_1);
 void FUN_0047a030();
 void FUN_0047b0f0(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-void FUN_0047b670(void);
+void draw_sponsor_offers_panel(void);
 void restore_area(int p1, int row, int width, int height);
 char *money_text(int param_1);
 int rand();
 int sprintf();
 
-void FUN_0047b800(void)
+void sponsor_offers_panel_action(void)
 {
     struct {
         char *fmt1;
@@ -66,7 +66,7 @@ void FUN_0047b800(void)
             FUN_0047b0f0((&DAT_0067dc30)[DAT_0067dc25], (int)player_team, page_choice_3,
                 *(unsigned int *)(&DAT_0067dc40 + (unsigned int)DAT_0067dc25 * 4),
                 (&DAT_0067dc10)[DAT_0067dc25]);
-            DAT_006b3d28 = 1;
+            unsaved_changes = 1;
             restore_area(*(unsigned int *)(&DAT_00717f90 + page_choice_3 * 4),
                 *(unsigned int *)(&DAT_00717fe8 + page_choice_3 * 4),
                 *(unsigned int *)(&DAT_00718040 + page_choice_3 * 4),
@@ -92,7 +92,7 @@ void FUN_0047b800(void)
     default:
         if ((&DAT_0067dc2e)[panel_control] != 0xff) {
             DAT_0067dc25 = panel_control - 2;
-            FUN_0047b670();
+            draw_sponsor_offers_panel();
             refresh_panel();
         }
         break;

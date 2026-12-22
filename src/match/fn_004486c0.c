@@ -15,7 +15,7 @@ int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, u
 int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
 int draw_panel_title(int param_1);
 
-void FUN_004486c0(void)
+void draw_team_to_play_panel(void)
 {
     int iVar1;
 

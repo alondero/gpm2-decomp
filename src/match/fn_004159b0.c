@@ -16,7 +16,7 @@ unsigned char * driver_name(int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_004159b0(void)
+void draw_driver_new_role_panel(void)
 {
     struct {
         int cache2;

@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_004cf360(void)
+int find_ended_team(void)
 {
     int local_8;
 

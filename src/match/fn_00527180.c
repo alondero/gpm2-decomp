@@ -7,7 +7,7 @@
 extern unsigned char *DAT_00638ba8;
 extern unsigned char DAT_0069f61e[][3704];
 
-int FUN_00527180(int param_1)
+int car_number(int param_1)
 {
     int value;
 

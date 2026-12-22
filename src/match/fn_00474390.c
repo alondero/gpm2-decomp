@@ -11,7 +11,7 @@
 
 extern int page_choice_1;
 extern char DAT_0069f4e0;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern char text_buffer;
 extern short player_team;
 extern char panel_text;
@@ -21,7 +21,7 @@ extern int app_instance;
 extern int panel_control;
 int show_panel(unsigned char param_1);
 int close_panel(unsigned char param_1);
-int FUN_0040d630(int param_1);
+int draw_team_bar(int param_1);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int show_page(unsigned int param_1);
@@ -35,7 +35,7 @@ unsigned int send_mail(int param_1, unsigned int param_2, unsigned short param_3
 int atol();
 int sprintf();
 
-void FUN_00474390(void)
+void loan_amount_panel_action(void)
 {
     struct {
         int c124;
@@ -86,7 +86,7 @@ void FUN_00474390(void)
                     show_message(main_window, (char *)s.ce8, (char *)s.ce4, 0);
                     return;
                 }
-                DAT_006b3d28 = 1;
+                unsaved_changes = 1;
                 if (teams[player_team].cash < s.local_8) {
                     s.local_8 = teams[player_team].cash;
                 }
@@ -166,7 +166,7 @@ void FUN_00474390(void)
                     show_panel(0);
                     return;
                 }
-                DAT_006b3d28 = 1;
+                unsaved_changes = 1;
                 teams[player_team].loan_borrow = s.local_8;
                 *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) =
                     *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) + s.local_8;
@@ -202,7 +202,7 @@ void FUN_00474390(void)
             }
             FUN_00473450();
             show_area(0x14, 0x14, 0xf0, 0xf9);
-            FUN_0040d630(1);
+            draw_team_bar(1);
         }
         else {
             close_panel(0);

@@ -15,11 +15,11 @@ extern unsigned int _DAT_00697430;
 int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int add_panel_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int show_panel(unsigned char param_1);
-int FUN_004411f0(void);
-int FUN_00441380(void);
-int FUN_00449fb0(unsigned char param_1);
+int draw_swap_team_panel(void);
+int swap_team_panel_action(void);
+int add_customise_buttons(unsigned char param_1);
 
-void FUN_00441060(void)
+void show_swap_team_panel(void)
 {
     int iVar1;
 
@@ -42,10 +42,10 @@ void FUN_00441060(void)
     }
     LoadStringA(app_instance, 0x11f8, &text_buffer, 0xff);
     iVar1 = (int)&text_buffer;
-    open_panel(iVar1, 0xfc, 0x168, 8, FUN_004411f0, FUN_00441380);
+    open_panel(iVar1, 0xfc, 0x168, 8, draw_swap_team_panel, swap_team_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
-    FUN_00449fb0(2);
+    add_customise_buttons(2);
     for (; local_8 < 0xd; local_8 = local_8 + 1) {
         add_panel_area(local_8, panel_x + 0x14, local_8 * 0x12 + 100, panel_x + 0x96,
             local_8 * 0x12 + 0x74);

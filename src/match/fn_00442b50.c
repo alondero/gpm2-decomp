@@ -3,7 +3,7 @@
 
 #include "track.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern unsigned char DAT_006973d8;
 extern char season_tracks[];
 extern char text_buffer[];
@@ -103,7 +103,7 @@ void FUN_00442b50(int param_1)
         _f.local_9c += 0x10;
         FUN_00443340((int)DAT_007171c0, 0x1f4, _f.local_9c, 0x6a, 0x700);
     }
-    if (DAT_00645d02 == 0) {
+    if (page_context == 0) {
         for (_f.local_98 = 0; _f.local_98 < 0x10; _f.local_98++) {
             _f.local_94 = (int)((unsigned int)(*(int *)(DAT_007168d8 + (((short *)season_tracks)[_f.local_98] << 2) + tracks[_f.local_88].country * 0x54)) + _f.local_94);
         }

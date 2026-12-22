@@ -8,12 +8,12 @@
 
 typedef int code();
 
-extern unsigned int DAT_006dacd0;
+extern unsigned int window_dc;
 extern unsigned int framebuffer;
 extern unsigned char ui_mode;
 extern unsigned int memory_dc;
 extern unsigned int palette;
-UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
 int FUN_0040fba0(void);
 int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044dae0(int param_1, int param_2);
@@ -66,7 +66,7 @@ void fade_to_black(code *param_1)
             f.cursor = f.cursor + 1;
         }
         palette = (HPALETTE)FUN_0044dae0((int)f.dest, 0x100);
-        FUN_00408740(DAT_006dacd0, palette, 0);
+        use_palette(window_dc, palette, 0);
         WinGSetDIBColorTable(memory_dc, 0, 0x100, (int)f.dest);
     }
     FUN_0040fba0(10);

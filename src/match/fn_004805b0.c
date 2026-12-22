@@ -12,7 +12,7 @@
 
 extern int network_player;
 extern int network_mode;
-extern int DAT_005caf60;
+extern int current_music;
 extern int DAT_0061b258;
 extern short DAT_0061b262;
 extern unsigned int DAT_00638ba8;
@@ -25,8 +25,8 @@ extern short DAT_0066d264;
 extern char target_weather;
 extern unsigned char session_type;
 extern short race_flags;
-extern char DAT_0067db2a;
-extern char DAT_0067db2b;
+extern char race_page_open;
+extern char session_started;
 extern int page_right_click;
 extern short race_index;
 extern unsigned char season_number;
@@ -50,22 +50,22 @@ extern int DAT_0071be78;
 extern short _DAT_0061b26e;
 int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044e7c0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6);
+int add_hotspot_key(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6);
 int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int show_page(unsigned int param_1);
 int disable_control(int param_1);
-int FUN_0046f600(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int add_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
 int FUN_00480d60(void);
 int FUN_00481050(void);
-int FUN_00481250(void);
+int draw_race_page(void);
 int FUN_00481810(int param_1);
-int FUN_00483730(void);
+int race_page_action(void);
 int FUN_004a1850(void);
 int FUN_004ab610(void);
 int play_commentary(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int FUN_004f4b70(int param_1);
-int FUN_004f55b0(void);
+int show_windows(void);
 int FUN_004f6310(void);
 int store_window(int param_1, unsigned int param_2);
 int FUN_004f8c70(void);
@@ -77,7 +77,7 @@ unsigned int car_is_running(int param_1);
 int rand();
 int sprintf();
 
-void FUN_004805b0(void)
+void show_race_page(void)
 {
     struct {
         int rowloop;
@@ -90,12 +90,12 @@ void FUN_004805b0(void)
 
     frame.x = 400;
     frame.right = frame.x + 0x1d;
-    DAT_0067db2a = 1;
+    race_page_open = 1;
     DAT_0071be78 = 0;
     DAT_0061b262 = 2;
-    if ((((unsigned int)(unsigned short)game_options & 0x100) == 0) || (DAT_005caf60 != 8)) {
+    if ((((unsigned int)(unsigned short)game_options & 0x100) == 0) || (current_music != 8)) {
         DAT_0061b258 = 0;
-        DAT_005caf60 = 0;
+        current_music = 0;
     }
     for (frame.loop = 0; frame.loop < 0x27; frame.loop = frame.loop + 1) {
         (&DAT_00645d10)[frame.loop * 4] = *(unsigned char *)(frame.loop * 0x606 + DAT_00638ba8);
@@ -103,7 +103,7 @@ void FUN_004805b0(void)
         (&DAT_00645d12)[frame.loop * 4] = *(unsigned char *)(frame.loop * 0x606 + 10 + DAT_00638ba8);
     }
     FUN_00481050();
-    open_page(FUN_00481250, FUN_00483730, FUN_00480d60);
+    open_page(draw_race_page, race_page_action, FUN_00480d60);
     page_right_click = FUN_00517140;
     frame.y = 0x167;
     add_control(0x19, &DAT_007187a0, frame.y, frame.x, 1, 0x70, 0, 1, 0x11);
@@ -126,15 +126,15 @@ void FUN_004805b0(void)
     FUN_0044e980(0x26, 0xb3, frame.right, 0x30, 0x1e);
     FUN_0044e980(0x27, 0xef, frame.right, 0x30, 0x1e);
     FUN_0044e980(0x28, 299, frame.right, 0x30, 0x1e);
-    FUN_0044e7c0(6, 0x1e, frame.x, 0x91, 0x1e, 0x20);
-    FUN_0044e7c0(0x36, 0, frame.x, 0x1e, 0x1e, 0x60);
+    add_hotspot_key(6, 0x1e, frame.x, 0x91, 0x1e, 0x20);
+    add_hotspot_key(0x36, 0, frame.x, 0x1e, 0x1e, 0x60);
     if (((unsigned int)(unsigned short)race_flags & 8) == 0) {
         add_control(5, &DAT_007187c0, 0, frame.right, 1, 0x4009, 0, 7, 0x11);
     }
     if ((FUN_004ab610() == 1) || (network_mode != 0)) {
         disable_control(control_count - 1);
     }
-    FUN_0044e7c0(0x1d, 0x244, frame.right, 0x1e, 0x1e, 0x400d);
+    add_hotspot_key(0x1d, 0x244, frame.right, 0x1e, 0x1e, 0x400d);
     add_control(0x16, &DAT_007187c4, 0x261, frame.right, 1, 0x401b, 0, 9, 0x11);
     if ((network_mode != 0) && (network_player != 0)) {
         disable_control(control_count - 2);
@@ -149,7 +149,7 @@ void FUN_004805b0(void)
             sprintf(frame.text, &DAT_007187cc,
                 (unsigned int)cars[focus_car].pit_lap[frame.rowloop]);
         }
-        FUN_0046f600(frame.rowloop * 0x28 + 0x1a4, frame.x + 5, frame.rowloop * 0x28 + 0x1c1, frame.x + 0x19, 0, 2,
+        add_text_field(frame.rowloop * 0x28 + 0x1a4, frame.x + 5, frame.rowloop * 0x28 + 0x1c1, frame.x + 0x19, 0, 2,
             frame.text, 0x580);
         page_controls[control_count - 1].value = frame.rowloop + 0x37;
         if (((focus_car == -1) ||
@@ -180,10 +180,10 @@ void FUN_004805b0(void)
     else {
         FUN_004f4b70(1);
     }
-    FUN_004f55b0();
+    show_windows();
     FUN_004a1850();
     _DAT_0061b26e = 1;
-    if (((session_type == 5) && (DAT_0066d1cd == 0)) && (DAT_0067db2b == 0)) {
+    if (((session_type == 5) && (DAT_0066d1cd == 0)) && (session_started == 0)) {
         if (race_index == 0) {
             if ((rand() * 2) / 0x7fff == 0) {
                 play_commentary(0x4b, 0, 1, 0, 0, 0, 0);

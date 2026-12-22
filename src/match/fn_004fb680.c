@@ -14,7 +14,7 @@ extern short player_team;
 extern char text_colour;
 extern int app_instance;
 extern int scratch_buffer;
-extern unsigned char *PTR_s_Electrical_System_0071d330;
+extern unsigned char *component_names;
 extern char s__d___2d___3d_0071b618[];
 int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_text();
@@ -27,7 +27,7 @@ int FUN_004654a0(void);
 int sprintf();
 int strcpy();
 
-void FUN_004fb680(void)
+void draw_test_report_page(void)
 {
     struct {
         char *slot8;
@@ -119,7 +119,7 @@ void FUN_004fb680(void)
             for (fr.local_10 = 0; fr.local_10 < ((int)fr.local_ec + 0); fr.local_10 = fr.local_10 + 1) {
                 LoadStringA(app_instance, (unsigned int)*fr.local_f0, &text_buffer, 0xff);
                 fr.slot8 = &text_buffer;
-                sprintf(fr.local_dc, fr.slot8, (&PTR_s_Electrical_System_0071d330)[(short)fr.local_f0[1]]);
+                sprintf(fr.local_dc, fr.slot8, (&component_names)[(short)fr.local_f0[1]]);
                 draw_text(fr.local_dc, fr.col3, fr.local_14, 0);
                 fr.local_f0 = fr.local_f0 + 2;
                 fr.local_14 = fr.local_14 + 0x10;

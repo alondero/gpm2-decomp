@@ -18,12 +18,12 @@ extern unsigned char DAT_00718670;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 char * trim_name(char *param_1, char *param_2);
-int FUN_004799b0(void);
+int draw_sponsor_zones_page(void);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
 char * prefixed_money_text(int param_1, int param_2);
 int sprintf();
 
-void FUN_0047a5e0(void)
+void draw_sponsor_deal_page(void)
 {
     struct {
         int format4;
@@ -39,7 +39,7 @@ void FUN_0047a5e0(void)
     f.x = 0xea;
     f.saved_mode = page_choice_1;
     page_choice_1 = (unsigned int)DAT_0067dc07;
-    FUN_004799b0();
+    draw_sponsor_zones_page();
     page_choice_1 = f.saved_mode;
     restore_area(0xd6, 0x136, 0xfa, 0x6b);
     trim_name((&PTR_s_Alonso_Oil_0071e380)[DAT_0067dc07], f.team);

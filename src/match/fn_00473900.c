@@ -4,7 +4,6 @@
 #include "team.h"
 
 extern char DAT_0069f4e4;
-extern char DAT_0069f4f0;
 extern char DAT_0069f500;
 extern short player_team;
 
@@ -20,8 +19,8 @@ void FUN_00473900(char param_1)
         teams[player_team].loan_interest = 0;
         local_8 = teams[player_team].loan_remaining;
         for (local_c = 0; local_c < 0x20; local_c = local_c + 1) {
-            *(int *)(&DAT_0069f4f0 + player_team * 0xe78) =
-                *(int *)(&DAT_0069f4f0 + player_team * 0xe78) +
+            teams[player_team].loan_interest =
+                teams[player_team].loan_interest +
                 (int)((unsigned int)teams[player_team].loan_rate * local_8) / 0x640;
             local_8 = local_8 - local_8 / 0x20;
         }

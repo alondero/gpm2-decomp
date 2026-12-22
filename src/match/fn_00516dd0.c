@@ -10,7 +10,7 @@ extern int app_instance;
 extern char DAT_0071be80[];
 extern char DAT_0071be88[];
 extern int DAT_0071be90;
-extern char DAT_0071d330[];
+extern char component_names[];
 extern int draw_panel_text();
 extern int find_mechanic();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -18,7 +18,7 @@ extern int rand();
 extern int sprintf();
 extern int strcpy();
 
-void FUN_00516dd0(void)
+void draw_pit_repair_panel(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -36,7 +36,7 @@ void FUN_00516dd0(void)
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1cb9, (int)text_buffer, 0xff);
     _f.local_70 = (int)text_buffer;
-    sprintf((int)_f.local_68, _f.local_70, *(int *)(DAT_0071d330 + *(unsigned char *)(DAT_0071be80 + DAT_0071be90) * 4));
+    sprintf((int)_f.local_68, _f.local_70, *(int *)(component_names + *(unsigned char *)(DAT_0071be80 + DAT_0071be90) * 4));
     draw_panel_text((int)_f.local_68, 0x23, 0x1e, 0, 0xb);
     switch (_f.local_4) {
     case 0:

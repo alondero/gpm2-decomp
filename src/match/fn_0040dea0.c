@@ -14,24 +14,24 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int add_panel_buttons(unsigned char param_1);
 int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
 int show_panel(unsigned char param_1);
-int FUN_0040df80(void);
-int FUN_0040e0e0(void);
-int FUN_005232f0(void);
-int FUN_00527040(void);
+int draw_race_news_options_panel(void);
+int race_news_options_panel_action(void);
+int disable_race_menus(void);
+int hide_race_windows(void);
 
-void FUN_0040dea0(void)
+void show_race_news_options_panel(void)
 {
     int iVar1;
 
     int local_8;
 
     local_8 = 0;
-    FUN_005232f0();
-    FUN_00527040();
+    disable_race_menus();
+    hide_race_windows();
     control_pictures = common_button_pictures;
     LoadStringA(app_instance, 0x12ac, &text_buffer, 0xff);
     iVar1 = (int)&text_buffer;
-    open_panel(iVar1, 0x180, 0x100, 0, FUN_0040df80, FUN_0040e0e0);
+    open_panel(iVar1, 0x180, 0x100, 0, draw_race_news_options_panel, race_news_options_panel_action);
     add_panel_buttons(1);
     for (; local_8 < 4; local_8 = local_8 + 1) {
         add_panel_control(0, &DAT_0071596c, 0xb4, local_8 * 0x30 + 0x1e, 0x3c, 0x6d, 0,

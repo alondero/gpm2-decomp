@@ -5,10 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "mail.h"
 #include "team.h"
 
-extern char DAT_005beb92;
-extern char DAT_005beb96;
 extern int page_choice_3;
 extern unsigned char DAT_0069ec14;
 extern char text_buffer;
@@ -70,7 +69,7 @@ void FUN_004da3c0(int param_1)
         f.short_name));
     draw_text(f.text, 0x78, f.line, 0);
     f.line = f.line + 0x10;
-    if (*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + param_1 * 0xb7c) == 0) {
+    if (mail[param_1][page_choice_3].values[1] == 0) {
         LoadStringA(app_instance, 0xc08, &text_buffer, 0xff);
         f.slot2 = &text_buffer;
         draw_text(f.slot2, 0x78, 100, 0);
@@ -80,7 +79,7 @@ void FUN_004da3c0(int param_1)
         draw_text(f.slot3, 0x78, f.line, 0);
         LoadStringA(app_instance, 0xc0b, &text_buffer, 0xff);
         f.slot4 = &text_buffer;
-        sprintf(f.text, f.slot4, driver_name(*(unsigned int *)(&DAT_005beb92 + (&page_choice_3)[0] * 0x2a + param_1 * 0xb7c)));
+        sprintf(f.text, f.slot4, driver_name(mail[param_1][(&page_choice_3)[0]].values[0]));
         f.line = f.line + 0x10;
         draw_text(f.text, 0x78, f.line, 0);
         f.line = f.line + 0x10;
@@ -96,7 +95,7 @@ void FUN_004da3c0(int param_1)
         f.slot7 = &text_buffer;
         draw_text(f.slot7, 0x78, f.line, 0);
     }
-    else if (*(int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c) == 0x14) {
+    else if (mail[param_1][page_choice_3].values[0] == 0x14) {
         LoadStringA(app_instance, 0x2292, &text_buffer, 0xff);
         f.slot8 = &text_buffer;
         draw_text(f.slot8, 0x78, 100, 0);
@@ -147,12 +146,12 @@ void FUN_004da3c0(int param_1)
         draw_text(f.slot18, 0x78, 100, 0);
         LoadStringA(app_instance, 0xc11, &text_buffer, 0xff);
         f.slot19 = &text_buffer;
-        sprintf(f.text, f.slot19, money_text(*(unsigned int *)(&DAT_005beb96 + page_choice_3 * 0x2a + param_1 * 0xb7c)));
+        sprintf(f.text, f.slot19, money_text(mail[param_1][page_choice_3].values[1]));
         f.line = f.line + 0x10;
         draw_text(f.text, f.x, f.line, 0);
         LoadStringA(app_instance, 0xc12, &text_buffer, 0xff);
         f.slot20 = &text_buffer;
-        sprintf(f.text, f.slot20, driver_name(*(unsigned int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c)));
+        sprintf(f.text, f.slot20, driver_name(mail[param_1][page_choice_3].values[0]));
         f.line = f.line + 0x10;
         draw_text(f.text, f.x, f.line, 0);
         f.line = f.line + 0x10;

@@ -16,14 +16,14 @@ extern unsigned char commercial_manager_names;
 extern unsigned char DAT_006b3d3e;
 int FUN_0041d4d0(int param_1, unsigned int param_2);
 unsigned char * FUN_0042aef0(int param_1, int param_2);
-unsigned int FUN_0042af30(unsigned int param_1);
+unsigned int driver_has_next_contract(unsigned int param_1);
 int find_designer(int param_1);
 int find_engineer(int param_1);
 int find_mechanic(int param_1);
 int find_commercial_manager(int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
-int FUN_004e59b0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-unsigned int FUN_00511610();
+int add_news(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+unsigned int compare_unsigned();
 int qsort();
 int rand();
 int strcpy();
@@ -66,7 +66,7 @@ void FUN_004bfa50(void)
         f.abStack_59c[f.local_3c8 * 6] = (unsigned char)f.local_3c8;
         *(unsigned int *)((int)&f.local_5a0 + f.local_3c8 * 6) = (unsigned int)teams[f.local_3c8].quality;
     }
-    qsort(&f.local_5a0, 0xd, 6, (void *)FUN_00511610);
+    qsort(&f.local_5a0, 0xd, 6, (void *)compare_unsigned);
     for (f.local_3c8 = 0; f.local_3c8 < 0xe; f.local_3c8 = f.local_3c8 + 1) {
         f.auStack_174[f.local_3c8] = (unsigned int)f.abStack_59c[f.local_3c8 * 6];
     }
@@ -74,7 +74,7 @@ void FUN_004bfa50(void)
         f.abStack_59c[f.local_3c8 * 6] = (unsigned char)f.local_3c8;
         *(int *)((int)&f.local_5a0 + f.local_3c8 * 6) = 9 - (char)designers[f.local_3c8].ability;
     }
-    qsort(&f.local_5a0, 0xd, 6, (void *)FUN_00511610);
+    qsort(&f.local_5a0, 0xd, 6, (void *)compare_unsigned);
     for (f.local_3c8 = 0; f.local_3c8 < 0x20; f.local_3c8 = f.local_3c8 + 1) {
         f.auStack_1f4[f.local_3c8] = (unsigned int)f.abStack_59c[f.local_3c8 * 6];
     }
@@ -82,7 +82,7 @@ void FUN_004bfa50(void)
         f.abStack_59c[f.local_3c8 * 6] = (unsigned char)f.local_3c8;
         *(int *)((int)&f.local_5a0 + f.local_3c8 * 6) = 9 - (char)engineers[f.local_3c8].ability;
     }
-    qsort(&f.local_5a0, 0x20, 6, (void *)FUN_00511610);
+    qsort(&f.local_5a0, 0x20, 6, (void *)compare_unsigned);
     for (f.local_3c8 = 0; f.local_3c8 < 0x20; f.local_3c8 = f.local_3c8 + 1) {
         f.auStack_3b0[f.local_3c8] = (unsigned int)f.abStack_59c[f.local_3c8 * 6];
     }
@@ -90,7 +90,7 @@ void FUN_004bfa50(void)
         f.abStack_59c[f.local_3c8 * 6] = (unsigned char)f.local_3c8;
         *(int *)((int)&f.local_5a0 + f.local_3c8 * 6) = 9 - (char)mechanics[f.local_3c8].ability;
     }
-    qsort(&f.local_5a0, 0x20, 6, (void *)FUN_00511610);
+    qsort(&f.local_5a0, 0x20, 6, (void *)compare_unsigned);
     for (f.local_3c8 = 0; f.local_3c8 < 0x20; f.local_3c8 = f.local_3c8 + 1) {
         f.auStack_630[f.local_3c8] = (unsigned int)f.abStack_59c[f.local_3c8 * 6];
     }
@@ -98,7 +98,7 @@ void FUN_004bfa50(void)
         f.abStack_59c[f.local_3c8 * 6] = (unsigned char)f.local_3c8;
         *(int *)((int)&f.local_5a0 + f.local_3c8 * 6) = 9 - (char)commercial_managers[f.local_3c8].ability;
     }
-    qsort(&f.local_5a0, 0x20, 6, (void *)FUN_00511610);
+    qsort(&f.local_5a0, 0x20, 6, (void *)compare_unsigned);
     for (f.local_3c8 = 0; f.local_3c8 < 0x20; f.local_3c8 = f.local_3c8 + 1) {
         f.auStack_6b4[f.local_3c8] = (unsigned int)f.abStack_59c[f.local_3c8 * 6];
     }
@@ -107,7 +107,7 @@ void FUN_004bfa50(void)
         *(unsigned int *)((int)&f.local_5a0 + f.local_3c8 * 6) =
             0x7fff - (unsigned int)drivers[f.local_3c8].season_points;
     }
-    qsort(&f.local_5a0, 0x4e, 6, (void *)FUN_00511610);
+    qsort(&f.local_5a0, 0x4e, 6, (void *)compare_unsigned);
     for (f.local_3c8 = 0; f.local_3c8 < 0x4e; f.local_3c8 = f.local_3c8 + 1) {
         f.auStack_330[f.local_3c8] = (unsigned int)f.abStack_59c[f.local_3c8 * 6];
     }
@@ -260,14 +260,14 @@ void FUN_004bfa50(void)
             if (teams[f.local_5ac].control == 0)
             {
                 f.local_1f8 = f.auStack_13c[f.local_5a8];
-                if ((((int)f.local_1f8 >= 0) && (FUN_0042af30(f.local_1f8) == 0)) &&
+                if ((((int)f.local_1f8 >= 0) && (driver_has_next_contract(f.local_1f8) == 0)) &&
                     (((race_index == 0xd || ((rand() * 2) / 0x7fff == 0)) ||
                     (drivers[f.local_1f8].contract_races_left < 4)))) {
                     if ((rand() * 2) / 0x7fff == 0) {
                         f.local_3b4 = f.local_1f8;
                     }
                     else {
-                        while ((FUN_0042af30(f.auStack_330[f.local_3cc]) == 1 ||
+                        while ((driver_has_next_contract(f.auStack_330[f.local_3cc]) == 1 ||
                             (teams[(unsigned int)drivers[f.auStack_330[f.local_3cc]].team].last_position + 3 <=
                             (int)teams[f.local_5ac].last_position))) {
                             f.local_3cc = f.local_3cc + 1;
@@ -294,7 +294,7 @@ void FUN_004bfa50(void)
                         ;
                     *(unsigned short *)(f.local_3c0 + 0x32) = (unsigned short)drivers[f.local_1f8].contract_races_left;
                     if (teams[(unsigned int)drivers[f.local_3b4].team].control == 1) {
-                        FUN_004e59b0(0x34, f.local_3b4, drivers[f.local_3b4].team);
+                        add_news(0x34, f.local_3b4, drivers[f.local_3b4].team);
                     }
                 }
             }

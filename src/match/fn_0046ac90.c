@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "control.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char text_buffer;
@@ -27,7 +27,7 @@ int FUN_0046af70(int param_1);
 int FUN_0046afe0(int param_1);
 int FUN_0046d490(int param_1, int param_2);
 
-void FUN_0046ac90(void)
+void draw_car_setup_page(void)
 {
     struct {
         int cache8;
@@ -77,7 +77,7 @@ void FUN_0046ac90(void)
     FUN_00454370(0);
     FUN_0045a1d0(page_choice_1, page_choice_2, 0x15b, 0x19b, 0);
     FUN_004555a0(0x56, 0x3a, 0);
-    if (DAT_00645d02 == 6) {
+    if (page_context == 6) {
         for (f.loop = 5; f.loop < (control_count + 0); f.loop = f.loop + 1) {
             if (page_controls[f.loop].type == 3) {
                 f.temp = page_controls[f.loop].flags;

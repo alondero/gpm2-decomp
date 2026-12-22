@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "window.h"
 
-void FUN_004f56e0(int param_1)
+void hide_window(int param_1)
 {
     if (((param_1 >= 0) && (windows[param_1].handle != 0)) &&
         (windows[param_1].in_use != 0)) {

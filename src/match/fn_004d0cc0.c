@@ -6,7 +6,7 @@
 
 extern int network_player;
 extern int network_mode;
-extern short DAT_00645d02;
+extern short page_context;
 extern char DAT_00692f9c[];
 extern char DAT_0069def6[];
 extern unsigned char season_number;
@@ -27,10 +27,10 @@ extern int advance_game();
 extern int show_message();
 extern int show_page();
 extern int icon_bar_action();
-extern int FUN_004695a0();
+extern int show_seat_and_car_page();
 extern int book_payment();
 extern int prefixed_money_text();
-extern int FUN_004c3df0();
+extern int next_event();
 extern int FUN_004d0030();
 extern int FUN_004d0200();
 extern int FUN_004d15d0();
@@ -38,7 +38,7 @@ extern int FUN_004d1de0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_004d0cc0(void)
+void buy_parts_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -71,7 +71,7 @@ void FUN_004d0cc0(void)
     _f.local_d0 = season_number;
     switch (active_control) {
     case 0:
-        if (DAT_00645d02 != 0xa) {
+        if (page_context != 0xa) {
             advance_game(0);
         }
         return;
@@ -93,15 +93,15 @@ void FUN_004d0cc0(void)
             _f.local_e8 = (int)text_buffer;
             show_message(main_window, _f.local_e8, _f.local_e4, 0);
         }
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             if (network_mode != 0 && network_player != 0) {
                 FUN_004d1de0(0xfe, player_team);
             }
-            FUN_004c3df0();
+            next_event();
         }
         else {
             DAT_00715080 = 0xff;
-            FUN_004695a0();
+            show_seat_and_car_page();
         }
         return;
     default:
@@ -119,7 +119,7 @@ void FUN_004d0cc0(void)
                 _f.local_e0 = *(int *)(DAT_00692f9c + (active_control << 6));
             }
             if ((active_control & 1) != 0) {
-                if (((unsigned char (*)[144])(&chassis[player_team][0].field_88))[_f.local_e0][0] != 0) {
+                if (((unsigned char (*)[144])(&chassis[player_team][0].engine_fitted))[_f.local_e0][0] != 0) {
                     LoadStringA(app_instance, 0x26ef, (int)title_buffer, 0xff);
                     _f.local_f0 = (int)title_buffer;
                     LoadStringA(app_instance, 0x26ee, (int)text_buffer, 0xff);
@@ -136,7 +136,7 @@ void FUN_004d0cc0(void)
                     LoadStringA(app_instance, 0x26ef, (int)title_buffer, 0xff);
                     _f.local_fc = (int)title_buffer;
                     if (show_message(main_window, (int)_f.local_c8, _f.local_fc, 1) == 1) {
-                        ((char (*)[144])(&chassis[player_team][0].field_88))[_f.local_e0][0] = 1;
+                        ((char (*)[144])(&chassis[player_team][0].engine_fitted))[_f.local_e0][0] = 1;
                         book_payment(player_team, 0x10, _f.local_d4);
                         show_page(0);
                     }

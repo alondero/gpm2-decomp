@@ -9,13 +9,13 @@ extern unsigned char DAT_0071b0e4;
 extern unsigned char DAT_0071b0e8;
 int advance_game(char param_1);
 int show_page(unsigned int param_1);
-int FUN_0044fe20(int param_1, int param_2);
-int FUN_0044fe90(int param_1, int param_2);
+int dim_control(int param_1, int param_2);
+int undim_control(int param_1, int param_2);
 int FUN_00450380(int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6);
 int icon_bar_action(void);
 int FUN_004e8400(void);
 
-void FUN_004ea670(void)
+void drivers_points_page_action(void)
 {
     switch(active_control) {
     case 0:
@@ -38,14 +38,14 @@ void FUN_004ea670(void)
         break;
     case 3:
         page_choice_2 = 0x10;
-        FUN_0044fe90(4, 0);
-        FUN_0044fe20(3, 0);
+        undim_control(4, 0);
+        dim_control(3, 0);
         show_page(0);
         break;
     case 4:
         page_choice_2 = 0;
-        FUN_0044fe90(3, 0);
-        FUN_0044fe20(4, 0);
+        undim_control(3, 0);
+        dim_control(4, 0);
         show_page(0);
         break;
     default:

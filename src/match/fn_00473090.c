@@ -5,7 +5,7 @@
 
 extern char ui_mode;
 
-void FUN_00473090(int param_1, int param_2, unsigned int param_3, int param_4)
+void set_controls_on(int param_1, int param_2, unsigned int param_3, int param_4)
 {
     struct frame {
         int index;

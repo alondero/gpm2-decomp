@@ -1,15 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00518310.
 
+#include "result.h"
 #include "car.h"
 
 extern int network_player;
 extern int network_mode;
-extern short DAT_00638818[];
 extern unsigned char session_type;
 extern short focus_car;
-extern short DAT_0066d40a;
-extern short DAT_0067d9d6;
+extern short race_view_on;
+extern short two_cars_view_on;
 
 int FUN_00518310(int car)
 {
@@ -25,16 +25,16 @@ int FUN_00518310(int car)
             return 0;
         }
     }
-    if (DAT_00638818[car * 7] < 1) {
+    if (last_lap_times[car].minutes < 1) {
         return 0;
     }
     if (focus_car != car || (*(short *)&((char *)&cars[0])[car * 0x606 + 0x74] & 0x200) != 0) {
         return 0;
     }
-    if (DAT_0066d40a == 0 || *(short *)&((char *)&cars[0])[car * 0x606 + 6] == 0x8d) {
+    if (race_view_on == 0 || *(short *)&((char *)&cars[0])[car * 0x606 + 6] == 0x8d) {
         return 0;
     }
-    if (DAT_0067d9d6 != 0) {
+    if (two_cars_view_on != 0) {
         return 0;
     }
     return 1;

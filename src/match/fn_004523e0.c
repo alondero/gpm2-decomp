@@ -98,7 +98,7 @@ postguard:;
             return 10;
         }
     }
-    if (3 < teams[param_1].field_772) {
+    if (3 < teams[param_1].dismissals) {
         return 0xb;
     }
     if (engines[param_2].contract_type == 2) {

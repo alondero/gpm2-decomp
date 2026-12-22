@@ -10,7 +10,7 @@ extern unsigned char DAT_006bd6e0;
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int palette_is_black(void);
 
-void FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
+void draw_shadowed_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
 {
     struct frame {
         unsigned int *local_50;

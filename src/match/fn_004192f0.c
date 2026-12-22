@@ -14,7 +14,7 @@ int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int
 int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
 int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 
-void FUN_004192f0(void)
+void draw_choose_seat_panel(void)
 {
     int iVar1;
 

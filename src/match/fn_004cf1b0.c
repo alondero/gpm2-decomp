@@ -2,14 +2,14 @@
 // Oracle function at virtual address 0x004cf1b0.
 
 extern int active_control;
-extern short DAT_00645d02;
-void FUN_004e4e90();
+extern short page_context;
+void show_high_scores_page();
 
-void FUN_004cf1b0()
+void career_end_page_action()
 {
     if (active_control != 1) {
     } else {
-        DAT_00645d02 = 0xb;
-        FUN_004e4e90();
+        page_context = 0xb;
+        show_high_scores_page();
     }
 }

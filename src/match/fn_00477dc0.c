@@ -2,30 +2,30 @@
 // Oracle function at virtual address 0x00477dc0.
 
 extern unsigned int DAT_00589fdc;
-extern unsigned short DAT_00645d02;
+extern unsigned short page_context;
 extern unsigned int active_control;
-int FUN_00453c40(void);
-int FUN_00457140(void);
-int FUN_00458c60(void);
-int FUN_0046a170(void);
+int load_internals_page(void);
+int load_externals_page(void);
+int load_driver_aids_page(void);
+int load_car_setup_page(void);
 int FUN_00477e50(void);
 
-void FUN_00477dc0(void)
+void research_menu_page_action(void)
 {
-    DAT_00645d02 = 6;
+    page_context = 6;
     switch(active_control) {
     case 1:
-        FUN_00453c40();
+        load_internals_page();
         break;
     case 2:
-        FUN_00457140();
+        load_externals_page();
         break;
     case 3:
-        FUN_00458c60();
+        load_driver_aids_page();
         break;
     case 4:
         DAT_00589fdc = 0;
-        FUN_0046a170();
+        load_car_setup_page();
         break;
     case 5:
         FUN_00477e50();

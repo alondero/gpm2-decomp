@@ -24,7 +24,7 @@ char * last_name(char *param_1);
 int strchr();
 int strcpy();
 
-void FUN_004eb900(void)
+void draw_drivers_podium_page(void)
 {
     struct frame {
         int cache2392;

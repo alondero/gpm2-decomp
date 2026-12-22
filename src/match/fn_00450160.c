@@ -8,7 +8,7 @@ int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int disable_control(int param_1);
 
-void FUN_00450160(int param_1, int param_2)
+void shade_control(int param_1, int param_2)
 {
     struct {
         int local_14;

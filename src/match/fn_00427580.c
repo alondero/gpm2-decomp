@@ -9,7 +9,7 @@
 #include "team.h"
 
 int FUN_00427ab0(void);
-unsigned int FUN_0042af30(unsigned int param_1);
+unsigned int driver_has_next_contract(unsigned int param_1);
 int FUN_0042b030(unsigned int param_1, int *param_2, int *param_3);
 int rand();
 
@@ -38,10 +38,10 @@ int FUN_00427580(int param_1, int param_2)
     drivers[param_1] = *(struct driver *)(_f.local_bc);
     FUN_0042b030(param_2, &_f.local_c4, &_f.local_c0);
     FUN_0042b030(param_1, &_f.local_c, &_f.local_8);
-    if (FUN_0042af30(param_2) != 0) {
+    if (driver_has_next_contract(param_2) != 0) {
         teams[_f.local_c4].contracts[_f.local_c0 + 4].person = (unsigned char)param_1;
     }
-    if (FUN_0042af30(param_1) != 0) {
+    if (driver_has_next_contract(param_1) != 0) {
         teams[_f.local_c].contracts[_f.local_8 + 4].person = (unsigned char)param_2;
     }
     return param_2;

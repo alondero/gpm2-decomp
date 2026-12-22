@@ -14,7 +14,7 @@
 #undef strcat
 #undef strcpy
 
-extern unsigned int DAT_006dacd0;
+extern unsigned int window_dc;
 extern unsigned int framebuffer;
 extern unsigned int main_window;
 extern unsigned int memory_dc;
@@ -22,7 +22,7 @@ extern unsigned int palette;
 extern unsigned char DAT_00715008;
 extern char s_I_don_t_think_this_is_a_real_PCX_00715c54[];
 extern char s_PCX_loader_00715c48[];
-UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
 unsigned int FUN_00412380(unsigned char *param_1, unsigned char *param_2, int param_3, int param_4, int param_5, unsigned int param_6);
 int FUN_004127b0(int param_1);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
@@ -150,7 +150,7 @@ valid_header:
             f.color_table[f.palette_index * 4 + 3] = 0;
         }
         palette = (HPALETTE)FUN_0044dae0(f.color_table, 0x100);
-        FUN_00408740(DAT_006dacd0, palette, 0);
+        use_palette(window_dc, palette, 0);
         WinGSetDIBColorTable(memory_dc, 0, 0x100, f.color_table);
     }
     f.encoded_cursor = f.encoded_allocation;

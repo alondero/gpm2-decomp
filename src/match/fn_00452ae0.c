@@ -10,7 +10,7 @@ int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 int FUN_00452f10(unsigned int param_1, int param_2);
 
-void FUN_00452ae0(void)
+void draw_engine_suppliers_panel(void)
 {
     int iVar1;
 

@@ -14,7 +14,7 @@ extern unsigned char DAT_00589f1c;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern int app_instance;
-extern int DAT_0071eaa4;
+extern int network_game;
 extern char s__s____s_00717488[];
 int FUN_00509ad0(LPARAM param_1);
 int memset();
@@ -34,8 +34,8 @@ void FUN_0044c070(void)
     FUN_00509ad0(gg);
     for (jj = 0; jj < (&network_players)[0]; jj = jj + 1) {
         mm = 200;
-        (*(int (__stdcall **)(int, int, unsigned int *, int *))(*(int *)DAT_0071eaa4 + 0x54))
-            (DAT_0071eaa4, *(unsigned int *)((int)&DAT_00589f1c + jj * 0x22), ww,
+        (*(int (__stdcall **)(int, int, unsigned int *, int *))(*(int *)network_game + 0x54))
+            (network_game, *(unsigned int *)((int)&DAT_00589f1c + jj * 0x22), ww,
             &mm);
         sprintf(pp, s__s____s_00717488, ww[2],
             &team_names + (unsigned int)teams[jj].name * 0x14);

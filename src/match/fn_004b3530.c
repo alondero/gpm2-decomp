@@ -6,7 +6,7 @@
 #include <windows.h>
 #undef strcpy
 
-extern unsigned int DAT_005caf60;
+extern unsigned int current_music;
 extern unsigned int DAT_0061b258;
 extern unsigned short game_options;
 extern unsigned char text_buffer;
@@ -24,7 +24,7 @@ void play_music(int param_1)
 
     param_1 = param_1 > 0 ? param_1 : 0;
     if ((game_options & 1) != 0) {
-        if ((param_1 + 0 == DAT_005caf60) && (DAT_0061b258 == 0)) {
+        if ((param_1 + 0 == current_music) && (DAT_0061b258 == 0)) {
             FUN_004b81e0(s_play_music_sample__early_exit_00719428);
             return;
         }
@@ -33,7 +33,7 @@ void play_music(int param_1)
         ff = (int)&text_buffer;
         strcpy(local_18, ff);
         FUN_004b3690(0, local_18);
-        DAT_005caf60 = param_1;
+        current_music = param_1;
     }
     else {
         DAT_0061b258 = 0;

@@ -40,8 +40,8 @@ void FUN_004a51a0(void)
     if (network_mode != 0) {
         DAT_00645fe4 = 0;
         for (f.car = 0; f.car < 0x27; f.car = f.car + 1) {
-            cars[f.car].field_074 =
-                cars[f.car].field_074 | 0x200;
+            cars[f.car].flags =
+                cars[f.car].flags | 0x200;
         }
     }
     else {

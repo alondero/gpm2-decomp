@@ -6,7 +6,7 @@
 #include "engine.h"
 #include "team.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_1;
 extern char text_buffer;
 extern short player_team;
@@ -22,10 +22,10 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int show_page(unsigned int param_1);
 int disable_control(int param_1);
 int add_icon_bar(void);
-int FUN_004d04d0(void);
-int FUN_004d0cc0(void);
+int draw_buy_parts_page(void);
+int buy_parts_page_action(void);
 
-void FUN_004d0300(void)
+void show_buy_parts_page(void)
 {
     struct {
         char *second;
@@ -44,7 +44,7 @@ void FUN_004d0300(void)
     load_file_block(s_resulcar_edy_007199f0, graphics_buffer, 0xf00,
         teams[player_team].livery);
     page_choice_1 = 0;
-    open_page(FUN_004d04d0, FUN_004d0cc0, no_key_action);
+    open_page(draw_buy_parts_page, buy_parts_page_action, no_key_action);
     add_control(1, &DAT_00719a00, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     if (engines[(unsigned int)teams[player_team].engine].price == 0) {
         s.flag = 1;
@@ -61,7 +61,7 @@ void FUN_004d0300(void)
         }
         s.y = s.y + 0x48;
     }
-    if (DAT_00645d02 != 10) {
+    if (page_context != 10) {
         add_icon_bar();
     }
     show_page(0);

@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char DAT_00692f9c[];
 extern int page_choice_1;
 extern int page_choice_2;
@@ -20,18 +20,18 @@ extern int advance_game();
 extern int show_message();
 extern int show_page();
 extern int icon_bar_action();
-extern int FUN_00472f60();
+extern int toggle_control();
 extern int FUN_00473050();
-extern int FUN_00473090();
+extern int set_controls_on();
 extern int FUN_004731c0();
-extern int FUN_004c3df0();
+extern int next_event();
 extern int send_mail();
 extern int FUN_004ef350();
 extern int FUN_004efe60();
-extern int FUN_004f2e30();
+extern int show_supplier_offer_panel();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_004efa60(void)
+void spares_contract_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -45,7 +45,7 @@ void FUN_004efa60(void)
 
     switch (active_control) {
     case 0:
-        if (DAT_00645d02 != 0xa) {
+        if (page_context != 0xa) {
             advance_game(0);
         }
         return;
@@ -58,8 +58,8 @@ void FUN_004efa60(void)
             show_message(main_window, _f.local_c, _f.local_8, 0);
         }
         else {
-            if (DAT_00645d02 == 0xa) {
-                FUN_004c3df0();
+            if (page_context == 0xa) {
+                next_event();
             }
             else {
                 FUN_004ef350();
@@ -78,20 +78,20 @@ void FUN_004efa60(void)
         }
         else {
             page_choice_2 = active_control - 2;
-            FUN_004f2e30(3);
+            show_supplier_offer_panel(3);
         }
         return;
         if (active_control >= 7 && active_control <= 0xb) {
             _f.local_4 = active_control - 7;
             if (FUN_004731c0(active_control, 0) != 0) {
-                FUN_00472f60(active_control, 0);
-                teams[page_choice_1].field_015 = 0xa;
+                toggle_control(active_control, 0);
+                teams[page_choice_1].parts_renewal = 0xa;
             }
             else {
                 if (FUN_004efe60(page_choice_1, _f.local_4) != 0) {
                     FUN_00473050(7, 0xb, active_control, 0);
                     teams[page_choice_1].parts_supplier = (char)_f.local_4;
-                    teams[page_choice_1].field_015 = teams[page_choice_1].parts_supplier;
+                    teams[page_choice_1].parts_renewal = teams[page_choice_1].parts_supplier;
                 }
                 else {
                     return;
@@ -110,10 +110,10 @@ void FUN_004efa60(void)
             _f.local_4 = active_control - 2;
             if (FUN_004efe60(page_choice_1, _f.local_4) != 0) {
                 teams[page_choice_1].parts_supplier = (char)_f.local_4;
-                FUN_00473090(7, 0xb, 0, 0);
-                if (teams[page_choice_1].field_015 < 6) {
-                    teams[page_choice_1].field_015 = teams[page_choice_1].parts_supplier;
-                    FUN_00472f60(teams[page_choice_1].parts_supplier + 7, 0);
+                set_controls_on(7, 0xb, 0, 0);
+                if (teams[page_choice_1].parts_renewal < 6) {
+                    teams[page_choice_1].parts_renewal = teams[page_choice_1].parts_supplier;
+                    toggle_control(teams[page_choice_1].parts_supplier + 7, 0);
                 }
                 send_mail(page_choice_1, 0, 0xe, 5, teams[page_choice_1].parts_supplier, -1);
                 show_page(0);

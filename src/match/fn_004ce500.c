@@ -8,14 +8,13 @@ extern int network_mode;
 extern char DAT_005c9564;
 extern int page_choice_2;
 extern int page_choice_3;
-extern unsigned char DAT_0069f976;
 extern unsigned char season_number;
-extern int FUN_004ce7e0();
-extern int FUN_004cf360();
+extern int show_career_end_page();
+extern int find_ended_team();
 extern int FUN_004d20a0();
-extern int FUN_004e59b0();
+extern int add_news();
 
-void FUN_004ce500(void)
+void finish_career(void)
 {
     int local_4;
 
@@ -27,19 +26,19 @@ void FUN_004ce500(void)
         FUN_004d20a0();
     }
     else {
-        page_choice_2 = FUN_004cf360();
+        page_choice_2 = find_ended_team();
         teams[page_choice_2].total_points = teams[page_choice_2].total_points + teams[page_choice_2].points;
         teams[page_choice_2].points = 0;
-        FUN_004e59b0(0, 0, 0);
+        add_news(0, 0, 0);
         DAT_005c9564 = 1;
         if (season_number == 0xa) {
             page_choice_3 = 0x19;
         }
         else {
-            if (season_number == 3 && teams[0].field_774 != 0) {
+            if (season_number == 3 && teams[0].scenario != 0) {
                 page_choice_3 = 0x17;
                 DAT_005c9564 = 1;
-                switch (teams[0].field_774) {
+                switch (teams[0].scenario) {
                 case 1:
                     if (teams[0].wins >= 3) {
                         page_choice_3 = 0x16;
@@ -60,7 +59,7 @@ void FUN_004ce500(void)
                     }
                     break;
                 case 5:
-                    if (teams[0].championships >= 1 && DAT_0069f976 >= 1) {
+                    if (teams[0].championships >= 1 && teams[0].field_e46 >= 1) {
                         page_choice_3 = 0x16;
                         DAT_005c9564 = 0;
                     }
@@ -74,6 +73,6 @@ void FUN_004ce500(void)
                 }
             }
         }
-        FUN_004ce7e0();
+        show_career_end_page();
     }
 }

@@ -13,7 +13,7 @@ int find_control(int param_1);
 int disable_control(int param_1);
 int enable_control(int param_1, int param_2);
 int FUN_00451620(int param_1, int param_2);
-int FUN_00481250(void);
+int draw_race_page(void);
 unsigned int car_is_running(int param_1);
 int sprintf();
 
@@ -26,7 +26,7 @@ void FUN_00484bc0(int param_1)
     } s;
 
     s.local_10 = 0;
-    if ((ui_mode == 0xb) && (DAT_00695f00 == (unsigned int)FUN_00481250) && (windows[0].page_draw == (unsigned int)FUN_00481250)){
+    if ((ui_mode == 0xb) && (DAT_00695f00 == (unsigned int)draw_race_page) && (windows[0].page_draw == (unsigned int)draw_race_page)){
         goto body;
     }
     goto end;

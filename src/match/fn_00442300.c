@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "track.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char DAT_006b9560;
 extern char text_buffer;
 extern short player_team;
@@ -18,10 +18,10 @@ int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5
 int draw_page_background(char param_1);
 int FUN_004428c0(unsigned int param_1);
 unsigned int FUN_00442a60(int param_1, unsigned int param_2);
-int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_box(int param_1, int param_2, int param_3, int param_4, int param_5);
 char * trim_name(char *param_1, char *param_2);
 
-void FUN_00442300(void)
+void draw_choose_circuit_page(void)
 {
     struct frame {
         char *slots[18];
@@ -35,20 +35,20 @@ void FUN_00442300(void)
 
     f.right = 0x1d4;
     draw_page_background(0x13);
-    FUN_0044af20(0x1cc, 0x32, 0x98, 0x14a, 0);
+    draw_box(0x1cc, 0x32, 0x98, 0x14a, 0);
     for (f.counter = 0; f.counter < 0x14; f.counter = f.counter + 1) {
         text_colour = 0xb;
         f.x = (f.counter % 5) * 0x51 + 0x21;
         f.y = (f.counter / 5 & 3U) * 100 + 0x32;
         trim_name((&country_names)[tracks[f.counter].country], f.text);
         draw_centred_text(f.text, f.x + 0x22, f.y + 0x46, 0);
-        if (DAT_00645d02 == 7) {
+        if (page_context == 7) {
             if (FUN_00442a60((int)player_team, f.counter) == 0) {
                 draw_picture(0, f.x + 0xc, f.y + 0xe, 0x28, 0x24, &DAT_006b9560);
             }
         }
     }
-    if (DAT_00645d02 == 0) {
+    if (page_context == 0) {
         f.y = 0x28;
         text_colour = 0xb;
         LoadStringA(app_instance, 0x1220, &text_buffer, 0xff);

@@ -12,7 +12,7 @@ extern int DAT_005b0234;
 extern int DAT_005b0238;
 extern char DAT_005b0240;
 extern char DAT_005b0310;
-extern short DAT_005b0b04;
+extern short roll_y;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
@@ -22,7 +22,7 @@ extern char s_main_d_pcx_0071b25c[];
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
 int load_backdrop(char *param_1, unsigned int param_2);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_004eec70(void);
+int show_title_page(void);
 int sprintf();
 
 void FUN_004eeec0(void)
@@ -38,7 +38,7 @@ void FUN_004eeec0(void)
         char *cursor;
     } f;
 
-    f.y = (int)(unsigned int)(unsigned short)DAT_005b0b04;
+    f.y = (int)(unsigned int)(unsigned short)roll_y;
     f.deadcopy = (int)(unsigned int)(unsigned char)DAT_005b0230;
     f.x = 5000;
     DAT_005b0238 = DAT_005b0238 + 1;
@@ -78,7 +78,7 @@ void FUN_004eeec0(void)
         DAT_005b022c = DAT_005b022c + 1;
         if ((&DAT_005b0234)[0] <= f.saved) {
             DAT_005b022c = 0;
-            FUN_004eec70();
+            show_title_page();
         }
         else {
             show_area(0, 0, 0x280, 0x1cc);

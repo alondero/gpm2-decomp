@@ -4,16 +4,16 @@
 extern unsigned char DAT_0071b320;
 extern unsigned int DAT_0071b324;
 int activate_window(int param_1);
-int FUN_004f5610(int param_1);
+int show_window(int param_1);
 
-void FUN_004f55b0(void)
+void show_windows(void)
 {
     int local_8;
 
     local_8 = 1;
     if (DAT_0071b320 != 0) {
         for (; local_8 < 7; local_8 = local_8 + 1) {
-            FUN_004f5610(local_8);
+            show_window(local_8);
         }
     }
     activate_window(DAT_0071b324);

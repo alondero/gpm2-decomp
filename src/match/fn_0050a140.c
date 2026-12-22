@@ -4,7 +4,7 @@
 extern char DAT_0054e8d0[];
 extern int DAT_0056c740;
 extern int DAT_0056c744;
-extern int DAT_0057b2c0;
+extern int link_window;
 extern int DAT_0057b2c4;
 extern char DAT_0057b300[];
 extern int main_window;
@@ -16,7 +16,7 @@ void FUN_0050a140(int param_1, int param_2)
 {
     int aa[2];
 
-    aa[0] = DAT_0057b2c0;
+    aa[0] = link_window;
     aa[1] = DAT_0057b2c4;
     if (DAT_0056c744 != 0) {
     } else {

@@ -38,7 +38,7 @@ extern int sprintf();
 extern int strcpy();
 extern int strncmp();
 
-void FUN_004a42c0(void)
+void draw_race_announcement_page(void)
 {
 #pragma pack(push, 1)
     struct {

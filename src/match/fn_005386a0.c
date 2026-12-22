@@ -7,7 +7,7 @@ extern int DAT_005487d0;
 extern char DAT_005487d4;
 extern int network_players;
 extern int network_mode;
-extern int DAT_0071eaa4;
+extern int network_game;
 int FUN_00537f50();
 void FUN_00538980();
 
@@ -17,7 +17,7 @@ int FUN_005386a0()
 
     DAT_005487d4 = 0;
     network_players = 0;
-    DAT_0071eaa4 = 0;
+    network_game = 0;
     network_players = 0;
     DAT_005487d0 = 0;
     DAT_00548778 = (int)DAT_005487c0;

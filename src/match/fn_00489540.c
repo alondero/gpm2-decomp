@@ -16,7 +16,7 @@ unsigned int FUN_00489540(int param_1)
         (cars[param_1 - 1].status >= 8)) &&
         (((char)drivers[cars[param_1].driver].absence_races == 0 &&
         (chassis[cars[param_1].team][(unsigned int)cars[param_1].seat].season_built != -1)))))) &&
-        (chassis[cars[param_1].team][(unsigned int)cars[param_1].seat].field_88 != 0)))) {
+        (chassis[cars[param_1].team][(unsigned int)cars[param_1].seat].engine_fitted != 0)))) {
         return 0;
     } else {
         return 1;

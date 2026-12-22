@@ -5,7 +5,7 @@ int FUN_004076e0();
 int load_backdrop();
 int FUN_004eeb00();
 
-void FUN_004eead0()
+void draw_microprose_logo_page()
 {
     load_backdrop("mplogo.pcx", 0);
     FUN_004076e0(FUN_004eeb00, 0xbb8);

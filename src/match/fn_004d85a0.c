@@ -5,13 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "mail.h"
 #include "team.h"
 
-extern unsigned char DAT_005beb90;
+extern int unused_0;
 extern unsigned int page_choice_2;
 extern unsigned char team_names;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb31;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
@@ -33,7 +32,7 @@ int FUN_004dcd80(int param_1);
 int FUN_004dd340(int param_1);
 int sprintf();
 
-void FUN_004d85a0(int param_1, int param_2)
+void draw_mail_message(int param_1, int param_2)
 {
     struct {
         char *name_format;
@@ -44,7 +43,7 @@ void FUN_004d85a0(int param_1, int param_2)
         char text[200];
     } frame;
 
-    frame.action = (int)*(short *)(&DAT_005beb90 + param_2 * 0x2a + param_1 * 0xb7c);
+    frame.action = (int)mail[param_1][param_2].kind;
     frame.unused_y = 0x91;
     restore_area(0x58, 0x32, 0x1d4, 0x152);
     text_colour = 0xb;

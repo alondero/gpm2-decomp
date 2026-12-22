@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005197b0.
 
+#include "result.h"
 #include "car.h"
 #include "team.h"
 
@@ -16,10 +17,10 @@ extern char DAT_00651256[];
 extern char DAT_0065125c[];
 extern short DAT_0066d252;
 extern unsigned char session_type;
-extern char DAT_0067db2b;
+extern char session_started;
 extern char team_names[];
 extern char DAT_006b1ca0[];
-extern short DAT_006b1fac;
+extern short qualifying_count;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -78,8 +79,8 @@ void FUN_005197b0(void)
         }
         else {
             local_190_l++;
-            *(int *)(local_188_l + local_234_m * 4) = (int)((unsigned int)*(short *)(DAT_0065125a + ((&local_234_m)[0] + 0) * 0xe) * 0x64 + *(short *)(DAT_00651256 + local_234_m * 0xe) * 0x57e40 + *(short *)(DAT_0065125c + local_234_m * 0xe) / 0x64) + *(short *)(DAT_00651258 + local_234_m * 0xe) * 0x1770;
-            *(int *)((char *)&local_a0_i + local_234_m * 4) = *(short *)(DAT_00651254 + local_234_m * 0xe);
+            *(int *)(local_188_l + local_234_m * 4) = (int)((unsigned int)race_times[(&local_234_m)[0]].seconds * 0x64 + race_times[local_234_m].hours * 0x57e40 + race_times[local_234_m].fraction / 0x64) + race_times[local_234_m].minutes * 0x1770;
+            *(int *)((char *)&local_a0_i + local_234_m * 4) = race_times[local_234_m].laps;
         }
     }
     for (local_234_m = 0; local_234_m < 0x26; local_234_m++) {
@@ -143,10 +144,10 @@ void FUN_005197b0(void)
     LoadStringA(app_instance, 0x1b9c, (int)text_buffer, 0xff);
     local_268_m = (int)text_buffer;
     draw_text(local_268_m, 0x263, 0x88, 0);
-    if (DAT_0067db2b == 0) {
-        local_190_l = DAT_006b1fac;
+    if (session_started == 0) {
+        local_190_l = qualifying_count;
         for (local_234_m = 0; local_234_m < local_190_l; local_234_m++) {
-            *(int *)(local_22c_k + local_234_m * 4) = *(short *)(DAT_006b1ca0 + local_234_m * 0x1a);
+            *(int *)(local_22c_k + local_234_m * 4) = qualifying_times[local_234_m].car;
         }
     }
     text_colour = 0xb;
@@ -166,16 +167,16 @@ void FUN_005197b0(void)
         local_18c_k = local_26c_l + 0x98;
         local_238_m = *(int *)(local_22c_k + local_234_m * 4);
         text_colour = 0xb;
-        if (teams[*(short *)(DAT_00651252 + local_238_m * 0xe)].control == 1) {
+        if (teams[race_times[local_238_m].team].control == 1) {
             text_colour = 0xdc;
         }
         sprintf((int)local_d4_i, (int)DAT_0071c200, local_234_m + 1);
         draw_text((int)local_d4_i, local_ec_c, local_18c_k, 0);
-        draw_text(driver_name(*(short *)(DAT_00651250 + local_238_m * 0xe)), local_ec_c + 0x16, local_18c_k, 0);
-        draw_text((int)(team_names + teams[*(short *)(DAT_00651252 + local_238_m * 0xe)].name * 0x14), local_ec_c + 0x87, local_18c_k, 0);
+        draw_text(driver_name(race_times[local_238_m].driver), local_ec_c + 0x16, local_18c_k, 0);
+        draw_text((int)(team_names + teams[race_times[local_238_m].team].name * 0x14), local_ec_c + 0x87, local_18c_k, 0);
         if (local_234_m == 0) {
-            sprintf((int)local_d4_i, (int)DAT_0071c208, *(short *)(DAT_00651256 + local_238_m * 0xe), *(short *)(DAT_00651258 + local_238_m * 0xe), *(short *)(DAT_0065125a + local_238_m * 0xe), *(short *)(DAT_0065125c + local_238_m * 0xe));
-            local_d8_i = *(short *)(DAT_0065125a + ((&local_238_m)[0] + 0) * 0xe) * 0x64 + *(short *)(DAT_00651258 + ((&local_238_m)[0] + 0) * 0xe) * 0x1770 + *(short *)(DAT_00651256 + local_238_m * 0xe) * 0x57e40 + *(short *)(DAT_0065125c + local_238_m * 0xe) / 0x64;
+            sprintf((int)local_d4_i, (int)DAT_0071c208, race_times[local_238_m].hours, race_times[local_238_m].minutes, race_times[local_238_m].seconds, race_times[local_238_m].fraction);
+            local_d8_i = *(short *)(DAT_0065125a + ((&local_238_m)[0] + 0) * 0xe) * 0x64 + race_times[(&local_238_m)[0]].minutes * 0x1770 + race_times[local_238_m].hours * 0x57e40 + race_times[local_238_m].fraction / 0x64;
         }
         else {
             if (*(int *)((char *)&local_a0_i + local_234_m * 4) != local_a0_i) {
@@ -201,7 +202,7 @@ void FUN_005197b0(void)
             }
         }
         draw_text((int)local_d4_i, local_ec_c + 0xdf, local_18c_k, 0);
-        local_e8_h = *(short *)(DAT_00651254 + local_238_m * 0xe);
+        local_e8_h = race_times[local_238_m].laps;
         if (session_type == 5 && DAT_0066d252 < local_e8_h) {
             local_e8_h = DAT_0066d252;
         }

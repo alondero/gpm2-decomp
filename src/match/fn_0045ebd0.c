@@ -16,10 +16,10 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int add_panel_buttons(unsigned char param_1);
 int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int show_panel(unsigned char param_1);
-int FUN_0045ed60(void);
-int FUN_0045efe0(void);
+int draw_other_car_designs_panel(void);
+int other_car_designs_panel_action(void);
 
-void FUN_0045ebd0(void)
+void show_other_car_designs_panel(void)
 {
     struct {
         int address;
@@ -51,7 +51,7 @@ void FUN_0045ebd0(void)
     local_50.cache = page_choice_1;
     LoadStringA(app_instance, 0x1ac2, &text_buffer, 0xff);
     local_50.address = (int)&text_buffer;
-    open_panel(local_50.address, 0x140, 0x180, 0, FUN_0045ed60, FUN_0045efe0);
+    open_panel(local_50.address, 0x140, 0x180, 0, draw_other_car_designs_panel, other_car_designs_panel_action);
     add_panel_buttons(2);
     for (; local_50.counter < 0xd; local_50.counter = local_50.counter + 1) {
         if (teams[local_50.counter].control != 2) {

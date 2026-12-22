@@ -55,8 +55,8 @@ void FUN_00489dd0(int param_1, int param_2)
         cars[f.result].pit_lap[2] = 9;
         cars[f.result].lap_target = 0xc;
     }
-    cars[f.result].field_074 =
-        (unsigned short)((int)cars[f.result].field_074 & -0x11);
+    cars[f.result].flags =
+        (unsigned short)((int)cars[f.result].flags & -0x11);
     cars[f.result].state = 0x85;
     ++(&DAT_006515fa)[param_2 * 0x62];
 }

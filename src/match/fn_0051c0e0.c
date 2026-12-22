@@ -5,16 +5,17 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "result.h"
 #include "team.h"
 
-extern unsigned char DAT_005b0ae0;
+extern unsigned char roll_row;
 extern unsigned char DAT_005b0af0;
-extern int DAT_005b0b04;
-extern unsigned char DAT_00645dda;
+extern int roll_y;
+extern unsigned char roll_length;
 extern unsigned char team_names;
 extern unsigned short DAT_006b1ca2;
 extern unsigned char DAT_006b1ca4;
-extern unsigned short DAT_006b1fac;
+extern unsigned short qualifying_count;
 extern unsigned char text_buffer;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
@@ -23,7 +24,7 @@ extern unsigned int active_control;
 unsigned char * driver_name(int param_1);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
-int FUN_00411bf0(unsigned char *param_1);
+int upper_case(unsigned char *param_1);
 int restore_screen(void);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_control(int param_1, unsigned int param_2);
@@ -46,17 +47,17 @@ void FUN_0051c0e0(void)
         int temp;
     } f;
 
-    f.y = DAT_005b0b04;
-    f.row = (unsigned int)DAT_005b0ae0;
+    f.y = roll_y;
+    f.row = (unsigned int)roll_row;
     restore_screen();
-    if (0x1a < DAT_00645dda) {
-        DAT_00645dda = 0x1a;
+    if (0x1a < roll_length) {
+        roll_length = 0x1a;
     }
-    DAT_00645dda = (char)(((int)(short)DAT_006b1fac * 1) < (int)(unsigned int)(unsigned char)DAT_00645dda ?
-        ((int)(short)DAT_006b1fac * 1) : (int)(unsigned int)(unsigned char)DAT_00645dda);
-    while (f.y < 0x168 && f.row < (int)(unsigned int)DAT_00645dda) {
-        f.temp = (int)(short)(&DAT_006b1ca2)[f.row * 0xd];
-        f.driver = (int)*(short *)(&DAT_006b1ca4 + f.row * 0x1a);
+    roll_length = (char)(((int)(short)qualifying_count * 1) < (int)(unsigned int)(unsigned char)roll_length ?
+        ((int)(short)qualifying_count * 1) : (int)(unsigned int)(unsigned char)roll_length);
+    while (f.y < 0x168 && f.row < (int)(unsigned int)roll_length) {
+        f.temp = (int)qualifying_times[f.row].driver;
+        f.driver = (int)qualifying_times[f.row].team;
         f.textptr = (int)last_name(driver_name(f.temp));
         draw_picture(f.row, 0x32, f.y - 3, 0x21, 0x21, scratch_buffer);
         draw_picture(teams[f.driver].livery, 0x1c2 - f.y, f.y, 0x80, 0x1e, graphics_buffer);
@@ -71,13 +72,13 @@ void FUN_0051c0e0(void)
         f.y = f.y + 0x20;
         f.row = f.row + 1;
     }
-    DAT_005b0b04 = DAT_005b0b04 - 4;
-    if (DAT_005b0b04 < 0x28) {
-        DAT_005b0b04 = DAT_005b0b04 + 0x23;
-        ++DAT_005b0ae0;
-        if (DAT_00645dda == DAT_005b0ae0) {
-            DAT_005b0b04 = 0x168;
-            DAT_005b0ae0 = 0;
+    roll_y = roll_y - 4;
+    if (roll_y < 0x28) {
+        roll_y = roll_y + 0x23;
+        ++roll_row;
+        if (roll_length == roll_row) {
+            roll_y = 0x168;
+            roll_row = 0;
         }
     }
     restore_area(0x32, 0x23, 0x244, 0x23);
@@ -89,7 +90,7 @@ void FUN_0051c0e0(void)
         draw_control(1, 0);
     }
     strcpy(f.text, &DAT_005b0af0);
-    FUN_00411bf0(f.text);
+    upper_case(f.text);
     LoadStringA(app_instance, 0x233a, &text_buffer, 0xff);
     f.cache1 = (int)&text_buffer;
     f.width = draw_aligned_text(f.cache1, 0x15, 0x1b, 10, 0, 0);

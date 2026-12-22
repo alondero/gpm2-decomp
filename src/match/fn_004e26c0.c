@@ -3,12 +3,12 @@
 
 #include "chassis.h"
 
-extern short DAT_0069cefa;
+extern short minimum_weight;
 
 int FUN_004e26c0(int first, int second)
 {
     int local;
 
-    local = (chassis[first][second].weight - DAT_0069cefa) / 10;
+    local = (chassis[first][second].weight - minimum_weight) / 10;
     return local + 0x37;
 }

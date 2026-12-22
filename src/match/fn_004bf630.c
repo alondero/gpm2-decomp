@@ -13,7 +13,7 @@
 #undef strcpy
 #include "engine.h"
 
-extern char DAT_005b4300;
+extern char latest_news;
 extern short race_index;
 extern unsigned char season_number;
 extern char manufacturer_names;
@@ -61,7 +61,7 @@ void FUN_004bf630(void)
                 LoadStringA(app_instance, 0x25f7, &text_buffer, 0xff);
                 f.slot = &text_buffer;
                 sprintf(f.local_140, f.slot, f.local_4c);
-                FUN_004e77e0(&DAT_005b4300, f.local_140);
+                FUN_004e77e0(&latest_news, f.local_140);
             }
         }
         f.local_150[engines[f.local_50].manufacturer] = 1;

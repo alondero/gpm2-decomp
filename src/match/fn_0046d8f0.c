@@ -9,14 +9,14 @@ extern unsigned int panel_control;
 extern unsigned char DAT_007176e0;
 int draw_panel_control(int param_1, unsigned char param_2);
 int close_panel(unsigned char param_1);
-int FUN_00457870(void);
+int draw_externals_page(void);
 int FUN_0046dd90(int param_1, int param_2, int param_3, int param_4);
 int FUN_0046e0b0(int param_1, unsigned int param_2, int param_3, int param_4);
 int FUN_0046e4c0(int param_1, unsigned int param_2, int param_3, int param_4);
 int FUN_0046e920(int param_1, unsigned int param_2, int param_3, int param_4);
-int FUN_00473090(int param_1, int param_2, int param_3, int param_4);
+int set_controls_on(int param_1, int param_2, int param_3, int param_4);
 
-void FUN_0046d8f0(void)
+void new_parts_panel_action(void)
 {
     unsigned int local_c;
     unsigned int local_8;
@@ -26,7 +26,7 @@ void FUN_0046d8f0(void)
         local_8 = 0x13;
     }
     else {
-        if (page_draw == FUN_00457870) {
+        if (page_draw == draw_externals_page) {
             local_c = 0xb;
             local_8 = 0x13;
         }
@@ -54,10 +54,10 @@ void FUN_0046d8f0(void)
     case 5:
         DAT_007176e0 = 1 - DAT_007176e0;
         if (session_type != 0) {
-            FUN_00473090(panel_control, panel_control, DAT_007176e0, 1);
+            set_controls_on(panel_control, panel_control, DAT_007176e0, 1);
         }
         else {
-            FUN_00473090(panel_control, panel_control, DAT_007176e0, 0);
+            set_controls_on(panel_control, panel_control, DAT_007176e0, 0);
         }
         draw_panel_control(panel_control, 0);
         break;

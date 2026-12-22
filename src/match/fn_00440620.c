@@ -15,7 +15,7 @@ int draw_panel_title(int param_1);
 int FUN_00440850(int param_1, int param_2);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_00440620(void)
+void draw_customise_engine_panel(void)
 {
     int local_20[8];
 

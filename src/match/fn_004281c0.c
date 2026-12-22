@@ -26,8 +26,8 @@ extern char DAT_006b7574;
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
-extern int DAT_006e8b04;
-extern char DAT_006e9328;
+extern int page_subject;
+extern char staff_kind;
 extern int main_window;
 extern int app_instance;
 extern int open_panel();
@@ -35,8 +35,8 @@ extern int add_panel_buttons();
 extern int add_panel_control();
 extern int show_panel();
 extern int driver_name();
-extern int FUN_00413200();
-extern int FUN_00418e90();
+extern int load_team_drivers_page();
+extern int contract_value();
 extern int FUN_004290b0();
 extern int FUN_00429720();
 extern int FUN_004297a0();
@@ -65,7 +65,7 @@ void FUN_004281c0(void)
     } _f;
 #pragma pack(pop)
 
-    switch (DAT_006e9328) {
+    switch (staff_kind) {
     case 4:
         DAT_0069c920 = (int)(designer_names + (char)designers[page_choice_1].id * 0x14);
         DAT_006b7414 = designers[page_choice_1].salary;
@@ -91,7 +91,7 @@ void FUN_004281c0(void)
         DAT_006b7574 = *(char *)(DAT_0069d24e + page_choice_1 * 0x4e);
         break;
     }
-    if (DAT_006e9328 == 8) {
+    if (staff_kind == 8) {
         DAT_006b7424 = page_choice_1;
         DAT_006b7568 = find_driver(player_team, page_choice_3) - 1;
         if (DAT_006b7568 >= 0) {
@@ -99,14 +99,14 @@ void FUN_004281c0(void)
         }
         if (DAT_006b7568 >= 0 && drivers[DAT_006b7424].contract_races_left <= 0 && drivers[DAT_006b7568].contract_races_left <= 0) {
             FUN_00429910();
-            FUN_00413200();
+            load_team_drivers_page();
         }
         else {
             if (DAT_006b7568 >= 0) {
                 if (drivers[DAT_006b7568].team == player_team) {
                     DAT_006b7414 = 0;
                     if (drivers[DAT_006b7568].contract_races > 0) {
-                        DAT_006b7414 = FUN_00418e90(DAT_006b7568);
+                        DAT_006b7414 = contract_value(DAT_006b7568);
                     }
                     if (drivers[DAT_006b7424].team != 0xe && drivers[DAT_006b7424].contract_races > 0) {
                         DAT_006b7414 = (unsigned int)drivers[DAT_006b7424].salary / drivers[DAT_006b7424].contract_races * drivers[DAT_006b7424].contract_races_left + DAT_006b7414;
@@ -134,7 +134,7 @@ void FUN_004281c0(void)
                     _f.local_170 = (int)text_buffer;
                     open_panel(_f.local_170, 0x140, 0xe0, 0, (int)DAT_00428a40, (int)DAT_00429170);
                     _f.local_164 = FUN_004290b0(DAT_006b7568);
-                    if (DAT_006e8b04 != 0xe && FUN_00429720(DAT_006b7424) == 1) {
+                    if (page_subject != 0xe && FUN_00429720(DAT_006b7424) == 1) {
                         LoadStringA(app_instance, 0x12f4, (int)text_buffer, 0xff);
                         _f.local_174 = (int)text_buffer;
                         add_panel_control(0, _f.local_174, 0, 0, 2, 0x79, 1, 0, 0x6000);
@@ -163,7 +163,7 @@ void FUN_004281c0(void)
                     _f.local_18c = (int)title_buffer;
                     show_message(main_window, (int)_f.local_160, _f.local_18c, 0);
                     FUN_004297a0();
-                    FUN_00413200();
+                    load_team_drivers_page();
                 }
             }
         }

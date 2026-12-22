@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "control.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
@@ -26,20 +26,20 @@ int icon_bar_action(void);
 int FUN_00453950();
 int FUN_00453b20(void);
 unsigned int FUN_00459df0(int param_1);
-int FUN_0045a3c0(void);
-int FUN_0045ebd0(void);
-int FUN_0045f220(void);
+int show_part_shelf_panel(void);
+int show_other_car_designs_panel(void);
+int show_copy_plans_panel(void);
 int FUN_00462e60(char param_1);
-int FUN_00464f30(int param_1);
+int show_staff_time_panel(int param_1);
 int FUN_004655a0(int param_1, int param_2);
-int FUN_00465780(int param_1);
+int show_car_report_page(int param_1);
 int FUN_00467da0();
-int FUN_0046d620(void);
-int FUN_00477b50(void);
-int FUN_00480000(int param_1);
+int show_new_parts_panel(void);
+int show_research_menu_page(void);
+int start_session(int param_1);
 int FUN_005135d0(int a1, int a2, int a3);
 
-void FUN_00455820(void)
+void internals_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -60,26 +60,26 @@ void FUN_00455820(void)
     _f.valid = 1;
     switch(active_control) {
     case 0:
-        if ((DAT_00645d02 != 5) && (DAT_00645d02 != 7)) {
+        if ((page_context != 5) && (page_context != 7)) {
             advance_game(0);
         }
         break;
     case 1:
-        if (DAT_00645d02 == 6) {
+        if (page_context == 6) {
             FUN_00462e60(2);
         }
         else {
-            FUN_0045ebd0();
+            show_other_car_designs_panel();
         }
         return;
     case 2:
-        if (DAT_00645d02 == 6) {
+        if (page_context == 6) {
             FUN_00462e60(1);
         }
         else {
             if (player_team == page_choice_1) {
                 if (FUN_004655a0(page_choice_1, page_choice_2) != 0) {
-                    FUN_0045f220();
+                    show_copy_plans_panel();
                 }
                 else {
                 }
@@ -94,20 +94,20 @@ void FUN_00455820(void)
         }
         return;
     case 3:
-        if (DAT_00645d02 == 0) {
+        if (page_context == 0) {
             FUN_00453950();
         }
-        else if (DAT_00645d02 == 5) {
+        else if (page_context == 5) {
             FUN_005135d0((int)player_team, page_choice_2, 0);
         }
-        else if (DAT_00645d02 == 6) {
-            FUN_00477b50();
+        else if (page_context == 6) {
+            show_research_menu_page();
         }
-        else if (DAT_00645d02 == 7) {
+        else if (page_context == 7) {
             FUN_00467da0();
         }
         else {
-            FUN_00480000((int)DAT_00645d02);
+            start_session((int)page_context);
         }
         return;
     case 4:
@@ -128,13 +128,13 @@ void FUN_00455820(void)
         (active_control == 0x15)) && (_f.valid != 0)) {
         switch(active_control) {
         case 0xe:
-            FUN_00465780(3);
+            show_car_report_page(3);
             break;
         case 0xf:
-            FUN_00464f30(2);
+            show_staff_time_panel(2);
             break;
         case 0x10:
-            FUN_0046d620();
+            show_new_parts_panel();
             break;
         case 5:
         case 6:
@@ -151,7 +151,7 @@ void FUN_00455820(void)
             else {
                 page_choice_3 = active_control - 5;
             }
-            FUN_0045a3c0();
+            show_part_shelf_panel();
             break;
         }
     }

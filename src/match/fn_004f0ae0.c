@@ -6,7 +6,7 @@
 #include "control.h"
 #include "team.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_2;
 extern char text_buffer;
 extern short player_team;
@@ -20,11 +20,11 @@ int advance_game(char param_1);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int show_page(unsigned int param_1);
 int icon_bar_action(void);
-int FUN_004c3df0(void);
+int next_event(void);
 int FUN_004ef350(void);
-int FUN_004f2e30(unsigned int param_1);
+int show_supplier_offer_panel(unsigned int param_1);
 
-void FUN_004f0ae0(void)
+void tyre_contract_page_action(void)
 {
     struct {
         int control;
@@ -34,7 +34,7 @@ void FUN_004f0ae0(void)
 
     switch (active_control) {
     case 0:
-        if ((int)(short)DAT_00645d02 == 10) {
+        if ((int)(short)page_context == 10) {
         }
         else {
             advance_game(0);
@@ -49,8 +49,8 @@ void FUN_004f0ae0(void)
             show_message(main_window, frame.bodytext, frame.titletext, 0);
             goto screen_done;
         }
-        if ((int)(short)DAT_00645d02 == 10) {
-            FUN_004c3df0();
+        if ((int)(short)page_context == 10) {
+            next_event();
         }
         else {
             FUN_004ef350();
@@ -72,7 +72,7 @@ void FUN_004f0ae0(void)
                 page_choice_2 = page_controls[active_control].value;
             }
             show_page(0);
-            FUN_004f2e30(1);
+            show_supplier_offer_panel(1);
         }
         else {
             icon_bar_action();

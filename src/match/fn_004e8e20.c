@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e8e20.
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char DAT_00692f9c[];
 extern int page_choice_2;
 extern int page_choice_3;
@@ -12,14 +12,14 @@ extern int team_bar_shown;
 extern int active_control;
 extern int advance_game();
 extern int show_page();
-extern int FUN_0044fe20();
-extern int FUN_0044fe90();
+extern int dim_control();
+extern int undim_control();
 extern int icon_bar_action();
-extern int FUN_00480000();
-extern int FUN_004c3df0();
+extern int start_session();
+extern int next_event();
 extern int FUN_004e8400();
 
-void FUN_004e8e20(void)
+void championship_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -35,15 +35,15 @@ void FUN_004e8e20(void)
         }
         return;
     case 1:
-        switch (DAT_00645d02) {
+        switch (page_context) {
         case 0:
             FUN_004e8400();
             break;
         case 0xa:
-            FUN_004c3df0();
+            next_event();
             break;
         default:
-            FUN_00480000(1);
+            start_session(1);
             break;
         }
         return;
@@ -61,14 +61,14 @@ void FUN_004e8e20(void)
         if (page_choice_3 != 0) {
             page_choice_2 += 0x10;
             if (page_choice_2 + 0x10 >= page_choice_3) {
-                FUN_0044fe20(2, 0);
+                dim_control(2, 0);
             }
         }
         else {
             page_choice_2 = 0x10;
-            FUN_0044fe20(2, 0);
+            dim_control(2, 0);
         }
-        FUN_0044fe90(3, 0);
+        undim_control(3, 0);
         show_page(0);
         return;
     case 3:
@@ -83,9 +83,9 @@ void FUN_004e8e20(void)
             return;
         }
         if ((page_choice_2 -= 0x10) == 0 || (page_choice_3 != 0 && page_choice_2 - 0x10 == 0)) {
-            FUN_0044fe90(2, 0);
+            undim_control(2, 0);
             if (page_choice_2 == 0) {
-                FUN_0044fe20(3, 0);
+                dim_control(3, 0);
             }
         }
         show_page(0);

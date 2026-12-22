@@ -6,7 +6,7 @@ extern unsigned char team_bar_shown;
 int FUN_00407bb0(unsigned int param_1, unsigned char param_2);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
 
-void FUN_0040d630(unsigned int param_1)
+void draw_team_bar(unsigned int param_1)
 {
     if ((unsigned char)team_bar_shown != 0) {
         restore_area(500, 0, 0x8b, 0x14);

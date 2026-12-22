@@ -7,11 +7,11 @@ extern int unused_0;
 extern short race_team;
 extern short focus_car;
 extern unsigned short race_flags;
-extern short DAT_0067db2c;
+extern short race_seat;
 int team_car(int param_1, int param_2);
-int FUN_0050bbd0(unsigned int param_1, int param_2);
+int next_running_seat(unsigned int param_1, int param_2);
 
-void FUN_004a1d00(void)
+void show_next_car(void)
 {
     struct {
         int original;
@@ -22,7 +22,7 @@ void FUN_004a1d00(void)
         int current;
     } frame;
 
-    frame.next = (int)DAT_0067db2c;
+    frame.next = (int)race_seat;
     frame.current = (int)focus_car;
     frame.original = (int)focus_car;
     focus_car = -1;
@@ -45,13 +45,13 @@ void FUN_004a1d00(void)
     network_candidate_done:
         ;
     }
-    frame.next = FUN_0050bbd0((int)race_team, frame.next);
+    frame.next = next_running_seat((int)race_team, frame.next);
     frame.current = team_car(frame.next, (int)race_team);
     if (frame.current == -1) {
         focus_car = (short)frame.original;
     }
     else {
         focus_car = (short)frame.current;
-        DAT_0067db2c = (short)frame.next;
+        race_seat = (short)frame.next;
     }
 }

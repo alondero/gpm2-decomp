@@ -11,7 +11,7 @@ int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 int FUN_0045ee00(int param_1, int param_2);
 
-void FUN_0045ed60(void)
+void draw_other_car_designs_panel(void)
 {
     int iVar1;
 

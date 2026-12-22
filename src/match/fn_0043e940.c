@@ -10,7 +10,7 @@ int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int
 int draw_panel_title(int param_1);
 int FUN_0043ebd0(int param_1, int param_2);
 
-void FUN_0043e940(void)
+void draw_customise_driver_panel(void)
 {
     struct {
         char *slot7;

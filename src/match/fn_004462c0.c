@@ -17,10 +17,10 @@ int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int draw_page_background(char param_1);
 int FUN_00411410(int param_1, int param_2);
-int FUN_00411bf0(unsigned char *param_1);
+int upper_case(unsigned char *param_1);
 int strcpy();
 
-void FUN_004462c0(void)
+void draw_quick_start_page(void)
 {
     int iVar1;
     int ff;
@@ -34,7 +34,7 @@ void FUN_004462c0(void)
     ff = (int)&text_buffer;
     iVar1 = draw_text(ff, 0x1c, 0x22, 4);
     strcpy(local_68, &team_names + (unsigned int)teams[0].name * 0x14);
-    FUN_00411bf0(local_68);
+    upper_case(local_68);
     draw_text(local_68, iVar1 + 4, 0x22, 6);
     LoadStringA(app_instance, 0x125e, &text_buffer, 0xff);
     ss = (int)&text_buffer;

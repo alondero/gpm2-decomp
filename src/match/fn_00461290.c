@@ -20,11 +20,11 @@ int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int p
 int show_panel(unsigned char param_1);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_00461470(void);
-int FUN_004615a0(void);
+int draw_sell_facility_panel(void);
+int sell_facility_panel_action(void);
 int FUN_004617c0(int param_1);
 
-void FUN_00461290(void)
+void show_sell_facility_panel(void)
 {
     int iVar1;
 
@@ -49,7 +49,7 @@ void FUN_00461290(void)
         page_choice_2 = 0;
         LoadStringA(app_instance, 0x2432, &text_buffer, 0xff);
         ss = (int)&text_buffer;
-        open_panel(ss, 0x140, 0xe0, 0, FUN_00461470, FUN_004615a0);
+        open_panel(ss, 0x140, 0xe0, 0, draw_sell_facility_panel, sell_facility_panel_action);
         add_panel_buttons(1);
         LoadStringA(app_instance, 0x2773, &text_buffer, 0xff);
         cc = (int)&text_buffer;

@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ce400.
 
-extern unsigned char DAT_00715f80[];
+extern unsigned char part_count[];
 
 int FUN_004ce4c0(int index);
 int part_name(int first, int second, int index, int zero, int *out);
@@ -25,7 +25,7 @@ int FUN_004ce400(int first, int second, int index)
     else if (index == 0xf)
     {
         part_name(first, second, index, 0, &local);
-        if ((int)DAT_00715f80[index] - 1 == local)
+        if ((int)part_count[index] - 1 == local)
         {
             return 0;
         }

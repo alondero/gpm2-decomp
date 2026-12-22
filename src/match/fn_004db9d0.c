@@ -5,14 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "mail.h"
 #include "track.h"
 #include "team.h"
 
 extern int unused_0;
-extern unsigned char DAT_005beb92;
-extern unsigned char DAT_005beb96;
 extern unsigned int page_choice_3;
-extern unsigned char DAT_006b65f0;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
@@ -58,13 +56,13 @@ void FUN_004db9d0(int param_1)
     f.cache4 = (int)&text_buffer;
     sprintf(f.local_cc, f.cache4,
         prefixed_money_text(&DAT_0071a894,
-        *(unsigned int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c)));
+        mail[param_1][page_choice_3].values[0]));
     f.local_d0 = f.local_d0 + 0x10;
     draw_text(f.local_cc, 0x78, f.local_d0, 0);
     LoadStringA(app_instance, 0xfea, &text_buffer, 0xff);
     f.cache5 = (int)&text_buffer;
     sprintf(f.local_cc, f.cache5,
-        tracks[*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + param_1 * 0xb7c)].name);
+        tracks[mail[param_1][page_choice_3].values[1]].name);
     f.local_d0 = f.local_d0 + 0x10;
     draw_text(f.local_cc, 0x78, f.local_d0, 0);
     LoadStringA(app_instance, 0xfec, &text_buffer, 0xff);

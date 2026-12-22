@@ -7,11 +7,9 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "result.h"
 #include "car.h"
 
-extern char DAT_00638818;
-extern char DAT_0063881a;
-extern char DAT_0063881c;
 extern short focus_car;
 extern short car_count;
 extern char text_buffer;
@@ -51,9 +49,9 @@ void FUN_004a1580(void)
         else {
             LoadStringA(app_instance, 0x1c06, &text_buffer, 0xff);
             s.vv = (int)&text_buffer;
-            sprintf(s.local_48, s.vv, (int)*(short *)(&DAT_00638818 + focus_car * 0xe),
-                (int)*(short *)(&DAT_0063881a + focus_car * 0xe),
-                (int)*(short *)(&DAT_0063881c + focus_car * 0xe));
+            sprintf(s.local_48, s.vv, (int)last_lap_times[focus_car].minutes,
+                (int)last_lap_times[focus_car].seconds,
+                (int)last_lap_times[focus_car].fraction);
         }
     }
     draw_text(s.local_48, 0xab, 0xb7, 0);

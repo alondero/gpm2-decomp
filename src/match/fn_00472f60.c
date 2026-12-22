@@ -5,7 +5,7 @@
 
 extern char ui_mode;
 
-void FUN_00472f60(int param_1, int param_2)
+void toggle_control(int param_1, int param_2)
 {
     int local_8;
     local_8 = 0xb4;

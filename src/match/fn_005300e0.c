@@ -24,7 +24,7 @@ int load_backdrop(char *param_1, unsigned int param_2);
 int FUN_00519640(void);
 int sprintf();
 
-void FUN_005300e0(void)
+void draw_fastest_pit_times_page(void)
 {
     struct frame {
         int ycalc;

@@ -28,10 +28,10 @@ int draw_text(int param_1, int param_2, int param_3, int param_4);
 int draw_page_background(char param_1);
 int FUN_00411240(int param_1);
 int FUN_00411290(int param_1);
-int FUN_0044fe20(int param_1, int param_2);
+int dim_control(int param_1, int param_2);
 int sprintf();
 
-void FUN_004ea8e0(void)
+void draw_past_winners_page(void)
 {
     struct {
         int pointer;
@@ -109,6 +109,6 @@ void FUN_004ea8e0(void)
         f.rows = f.rows + 1;
     }
     if ((int)(unsigned int)season_number >= 0x10 && (int)(unsigned int)season_number - 1 <= f.index) {
-        FUN_0044fe20(2, 0);
+        dim_control(2, 0);
     }
 }

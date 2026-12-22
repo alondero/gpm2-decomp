@@ -13,7 +13,7 @@ extern char DAT_0069ec20;
 extern char DAT_0069ec24;
 extern char DAT_0069ec28;
 extern char DAT_006adb8b;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern char text_buffer;
 extern short player_team;
 extern char title_buffer;
@@ -27,12 +27,12 @@ int find_driver(unsigned int param_1, unsigned int param_2);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int show_page(unsigned int param_1);
 int icon_bar_action(void);
-int FUN_00472f60(int param_1, int param_2);
+int toggle_control(int param_1, int param_2);
 int FUN_00474f00(unsigned int param_1);
 int FUN_004d8450(int param_1, int param_2);
 unsigned int send_mail(int param_1, unsigned int param_2, unsigned short param_3);
 
-void FUN_00472a20(void)
+void insurance_page_action(void)
 {
     struct {
         int text4;
@@ -86,9 +86,9 @@ void FUN_00472a20(void)
                 *(unsigned int *)(&DAT_0069ec20 + (active_control + 1) / 5 * 4 + player_team * 0xe78) =
                     *(unsigned int *)(&DAT_0069ec20 + (active_control + 1) / 5 * 4 + player_team * 0xe78) ^ 2;
                 FUN_00474f00((int)player_team);
-                FUN_00472f60(active_control, 0);
+                toggle_control(active_control, 0);
                 show_page(0);
-                DAT_006b3d28 = 1;
+                unsaved_changes = 1;
             }
         }
         break;
@@ -109,9 +109,9 @@ void FUN_00472a20(void)
                 *(unsigned int *)(&DAT_0069ec20 + active_control / 5 * 4 + player_team * 0xe78) =
                     *(unsigned int *)(&DAT_0069ec20 + active_control / 5 * 4 + player_team * 0xe78) ^ 4;
                 FUN_00474f00((int)player_team);
-                FUN_00472f60(active_control, 0);
+                toggle_control(active_control, 0);
                 show_page(0);
-                DAT_006b3d28 = 1;
+                unsaved_changes = 1;
             }
         }
         break;
@@ -122,7 +122,7 @@ void FUN_00472a20(void)
             ((&DAT_0069ec28)[player_team * 0xe78] != DAT_0068039a)) {
             FUN_004d8450((int)player_team, 10);
             send_mail((int)player_team, 0, 10, 0x14, 0xffffffff);
-            DAT_006b3d28 = 1;
+            unsaved_changes = 1;
         }
         icon_bar_action();
         break;

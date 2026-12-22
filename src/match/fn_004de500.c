@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "mail.h"
 
 extern int unused_0;
-extern unsigned char DAT_005beb90;
 extern unsigned char mail_count;
 
 int FUN_004de500(int param_1, int param_2)
@@ -19,7 +19,7 @@ int FUN_004de500(int param_1, int param_2)
     while (local_c < *(short *)(&mail_count + param_1 * 2)) {
         iVar1 = local_c;
         local_c = local_c + 1;
-        if (*(short *)(&DAT_005beb90 + iVar1 * 0x2a + param_1 * 0xb7c) == param_2) {
+        if (mail[param_1][iVar1].kind == param_2) {
             local_8 = local_8 + 1;
         }
     }

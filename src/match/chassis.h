@@ -29,7 +29,7 @@ struct chassis {
     char unknown_78[2];                 /* +0x78 */
     short season_built;                 /* +0x7a -1 is no car */
     char unknown_7c[12];                /* +0x7c */
-    unsigned char field_88;             /* +0x88 */
+    unsigned char engine_fitted;        /* +0x88 */
     unsigned char suspension[4];        /* +0x89 */
     unsigned char field_8d;             /* +0x8d */
     char unknown_8e[2];                 /* +0x8e */

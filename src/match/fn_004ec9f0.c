@@ -3,7 +3,7 @@
 
 int draw_page_background();
 
-void FUN_004ec9f0()
+void draw_teams_roll_page()
 {
     draw_page_background(0x4e);
 }

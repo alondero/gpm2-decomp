@@ -8,14 +8,14 @@ extern int page_choice_2;
 extern int page_choice_3;
 extern int panel_control;
 extern int close_panel();
-extern int FUN_00440210();
+extern int show_customise_engine_panel();
 extern int FUN_00441290();
 extern int find_designer();
 extern int find_engineer();
 extern int find_mechanic();
 extern int find_commercial_manager();
 
-void FUN_00441380(void)
+void swap_team_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -50,7 +50,7 @@ void FUN_00441380(void)
         }
     case 1:
         close_panel(4);
-        FUN_00440210(page_choice_2);
+        show_customise_engine_panel(page_choice_2);
         return;
     default:
         _f.local_8 = *(int *)DAT_00697430;

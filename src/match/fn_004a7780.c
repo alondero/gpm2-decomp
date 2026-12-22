@@ -8,12 +8,12 @@ extern int DAT_0066e538;
 extern int DAT_0066e53c;
 extern int DAT_0067d820;
 int FUN_004a3cf0();
-int FUN_004a3d20();
+int free_race_cars();
 int calloc();
 
 void FUN_004a7780()
 {
-    FUN_004a3d20();
+    free_race_cars();
     FUN_004a3cf0();
     DAT_00638ba8 = calloc(0x27, 0x606);
     DAT_0066e53c = (int)&cars[0];

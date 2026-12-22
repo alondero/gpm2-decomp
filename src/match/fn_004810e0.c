@@ -4,12 +4,12 @@
 extern int DAT_0061b258;
 extern unsigned char DAT_00718784;
 extern int play_music();
-extern int FUN_004f5890();
+extern int window_is_open();
 
 void FUN_004810e0(void)
 {
     DAT_0061b258 = 1;
-    if (FUN_004f5890(1) == 0) {
+    if (window_is_open(1) == 0) {
         switch (DAT_00718784) {
         case 0:
             play_music(0x27, 0);

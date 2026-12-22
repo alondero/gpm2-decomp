@@ -4,15 +4,15 @@
 extern int DAT_006b4700;
 extern int memory_dc;
 extern int DAT_00715054;
-int FUN_00403510();
+int save_file();
 int stop_page_timer();
 int FUN_00407980();
 int FUN_00408210();
-int FUN_004488d0();
+int stop_time_limit();
 int FUN_0044dee0();
 int FUN_0044e090();
 int FUN_004a3cf0();
-int FUN_004a3d20();
+int free_race_cars();
 int FUN_004b38b0();
 int FUN_004f4ae0();
 int FUN_00504d70();
@@ -22,12 +22,12 @@ void FUN_00401490(void)
     FUN_004b38b0();
     stop_page_timer();
     FUN_00407980();
-    FUN_004488d0();
+    stop_time_limit();
     FUN_004f4ae0();
     FUN_00504d70();
-    FUN_00403510("scr_cfg.scg", &DAT_006b4700, 0x76);
+    save_file("scr_cfg.scg", &DAT_006b4700, 0x76);
     FUN_004a3cf0();
-    FUN_004a3d20();
+    free_race_cars();
     if (memory_dc != 0) {
         FUN_0044e090(memory_dc);
     }

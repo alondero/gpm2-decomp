@@ -8,7 +8,7 @@
 #include "team.h"
 
 extern int network_players;
-extern unsigned char DAT_00589f00;
+extern unsigned char link_players;
 extern unsigned char DAT_00589f21;
 extern unsigned int DAT_0069c8c0;
 extern unsigned char team_names;
@@ -30,7 +30,7 @@ void FUN_0044cea0(void)
     for (jj = 1; (&network_players)[0] > jj; jj = jj + 1) {
         LoadStringA(app_instance, 0x3e95, &text_buffer, 0xff);
         gg = &text_buffer;
-        sprintf(pp, s__s__s__s_00717518, &DAT_00589f00 + jj * 0x22 + 4, gg,
+        sprintf(pp, s__s__s__s_00717518, &link_players + jj * 0x22 + 4, gg,
             &team_names +
             (unsigned int)teams[(unsigned int)(unsigned char)(&DAT_00589f21)[jj * 0x22]].name * 0x14
             );

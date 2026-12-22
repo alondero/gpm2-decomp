@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ef440.
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_1;
 extern unsigned short game_options;
 extern char DAT_006be750;
@@ -14,26 +14,26 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int show_page(unsigned int param_1);
 int disable_control(int param_1);
 int add_icon_bar(void);
-int FUN_004e06a0(int param_1);
-int FUN_004ef570(void);
-int FUN_004efa60(void);
+int show_advice_panel(int param_1);
+int draw_spares_contract_page(void);
+int spares_contract_page_action(void);
 
-void FUN_004ef440(void)
+void show_spares_contract_page(void)
 {
     int local_8;
 
     page_choice_1 = (int)player_team;
-    if (DAT_00645d02 == 10) {
-        open_page(FUN_004ef570, FUN_004efa60, no_key_action);
+    if (page_context == 10) {
+        open_page(draw_spares_contract_page, spares_contract_page_action, no_key_action);
     }
     else {
-        open_page(FUN_004ef570, FUN_004efa60, ignore_key);
+        open_page(draw_spares_contract_page, spares_contract_page_action, ignore_key);
     }
     add_control(0, &DAT_0071b298, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (local_8 = 0; local_8 < 5; local_8 = local_8 + 1) {
         add_control(local_8, &DAT_006be750 + local_8 * 0x24, 0x1c, local_8 * 0x26 + 0x58, 5, 0, 0, 0, 0);
     }
-    if (DAT_00645d02 == 10) {
+    if (page_context == 10) {
         disable_control(0);
     }
     else {
@@ -41,6 +41,6 @@ void FUN_004ef440(void)
     }
     show_page(0);
     if ((game_options & 8) != 0) {
-        FUN_004e06a0(0x1a);
+        show_advice_panel(0x1a);
     }
 }

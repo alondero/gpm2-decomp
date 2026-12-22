@@ -9,17 +9,17 @@ extern char DAT_0071625a;
 extern int show_panel();
 extern int close_panel();
 extern int show_main_page();
-extern int FUN_00448530();
-extern int FUN_00450160();
+extern int start_time_limit();
+extern int shade_control();
 extern int enable_control();
 extern int atoi();
 
-void FUN_00448320(void)
+void time_control_panel_action(void)
 {
     switch (panel_control) {
     case 0:
         close_panel(4);
-        FUN_00448530();
+        start_time_limit();
         show_main_page();
         return;
     case 1:
@@ -36,7 +36,7 @@ void FUN_00448320(void)
     case 2:
         DAT_00716259 = 0;
         DAT_00716258 = 0;
-        FUN_00450160(3, 0);
+        shade_control(3, 0);
         show_panel(0);
         return;
     case 3:
@@ -59,7 +59,7 @@ void FUN_00448320(void)
         return;
     case 5:
         DAT_0071625a = 0;
-        FUN_00450160(6, 0);
+        shade_control(6, 0);
         show_panel(0);
         return;
     case 6:

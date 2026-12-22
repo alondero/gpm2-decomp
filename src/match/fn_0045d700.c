@@ -12,7 +12,7 @@ int draw_page_background(char param_1);
 int FUN_00457ed0(int param_1, int param_2);
 int FUN_0045e230(char param_1);
 
-void FUN_0045d700(void)
+void draw_wind_tunnel_page(void)
 {
     struct {
         unsigned char *third;

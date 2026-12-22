@@ -4,7 +4,7 @@
 extern int active_control;
 void FUN_00444fd0();
 
-void FUN_00444db0()
+void main_picture_page_action()
 {
     switch (active_control) {
     case 1:

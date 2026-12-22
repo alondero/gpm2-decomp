@@ -10,7 +10,7 @@
 
 extern unsigned int DAT_005b03e4;
 extern unsigned char DAT_00715008;
-int FUN_004edd10(int param_1);
+int stop_movie(int param_1);
 unsigned int FUN_004ee790(LPCSTR param_1);
 unsigned int FUN_004ee7d0(LPVOID param_1, int param_2);
 int strcat();
@@ -46,7 +46,7 @@ int FUN_004edbb0(int param_1, char *param_2)
                 local_8 = -2;
             }
         }
-        FUN_004edd10(1);
+        stop_movie(1);
     }
     return local_8;
 }

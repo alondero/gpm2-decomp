@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046e0b0.
 
+#include "part.h"
 #include "team.h"
 
 extern char DAT_0069f16c[];
-extern char DAT_006b2250[];
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
@@ -48,13 +48,13 @@ void FUN_0046e0b0(int param_1, int param_2, int param_3, int param_4)
             _f.local_11c = 0x7fffffff;
             _f.local_50 = newest_part(param_1, _f.local_130);
             for (_f.local_120 = 0; _f.local_120 <= _f.local_50; _f.local_120++) {
-                if (*(int *)(DAT_006b2250 + ((_f.local_130 << 4) + _f.local_120) * 6) <= _f.local_11c) {
+                if (parts[(_f.local_130 << 4) + _f.local_120].cost <= _f.local_11c) {
                     _f.local_124 = ((unsigned char (*)[16])(DAT_0069f16c + param_1 * 0xe78 + _f.local_120))[_f.local_130][0];
-                    _f.local_11c = *(int *)(DAT_006b2250 + ((_f.local_130 << 4) + _f.local_124) * 6);
+                    _f.local_11c = parts[(_f.local_130 << 4) + _f.local_124].cost;
                     *(int *)(_f.local_4c + _f.local_130 * 4) = _f.local_124;
                 }
             }
-            _f.local_12c += *(int *)(DAT_006b2250 + (*(int *)(_f.local_4c + _f.local_130 * 4) + (_f.local_130 << 4)) * 6);
+            _f.local_12c += parts[*(int *)(_f.local_4c + _f.local_130 * 4) + (_f.local_130 << 4)].cost;
             _f.local_128 += 0xa;
         }
     }

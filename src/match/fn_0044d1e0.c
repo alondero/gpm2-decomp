@@ -7,7 +7,7 @@ extern char network_player;
 extern int DAT_0069c8b4;
 extern int main_window;
 extern int FUN_00402ac0();
-extern int FUN_0043b8a0();
+extern int show_career_options_page();
 extern int FUN_0044d030();
 extern int centre_window();
 extern int FUN_00538260();
@@ -71,7 +71,7 @@ int __stdcall FUN_0044d1e0(int param_1, int param_2, int param_3, int param_4)
             EndDialog(param_1, 0);
             FUN_00538940();
             FUN_00538730();
-            FUN_0043b8a0();
+            show_career_options_page();
             break;
         }
     case 0x10:

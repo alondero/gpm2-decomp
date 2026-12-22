@@ -14,7 +14,7 @@ extern char DAT_00716880;
 extern unsigned char *country_names;
 extern unsigned char *PTR_s_xxxxx_00715fc0;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
+int draw_shadowed_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
 
 void FUN_00448940(int param_1, int param_2)
 {
@@ -40,15 +40,15 @@ void FUN_00448940(int param_1, int param_2)
         f.local_8 = panel_controls[param_1].value;
     }
     f.iVar1 = f.local_18;
-    FUN_004097f0(0x16, f.local_18, f.local_1c, 0x20, 0x20, &DAT_006dfb10);
+    draw_shadowed_picture(0x16, f.local_18, f.local_1c, 0x20, 0x20, &DAT_006dfb10);
     f.local_18 += 0x20;
-    FUN_004097f0(0xc, f.local_18, f.local_1c, 0x20, 0x20, &DAT_006dfb10);
+    draw_shadowed_picture(0xc, f.local_18, f.local_1c, 0x20, 0x20, &DAT_006dfb10);
     for (f.local_20 = 0; f.local_20 < f.local_10; f.local_20 = f.local_20 + 1) {
         f.local_18 += 0x20;
-        FUN_004097f0(0xd, f.local_18, f.local_1c, 0x20, 0x20, &DAT_006dfb10);
+        draw_shadowed_picture(0xd, f.local_18, f.local_1c, 0x20, 0x20, &DAT_006dfb10);
     }
     f.local_18 += 0x20;
-    FUN_004097f0(0xe, f.local_18, f.local_1c, 0x20, 0x20, &DAT_006dfb10);
+    draw_shadowed_picture(0xe, f.local_18, f.local_1c, 0x20, 0x20, &DAT_006dfb10);
     text_colour = 0xb;
     f.string_id = *(int *)(&DAT_00716880 + f.local_8 * 4) + param_2;
     if (f.local_8 == 0xf) {

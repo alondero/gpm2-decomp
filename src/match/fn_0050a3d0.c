@@ -7,7 +7,7 @@ extern unsigned char DAT_0053ecd0[];
 int sprintf();
 int memmove();
 void FUN_00535a00();
-void FUN_00509a90();
+void log_network_text();
 int FUN_00535870();
 
 void FUN_0050a3d0(void)
@@ -32,7 +32,7 @@ void FUN_0050a3d0(void)
     goto done;
 continuation:
     sprintf(f.before, "$s B4 cull=%d", DAT_0057b294);
-    FUN_00509a90(f.before);
+    log_network_text(f.before);
     f.remaining = DAT_0057b294 * 0x7f;
     f.record = (int)DAT_0053ecd0;
     for (f.ii = 0; f.ii < DAT_0057b294; f.ii++) {
@@ -58,7 +58,7 @@ continuation:
         f.remaining -= 0x7f;
     }
     sprintf(f.after, "$s after cull=%d", DAT_0057b294);
-    FUN_00509a90(f.after);
+    log_network_text(f.after);
 done:
     ;
 }

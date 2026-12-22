@@ -10,7 +10,7 @@
 extern unsigned int memory_dc;
 extern unsigned int palette;
 extern int current_window;
-UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
 void FUN_004f8570(void)
@@ -23,7 +23,7 @@ void FUN_004f8570(void)
         hWnd = *(HWND *)((int)&windows[current_window].handle);
         GetClientRect(hWnd, &local_18);
         local_8 = GetDC(hWnd);
-        FUN_00408740(local_8, palette, 0);
+        use_palette(local_8, palette, 0);
         WinGBitBlt(local_8, local_18.left, local_18.top, local_18.right, local_18.bottom, memory_dc,
             local_18.left, local_18.top);
         ReleaseDC(hWnd, local_8);

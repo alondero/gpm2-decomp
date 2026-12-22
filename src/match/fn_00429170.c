@@ -13,15 +13,15 @@ extern int DAT_006b7578;
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
-extern int DAT_006e8b04;
-extern char DAT_006e9328;
+extern int page_subject;
+extern char staff_kind;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int close_panel();
 extern int driver_name();
-extern int FUN_00413200();
-extern int FUN_00425900();
+extern int load_team_drivers_page();
+extern int show_illegal_car_letter_page();
 extern int FUN_00429720();
 extern int FUN_004297a0();
 extern int FUN_00429910();
@@ -60,12 +60,12 @@ void FUN_00429170(void)
             _f.local_174 = (int)title_buffer;
             show_message(main_window, (int)_f.local_164, _f.local_174, 0);
             close_panel(4);
-            FUN_00413200();
+            load_team_drivers_page();
             return;
         }
         if ((unsigned int)teams[player_team].cash > DAT_006b7414) {
             close_panel(4);
-            switch (DAT_006e9328) {
+            switch (staff_kind) {
             case 4:
                 book_payment(player_team, 0xb, DAT_006b7414);
                 break;
@@ -79,16 +79,16 @@ void FUN_00429170(void)
                 book_payment(player_team, 0xa, DAT_006b7414);
                 break;
             case 8:
-                if (DAT_006e8b04 != 0xe && drivers[page_choice_1].contract_races_left >= 8) {
+                if (page_subject != 0xe && drivers[page_choice_1].contract_races_left >= 8) {
                     DAT_006b7420 = 8;
                     DAT_006b7578 = page_choice_1;
-                    FUN_00425900(0x48);
+                    show_illegal_car_letter_page(0x48);
                     return;
                 }
                 book_payment(player_team, 0xe, DAT_006b7414);
                 break;
             }
-            (teams[player_team].field_772)++;
+            (teams[player_team].dismissals)++;
             FUN_00429910();
         }
         else {
@@ -102,7 +102,7 @@ void FUN_00429170(void)
     }
     else {
         if (panel_control == 1) {
-            if (DAT_006e8b04 != 0xe) {
+            if (page_subject != 0xe) {
                 if (FUN_00429720(DAT_006b7424) == 0) {
                     close_panel(0);
                     return;
@@ -132,10 +132,10 @@ void FUN_00429170(void)
                 else {
                     close_panel(4);
                     if (drivers[DAT_006b7568].contract_races_left > drivers[DAT_006b7424].contract_races_left) {
-                        FUN_00425900(0x4a);
+                        show_illegal_car_letter_page(0x4a);
                     }
                     else {
-                        FUN_00425900(0x49);
+                        show_illegal_car_letter_page(0x49);
                     }
                     return;
                 }
@@ -147,6 +147,6 @@ void FUN_00429170(void)
         }
     }
     if (panel_control != 2) {
-        FUN_00413200();
+        load_team_drivers_page();
     }
 }

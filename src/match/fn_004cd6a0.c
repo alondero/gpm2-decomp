@@ -33,7 +33,7 @@ void FUN_004cd6a0(unsigned int param_1, int param_2, int param_3, int param_4)
         designers[param_4].ability = puVar2[0x11];
         strcpy(&designer_names + (char)designers[param_4].id * 0x14, (char *)(puVar2 + 0x12));
         designers[param_4].team = (unsigned char)param_1;
-        designers[param_4].field_3a = 0;
+        designers[param_4].seasons_without_team = 0;
         if (puVar2[6] == 1) {
             *puVar2 = 0x21;
         }
@@ -50,7 +50,7 @@ void FUN_004cd6a0(unsigned int param_1, int param_2, int param_3, int param_4)
         engineers[param_4].ability = puVar2[0x11];
         strcpy(&engineer_names + (char)engineers[param_4].id * 0x14, (char *)(puVar2 + 0x12));
         engineers[param_4].team = (unsigned char)param_1;
-        engineers[param_4].field_3a = 0;
+        engineers[param_4].seasons_without_team = 0;
         if (puVar2[6] == 1) {
             *puVar2 = 0x21;
         }
@@ -67,7 +67,7 @@ void FUN_004cd6a0(unsigned int param_1, int param_2, int param_3, int param_4)
         mechanics[param_4].ability = puVar2[0x11];
         strcpy(&mechanic_names + (char)mechanics[param_4].id * 0x14, (char *)(puVar2 + 0x12));
         mechanics[param_4].team = (unsigned char)param_1;
-        mechanics[param_4].field_3a = 0;
+        mechanics[param_4].seasons_without_team = 0;
         if (puVar2[6] == 1) {
             *puVar2 = 0x21;
         }
@@ -85,7 +85,7 @@ void FUN_004cd6a0(unsigned int param_1, int param_2, int param_3, int param_4)
         commercial_managers[param_4].ability = puVar2[0x11];
         strcpy(&commercial_manager_names + (char)commercial_managers[param_4].id * 0x14, (char *)(puVar2 + 0x12));
         commercial_managers[param_4].team = (unsigned char)param_1;
-        commercial_managers[param_4].field_3c = 0;
+        commercial_managers[param_4].seasons_without_team = 0;
         if (puVar2[6] == 1) {
             *puVar2 = 0x21;
         }

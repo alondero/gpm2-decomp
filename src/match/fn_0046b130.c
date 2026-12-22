@@ -9,7 +9,7 @@ extern int DAT_0057b294;
 extern int network_player;
 extern int network_mode;
 extern int DAT_00589fdc;
-extern short DAT_00645d02;
+extern short page_context;
 extern int DAT_0066d1a4;
 extern int DAT_00680f60;
 extern int DAT_0068118c;
@@ -22,7 +22,7 @@ extern char DAT_00692f9c[];
 extern int page_event;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern int mouse_x;
 extern int mouse_y;
 extern char text_buffer[];
@@ -51,7 +51,7 @@ extern int advance_game();
 extern int show_main_page();
 extern int FUN_0040b590();
 extern int find_driver();
-extern int FUN_00448b50();
+extern int show_drop_down_panel();
 extern int show_message();
 extern int show_page_busy();
 extern int draw_control();
@@ -67,10 +67,10 @@ extern int FUN_00457b20();
 extern int FUN_00457ed0();
 extern int FUN_00459df0();
 extern int FUN_0045a1d0();
-extern int FUN_0045d3f0();
-extern int FUN_0045f220();
-extern int FUN_00464f30();
-extern int FUN_00465780();
+extern int show_wind_tunnel_page();
+extern int show_copy_plans_panel();
+extern int show_staff_time_panel();
+extern int show_car_report_page();
 extern int FUN_00467da0();
 extern int FUN_0046aad0();
 extern int FUN_0046af70();
@@ -82,8 +82,8 @@ extern int FUN_0046edc0();
 extern int FUN_0046f080();
 extern int FUN_0046f100();
 extern int FUN_0046f160();
-extern int FUN_00477b50();
-extern int FUN_004ac150();
+extern int show_research_menu_page();
+extern int save_or_load();
 extern int FUN_004c1760();
 extern int FUN_004c17b0();
 extern int FUN_004f9f00();
@@ -95,7 +95,7 @@ extern double atan2();
 extern int atoi();
 extern int sprintf();
 
-void FUN_0046b130(void)
+void car_setup_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -160,23 +160,23 @@ void FUN_0046b130(void)
     case -1:
         break;
     case 0:
-        if (DAT_00645d02 != 5 && DAT_00645d02 != 7) {
+        if (page_context != 5 && page_context != 7) {
             advance_game(0);
         }
         return;
     case 1:
-        if (DAT_00645d02 == 0) {
+        if (page_context == 0) {
             show_main_page();
         }
         else {
-            if (DAT_00645d02 == 5) {
+            if (page_context == 5) {
                 if (network_mode != 0 && network_player != 0) {
                     DAT_0057b294 = 0;
                 }
                 FUN_005135d0(player_team, page_choice_2, 0);
             }
             else {
-                if (DAT_00645d02 == 7) {
+                if (page_context == 7) {
                     if (DAT_00589fdc != 0) {
                         FUN_004f9f00();
                     }
@@ -185,22 +185,22 @@ void FUN_0046b130(void)
                     }
                 }
                 else {
-                    if (DAT_00645d02 == 6) {
-                        FUN_00477b50();
+                    if (page_context == 6) {
+                        show_research_menu_page();
                     }
                 }
             }
         }
         return;
     case 2:
-        FUN_004ac150(0x100, (int)DAT_00717c78);
+        save_or_load(0x100, (int)DAT_00717c78);
         return;
     case 3:
-        if (DAT_00645d02 == 6) {
-            FUN_0045f220();
+        if (page_context == 6) {
+            show_copy_plans_panel();
         }
         else {
-            if (FUN_004ac150(0x200, (int)DAT_00717c7c) == 0) {
+            if (save_or_load(0x200, (int)DAT_00717c7c) == 0) {
                 FUN_0046aad0();
                 show_page_busy(0);
                 if (network_mode != 0) {
@@ -216,7 +216,7 @@ void FUN_0046b130(void)
         }
         return;
     case 5:
-        FUN_0045f220();
+        show_copy_plans_panel();
         return;
     case 6:
         DAT_0066d1a4 = 1;
@@ -226,11 +226,11 @@ void FUN_0046b130(void)
         return;
     case 7:
         DAT_006909d8 = 1;
-        FUN_0045d3f0();
+        show_wind_tunnel_page();
         return;
     case 8:
         if (find_driver(player_team, page_choice_2) != 0) {
-            FUN_00465780(4);
+            show_car_report_page(4);
         }
         else {
             LoadStringA(app_instance, 0x3b6b, (int)title_buffer, 0xff);
@@ -244,7 +244,7 @@ void FUN_0046b130(void)
         icon_bar_action();
         break;
     }
-    if (DAT_00645d02 == 6) {
+    if (page_context == 6) {
         FUN_00450770();
         LoadStringA(app_instance, 0x1a05, (int)title_buffer, 0xff);
         _f.local_34 = (int)title_buffer;
@@ -253,7 +253,7 @@ void FUN_0046b130(void)
         show_message(main_window, _f.local_38, _f.local_34, 0);
     }
     else {
-        DAT_006b3d28 = 1;
+        unsaved_changes = 1;
         FUN_0046ec70(player_team, page_choice_2);
         switch (_f.local_c) {
         case 1:
@@ -678,7 +678,7 @@ void FUN_0046b130(void)
             }
             return;
         case 0x3c:
-            FUN_00464f30(2);
+            show_staff_time_panel(2);
             return;
         case 0x46:
         case 0x47:
@@ -693,7 +693,7 @@ void FUN_0046b130(void)
                 else {
                     _f.local_a8 = *(int *)(DAT_00692f9c + (active_control << 6));
                 }
-                FUN_00448b50(active_control, _f.local_a8 - 0x36, (int)DAT_0046d3d0);
+                show_drop_down_panel(active_control, _f.local_a8 - 0x36, (int)DAT_0046d3d0);
                 *(int *)(DAT_00692f7c + (active_control << 6)) = _f.local_18;
             }
             else {

@@ -6,12 +6,12 @@ extern unsigned int page_choice_3;
 extern unsigned int active_control;
 int advance_game(char param_1);
 int show_main_page(void);
-int FUN_004158a0(void);
+int show_driver_new_role_panel(void);
 int icon_bar_action(void);
-int FUN_00469e30(void);
+int show_swap_car_panel(void);
 int FUN_004d0100(void);
 
-void FUN_00469d60(void)
+void seat_and_car_page_action(void)
 {
     switch(active_control) {
     case 0:
@@ -28,14 +28,14 @@ void FUN_00469d60(void)
     case 5:
         page_choice_2 = active_control - 3;
         page_choice_3 = page_choice_2;
-        FUN_004158a0();
+        show_driver_new_role_panel();
         break;
     case 6:
     case 7:
     case 8:
         page_choice_2 = active_control - 6;
         page_choice_3 = page_choice_2;
-        FUN_00469e30();
+        show_swap_car_panel();
         break;
     default:
         icon_bar_action();

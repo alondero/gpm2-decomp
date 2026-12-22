@@ -5,7 +5,7 @@
 
 extern int network_mode;
 extern unsigned char DAT_006b756c;
-extern int DAT_006e8b04;
+extern int page_subject;
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
@@ -15,7 +15,7 @@ int FUN_00416b90(int param_1, int param_2);
 int FUN_00416e20(void);
 int show_page(unsigned int param_1);
 
-void FUN_00416ce0(void)
+void pick_driver_to_view_panel_action(void)
 {
     unsigned int local_8;
 
@@ -28,7 +28,7 @@ void FUN_00416ce0(void)
         break;
     case 1:
         close_panel(0);
-        DAT_006e8b04 = (unsigned int)DAT_006b756c;
+        page_subject = (unsigned int)DAT_006b756c;
         if (network_mode != 0) {
             show_page(0);
         }
@@ -40,15 +40,15 @@ void FUN_00416ce0(void)
         else {
             local_8 = page_controls[active_control].value;
         }
-        if (DAT_006e8b04 != local_8) {
-            FUN_00416b90(DAT_006e8b04, 0);
+        if (page_subject != local_8) {
+            FUN_00416b90(page_subject, 0);
             if (ui_mode == '\n') {
-                DAT_006e8b04 = panel_controls[panel_control].value;
+                page_subject = panel_controls[panel_control].value;
             }
             else {
-                DAT_006e8b04 = page_controls[active_control].value;
+                page_subject = page_controls[active_control].value;
             }
-            FUN_00416b90(DAT_006e8b04, 1);
+            FUN_00416b90(page_subject, 1);
         }
         break;
     }

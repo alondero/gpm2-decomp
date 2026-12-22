@@ -11,12 +11,12 @@
 extern short DAT_00647458;
 extern int *DAT_00661138;
 extern int DAT_0066d1b0;
-extern char DAT_00678a00;
+extern char track_path;
 extern char DAT_006be700;
 extern short track_number;
 extern char s_tracks_track_d_trk_00718904[];
 extern char s_tracks_track_d_ttd_00718918[];
-unsigned int FUN_00403510(LPCSTR param_1, LPCCH param_2, UINT param_3);
+unsigned int save_file(LPCSTR param_1, LPCCH param_2, UINT param_3);
 int FUN_00412f40(long param_1, int param_2, int param_3);
 int FUN_004130c0(void);
 int FUN_0048aa60(unsigned int param_1, unsigned int param_2);
@@ -34,7 +34,7 @@ void FUN_0048a950(void)
     f.local_8 = 0xd3;
     f.local_c = 0x36;
     sprintf(f.local_2c, s_tracks_track_d_trk_00718904, (int)track_number);
-    DAT_0066d1b0 = &DAT_00678a00;
+    DAT_0066d1b0 = &track_path;
     DAT_00661138 = DAT_0066d1b0;
     DAT_0066d1b0 = DAT_0066d1b0 + 4;
     DAT_00647458 = 0;
@@ -45,5 +45,5 @@ void FUN_0048a950(void)
     sprintf(f.local_2c, s_tracks_track_d_ttd_00718918, (int)track_number);
     strcpy(&DAT_006be700, f.local_2c);
     FUN_004130c0(0);
-    FUN_00403510(&DAT_006be700, (LPCCH)DAT_00661138, (((int)DAT_0066d1b0 - (int)DAT_00661138) >> 1) << 1);
+    save_file(&DAT_006be700, (LPCCH)DAT_00661138, (((int)DAT_0066d1b0 - (int)DAT_00661138) >> 1) << 1);
 }

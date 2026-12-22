@@ -155,7 +155,7 @@ int FUN_004ae600(int param_1)
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(&drivers[_f.local_c].field_2c), 4) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].asking_price), 4) == -1) {
             return 0;
         }
         _f.local_8 += 4;

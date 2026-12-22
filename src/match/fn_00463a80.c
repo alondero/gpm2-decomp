@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00463a80.
 
+#include "part.h"
 #include "control.h"
 #include "team.h"
 
-extern char DAT_00459110[];
+extern char draw_driver_aids_page[];
 extern char DAT_00464030[];
 extern char DAT_00475710[];
 extern unsigned char DAT_006909da;
@@ -13,7 +14,6 @@ extern int page_draw;
 extern int page_choice_1;
 extern int page_choice_3;
 extern char team_names[];
-extern char DAT_006b2250[];
 extern int DAT_006b7414;
 extern int panel_handler;
 extern char text_buffer[];
@@ -26,7 +26,7 @@ extern char ui_mode;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-extern char DAT_00715f80[];
+extern char part_count[];
 extern int active_control;
 extern char DAT_00717ad8[];
 extern int draw_text();
@@ -43,12 +43,12 @@ extern int FUN_00476d50();
 extern int prefixed_money_text();
 extern int send_mail();
 extern int FUN_004e5950();
-extern int FUN_004e80b0();
+extern int show_news_flash_page();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-void FUN_00463a80(void)
+void acquire_part_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -80,13 +80,13 @@ void FUN_00463a80(void)
         }
         if (FUN_00464470(player_team, page_choice_1, page_choice_3) == 1) {
             show_panel(4);
-            if (page_draw == (int)DAT_00459110) {
+            if (page_draw == (int)draw_driver_aids_page) {
                 _f.local_d0 = FUN_00476d50(page_choice_1, page_choice_3 - 0x13);
             }
             else {
-                _f.local_d0 = *(int *)(DAT_006b2250 + (*(unsigned char *)(DAT_00715f80 + page_choice_3) + (page_choice_3 << 4) - 1) * 6) >> 3;
+                _f.local_d0 = parts[(*(unsigned char *)(part_count + page_choice_3) + (page_choice_3 << 4)) - 1].cost >> 3;
                 if (page_choice_3 == 0xf) {
-                    _f.local_d0 = *(int *)(DAT_006b2250 + (*(unsigned char *)(DAT_00715f80 + page_choice_3) + (page_choice_3 << 4) - 2) * 6) >> 3;
+                    _f.local_d0 = parts[(*(unsigned char *)(part_count + page_choice_3) + (page_choice_3 << 4)) - 2].cost >> 3;
                 }
             }
             DAT_006b7414 = _f.local_d0;
@@ -111,7 +111,7 @@ void FUN_00463a80(void)
                 _f.local_4 = teams[player_team].offences * 0x61a8 + 0x186a0;
                 FUN_004e5950(0x27, player_team, (unsigned int)_f.local_4 / 0x3e8);
                 book_payment(player_team, 0x18, -_f.local_4);
-                FUN_004e80b0(0x20, _f.local_4, (int)DAT_00475710);
+                show_news_flash_page(0x20, _f.local_4, (int)DAT_00475710);
             }
             else {
                 LoadStringA(app_instance, 0x1f39, (int)text_buffer, 0xff);

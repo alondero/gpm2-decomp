@@ -12,8 +12,8 @@ extern char DAT_005c948b;
 extern int DAT_00680404;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char DAT_0069ced4[];
-extern unsigned short DAT_0069cefc;
+extern char newest_legal_part[];
+extern unsigned short banned_driver_aids;
 extern char DAT_006b2e34[];
 extern char DAT_006b2e42[];
 extern char DAT_006b2e46[];
@@ -27,7 +27,7 @@ extern char DAT_0071aa7c[];
 extern char DAT_0071aa80[];
 extern char DAT_0071aa84[];
 extern char DAT_0071aa88[];
-extern char DAT_0071d330[];
+extern char component_names[];
 extern char DAT_0071e380[];
 extern char DAT_0071e6f8[];
 extern int part_name();
@@ -300,7 +300,7 @@ void FUN_004e1190(int param_1)
         if (_f.local_139c < 0x14) {
             LoadStringA(app_instance, 0x23bc, (int)text_buffer, 0xff);
             _f.local_190c = (int)text_buffer;
-            sprintf((int)&_f.local_14cc, _f.local_190c, *(int *)(DAT_0071d330 + _f.local_1738 * 4));
+            sprintf((int)&_f.local_14cc, _f.local_190c, *(int *)(component_names + _f.local_1738 * 4));
             strcat((int)DAT_005c8100, (int)&_f.local_14cc);
             DAT_005c948b = 1;
         }
@@ -308,11 +308,11 @@ void FUN_004e1190(int param_1)
             if (_f.local_1604 > 5 && _f.local_1604 < 0xc) {
                 for (_f.local_18bc = _f.local_1398; _f.local_18bc < _f.local_4; _f.local_18bc++) {
                     part_name(player_team, DAT_00680404, _f.local_18bc, 0, (int)&_f.local_1600);
-                    for (_f.local_18b8 = *(char *)(DAT_0069ced4 + _f.local_18bc) - 1; _f.local_18b8 >= 0; _f.local_18b8--) {
+                    for (_f.local_18b8 = *(char *)(newest_legal_part + _f.local_18bc) - 1; _f.local_18b8 >= 0; _f.local_18b8--) {
                         _f.local_1740 = ((unsigned char (*)[16])(&teams[player_team].part_owned[0][_f.local_18b8]))[_f.local_18bc][0];
-                        if (_f.local_1740 != 0x10 && (_f.local_1740 + 0) > _f.local_1600 && *(char *)(DAT_0069ced4 + _f.local_18bc) >= _f.local_1740) {
+                        if (_f.local_1740 != 0x10 && (_f.local_1740 + 0) > _f.local_1600 && *(char *)(newest_legal_part + _f.local_18bc) >= _f.local_1740) {
                             _f.local_15fc = part_name(player_team, DAT_00680404, _f.local_18bc, _f.local_1740, (int)&_f.local_1600);
-                            _f.local_8 = *(int *)(DAT_0071d330 + _f.local_18bc * 4);
+                            _f.local_8 = *(int *)(component_names + _f.local_18bc * 4);
                             _f.local_18b8 = 0;
                         }
                     }
@@ -394,7 +394,7 @@ void FUN_004e1190(int param_1)
         _f.local_1730 = 0;
         _f.local_1604 = 0;
         for (_f.local_18bc = 0; _f.local_18bc < 9; _f.local_18bc++) {
-            if ((1 << _f.local_18bc & ((&DAT_0069cefc)[0] + 0)) != 0) {
+            if ((1 << _f.local_18bc & ((&banned_driver_aids)[0] + 0)) != 0) {
                 _f.local_1604++;
                 strcat((int)&_f.local_14cc, *(int *)(DAT_0071e6f8 + _f.local_18bc * 4));
                 strcat((int)&_f.local_14cc, (int)DAT_0071aa7c);

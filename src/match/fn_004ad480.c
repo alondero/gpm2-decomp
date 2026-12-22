@@ -9,7 +9,7 @@ extern int DAT_0053e1c4;
 extern int DAT_0053e1cc;
 int __stdcall FUN_00539b40();
 
-int FUN_004ad480(int param_1, int param_2, int param_3)
+int ask_save_name(int param_1, int param_2, int param_3)
 {
     DAT_0053e194 = param_1;
     if ((DAT_0053e1ac == 0) || (*(char *)DAT_0053e1ac == 0)) {

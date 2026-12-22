@@ -26,7 +26,7 @@ struct Fun00538390Object {
 };
 
 extern struct Fun00538390Guid *DAT_00548778;
-extern struct Fun00538390Object *DAT_0071eaa4;
+extern struct Fun00538390Object *network_game;
 int memset();
 
 int FUN_00538390(struct Fun00538390Guid *first)
@@ -45,8 +45,8 @@ int FUN_00538390(struct Fun00538390Guid *first)
     if (DAT_00548778 != 0) {
         s.query.second = *DAT_00548778;
     }
-    if (DAT_0071eaa4 != 0) {
-        s.result = DAT_0071eaa4->vtbl->method(DAT_0071eaa4, &s.query, 1);
+    if (network_game != 0) {
+        s.result = network_game->vtbl->method(network_game, &s.query, 1);
     }
     return s.result;
 }

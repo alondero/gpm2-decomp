@@ -7,7 +7,7 @@ extern unsigned int DAT_00638ba8;
 extern int DAT_0066e53c;
 int free();
 
-void FUN_004a3d20(void)
+void free_race_cars(void)
 {
     if ((&DAT_0066e53c)[0] != (void *)0x0) {
         free(DAT_0066e53c);

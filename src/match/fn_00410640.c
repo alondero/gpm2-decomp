@@ -19,7 +19,7 @@ char * FUN_0040f7c0();
 int FUN_004108b0();
 int sprintf();
 
-void FUN_00410640(void)
+void draw_best_team_vote_page(void)
 {
 #pragma pack(push, 1)
     struct {

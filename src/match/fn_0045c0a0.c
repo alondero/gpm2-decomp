@@ -9,12 +9,12 @@
 
 extern int unused_0;
 extern char DAT_006907e0[];
-extern short DAT_0069cefa;
+extern short minimum_weight;
 extern char DAT_0069def2[];
 extern char DAT_0069df02[];
 extern char DAT_0069df06[];
 extern unsigned char season_number;
-extern char DAT_00715f80[];
+extern char part_count[];
 extern unsigned char DAT_00715f83;
 extern unsigned char DAT_00715f84;
 extern unsigned char DAT_00715f85;
@@ -79,7 +79,7 @@ void FUN_0045c0a0(int param_1)
             for (local_d8 = 0; local_d8 < 0x13; local_d8++) {
                 local_b8_h = fitted_part(local_dc_j, local_e4_m, local_d8, 0, 2);
                 if (((unsigned char (*)[16])(&teams[local_dc_j].part_owned[0][local_b8_h]))[local_d8][0] != local_b8_h) {
-                    for (local_c8_h = 0; *(unsigned char *)(DAT_00715f80 + local_d8) > local_c8_h; local_c8_h++) {
+                    for (local_c8_h = 0; *(unsigned char *)(part_count + local_d8) > local_c8_h; local_c8_h++) {
                         if (((unsigned char (*)[16])(&teams[local_dc_j].part_owned[0][local_c8_h]))[local_d8][0] != local_c8_h) {
                             break;
                         }
@@ -106,7 +106,7 @@ void FUN_0045c0a0(int param_1)
             if (teams[local_dc_j].control == 1 && teams[local_dc_j].training_result[1] == 0) {
                 local_c0_h -= 0xfa;
             }
-            if ((DAT_0069cefa + 0x64 + 0) < *(short *)(local_d4_j + 0x74) && (local_c0_h -= (*(short *)(local_d4_j + 0x74) - (DAT_0069cefa + 0x64)) * 0xc) < 0) {
+            if ((minimum_weight + 0x64 + 0) < *(short *)(local_d4_j + 0x74) && (local_c0_h -= (*(short *)(local_d4_j + 0x74) - (minimum_weight + 0x64)) * 0xc) < 0) {
                 local_c0_h = 0x2328;
             }
             local_c0_h -= (DAT_00715f86 - *(unsigned char *)(local_d4_j + 6)) * 0x1e;
@@ -140,11 +140,11 @@ void FUN_0045c0a0(int param_1)
                         local_c0_h -= 0x3c;
                     }
                 }
-                if (teams[local_dc_j].field_afa < 0x12c) {
-                    local_c0_h -= (0x12c - teams[local_dc_j].field_afa) / 2;
+                if (teams[local_dc_j].chassis_test_laps < 0x12c) {
+                    local_c0_h -= (0x12c - teams[local_dc_j].chassis_test_laps) / 2;
                 }
-                if (teams[local_dc_j].field_afc < 0x64) {
-                    local_c0_h -= (0x64 - teams[local_dc_j].field_afc) * 3 / 2;
+                if (teams[local_dc_j].engine_test_laps < 0x64) {
+                    local_c0_h -= (0x64 - teams[local_dc_j].engine_test_laps) * 3 / 2;
                 }
             }
             local_4_l = *(short *)(DAT_0069df06 + (teams[local_dc_j].engine << 5));

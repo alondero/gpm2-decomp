@@ -30,36 +30,36 @@ void FUN_005235a0(void)
                 *(unsigned short *)(f.iVar2 + 0x7c);
             cars[f.local_28].field_5a4 =
                 *(unsigned short *)(f.iVar2 + 0x7c);
-            cars[f.local_28].field_53a =
+            cars[f.local_28].acceleration =
                 *(unsigned short *)(f.iVar2 + 0x80);
-            cars[f.local_28].field_535 = *(unsigned char *)(f.iVar2 + 0x2a) - 1;
-            f.local_34 = (unsigned int)cars[f.local_28].field_535;
+            cars[f.local_28].top_gear = *(unsigned char *)(f.iVar2 + 0x2a) - 1;
+            f.local_34 = (unsigned int)cars[f.local_28].top_gear;
             if (6 < f.local_34) {
                 f.local_34 = 4;
             }
-            cars[f.local_28].field_530 = 0;
-            cars[f.local_28].field_534 = 0;
-            cars[f.local_28].field_536 = 0;
+            cars[f.local_28].speed = 0;
+            cars[f.local_28].gear = 0;
+            cars[f.local_28].revs = 0;
             f.local_20[0] = 0;
             for (f.local_2c = 1; f.local_2c <= (int)f.local_34; f.local_2c = f.local_2c + 1) {
                 f.local_20[f.local_2c] = (int)*(short *)(f.iVar2 + f.local_2c * 2 + 0x1c);
             }
             f.sVar1 = *(short *)(f.iVar2 + 0x82) - 7000;
             for (f.local_2c = 1; f.local_2c <= (int)f.local_34; f.local_2c = f.local_2c + 1) {
-                cars[f.local_28].field_53c[f.local_2c].second =
+                cars[f.local_28].gear_speeds[f.local_2c].fastest =
                     (f.local_20[f.local_2c] * f.sVar1) / f.local_20[f.local_34] + 7000;
-                if (cars[f.local_28].field_53c[f.local_2c].second < 2000) {
-                    cars[f.local_28].field_53c[f.local_2c].first = 100;
+                if (cars[f.local_28].gear_speeds[f.local_2c].fastest < 2000) {
+                    cars[f.local_28].gear_speeds[f.local_2c].slowest = 100;
                 }
                 else {
-                    cars[f.local_28].field_53c[f.local_2c].first =
-                        cars[f.local_28].field_53c[f.local_2c].second - 2000;
+                    cars[f.local_28].gear_speeds[f.local_2c].slowest =
+                        cars[f.local_28].gear_speeds[f.local_2c].fastest - 2000;
                 }
             }
-            cars[f.local_28].field_53c[f.local_34].second =
+            cars[f.local_28].gear_speeds[f.local_34].fastest =
                 (int)*(short *)(f.iVar2 + 0x82);
-            cars[f.local_28].field_53c[0].second = 7000;
-            cars[f.local_28].field_53c[0].first = 0;
+            cars[f.local_28].gear_speeds[0].fastest = 7000;
+            cars[f.local_28].gear_speeds[0].slowest = 0;
         }
     }
 function_end:

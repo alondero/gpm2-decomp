@@ -53,7 +53,7 @@ int sprintf();
 int strcat();
 int strcpy();
 
-void FUN_004e3510(void)
+void draw_personnel_summary_page(void)
 {
     struct frame {
         char *slot18;

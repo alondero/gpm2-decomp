@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern char team_names[];
-extern short DAT_006b1fac;
+extern short qualifying_count;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -14,7 +14,7 @@ extern int draw_text();
 extern int driver_name();
 extern int draw_page_background();
 extern int show_area();
-extern int FUN_004aa220();
+extern int draw_failed_to_qualify_page();
 extern int FUN_004aae80();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -54,7 +54,7 @@ void FUN_00530fa0(int param_1)
     _f.local_8 = 0x9b;
     _f.local_c = 0xdc;
     _f.local_d8 = 0x122;
-    FUN_004aa220();
+    draw_failed_to_qualify_page();
     FUN_004aae80();
     show_area(0, 0, 0x280, 0x1cc);
     return;
@@ -82,7 +82,7 @@ void FUN_00530fa0(int param_1)
     draw_text(_f.local_10c, _f.local_d8, 0x78, 0);
     _f.local_e8 = 0;
     _f.local_e0 = *(unsigned char *)(_f.local_ec);
-    DAT_006b1fac = DAT_006b1fac - _f.local_e0;
+    qualifying_count = qualifying_count - _f.local_e0;
     _f.local_ec += 8;
     _f.local_ec += 8;
     for (_f.local_f4 = 0; _f.local_f4 < _f.local_e0; _f.local_f4++) {

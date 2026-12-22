@@ -1,32 +1,31 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004cfe70.
 
-extern unsigned char DAT_005ca094;
-extern unsigned char DAT_005ca180;
-extern unsigned char DAT_005ca184;
-extern unsigned char DAT_005ca188;
+#include "event.h"
+
+extern unsigned char event_index;
 extern short player_team;
 extern unsigned int panel_control;
 int close_panel(unsigned char param_1);
 int FUN_00419450(int param_1, int param_2, unsigned char param_3);
 int FUN_00426e40(unsigned int param_1, int param_2);
-int FUN_004c3df0(void);
-int FUN_004cf780(void);
+int next_event(void);
+int contract_expired_panel_action(void);
 
-void FUN_004cfe70(void)
+void vacancy_panel_action(void)
 {
     if (panel_control == 0) {
         close_panel(4);
-        if ((&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c] == 17) {
-            FUN_00419450((int)player_team, *(unsigned int *)(&DAT_005ca184 + (unsigned int)DAT_005ca094 * 0x2c),
-                *(unsigned int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c));
+        if (events[(unsigned int)event_index].kind == 17) {
+            FUN_00419450((int)player_team, events[(unsigned int)event_index].values[0],
+                events[(unsigned int)event_index].values[1]);
         }
         else {
-            FUN_00426e40((unsigned char)(&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c] - 9, (int)player_team);
+            FUN_00426e40(events[(unsigned int)event_index].kind - 9, (int)player_team);
         }
-        FUN_004c3df0();
+        next_event();
     }
     else {
-        FUN_004cf780();
+        contract_expired_panel_action();
     }
 }

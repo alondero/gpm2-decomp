@@ -13,7 +13,7 @@ void fill_area();
 int FUN_00514f50();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_005169e0(void)
+void draw_pit_job_menu_panel(void)
 {
     int pp;
     int mm;

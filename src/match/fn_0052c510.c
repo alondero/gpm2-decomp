@@ -5,7 +5,7 @@
 #include "control.h"
 
 extern int page_draw;
-void FUN_00481250();
+void draw_race_page();
 int find_control();
 int FUN_0052c4f0();
 void draw_control();
@@ -17,7 +17,7 @@ void FUN_0052c510(int apply, unsigned int flags)
         int pair;
     } s;
 
-    if (page_draw == (int)FUN_00481250) {
+    if (page_draw == (int)draw_race_page) {
         s.slot = find_control(0x1f);
     } else {
         s.slot = find_control(0x25);

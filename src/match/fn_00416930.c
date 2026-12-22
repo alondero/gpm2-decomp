@@ -7,14 +7,14 @@
 
 extern unsigned char team_names;
 extern unsigned char text_buffer;
-extern int DAT_006e8b04;
+extern int page_subject;
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_00445cf0(unsigned int param_1, int param_2, int param_3, unsigned char param_4, int param_5, char param_6);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_00416930(void)
+void draw_pick_driver_to_view_panel(void)
 {
     struct {
         int cc;
@@ -45,7 +45,7 @@ void FUN_00416930(void)
     draw_panel_text(frame.ss, 0x1cc, 0x24, 0, 0xdc);
     for (; frame.local_c < 0xd; frame.local_c = frame.local_c + 1) {
         if (teams[frame.local_c].control != 2) {
-            if (frame.local_c == DAT_006e8b04 + 0 + 0) {
+            if (frame.local_c == page_subject + 0 + 0) {
                 frame.local_4 = 0xdc;
                 frame.local_14 = 0xdc;
             }

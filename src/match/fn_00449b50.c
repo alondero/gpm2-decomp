@@ -7,7 +7,6 @@
 
 extern unsigned int page_choice_1;
 extern unsigned int panel_y;
-extern unsigned int DAT_006e57a4;
 extern unsigned char title_buffer;
 extern unsigned int app_instance;
 int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
@@ -30,7 +29,7 @@ void FUN_00449b50(int param_1, int param_2)
     draw_line(panel_controls[2].left, param_1 * 0x11 + panel_y + 0x2d, panel_controls[2].right,
         param_1 * 0x11 + panel_y + 0x2d, 0xe);
     if (param_2 != 0) {
-        show_area(panel_controls[2].left, param_1 * 0x11 + panel_y + 0x1e, panel_controls[2].right - DAT_006e57a4, 0x10)
+        show_area(panel_controls[2].left, param_1 * 0x11 + panel_y + 0x1e, panel_controls[2].right - panel_controls[2].left, 0x10)
             ;
     }
 }

@@ -9,9 +9,9 @@ extern int network_player;
 extern int network_mode;
 extern int DAT_00638ba8;
 extern short focus_car;
-extern short DAT_00645d02;
-extern short DAT_0067d9d6;
-extern char DAT_0067db2b;
+extern short page_context;
+extern short two_cars_view_on;
+extern char session_started;
 extern char DAT_006adb2c[];
 extern char DAT_006adb34[];
 extern char text_buffer[];
@@ -23,23 +23,23 @@ extern int show_panel();
 extern int draw_panel_control();
 extern int close_panel();
 extern int show_message();
-extern int FUN_00472f60();
-extern int FUN_00482840();
+extern int toggle_control();
+extern int update_race_panel();
 extern int resume_race_clock();
-extern int FUN_004875c0();
+extern int start_race_clock();
 extern int stop_race_clock();
 extern int play_commentary();
 extern int activate_window();
 extern int FUN_00511840();
 extern int FUN_00511b00();
-extern int FUN_00523390();
-extern int FUN_005270a0();
-extern int FUN_0052c5d0();
+extern int enable_race_menus();
+extern int show_race_windows();
+extern int draw_two_cars_panel();
 extern int send_race_action();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
 
-void FUN_0051e7c0(void)
+void driver_orders_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -55,10 +55,10 @@ void FUN_0051e7c0(void)
     switch (_f.local_4) {
     case 0:
         close_panel(0);
-        FUN_005270a0();
-        FUN_00523390();
-        if (cars[focus_car].field_016 != DAT_0054e130) {
-            switch (cars[focus_car].field_016) {
+        show_race_windows();
+        enable_race_menus();
+        if (cars[focus_car].orders != DAT_0054e130) {
+            switch (cars[focus_car].orders) {
             case 5:
                 FUN_00511840(0, 2);
                 FUN_00511840(1, 2);
@@ -91,30 +91,30 @@ void FUN_0051e7c0(void)
             }
         }
         if (network_mode != 0 && network_player != 0) {
-            send_race_action(0, focus_car, 4, cars[focus_car].field_016, 0);
+            send_race_action(0, focus_car, 4, cars[focus_car].orders, 0);
         }
-        if (DAT_00645d02 != 5) {
-            if (DAT_0067db2b == 1) {
+        if (page_context != 5) {
+            if (session_started == 1) {
                 resume_race_clock();
             }
-            switch (cars[focus_car].field_016) {
+            switch (cars[focus_car].orders) {
             case 5:
             case 7:
             case 8:
-                if (DAT_0067d9d6 != 0) {
-                    FUN_0052c5d0(1, 1);
-                    FUN_004875c0();
+                if (two_cars_view_on != 0) {
+                    draw_two_cars_panel(1, 1);
+                    start_race_clock();
                 }
                 else {
-                    FUN_00482840(1, 1);
+                    update_race_panel(1, 1);
                 }
                 break;
             }
         }
         return;
     case 1:
-        FUN_00472f60(panel_control, 1);
-        cars[focus_car].field_074 = cars[focus_car].field_074 ^ 0x200;
+        toggle_control(panel_control, 1);
+        cars[focus_car].flags = cars[focus_car].flags ^ 0x200;
         draw_panel_control(panel_control, 0);
         return;
     case 0xb:
@@ -124,15 +124,15 @@ void FUN_0051e7c0(void)
         LoadStringA(app_instance, 0x2304, (int)text_buffer, 0xff);
         _f.local_10 = (int)text_buffer;
         if (show_message(main_window, _f.local_10, _f.local_c, 0x34) == 6) {
-            cars[focus_car].field_078 = 2;
+            cars[focus_car].pit_request = 2;
             FUN_00511b00(7);
             if (network_mode != 0 && network_player != 0) {
-                send_race_action(0, focus_car, 5, cars[focus_car].field_078, 0);
+                send_race_action(0, focus_car, 5, cars[focus_car].pit_request, 0);
             }
         }
         return;
     default:
-        cars[focus_car].field_016 = panel_control - 2;
+        cars[focus_car].orders = panel_control - 2;
         show_panel(0);
         return;
     }

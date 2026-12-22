@@ -6,7 +6,7 @@
 extern short player_team;
 int load_team_logo(void);
 
-void FUN_0040bbf0(void)
+void next_player_team(void)
 {
     int found;
 

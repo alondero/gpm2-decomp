@@ -41,7 +41,7 @@ int FUN_004fb250(int param_1);
 int FUN_004fb310(int param_1);
 int sprintf();
 
-void FUN_004fa210(void)
+void draw_testing_page(void)
 {
     struct {
         int cache5;

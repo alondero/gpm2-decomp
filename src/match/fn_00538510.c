@@ -10,8 +10,8 @@ struct Fun00538510Object {
     struct Fun00538510Vtbl *vtbl;
 };
 
-extern struct Fun00538510Object *DAT_0071eaa4;
-void FUN_00509b10();
+extern struct Fun00538510Object *network_game;
+void no_action();
 __declspec(dllimport) void __stdcall Sleep(int);
 
 int FUN_00538510(int a, int b, int c, char *packet, int size)
@@ -24,15 +24,15 @@ int FUN_00538510(int a, int b, int c, char *packet, int size)
     s.result = 0x80004005;
     s.retries = 10;
     if ((unsigned char)packet[0] == 3) {
-        FUN_00509b10("Sending '3'");
+        no_action("Sending '3'");
         s.result++;
     }
-    if (DAT_0071eaa4 != 0) {
+    if (network_game != 0) {
         while (s.result < 0 && s.retries != 0) {
-            s.result = DAT_0071eaa4->vtbl->send(DAT_0071eaa4, a, b, c, packet, size);
+            s.result = network_game->vtbl->send(network_game, a, b, c, packet, size);
             s.retries--;
             if (s.result < 0) {
-                FUN_00509b10("Send failed - dplay:365");
+                no_action("Send failed - dplay:365");
                 Sleep(0xc8);
             }
         }

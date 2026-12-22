@@ -18,7 +18,7 @@ extern char DAT_0071c520[];
 extern char DAT_0071c52c[];
 extern char DAT_0071c534[];
 extern char DAT_0071c53c[];
-extern char DAT_0071d330[];
+extern char component_names[];
 extern char DAT_0071da18[];
 extern int draw_number();
 extern int draw_text();
@@ -39,7 +39,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-void FUN_00528d40(void)
+void draw_car_data_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -354,7 +354,7 @@ void FUN_00528d40(void)
     _f.local_ec = _f.local_f4;
     for (_f.local_f0 = 0; _f.local_f0 <= 7; _f.local_f0++) {
         if (FUN_004ce4c0(_f.local_f0) != 0) {
-            _f.local_d8 = draw_text(*(int *)(DAT_0071d330 + _f.local_f0 * 4), _f.local_e0, (_f.local_f4 << 4) + _f.local_e4, 0);
+            _f.local_d8 = draw_text(*(int *)(component_names + _f.local_f0 * 4), _f.local_e0, (_f.local_f4 << 4) + _f.local_e4, 0);
             if ((_f.local_d8 + 0) > _f.local_ec) {
                 _f.local_ec = _f.local_d8;
             }
@@ -390,7 +390,7 @@ void FUN_00528d40(void)
     _f.local_ec = _f.local_f4;
     for (_f.local_f0 = 0xb; _f.local_f0 < 0x13; _f.local_f0++) {
         if (FUN_004ce4c0(_f.local_f0) != 0) {
-            _f.local_d8 = draw_text(*(int *)(DAT_0071d330 + _f.local_f0 * 4), 0x154, (_f.local_f4 << 4) + _f.local_e4, 0);
+            _f.local_d8 = draw_text(*(int *)(component_names + _f.local_f0 * 4), 0x154, (_f.local_f4 << 4) + _f.local_e4, 0);
             if ((_f.local_d8 + 0) > _f.local_ec) {
                 _f.local_ec = _f.local_d8;
             }

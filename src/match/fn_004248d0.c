@@ -13,7 +13,7 @@
 #undef strcpy
 #include "team.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char team_names;
 extern char DAT_0069eb30;
 extern char DAT_0069eee4;
@@ -23,7 +23,7 @@ extern char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int panel_x;
-extern char DAT_006e9328;
+extern char staff_kind;
 extern int app_instance;
 extern char DAT_00715efc;
 extern unsigned char *manager_names;
@@ -39,7 +39,7 @@ int strcat();
 int strchr();
 int strcpy();
 
-void FUN_004248d0(void)
+void draw_letter_page(void)
 {
     struct frame {
         char *slot2;
@@ -71,12 +71,12 @@ void FUN_004248d0(void)
     strcat(f.local_cc, &DAT_00715efc);
     text_colour = 0xb;
     draw_text(f.local_cc, panel_x + 0x1e, 0x32, 0);
-    f.skill = (unsigned char)(&DAT_0069eee4)[(DAT_006e9328 - 4) * 0x34 + player_team * 0xe78];
-    f.rowptr = &DAT_0069eb30 + (DAT_006e9328 - 4) * 0x34 + player_team * 0xe78 + 0x3c6;
-    f.switchval = (unsigned char)(&DAT_0069eef5)[(DAT_006e9328 - 4) * 0x34 + player_team * 0xe78];
-    if (DAT_00645d02 == 10) {
-        FUN_004cd6a0((int)player_team, (int)DAT_006e9328,
-            FUN_004415c0((int)DAT_006e9328, (int)player_team), f.skill);
+    f.skill = (unsigned char)(&DAT_0069eee4)[(staff_kind - 4) * 0x34 + player_team * 0xe78];
+    f.rowptr = &DAT_0069eb30 + (staff_kind - 4) * 0x34 + player_team * 0xe78 + 0x3c6;
+    f.switchval = (unsigned char)(&DAT_0069eef5)[(staff_kind - 4) * 0x34 + player_team * 0xe78];
+    if (page_context == 10) {
+        FUN_004cd6a0((int)player_team, (int)staff_kind,
+            FUN_004415c0((int)staff_kind, (int)player_team), f.skill);
     }
     switch(f.switchval) {
     case 0:

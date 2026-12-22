@@ -5,7 +5,7 @@
 
 extern int unused_0;
 extern unsigned int page_draw;
-int FUN_00459110(void);
+int draw_driver_aids_page(void);
 unsigned char * newest_part(int param_1, int param_2);
 
 int FUN_00464cd0(int param_1, int param_2, int param_3)
@@ -19,7 +19,7 @@ int FUN_00464cd0(int param_1, int param_2, int param_3)
     gg = 0;
     jj = 0;
     ww = -1;
-    if (page_draw == (void *)FUN_00459110) {
+    if (page_draw == (void *)draw_driver_aids_page) {
         for (gg = 0x13; gg < 0x1c; gg = gg + 1) {
             pp = (int)teams[param_2].line_progress[gg];
             mm = (int)teams[param_1].line_progress[gg];

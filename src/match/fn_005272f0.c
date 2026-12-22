@@ -18,12 +18,12 @@ extern int network_mode;
 extern char DAT_00661140;
 extern char DAT_0066d270;
 extern int DAT_0066d3ac;
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern int DAT_00695f00;
 int restore_window(int param_1);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
-int FUN_00513da0(void);
-int FUN_005274b0(void);
+int draw_pit_stops_page(void);
+int show_car_out_panel(void);
 unsigned int FUN_00528050(void);
 int memcpy();
 int strcpy();
@@ -43,8 +43,8 @@ void FUN_005272f0(void)
     } f;
 
     f.local_8 = FUN_00528050();
-    if (((f.local_8 == 0) || (DAT_0066d40a == 0))) goto function_end;
-    if ((((int)DAT_00695f00 == (int)FUN_00513da0) || (windows[0].page_draw == (int)FUN_00513da0))) goto function_end;
+    if (((f.local_8 == 0) || (race_view_on == 0))) goto function_end;
+    if ((((int)DAT_00695f00 == (int)draw_pit_stops_page) || (windows[0].page_draw == (int)draw_pit_stops_page))) goto function_end;
     {
         if ((network_mode != 0) && (network_player == 0)) {
             for (f.local_c = 1; f.local_c < ((int)network_players + (int)sizeof(char) - 1); f.local_c = f.local_c + 1) {
@@ -70,7 +70,7 @@ void FUN_005272f0(void)
         }
         restore_window(0);
         DAT_0066d3ac = 0;
-        FUN_005274b0();
+        show_car_out_panel();
     }
 function_end:
     ;

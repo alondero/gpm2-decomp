@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043cc80.
 
-int FUN_00443f50();
+int show_customise_teams_panel();
 
 void FUN_0043cc80()
 {
-    FUN_00443f50(1);
+    show_customise_teams_panel(1);
 }

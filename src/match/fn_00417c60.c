@@ -42,7 +42,7 @@ int draw_money(int param_1, unsigned int param_2, unsigned int param_3, unsigned
 int sprintf();
 int strcpy();
 
-void FUN_00417c60(void)
+void draw_driver_offer_page(void)
 {
     struct {
         char *slot29;

@@ -15,11 +15,11 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int show_page(unsigned int param_1);
 int add_icon_bar(void);
-int FUN_00475b50(void);
-int FUN_00476650(void);
-int FUN_004e06a0(int param_1);
+int draw_design_spending_page(void);
+int design_spending_page_action(void);
+int show_advice_panel(int param_1);
 
-void FUN_00475920(void)
+void show_design_spending_page(void)
 {
     struct frame {
         int row;
@@ -46,7 +46,7 @@ void FUN_00475920(void)
     f.local_4c[0xf] = 0x69;
     f.local_4c[0x10] = 0x39;
     f.local_4c[0x11] = 0x6f;
-    open_page((void *)FUN_00475b50, (void *)FUN_00476650, (void *)ignore_key);
+    open_page((void *)draw_design_spending_page, (void *)design_spending_page_action, (void *)ignore_key);
     add_control(0, &DAT_00717e20, 0x1ae, 0x199, 2, 0x4025, 1, 0x11, 0);
     add_control(0, &DAT_00717e24, 500, 0x199, 2, 0x4027, 1, 0x13, 0);
     add_control(0, &DAT_00717e28, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
@@ -62,6 +62,6 @@ void FUN_00475920(void)
     add_icon_bar();
     show_page(0);
     if (page_choice_1 == 0) {
-        FUN_004e06a0(0x21);
+        show_advice_panel(0x21);
     }
 }

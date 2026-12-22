@@ -25,8 +25,8 @@ extern char s_Duplicate_Stored_Packet_Prevente_0071bd5c[];
 extern char s_Store_Packet_0071bd80[];
 extern char s_str_0071bd90[];
 extern char s_str_0071bda0[];
-int FUN_00482840(unsigned int param_1, unsigned int param_2);
-int FUN_00509a90(LPARAM param_1);
+int update_race_panel(unsigned int param_1, unsigned int param_2);
+int log_network_text(LPARAM param_1);
 int FUN_0050a3d0(void);
 int memcmp();
 int memmove();
@@ -53,23 +53,23 @@ void FUN_005094f0(void)
                         if (((char)(&DAT_0053ecd4)[f.counter * 0x7f] == 6) &&
                             ((int)(char)(&DAT_0053ecd5)[f.counter * 0x7f] == (unsigned int)(unsigned char)DAT_00541ead)) {
                             memmove(&DAT_0053ecd0 + f.counter * 0x7f, &DAT_00541ea8, 0x7f);
-                            FUN_00509a90(s_Duplicate_FAST_packet__replaced_0071bd18);
+                            log_network_text(s_Duplicate_FAST_packet__replaced_0071bd18);
                             return;
                         }
                     }
                     else if ((DAT_00541eac == 2) &&
                         (*(char *)((int)&DAT_0053ecd7 + f.counter * 0x7f) == 'R')) {
                         memmove(&DAT_0053ecd0 + f.counter * 0x7f, &DAT_00541ea8, 0x7f);
-                        FUN_00509a90(s_Duplicate_SPEECH_packet__replace_0071bd38);
+                        log_network_text(s_Duplicate_SPEECH_packet__replace_0071bd38);
                     }
                 }
                 if (memcmp(f.packet, f.source, (unsigned int)DAT_0057b2fe) == 0) {
-                    FUN_00509a90(s_Duplicate_Stored_Packet_Prevente_0071bd5c);
+                    log_network_text(s_Duplicate_Stored_Packet_Prevente_0071bd5c);
                     return;
                 }
             }
         }
-        FUN_00509a90(s_Store_Packet_0071bd80);
+        log_network_text(s_Store_Packet_0071bd80);
         f.source = &DAT_00541ea8;
         f.packet = &DAT_0053ecd0 + DAT_0057b294 * 0x7f;
         for (f.counter = 0; f.counter < (int)(unsigned int)DAT_0057b2fe; f.counter = f.counter + 1) {
@@ -80,7 +80,7 @@ void FUN_005094f0(void)
         *f.source = 0;
         DAT_0057b294 = DAT_0057b294 + 1;
         if (0x14 < DAT_0057b294) {
-            FUN_00509a90(s_str_0071bd90);
+            log_network_text(s_str_0071bd90);
             if (0x14 < DAT_0057b294) {
                 FUN_0050a3d0();
             }
@@ -89,11 +89,11 @@ void FUN_005094f0(void)
             }
             if (session_type != 0) {
                 DAT_00661100 = 8;
-                FUN_00482840(0x20, 1);
+                update_race_panel(0x20, 1);
             }
         }
         if (0x1e < DAT_0057b294) {
-            FUN_00509a90(s_str_0071bda0);
+            log_network_text(s_str_0071bda0);
             DAT_0057b294 = 0;
         }
     packet_function_end:

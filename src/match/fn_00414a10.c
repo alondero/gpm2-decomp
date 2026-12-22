@@ -5,7 +5,7 @@ extern char no_key_action[];
 extern char DAT_00414cd0[];
 extern int page_choice_2;
 extern char text_buffer[];
-extern int DAT_006e8b04;
+extern int page_subject;
 extern int app_instance;
 extern int open_panel();
 extern int add_panel_control();
@@ -44,7 +44,7 @@ void FUN_00414a10(void)
     if (page_choice_2 == 2) {
         _f.local_c += 0x20;
     }
-    if (FUN_0042ae40(DAT_006e8b04, page_choice_2) != 0) {
+    if (FUN_0042ae40(page_subject, page_choice_2) != 0) {
         _f.local_c += 0x20;
     }
     LoadStringA(app_instance, 0x79, (int)text_buffer, 0xff);
@@ -70,13 +70,13 @@ void FUN_00414a10(void)
     LoadStringA(app_instance, _f.local_34, (int)text_buffer, 0xff);
     _f.local_30 = (int)text_buffer;
     add_panel_control(0, _f.local_30, 0, _f.local_10, _f.local_14, 0x73, 1, 0, 0x200);
-    if (FUN_0042ae40(DAT_006e8b04, page_choice_2) != 0) {
+    if (FUN_0042ae40(page_subject, page_choice_2) != 0) {
         _f.local_10 += 0x22;
         LoadStringA(app_instance, 0x1fdc, (int)text_buffer, 0xff);
         _f.local_38 = (int)text_buffer;
         add_panel_control(1, _f.local_38, 0, _f.local_10, _f.local_14, 0x6e, 1, 0, 0x200);
     }
-    if (page_choice_2 == 2 && find_driver(DAT_006e8b04, page_choice_2) > 0) {
+    if (page_choice_2 == 2 && find_driver(page_subject, page_choice_2) > 0) {
         _f.local_10 += 0x22;
         LoadStringA(app_instance, 0x1fdd, (int)text_buffer, 0xff);
         _f.local_3c = (int)text_buffer;

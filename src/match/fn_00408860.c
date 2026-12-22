@@ -4,7 +4,7 @@
 extern char driver_names[];
 extern char DAT_006b3940[];
 
-int FUN_00408860(char param_1)
+int driver_name_from_byte(char param_1)
 {
 #pragma pack(push, 1)
     struct {

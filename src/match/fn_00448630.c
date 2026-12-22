@@ -11,11 +11,11 @@ extern int app_instance;
 int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int show_panel(unsigned char param_1);
 int close_panel(unsigned char param_1);
-int FUN_004486c0(void);
-int FUN_00448770(void);
-int FUN_00449fb0(unsigned char param_1);
+int draw_team_to_play_panel(void);
+int team_to_play_panel_action(void);
+int add_customise_buttons(unsigned char param_1);
 
-void FUN_00448630(unsigned int param_1)
+void show_team_to_play_panel(unsigned int param_1)
 {
     int iVar1;
 
@@ -24,8 +24,8 @@ void FUN_00448630(unsigned int param_1)
     }
     LoadStringA(app_instance, 0x127d, &text_buffer, 0xff);
     iVar1 = (int)&text_buffer;
-    open_panel(iVar1, 0x140, 0x8c, 0, FUN_004486c0, FUN_00448770);
-    FUN_00449fb0(1);
+    open_panel(iVar1, 0x140, 0x8c, 0, draw_team_to_play_panel, team_to_play_panel_action);
+    add_customise_buttons(1);
     show_panel(0);
     MessageBeep(0x10);
     DAT_00697434 = param_1;

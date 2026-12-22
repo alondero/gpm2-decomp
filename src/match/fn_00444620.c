@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00444620.
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char DAT_00692f9c[];
 extern char DAT_00697439;
 extern int page_choice_1;
@@ -22,18 +22,18 @@ extern int show_main_page();
 extern int FUN_00430b50();
 extern int FUN_0043c3a0();
 extern int FUN_0043cca0();
-extern int FUN_0043cf50();
-extern int FUN_0043d810();
-extern int FUN_00441ce0();
-extern int FUN_004421c0();
+extern int show_customise_game_panel();
+extern int show_team_logo_panel();
+extern int show_choose_engine_panel();
+extern int show_choose_circuit_page();
 extern int FUN_00444910();
-extern int FUN_00446fe0();
-extern int FUN_00447e90();
+extern int show_car_colours_panel();
+extern int show_time_control_panel();
 extern int FUN_0046f700();
-extern int FUN_004ac150();
+extern int save_or_load();
 extern int strcpy();
 
-void FUN_00444620(void)
+void customise_teams_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -53,13 +53,13 @@ void FUN_00444620(void)
     case 0:
         close_panel(4);
         FUN_00444910();
-        FUN_0043cf50();
+        show_customise_game_panel();
         return;
     case 1:
         if (_f.local_4 < 0xd) {
             close_panel(4);
             page_choice_1 = _f.local_4;
-            FUN_0043d810();
+            show_team_logo_panel();
         }
         return;
     case 2:
@@ -71,15 +71,15 @@ void FUN_00444620(void)
         if (_f.local_4 < 0xd) {
             close_panel(4);
             page_choice_1 = _f.local_4;
-            FUN_00441ce0();
+            show_choose_engine_panel();
         }
         return;
     case 4:
         if (_f.local_4 < 0xd) {
             close_panel(4);
             page_choice_1 = _f.local_4;
-            DAT_00645d02 = 0;
-            FUN_004421c0();
+            page_context = 0;
+            show_choose_circuit_page();
         }
         return;
     case 0x1f:
@@ -91,27 +91,27 @@ void FUN_00444620(void)
         }
         if (_f.local_c == 1) {
             close_panel(4);
-            DAT_00645d02 = 1;
-            FUN_00446fe0();
+            page_context = 1;
+            show_car_colours_panel();
         }
         else {
             close_panel(4);
             FUN_00444910();
             FUN_0043c3a0();
             FUN_00430b50();
-            if (FUN_00447e90() == 0) {
+            if (show_time_control_panel() == 0) {
                 show_main_page();
             }
             DAT_00697439 = 0;
         }
         return;
     case 0x20:
-        FUN_004ac150(0x10, (int)DAT_00717248);
+        save_or_load(0x10, (int)DAT_00717248);
         return;
     case 0x21:
         close_panel(4);
-        DAT_00645d02 = 2;
-        FUN_00446fe0();
+        page_context = 2;
+        show_car_colours_panel();
         return;
     default:
         _f.local_8 = panel_control - 1 | 1;

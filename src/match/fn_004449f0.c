@@ -29,20 +29,20 @@ extern char s_cfgmain_edy_0071725c[];
 extern char s_general_edy_00717250[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int no_key_action(void);
-int FUN_00444ce0(void);
+int draw_main_picture_page(void);
 int FUN_00444d80(void);
-int FUN_00444db0(void);
+int main_picture_page_action(void);
 int FUN_00444df0(void);
 int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int show_page(unsigned int param_1);
 int disable_control(int param_1);
-unsigned int FUN_004f78a0(int param_1, unsigned int param_2, char *param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
+unsigned int open_window(int param_1, unsigned int param_2, char *param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
 int store_window(int param_1, unsigned int param_2);
 int strcpy();
 
-void FUN_004449f0(void)
+void show_main_picture_page(void)
 {
     struct {
         RECT rect;
@@ -61,7 +61,7 @@ void FUN_004449f0(void)
     control_pictures = page_button_pictures;
     load_file(s_general_edy_00717250, control_pictures, 0x14a0);
     load_file(s_cfgmain_edy_0071725c, control_pictures + 0x14a0, 0xce40);
-    open_page(FUN_00444ce0, FUN_00444db0, no_key_action);
+    open_page(draw_main_picture_page, main_picture_page_action, no_key_action);
     FUN_0044e980(0, 0, 0xf, 0x280, 0x1cc);
     show_page(0);
     store_window(0, main_window);
@@ -77,7 +77,7 @@ void FUN_004449f0(void)
     }
     frame.local_c = 0x232;
     frame.local_8 = 0x35;
-    if (FUN_004f78a0(10, &frame.local_14, 0, 0xd4, FUN_00444d80, FUN_00444df0, no_key_action) != 0) {
+    if (open_window(10, &frame.local_14, 0, 0xd4, FUN_00444d80, FUN_00444df0, no_key_action) != 0) {
         disable_control(0);
         add_control(0, &DAT_00717268, 5, 5, 0, 0x20, 0, 0xd, 0x81);
         add_control(0, &DAT_0071726c, 0x4b, 5, 0, 0x31, 0, 3, 0x81);

@@ -8,7 +8,7 @@ extern int DAT_006b7580;
 extern char text_colour;
 extern char DAT_006e574c[];
 extern int draw_text();
-extern int FUN_00408860();
+extern int driver_name_from_byte();
 extern int shade_area();
 extern int show_area();
 extern int memcpy();
@@ -35,7 +35,7 @@ void FUN_0042a4c0(int param_1, int param_2)
     else {
         text_colour = 0xb;
     }
-    _f.local_8 = draw_text(FUN_00408860(*(char *)(_f.local_4)), (param_1 - 2) % 4 * 0x96 + 0x2d, (param_1 - 2) / 4 * 0x11 + 0x46, 0);
+    _f.local_8 = draw_text(driver_name_from_byte(*(char *)(_f.local_4)), (param_1 - 2) % 4 * 0x96 + 0x2d, (param_1 - 2) / 4 * 0x11 + 0x46, 0);
     if (*(unsigned char *)(_f.local_4 + 0x30) != 0) {
         draw_text("  *", _f.local_8, (param_1 - 2) / 4 * 0x11 + 0x46, 0);
     }

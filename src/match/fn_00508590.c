@@ -13,11 +13,11 @@ extern unsigned char DAT_0057b2fe;
 extern int DAT_0071b974;
 extern unsigned char DAT_0071b9e4;
 struct block_18 { char bytes[18]; };
-extern int FUN_00507c30();
-extern int FUN_00507f90();
+extern int notice_is_open();
+extern int wait_for_network();
 extern int FUN_005088d0();
 extern int FUN_005094f0();
-extern int FUN_00509a90();
+extern int log_network_text();
 extern int FUN_00509b20();
 extern int __fastcall FUN_0053a060(int, int, int, int);
 
@@ -46,7 +46,7 @@ char FUN_00508590(char param_1)
         return 0;
     }
     _f.local_4 = (int)(DAT_00541ea8 + 0x17);
-    if (DAT_00541eac == 2 && DAT_00541eaf == 3 && FUN_00507c30() == 0 && *(int *)(_f.local_4 + 0x10) == 0x75) {
+    if (DAT_00541eac == 2 && DAT_00541eaf == 3 && notice_is_open() == 0 && *(int *)(_f.local_4 + 0x10) == 0x75) {
         return 1;
     }
     DAT_0071b9e4 = 1;
@@ -60,11 +60,11 @@ LAB_00508617:
     }
     if (*(unsigned char *)DAT_00542310 != 0x83) {
         if (*(unsigned char *)DAT_00542310 == 0xab) {
-            FUN_00509a90("Receipt says hello!");
+            log_network_text("Receipt says hello!");
         }
         _f.local_10++;
         if (_f.local_10 > 3) {
-            FUN_00509a90(" Link Not Responding.");
+            log_network_text(" Link Not Responding.");
             if (FUN_005088d0() != 0) {
                 DAT_0071b9e4 = 0;
                 return 0;
@@ -74,7 +74,7 @@ LAB_00508617:
             return 0;
         }
         else {
-            FUN_00509a90("Retry no ED_LISTEN.");
+            log_network_text("Retry no ED_LISTEN.");
             goto LAB_00508617;
         }
     }
@@ -88,7 +88,7 @@ LAB_00508617:
         ;
         _f.local_10++;
         if (_f.local_10 > 3) {
-            FUN_00509a90(" Link Not ReplyingXXX.");
+            log_network_text(" Link Not ReplyingXXX.");
             if (FUN_005088d0() != 0) {
                 DAT_0071b9e4 = 0;
                 return 0;
@@ -97,11 +97,11 @@ LAB_00508617:
             DAT_0071b9e4 = 0;
             return 0;
         }
-        FUN_00509a90("Retry no ED_OK.");
+        log_network_text("Retry no ED_OK.");
         goto LAB_00508617;
     }
     if (DAT_00542311 != param_1) {
-        FUN_00509a90("Retry incorrect message reply value.");
+        log_network_text("Retry incorrect message reply value.");
         goto LAB_0050873d;
     }
     DAT_0071b9e4 = 0;
@@ -113,7 +113,7 @@ LAB_00508617:
     case 5:
     case 6:
         if (DAT_00541eac == 4) {
-            FUN_00507f90(0x7d0);
+            wait_for_network(0x7d0);
             DAT_0071b974 = 1;
             FUN_00509b20();
         }

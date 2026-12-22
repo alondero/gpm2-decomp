@@ -6,17 +6,17 @@
 
 extern char car_incident[];
 extern char DAT_00651b50[];
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern unsigned char session_type;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
-extern char DAT_0071d330[];
+extern char component_names[];
 extern int driver_name();
 extern int FUN_00512f50();
 extern int last_name();
 extern int FUN_00521d40();
-extern int FUN_00527180();
+extern int car_number();
 extern int FUN_00531b00();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -55,7 +55,7 @@ void FUN_005126f0(int param_1, int param_2, int param_3, int param_4)
 #pragma pack(pop)
 
     _f.local_a0 = param_3;
-    _f.local_9c = FUN_00527180(param_1);
+    _f.local_9c = car_number(param_1);
     _f.local_a4 = last_name(driver_name(cars[param_1].driver));
     switch (param_3) {
     case 0x67:
@@ -73,7 +73,7 @@ void FUN_005126f0(int param_1, int param_2, int param_3, int param_4)
             else {
                 FUN_00521d40(*(char *)(car_incident + param_1), strchr((int)_f.local_98, 0));
             }
-            if (session_type == 2 && DAT_0066d40a == 0 && *(char *)(car_incident + param_1) == 2) {
+            if (session_type == 2 && race_view_on == 0 && *(char *)(car_incident + param_1) == 2) {
             }
             else {
                 LoadStringA(app_instance, 0x2404, (int)text_buffer, 0xff);
@@ -168,7 +168,7 @@ void FUN_005126f0(int param_1, int param_2, int param_3, int param_4)
     case 0x74:
         LoadStringA(app_instance, 0x231a, (int)text_buffer, 0xff);
         _f.local_ec = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_ec, _f.local_9c, *(int *)(DAT_0071d330 + param_4 * 4));
+        sprintf((int)_f.local_98, _f.local_ec, _f.local_9c, *(int *)(component_names + param_4 * 4));
         break;
     case 0x75:
         LoadStringA(app_instance, 0x25e8, (int)text_buffer, 0xff);

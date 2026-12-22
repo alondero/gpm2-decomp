@@ -25,14 +25,14 @@ extern char DAT_00717160[];
 extern int active_control;
 extern int close_panel();
 extern int shade_area();
-extern int FUN_0043cf50();
+extern int show_customise_game_panel();
 extern int FUN_00440850();
-extern int FUN_00441060();
+extern int show_swap_team_panel();
 extern int FUN_0046f700();
-extern int FUN_004ac150();
+extern int save_or_load();
 extern int strcpy();
 
-void FUN_00440b00(void)
+void customise_engine_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -61,16 +61,16 @@ void FUN_00440b00(void)
         }
         return;
     case 1:
-        FUN_004ac150(9, (int)DAT_00717160);
+        save_or_load(9, (int)DAT_00717160);
     case 0:
         close_panel(4);
-        FUN_0043cf50();
+        show_customise_game_panel();
         return;
     case 2:
         if (page_choice_2 != 5) {
             if (page_choice_3 < 0xd) {
                 close_panel(4);
-                FUN_00441060();
+                show_swap_team_panel();
                 return;
             }
             else {

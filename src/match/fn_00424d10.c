@@ -1,26 +1,26 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00424d10.
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int DAT_006b7420;
 int close_panel(unsigned char param_1);
-int FUN_00413200(void);
-int FUN_0041b090(void);
-int FUN_004c3df0(void);
+int load_team_drivers_page(void);
+int show_staff_page(void);
+int next_event(void);
 
-void FUN_00424d10(void)
+void letter_page_action(void)
 {
     close_panel(4);
-    if (DAT_00645d02 == 10) {
-        FUN_004c3df0();
+    if (page_context == 10) {
+        next_event();
     }
     else {
         switch (DAT_006b7420) {
         case 8:
-            FUN_00413200();
+            load_team_drivers_page();
             break;
         default:
-            FUN_0041b090();
+            show_staff_page();
             break;
         }
     }

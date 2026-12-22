@@ -4,8 +4,8 @@
 #include "team.h"
 
 extern short race_team;
-extern short DAT_0066d40a;
-extern short DAT_0067db2c;
+extern short race_view_on;
+extern short race_seat;
 extern char team_names;
 extern unsigned char text_colour;
 extern char DAT_00718a48;
@@ -21,8 +21,8 @@ void FUN_004a1450(void)
     int iVar1;
     char local_60 [92];
 
-    iVar1 = find_driver((int)race_team, (int)DAT_0067db2c) - 1;
-    if (DAT_0066d40a == 0) {
+    iVar1 = find_driver((int)race_team, (int)race_seat) - 1;
+    if (race_view_on == 0) {
     }
     else {
         fill_area(0x1a, 6, 0x82, 0xe, 0xe);

@@ -1,32 +1,19 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00486220.
 
+#include "result.h"
 #include "staff.h"
 #include "car.h"
 #include "team.h"
 
 extern int network_player;
 extern int network_mode;
-extern char DAT_00638810[];
-extern char DAT_00638812[];
-extern char DAT_00638814[];
-extern char DAT_00638816[];
-extern char DAT_00638818[];
-extern char DAT_0063881a[];
-extern char DAT_0063881c[];
 extern short race_team;
 extern short DAT_00645fc6;
 extern char DAT_00646670[];
 extern short DAT_0064745a;
 extern char car_incident[];
 extern short DAT_006510d2;
-extern char DAT_00651250[];
-extern char DAT_00651252[];
-extern char DAT_00651254[];
-extern char DAT_00651256[];
-extern char DAT_00651258[];
-extern char DAT_0065125a[];
-extern char DAT_0065125c[];
 extern char DAT_006515a0[];
 extern char DAT_006515c0[];
 extern char DAT_006515ee[];
@@ -118,21 +105,21 @@ void FUN_00486220(void)
                 _f.local_48++;
             }
             cars[_f.local_4c].pit_wish = 0;
-            cars[_f.local_4c].field_50e = 0;
+            cars[_f.local_4c].incident_point = 0;
             cars[_f.local_4c].field_076 = 0;
-            cars[_f.local_4c].field_078 = 0;
+            cars[_f.local_4c].pit_request = 0;
             cars[_f.local_4c].sample_count = 0;
-            cars[_f.local_4c].field_504 = 0;
+            cars[_f.local_4c].best_lap_is_new = 0;
             FUN_0048a090(_f.local_4c);
             cars[_f.local_4c].state = 0x8d;
-            cars[_f.local_4c].field_074 = cars[_f.local_4c].field_074 & -0x20;
-            cars[_f.local_4c].field_020 = 0xc;
+            cars[_f.local_4c].flags = cars[_f.local_4c].flags & -0x20;
+            cars[_f.local_4c].lap_limit = 0xc;
             cars[_f.local_4c].laps_left = 0xc;
             cars[_f.local_4c].lap_target = 0xc;
             if (session_type == 1) {
                 cars[_f.local_4c].lap_target = 0x3c;
                 cars[_f.local_4c].laps_left = 0x3c;
-                cars[_f.local_4c].field_020 = 0x3c;
+                cars[_f.local_4c].lap_limit = 0x3c;
             }
             cars[_f.local_4c].field_02a = 0;
             cars[_f.local_4c].lap = 0;
@@ -142,7 +129,7 @@ void FUN_00486220(void)
             cars[_f.local_4c].braking = 1;
             cars[_f.local_4c].speed_class = 4;
             cars[_f.local_4c].stop_counter = 0;
-            cars[_f.local_4c].field_078 = 0;
+            cars[_f.local_4c].pit_request = 0;
             cars[_f.local_4c].pit_lap[0] = 5;
             cars[_f.local_4c].pit_lap[1] = 0xff;
             cars[_f.local_4c].pit_lap[2] = 0xff;
@@ -162,7 +149,7 @@ void FUN_00486220(void)
                 _f.local_54++;
                 cars[_f.local_4c].position = cars[_f.local_4c].grid_slot;
                 cars[_f.local_4c].field_02a = 0;
-                cars[_f.local_4c].field_074 = cars[_f.local_4c].field_074 & 0x220;
+                cars[_f.local_4c].flags = cars[_f.local_4c].flags & 0x220;
                 cars[_f.local_4c].lap = 0;
                 cars[_f.local_4c].laps_since_pit = 0;
                 cars[_f.local_4c].speed_step = 0;
@@ -170,9 +157,9 @@ void FUN_00486220(void)
                 cars[_f.local_4c].braking = 1;
                 cars[_f.local_4c].speed_class = 4;
                 cars[_f.local_4c].state = 0xf;
-                cars[_f.local_4c].field_008 = 0;
+                cars[_f.local_4c].previous_state = 0;
                 cars[_f.local_4c].stop_counter = 0;
-                cars[_f.local_4c].field_078 = 0;
+                cars[_f.local_4c].pit_request = 0;
                 cars[_f.local_4c].best_minutes = 0x270f;
                 cars[_f.local_4c].best_seconds = 0x270f;
                 cars[_f.local_4c].best_fraction = 0x270f;
@@ -186,9 +173,9 @@ void FUN_00486220(void)
     if (DAT_0066d268 == 0) {
         for (_f.local_4c = 0; _f.local_4c < 0x27; _f.local_4c++) {
             cars[_f.local_4c].field_06e = 0x17;
-            cars[_f.local_4c].field_070 = 0x17;
-            cars[_f.local_4c].field_072 = 0x17;
-            cars[_f.local_4c].field_016 = 0;
+            cars[_f.local_4c].fuel_mix = 0x17;
+            cars[_f.local_4c].tyre_use = 0x17;
+            cars[_f.local_4c].orders = 0;
         }
     }
     FUN_00511a30();
@@ -202,7 +189,7 @@ void FUN_00486220(void)
         }
         *(short *)DAT_0066d252 = 0x5a;
         for (_f.local_4c = 0; _f.local_4c < 0x27; _f.local_4c++) {
-            cars[_f.local_4c].field_020 = *(char *)DAT_0066d252;
+            cars[_f.local_4c].lap_limit = *(char *)DAT_0066d252;
             cars[_f.local_4c].laps_left = *(short *)DAT_0066d252;
             cars[_f.local_4c].lap_target = *(short *)DAT_0066d252;
             cars[_f.local_4c].fuel_laps = 0x14;
@@ -231,22 +218,22 @@ void FUN_00486220(void)
                 *(char *)(DAT_00646670 + _f.local_50 + _f.local_4c * 0x5a) = 0x63;
             }
             *(char *)(car_incident + _f.local_4c) = 0;
-            *(short *)(DAT_00651250 + _f.local_4c * 0xe) = cars[_f.local_4c].driver;
-            *(short *)(DAT_00651252 + _f.local_4c * 0xe) = cars[_f.local_4c].team;
-            *(short *)(DAT_00651254 + _f.local_4c * 0xe) = 0;
-            *(short *)(DAT_00651256 + _f.local_4c * 0xe) = 0;
-            *(short *)(DAT_00651258 + _f.local_4c * 0xe) = 0;
-            *(short *)(DAT_0065125a + _f.local_4c * 0xe) = 0;
-            *(short *)(DAT_0065125c + _f.local_4c * 0xe) = 0;
-            *(short *)(DAT_00638810 + _f.local_4c * 0xe) = 0;
-            *(short *)(DAT_00638812 + _f.local_4c * 0xe) = 0;
-            *(short *)(DAT_00638814 + _f.local_4c * 0xe) = 0;
-            *(short *)(DAT_00638816 + _f.local_4c * 0xe) = 0;
-            *(short *)(DAT_00638818 + _f.local_4c * 0xe) = 0;
-            *(short *)(DAT_0063881a + _f.local_4c * 0xe) = 0;
-            *(short *)(DAT_0063881c + _f.local_4c * 0xe) = 0;
-            cars[_f.local_4c].field_018 = 0;
-            cars[_f.local_4c].field_512 = 0;
+            race_times[_f.local_4c].driver = cars[_f.local_4c].driver;
+            race_times[_f.local_4c].team = cars[_f.local_4c].team;
+            race_times[_f.local_4c].laps = 0;
+            race_times[_f.local_4c].hours = 0;
+            race_times[_f.local_4c].minutes = 0;
+            race_times[_f.local_4c].seconds = 0;
+            race_times[_f.local_4c].fraction = 0;
+            last_lap_times[_f.local_4c].driver = 0;
+            last_lap_times[_f.local_4c].team = 0;
+            last_lap_times[_f.local_4c].laps = 0;
+            last_lap_times[_f.local_4c].hours = 0;
+            last_lap_times[_f.local_4c].minutes = 0;
+            last_lap_times[_f.local_4c].seconds = 0;
+            last_lap_times[_f.local_4c].fraction = 0;
+            cars[_f.local_4c].hidden = 0;
+            cars[_f.local_4c].stop_time = 0;
             cars[_f.local_4c].field_5a6 = 0;
         }
     }

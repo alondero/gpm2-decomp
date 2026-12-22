@@ -1,13 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c3c10.
 
-extern char DAT_005ca008;
-extern int DAT_005ca098;
-extern char DAT_005ca182;
+#include "event.h"
 
-void FUN_004c3c10()
+extern char event_count;
+extern int DAT_005ca098;
+
+void clear_events()
 {
-    DAT_005ca008 = 0;
+    event_count = 0;
     DAT_005ca098 = 0;
-    DAT_005ca182 = 1;
+    events[0].next = 1;
 }

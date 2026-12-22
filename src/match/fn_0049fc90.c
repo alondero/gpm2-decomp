@@ -1,20 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049fc90.
 
+#include "result.h"
 #include "car.h"
 #include "team.h"
 
 extern int unused_0;
-extern int DAT_00638ba8;
-extern char DAT_00651254[];
-extern char DAT_00651256[];
-extern char DAT_00651258[];
-extern char DAT_0065125a[];
-extern char DAT_0065125c[];
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char team_names[];
-extern char DAT_0069eb30[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -112,8 +106,8 @@ void FUN_0049fc90(void)
         ;
         if (_f.local_8 != -1) {
             *(int *)(_f.local_26c + _f.local_274 * 4) = _f.local_8;
-            *(int *)(_f.local_1cc + _f.local_274 * 4) = (int)((unsigned int)*(short *)(DAT_00651258 + _f.local_8 * 0xe) * 0x1770 + *(short *)(DAT_0065125a + _f.local_8 * 0xe) * 0x64) + *(short *)(DAT_00651256 + _f.local_8 * 0xe) * 0x57e40 + *(short *)(DAT_0065125c + _f.local_8 * 0xe) / 0x64;
-            *(int *)(_f.local_a4 + _f.local_274 * 4) = *(short *)(DAT_00651254 + _f.local_8 * 0xe);
+            *(int *)(_f.local_1cc + _f.local_274 * 4) = (int)((unsigned int)race_times[_f.local_8].minutes * 0x1770 + race_times[_f.local_8].seconds * 0x64) + race_times[_f.local_8].hours * 0x57e40 + race_times[_f.local_8].fraction / 0x64;
+            *(int *)(_f.local_a4 + _f.local_274 * 4) = race_times[_f.local_8].laps;
         }
         else {
             *(int *)(_f.local_26c + _f.local_274 * 4) = _f.local_8;

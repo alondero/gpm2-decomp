@@ -5,9 +5,9 @@
 
 extern unsigned char season_number;
 extern short player_team;
-int FUN_004c3df0(void);
-int FUN_004d0300(void);
-int FUN_00507e90(void);
+int next_event(void);
+int show_buy_parts_page(void);
+int close_notice(void);
 
 void FUN_004d0140(void)
 {
@@ -18,15 +18,15 @@ void FUN_004d0140(void)
     for (local_8 = 0; local_8 < 3; local_8 = local_8 + 1) {
         if ((chassis[player_team][local_8].season_built <
             (short)(unsigned short)season_number) ||
-            (chassis[player_team][local_8].field_88 == 0)) {
+            (chassis[player_team][local_8].engine_fitted == 0)) {
             local_c = local_8;
         }
     }
-    FUN_00507e90();
+    close_notice();
     if (local_c != -1) {
-        FUN_004d0300();
+        show_buy_parts_page();
     }
     else {
-        FUN_004c3df0();
+        next_event();
     }
 }

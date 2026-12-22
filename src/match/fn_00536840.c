@@ -26,7 +26,7 @@ extern int FUN_005352d0();
 extern int FUN_00536700();
 extern int FUN_00536b90();
 extern int FUN_00536cd0();
-extern int FUN_00537790();
+extern int wait_for_messages();
 extern int __stdcall DdePostAdvise(int, int, int);
 __declspec(dllimport) int __stdcall EndDialog(int, int);
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
@@ -92,7 +92,7 @@ int __stdcall FUN_00536840(int param_1, int param_2, int param_3, int param_4)
                 DAT_005498b4 = 1;
                 DAT_005498a0 = 0;
                 DdePostAdvise(DAT_0071c8dc, DAT_005498e4, DAT_0054df30);
-                FUN_00537790(0x7d0);
+                wait_for_messages(0x7d0);
                 EndDialog(param_1, 0);
                 if (param_3 == 3) {
                     DAT_0054cc30 = 2;
@@ -108,7 +108,7 @@ int __stdcall FUN_00536840(int param_1, int param_2, int param_3, int param_4)
             *(char *)DAT_0054ccb0 = 0;
             DAT_005498b4 = 1;
             DdePostAdvise(DAT_0071c8dc, DAT_005498e4, DAT_0054ba50);
-            FUN_00537790(0xfa0);
+            wait_for_messages(0xfa0);
             FUN_005352d0(0, 0, 0, 0);
             return 1;
         }

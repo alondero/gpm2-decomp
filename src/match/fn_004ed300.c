@@ -18,7 +18,7 @@ extern unsigned int DAT_005b08d0;
 extern unsigned int DAT_005b08d4;
 extern unsigned int DAT_005b08dc;
 extern unsigned int DAT_005b0a84;
-extern unsigned int DAT_006dacd0;
+extern unsigned int window_dc;
 extern unsigned int DAT_0071b1cc;
 extern unsigned short _DAT_005b0478;
 extern unsigned short _DAT_005b047a;
@@ -27,7 +27,7 @@ extern unsigned int _DAT_005b04bc;
 extern char s_flis_6b_fli_0071b1d0[];
 int FUN_004ed4e0(void);
 int FUN_004edbb0(int param_1, char *param_2);
-int FUN_004edd10(int param_1);
+int stop_movie(int param_1);
 int FUN_004eded0(void);
 int FUN_004ee2b0(char *param_1);
 unsigned int FUN_004ee970(unsigned int param_1);
@@ -40,7 +40,7 @@ FUN_004ed300(char *param_1, unsigned int param_2, int param_3, unsigned int para
 {
     int iVar1;
 
-    FUN_004edd10(0);
+    stop_movie(0);
     DAT_005b047c = param_7;
     _DAT_005b04b4 = 0;
     DAT_005b03ec = 0;
@@ -48,10 +48,10 @@ FUN_004ed300(char *param_1, unsigned int param_2, int param_3, unsigned int para
     iVar1 = FUN_004edbb0(&DAT_005b03f0, param_1);
     if ((iVar1 >= 0) && (0 < FUN_004ee2b0(param_2))) {
         if (FUN_004ee970(&DAT_005b04d0) == 0) {
-            FUN_004edd10(1);
+            stop_movie(1);
             return 0;
         }
-        WinGSetDIBColorTable(DAT_006dacd0, 0, 0x100, &DAT_005b04d0);
+        WinGSetDIBColorTable(window_dc, 0, 0x100, &DAT_005b04d0);
         if ((param_6 & 0x200) != 0) {
             _DAT_005b0478 = 0;
             _DAT_005b047a = 0;

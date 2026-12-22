@@ -12,10 +12,10 @@ int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int show_page(unsigned int param_1);
 int add_icon_bar(void);
-int FUN_004deaa0(void);
-int FUN_004ded40(void);
+int draw_diary_page(void);
+int diary_page_action(void);
 
-void FUN_004de950(void)
+void show_diary_page(void)
 {
     int local_4c;
     unsigned int local_48 [17];
@@ -39,7 +39,7 @@ void FUN_004de950(void)
     local_48[0xf] = 0x79;
     local_48[0x10] = 0x75;
     control_pictures = page_button_pictures;
-    open_page(FUN_004deaa0, FUN_004ded40, ignore_key);
+    open_page(draw_diary_page, diary_page_action, ignore_key);
     add_control(0, &DAT_0071a8c8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (local_4c = 0; local_4c < (int)(unsigned int)races_in_season; local_4c = local_4c + 1) {
         add_control((int)(short)(&season_tracks)[local_4c], &DAT_0071a8cc, 0x2a, local_4c * 0x14 + 0x6c, 1,

@@ -9,10 +9,10 @@ int draw_number();
 int draw_text();
 int driver_name();
 void draw_page_background();
-int FUN_00527180();
-void FUN_0052c5d0();
+int car_number();
+void draw_two_cars_panel();
 
-void FUN_0052c400(void)
+void draw_two_cars_page(void)
 {
     struct frame {
         int driver;
@@ -32,10 +32,10 @@ void FUN_0052c400(void)
                 f.xx = 0x1bf;
             }
             text_colour = 0xdc;
-            f.xx = draw_number(FUN_00527180(f.driver), f.xx, f.yy, 0) + 6;
+            f.xx = draw_number(car_number(f.driver), f.xx, f.yy, 0) + 6;
             text_colour = 0xb;
             draw_text(driver_name(cars[f.driver].driver), f.xx, f.yy, 0);
         }
     }
-    FUN_0052c5d0(0xffff, 0);
+    draw_two_cars_panel(0xffff, 0);
 }

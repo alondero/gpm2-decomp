@@ -14,14 +14,14 @@ extern int panel_flags;
 extern int panel_control_count;
 void load_backdrop(char *, int);
 void open_panel(int, int, int, int, int, int);
-void FUN_0043da90(void);
-void FUN_0043dcb0(void);
-void FUN_00449fb0(int);
+void draw_team_logo_panel(void);
+void team_logo_panel_action(void);
+void add_customise_buttons(int);
 void add_panel_area(int, int, int, int, int);
 void show_panel(int);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 
-void FUN_0043d810(void)
+void show_team_logo_panel(void)
 {
     struct frame {
         int string;
@@ -35,11 +35,11 @@ void FUN_0043d810(void)
     DAT_00697430 = teams[page_choice_1].logo;
     LoadStringA(app_instance, 0x118a, text_buffer, 0xff);
     f.string = (int)text_buffer;
-    open_panel(f.string, 0x160, 0x140, 8, (int)FUN_0043da90, (int)FUN_0043dcb0);
+    open_panel(f.string, 0x160, 0x140, 8, (int)draw_team_logo_panel, (int)team_logo_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     panel_flags |= 0x20;
-    FUN_00449fb0(2);
+    add_customise_buttons(2);
     f.x = panel_x + 0x19;
     f.y = panel_y + 0x37;
 

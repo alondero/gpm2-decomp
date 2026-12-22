@@ -137,6 +137,20 @@ def test_rename_avoids_a_name_the_function_already_uses(ledger):
     assert match_read.rename_proposals("extern int DAT_00700000;\nint f(int player)\n{\n    return DAT_00700000 + player;\n}\n") == []
 
 
+def test_rename_declares_a_function_once_when_the_file_also_uses_its_address_as_data(ledger):
+    text = ("extern char DAT_00401000[];\nextern int FUN_00401000();\n\n"
+            "int f(void)\n{\n    FUN_00401000();\n    return (int)DAT_00401000;\n}\n")
+    assert match_read.rename_proposals(text)[0] == (
+        "extern int add_points();\n\nint f(void)\n{\n    add_points();\n    return (int)add_points;\n}\n")
+
+
+def test_rename_joins_an_address_with_the_name_the_file_already_declares(ledger):
+    text = ("extern int player;\nextern int DAT_00700000;\n\n"
+            "int f(void)\n{\n    return player + DAT_00700000;\n}\n")
+    assert match_read.rename_proposals(text)[0] == (
+        "extern int player;\n\nint f(void)\n{\n    return player + player;\n}\n")
+
+
 def test_padding_can_be_limited_to_named_headers(monkeypatch):
     done = []
     monkeypatch.setattr(match_read, "neutral_padding", lambda session, header: done.append(header))

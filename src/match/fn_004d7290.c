@@ -18,18 +18,18 @@ int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int show_page(unsigned int param_1);
 int disable_control(int param_1);
 int add_icon_bar(void);
-int FUN_004d7390(void);
-int FUN_004d75a0(void);
+int draw_mail_list_page(void);
+int mail_list_page_action(void);
 int FUN_004d77a0(void);
 
-void FUN_004d7290(void)
+void show_mail_list_page(void)
 {
     int local_8;
 
     local_8 = 1;
     load_file(s_handfont_edy_0071a830, &DAT_00705cf0, 0xe000);
     FUN_004d77a0();
-    open_page(FUN_004d7390, FUN_004d75a0, ignore_key);
+    open_page(draw_mail_list_page, mail_list_page_action, ignore_key);
     add_control(0, &DAT_0071a840, 0x23a, 0x167, 0, 0x402e, 0, 7, 0);
     add_control(0, &DAT_0071a844, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (; local_8 < 0xf; local_8 = local_8 + 1) {

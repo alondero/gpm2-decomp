@@ -5,7 +5,7 @@
 
 extern char DAT_00418f70[];
 extern char DAT_00419000[];
-extern short DAT_00645d02;
+extern short page_context;
 extern char page_text[];
 extern char DAT_00692f9c[];
 extern int DAT_0069c920;
@@ -28,12 +28,12 @@ extern int add_panel_control();
 extern int show_panel();
 extern int driver_name();
 extern int advance_game();
-extern int FUN_00413200();
-extern int FUN_00418e90();
-extern int FUN_00419220();
+extern int load_team_drivers_page();
+extern int contract_value();
+extern int show_choose_seat_panel();
 extern int FUN_00419450();
 extern int FUN_00419950();
-extern int FUN_00425900();
+extern int show_illegal_car_letter_page();
 extern int FUN_00426fe0();
 extern int FUN_004281c0();
 extern int show_message();
@@ -44,7 +44,7 @@ extern int atoi();
 extern int atol();
 extern int sprintf();
 
-void FUN_004189d0(void)
+void driver_offer_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -66,7 +66,7 @@ void FUN_004189d0(void)
         FUN_0046f7d0(1, 4);
         break;
     case 0:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
         }
         else {
             advance_game(0);
@@ -84,7 +84,7 @@ void FUN_004189d0(void)
         }
         break;
     case 5:
-        FUN_00419220();
+        show_choose_seat_panel();
         break;
     }
     if (active_control > 5) {
@@ -96,14 +96,14 @@ void FUN_004189d0(void)
                 if (_f.local_4 == 0x47) {
                     DAT_006b7420 = 8;
                     DAT_006b7578 = page_choice_1;
-                    FUN_00425900(_f.local_4);
+                    show_illegal_car_letter_page(_f.local_4);
                     FUN_00419450(player_team, page_choice_1, page_choice_3);
                 }
                 else {
                     if (_f.local_4 == 0x48 && drivers[page_choice_1].team != player_team) {
                         DAT_006b7420 = 8;
                         DAT_006b7578 = page_choice_1;
-                        FUN_00425900(_f.local_4);
+                        show_illegal_car_letter_page(_f.local_4);
                     }
                 }
             }
@@ -118,14 +118,14 @@ void FUN_004189d0(void)
             return;
         case 2:
             if (page_choice_2 == 1 && drivers[page_choice_1].contract_races_left == 0 && drivers[page_choice_1].team == player_team) {
-                FUN_00425900(0x47);
+                show_illegal_car_letter_page(0x47);
             }
             else {
-                FUN_00413200();
+                load_team_drivers_page();
             }
             return;
         case 4:
-            DAT_006b7414 = FUN_00418e90(page_choice_1);
+            DAT_006b7414 = contract_value(page_choice_1);
             DAT_0069c920 = driver_name(page_choice_1);
             LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
             _f.local_14 = (int)text_buffer;

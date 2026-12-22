@@ -13,7 +13,7 @@ int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int draw_panel_title(int param_1);
 
-void FUN_0043fa00(void)
+void draw_driver_salary_panel(void)
 {
     int local_8;
     char *pcVar1;

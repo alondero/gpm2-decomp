@@ -14,8 +14,8 @@ extern unsigned char DAT_006515a0;
 extern unsigned char DAT_006515fa;
 extern unsigned char session_type;
 extern unsigned short DAT_0067d82c;
-int FUN_004823f0(unsigned int param_1, int param_2);
-int FUN_00482840(unsigned int param_1, unsigned int param_2);
+int draw_race_buttons(unsigned int param_1, int param_2);
+int update_race_panel(unsigned int param_1, unsigned int param_2);
 int team_car(int param_1, int param_2);
 int FUN_0051f4e0(int param_1, int param_2);
 int send_race_action(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
@@ -50,14 +50,14 @@ void FUN_00489aa0(unsigned int param_1, int param_2)
     DAT_0067d82c++;
 
     (&DAT_006515a0)[cars[frame.result].team] = 0;
-    cars[frame.result].field_018 = 0;
+    cars[frame.result].hidden = 0;
     cars[frame.result].field_506 = 0;
-    cars[frame.result].field_078 = 0;
+    cars[frame.result].pit_request = 0;
     if ((network_mode != 0) && (network_player != 0)) {
-        send_race_action(0, frame.result, 5, (int)cars[frame.result].field_078, 0);
+        send_race_action(0, frame.result, 5, (int)cars[frame.result].pit_request, 0);
     }
-    cars[frame.result].field_074 =
-        cars[frame.result].field_074 & 0xffffffef;
+    cars[frame.result].flags =
+        cars[frame.result].flags & 0xffffffef;
     cars[frame.result].state = 0x85;
     (&DAT_006515fa)[param_2 * 0x62]++;
 
@@ -72,8 +72,8 @@ session_flags:
     ;
     if ((network_mode != 0) && (network_player != param_2)) goto skip_session;
     if (focus_car == frame.result) {
-        FUN_00482840(0xffff, 1);
-        FUN_004823f0(0, 1);
+        update_race_panel(0xffff, 1);
+        draw_race_buttons(0, 1);
     }
 skip_session:
     ;

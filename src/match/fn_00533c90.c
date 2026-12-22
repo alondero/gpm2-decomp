@@ -10,7 +10,7 @@ int strcat();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 __declspec(dllimport) int __stdcall SetWindowTextA(int, char *);
 
-void FUN_00533c90(int mode)
+void set_window_title(int mode)
 {
     struct {
         int text;

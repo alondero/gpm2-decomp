@@ -12,7 +12,7 @@ extern char text_buffer[];
 extern short player_team;
 extern char DAT_006e574c[];
 extern char title_buffer[];
-extern int DAT_006e8b04;
+extern int page_subject;
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
@@ -20,18 +20,18 @@ extern int panel_control;
 extern int active_control;
 extern int close_panel();
 extern int refresh_panel();
-extern int FUN_00416180();
+extern int draw_pick_driver_to_hire_panel();
 extern int FUN_00416e90();
 extern int FUN_00429720();
 extern int FUN_0042a220();
 extern int FUN_0042aa90();
-extern int FUN_0042af30();
+extern int driver_has_next_contract();
 extern int find_driver();
 extern int show_message();
 extern int show_page();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_00416490(void)
+void pick_driver_to_hire_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -53,18 +53,18 @@ void FUN_00416490(void)
     switch (panel_control) {
     case 0:
         close_panel(0);
-        DAT_006e8b04 = player_team;
+        page_subject = player_team;
         if (network_mode != 0) {
             show_page(0);
         }
         return;
     case 1:
-        _f.local_10 = find_driver(DAT_006e8b04, DAT_006b7575) - 1;
+        _f.local_10 = find_driver(page_subject, DAT_006b7575) - 1;
         if (DAT_006b7588 == 0xd) {
         }
         else {
-            DAT_006e8b04 = DAT_006b7588;
-            _f.local_10 = find_driver(DAT_006e8b04, DAT_006b7575) - 1;
+            page_subject = DAT_006b7588;
+            _f.local_10 = find_driver(page_subject, DAT_006b7575) - 1;
             _f.local_c = find_driver(player_team, page_choice_2) - 1;
             if (_f.local_c == -1 && _f.local_10 >= 0 && FUN_00429720(_f.local_10) == 0) {
                 LoadStringA(app_instance, 0x2205, (int)title_buffer, 0xff);
@@ -74,7 +74,7 @@ void FUN_00416490(void)
                 show_message(main_window, _f.local_1c, _f.local_18, 0);
             }
             else {
-                if (_f.local_10 >= 0 && FUN_0042af30(_f.local_10) == 1) {
+                if (_f.local_10 >= 0 && driver_has_next_contract(_f.local_10) == 1) {
                     LoadStringA(app_instance, 0x2205, (int)title_buffer, 0xff);
                     _f.local_20 = (int)title_buffer;
                     LoadStringA(app_instance, 0x2204, (int)text_buffer, 0xff);
@@ -120,7 +120,7 @@ void FUN_00416490(void)
         _f.local_c = find_driver(player_team, page_choice_2) - 1;
         _f.local_10 = find_driver(_f.local_14, _f.local_8);
         if (_f.local_10 != 0 || _f.local_14 == 0xd) {
-            if (_f.local_10 > 0 && FUN_0042af30(_f.local_10 - 1) != 0) {
+            if (_f.local_10 > 0 && driver_has_next_contract(_f.local_10 - 1) != 0) {
                 LoadStringA(app_instance, 0x2205, (int)title_buffer, 0xff);
                 _f.local_28 = (int)title_buffer;
                 LoadStringA(app_instance, 0x2204, (int)text_buffer, 0xff);
@@ -130,7 +130,7 @@ void FUN_00416490(void)
             else {
                 DAT_006b7588 = (char)_f.local_14;
                 DAT_006b7575 = (char)_f.local_8;
-                FUN_00416180();
+                draw_pick_driver_to_hire_panel();
                 refresh_panel();
             }
         }

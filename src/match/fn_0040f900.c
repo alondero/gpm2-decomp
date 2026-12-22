@@ -13,7 +13,7 @@ extern unsigned int framebuffer;
 extern char s_c__gpm2_work_map_d_dat_00715a00[];
 extern char s_c__gpm2_work_new3_allcols_pcx_007159c0[];
 extern char s_c__gpm2_work_new3_mapcols_pcx_007159e0[];
-unsigned int FUN_00403510(LPCSTR param_1, LPCCH param_2, UINT param_3);
+unsigned int save_file(LPCSTR param_1, LPCCH param_2, UINT param_3);
 int load_backdrop(char *param_1, unsigned int param_2);
 int save_screen(void);
 int memset();
@@ -48,6 +48,6 @@ void FUN_0040f900(void)
             gg = gg + 1;
         }
         sprintf(pp, s_c__gpm2_work_map_d_dat_00715a00, aa);
-        FUN_00403510(pp, ww, 0x100);
+        save_file(pp, ww, 0x100);
     }
 }

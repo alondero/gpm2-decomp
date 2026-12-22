@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004de6b0.
 
-extern char DAT_005beb90[];
+#include "mail.h"
+
 extern char mail_count[];
-struct block_42 { char bytes[42]; };
 
 void FUN_004de6b0(int param_1)
 {
@@ -12,8 +12,8 @@ void FUN_004de6b0(int param_1)
 
     local_4_l = 0;
     for (local_8 = 0; *(short *)(mail_count + param_1 * 2) > local_8; local_8++) {
-        if (((short (*)[21])(DAT_005beb90 + param_1 * 0xb7c))[local_8][0] >= 0) {
-            *(struct block_42 *)(DAT_005beb90 + ((&param_1)[0] + 0) * 0xb7c + local_4_l * 0x2a) = *(struct block_42 *)(DAT_005beb90 + ((&param_1)[0] + 0) * 0xb7c + local_8 * 0x2a);
+        if (((short (*)[21])(mail[param_1]))[local_8][0] >= 0) {
+            mail[(&param_1)[0]][local_4_l] = mail[(&param_1)[0]][local_8];
             local_4_l++;
         }
     }

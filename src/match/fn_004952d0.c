@@ -6,7 +6,7 @@
 
 extern char weather_now;
 extern unsigned char session_type;
-extern short DAT_0069cefa;
+extern short minimum_weight;
 
 void FUN_004952d0(int param_1)
 {
@@ -98,7 +98,7 @@ void FUN_004952d0(int param_1)
         else {
             local_10_f += *(int *)((char *)&local_8c_p + (local_c_g - 6) * 0x14 + weather_now * 4) * 0x1f4;
         }
-        local_8 = cars[param_1].field_576 - DAT_0069cefa;
+        local_8 = cars[param_1].weight - minimum_weight;
         local_8 += cars[param_1].fuel_laps * 2;
         if (cars[param_1].fuel_laps > 7) {
             local_8 += (cars[param_1].fuel_laps - 7) * 0x64;

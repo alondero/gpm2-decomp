@@ -10,7 +10,7 @@
 extern int unused_0;
 extern int DAT_006909e0;
 extern int page_choice_3;
-extern char DAT_0069ced4;
+extern char newest_legal_part;
 extern char DAT_0069f16c;
 extern char DAT_006b9560;
 extern short player_team;
@@ -88,7 +88,7 @@ void FUN_0045aa80(unsigned int param_1)
         f.local_e4 = (unsigned int)f.local_dc[param_1] + (param_1 & 3) * 0x45 + 0xb6;
         FUN_00409670(0, f.local_e4, f.iVar1, 0x3c, 0x2c, graphics_buffer, f.local_e8);
         draw_bevel(f.local_e4, f.iVar1, f.local_e4 + 0x3c, f.iVar1 + 0x2c, f.local_100, f.local_100, 0);
-        if ((int)*(char *)((int)&DAT_0069ced4 + page_choice_3) < (int)param_1) {
+        if ((int)*(char *)((int)&newest_legal_part + page_choice_3) < (int)param_1) {
             draw_picture(2, f.local_e4 + 0xf, f.iVar1 + 9, 0x28, 0x24, &DAT_006b9560);
         }
         show_area(f.local_e4, f.iVar1, 0x3d, 0x2d);

@@ -7,9 +7,9 @@ extern int app_instance;
 extern int main_window;
 void FUN_005066c0();
 void FUN_00504cf0();
-void FUN_00507e90();
+void close_notice();
 void show_message();
-void FUN_0043b8a0();
+void show_career_options_page();
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int size);
 
 void FUN_0050a530(char param_1)
@@ -24,7 +24,7 @@ void FUN_0050a530(char param_1)
     FUN_005066c0();
     DAT_0057b294 = 0;
     FUN_00504cf0();
-    FUN_00507e90();
+    close_notice();
     switch (param_1) {
     case 2:
         LoadStringA(app_instance, 0x3b64, (char *)text_buffer, 0xff);
@@ -47,5 +47,5 @@ void FUN_0050a530(char param_1)
         show_message(main_window, f.fallback, (int)"Grand Prix Manager 2", 0);
         break;
     }
-    FUN_0043b8a0();
+    show_career_options_page();
 }

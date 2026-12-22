@@ -8,12 +8,12 @@ int open_page();
 int add_control();
 int show_page();
 int store_window();
-int FUN_004fb680();
-int FUN_004fbbf0();
+int draw_test_report_page();
+int test_report_page_action();
 
-void FUN_004fb610()
+void show_test_report_page()
 {
-    open_page(FUN_004fb680, FUN_004fbbf0, no_key_action);
+    open_page(draw_test_report_page, test_report_page_action, no_key_action);
     add_control(0, &DAT_0071b614, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     show_page(0);
     store_window(0, main_window);

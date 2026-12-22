@@ -29,11 +29,11 @@ int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3,
 int add_panel_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int show_panel(unsigned char param_1);
 int load_backdrop(char *param_1, unsigned int param_2);
-int FUN_00447210(void);
-int FUN_00447400(void);
+int draw_car_colours_panel(void);
+int car_colours_panel_action(void);
 int disable_control(int param_1);
 
-void FUN_00446fe0(void)
+void show_car_colours_panel(void)
 {
     struct {
         char *text;
@@ -59,7 +59,7 @@ void FUN_00446fe0(void)
     load_file(s_resulcar_edy_00717318, graphics_buffer, 0xd200);
     LoadStringA(app_instance, 0x1270, &text_buffer, 0xff);
     s.text = &text_buffer;
-    open_panel(s.text, 0x184, 0x100, 0, FUN_00447210, FUN_00447400);
+    open_panel(s.text, 0x184, 0x100, 0, draw_car_colours_panel, car_colours_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     panel_flags = panel_flags | 0x20;

@@ -9,7 +9,7 @@ extern char weather_now;
 extern unsigned char session_type;
 extern int FUN_00487130();
 extern int FUN_005126f0();
-extern int FUN_00527180();
+extern int car_number();
 extern int rand();
 
 int FUN_0049d3a0(int param_1, int param_2)
@@ -35,12 +35,12 @@ int FUN_0049d3a0(int param_1, int param_2)
         if (param_2 != -1) {
             if (teams[cars[param_2].team].control != 1) {
                 if (weather_now <= 1 && cars[param_2].lap >= 5) {
-                    cars[param_2].field_078 = 1;
+                    cars[param_2].pit_request = 1;
                 }
             }
             else {
                 if (FUN_00487130() != 6) {
-                    FUN_005126f0(param_2, FUN_00527180(param_2), 0x65, 0);
+                    FUN_005126f0(param_2, car_number(param_2), 0x65, 0);
                 }
             }
         }

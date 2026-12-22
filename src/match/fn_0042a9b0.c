@@ -6,10 +6,10 @@
 extern unsigned int page_choice_1;
 extern unsigned int DAT_006b7428;
 extern unsigned int DAT_006b7580;
-extern unsigned int DAT_006e8b04;
+extern unsigned int page_subject;
 extern unsigned int panel_control;
 int close_panel(unsigned char param_1);
-int FUN_00415ee0(void);
+int show_pick_driver_to_hire_panel(void);
 int FUN_00416e90(void);
 int FUN_0042a4c0(int param_1, int param_2);
 int FUN_0042a680(int param_1);
@@ -21,12 +21,12 @@ void FUN_0042a9b0(void)
     switch (panel_control) {
     case 0:
         close_panel(4);
-        FUN_00415ee0();
+        show_pick_driver_to_hire_panel();
         break;
     case 1:
         close_panel(4);
         page_choice_1 = 0x4e;
-        DAT_006e8b04 = 0xe;
+        page_subject = 0xe;
         DAT_006b7428 = panel_controls[DAT_006b7580].value;
         page_choice_1 = DAT_006b7428;
         FUN_00416e90();

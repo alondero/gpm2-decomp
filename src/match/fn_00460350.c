@@ -22,7 +22,7 @@ int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5
 int draw_page_background(char param_1);
 int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 
-void FUN_00460350(void)
+void draw_facilities_page(void)
 {
     struct {
         int old_id;

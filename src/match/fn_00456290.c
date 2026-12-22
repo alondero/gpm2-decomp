@@ -20,11 +20,11 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
 int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int show_panel(unsigned char param_1);
-int FUN_00456930(void);
-int FUN_004569e0(void);
+int draw_pick_internal_part_panel(void);
+int pick_internal_part_panel_action(void);
 unsigned int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
 
-void FUN_00456290(int param_1)
+void show_pick_internal_part_panel(int param_1)
 {
     struct {
         int cccc;
@@ -55,7 +55,7 @@ void FUN_00456290(int param_1)
     page_choice_3 = param_1;
     LoadStringA(app_instance, 0x1a0e, &text_buffer, 0xff);
     frame.ff = (int)&text_buffer;
-    open_panel(frame.ff, 0x140, 0x180, 0, FUN_00456930, FUN_004569e0);
+    open_panel(frame.ff, 0x140, 0x180, 0, draw_pick_internal_part_panel, pick_internal_part_panel_action);
     panel_y = panel_y - 8;
     LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
     frame.ss = (int)&text_buffer;

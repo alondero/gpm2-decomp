@@ -7,7 +7,7 @@
 #undef sprintf
 #include "track.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char text_buffer;
 extern short player_team;
 extern int app_instance;
@@ -23,12 +23,12 @@ void FUN_004654a0(void)
         char local_cc[200];
     } s;
 
-    if (DAT_00645d02 == 5) {
+    if (page_context == 5) {
         LoadStringA(app_instance, 0x2406, &text_buffer, 0xff);
         s.title5 = &text_buffer;
         FUN_00465570(s.title5);
     }
-    else if (DAT_00645d02 == 7) {
+    else if (page_context == 7) {
         LoadStringA(app_instance, 0x2700, &text_buffer, 0xff);
         s.title7 = &text_buffer;
         sprintf(s.local_cc, s.title7, session_track.name);

@@ -8,10 +8,10 @@ extern unsigned char DAT_0066d254;
 extern unsigned int DAT_0066e53c;
 extern unsigned char DAT_00718760;
 extern unsigned char DAT_0071b344;
-int FUN_0048b350(void);
+int race_step(void);
 int FUN_00509060(unsigned char param_1, int param_2);
 
-void FUN_0048b2a0(void)
+void race_timer(void)
 {
     unsigned char local_4;
 
@@ -29,7 +29,7 @@ void FUN_0048b2a0(void)
         }
         DAT_00718760 = 1;
         if (DAT_0066e53c != 0) {
-            FUN_0048b350();
+            race_step();
         }
         DAT_00718760 = 0;
     }

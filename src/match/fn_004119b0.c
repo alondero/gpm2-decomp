@@ -6,7 +6,7 @@ int palette_is_black();
 int no_key_action();
 void fade_to_black();
 void FUN_00504cf0();
-void FUN_0043b8a0();
+void show_career_options_page();
 
 void __stdcall FUN_004119b0(int param_1, int param_2, int param_3, int param_4)
 {
@@ -15,5 +15,5 @@ void __stdcall FUN_004119b0(int param_1, int param_2, int param_3, int param_4)
         fade_to_black(no_key_action);
     }
     FUN_00504cf0();
-    FUN_0043b8a0();
+    show_career_options_page();
 }

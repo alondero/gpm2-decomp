@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00507e90.
 
-extern int DAT_0055d5c4;
+extern int notice_window;
 extern int DAT_0055d5c8;
 extern int DAT_0055d5d0;
 extern int (*DAT_0055d69c)(int);
@@ -10,11 +10,11 @@ void FUN_0050a6f0();
 int FUN_0050ab30();
 __declspec(dllimport) int __stdcall DestroyWindow(int);
 
-void FUN_00507e90()
+void close_notice()
 {
-    if (DAT_0055d5c4 != 0) {
-        DestroyWindow(DAT_0055d5c4);
-        DAT_0055d5c4 = 0;
+    if (notice_window != 0) {
+        DestroyWindow(notice_window);
+        notice_window = 0;
         FUN_0050a6f0();
         set_cursor(0x7f00);
         if (DAT_0055d69c != 0) {

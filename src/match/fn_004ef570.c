@@ -26,7 +26,7 @@ int FUN_00429f90(void);
 int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
 int sprintf();
 
-void FUN_004ef570(void)
+void draw_spares_contract_page(void)
 {
     struct {
         int cache6;

@@ -8,7 +8,7 @@ typedef int code();
 
 extern unsigned int network_mode;
 extern unsigned char session_type;
-extern char DAT_0067db2b;
+extern char session_started;
 extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
@@ -19,11 +19,11 @@ int palette_is_black(void);
 int FUN_004118c0(int param_1);
 int load_backdrop(char *param_1, unsigned int param_2);
 int FUN_0042cc20(void);
-int FUN_0043b8a0(void);
+int show_career_options_page(void);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int resume_race_clock(void);
 int fade_to_black(code *param_1);
-int FUN_004f4b30(void);
+int close_windows(void);
 
 void FUN_004117b0(void)
 {
@@ -40,20 +40,20 @@ void FUN_004117b0(void)
             FUN_004118c0(0);
         }
         else {
-            FUN_004f4b30();
+            close_windows();
             GetSystemMenu(main_window, 1);
             iVar1 = palette_is_black();
             if (iVar1 != 0) {
                 fade_to_black(no_key_action);
             }
             FUN_0042cc20();
-            FUN_0043b8a0();
+            show_career_options_page();
             if (iVar1 != 0) {
                 load_backdrop(s_dumgame_pcx_00715c18, 0x104);
             }
         }
     }
-    else if ((session_type != 0) && (DAT_0067db2b == 1)) {
+    else if ((session_type != 0) && (session_started == 1)) {
         resume_race_clock();
     }
 }

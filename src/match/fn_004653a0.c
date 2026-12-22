@@ -6,15 +6,15 @@
 #include "team.h"
 
 extern unsigned int DAT_00680408;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern int mouse_x;
 extern short player_team;
 extern int panel_control;
 int close_panel(int param_1);
 int refresh_panel();
-int FUN_004650b0(void);
+int draw_staff_time_panel(void);
 
-void FUN_004653a0(void)
+void staff_time_panel_action(void)
 {
     short *psVar2;
 
@@ -36,8 +36,8 @@ void FUN_004653a0(void)
     if (panel_control != 0) {
         *psVar2 = ((*psVar2 < 100 ? *psVar2 : 100) > 0) ?
             (*psVar2 < 100 ? *psVar2 : 100) : 0;
-        DAT_006b3d28 = 1;
-        FUN_004650b0();
+        unsaved_changes = 1;
+        draw_staff_time_panel();
         refresh_panel();
     }
 }

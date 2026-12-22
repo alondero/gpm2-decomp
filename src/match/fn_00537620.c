@@ -8,7 +8,7 @@ extern int DAT_0054cca8;
 int __stdcall DdeGetData(int, int, int, int);
 int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
 int FUN_00534c60();
-void FUN_00507f90();
+void wait_for_network();
 void FUN_005354c0();
 void FUN_00534e40();
 void FUN_005072d0();
@@ -33,7 +33,7 @@ void FUN_00537620(int param_1)
             f.scan = f.ptr + 1;
             if (*(int *)(f.scan + 2) != 0x4b && *(int *)(f.scan + 2) != 0x50) {
             } else {
-                FUN_00507f90(0x5dc);
+                wait_for_network(0x5dc);
             }
             FUN_005354c0(*(signed char *)f.ptr, f.ptr, f.data);
             FUN_00534e40(&f.ptr);

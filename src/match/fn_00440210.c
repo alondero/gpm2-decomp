@@ -29,13 +29,13 @@ int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3,
 int add_panel_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int show_panel(unsigned char param_1);
 int load_backdrop(char *param_1, unsigned int param_2);
-int FUN_00440620(void);
-int FUN_00440b00(void);
-int FUN_00449fb0(unsigned char param_1);
-int FUN_0046f4f0(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int draw_customise_engine_panel(void);
+int customise_engine_panel_action(void);
+int add_customise_buttons(unsigned char param_1);
+int add_panel_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
 char * trim_name(char *param_1, char *param_2);
 
-void FUN_00440210(int param_1)
+void show_customise_engine_panel(int param_1)
 {
     struct frame {
         int title;
@@ -65,7 +65,7 @@ void FUN_00440210(int param_1)
     }
     LoadStringA(app_instance, page_choice_2 + 0x11e3, &text_buffer, 0xff);
     f.title = (int)&text_buffer;
-    open_panel(f.title, 0x260, f.x, f.selected, (void *)FUN_00440620, (void *)FUN_00440b00);
+    open_panel(f.title, 0x260, f.x, f.selected, (void *)draw_customise_engine_panel, (void *)customise_engine_panel_action);
     if (page_choice_2 != 5) {
         panel_width = panel_width - 0xa4;
     }
@@ -75,7 +75,7 @@ void FUN_00440210(int param_1)
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
-    FUN_00449fb0(2);
+    add_customise_buttons(2);
     if (page_choice_2 != 5) {
         add_panel_area(0, panel_x + 0xc5, 0x50, panel_x + 300, f.count * f.step + 0x4a);
     }
@@ -102,10 +102,10 @@ void FUN_00440210(int param_1)
             break;
         }
         trim_name(f.first, f.text);
-        FUN_0046f4f0(0x14, (f.step | 0) * f.row + 0x2c, 0xa5, (f.step | 0) * f.row + 0x3e, 0, f.height, f.text, 8);
+        add_panel_text_field(0x14, (f.step | 0) * f.row + 0x2c, 0xa5, (f.step | 0) * f.row + 0x3e, 0, f.height, f.text, 8);
         if (page_choice_2 == 5) {
             trim_name(f.second, f.text);
-            FUN_0046f4f0(200, (f.step | 0) * f.row + 0x2c, 0x17c, (f.step | 0) * f.row + 0x3e, 0, f.height, f.text, 8);
+            add_panel_text_field(200, (f.step | 0) * f.row + 0x2c, 0x17c, (f.step | 0) * f.row + 0x3e, 0, f.height, f.text, 8);
         }
     }
 LOOP0_DONE:

@@ -19,7 +19,7 @@ extern int panel_y;
 extern char text_buffer;
 extern short player_team;
 extern int panel_x;
-extern char DAT_006e9328;
+extern char staff_kind;
 extern int app_instance;
 extern int panel_width;
 extern char DAT_00715dfc;
@@ -78,14 +78,14 @@ void FUN_0041ec30(int param_1, int param_2)
             frame.color = 0xdc;
         }
         else {
-            if (FUN_0041d4d0((int)DAT_006e9328, frame.row) != 0xe) {
+            if (FUN_0041d4d0((int)staff_kind, frame.row) != 0xe) {
                 frame.color = 100;
             }
             else {
                 frame.color = 0xb;
             }
         }
-        switch(DAT_006e9328) {
+        switch(staff_kind) {
         case 4:
             frame.rowtext = &designer_names + (char)designers[frame.row].id * 0x14;
             frame.name = &team_names +

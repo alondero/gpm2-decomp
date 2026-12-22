@@ -7,7 +7,7 @@ extern int network_player;
 extern int page_choice_2;
 extern int page_choice_3;
 extern unsigned char season_number;
-int FUN_004ce7e0(void);
+int show_career_end_page(void);
 
 void FUN_004d2150(void)
 {
@@ -21,5 +21,5 @@ void FUN_004d2150(void)
     else {
         page_choice_3 = 0x39;
     }
-    FUN_004ce7e0();
+    show_career_end_page();
 }

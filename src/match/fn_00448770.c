@@ -12,18 +12,18 @@ int no_key_action(void);
 int show_main_page(void);
 int load_backdrop(char *param_1, unsigned int param_2);
 int FUN_0042bf40(void);
-int FUN_00448530(void);
-int FUN_00482840(unsigned int param_1, unsigned int param_2);
+int start_time_limit(void);
+int update_race_panel(unsigned int param_1, unsigned int param_2);
 int resume_race_clock(void);
 int fade_to_black(code *param_1);
 
-void FUN_00448770(void)
+void team_to_play_panel_action(void)
 {
     if (DAT_00697434 == 1) {
         close_panel(0);
         resume_race_clock();
         DAT_00647457 = 0;
-        FUN_00482840(0xffff, 1);
+        update_race_panel(0xffff, 1);
     }
     else {
         if (DAT_00697434 == 3) {
@@ -34,6 +34,6 @@ void FUN_00448770(void)
         close_panel(4);
         DAT_00715080 = 0xff;
         show_main_page();
-        FUN_00448530();
+        start_time_limit();
     }
 }

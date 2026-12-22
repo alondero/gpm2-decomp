@@ -11,7 +11,7 @@ struct Fun00538260Object {
 };
 
 extern int DAT_005487d8;
-extern struct Fun00538260Object *DAT_0071eaa4;
+extern struct Fun00538260Object *network_game;
 int free();
 int malloc();
 
@@ -27,12 +27,12 @@ int FUN_00538260()
         free(DAT_005487d8);
         DAT_005487d8 = 0;
     }
-    if (DAT_0071eaa4 != 0) {
-        s.result = DAT_0071eaa4->vtbl->read(DAT_0071eaa4, 0, &s.size);
+    if (network_game != 0) {
+        s.result = network_game->vtbl->read(network_game, 0, &s.size);
         if (s.result == 0x8877001e) {
             DAT_005487d8 = malloc(s.size);
             if (DAT_005487d8 != 0) {
-                s.result = DAT_0071eaa4->vtbl->read(DAT_0071eaa4, DAT_005487d8, &s.size);
+                s.result = network_game->vtbl->read(network_game, DAT_005487d8, &s.size);
             } else {
                 s.result = 0x8007000e;
             }

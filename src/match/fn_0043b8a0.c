@@ -11,7 +11,7 @@
 #undef strcpy
 
 extern unsigned char DAT_00697439;
-extern unsigned char DAT_006b3d28;
+extern unsigned char unsaved_changes;
 extern unsigned char DAT_006b4700;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
@@ -30,28 +30,28 @@ int load_backdrop(char *param_1, unsigned int param_2);
 int FUN_0042bf40(void);
 int FUN_0042cc20(void);
 int FUN_0043bc70(void);
-int FUN_0043bc80(void);
-int FUN_0043bcf0(void);
+int draw_career_options_page(void);
+int career_options_page_action(void);
 int FUN_0043d790(void);
-int FUN_004488d0(void);
+int stop_time_limit(void);
 int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int show_page(unsigned int param_1);
 int FUN_004a3cf0(void);
-int FUN_004a3d20(void);
-int FUN_004b3bb0(void);
-int FUN_004f4b30(void);
+int free_race_cars(void);
+int random_music(void);
+int close_windows(void);
 int store_window(int param_1, unsigned int param_2);
 unsigned int FUN_00504ca0(void);
-int FUN_00507e90(void);
+int close_notice(void);
 HCURSOR set_cursor(LPCSTR param_1);
 int FUN_0050ab30(void);
 int FUN_0050aba0(void);
-int FUN_00533c90(int param_1);
+int set_window_title(int param_1);
 int strcat();
 int strcpy();
 
-void FUN_0043b8a0(void)
+void show_career_options_page(void)
 {
     struct {
         int cc;
@@ -65,23 +65,23 @@ void FUN_0043b8a0(void)
     } frame;
 
     FUN_00504ca0();
-    FUN_00507e90();
-    FUN_00533c90(0);
+    close_notice();
+    set_window_title(0);
     if (DAT_00715000 != (HWND)0x0) {
         DestroyWindow(DAT_00715000);
     }
     DAT_00697439 = 1;
-    FUN_004488d0();
-    FUN_004f4b30();
+    stop_time_limit();
+    close_windows();
     FUN_0050aba0();
     FUN_0050ab30();
     _DAT_00716256 = 0;
-    DAT_006b3d28 = 0;
+    unsaved_changes = 0;
     FUN_0040d7b0();
     FUN_0042cc20();
     FUN_0043d790();
     FUN_0042bf40();
-    FUN_004a3d20();
+    free_race_cars();
     FUN_004a3cf0();
     set_cursor(0x7f00);
     DragAcceptFiles(main_window, 1);
@@ -90,7 +90,7 @@ void FUN_0043b8a0(void)
     }
     else {
         load_backdrop(&DAT_006b4700, 4);
-        open_page(FUN_0043bc80, FUN_0043bcf0, FUN_0043bc70);
+        open_page(draw_career_options_page, career_options_page_action, FUN_0043bc70);
         frame.local_8 = 0x22;
         frame.local_c = 0x46;
         frame.local_c = frame.local_c + 8;
@@ -118,7 +118,7 @@ void FUN_0043b8a0(void)
         add_control(2, frame.cc, frame.local_8, frame.local_c, 6, 0x6c, 2, 0, 0);
         store_window(0, main_window);
         show_page(0);
-        FUN_004b3bb0();
+        random_music();
         strcpy(frame.local_d4, s_talk_1_wav_0071700c);
         strcat(frame.local_d4, s__talk_2_wav_00717018);
         strcat(frame.local_d4, s__talk_3_wav_00717024);

@@ -4,7 +4,7 @@
 extern char text_buffer[];
 extern int app_instance;
 void FUN_005040e0();
-void FUN_00507d60();
+void open_notice();
 void FUN_00518b90();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
@@ -14,7 +14,7 @@ void FUN_00530970()
 
     LoadStringA(app_instance, 0x3b21, (int)text_buffer, 0xff);
     pp = (int)text_buffer;
-    FUN_00507d60(pp, 1, 0);
+    open_notice(pp, 1, 0);
     FUN_005040e0();
     FUN_00518b90();
 }

@@ -3,18 +3,18 @@
 
 extern short DAT_0069ced0;
 extern short DAT_0069ced2;
-extern char DAT_0069ced4;
-extern char DAT_0069cee7;
-extern short DAT_0069cefa;
-extern short DAT_0069cefc;
-extern short DAT_0069cefe;
+extern char newest_legal_part;
+extern char next_legal_part;
+extern short minimum_weight;
+extern short banned_driver_aids;
+extern short next_banned_driver_aids;
 extern short DAT_0069cf00;
 extern short DAT_0069cf02;
 extern int DAT_0069cf08;
 extern char races_in_season;
 extern short race_index;
 extern char season_number;
-int FUN_004c3c40(unsigned char param_1, unsigned char param_2, unsigned char param_3);
+int add_event(unsigned char param_1, unsigned char param_2, unsigned char param_3);
 
 void FUN_004c3a60(void)
 {
@@ -24,26 +24,26 @@ void FUN_004c3a60(void)
     } f;
 
     f.mask = 0;
-    f.mask = ((unsigned int)(unsigned short)DAT_0069cefc + 0) ^ (unsigned int)(unsigned short)DAT_0069cefe;
-    DAT_0069cefc = DAT_0069cefe;
+    f.mask = ((unsigned int)(unsigned short)banned_driver_aids + 0) ^ (unsigned int)(unsigned short)next_banned_driver_aids;
+    banned_driver_aids = next_banned_driver_aids;
     for (f.loop = 0; f.loop < 0x13; f.loop = f.loop + 1) {
-        if ((*(char *)((int)&DAT_0069ced4 + f.loop) + 0) != (&DAT_0069cee7)[f.loop]) {
+        if ((*(char *)((int)&newest_legal_part + f.loop) + 0) != (&next_legal_part)[f.loop]) {
             f.mask = f.mask | 1 << (f.loop + 9);
         }
-        *(unsigned char *)((int)&DAT_0069ced4 + f.loop) = (&DAT_0069cee7)[f.loop];
+        *(unsigned char *)((int)&newest_legal_part + f.loop) = (&next_legal_part)[f.loop];
     }
     if (DAT_0069cf00 != DAT_0069ced0) {
         f.mask = f.mask | 0x20000000;
         DAT_0069ced2 = DAT_0069ced0;
         DAT_0069ced0 = DAT_0069cf00;
     }
-    if ((DAT_0069cefa + 0) != DAT_0069cf02) {
+    if ((minimum_weight + 0) != DAT_0069cf02) {
         f.mask = f.mask | 0x10000000;
-        DAT_0069cefa = DAT_0069cf02;
+        minimum_weight = DAT_0069cf02;
     }
     DAT_0069cf08 = f.mask;
     if ((DAT_0069cf08 != 0) &&
         (((unsigned int)(unsigned char)season_number != 9) || ((int)(unsigned char)races_in_season > race_index + 1))) {
-        FUN_004c3c40(1, 0, 1, 1, f.mask, 0xffffffff);
+        add_event(1, 0, 1, 1, f.mask, 0xffffffff);
     }
 }

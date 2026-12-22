@@ -17,11 +17,11 @@ int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int show_page(unsigned int param_1);
 int play_music(int param_1);
-int FUN_0051fe30(void);
-int FUN_00520420(void);
+int draw_post_test_report_page(void);
+int post_test_report_page_action(void);
 int rand();
 
-void FUN_0051fc00(void)
+void show_post_test_report_page(void)
 {
     struct frame {
         unsigned int hour_carry;
@@ -69,7 +69,7 @@ void FUN_0051fc00(void)
         }
     }
     play_music(0x22, 0);
-    open_page((void *)FUN_0051fe30, (void *)FUN_00520420, (void *)no_key_action);
+    open_page((void *)draw_post_test_report_page, (void *)post_test_report_page_action, (void *)no_key_action);
     add_control(0, &DAT_0071c2e0, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     show_page(0);
 }

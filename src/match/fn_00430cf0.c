@@ -12,7 +12,7 @@ extern int unused_4;
 extern int unused_5;
 extern int unused_6;
 extern int unused_7;
-extern unsigned char DAT_00715f80;
+extern unsigned char part_count;
 int FUN_00430f10(void);
 int FUN_00474f00(unsigned int param_1);
 unsigned char * newest_part(int param_1, int param_2);
@@ -31,7 +31,7 @@ void FUN_00430cf0(void)
             teams[local_8].part_allocation[local_c] = 0;
             teams[local_8].part_facility_hired[local_c] = 0;
             if (teams[local_8].part_stage[local_c] == teams[local_8].part_stages_needed[local_c]) {
-                if ((&DAT_00715f80)[local_c] - 1 == newest_part(local_8, local_c)) {
+                if ((&part_count)[local_c] - 1 == newest_part(local_8, local_c)) {
                 }
                 else {
                     teams[local_8].part_stage[local_c] = 0;

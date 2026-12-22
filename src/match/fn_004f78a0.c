@@ -16,12 +16,12 @@ extern unsigned char DAT_0071b320;
 extern unsigned int current_window;
 extern char s_GPM_2_0071b318[];
 int FUN_004013c0(void);
-UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
 HDC FUN_0044dfc0(void);
 int FUN_0044e120(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4);
 unsigned int FUN_004f4bd0(int param_1, unsigned int param_2, int *param_3, unsigned char param_4, LPCSTR param_5, unsigned int param_6);
 int activate_window(int param_1);
-int FUN_004f5250(int param_1);
+int destroy_window(int param_1);
 int store_window(int param_1, unsigned int param_2);
 int restore_window(int param_1);
 int FUN_004f8570(void);
@@ -29,7 +29,7 @@ int FUN_004f8620(void);
 int __stdcall WinGGetDIBPointer(int, int);
 
 unsigned int
-FUN_004f78a0(int param_1, unsigned int param_2, char *param_3, unsigned int param_4, unsigned int param_5,
+open_window(int param_1, unsigned int param_2, char *param_3, unsigned int param_4, unsigned int param_5,
     unsigned int param_6, unsigned int param_7)
 {
 #pragma pack(push, 1)
@@ -73,7 +73,7 @@ FUN_004f78a0(int param_1, unsigned int param_2, char *param_3, unsigned int para
     _f.local_14 = (HDC)FUN_0044dfc0();
     _f.local_c = SelectObject(_f.local_14, DAT_00717604);
     SelectObject(_f.local_14, _f.local_c);
-    FUN_00408740(_f.local_14, palette, 0);
+    use_palette(_f.local_14, palette, 0);
     window_handle = 0;
     memory_dc = _f.local_14;
     framebuffer = WinGGetDIBPointer(_f.local_c, _f.local_440);
@@ -119,7 +119,7 @@ FUN_004f78a0(int param_1, unsigned int param_2, char *param_3, unsigned int para
         }
     }
     else {
-        FUN_004f5250(current_window);
+        destroy_window(current_window);
         current_window = 0;
     }
     return 1;

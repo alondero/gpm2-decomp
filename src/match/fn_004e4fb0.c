@@ -6,7 +6,7 @@
 
 extern char DAT_005be7c0;
 extern short DAT_005beb80;
-extern short DAT_00645d02;
+extern short page_context;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
@@ -18,7 +18,7 @@ int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_page_background(char param_1);
 int FUN_00465570(unsigned int param_1);
 
-void FUN_004e4fb0(void)
+void draw_high_scores_page(void)
 {
     struct {
         int ss;
@@ -39,7 +39,7 @@ void FUN_004e4fb0(void)
     s.local_24[5] = 0x1c2;
     s.local_24[6] = 0x208;
     draw_page_background(0x69);
-    if (DAT_00645d02 != 0) {
+    if (page_context != 0) {
         FUN_00465570(s_Grand_Prix_Manager_2_00715030);
     }
     s.local_24[7] = 0x50;

@@ -3,19 +3,19 @@
 
 extern int network_player;
 extern int network_mode;
-extern int DAT_00589fa4;
+extern int race_list_owner;
 extern short focus_car;
 extern int page_choice_1;
 void FUN_00533bf0(int value);
 int send_packet();
 void FUN_005328d0(int arg);
-void FUN_005191d0();
+void show_race_list_page();
 
 void FUN_00532820()
 {
     int data[4];
 
-    DAT_00589fa4 = 0xc8;
+    race_list_owner = 0xc8;
     FUN_00533bf0(network_player);
     if (network_mode != 0) {
         data[0] = 7;
@@ -28,7 +28,7 @@ void FUN_00532820()
         }
         goto end;
     } else {
-        FUN_005191d0();
+        show_race_list_page();
     }
 end: ;
 }

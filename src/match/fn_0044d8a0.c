@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned char DAT_0067db2a;
+extern unsigned char race_page_open;
 extern unsigned int window_handle;
 extern unsigned int DAT_0071755c;
 extern unsigned int current_window;
@@ -32,7 +32,7 @@ int FUN_0044d8a0(unsigned int param_1, LPCSTR param_2, LPCSTR param_3, unsigned 
     activate_window(0);
     FUN_004f8950();
     DAT_0071755c = 0;
-    if (DAT_0067db2a == 1) {
+    if (race_page_open == 1) {
         FUN_004078d0();
     }
     return s.result;

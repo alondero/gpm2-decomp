@@ -10,7 +10,7 @@ extern int DAT_0055dc38;
 extern int DAT_0055dc3c;
 extern int DAT_0055dbe0;
 extern int DAT_0054e800;
-extern int DAT_0057b2c0;
+extern int link_window;
 extern int DAT_0057b2ca;
 extern int (*DAT_0057b2f6)();
 extern int page_flags;
@@ -43,7 +43,7 @@ void FUN_00509b20(void)
         int ptr;
     } f;
 
-    f.owner = DAT_0057b2c0;
+    f.owner = link_window;
     DAT_0071b990 = 0;
     DAT_0071b98c = 1;
     DAT_0071b978 = 1;

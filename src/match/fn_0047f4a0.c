@@ -7,7 +7,7 @@ extern int DAT_0067dc3c;
 extern char DAT_00692f74[];
 extern char DAT_00692f9c[];
 extern int page_choice_1;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern char DAT_006b7430[];
 extern int mouse_x;
 extern short player_team;
@@ -19,16 +19,16 @@ extern int advance_game();
 extern int show_main_page();
 extern int icon_bar_action();
 extern int FUN_004793d0();
-extern int FUN_0047c680();
-extern int FUN_0047e8e0();
+extern int show_merchandise_page();
+extern int show_sponsors_time_page();
 extern int FUN_0047f0a0();
 extern int FUN_0047f1a0();
 extern int FUN_0047f2a0();
 extern int FUN_0047f320();
-extern int FUN_0047f7e0();
-extern int FUN_004e06a0();
+extern int show_sponsor_contracts_page();
+extern int show_advice_panel();
 
-void FUN_0047f4a0(void)
+void sponsors_time_page_action(void)
 {
     int local_20_b;
     int local_1c_a;
@@ -45,31 +45,31 @@ void FUN_0047f4a0(void)
         advance_game(0);
         return;
     case 1:
-        FUN_004e06a0(0x25);
+        show_advice_panel(0x25);
         return;
     case 2:
-        FUN_0047f7e0();
+        show_sponsor_contracts_page();
         return;
     case 3:
         FUN_004793d0();
         return;
     case 4:
-        FUN_0047c680();
+        show_merchandise_page();
         return;
     case 5:
         show_main_page();
         return;
     case 7:
         page_choice_1 -= 0xa;
-        FUN_0047e8e0();
+        show_sponsors_time_page();
         return;
     case 6:
         page_choice_1 += 0xa;
-        FUN_0047e8e0();
+        show_sponsors_time_page();
         return;
     case 8:
     case 9:
-        DAT_006b3d28 = 1;
+        unsaved_changes = 1;
         local_8 = (int)(&teams[player_team].field_1ef);
         if (active_control == 8) {
             if (*(unsigned char *)(local_8) < 0x64) {
@@ -94,7 +94,7 @@ void FUN_0047f4a0(void)
             icon_bar_action();
         }
         else {
-            DAT_006b3d28 = 1;
+            unsaved_changes = 1;
             local_4_l = (mouse_x - *(int *)(DAT_00692f74 + (active_control << 6))) - 0x19;
             local_14_b = (active_control - 0xa) / 3;
             local_18_b = *(int *)(DAT_006b7430 + (page_choice_1 + local_14_b) * 4);

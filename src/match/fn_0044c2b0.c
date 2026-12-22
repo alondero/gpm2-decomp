@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "team.h"
 
-extern int DAT_0055d5c4;
+extern int notice_window;
 extern int network_player;
 extern int page_choice_1;
 extern unsigned char DAT_0069cba4;
@@ -21,13 +21,13 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
 int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int show_panel(unsigned char param_1);
-int FUN_00449fb0(unsigned char param_1);
-int FUN_0044c430(void);
-int FUN_0044c500(void);
+int add_customise_buttons(unsigned char param_1);
+int draw_link_team_selection_panel(void);
+int link_team_selection_panel_action(void);
 int disable_control(int param_1);
 int store_window(int param_1, unsigned int param_2);
 
-void FUN_0044c2b0(void)
+void show_link_team_selection_panel(void)
 {
     int ff;
     int ss;
@@ -39,11 +39,11 @@ void FUN_0044c2b0(void)
     teams[0].control = 0;
     LoadStringA(app_instance, 0x1ac3, &text_buffer, 0xff);
     ff = (int)&text_buffer;
-    open_panel(ff, 0x158, 0x140, 0, FUN_0044c430, FUN_0044c500);
+    open_panel(ff, 0x158, 0x140, 0, draw_link_team_selection_panel, link_team_selection_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
-    FUN_00449fb0(2);
+    add_customise_buttons(2);
     LoadStringA(app_instance, 0x3b23, &text_buffer, 0xff);
     ss = (int)&text_buffer;
     add_panel_control(0, ss, 0x19, 0x10e, 4, 0x6c, 1, 0, 0);
@@ -56,7 +56,7 @@ void FUN_0044c2b0(void)
     show_panel(0);
     store_window(0, main_window);
     BringWindowToTop(main_window);
-    if (DAT_0055d5c4 != (HWND)0x0) {
-        BringWindowToTop(DAT_0055d5c4);
+    if (notice_window != (HWND)0x0) {
+        BringWindowToTop(notice_window);
     }
 }

@@ -7,7 +7,7 @@
 extern unsigned char races_in_season;
 extern short race_index;
 extern unsigned char season_number;
-int FUN_004c3c40(unsigned char param_1, unsigned char param_2, unsigned char param_3);
+int add_event(unsigned char param_1, unsigned char param_2, unsigned char param_3);
 unsigned int send_mail(int param_1, unsigned int param_2, unsigned short param_3);
 int FUN_004f0da0(unsigned char param_1);
 int FUN_004f1c20(unsigned char param_1);
@@ -20,7 +20,7 @@ void FUN_004cbd90(int param_1)
         if (teams[param_1].control == 1) {
             send_mail(param_1, 0, 0xe, 4, teams[param_1].fuel_supplier, 0xffffffff);
             if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)(&races_in_season)[0])) {
-                FUN_004c3c40(0x12, param_1, 1, 0xffffffff);
+                add_event(0x12, param_1, 1, 0xffffffff);
             }
             teams[param_1].fuel_supplier = 5;
         }
@@ -36,7 +36,7 @@ void FUN_004cbd90(int param_1)
         if (teams[param_1].control == 1) {
             send_mail(param_1, 0, 0xe, 1, teams[param_1].tyre_supplier, 0xffffffff);
             if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)(&races_in_season)[0])) {
-                FUN_004c3c40(0x16, param_1, 1, 0xffffffff);
+                add_event(0x16, param_1, 1, 0xffffffff);
             }
             teams[param_1].tyre_supplier = 5;
         }
@@ -52,7 +52,7 @@ void FUN_004cbd90(int param_1)
         if (teams[param_1].control == 1) {
             send_mail(param_1, 0, 0xe, 0, teams[param_1].parts_supplier, 0xffffffff);
             if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)(&races_in_season)[0])) {
-                FUN_004c3c40(0x23, param_1, 1, 0xffffffff);
+                add_event(0x23, param_1, 1, 0xffffffff);
             }
             teams[param_1].parts_supplier = 5;
         }
@@ -68,7 +68,7 @@ void FUN_004cbd90(int param_1)
         if (teams[param_1].control == 1) {
             send_mail(param_1, 0, 8, 0, teams[param_1].security_adviser, 0xffffffff);
             if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)(&races_in_season)[0])) {
-                FUN_004c3c40(0x24, param_1, 1, 0xffffffff);
+                add_event(0x24, param_1, 1, 0xffffffff);
             }
             teams[param_1].security_adviser = 5;
         }

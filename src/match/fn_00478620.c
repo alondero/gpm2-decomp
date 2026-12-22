@@ -10,10 +10,10 @@ extern int active_control;
 int advance_game(char param_1);
 int show_main_page(void);
 int icon_bar_action(void);
-int FUN_00464f30(int param_1);
-int FUN_00478710(void);
+int show_staff_time_panel(int param_1);
+int show_research_project_page(void);
 
-void FUN_00478620(void)
+void research_projects_page_action(void)
 {
     int local_8;
 
@@ -25,13 +25,13 @@ void FUN_00478620(void)
         show_main_page();
         break;
     case 2:
-        FUN_00464f30(0);
+        show_staff_time_panel(0);
         break;
     case 3:
-        FUN_00464f30(2);
+        show_staff_time_panel(2);
         break;
     case 4:
-        FUN_00464f30(1);
+        show_staff_time_panel(1);
         break;
     default:
         if (ui_mode == '\n') {
@@ -45,7 +45,7 @@ void FUN_00478620(void)
         }
         else {
             page_choice_2 = active_control - 5;
-            FUN_00478710();
+            show_research_project_page();
         }
         break;
     }

@@ -3,20 +3,20 @@
 
 #include "team.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern unsigned int page_choice_2;
-extern unsigned int DAT_006e8b04;
+extern unsigned int page_subject;
 extern unsigned int active_control;
 int advance_game(char param_1);
 int FUN_00412a40(void);
 int FUN_004148b0(void);
 int FUN_00414a10(void);
-int FUN_00416830(void);
+int show_pick_driver_to_view_panel(void);
 int FUN_00416e20(void);
 int show_page(unsigned int param_1);
-int FUN_004cf3d0(void);
+int show_contract_expired_panel(void);
 
-void FUN_004148c0(void)
+void team_drivers_page_action(void)
 {
     int bVar1;
 
@@ -24,7 +24,7 @@ void FUN_004148c0(void)
     switch(active_control) {
     case 0:
         bVar1 = 0;
-        if (DAT_00645d02 == 10) {
+        if (page_context == 10) {
         }
         else {
             advance_game(0);
@@ -32,22 +32,22 @@ void FUN_004148c0(void)
         break;
     case 1:
         do {
-            DAT_006e8b04++;
+            page_subject++;
 
-            if (DAT_006e8b04 == 0xd) {
-                DAT_006e8b04 = 0;
+            if (page_subject == 0xd) {
+                page_subject = 0;
             }
-        } while (teams[DAT_006e8b04].control == 2);
+        } while (teams[page_subject].control == 2);
         FUN_004148b0();
         FUN_00416e20();
         break;
     case 2:
         bVar1 = 0;
-        FUN_00416830();
+        show_pick_driver_to_view_panel();
         break;
     case 3:
-        if (DAT_00645d02 == 10) {
-            FUN_004cf3d0();
+        if (page_context == 10) {
+            show_contract_expired_panel();
         }
         else {
             FUN_00412a40();

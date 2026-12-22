@@ -44,17 +44,17 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int show_page_busy(int a1);
 int disable_control(int param_1);
 int fade_to_black(code *param_1);
-int FUN_004a7c00(void);
+int draw_scrutineering_page(void);
 int FUN_004a8000(void);
-int FUN_004a8080(void);
+int scrutineering_page_action(void);
 int play_commentary(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
-int FUN_004f4b30(void);
+int close_windows(void);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
-int FUN_00507f90(int param_1);
+int wait_for_network(int param_1);
 int FUN_0050ada0();
-int FUN_00533c90(int mode);
+int set_window_title(int mode);
 
-void FUN_004a77e0(void)
+void show_scrutineering_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -67,8 +67,8 @@ void FUN_004a77e0(void)
     } f;
 #pragma pack(pop)
 
-    FUN_004f4b30();
-    FUN_00533c90(0);
+    close_windows();
+    set_window_title(0);
     page_choice_1 = 0;
     DAT_006610f8 = 0;
     load_file(s_scruit_edy_00718b70, scratch_buffer, 0x6270);
@@ -76,7 +76,7 @@ void FUN_004a77e0(void)
     control_pictures = page_button_pictures;
     load_file(s_general_edy_00718b7c, control_pictures, 0x14a0);
     fade_to_black((void *)no_key_action);
-    open_page((void *)FUN_004a7c00, (void *)FUN_004a8080, (void *)no_key_action);
+    open_page((void *)draw_scrutineering_page, (void *)scrutineering_page_action, (void *)no_key_action);
     add_control(2, &DAT_00718b88, 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
     if (network_mode != 0) {
         disable_control(1);
@@ -124,9 +124,9 @@ void FUN_004a77e0(void)
             play_commentary(0x4e, 1, 5, 0, 0, 0, 0);
         }
     }
-    FUN_00507f90(2000);
+    wait_for_network(2000);
     if ((network_mode != 0) && (network_player == 0)) {
-        FUN_00507f90(5000);
+        wait_for_network(5000);
     }
     start_page_timer((void *)FUN_004a8000, 5);
     if (network_mode != 0) {
@@ -138,11 +138,11 @@ void FUN_004a77e0(void)
             send_packet(0x1d, 0, 0xfe, 0, f.tail, 0x10);
             FUN_0050ada0();
             active_control = 1;
-            FUN_004076e0((void *)FUN_004a8080, 5000);
+            FUN_004076e0((void *)scrutineering_page_action, 5000);
         }
         goto timer_done;
     }
-    FUN_004076e0((void *)FUN_004a8080, 10000);
+    FUN_004076e0((void *)scrutineering_page_action, 10000);
 timer_done:
     ;
 }

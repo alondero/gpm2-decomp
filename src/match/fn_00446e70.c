@@ -9,25 +9,25 @@ extern int panel_x;
 extern int panel_control;
 int close_panel(unsigned char param_1);
 int show_main_page(void);
-int FUN_0043b8a0(void);
+int show_career_options_page(void);
 int FUN_0043c3a0(void);
 int FUN_00446ac0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int FUN_00446d90(int param_1);
 
-void FUN_00446e70(void)
+void scenarios_panel_action(void)
 {
     int old;
 
     switch (panel_control) {
     case 0:
-        teams[0].field_774 = (char)(page_choice_1 + 1);
+        teams[0].scenario = (char)(page_choice_1 + 1);
         close_panel(4);
         FUN_0043c3a0();
         show_main_page();
         break;
     case 1:
         close_panel(4);
-        FUN_0043b8a0();
+        show_career_options_page();
         break;
     case 2:
     case 3:
@@ -49,7 +49,7 @@ void FUN_00446e70(void)
         if (6 < panel_control) {
             panel_control = 2;
         }
-        FUN_00446e70();
+        scenarios_panel_action();
         break;
     }
 }

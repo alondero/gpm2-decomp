@@ -6,14 +6,14 @@ extern unsigned char DAT_005487d4;
 extern int DAT_005487dc;
 extern int network_player;
 extern int network_players;
-extern char DAT_00589f00[];
+extern char link_players[];
 extern char DAT_00589f1c[];
 extern char DAT_00589f21[];
 extern int DAT_0069c8b4;
 extern int DAT_0069c8c0;
 extern char DAT_0069c930[];
 struct block_34 { char bytes[34]; };
-extern int FUN_0043b8a0();
+extern int show_career_options_page();
 extern int FUN_0044cd00();
 extern int FUN_0044cea0();
 extern int FUN_0044d030();
@@ -69,7 +69,7 @@ void FUN_00538f30(int param_1)
                 }
                 else {
                     FUN_00538730();
-                    FUN_0043b8a0();
+                    show_career_options_page();
                 }
             }
             else {
@@ -84,7 +84,7 @@ void FUN_00538f30(int param_1)
                             FUN_005397a0(0xfb, (int)&_f.local_e8, 0x10);
                             network_players--;
                             for (; (network_players - 1 + 0) > _f.local_ec; _f.local_ec++) {
-                                *(struct block_34 *)(DAT_00589f00 + _f.local_ec * 0x22) = *(struct block_34 *)(DAT_00589f00 + (_f.local_ec + 1) * 0x22);
+                                *(struct block_34 *)(link_players + _f.local_ec * 0x22) = *(struct block_34 *)(link_players + (_f.local_ec + 1) * 0x22);
                             }
                             FUN_0044cea0();
                             FUN_0044d030(GetDlgItem(DAT_0069c8c0, 0x3f5));

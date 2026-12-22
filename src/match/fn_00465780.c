@@ -6,7 +6,7 @@
 #include <windows.h>
 #undef memcpy
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int common_button_pictures;
 extern char text_buffer;
 extern int control_pictures;
@@ -27,36 +27,36 @@ int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int show_page(unsigned int param_1);
 int FUN_00465a70(void);
-int FUN_00465ab0(void);
-int FUN_00467de0(void);
-int FUN_004680a0(void);
+int draw_mechanics_report_page(void);
+int car_report_page_action(void);
+int draw_drivers_report_page(void);
 int memcpy();
 
-void FUN_00465780(int param_1)
+void show_car_report_page(int param_1)
 {
     int iVar1;
 
-    if (DAT_00645d02 == 7) {
+    if (page_context == 7) {
         control_pictures = page_button_pictures;
     }
     else {
         control_pictures = common_button_pictures;
     }
     if (param_1 == 4) {
-        if (DAT_00645d02 == 7) {
-            open_page(FUN_004680a0, FUN_00467de0, FUN_00465a70);
+        if (page_context == 7) {
+            open_page(draw_drivers_report_page, car_report_page_action, FUN_00465a70);
         }
         else {
-            open_page(FUN_004680a0, FUN_00467de0, no_key_action);
+            open_page(draw_drivers_report_page, car_report_page_action, no_key_action);
         }
     }
-    else if (DAT_00645d02 == 7) {
-        open_page(FUN_00465ab0, FUN_00467de0, FUN_00465a70);
+    else if (page_context == 7) {
+        open_page(draw_mechanics_report_page, car_report_page_action, FUN_00465a70);
     }
     else {
-        open_page(FUN_00465ab0, FUN_00467de0, no_key_action);
+        open_page(draw_mechanics_report_page, car_report_page_action, no_key_action);
     }
-    if (DAT_00645d02 == 7) {
+    if (page_context == 7) {
         control_pictures = page_button_pictures;
         load_file(s_testbutt_edy_00717b00, control_pictures, 0xce40);
         add_control(param_1, &DAT_00717b10, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);

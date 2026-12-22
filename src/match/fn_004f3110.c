@@ -14,12 +14,12 @@ extern char DAT_006dfa30[];
 extern char DAT_006e8b10[];
 extern int app_instance;
 extern int draw_panel_text();
-extern int FUN_0044af20();
+extern int draw_box();
 extern int FUN_004f3660();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_004f3110(void)
+void draw_supplier_offer_panel(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -44,7 +44,7 @@ void FUN_004f3110(void)
     _f.local_c = 0x32;
     _f.local_4 = 0;
     _f.local_8 = 0x28;
-    FUN_0044af20(0xd4, 0xa6, 0x125, 0x59, 3);
+    draw_box(0xd4, 0xa6, 0x125, 0x59, 3);
     text_colour = 0xdc;
     switch (DAT_005b0220) {
     case 1:

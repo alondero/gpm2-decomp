@@ -7,21 +7,21 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "result.h"
 #include "car.h"
 #include "driver.h"
 #include "team.h"
 
-extern char DAT_00638818;
-extern char DAT_0063881a;
-extern char DAT_0063881c;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern short DAT_0064604a;
 extern char DAT_00661140;
 extern unsigned char DAT_0066e54b;
-extern short DAT_006b1ca0;
-extern short DAT_006b1ca2;
-extern char DAT_006b1ca4;
 extern short DAT_006b1cb2;
-extern short DAT_006b1fac;
+extern short qualifying_count;
 extern char text_buffer;
 extern int app_instance;
 unsigned char * driver_name(int param_1);
@@ -83,9 +83,9 @@ void FUN_00528120(void)
                         f.bVar1 = 1;
                     }
                     else {
-                        if ((FUN_004c3230(0, (int)*(short *)(&DAT_00638818 + f.local_d0 * 0xe),
-                            (int)*(short *)(&DAT_0063881a + f.local_d0 * 0xe),
-                            (int)*(short *)(&DAT_0063881c + f.local_d0 * 0xe), 0,
+                        if ((FUN_004c3230(0, (int)last_lap_times[f.local_d0].minutes,
+                            (int)last_lap_times[f.local_d0].seconds,
+                            (int)last_lap_times[f.local_d0].fraction, 0,
                             (int)cars[f.local_d0].field_5b0,
                             (int)cars[f.local_d0].field_5b2,
                             (int)cars[f.local_d0].field_5b4) != 0) &&
@@ -105,23 +105,23 @@ void FUN_00528120(void)
                         cars[f.local_d0].field_5aa =
                             cars[f.local_d0].grid_slot;
                         cars[f.local_d0].field_5b0 =
-                            *(unsigned short *)(&DAT_00638818 + f.local_d0 * 0xe);
+                            last_lap_times[f.local_d0].minutes;
                         cars[f.local_d0].field_5b2 =
-                            *(unsigned short *)(&DAT_0063881a + f.local_d0 * 0xe);
+                            last_lap_times[f.local_d0].seconds;
                         cars[f.local_d0].field_5b4 =
-                            *(unsigned short *)(&DAT_0063881c + f.local_d0 * 0xe);
+                            last_lap_times[f.local_d0].fraction;
                     }
                 }
             }
         }
     }
-    if ((3 < DAT_006b1fac) && ((&DAT_006b1ca0)[0] != DAT_0064604a)) {
+    if ((3 < qualifying_count) && (qualifying_times[0].car != DAT_0064604a)) {
         LoadStringA(app_instance, 0x2707, &text_buffer, 0xff);
         f.gg = (int)&text_buffer;
-        sprintf(f.local_cc, f.gg, driver_name((int)DAT_006b1ca2));
-        DAT_0064604a = DAT_006b1ca0;
+        sprintf(f.local_cc, f.gg, driver_name((int)qualifying_times[0].driver));
+        DAT_0064604a = qualifying_times[0].car;
         f.bVar1 = 1;
-        play_commentary(0x49, 0, 9, (int)(char)drivers[DAT_006b1ca2].id, 0, 0, 0);
+        play_commentary(0x49, 0, 9, (int)(char)drivers[qualifying_times[0].driver].id, 0, 0, 0);
     }
     for (f.local_dc = 0; (f.local_dc < 0xe && (!f.bVar1)); f.local_dc = f.local_dc + 1) {
         if (teams[f.local_dc].control == 1) {
@@ -133,12 +133,12 @@ void FUN_00528120(void)
                     ((&DAT_006b1cb2)[cars[f.local_d0].grid_slot * 0xd] != 0)))) {
                     for (f.local_d8 = 0; f.local_d8 < cars[f.local_d0].grid_slot;
                         f.local_d8 = f.local_d8 + 1) {
-                        if ((teams[*(short *)(&DAT_006b1ca4 + f.local_d8 * 0x1a)].control == 0) &&
-                            (cars[f.local_d0].field_5b8[(&DAT_006b1ca0)[f.local_d8 * 0xd]] == 0)) {
-                            cars[f.local_d0].field_5b8[(&DAT_006b1ca0)[f.local_d8 * 0xd]] = 1;
+                        if ((teams[qualifying_times[f.local_d8].team].control == 0) &&
+                            (cars[f.local_d0].field_5b8[qualifying_times[f.local_d8].car] == 0)) {
+                            cars[f.local_d0].field_5b8[qualifying_times[f.local_d8].car] = 1;
                             LoadStringA(app_instance, 0x2703, &text_buffer, 0xff);
                             f.tt = (int)&text_buffer;
-                            sprintf(f.local_cc, f.tt, driver_name((int)(&DAT_006b1ca2)[f.local_d8 * 0xd]),
+                            sprintf(f.local_cc, f.tt, driver_name((int)qualifying_times[f.local_d8].driver),
                                 driver_name((int)cars[f.local_d0].driver));
                             f.bVar1 = 1;
                         }

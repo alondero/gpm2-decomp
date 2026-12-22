@@ -15,7 +15,7 @@ extern int network_player;
 extern int DAT_0071b974;
 extern char DAT_0071ba80[];
 extern int send_packet();
-extern int FUN_00507f90();
+extern int wait_for_network();
 extern int FUN_00509060();
 extern int FUN_00509fa0();
 __declspec(dllimport) int __stdcall Sleep(int);
@@ -29,7 +29,7 @@ extern int sprintf();
 extern int strcpy();
 extern int strrchr();
 
-void FUN_005068a0(int param_1, int param_2, int param_3)
+void send_file(int param_1, int param_2, int param_3)
 {
 #pragma pack(push, 1)
     struct {
@@ -84,7 +84,7 @@ LAB_005069e7:
     _f.local_e0 = malloc(DAT_0054e7f6 + 3);
     if (_f.local_e0 != 0) {
         send_packet(0x63, 0, param_1, 0, (int)&_f.local_d8, 1);
-        FUN_00507f90(0x7d0);
+        wait_for_network(0x7d0);
         _f.local_d8 = 0;
         *(char *)(_f.local_e0) = 3;
         *(char *)(_f.local_e0 + 1) = (char)param_3;

@@ -5,10 +5,10 @@
 #include <windows.h>
 
 extern int network_mode;
-extern char DAT_006dd3f0[];
+extern char game_folder[];
 
 int sprintf();
-void FUN_005068a0();
+void send_file();
 void send_packet();
 
 void FUN_00509d50(int param_1, int param_2, int param_3, void *param_4, int param_5)
@@ -20,12 +20,12 @@ void FUN_00509d50(int param_1, int param_2, int param_3, void *param_4, int para
     } f;
 
     if (network_mode == 0x63 || network_mode == 1) {
-        sprintf(f.path, "%s\\DataFile.tmp", DAT_006dd3f0);
+        sprintf(f.path, "%s\\DataFile.tmp", game_folder);
         f.fd = _lcreat(f.path, 0);
         _lwrite(f.fd, (char *)&param_3, 4);
         _lwrite(f.fd, param_4, param_5);
         _lclose(f.fd);
-        FUN_005068a0(param_1, f.path, param_2);
+        send_file(param_1, f.path, param_2);
     } else {
         f.copy = (char *)malloc(param_5 + 4);
         if (f.copy != 0) {

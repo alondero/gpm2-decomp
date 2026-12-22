@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e7850.
 
-unsigned int FUN_004e7850(int param_1, unsigned char param_2)
+unsigned int news_is_new(int param_1, unsigned char param_2)
 {
     int local_8;
 

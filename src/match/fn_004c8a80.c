@@ -6,7 +6,7 @@ extern char season_tracks[];
 extern char DAT_0069cf10[];
 extern short race_index;
 extern unsigned char season_number;
-extern int FUN_004c3c40();
+extern int add_event();
 extern int memset();
 extern int rand();
 
@@ -120,6 +120,6 @@ LAB_004c8c0b:
         }
     }
     if (season_number != 9 || (*(unsigned char *)races_in_season + 0) > race_index + 1) {
-        FUN_004c3c40(4, 0, 1, 4, _f.local_10, _f.local_6c, _f.local_c, _f.local_4, _f.local_74, -1);
+        add_event(4, 0, 1, 4, _f.local_10, _f.local_6c, _f.local_c, _f.local_4, _f.local_74, -1);
     }
 }

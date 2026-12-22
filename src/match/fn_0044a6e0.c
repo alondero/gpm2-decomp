@@ -23,7 +23,7 @@ extern int FUN_0044a590();
 extern int FUN_0044ac00();
 extern int FUN_0044ac50();
 
-void FUN_0044a6e0(void)
+void toolbar_menu_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {

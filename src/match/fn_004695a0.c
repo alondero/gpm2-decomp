@@ -32,10 +32,10 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int show_page_busy(unsigned int param_1);
 int disable_control(int param_1);
 int add_icon_bar(void);
-int FUN_00469930(void);
-int FUN_00469d60(void);
+int draw_seat_and_car_page(void);
+int seat_and_car_page_action(void);
 
-void FUN_004695a0(void)
+void show_seat_and_car_page(void)
 {
     struct {
         char *slot5;
@@ -54,7 +54,7 @@ void FUN_004695a0(void)
     load_file(s_general_edy_00717b48, page_button_pictures, 0x14a0);
     load_file(s_chasbutt_edy_00717b54, page_button_pictures + 0x14a0, 0x2940);
     load_file(s_colflags_edy_00717b64, graphics_buffer + 15000, 0x1b80);
-    open_page(FUN_00469930, FUN_00469d60, ignore_key);
+    open_page(draw_seat_and_car_page, seat_and_car_page_action, ignore_key);
     add_control(2, &DAT_00717b74, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     add_control(2, &DAT_00717b78, 0x23a, 0x167, 2, 0x400d, 1, 5, 0);
     LoadStringA(app_instance, 0x1bfb, &text_buffer, 0xff);

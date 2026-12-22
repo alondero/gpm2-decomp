@@ -15,7 +15,7 @@ int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigne
 int draw_text();
 int text_width(int param_1, unsigned int param_2);
 unsigned char * driver_name(int param_1);
-int FUN_004a0a20(int param_1);
+int car_in_place(int param_1);
 
 void FUN_0049fa30(void)
 {
@@ -48,7 +48,7 @@ row_loop_test:
     if (f.row < (f.row_count + 0)) {
         {
             f.y = f.y + 0xf;
-            f.car = FUN_004a0a20(f.row);
+            f.car = car_in_place(f.row);
             draw_text(driver_name((int)cars[f.car].driver), 0x2e, f.y, 0);
             LoadStringA(app_instance, 0x1c02, &text_buffer, 0xff);
             f.first_measure = (int)&text_buffer;

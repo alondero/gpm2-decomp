@@ -13,7 +13,7 @@ int draw_panel_title(int param_1);
 int FUN_00441290(int param_1, int param_2);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_004411f0(void)
+void draw_swap_team_panel(void)
 {
     int iVar1;
 

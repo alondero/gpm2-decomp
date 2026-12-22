@@ -5,12 +5,12 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern char text_buffer[];
 extern char title_buffer[];
-extern char DAT_006e9328;
+extern char staff_kind;
 extern int main_window;
 extern int app_instance;
 extern int close_panel();
-extern int FUN_00416f20();
-extern int FUN_0041fd80();
+extern int show_driver_offer_page();
+extern int show_staff_offer_page();
 extern int show_area();
 extern int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -25,13 +25,13 @@ void FUN_0041f930(int param_1)
 #pragma pack(pop)
 
     if (param_1 != 0) {
-        if (DAT_006e9328 == 8) {
-            FUN_00416f20();
+        if (staff_kind == 8) {
+            show_driver_offer_page();
         }
         else {
             page_choice_1 += page_choice_2;
             close_panel(4);
-            FUN_0041fd80();
+            show_staff_offer_page();
         }
     }
     else {

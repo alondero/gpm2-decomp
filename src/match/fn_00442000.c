@@ -18,7 +18,7 @@ extern int show_message();
 extern int FUN_00452350();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_00442000(void)
+void choose_engine_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {

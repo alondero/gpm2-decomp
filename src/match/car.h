@@ -3,6 +3,9 @@
  *
  * Offsets and widths come from the exact code; names from docs/RACE-CAR-STATE.md. A
  * member called field_XXX or unknown_XXX is one whose meaning is not proven yet.
+ *
+ * Driver orders: 0 none, 1 block cars, 2 let cars pass, 3 brake test, 4 do or die, 5 ease off,
+ * 6 hold position, 7 step on it, 8 pace yourself.
  */
 #ifndef CAR_H
 #define CAR_H
@@ -15,9 +18,9 @@ struct tyre_set {
     unsigned char condition;            /* +0x02 percent */
 };
 
-struct car_pair {
-    int first;                          /* +0x00 */
-    int second;                         /* +0x04 */
+struct gear_speed {
+    int slowest;                        /* +0x00 at 0 revs */
+    int fastest;                        /* +0x04 at 16000 revs */
 };
 
 struct car {
@@ -25,21 +28,21 @@ struct car {
     short y;                            /* +0x002 */
     short track_position;               /* +0x004 sample index along the lap */
     short state;                        /* +0x006 what the car is doing now; docs/RACE-CAR-STATE.md lists the values */
-    short field_008;                    /* +0x008 */
+    short previous_state;               /* +0x008 */
     short heading;                      /* +0x00a */
     short position;                     /* +0x00c running order, 0 leads */
     short speed_step;                   /* +0x00e distance gathered towards the next step */
     short field_010;                    /* +0x010 */
     short field_012;                    /* +0x012 */
-    short field_014;                    /* +0x014 a copy of position */
-    unsigned char field_016;            /* +0x016 */
+    short previous_position;            /* +0x014 compared with position to report places gained and lost */
+    unsigned char orders;               /* +0x016 driver orders, listed above */
     char unknown_017;                   /* +0x017 */
-    unsigned char field_018;            /* +0x018 */
+    unsigned char hidden;               /* +0x018 1 on the covered stretch of tracks 5 and 15; other cars ignore it */
     char unknown_019;                   /* +0x019 */
     short laps_since_pit;               /* +0x01a -1 on entering the pits */
     short laps_left;                    /* +0x01c */
     short lap_target;                   /* +0x01e laps in the session */
-    unsigned char field_020;            /* +0x020 */
+    unsigned char lap_limit;            /* +0x020 laps allowed in practice */
     unsigned char lap;                  /* +0x021 laps completed */
     short driver;                       /* +0x022 index in drivers */
     short team;                         /* +0x024 index in teams */
@@ -54,16 +57,16 @@ struct car {
     short lane_offset;                  /* +0x062 */
     short stop_counter;                 /* +0x064 ticks left in the pit stop */
     short lane_target;                  /* +0x066 */
-    short field_068;                    /* +0x068 */
-    unsigned char field_06a;            /* +0x06a */
+    short blocked_ticks;                /* +0x068 held up behind another car, 5 at most */
+    unsigned char spin_ticks;           /* +0x06a the spin ends after 11 */
     char unknown_06b;                   /* +0x06b */
     short lane_marker;                  /* +0x06c last overtaking marker on the track */
     short field_06e;                    /* +0x06e */
-    short field_070;                    /* +0x070 */
-    short field_072;                    /* +0x072 */
-    short field_074;                    /* +0x074 bits */
+    short fuel_mix;                     /* +0x070 23 is neutral; higher burns more fuel */
+    short tyre_use;                     /* +0x072 23 is neutral; higher wears the tyres faster */
+    short flags;                        /* +0x074 bits: 0x20 set a best lap, 0x200 pit board shown */
     short field_076;                    /* +0x076 */
-    short field_078;                    /* +0x078 */
+    short pit_request;                  /* +0x078 1 called in, 2 retire the car, 3 ten second penalty */
     short braking;                      /* +0x07a */
     short field_07c;                    /* +0x07c */
     char fuel_laps;                     /* +0x07e range left */
@@ -90,17 +93,17 @@ struct car {
     short qualifying_seconds;           /* +0x4fe */
     short qualifying_fraction;          /* +0x500 */
     short grid_slot;                    /* +0x502 starting position */
-    unsigned char field_504;            /* +0x504 */
-    unsigned char field_505;            /* +0x505 */
+    unsigned char best_lap_is_new;      /* +0x504 */
+    unsigned char best_lap_number;      /* +0x505 */
     unsigned short field_506;           /* +0x506 */
     short field_508;                    /* +0x508 */
     short field_50a;                    /* +0x50a */
     char unknown_50c;                   /* +0x50c */
     unsigned char pit_wish;             /* +0x50d how much the driver wants to stop */
-    short field_50e;                    /* +0x50e */
-    unsigned char field_510;            /* +0x510 */
+    short incident_point;               /* +0x50e track_position where a coming failure happens */
+    unsigned char fuel_to_add;          /* +0x510 laps, at the next stop */
     unsigned char tyre_set;             /* +0x511 index in tyres */
-    short field_512;                    /* +0x512 */
+    short stop_time;                    /* +0x512 thousandths of a second */
     unsigned char status;               /* +0x514 taking part or why not; docs/DRIVER-SEASON-END.md */
     char unknown_515[2];                /* +0x515 */
     struct tyre_set tyres[7];           /* +0x517 */
@@ -108,17 +111,17 @@ struct car {
     char field_52d;                     /* +0x52d */
     char field_52e;                     /* +0x52e */
     char unknown_52f;                   /* +0x52f */
-    short field_530;                    /* +0x530 */
+    short speed;                        /* +0x530 */
     short score;                        /* +0x532 */
-    unsigned char field_534;            /* +0x534 */
-    unsigned char field_535;            /* +0x535 */
-    int field_536;                      /* +0x536 pace gathered over the lap */
-    short field_53a;                    /* +0x53a */
-    struct car_pair field_53c[7];       /* +0x53c */
+    unsigned char gear;                 /* +0x534 0 is first */
+    unsigned char top_gear;             /* +0x535 */
+    int revs;                           /* +0x536 0 to 16000 within the gear; changes up at 14000 */
+    short acceleration;                 /* +0x53a revs gained per step */
+    struct gear_speed gear_speeds[7];   /* +0x53c by gear */
     char unknown_574[2];                /* +0x574 */
-    short field_576;                    /* +0x576 */
+    short weight;                       /* +0x576 copied from chassis */
     short pit_position;                 /* +0x578 place along the pit lane */
-    short field_57a;                    /* +0x57a */
+    short pit_progress;                 /* +0x57a ticks along the pit lane, of 190 */
     short field_57c[6];                 /* +0x57c */
     short field_588[6];                 /* +0x588 */
     short field_594[6];                 /* +0x594 */

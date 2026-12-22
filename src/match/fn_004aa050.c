@@ -8,7 +8,7 @@ extern char session_type;
 extern int active_control;
 int FUN_004aa140(void);
 
-void FUN_004aa050(void)
+void qualifying_times_page_action(void)
 {
     int local_8;
 

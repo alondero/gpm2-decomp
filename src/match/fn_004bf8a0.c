@@ -4,7 +4,7 @@
 #include "driver.h"
 #include "team.h"
 
-unsigned int FUN_0042af30(unsigned int param_1);
+unsigned int driver_has_next_contract(unsigned int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int rand();
 
@@ -18,7 +18,7 @@ void FUN_004bf8a0(void)
     } f;
 
     for (f.outer = 0; f.outer < 0x4e; f.outer = f.outer + 1) {
-        if ((FUN_0042af30(f.outer) == 0) &&
+        if ((driver_has_next_contract(f.outer) == 0) &&
             (teams[(unsigned int)drivers[f.outer].team].control == 0) &&
             (drivers[f.outer].contract_races_left <= 1)) {
             if ((unsigned int)((rand() * 3) / 0x7fff) >= 0) {} goto scan;

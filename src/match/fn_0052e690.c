@@ -10,13 +10,13 @@ extern unsigned char DAT_0064604f;
 extern short DAT_0066d3bc;
 extern unsigned char session_type;
 extern char DAT_0067d9d0[];
-extern short DAT_0067d9d6;
+extern short two_cars_view_on;
 extern short DAT_0067da2c;
 extern short DAT_0067da2e;
 extern short DAT_0067da30;
 extern short DAT_0067da32;
 extern short DAT_0067da34;
-extern int FUN_0052c5d0();
+extern int draw_two_cars_panel();
 extern int FUN_0052e2d0();
 extern int send_race_action();
 extern int memcpy();
@@ -52,7 +52,7 @@ void FUN_0052e690(int param_1, int param_2, int param_3)
                 }
             }
         }
-        if (DAT_0067d9d6 == 0) {
+        if (two_cars_view_on == 0) {
         }
         else {
             if (DAT_0067da2c >= 0x13) {
@@ -73,7 +73,7 @@ void FUN_0052e690(int param_1, int param_2, int param_3)
             default:
                 break;
             }
-            FUN_0052c5d0(0xffff, 1);
+            draw_two_cars_panel(0xffff, 1);
         }
     }
 }

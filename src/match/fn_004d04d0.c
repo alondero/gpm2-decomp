@@ -29,7 +29,7 @@ extern int sprintf();
 extern int strcat();
 extern int strcpy();
 
-void FUN_004d04d0(void)
+void draw_buy_parts_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -116,7 +116,7 @@ void FUN_004d04d0(void)
         }
         draw_text((int)_f.local_1c8, 0xaa, _f.local_1d4 + 5, 0);
         text_colour = 0xb;
-        if (chassis[player_team][_f.local_1e8].field_88 != 0) {
+        if (chassis[player_team][_f.local_1e8].engine_fitted != 0) {
             trim_name((int)(engine_names + *(char *)(DAT_0069def0 + (teams[player_team].engine << 5)) * 0x14), (int)_f.local_1c8);
             strcat((int)_f.local_1c8, (int)DAT_00719a04);
             LoadStringA(app_instance, 0x1770, (int)text_buffer, 0xff);

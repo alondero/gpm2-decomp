@@ -22,7 +22,7 @@ int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
 int sprintf();
 
-void FUN_004650b0(void)
+void draw_staff_time_panel(void)
 {
     struct {
         int ww;

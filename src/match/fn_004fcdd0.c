@@ -8,10 +8,10 @@
 
 extern char DAT_0058a610;
 extern unsigned int framebuffer;
-extern int DAT_006dacd0;
+extern int window_dc;
 extern int memory_dc;
 extern int palette;
-UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
 int FUN_0044dae0(int param_1, int param_2);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
@@ -34,6 +34,6 @@ void FUN_004fcdd0(void)
     }
     f.entry[-1] = f.first;
     palette = FUN_0044dae0(&DAT_0058a610, 0x100);
-    FUN_00408740(DAT_006dacd0, palette, 0);
+    use_palette(window_dc, palette, 0);
     WinGSetDIBColorTable(memory_dc, 0, 0x100, &DAT_0058a610);
 }

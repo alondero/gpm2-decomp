@@ -10,7 +10,7 @@ int show_page(unsigned int param_1);
 int icon_bar_action(void);
 int FUN_004d71a0(void);
 
-void FUN_004e46f0(void)
+void personnel_summary_page_action(void)
 {
     int iVar1;
 

@@ -13,22 +13,22 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
 int show_panel(unsigned char param_1);
 int draw_page_background(char param_1);
-int FUN_0043d340(void);
-int FUN_0043d3a0(void);
-int FUN_00449fb0(unsigned char param_1);
+int draw_customise_game_panel(void);
+int customise_game_panel_action(void);
+int add_customise_buttons(unsigned char param_1);
 
-void FUN_0043cf50(void)
+void show_customise_game_panel(void)
 {
     int local_38[14];
 
     draw_page_background(99);
     LoadStringA(app_instance, 0x116c, &text_buffer, 0xff);
     local_38[13] = (int)&text_buffer;
-    open_panel(local_38[13], 0x1e0, 0x120, 8, FUN_0043d340, FUN_0043d3a0);
+    open_panel(local_38[13], 0x1e0, 0x120, 8, draw_customise_game_panel, customise_game_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
-    FUN_00449fb0(1);
+    add_customise_buttons(1);
     LoadStringA(app_instance, 0x254c, (int)&text_buffer, 0xff);
     local_38[12] = (int)&text_buffer;
     add_panel_control(3, local_38[12], 0, 0x3c, 6, 0x72, 2, 0, 0x400);

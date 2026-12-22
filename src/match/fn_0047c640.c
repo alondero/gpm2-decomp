@@ -5,7 +5,7 @@ extern int panel_control;
 void close_panel();
 void FUN_0047a9f0();
 
-void FUN_0047c640()
+void sponsorship_revenue_panel_action()
 {
     if (panel_control != 0) {
         close_panel(4);

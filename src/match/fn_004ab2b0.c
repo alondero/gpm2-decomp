@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ab2b0.
 
+#include "result.h"
+
 extern int network_player;
 extern int network_mode;
 extern char weather_now;
@@ -11,8 +13,7 @@ extern char DAT_006b1ca4[];
 extern char DAT_006b1ca8[];
 extern char DAT_006b1caa[];
 extern char DAT_006b1cac[];
-extern char DAT_006b1cb2[];
-extern char DAT_006b1fac[];
+extern char qualifying_count[];
 extern int send_packet();
 
 void FUN_004ab2b0(void)
@@ -45,14 +46,14 @@ void FUN_004ab2b0(void)
 
     _f.local_4 = 0;
     if (network_mode != 0 && network_player == 0) {
-        for (_f.local_16c = 0; *(short *)DAT_006b1fac > _f.local_16c; _f.local_16c++) {
+        for (_f.local_16c = 0; *(short *)qualifying_count > _f.local_16c; _f.local_16c++) {
             *(char *)(_f.local_144 + _f.local_16c * 8) = *(char *)(DAT_006b1ca2 + _f.local_16c * 0x1a);
             *(char *)(_f.local_143 + _f.local_16c * 8) = *(char *)(DAT_006b1ca4 + _f.local_16c * 0x1a);
             *(char *)(_f.local_140 + _f.local_16c * 8) = *(char *)(DAT_006b1ca8 + _f.local_16c * 0x1a);
             *(char *)(_f.local_13f + _f.local_16c * 8) = *(char *)(DAT_006b1caa + _f.local_16c * 0x1a);
-            *(short *)(_f.local_13e + _f.local_16c * 8) = *(short *)(DAT_006b1cac + _f.local_16c * 0x1a);
+            *(short *)(_f.local_13e + _f.local_16c * 8) = qualifying_times[_f.local_16c].fraction;
             *(char *)(_f.local_142 + _f.local_16c * 8) = *(char *)(DAT_006b1ca0 + _f.local_16c * 0x1a);
-            *(char *)(_f.local_141 + _f.local_16c * 8) = *(char *)(DAT_006b1cb2 + _f.local_16c * 0x1a);
+            *(char *)(_f.local_141 + _f.local_16c * 8) = qualifying_times[_f.local_16c].unknown_10[2];
         }
         _f.local_4 = *(short *)DAT_006b1cac + (*(short *)DAT_006b1ca8 * 0x3c + *(short *)DAT_006b1caa) * 0x3e8;
         _f.local_4 = _f.local_4 * 0x6b;
@@ -60,13 +61,13 @@ void FUN_004ab2b0(void)
         _f.local_160 = _f.local_4 / 0xea60;
         _f.local_15e = _f.local_4 / 0x3e8 - _f.local_160 * 0x3c;
         _f.local_15c = _f.local_4 % 0x3e8;
-        _f.local_14c = *(char *)DAT_006b1fac;
+        _f.local_14c = *(char *)qualifying_count;
         _f.local_14b = weather_now;
         _f.local_149 = DAT_0064604c;
         _f.local_14a = 1;
         _f.local_148 = (char)_f.local_160;
         _f.local_147 = (char)_f.local_15e;
         _f.local_146 = _f.local_15c;
-        send_packet(0x1a, 0, 0xfe, 0, (int)&_f.local_14c, (*(short *)DAT_006b1fac + 1) * 8);
+        send_packet(0x1a, 0, 0xfe, 0, (int)&_f.local_14c, (*(short *)qualifying_count + 1) * 8);
     }
 }

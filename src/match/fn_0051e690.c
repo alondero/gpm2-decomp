@@ -11,7 +11,7 @@ int draw_panel_text();
 void draw_text();
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int size);
 
-void FUN_0051e690(void)
+void draw_driver_orders_panel(void)
 {
     int pp;
     int mm;

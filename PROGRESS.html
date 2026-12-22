@@ -52,9 +52,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - the exact C is becoming readable (2026-12-22)</h2>
-<p><strong>All 2,277 functions are still exact</strong>. Engines, tracks, race results and windows now have structures too, so about 10,600 table uses read as members, such as <code>current_track.laps</code> or <code>race_results[0].driver</code>. The race results function, the last large holdout, reads this way as well.</p>
-<p>The names list grew from about 70 to 207, covering the calls that build almost every screen, such as <code>add_control</code>, <code>open_panel</code> and <code>show_message</code>. Next: more names, the mail and component tables, then parameters and local variables.</p>
+<h2>Latest update - most screens and shared values have names (2026-12-22)</h2>
+<p><strong>All 2,277 functions are still exact</strong>. The names list grew from 207 to 835: nearly every page and panel now has named functions, such as <code>show_driver_orders_panel</code>, <code>draw_driver_orders_panel</code> and <code>driver_orders_panel_action</code>.</p>
+<p>Mail, component parts, queued events and race times are tables with structures, and 31 more members have names, including a car's gear, revs, driver orders and pit request. Next: parameters and local variables, then the sponsor, news and network tables.</p>
 </div>
 
 <div class="position">
@@ -132,6 +132,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code, third part: 835 names, taken mostly from screen titles; structures for mail, component parts, events and race times; 31 more members named. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code, second part: structures for engines, tracks, race results and windows; whole-record copies and fixed addresses become members; 207 names; eleven more members named. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code: plain C in every file, structures for six kinds of record (<code>src/match/*.h</code>), about 70 names (<code>names.tsv</code>), and the byte-checked rewriting tool <code>tools/match_read.py</code>. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>The last 69 functions: line solver (<code>tools/match_spell.py</code>) and new decompiler patterns; total 2,277/2,277 and 1,262,717 bytes (100%). Relink of <code>.text</code> exact from C alone</td></tr>

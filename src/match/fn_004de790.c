@@ -13,7 +13,7 @@ int show_page(unsigned int param_1);
 int FUN_004de820(void);
 int FUN_004de850(void);
 
-void FUN_004de790(unsigned char param_1, unsigned int param_2)
+void show_mail_from(unsigned char param_1, unsigned int param_2)
 {
     DAT_005c9489 = param_1;
     DAT_005c9488 = (unsigned char)param_2;

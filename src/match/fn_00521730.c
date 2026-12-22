@@ -5,6 +5,7 @@
 #define rand rand_hidden
 #include <windows.h>
 #undef rand
+#include "result.h"
 #include "car.h"
 
 extern int unused_0;
@@ -45,10 +46,10 @@ void FUN_00521730(void)
         }
         f.valid_count = f.valid_count + 1;
         f.times[f.row] =
-            (((*(short *)(&DAT_00651258 + f.row * 0xe) * 6000 + *(short *)(&DAT_0065125a + f.row * 0xe) * 100) * 1 + *(short *)(&DAT_00651256 + f.row * 0xe) * 360000) * 1 + (int)*(short *)(&DAT_0065125c + f.row * 0xe) / 100) * 1;
-        f.scores[f.row] = (int)*(short *)(&DAT_00651254 + f.row * 0xe);
+            (((race_times[f.row].minutes * 6000 + race_times[f.row].seconds * 100) * 1 + race_times[f.row].hours * 360000) * 1 + (int)race_times[f.row].fraction / 100) * 1;
+        f.scores[f.row] = (int)race_times[f.row].laps;
         if ((cars[f.row].state == 0x82) &&
-            (DAT_0066d252 <= *(short *)(&DAT_00651254 + f.row * 0xe))) {
+            (DAT_0066d252 <= race_times[f.row].laps)) {
             f.scores[f.row] = f.scores[f.row] - 1;
         }
         if (cars[f.row].state == 0x87) {
@@ -90,7 +91,7 @@ void FUN_00521730(void)
         }
         if (f.scores[1] + 4 < f.scores[0]) {
             f.scores[0] = f.scores[1] - 2;
-            *(short *)(&DAT_00651254 + f.indices[0] * 0xe) = (short)f.scores[0];
+            race_times[f.indices[0]].laps = (short)f.scores[0];
             f.pass = f.pass + 1;
             if (f.pass < 3) {
                 goto sort_outer_start;
@@ -102,7 +103,7 @@ void FUN_00521730(void)
     }
     for (f.final_loop = 0; f.final_loop < car_count; f.final_loop = f.final_loop + 1) {
         if ((cars[f.final_loop].state == 0x96) &&
-            ((int)*(short *)(&DAT_00651254 + f.final_loop * 0xe) < DAT_0066d252 - 4)) {
+            ((int)race_times[f.final_loop].laps < DAT_0066d252 - 4)) {
             (&car_incident)[f.final_loop] = (char)((rand() << 4) / 0x7fff);
             if (((&car_incident)[f.final_loop] == 0) ||
                 ((((&car_incident)[f.final_loop] == '\r' || ((&car_incident)[f.final_loop] == 14)) ||

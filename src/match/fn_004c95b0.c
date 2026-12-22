@@ -4,8 +4,8 @@
 #include "chassis.h"
 
 extern int unused_0;
-extern char DAT_0069ced4[];
-extern char DAT_00715f80[];
+extern char newest_legal_part[];
+extern char part_count[];
 extern int fitted_part();
 extern int FUN_00460130();
 extern int book_payment();
@@ -38,29 +38,29 @@ void FUN_004c95b0(void)
         _f.local_1c++;
         for (_f.local_20 = 0; _f.local_20 < 0x13; _f.local_20++) {
             if (_f.local_28 < 3) {
-                _f.local_8 = *(unsigned char *)(DAT_00715f80 + _f.local_20);
+                _f.local_8 = *(unsigned char *)(part_count + _f.local_20);
                 if (rand() * 0xa / 0x7fff == 1) {
                     _f.local_8 -= rand() * 3 / 0x7fff;
                 }
             }
             else {
                 if (_f.local_28 < 6) {
-                    _f.local_8 = *(unsigned char *)(DAT_00715f80 + _f.local_20);
+                    _f.local_8 = *(unsigned char *)(part_count + _f.local_20);
                     if (rand() * 2 / 0x7fff == 1) {
                         _f.local_8 -= rand() * 5 / 0x7fff;
                     }
                 }
                 else {
                     if (_f.local_28 < 0xb) {
-                        _f.local_8 = *(unsigned char *)(DAT_00715f80 + _f.local_20) - rand() * 7 / 0x7fff;
+                        _f.local_8 = *(unsigned char *)(part_count + _f.local_20) - rand() * 7 / 0x7fff;
                     }
                     else {
-                        _f.local_8 = *(unsigned char *)(DAT_00715f80 + _f.local_20) - rand() * 6 / 0x7fff;
+                        _f.local_8 = *(unsigned char *)(part_count + _f.local_20) - rand() * 6 / 0x7fff;
                     }
                 }
             }
-            if (*(char *)(DAT_0069ced4 + _f.local_20) < _f.local_8) {
-                _f.local_8 = *(char *)(DAT_0069ced4 + _f.local_20);
+            if (*(char *)(newest_legal_part + _f.local_20) < _f.local_8) {
+                _f.local_8 = *(char *)(newest_legal_part + _f.local_20);
             }
             else {
                 if (_f.local_8 < 0) {

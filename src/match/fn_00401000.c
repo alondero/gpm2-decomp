@@ -14,9 +14,9 @@
 #undef time
 
 extern unsigned int DAT_0058aa10;
-extern unsigned char DAT_0067db2a;
+extern unsigned char race_page_open;
 extern unsigned int DAT_006be6fc;
-extern unsigned int DAT_006dacd0;
+extern unsigned int window_dc;
 extern unsigned int DAT_006dc714;
 extern unsigned int framebuffer;
 extern unsigned int DAT_006dfa20;
@@ -117,7 +117,7 @@ unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *par
         , 0xa0000, -0x80000000, -0x80000000, 0x280,
         f.window_height, (HWND)0x0, (HMENU)0x0, param_1,
         (LPVOID)0x0);
-    DAT_006dacd0 = GetDC(main_window);
+    window_dc = GetDC(main_window);
     ShowWindow(main_window, param_3);
     memory_dc = FUN_0044dfc0();
     DAT_006dfa20 = memory_dc;
@@ -140,7 +140,7 @@ unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *par
     FUN_004ac130();
     FUN_00403110();
     FUN_0042b4e0();
-    DAT_0067db2a = 1;
+    race_page_open = 1;
     srand(time((time_t *)0x0));
     FUN_004f4a50();
     store_window(0, main_window);

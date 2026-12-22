@@ -4,7 +4,7 @@
 #include "window.h"
 
 extern int DAT_0061b23c;
-extern int DAT_006dacd0;
+extern int window_dc;
 extern char text_buffer[];
 extern char title_buffer[];
 extern int app_instance;
@@ -12,13 +12,13 @@ extern int palette;
 extern int FUN_00402590();
 extern int FUN_00402a10();
 extern int FUN_00402ac0();
-extern int FUN_00408740();
+extern int use_palette();
 extern int show_message();
 extern int FUN_004b3a50();
 extern int FUN_004b3f60();
 extern int FUN_004ed4c0();
 extern int FUN_004ed4e0();
-extern int FUN_004edd10();
+extern int stop_movie();
 extern int FUN_004ee0c0();
 __declspec(dllimport) int __stdcall BeginPaint(int, int);
 __declspec(dllimport) int __stdcall DefWindowProcA(int, int, int, int);
@@ -49,7 +49,7 @@ int __stdcall FUN_00402730(int param_1, int param_2, int param_3, int param_4)
     case 0x201:
     case 0x204:
     case 0x207:
-        FUN_004edd10(1);
+        stop_movie(1);
         break;
     case 0x3b9:
         if (param_3 == 1) {
@@ -70,7 +70,7 @@ int __stdcall FUN_00402730(int param_1, int param_2, int param_3, int param_4)
         }
     case 0x30f:
         _f.local_48 = GetDC(param_1);
-        _f.local_44 = FUN_00408740(DAT_006dacd0, palette, 0);
+        _f.local_44 = use_palette(window_dc, palette, 0);
         ReleaseDC(param_1, _f.local_48);
         if (_f.local_44 != 0) {
             InvalidateRect(param_1, 0, 1);
@@ -79,9 +79,9 @@ int __stdcall FUN_00402730(int param_1, int param_2, int param_3, int param_4)
     case 0xf:
         _f.local_48 = BeginPaint(param_1, (int)_f.local_40);
         if (palette != 0) {
-            FUN_00408740(_f.local_48, palette, 1);
+            use_palette(_f.local_48, palette, 1);
         }
-        WinGBitBlt(DAT_006dacd0, 0, 0, 0x280, 0x1cc, windows[0].memory_dc, 0, 0);
+        WinGBitBlt(window_dc, 0, 0, 0x280, 0x1cc, windows[0].memory_dc, 0, 0);
         FUN_004ee0c0();
         EndPaint(param_1, (int)_f.local_40);
         return 0;

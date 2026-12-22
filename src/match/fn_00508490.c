@@ -6,7 +6,7 @@ extern unsigned char DAT_0055d414;
 extern signed char DAT_0054e7fa;
 extern int DAT_0057b294;
 
-void FUN_00509a90(char *message);
+void log_network_text(char *message);
 void FUN_005094f0(void);
 char FUN_00508590(char command);
 
@@ -16,7 +16,7 @@ char FUN_00508490(char command)
 
     result = 0;
     if (DAT_0071b988 == 1) {
-        FUN_00509a90("Rejected Transmission - Timer in Use");
+        log_network_text("Rejected Transmission - Timer in Use");
         FUN_005094f0();
         return 0;
     }

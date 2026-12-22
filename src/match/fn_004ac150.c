@@ -9,11 +9,11 @@ extern int DAT_0061b264;
 extern int DAT_0061b338;
 extern short DAT_0061b33c;
 extern char session_type[];
-extern short DAT_0067d9d6;
+extern short two_cars_view_on;
 extern char text_buffer[];
-extern char DAT_006dd3f0[];
+extern char game_folder[];
 extern char title_buffer[];
-extern int DAT_006e8ee8;
+extern int game_drive;
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
@@ -34,14 +34,14 @@ extern int stop_race_clock();
 extern int FUN_004a8720();
 extern int FUN_004accc0();
 extern int FUN_004ad080();
-extern int FUN_004ad420();
-extern int FUN_004ad480();
-extern int FUN_004ad4e0();
-extern int FUN_004ad7e0();
-extern int FUN_004b2640();
-extern int FUN_004b26f0();
-extern int FUN_004b28a0();
-extern int FUN_004f4b30();
+extern int ask_open_name();
+extern int ask_save_name();
+extern int read_save_file();
+extern int write_save_file();
+extern int add_gps_extension();
+extern int compress_file();
+extern int expand_file();
+extern int close_windows();
 extern int send_packet();
 extern int set_cursor();
 extern int FUN_0050a340();
@@ -53,7 +53,7 @@ extern int strcmp();
 extern int strcpy();
 extern int strrchr();
 
-int FUN_004ac150(int param_1, int param_2)
+int save_or_load(int param_1, int param_2)
 {
 #pragma pack(push, 1)
     struct {
@@ -90,9 +90,9 @@ int FUN_004ac150(int param_1, int param_2)
         _f.local_4 = 0;
         param_1 = 8;
     }
-    FUN_004b2640("none");
+    add_gps_extension("none");
     if (strcmp("none", (int)DAT_00718fe0) == 0) {
-        sprintf((int)_f.local_1a0, "%s\\savegame", (int)DAT_006dd3f0);
+        sprintf((int)_f.local_1a0, "%s\\savegame", (int)game_folder);
     }
     else {
         strcpy((int)_f.local_1a0, "none");
@@ -154,7 +154,7 @@ int FUN_004ac150(int param_1, int param_2)
         case 0x40:
         case 0x80:
         case 0x100:
-            if (FUN_004ad480(main_window, (int)DAT_00718cc8, (int)DAT_0053e258) == 0) {
+            if (ask_save_name(main_window, (int)DAT_00718cc8, (int)DAT_0053e258) == 0) {
                 param_1 = 0;
             }
             else {
@@ -165,7 +165,7 @@ int FUN_004ac150(int param_1, int param_2)
         case 0x10:
         case 0x20:
         case 0x200:
-            if (FUN_004ad420(main_window, (int)DAT_00718cc8, (int)DAT_0053e258) == 0) {
+            if (ask_open_name(main_window, (int)DAT_00718cc8, (int)DAT_0053e258) == 0) {
                 param_1 = 0;
             }
             else {
@@ -178,10 +178,10 @@ int FUN_004ac150(int param_1, int param_2)
     case 1:
     case 4:
     case 0x80:
-        sprintf((int)_f.local_d4, "%s\\squash.sss", (int)DAT_006dd3f0);
-        _f.local_d8 = FUN_004ad7e0((int)_f.local_d4, param_1, _f.local_c);
+        sprintf((int)_f.local_d4, "%s\\squash.sss", (int)game_folder);
+        _f.local_d8 = write_save_file((int)_f.local_d4, param_1, _f.local_c);
         if (_f.local_d8 == 0) {
-            if (FUN_004b26f0((int)_f.local_d4, (int)DAT_00718cc8) == 0) {
+            if (compress_file((int)_f.local_d4, (int)DAT_00718cc8) == 0) {
                 _f.local_d8 = 1;
             }
             else {
@@ -214,7 +214,7 @@ int FUN_004ac150(int param_1, int param_2)
     case 2:
     case 0x40:
     case 0x100:
-        _f.local_d8 = FUN_004ad7e0((int)DAT_00718cc8, param_1, _f.local_c);
+        _f.local_d8 = write_save_file((int)DAT_00718cc8, param_1, _f.local_c);
         if (_f.local_c == 1 || param_1 == 4) {
             if (_f.local_d8 == 0) {
                 LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
@@ -236,10 +236,10 @@ int FUN_004ac150(int param_1, int param_2)
         }
         break;
     case 8:
-        sprintf((int)_f.local_d4, (int)DAT_00719030, (int)DAT_006dd3f0);
-        _f.local_d8 = FUN_004b28a0((int)DAT_00718cc8, (int)_f.local_d4);
+        sprintf((int)_f.local_d4, (int)DAT_00719030, (int)game_folder);
+        _f.local_d8 = expand_file((int)DAT_00718cc8, (int)_f.local_d4);
         if (_f.local_d8 != 0) {
-            _f.local_d8 = FUN_004ad4e0((int)_f.local_d4, param_1, _f.local_c);
+            _f.local_d8 = read_save_file((int)_f.local_d4, param_1, _f.local_c);
             if (_f.local_d8 == 0) {
                 if (ui_mode == 0xa) {
                     close_panel(4);
@@ -262,16 +262,16 @@ int FUN_004ac150(int param_1, int param_2)
     case 0x10:
     case 0x20:
     case 0x200:
-        _f.local_d8 = FUN_004ad4e0((int)DAT_00718cc8, param_1, _f.local_c);
+        _f.local_d8 = read_save_file((int)DAT_00718cc8, param_1, _f.local_c);
         break;
     }
-    _chdrive(DAT_006e8ee8);
-    _chdir((int)DAT_006dd3f0);
+    _chdrive(game_drive);
+    _chdir((int)game_folder);
     if (param_1 == 8) {
         load_team_logo();
     }
     if (_f.local_d8 == 0 && param_1 == 8 && _f.local_4 != 0) {
-        FUN_004f4b30();
+        close_windows();
         set_cursor(0x7f00);
         if (*(unsigned char *)session_type != 0) {
             FUN_004a8720();
@@ -280,7 +280,7 @@ int FUN_004ac150(int param_1, int param_2)
             send_packet(0x76, 0, 0xfe, 0, (int)session_type, 1);
         }
         FUN_004accc0();
-        if (network_mode != 0 && network_mode == 2 && *(unsigned char *)session_type != 0 && DAT_0067d9d6 != 0) {
+        if (network_mode != 0 && network_mode == 2 && *(unsigned char *)session_type != 0 && two_cars_view_on != 0) {
             stop_race_clock();
         }
         if (network_mode == 0) {
@@ -297,6 +297,6 @@ int FUN_004ac150(int param_1, int param_2)
     }
     DAT_0071b630 = 0;
     _chdrive(DAT_0061b264);
-    _chdir((int)DAT_006dd3f0);
+    _chdir((int)game_folder);
     return _f.local_d8;
 }

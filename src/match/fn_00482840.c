@@ -1,13 +1,13 @@
 // MATCH: exact
-extern short DAT_0067d9d6;
-void FUN_0052c5d0(int mask, int now);
-void FUN_00482880(int mask, int now);
+extern short two_cars_view_on;
+void draw_two_cars_panel(int mask, int now);
+void draw_race_panel(int mask, int now);
 
-void FUN_00482840(int mask, int now)
+void update_race_panel(int mask, int now)
 {
-    if (DAT_0067d9d6 != 0) {
-        FUN_0052c5d0(mask, now);
+    if (two_cars_view_on != 0) {
+        draw_two_cars_panel(mask, now);
     } else {
-        FUN_00482880(mask, now);
+        draw_race_panel(mask, now);
     }
 }

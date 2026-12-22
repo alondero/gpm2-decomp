@@ -10,7 +10,7 @@ extern int DAT_00638ba8;
 extern unsigned char DAT_0064604f;
 extern char DAT_00662c80;
 extern unsigned char session_type;
-int FUN_004a0a20(int param_1);
+int car_in_place(int param_1);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 
 void FUN_0052e2d0(void)
@@ -28,7 +28,7 @@ void FUN_0052e2d0(void)
     if (((network_mode != 0) && (network_player == 0)) && (session_type == 5)) {
         f.local_170 = 0;
         for (f.local_174 = 0; f.local_174 < 0x1a; f.local_174 = f.local_174 + 1) {
-            f.local_c = FUN_004a0a20(f.local_174);
+            f.local_c = car_in_place(f.local_174);
             if (cars[f.local_c].position == f.local_174) {
                 f.local_8 = &DAT_00662c80 +
                     f.local_c * 0x438 +

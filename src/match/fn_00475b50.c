@@ -6,8 +6,6 @@
 #include "control.h"
 #include "team.h"
 
-extern int DAT_00692fd4;
-extern int DAT_00693014;
 extern int page_choice_1;
 extern char text_buffer;
 extern short player_team;
@@ -21,7 +19,7 @@ int draw_page_background(char param_1);
 int FUN_00475ec0(int param_1, int param_2, unsigned char param_3);
 int FUN_00476520(int param_1);
 
-void FUN_00475b50(void)
+void draw_design_spending_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -77,8 +75,8 @@ void FUN_00475b50(void)
         page_controls[2].picture = 0xf;
         break;
     }
-    page_controls[1].pressed_picture = DAT_00692fd4 - 1;
-    page_controls[2].pressed_picture = DAT_00693014 - 1;
+    page_controls[1].pressed_picture = page_controls[1].picture - 1;
+    page_controls[2].pressed_picture = page_controls[2].picture - 1;
     LoadStringA(app_instance, 0x17f8, &text_buffer, 0xff);
     _f.slot6 = &text_buffer;
     draw_text(_f.slot6, 0x1e, 0x6a, 0);

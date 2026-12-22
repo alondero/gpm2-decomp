@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004793d0.
 
 extern unsigned int network_mode;
-int FUN_00479430(int param_1);
+int show_sponsor_zones_page(int param_1);
 int FUN_00502670();
 int FUN_00506b90(unsigned int param_1, unsigned int param_2, unsigned int *param_3, int param_4);
 int FUN_00509ed0(void);
@@ -22,7 +22,7 @@ void FUN_004793d0(void)
         goto prompt_done;
     }
     else {
-        FUN_00479430(1);
+        show_sponsor_zones_page(1);
     }
 prompt_done:
     ;

@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045a680.
 
+#include "part.h"
 #include "team.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int DAT_006909e0;
 extern int page_choice_3;
-extern char DAT_0069ced4[];
+extern char newest_legal_part[];
 extern char DAT_0069eb30[];
-extern char DAT_006b2250[];
 extern char DAT_006b9560[];
 extern short player_team;
 extern int graphics_buffer;
@@ -24,7 +24,7 @@ extern int load_backdrop();
 extern int FUN_0045b1e0();
 extern int sprintf();
 
-void FUN_0045a680(void)
+void draw_part_shelf_panel(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -140,7 +140,7 @@ void FUN_0045a680(void)
     _f.local_4a = 6;
     _f.local_49 = 6;
     load_backdrop("shelves.pcx", 0x34);
-    if (DAT_00645d02 != 5 && DAT_00645d02 != 7) {
+    if (page_context != 5 && page_context != 7) {
         team_bar_shown = 1;
     }
     sprintf((int)_f.local_38, (int)DAT_00717974, page_choice_3);
@@ -152,7 +152,7 @@ void FUN_0045a680(void)
         else {
             _f.local_7c = *(unsigned char *)(_f.local_4);
         }
-        if (*(int *)(DAT_006b2250 + ((page_choice_3 << 4) + _f.local_78) * 6) >= 0 && *(unsigned char *)(_f.local_4) != 0x10) {
+        if (parts[(page_choice_3 << 4) + _f.local_78].cost >= 0 && *(unsigned char *)(_f.local_4) != 0x10) {
             if (((&DAT_006909e0)[0] + 0) == _f.local_78) {
                 _f.local_74 = 0xb;
                 _f.local_84 = 0;
@@ -173,7 +173,7 @@ void FUN_0045a680(void)
         }
     }
     for (_f.local_78 = 0; _f.local_78 < 0x10; _f.local_78++) {
-        if (*(int *)(DAT_006b2250 + ((page_choice_3 << 4) + _f.local_78) * 6) >= 0 && teams[player_team].part_owned[page_choice_3][_f.local_78] != 0x10 && *(char *)(DAT_0069ced4 + page_choice_3) < _f.local_78) {
+        if (parts[(page_choice_3 << 4) + _f.local_78].cost >= 0 && teams[player_team].part_owned[page_choice_3][_f.local_78] != 0x10 && *(char *)(newest_legal_part + page_choice_3) < _f.local_78) {
             _f.local_5c = *(unsigned char *)((char *)&_f.local_48 + _f.local_78) + (_f.local_78 & 3) * 0x45 + 0xb6;
             _f.local_60 = *(unsigned char *)((char *)&_f.local_58 + _f.local_78) + ((int *)DAT_007176c8)[_f.local_78 >> 2];
             draw_picture(2, _f.local_5c + 0xf, _f.local_60 + 9, 0x28, 0x24, (int)DAT_006b9560);

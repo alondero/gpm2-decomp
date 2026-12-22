@@ -15,7 +15,7 @@ extern unsigned char DAT_006510d0;
 extern char DAT_0066dea0[];
 extern char DAT_0066dea4[];
 extern char DAT_0066dea8[];
-extern int DAT_006dacd0;
+extern int window_dc;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -166,7 +166,7 @@ int FUN_00517340(void)
         text_colour = 0xb;
         fill_area(0x9e, 0x15e, 0x13b, 0x10, 0xe);
         draw_centred_text((int)_f.local_20c, 0x140, 0x160, 0);
-        WinGBitBlt(DAT_006dacd0, 0x7d, 0x15e, 0x17f, 0x14, memory_dc, 0x7d, 0x15e);
+        WinGBitBlt(window_dc, 0x7d, 0x15e, 0x17f, 0x14, memory_dc, 0x7d, 0x15e);
         switch (DAT_006510d0) {
         case 6:
             play_commentary(0x3c, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, (char)drivers[cars[_f.local_d8].driver].id, 0, 0);

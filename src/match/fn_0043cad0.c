@@ -15,7 +15,7 @@ void FUN_0043cad0(void)
         if (teams[local_8].control == 1) {
             teams[local_8].security_adviser = 5;
             teams[local_8].parts_supplier = 5;
-            teams[local_8].field_015 = 5;
+            teams[local_8].parts_renewal = 5;
             teams[local_8].tyre_supplier = 5;
             teams[local_8].fuel_supplier = 5;
             *(unsigned short *)(&mail_count + local_8 * 2) = 0;

@@ -57,13 +57,13 @@ void FUN_005032e0(unsigned int param_1, unsigned int param_2)
             engines[_f.local_8].team = (unsigned char)param_1;
         }
     }
-    _f.local_8 = (unsigned int)teams[param_2].field_774;
-    _f.uVar1 = teams[param_1].field_774;
+    _f.local_8 = (unsigned int)teams[param_2].scenario;
+    _f.uVar1 = teams[param_1].scenario;
     *(struct team *)(_f.local_f10) = teams[param_1];
     teams[param_1] = teams[param_2];
     teams[param_2] = *(struct team *)(_f.local_f10);
-    teams[param_2].field_774 = (unsigned char)_f.local_8;
-    teams[param_1].field_774 = _f.uVar1;
+    teams[param_2].scenario = (unsigned char)_f.local_8;
+    teams[param_1].scenario = _f.uVar1;
     for (_f.local_8 = 0; (int)_f.local_8 < 3; _f.local_8 = _f.local_8 + 1) {
         *(struct chassis *)(_f.local_98) = chassis[param_1][_f.local_8];
         chassis[param_1][_f.local_8] = chassis[param_2][_f.local_8];

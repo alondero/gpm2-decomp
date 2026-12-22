@@ -27,7 +27,7 @@ void FUN_0043cca0(int param_1, int param_2)
     } local;
 
     local.initial = teams[param_2].control;
-    if (teams[0].field_774 != 0) {
+    if (teams[0].scenario != 0) {
         LoadStringA(app_instance, 0x1163, &title_buffer, 0xff);
         local.first_title = &title_buffer;
         LoadStringA(app_instance, 0x23b2, &text_buffer, 0xff);

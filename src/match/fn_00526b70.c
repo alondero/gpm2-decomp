@@ -14,7 +14,7 @@ extern char DAT_0071c4f0;
 int draw_panel_text();
 unsigned char * driver_name(int param_1);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00527180(int param_1);
+int car_number(int param_1);
 int sprintf();
 
 void FUN_00526b70(int param_1, int param_2)
@@ -42,7 +42,7 @@ void FUN_00526b70(int param_1, int param_2)
         frame.columnbase = param_1 << 4;
     }
     frame.y = frame.columnbase + 0x24;
-    sprintf(frame.text, &DAT_0071c4f0, FUN_00527180(frame.carid));
+    sprintf(frame.text, &DAT_0071c4f0, car_number(frame.carid));
     if (DAT_00646048 == param_1) {
         text_colour = 'd';
         frame.shade = (int)(char)text_colour;

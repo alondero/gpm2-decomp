@@ -3,7 +3,7 @@
 
 int close_panel();
 
-void FUN_00453480()
+void engine_reply_panel_action()
 {
     close_panel(0);
 }

@@ -3,13 +3,13 @@
 
 extern int panel_control;
 void close_panel();
-void FUN_0047bb50();
+void show_sponsorship_revenue_panel();
 
 void FUN_0047b000()
 {
     if (panel_control != 0) {
         close_panel(4);
-        FUN_0047bb50();
+        show_sponsorship_revenue_panel();
     } else {
         close_panel(0);
     }

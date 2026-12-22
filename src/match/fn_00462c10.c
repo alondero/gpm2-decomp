@@ -10,7 +10,7 @@
 extern char text_buffer;
 extern short player_team;
 extern int app_instance;
-int FUN_004433b0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
+int redraw_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
 int sprintf();
@@ -28,7 +28,7 @@ void FUN_00462c10(unsigned int param_1)
     LoadStringA(app_instance, 0x1d80, &text_buffer, 0xff);
     local_6c.address = (int)&text_buffer;
     sprintf(local_6c.buffer, local_6c.address, 100 - local_6c.value, local_6c.value);
-    FUN_004433b0(local_6c.buffer, 0x14, 0x69, 200, 0);
+    redraw_text(local_6c.buffer, 0x14, 0x69, 200, 0);
     if (param_1 != 0) {
         show_area(0x14, 0x69, 200, 0x29);
     }

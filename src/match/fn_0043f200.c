@@ -24,13 +24,13 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int show_panel(unsigned char param_1);
 unsigned char * driver_name(int param_1);
 int restore_screen(void);
-int FUN_0043f4c0(void);
-int FUN_0043f590(void);
-int FUN_00449fb0(unsigned char param_1);
-int FUN_0046f4f0(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int draw_driver_history_panel(void);
+int driver_history_panel_action(void);
+int add_customise_buttons(unsigned char param_1);
+int add_panel_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
 int sprintf();
 
-void FUN_0043f200(void)
+void show_driver_history_panel(void)
 {
     char pp [100];
     int mm;
@@ -41,11 +41,11 @@ void FUN_0043f200(void)
     LoadStringA(app_instance, 0x3b32, &text_buffer, 0xff);
     jj = &text_buffer;
     sprintf(pp, jj, driver_name(page_choice_2));
-    open_panel(pp, 0x158, 0x12e, 8, FUN_0043f4c0, FUN_0043f590);
+    open_panel(pp, 0x158, 0x12e, 8, draw_driver_history_panel, driver_history_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
-    FUN_00449fb0(2);
+    add_customise_buttons(2);
     for (; mm < 7; mm = mm + 1) {
         switch(mm) {
         case 0:
@@ -70,7 +70,7 @@ void FUN_0043f200(void)
             sprintf(pp, &DAT_00717118, (unsigned int)drivers[page_choice_2].championships);
             break;
         }
-        FUN_0046f4f0(0xa5, mm * 0x19 + 0x3c, 0xf0, mm * 0x19 + 0x50, 0, 4, pp, 0);
+        add_panel_text_field(0xa5, mm * 0x19 + 0x3c, 0xf0, mm * 0x19 + 0x50, 0, 4, pp, 0);
     }
     show_panel(0);
 }

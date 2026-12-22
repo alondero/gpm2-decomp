@@ -3,7 +3,7 @@
 
 extern int toupper();
 
-void FUN_00411bf0(int param_1)
+void upper_case(int param_1)
 {
 #pragma pack(push, 1)
     struct {

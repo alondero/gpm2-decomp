@@ -15,7 +15,7 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
-extern unsigned int DAT_006f7350;
+extern unsigned int icon_bar_pictures;
 extern unsigned char DAT_00715080;
 extern unsigned char DAT_0071becc;
 extern char s_pit_boy_pcx_0071bec0[];
@@ -29,7 +29,7 @@ int fade_to_black(code *param_1);
 int FUN_0050b630(char *param_1, int param_2, unsigned int param_3);
 int strcpy();
 
-void FUN_0050b460(void)
+void draw_start_lights_page(void)
 {
     struct {
         int format;
@@ -74,5 +74,5 @@ void FUN_0050b460(void)
         FUN_0050b630(f.format, f.x, f.y);
     }
     fill_area(f.x, f.y + 0x16, 0x14, 0x14, 0xb);
-    draw_picture(target_weather + 0x4e, f.x, f.y + 0x16, 0x14, 0x14, DAT_006f7350);
+    draw_picture(target_weather + 0x4e, f.x, f.y + 0x16, 0x14, 0x14, icon_bar_pictures);
 }

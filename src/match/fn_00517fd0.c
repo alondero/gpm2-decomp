@@ -20,7 +20,7 @@ int load_backdrop(char *param_1, unsigned int param_2);
 int activate_window(int param_1);
 int sprintf();
 
-void FUN_00517fd0(void)
+void draw_tv_report_panel(void)
 {
 #pragma pack(push, 1)
     struct {

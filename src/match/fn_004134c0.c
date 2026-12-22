@@ -12,7 +12,7 @@
 extern unsigned char DAT_006adb2b;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
-extern unsigned int DAT_006e8b04;
+extern unsigned int page_subject;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
@@ -32,7 +32,7 @@ unsigned int FUN_0042ace0(int param_1, unsigned int param_2, unsigned int param_
 int find_driver(unsigned int param_1, unsigned int param_2);
 int sprintf();
 
-void FUN_004134c0(void)
+void draw_team_drivers_page(void)
 {
     struct {
         char *slot34;
@@ -86,9 +86,9 @@ void FUN_004134c0(void)
     } f;
 
     f.outer = 0;
-    f.first = find_driver(DAT_006e8b04, 0) - 1;
-    f.second = find_driver(DAT_006e8b04, 1) - 1;
-    f.third = find_driver(DAT_006e8b04, 2) - 1;
+    f.first = find_driver(page_subject, 0) - 1;
+    f.second = find_driver(page_subject, 1) - 1;
+    f.third = find_driver(page_subject, 2) - 1;
     f.flag = 0;
     f.accumulator = 0;
     if (f.third <= 0) {
@@ -172,7 +172,7 @@ void FUN_004134c0(void)
         f.xcache = page_controls[f.outer + 4].right + 3;
         draw_text(f.text, f.xcache, 0x183, 0);
         text_colour = 0xb;
-        FUN_00414700(DAT_006e8b04, f.outer, 0);
+        FUN_00414700(page_subject, f.outer, 0);
         if (f.rank < 0) {
             LoadStringA(app_instance, 0x18f2, &text_buffer, 0xff);
             f.slot18 = &text_buffer;

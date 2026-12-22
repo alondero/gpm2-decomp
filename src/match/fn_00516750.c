@@ -3,7 +3,7 @@
 
 extern unsigned char *DAT_00638ba8;
 int team_car(int, int);
-int FUN_00511610(unsigned int *, unsigned int *);
+int compare_unsigned(unsigned int *, unsigned int *);
 void qsort(void *base, int count, int size, int (*compare)());
 
 #pragma pack(push, 1)
@@ -29,7 +29,7 @@ void FUN_00516750(int param_1)
             f.entries[f.inner].value = f.inner;
             f.entries[f.inner].score = DAT_00638ba8[f.result * 0x606 + f.inner + 0x5e];
         }
-        qsort(f.entries, 4, 6, FUN_00511610);
+        qsort(f.entries, 4, 6, compare_unsigned);
         for (f.inner = 0; f.inner < 4; f.inner++) {
             if (f.inner < 3 && f.entries[f.inner + 1].score == f.entries[f.inner].score &&
                 f.entries[f.inner + 1].score != 0xff) {
@@ -38,7 +38,7 @@ void FUN_00516750(int param_1)
                 f.entries[f.inner].score = 0xff;
             }
         }
-        qsort(f.entries, 4, 6, FUN_00511610);
+        qsort(f.entries, 4, 6, compare_unsigned);
         for (f.inner = 0; f.inner < 4; f.inner++) {
             DAT_00638ba8[f.result * 0x606 + f.inner + 0x5e] = f.entries[f.inner].score;
         }

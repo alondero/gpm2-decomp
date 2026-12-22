@@ -8,7 +8,7 @@
 extern int unused_0;
 extern unsigned char DAT_0069f16c;
 extern unsigned char season_number;
-extern unsigned char DAT_00715f80;
+extern unsigned char part_count;
 int FUN_00430bb0(int param_1, int param_2);
 unsigned int FUN_00464a80(int param_1, int param_2, int param_3);
 int FUN_004c3bb0(unsigned int param_1);
@@ -64,7 +64,7 @@ void FUN_004bedf0(void)
             f.selector = f.selector + 1) {
             f.random_row = rand() * 0x13 / 0x7fff;
             f.position = (int)newest_part(f.car, f.random_row);
-            if (f.position < (int)((unsigned char)(&DAT_00715f80)[f.random_row] - 1)) {
+            if (f.position < (int)((unsigned char)(&part_count)[f.random_row] - 1)) {
                 f.position = f.position + 1;
                 *(&DAT_0069f16c + (unsigned int)f.car * 0xe78 + f.random_row * 0x10 + f.position) = (unsigned char)f.position;
             }

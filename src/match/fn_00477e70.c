@@ -3,10 +3,10 @@
 
 extern int page_button_pictures;
 int load_file();
-int FUN_00477ea0();
+int show_research_projects_page();
 
 void FUN_00477e70()
 {
     load_file("radgfx.edy", page_button_pictures, 0x1388);
-    FUN_00477ea0();
+    show_research_projects_page();
 }

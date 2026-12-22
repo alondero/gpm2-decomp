@@ -11,7 +11,6 @@
 #include "team.h"
 
 extern char DAT_00661110;
-extern short DAT_0066dc44;
 extern char team_names;
 extern char text_buffer;
 extern char text_colour;
@@ -28,7 +27,7 @@ int draw_page_background(char param_1);
 int sprintf();
 int strcpy();
 
-void FUN_004e8710(void)
+void draw_race_results_page(void)
 {
     struct {
         char *retired_text;
@@ -122,7 +121,7 @@ void FUN_004e8710(void)
             if (race_results[frame.loop].laps < race_results[0].laps) {
                 LoadStringA(app_instance, 0x2405, &text_buffer, 0xff);
                 frame.gap_text = &text_buffer;
-                sprintf(frame.text, frame.gap_text, (int)race_results[0].laps - (int)(&DAT_0066dc44)[frame.loop * 7]);
+                sprintf(frame.text, frame.gap_text, (int)race_results[0].laps - (int)race_results[frame.loop].laps);
             }
             else if ((unsigned char)(&DAT_00661110)[frame.loop] != 0) {
                 LoadStringA(app_instance, 0x22f9, &text_buffer, 0xff);

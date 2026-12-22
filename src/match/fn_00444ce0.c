@@ -14,7 +14,7 @@ int load_backdrop(char *param_1, unsigned int param_2);
 int save_screen(void);
 int FUN_004452f0(int param_1);
 
-void FUN_00444ce0(void)
+void draw_main_picture_page(void)
 {
     int iVar1;
 

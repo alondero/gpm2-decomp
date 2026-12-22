@@ -7,11 +7,11 @@ extern unsigned int page_choice_2;
 extern unsigned char panel_text;
 extern unsigned int scratch_buffer;
 extern unsigned int panel_control;
-int FUN_0043e580(void);
+int show_customise_driver_panel(void);
 int FUN_0046f700(int param_1, int param_2);
 int atoi();
 
-void FUN_0043f590(void)
+void driver_history_panel_action(void)
 {
     struct {
         int loop;
@@ -63,6 +63,6 @@ void FUN_0043f590(void)
         }
     }
     if ((panel_control == 0) || (panel_control == 1)) {
-        FUN_0043e580();
+        show_customise_driver_panel();
     }
 }

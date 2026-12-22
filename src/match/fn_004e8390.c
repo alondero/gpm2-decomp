@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e8390.
 
-extern char DAT_005b4300[];
-void FUN_004e5b00();
+extern char latest_news[];
+void write_news_story();
 
 void FUN_004e8390()
 {
     int pp;
 
     for (pp = 0; pp < 0x36; pp = pp + 1) {
-        FUN_004e5b00(DAT_005b4300, 5, pp, 0);
+        write_news_story(latest_news, 5, pp, 0);
     }
 }

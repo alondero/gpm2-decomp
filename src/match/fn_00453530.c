@@ -12,7 +12,7 @@ extern unsigned char manufacturer_names;
 extern int panel_y;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
-extern int DAT_006e8b04;
+extern int page_subject;
 extern int app_instance;
 extern unsigned char DAT_00717674;
 extern unsigned char DAT_00717678;
@@ -21,7 +21,7 @@ char * trim_name(char *param_1, char *param_2);
 int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int sprintf();
 
-void FUN_00453530(void)
+void draw_engine_terms_panel(void)
 {
     int iVar1;
     int local_e8;
@@ -36,9 +36,9 @@ void FUN_00453530(void)
     uVar1 = 0;
     LoadStringA(app_instance, 0x2222, &text_buffer, 0xff);
     cccc = (int)&text_buffer;
-    sprintf(local_e4, cccc, trim_name(&manufacturer_names + engines[DAT_006e8b04].manufacturer * 0x14, local_60));
+    sprintf(local_e4, cccc, trim_name(&manufacturer_names + engines[page_subject].manufacturer * 0x14, local_60));
     draw_panel_text(local_e4, 0x14, 0x1e, 0, 100);
-    if (engines[DAT_006e8b04].price == 0) {
+    if (engines[page_subject].price == 0) {
         LoadStringA(app_instance, 0x2223, &text_buffer, 0xff);
         iVar1 = (int)&text_buffer;
         draw_panel_text(iVar1, 0x14, 0x3c, 0, 0xdc);
@@ -52,7 +52,7 @@ void FUN_00453530(void)
         sprintf(local_e4, ss, (unsigned int)currency_glyph);
         local_e8 = draw_panel_text(local_e4, 0x14, 0x4b, 0, 0xdc);
         text_colour = 0xb;
-        local_e8 = draw_money(&DAT_00717674, engines[DAT_006e8b04].price, local_e8,
+        local_e8 = draw_money(&DAT_00717674, engines[page_subject].price, local_e8,
             panel_y + 0x4b, 0);
         draw_panel_text(&DAT_00717678, local_e8, 0x4b, 0, 0xdc);
         LoadStringA(app_instance, 0x2226, &text_buffer, 0xff);

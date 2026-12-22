@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_3;
 extern int control_pictures;
 extern char DAT_0071b004;
@@ -16,15 +16,15 @@ int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int show_page(unsigned int param_1);
 int add_icon_bar(void);
-int FUN_004e8710(void);
-int FUN_004e8d00(void);
+int draw_race_results_page(void);
+int race_results_page_action(void);
 
-void FUN_004e8650(void)
+void show_race_results_page(void)
 {
     page_choice_3 = 0;
-    open_page(FUN_004e8710, FUN_004e8d00, no_key_action);
+    open_page(draw_race_results_page, race_results_page_action, no_key_action);
     add_control(2, &DAT_0071b004, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
-    if (DAT_00645d02 == 10) {
+    if (page_context == 10) {
         load_file(s_retire_edy_0071b008, control_pictures + 0x14a0, 0x14a0);
         add_control(2, &DAT_0071b014, 500, 0x199, 2, 0x72, 1, 3, 0);
     }

@@ -21,13 +21,13 @@ extern unsigned int DAT_0054e6c0;
 extern unsigned int network_player;
 extern unsigned int network_players;
 extern unsigned int network_mode;
-extern unsigned char DAT_00589f00;
+extern unsigned char link_players;
 extern unsigned char DAT_00589f02;
 extern unsigned int DAT_00589fa8;
 extern unsigned char DAT_00589fd8;
 extern unsigned char DAT_0069c94c;
 extern unsigned char team_names;
-extern unsigned char DAT_006dd3f0;
+extern unsigned char game_folder;
 extern unsigned char DAT_0071b928;
 extern unsigned int DAT_0071c8c4;
 extern unsigned int DAT_0071c8cc;
@@ -35,9 +35,9 @@ extern unsigned int _DAT_00589fd4;
 extern char s__s_SaveGame_Net_0071b92c[];
 int FUN_0043c3a0(void);
 int FUN_00444910(void);
-int FUN_004ac150(int param_1, char *param_2);
-int FUN_005068a0(unsigned int param_1, LPCSTR param_2, unsigned char param_3);
-int FUN_00507c60(void);
+int save_or_load(int param_1, char *param_2);
+int send_file(unsigned int param_1, LPCSTR param_2, unsigned char param_3);
+int show_waiting_notice(void);
 int FUN_005354c0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int memcpy();
 int sprintf();
@@ -92,7 +92,7 @@ void FUN_00504470(int param_1)
         player_scan_done:
             ;
             *(short *)(&DAT_00589f02 + f.local_1b4 * 0x22) = (short)f.local_1b4;
-            (&DAT_00589f00)[f.local_1b4 * 0x22] = 0;
+            (&link_players)[f.local_1b4 * 0x22] = 0;
             teams[f.local_d0].control = 1;
             if (f.local_1b4 == 0) {
                 teams[f.local_d0].difficulty = DAT_0069c94c;
@@ -111,7 +111,7 @@ void FUN_00504470(int param_1)
         teams[13].control = 2;
         teams[12].control = 2;
         teams[11].control = 2;
-        DAT_00589f00 = 1;
+        link_players = 1;
         f.local_1b4 = 1;
         goto send_test;
     send_increment:
@@ -133,15 +133,15 @@ void FUN_00504470(int param_1)
         ;
         FUN_0043c3a0();
         if (param_1 == 2) {
-            FUN_004ac150(8, &DAT_0071b928);
+            save_or_load(8, &DAT_0071b928);
         }
         DAT_00589fa8 = 1;
         DAT_00589fd8 = 0;
         _DAT_00589fd4 = 1;
-        sprintf(f.local_cc, s__s_SaveGame_Net_0071b92c, &DAT_006dd3f0);
-        FUN_004ac150(1, f.local_cc);
-        FUN_005068a0(0xfb, f.local_cc, 0x62);
-        FUN_00507c60();
+        sprintf(f.local_cc, s__s_SaveGame_Net_0071b92c, &game_folder);
+        save_or_load(1, f.local_cc);
+        send_file(0xfb, f.local_cc, 0x62);
+        show_waiting_notice();
         DAT_00589fa8 = 0;
     }
 }

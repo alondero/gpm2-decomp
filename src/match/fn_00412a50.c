@@ -7,14 +7,14 @@
 extern int control_pictures;
 extern short player_team;
 extern char text_colour;
-extern int DAT_006e8b04;
+extern int page_subject;
 extern int page_button_pictures;
-extern char DAT_006e9328;
+extern char staff_kind;
 extern char s_persbutt_edy_00715ca8[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-int FUN_00413200(void);
-int FUN_0041a990(void);
-int FUN_0041b090(void);
+int load_team_drivers_page(void);
+int show_injured_drivers_page(void);
+int show_staff_page(void);
 
 void FUN_00412a50(unsigned int param_1)
 {
@@ -23,28 +23,28 @@ void FUN_00412a50(unsigned int param_1)
     load_file(s_persbutt_edy_00715ca8, control_pictures, 0x6720);
     switch(param_1) {
     case 0:
-        DAT_006e9328 = 4;
-        FUN_0041b090();
+        staff_kind = 4;
+        show_staff_page();
         break;
     case 1:
-        DAT_006e9328 = 5;
-        FUN_0041b090();
+        staff_kind = 5;
+        show_staff_page();
         break;
     case 2:
-        DAT_006e9328 = 6;
-        FUN_0041b090();
+        staff_kind = 6;
+        show_staff_page();
         break;
     case 3:
-        DAT_006e9328 = 7;
-        FUN_0041b090();
+        staff_kind = 7;
+        show_staff_page();
         break;
     case 4:
-        DAT_006e8b04 = (int)player_team;
-        DAT_006e9328 = 8;
-        FUN_00413200();
+        page_subject = (int)player_team;
+        staff_kind = 8;
+        load_team_drivers_page();
         break;
     case 5:
-        FUN_0041a990();
+        show_injured_drivers_page();
         break;
     }
 }

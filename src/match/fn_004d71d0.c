@@ -12,10 +12,10 @@ extern char s_general_edy_0071a814[];
 extern char s_handfont_edy_0071a804[];
 extern char s_resulcar_edy_0071a820[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-int FUN_004d7290(void);
-int FUN_004de950(void);
-int FUN_004df7b0(void);
-int FUN_004e3460(void);
+int show_mail_list_page(void);
+int show_diary_page(void);
+int show_rules_page(void);
+int show_personnel_summary_page(void);
 
 void FUN_004d71d0(unsigned int param_1)
 {
@@ -25,16 +25,16 @@ void FUN_004d71d0(unsigned int param_1)
     load_file(s_resulcar_edy_0071a820, graphics_buffer, 0xd4f8);
     switch(param_1) {
     case 0:
-        FUN_004e3460();
+        show_personnel_summary_page();
         break;
     case 1:
-        FUN_004df7b0();
+        show_rules_page();
         break;
     case 2:
-        FUN_004de950();
+        show_diary_page();
         break;
     case 3:
-        FUN_004d7290();
+        show_mail_list_page();
         break;
     }
 }

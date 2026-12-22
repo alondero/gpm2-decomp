@@ -13,10 +13,10 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
 int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int show_panel(unsigned char param_1);
-int FUN_00452e80(void);
-int FUN_00453250(void);
+int draw_next_engine_panel(void);
+int next_engine_panel_action(void);
 
-void FUN_00452cb0(void)
+void show_next_engine_panel(void)
 {
     struct {
         char *thirdtext;
@@ -45,7 +45,7 @@ void FUN_00452cb0(void)
     frame.keys[0xf] = 0x69;
     LoadStringA(app_instance, 0x221f, &text_buffer, 0xff);
     frame.firsttext = &text_buffer;
-    open_panel(frame.firsttext, 0x140, 0x180, 0, FUN_00452e80, FUN_00453250);
+    open_panel(frame.firsttext, 0x140, 0x180, 0, draw_next_engine_panel, next_engine_panel_action);
     LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
     frame.secondtext = &text_buffer;
     add_panel_control(0, frame.secondtext, 0x50, 0x1a9, 2, 0x6f, 1, 0, 0x4100);

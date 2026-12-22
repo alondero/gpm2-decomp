@@ -3,12 +3,12 @@
 
 extern int DAT_00651108;
 extern int DAT_0066d1a8;
-int FUN_004823f0();
+int draw_race_buttons();
 
 void FUN_005185a0()
 {
     if (DAT_0066d1a8 != 0) {
-        FUN_004823f0(0, 1);
+        draw_race_buttons(0, 1);
     }
     DAT_00651108 = 0;
     DAT_0066d1a8 = 0;

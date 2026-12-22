@@ -9,7 +9,7 @@ extern int network_player;
 extern int network_mode;
 extern short focus_car;
 int team_car(int param_1, int param_2);
-int FUN_00507f90(unsigned int param_1);
+int wait_for_network(unsigned int param_1);
 int FUN_00508fc0(unsigned int param_1, void *param_2, size_t param_3, int param_4);
 int FUN_0050bb50(unsigned int param_1, int param_2);
 
@@ -55,7 +55,7 @@ void FUN_00526e60(void)
                 tt = tt + 1;
             }
             FUN_00508fc0(0x3b, dd, 0x2a, 0);
-            FUN_00507f90(0x5dc);
+            wait_for_network(0x5dc);
         }
         focus_car = (short)mm;
     }

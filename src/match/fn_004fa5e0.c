@@ -20,7 +20,7 @@ extern int DAT_00589fe0;
 extern int DAT_0058a5f8;
 extern int DAT_0058a5fc;
 extern int DAT_0058a600;
-extern short DAT_00645d02;
+extern short page_context;
 extern char page_text;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -38,26 +38,26 @@ extern char DAT_0071b5fc;
 extern int _DAT_00589fe4;
 int start_page_timer(int a1, int a2);
 int load_helmet(int param_1);
-int FUN_00448b50(int param_1, unsigned char param_2, unsigned int param_3);
+int show_drop_down_panel(int param_1, unsigned char param_2, unsigned int param_3);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int show_page(int a1);
 int draw_control(int param_1, unsigned int param_2);
-int FUN_00465780(int param_1);
-int FUN_0046a170(void);
+int show_car_report_page(int param_1);
+int load_car_setup_page(void);
 int FUN_004f9db0(int param_1);
 int FUN_004faa90(void);
 int FUN_004fae40(void);
 int FUN_004faf00(void);
 int FUN_004faff0();
 int FUN_004fb070();
-int FUN_004fb610();
+int show_test_report_page();
 int FUN_004fbcc0(void);
 int atoi();
 int memcpy();
 int rand();
 int sprintf();
 
-void FUN_004fa5e0(void)
+void testing_page_action(void)
 {
     int ff;
     int ss;
@@ -67,7 +67,7 @@ void FUN_004fa5e0(void)
         unsigned int uVar2;
     } s;
 
-    DAT_00645d02 = 7;
+    page_context = 7;
     if ((active_control >= 1) && (active_control <= 4)) {
         page_choice_1 = DAT_0058a600;
         page_choice_2 = DAT_0058a5fc;
@@ -78,19 +78,19 @@ void FUN_004fa5e0(void)
         break;
     case 4:
         DAT_00589fdc = 1;
-        FUN_0046a170();
+        load_car_setup_page();
         break;
     case 5:
         page_choice_2 = DAT_0058a5fc;
-        teams[player_team].field_0dd = (char)atoi(&page_text + 0x1c2);
-        FUN_00465780(4);
+        teams[player_team].test_laps = (char)atoi(&page_text + 0x1c2);
+        show_car_report_page(4);
         break;
     case 6:
-        teams[player_team].field_0dd = (char)atoi(&page_text + 0x1c2);
-        FUN_004fb610();
+        teams[player_team].test_laps = (char)atoi(&page_text + 0x1c2);
+        show_test_report_page();
         break;
     case 7:
-        teams[player_team].field_0dd = (char)atoi(&page_text + 0x1c2);
+        teams[player_team].test_laps = (char)atoi(&page_text + 0x1c2);
         if (teams[player_team].test_count < 0xc) {
             FUN_004fbcc0();
         }
@@ -149,13 +149,13 @@ void FUN_004fa5e0(void)
     case 0xc:
         s.sVar1 = page_controls[active_control].right;
         page_controls[active_control].right = 0x104;
-        FUN_00448b50(active_control, 0x15, (void *)FUN_004fb070);
+        show_drop_down_panel(active_control, 0x15, (void *)FUN_004fb070);
         page_controls[active_control].right = s.sVar1;
         break;
     case 0xd:
         s.sVar1 = page_controls[active_control].right;
         page_controls[active_control].right = 0x104;
-        FUN_00448b50(active_control, 0x14, (void *)FUN_004faff0);
+        show_drop_down_panel(active_control, 0x14, (void *)FUN_004faff0);
         page_controls[active_control].right = s.sVar1;
         break;
     }

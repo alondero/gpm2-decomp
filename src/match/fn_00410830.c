@@ -2,15 +2,15 @@
 // Oracle function at virtual address 0x00410830.
 
 extern int active_control;
-extern short DAT_00645d02;
-void FUN_004c3df0();
+extern short page_context;
+void next_event();
 void FUN_004cf1e0();
 
-void FUN_00410830()
+void best_team_vote_page_action()
 {
     if (active_control != 0) {
-        if (DAT_00645d02 == 10) {
-            FUN_004c3df0();
+        if (page_context == 10) {
+            next_event();
         } else {
             FUN_004cf1e0();
         }

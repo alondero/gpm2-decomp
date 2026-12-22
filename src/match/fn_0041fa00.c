@@ -10,7 +10,7 @@ extern char mechanic_names;
 extern char commercial_manager_names;
 extern char DAT_006b3940;
 extern short player_team;
-extern char DAT_006e9328;
+extern char staff_kind;
 int FUN_004075d0(void);
 int find_designer(int param_1);
 int find_engineer(int param_1);
@@ -23,7 +23,7 @@ void FUN_0041fa00(void)
 {
     int iVar1;
 
-    switch(DAT_006e9328) {
+    switch(staff_kind) {
     case 4:
         iVar1 = find_designer((int)player_team);
         designers[32].age = (short)((rand() * 0x14) / 0x7fff + 0x14);

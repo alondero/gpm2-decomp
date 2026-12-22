@@ -19,7 +19,7 @@ void FUN_004cce10(unsigned char param_1, unsigned int param_2, int param_3)
         designers[param_3].contract_length = designers[32].contract_length;
         designers[param_3].contract_left = (&DAT_006b3d38)[param_3 * 0x4c];
         designers[param_3].team = param_1;
-        designers[param_3].field_3a = 0;
+        designers[param_3].seasons_without_team = 0;
         break;
     case 5:
         engineers[param_3].last_team = engineers[param_3].team;
@@ -29,7 +29,7 @@ void FUN_004cce10(unsigned char param_1, unsigned int param_2, int param_3)
         engineers[param_3].contract_length = engineers[32].contract_length;
         engineers[param_3].contract_left = (&DAT_006ac4e8)[param_3 * 0x4c];
         engineers[param_3].team = param_1;
-        engineers[param_3].field_3a = 0;
+        engineers[param_3].seasons_without_team = 0;
         break;
     case 6:
         mechanics[param_3].last_team = mechanics[param_3].team;
@@ -39,7 +39,7 @@ void FUN_004cce10(unsigned char param_1, unsigned int param_2, int param_3)
         mechanics[param_3].contract_length = mechanics[32].contract_length;
         mechanics[param_3].contract_left = (&DAT_006ad158)[param_3 * 0x4c];
         mechanics[param_3].team = param_1;
-        mechanics[param_3].field_3a = 0;
+        mechanics[param_3].seasons_without_team = 0;
         break;
     case 7:
         commercial_managers[param_3].last_team = commercial_managers[param_3].team;
@@ -50,7 +50,7 @@ void FUN_004cce10(unsigned char param_1, unsigned int param_2, int param_3)
         commercial_managers[param_3].contract_length = commercial_managers[32].contract_length;
         commercial_managers[param_3].contract_left = (&DAT_0069d248)[param_3 * 0x4e];
         commercial_managers[param_3].team = param_1;
-        commercial_managers[param_3].field_3c = 0;
+        commercial_managers[param_3].seasons_without_team = 0;
         break;
     }
 }

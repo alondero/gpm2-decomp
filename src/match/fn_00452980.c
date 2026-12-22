@@ -7,7 +7,7 @@
 
 extern unsigned int DAT_0068040c;
 extern unsigned char text_buffer;
-extern unsigned int DAT_006e8b04;
+extern unsigned int page_subject;
 extern unsigned int app_instance;
 extern unsigned int panel_width;
 extern unsigned int panel_control_count;
@@ -15,10 +15,10 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int add_panel_buttons(unsigned char param_1);
 int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int show_panel(unsigned char param_1);
-int FUN_00452ae0(void);
-int FUN_00452b70(void);
+int draw_engine_suppliers_panel(void);
+int engine_suppliers_panel_action(void);
 
-void FUN_00452980(void)
+void show_engine_suppliers_panel(void)
 {
     int jj;
 
@@ -42,10 +42,10 @@ void FUN_00452980(void)
     pp[0xd] = 0x79;
     pp[0xe] = 0x75;
     pp[0xf] = 0x69;
-    DAT_0068040c = DAT_006e8b04;
+    DAT_0068040c = page_subject;
     LoadStringA(app_instance, 0x17a2, &text_buffer, 0xff);
     jj = (int)&text_buffer;
-    open_panel(jj, 0x140, 0x180, 0, (void *)FUN_00452ae0, (void *)FUN_00452b70);
+    open_panel(jj, 0x140, 0x180, 0, (void *)draw_engine_suppliers_panel, (void *)engine_suppliers_panel_action);
     add_panel_buttons(2);
     panel_controls[1].top = panel_controls[1].top + 2;
     panel_controls[1].bottom = panel_controls[1].bottom + 2;

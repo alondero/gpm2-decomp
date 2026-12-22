@@ -11,7 +11,7 @@ int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, 
 int find_control(int param_1);
 int disable_control(int param_1);
 int enable_control(int param_1, int param_2);
-int FUN_004823f0(unsigned int param_1, int param_2);
+int draw_race_buttons(unsigned int param_1, int param_2);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
 int store_window(int param_1, unsigned int param_2);
 
@@ -292,7 +292,7 @@ void FUN_00481810(int param_1)
         }
     }
     if (param_1 != 0) {
-        FUN_004823f0(0, param_1);
+        draw_race_buttons(0, param_1);
         local_2dc[0x97] = find_control(0x46) + 1;
         show_area(page_controls[local_2dc[0x97]].left,
             page_controls[local_2dc[0x97]].top, 0x96, 0x1c);

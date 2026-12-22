@@ -4,7 +4,7 @@
 #include "chassis.h"
 
 extern int unused_0;
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int scratch_buffer;
@@ -73,7 +73,7 @@ void FUN_00454a30(int param_1, int param_2, int param_3)
     _f.local_8 = 0x40;
     _f.local_4 = 0x4b;
     for (; ((&param_2)[0] + 0) >= _f.local_6c; _f.local_6c++) {
-        if (DAT_00645d02 == 6) {
+        if (page_context == 6) {
             _f.local_68 = newest_part(page_choice_1, _f.local_6c + 0xb);
         }
         else {

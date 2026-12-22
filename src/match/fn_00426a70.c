@@ -1,30 +1,30 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00426a70.
 
+#include "event.h"
 #include "chassis.h"
 #include "team.h"
 
-extern unsigned char DAT_005ca094;
-extern char DAT_005ca188;
-extern short DAT_00645d02;
-extern char DAT_0069ced4;
-extern short DAT_0069cefa;
-extern unsigned short DAT_0069cefc;
+extern unsigned char event_index;
+extern short page_context;
+extern char newest_legal_part;
+extern short minimum_weight;
+extern unsigned short banned_driver_aids;
 extern int DAT_006b7420;
 extern int DAT_006b7584;
 extern short player_team;
-extern char DAT_00715f80;
+extern char part_count;
 extern int active_control;
-int FUN_00413200(void);
-int FUN_00415ee0(void);
-int FUN_0041b090(void);
+int load_team_drivers_page(void);
+int show_pick_driver_to_hire_panel(void);
+int show_staff_page(void);
 unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
 unsigned int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_004c3df0(void);
+int next_event(void);
 unsigned char * newest_part(int param_1, int param_2);
-int FUN_004cf8e0(void);
+int show_vacancy_panel(void);
 
-void FUN_00426a70(void)
+void illegal_car_letter_page_action(void)
 {
     int local_10;
     int local_c;
@@ -36,59 +36,59 @@ void FUN_00426a70(void)
     switch(DAT_006b7584) {
     case 10:
         if (active_control == 2) {
-            chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].driver_aids =
-                chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].driver_aids &
-                ~DAT_0069cefc;
+            chassis[player_team][events[(unsigned int)event_index].values[1]].driver_aids =
+                chassis[player_team][events[(unsigned int)event_index].values[1]].driver_aids &
+                ~banned_driver_aids;
             for (local_10 = 0; local_10 < 0x13; local_10 = local_10 + 1) {
-                part_name((int)player_team, *(unsigned int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c),
+                part_name((int)player_team, events[(unsigned int)event_index].values[1],
                     local_10, 0, &local_8);
-                if ((unsigned char)(&DAT_00715f80)[local_10] - 1 == local_8) {
+                if ((unsigned char)(&part_count)[local_10] - 1 == local_8) {
                     local_8 = newest_part((int)player_team, local_10);
                 }
-                if (*(char *)((int)&DAT_0069ced4 + local_10) < local_8) {
+                if (*(char *)((int)&newest_legal_part + local_10) < local_8) {
                     local_c = newest_part((int)player_team, local_10);
-                    if (*(char *)((int)&DAT_0069ced4 + local_10) < local_c) {
-                        local_c = (int)*(char *)((int)&DAT_0069ced4 + local_10);
+                    if (*(char *)((int)&newest_legal_part + local_10) < local_c) {
+                        local_c = (int)*(char *)((int)&newest_legal_part + local_10);
                     }
                     teams[player_team].mechanics.available =
                         teams[player_team].mechanics.available + 10;
                     FUN_0045bae0((int)player_team,
-                        *(unsigned int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c), local_10, local_c
+                        events[(unsigned int)event_index].values[1], local_10, local_c
                         , 0);
                 }
             }
-            if (chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].weight < DAT_0069cefa) {
-                chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].ballast =
-                    (DAT_0069cefa -
-                    chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].weight) +
-                    chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].ballast;
+            if (chassis[player_team][events[(unsigned int)event_index].values[1]].weight < minimum_weight) {
+                chassis[player_team][events[(unsigned int)event_index].values[1]].ballast =
+                    (minimum_weight -
+                    chassis[player_team][events[(unsigned int)event_index].values[1]].weight) +
+                    chassis[player_team][events[(unsigned int)event_index].values[1]].ballast;
             }
         }
-        FUN_004c3df0();
+        next_event();
         return;
     case 0x49:
     case 0x4a:
-        FUN_00413200();
+        load_team_drivers_page();
         return;
     case 0x4c:
-        FUN_00413200();
-        FUN_00415ee0();
+        load_team_drivers_page();
+        show_pick_driver_to_hire_panel();
         return;
     }
 
-    if (DAT_00645d02 == 10) {
-        FUN_004cf8e0();
+    if (page_context == 10) {
+        show_vacancy_panel();
     }
     else {
         switch(DAT_006b7420) {
         case 8:
-            FUN_00413200();
+            load_team_drivers_page();
             break;
         case 10:
-            FUN_004c3df0();
+            next_event();
             break;
         default:
-            FUN_0041b090();
+            show_staff_page();
             break;
         }
     }

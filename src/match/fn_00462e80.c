@@ -24,12 +24,12 @@ int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3,
 int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int show_panel(unsigned char param_1);
 int disable_control(int param_1);
-int FUN_004544d0(void);
-int FUN_00457870(void);
-int FUN_00463140(void);
-int FUN_00463a80(void);
+int draw_internals_page(void);
+int draw_externals_page(void);
+int draw_acquire_part_panel(void);
+int acquire_part_panel_action(void);
 
-void FUN_00462e80(void)
+void show_acquire_part_panel(void)
 {
     struct {
         int cache3;
@@ -58,11 +58,11 @@ void FUN_00462e80(void)
     f.local_44[0xe] = 0x75;
     f.local_44[0xf] = 0x69;
     page_choice_3 = 0xffffffff;
-    if (page_draw == FUN_004544d0) {
+    if (page_draw == draw_internals_page) {
         DAT_00681188 = 0;
         DAT_00681194 = 8;
     }
-    else if (page_draw == FUN_00457870) {
+    else if (page_draw == draw_externals_page) {
         DAT_00681188 = 0xb;
         DAT_00681194 = 8;
     }
@@ -73,12 +73,12 @@ void FUN_00462e80(void)
     if (DAT_006909da == 2) {
         LoadStringA(app_instance, 0x2431, &text_buffer, 0xff);
         f.cache1 = (int)&text_buffer;
-        open_panel(f.cache1, 0x140, 0x180, 0, FUN_00463140, FUN_00463a80);
+        open_panel(f.cache1, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
     }
     else {
         LoadStringA(app_instance, 0x242c, &text_buffer, 0xff);
         f.cache2 = (int)&text_buffer;
-        open_panel(f.cache2, 0x140, 0x180, 0, FUN_00463140, FUN_00463a80);
+        open_panel(f.cache2, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
     }
     panel_y = panel_y - 8;
     add_panel_buttons(1);

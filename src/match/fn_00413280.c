@@ -4,22 +4,22 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char text_buffer;
 extern short player_team;
-extern int DAT_006e8b04;
+extern int page_subject;
 extern int app_instance;
 extern int control_count;
 int no_key_action(void);
 int ignore_key(void);
-int FUN_004134c0(void);
-int FUN_004148c0(void);
+int draw_team_drivers_page(void);
+int team_drivers_page_action(void);
 int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int show_page(unsigned int param_1);
 int disable_control(int param_1);
 
-void FUN_00413280(void)
+void show_team_drivers_page(void)
 {
     int pp;
     int mm;
@@ -28,11 +28,11 @@ void FUN_00413280(void)
     int gg;
     int tt;
 
-    if (DAT_00645d02 == 10) {
-        open_page(FUN_004134c0, FUN_004148c0, no_key_action);
+    if (page_context == 10) {
+        open_page(draw_team_drivers_page, team_drivers_page_action, no_key_action);
     }
     else {
-        open_page(FUN_004134c0, FUN_004148c0, ignore_key);
+        open_page(draw_team_drivers_page, team_drivers_page_action, ignore_key);
     }
     LoadStringA(app_instance, 0x18e2, &text_buffer, 0xff);
     pp = (int)&text_buffer;
@@ -52,7 +52,7 @@ void FUN_00413280(void)
     LoadStringA(app_instance, 0xcb, &text_buffer, 0xff);
     tt = (int)&text_buffer;
     add_control(0, tt, 0x1b0, 0x183, 3, 0x33, 0, 0, 0);
-    if (player_team != DAT_006e8b04) {
+    if (player_team != page_subject) {
         disable_control(control_count - 3);
         disable_control(control_count - 2);
         disable_control(control_count - 1);

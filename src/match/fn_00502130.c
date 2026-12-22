@@ -9,9 +9,9 @@ extern int main_window;
 extern unsigned char DAT_00715080;
 void FUN_00508030();
 void load_team_logo();
-void FUN_00507e90();
-void FUN_004c3df0();
-int FUN_004cf360();
+void close_notice();
+void next_event();
+int find_ended_team();
 void FUN_004d20a0();
 void FUN_004a3d60();
 void FUN_004accc0();
@@ -25,12 +25,12 @@ void FUN_00502130(int command)
     FUN_00508030();
     player_team = network_player;
     load_team_logo();
-    FUN_00507e90();
+    close_notice();
     switch (command) {
     case 0x58:
-        FUN_004c3df0();
+        next_event();
     case 0x59:
-        FUN_00507e90();
+        close_notice();
         break;
     case 0x6f:
         break;
@@ -44,8 +44,8 @@ void FUN_00502130(int command)
         FUN_004accc0();
         break;
     case 0x70:
-        FUN_00507e90();
-        if (FUN_004cf360() != -1) {
+        close_notice();
+        if (find_ended_team() != -1) {
             FUN_004d20a0();
         } else {
             FUN_004a3d60();

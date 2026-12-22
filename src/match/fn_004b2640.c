@@ -3,7 +3,7 @@
 
 extern int strrchr();
 
-void FUN_004b2640(int param_1)
+void add_gps_extension(int param_1)
 {
 #pragma pack(push, 1)
     struct {

@@ -2,13 +2,13 @@
 // Oracle function at virtual address 0x00467da0.
 
 extern unsigned char DAT_00681190;
-void FUN_00465780();
+void show_car_report_page();
 
 void FUN_00467da0()
 {
     if (DAT_00681190 == 1) {
-        FUN_00465780(4);
+        show_car_report_page(4);
     } else {
-        FUN_00465780(3);
+        show_car_report_page(3);
     }
 }

@@ -2,12 +2,12 @@
 // Oracle function at virtual address 0x00410f50.
 
 int close_panel();
-int FUN_00523390();
-int FUN_005270a0();
+int enable_race_menus();
+int show_race_windows();
 
-void FUN_00410f50()
+void credits_panel_action()
 {
     close_panel(0);
-    FUN_00523390();
-    FUN_005270a0();
+    enable_race_menus();
+    show_race_windows();
 }

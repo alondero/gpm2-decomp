@@ -26,7 +26,7 @@ int FUN_0047e350(int param_1, int param_2)
     if (*(short *)(DAT_006b2e34 + param_2 * 0x1a) < 0xe && teams[*(short *)(DAT_006b2e34 + param_2 * 0x1a)].control == 1 && *(short *)(DAT_006b2e34 + param_2 * 0x1a) != param_1) {
         return 0;
     }
-    if (teams[_f.local_10].field_774 == 3) {
+    if (teams[_f.local_10].scenario == 3) {
         return 1;
     }
     _f.local_8 = 0;

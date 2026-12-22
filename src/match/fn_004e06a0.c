@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e06a0.
 
-extern char DAT_004e0b10[];
-extern char DAT_004e0f80[];
+extern char draw_advice_panel[];
+extern char advice_panel_action[];
 extern char DAT_005c80fa;
 extern unsigned short game_options;
 extern int panel_y;
@@ -16,7 +16,7 @@ extern int show_panel();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int strcpy();
 
-void FUN_004e06a0(int param_1)
+void show_advice_panel(int param_1)
 {
 #pragma pack(push, 1)
     struct {
@@ -138,7 +138,7 @@ void FUN_004e06a0(int param_1)
     }
     LoadStringA(app_instance, 0x3b01, (int)text_buffer, 0xff);
     _f.local_94 = (int)text_buffer;
-    open_panel(_f.local_94, _f.local_4, _f.local_6c, 0, (int)DAT_004e0b10, (int)DAT_004e0f80);
+    open_panel(_f.local_94, _f.local_4, _f.local_6c, 0, (int)draw_advice_panel, (int)advice_panel_action);
     panel_y = 0x3c;
     DAT_005c80fa = (char)param_1;
     add_panel_buttons(1);

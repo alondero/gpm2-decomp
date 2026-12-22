@@ -19,9 +19,9 @@ extern unsigned int DAT_006b7568;
 extern unsigned char text_buffer;
 extern short player_team;
 extern char text_colour;
-extern int DAT_006e8b04;
+extern int page_subject;
 extern int panel_x;
-extern char DAT_006e9328;
+extern char staff_kind;
 extern int app_instance;
 extern char DAT_00715f3c;
 extern char DAT_00715f40;
@@ -30,7 +30,7 @@ unsigned char * driver_name(int param_1);
 int FUN_004290b0(int param_1);
 int FUN_00429720(int param_1);
 unsigned int FUN_0042b270(unsigned int param_1, unsigned int param_2);
-int FUN_0042b350(int param_1);
+int driver_is_known(int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
 char * trim_name(char *param_1, char *param_2);
 char *money_text(int param_1);
@@ -63,12 +63,12 @@ void FUN_00428a40(void)
     f.local_13c = 0x54;
     f.local_138 = panel_x + 0x19;
     text_colour = 0xb;
-    if (DAT_006e9328 == 8) {
+    if (staff_kind == 8) {
         f.local_144 = (unsigned int)drivers[DAT_006b7568].team;
         f.local_8 = (unsigned int)drivers[DAT_006b7568].seat;
         f.local_140 = FUN_0042b270(f.local_144, f.local_8);
-        if (DAT_006e8b04 == 0xe) {
-            if (FUN_0042b350(page_choice_1) != 0) {
+        if (page_subject == 0xe) {
+            if (driver_is_known(page_choice_1) != 0) {
                 f.local_13c = f.local_13c + 0x10;
                 LoadStringA(app_instance, 0x3bb2, &text_buffer, 0xff);
                 f.slot0 = &text_buffer;

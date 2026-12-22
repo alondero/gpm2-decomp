@@ -7,18 +7,16 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "result.h"
 #include "car.h"
 #include "driver.h"
 
 extern unsigned int DAT_0054dfb0;
 extern unsigned int DAT_0054e134;
 extern unsigned int network_mode;
-extern short DAT_00638bb0;
+extern short grid_slots;
 extern unsigned char DAT_00645de0;
-extern unsigned char DAT_00651250;
-extern unsigned char DAT_00651252;
-extern unsigned char DAT_00651254;
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
@@ -63,11 +61,11 @@ void FUN_0051eff0(void)
                 LoadStringA(app_instance, 0x2345, &text_buffer, 0xff);
                 f.cache1 = (int)&text_buffer;
                 sprintf(f.text, f.cache1, driver_name((int)cars[f.loop].driver));
-                *(unsigned short *)(&DAT_00651250 + f.loop * 0xe) =
+                race_times[f.loop].driver =
                     cars[f.loop].driver;
-                *(unsigned short *)(&DAT_00651252 + f.loop * 0xe) =
+                race_times[f.loop].team =
                     cars[f.loop].team;
-                *(unsigned short *)(&DAT_00651254 + f.loop * 0xe) =
+                race_times[f.loop].laps =
                     (unsigned short)cars[f.loop].lap;
                 play_commentary(0x40, 0, 1, (int)(char)drivers[cars[f.loop].driver].id
                     , 0, 0, 0);
@@ -78,7 +76,7 @@ void FUN_0051eff0(void)
                 (&DAT_00645de0)[f.loop] = 1;
                 cars[f.loop].state = 0x13;
                 f.counter = 0x82;
-                cars[f.loop].track_position = (&DAT_00638bb0)[f.counter];
+                cars[f.loop].track_position = (&grid_slots)[f.counter];
                 f.counter = f.counter + 1;
                 restore_area((int)cars[f.loop].x,
                     (int)cars[f.loop].y, 8, 8);
@@ -93,7 +91,7 @@ void FUN_0051eff0(void)
                 f.cache3 = (int)&text_buffer;
                 FUN_00531b70(1, 0xfb, main_window, f.text, f.cache3, 0);
             }
-            else if (DAT_0066d40a != 0) {
+            else if (race_view_on != 0) {
                 LoadStringA(app_instance, 0x2347, &text_buffer, 0xff);
                 f.cache4 = (int)&text_buffer;
                 FUN_00531b00(main_window, f.text, f.cache4, 0);

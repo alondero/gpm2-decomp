@@ -4,13 +4,13 @@
 #include "window.h"
 
 extern char no_key_action[];
-extern char DAT_0046ac90[];
+extern char draw_car_setup_page[];
 extern char DAT_004d62f0[];
 extern int DAT_0053e000;
 extern int DAT_0057b2d2;
 extern int network_mode;
 extern int DAT_005b03ec;
-extern int DAT_005caf60;
+extern int current_music;
 extern char DAT_005caf64;
 extern char commentary_text[];
 extern char DAT_005caf80[];
@@ -21,7 +21,7 @@ extern int page_draw;
 extern unsigned short game_options;
 extern int mouse_x;
 extern int mouse_y;
-extern int DAT_006dacd0;
+extern int window_dc;
 extern char text_buffer[];
 extern int DAT_006e5710;
 extern char ui_mode;
@@ -51,7 +51,7 @@ extern int FUN_004072a0();
 extern int FUN_00407300();
 extern int FUN_004080c0();
 extern int FUN_004081c0();
-extern int FUN_00408740();
+extern int use_palette();
 extern int advance_game();
 extern int FUN_0040a840();
 extern int FUN_0040ad20();
@@ -70,7 +70,7 @@ extern int FUN_0044fa20();
 extern int FUN_0044fa80();
 extern int FUN_0046f960();
 extern int FUN_00470100();
-extern int FUN_004ac150();
+extern int save_or_load();
 extern int FUN_004b2e70();
 extern int FUN_004b3930();
 extern int FUN_004b3970();
@@ -78,15 +78,15 @@ extern int FUN_004b3a50();
 extern int FUN_004b81e0();
 extern int FUN_004e0fa0();
 extern int FUN_004ed300();
-extern int FUN_004f5540();
-extern int FUN_004f55b0();
+extern int hide_windows();
+extern int show_windows();
 extern int store_window();
 extern int restore_window();
 extern int centre_window();
 extern int FUN_00505030();
 extern int FUN_005050f0();
 extern int FUN_005051e0();
-extern int FUN_005068a0();
+extern int send_file();
 extern int FUN_00509970();
 extern int FUN_0050ab30();
 extern int FUN_0050ab80();
@@ -181,8 +181,8 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         DragQueryFileA(_f.local_128, 0, (int)_f.local_120, 0xc8);
         _f.local_124 = strlen((int)_f.local_120) - 4;
         if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".csu") == 0) {
-            if (page_draw == (int)DAT_0046ac90) {
-                FUN_004ac150(0x200, (int)_f.local_120);
+            if (page_draw == (int)draw_car_setup_page) {
+                save_or_load(0x200, (int)_f.local_120);
                 show_page_busy(0);
             }
             else {
@@ -196,7 +196,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
                 load_backdrop((int)_f.local_120, 0);
                 if (page_draw == (int)DAT_004d62f0) {
                     save_screen();
-                    FUN_005068a0(0xfe, (int)_f.local_120, 0xfd);
+                    send_file(0xfe, (int)_f.local_120, 0xfd);
                 }
                 else {
                     save_screen();
@@ -216,7 +216,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
                         for (_f.local_58 = 0; _f.local_58 < 0x14; _f.local_58++) {
                             *(char *)(commentary_text + _f.local_58) = *(char *)(DAT_005caf80 + _f.local_58);
                         }
-                        DAT_005caf60 = 0;
+                        current_music = 0;
                         FUN_004b2e70(0x32, 0);
                     }
                     else {
@@ -392,7 +392,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         DAT_0053e000 = param_3;
         if (DAT_0053e000 == 0) {
             DAT_006e5710 = 0;
-            FUN_004f5540();
+            hide_windows();
             if (ui_mode == 2) {
                 FUN_0040a840();
             }
@@ -404,7 +404,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         }
         else {
             if (DAT_00715004 == 0) {
-                FUN_004f55b0();
+                show_windows();
             }
             FUN_004080c0();
             SetFocus(main_window);
@@ -412,14 +412,14 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
                 FUN_0044dee0(DAT_0053e000);
                 if (palette != 0) {
                     _f.local_150 = GetDC(param_1);
-                    FUN_00408740(_f.local_150, palette, 0);
+                    use_palette(_f.local_150, palette, 0);
                     ReleaseDC(param_1, _f.local_150);
                 }
             }
             if ((game_options & 1) != 0 && DAT_005caf64 == 1) {
                 DAT_0061b23c = 0;
                 DAT_0061b258 = 0;
-                DAT_005caf60 = 0;
+                current_music = 0;
                 FUN_004b81e0("ACTIVATEAPP");
                 FUN_004b3970();
             }
@@ -428,7 +428,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         break;
     case 5:
         if (param_3 == 1) {
-            FUN_004f5540();
+            hide_windows();
         }
         return 0;
     case 2:
@@ -457,7 +457,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         return 0;
     case 0x30f:
         _f.local_50 = GetDC(param_1);
-        _f.local_4c = FUN_00408740(DAT_006dacd0, palette, 0);
+        _f.local_4c = use_palette(window_dc, palette, 0);
         ReleaseDC(param_1, _f.local_50);
         if (_f.local_4c != 0) {
             InvalidateRect(param_1, 0, 1);
@@ -466,10 +466,10 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
     case 0xf:
         _f.local_50 = BeginPaint(param_1, (int)_f.local_44);
         if (palette != 0) {
-            FUN_00408740(_f.local_50, palette, 0);
+            use_palette(_f.local_50, palette, 0);
         }
         if (memory_dc != 0) {
-            WinGBitBlt(DAT_006dacd0, 0, 0, 0x280, 0x1cc, windows[0].memory_dc, 0, 0);
+            WinGBitBlt(window_dc, 0, 0, 0x280, 0x1cc, windows[0].memory_dc, 0, 0);
         }
         EndPaint(param_1, (int)_f.local_44);
         return 0;

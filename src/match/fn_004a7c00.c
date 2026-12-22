@@ -26,7 +26,7 @@ unsigned int helmet_number(int param_1);
 int FUN_004a7e80(int param_1, int param_2, int param_3, unsigned int param_4);
 char * last_name(char *param_1);
 
-void FUN_004a7c00(void)
+void draw_scrutineering_page(void)
 {
     struct {
         int temp;

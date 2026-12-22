@@ -16,12 +16,12 @@ extern char DAT_0071a8f8;
 int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_004037f0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_text(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00408860(int param_1);
+int driver_name_from_byte(int param_1);
 int draw_page_background(char param_1);
 int FUN_004111c0(int param_1, int param_2);
 int sprintf();
 
-void FUN_004def90(void)
+void draw_achievement_page(void)
 {
     struct {
         int cache10;
@@ -65,9 +65,9 @@ void FUN_004def90(void)
     f.cache4 = (int)&text_buffer;
     draw_text(f.cache4, 0x1d5, 0x79, 0);
     text_colour = 0xb;
-    draw_text(FUN_00408860((int)teams[player_team].history[page_choice_1].seats[0].driver),
+    draw_text(driver_name_from_byte((int)teams[player_team].history[page_choice_1].seats[0].driver),
         0xf4, f.y, 0);
-    draw_text(FUN_00408860((int)teams[player_team].history[page_choice_1].seats[1].driver),
+    draw_text(driver_name_from_byte((int)teams[player_team].history[page_choice_1].seats[1].driver),
         0x165, f.y, 0);
     if (teams[player_team].history[page_choice_1].seats[2].driver == 0xff) {
         LoadStringA(app_instance, 0x1036, &text_buffer, 0xff);
@@ -76,7 +76,7 @@ void FUN_004def90(void)
         f.present = 0;
     }
     else {
-        draw_text(FUN_00408860((int)teams[player_team].history[page_choice_1].seats[2].driver),
+        draw_text(driver_name_from_byte((int)teams[player_team].history[page_choice_1].seats[2].driver),
             0x1d5, f.y, 0);
     }
     f.y = f.y + 0x10;

@@ -7,7 +7,7 @@
 
 extern unsigned int network_player;
 extern int network_mode;
-extern int DAT_00589fa4;
+extern int race_list_owner;
 extern unsigned char DAT_0066d3b2;
 extern int page_event;
 extern unsigned char player_team;
@@ -19,16 +19,16 @@ extern int active_control;
 extern unsigned int _DAT_00645fcc;
 int restore_screen();
 int show_area(int a1, int a2, int a3, int a4);
-int FUN_004805b0(void);
-int FUN_00485790(void);
+int show_race_page(void);
+int draw_car_details_panel(void);
 int resume_race_clock(void);
-int FUN_004f5770(int param_1);
+int redraw_window(int param_1);
 int find_window(int param_1);
 int restore_window(int param_1);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_00533b50();
 
-void FUN_00485330(void)
+void pick_car_on_track_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -40,13 +40,13 @@ void FUN_00485330(void)
 
     switch (active_control) {
     case 1:
-        if ((network_mode != 0) && ((network_player + 0) == DAT_00589fa4)) {
+        if ((network_mode != 0) && ((network_player + 0) == race_list_owner)) {
             send_packet(100, 0, 0xfe, 0, &player_team, 1);
         }
         DAT_0066d3b2 = 0;
         FUN_00533b50();
         DAT_00715080 = 0xff;
-        FUN_004805b0();
+        show_race_page();
         restore_window(0);
         resume_race_clock();
         break;
@@ -65,7 +65,7 @@ void FUN_00485330(void)
         }
         if (_f.local_8) {
             _DAT_00645fcc = _f.local_4;
-            FUN_00485790();
+            draw_car_details_panel();
         }
         else {
             if (ui_mode == '\n') {
@@ -79,7 +79,7 @@ void FUN_00485330(void)
             }
         }
         show_area(0, 0, 0x280, 0x1cc);
-        FUN_004f5770(find_window(1));
+        redraw_window(find_window(1));
         break;
     }
 }

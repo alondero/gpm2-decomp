@@ -3,7 +3,7 @@
 
 #include "window.h"
 
-int FUN_004f51e0(int param_1);
+int close_window(int param_1);
 
 void FUN_004f4b70(int param_1)
 {
@@ -11,7 +11,7 @@ void FUN_004f4b70(int param_1)
 
     for (local_8 = 0; local_8 < 7; local_8 = local_8 + 1) {
         if (windows[local_8].kind == param_1) {
-            FUN_004f51e0(local_8);
+            close_window(local_8);
         }
     }
 }

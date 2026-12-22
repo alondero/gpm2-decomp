@@ -8,10 +8,10 @@ extern unsigned int _DAT_00716126;
 extern unsigned int _DAT_0071612a;
 extern unsigned int _DAT_0071612e;
 int close_panel(unsigned char param_1);
-int FUN_00523390(void);
-int FUN_005270a0(void);
+int enable_race_menus(void);
+int show_race_windows(void);
 
-void FUN_0040e870(void)
+void advice_options_panel_action(void)
 {
     switch(panel_control) {
     case 0:
@@ -26,6 +26,6 @@ void FUN_0040e870(void)
         break;
     }
     close_panel(0);
-    FUN_00523390();
-    FUN_005270a0();
+    enable_race_menus();
+    show_race_windows();
 }

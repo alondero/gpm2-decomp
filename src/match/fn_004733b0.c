@@ -10,7 +10,7 @@ int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int
 int draw_page_background(char param_1);
 int FUN_00473450(void);
 
-void FUN_004733b0(void)
+void draw_bank_loans_page(void)
 {
     int iVar1;
     int ff;

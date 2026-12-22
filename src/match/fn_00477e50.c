@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00477e50.
 
-extern short DAT_00645d02;
+extern short page_context;
 int FUN_00475730();
-int FUN_00476b50();
+int show_acquire_technology_page();
 
 void FUN_00477e50()
 {
-    DAT_00645d02 = 0;
+    page_context = 0;
     FUN_00475730();
-    FUN_00476b50();
+    show_acquire_technology_page();
 }

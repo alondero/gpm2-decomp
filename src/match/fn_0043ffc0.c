@@ -8,10 +8,10 @@ extern unsigned int DAT_0069c9a0;
 extern unsigned int panel_control;
 extern unsigned int _DAT_0069c9a0;
 int close_panel(unsigned char param_1);
-int FUN_0043e580(void);
+int show_customise_driver_panel(void);
 int FUN_0043fe60(unsigned int param_1, int param_2);
 
-void FUN_0043ffc0(void)
+void driver_nationality_panel_action(void)
 {
     unsigned int old;
 
@@ -20,7 +20,7 @@ void FUN_0043ffc0(void)
         drivers[page_choice_2].country = DAT_0069c9a0;
     case 1:
         close_panel(4);
-        FUN_0043e580();
+        show_customise_driver_panel();
         break;
     default:
         old = _DAT_0069c9a0;

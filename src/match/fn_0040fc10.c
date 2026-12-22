@@ -8,12 +8,12 @@ int add_panel_buttons();
 int add_panel_control();
 int show_panel();
 int FUN_0040fbc0();
-int FUN_0040fda0();
-int FUN_00410350();
+int cheat_panel_action();
+int draw_cheat_panel();
 
-void FUN_0040fc10()
+void show_cheat_panel()
 {
-    open_panel("Game Testers' Cheat Box!", 0x1c0, 0xfc, 0, FUN_00410350, FUN_0040fda0);
+    open_panel("Game Testers' Cheat Box!", 0x1c0, 0xfc, 0, draw_cheat_panel, cheat_panel_action);
     add_panel_buttons(1);
     add_panel_control(0, "Develop Next Part", 0, 0x1e, 6, 0x72, 0xe, 0, 0x400);
     add_panel_control(0, "Develop All Parts", 0, 0x1e, 6, 0x66, 0xb, 0, 0x800);

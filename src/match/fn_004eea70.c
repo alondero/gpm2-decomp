@@ -4,16 +4,16 @@
 int no_key_action();
 int FUN_00407730();
 int open_page();
-int FUN_0044e7c0();
+int add_hotspot_key();
 int show_page();
 int fade_to_black();
-int FUN_004eead0();
+int draw_microprose_logo_page();
 
-void FUN_004eea70()
+void show_microprose_logo_page()
 {
     fade_to_black(no_key_action);
-    open_page(FUN_004eead0, FUN_00407730, no_key_action);
-    FUN_0044e7c0(2, 0, 0, 0x280, 0x1cc, 0x20);
+    open_page(draw_microprose_logo_page, FUN_00407730, no_key_action);
+    add_hotspot_key(2, 0, 0, 0x280, 0x1cc, 0x20);
     show_page(0);
-    FUN_004eead0();
+    draw_microprose_logo_page();
 }

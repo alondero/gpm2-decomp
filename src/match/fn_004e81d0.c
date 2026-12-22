@@ -20,7 +20,7 @@ int book_payment(unsigned int param_1, int param_2, int param_3);
 unsigned char * money_text(unsigned int param_1);
 int sprintf();
 
-void FUN_004e81d0(void)
+void news_flash_page_action(void)
 {
     struct frame {
         char *title;

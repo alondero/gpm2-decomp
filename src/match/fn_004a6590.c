@@ -13,7 +13,7 @@ int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5
 int draw_page_background(char param_1);
 int FUN_004a5ce0(int param_1, int param_2);
 
-void FUN_004a6590(void)
+void draw_transport_page(void)
 {
     struct {
         int hh;

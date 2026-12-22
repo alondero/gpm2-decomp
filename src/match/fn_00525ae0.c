@@ -4,8 +4,8 @@
 #include "team.h"
 
 extern char no_key_action[];
-extern char DAT_00525f40[];
-extern char DAT_00526520[];
+extern char draw_tv_coverage_page[];
+extern char tv_coverage_page_action[];
 extern unsigned short DAT_00645fe0;
 extern unsigned short DAT_00645fe4;
 extern short DAT_0066d264;
@@ -37,7 +37,7 @@ extern int FUN_0050ac70();
 extern int FUN_00526e60();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_00525ae0(void)
+void show_tv_coverage_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -65,7 +65,7 @@ void FUN_00525ae0(void)
         load_backdrop((int)DAT_0071c4cc, 0x104);
     }
     FUN_004f8bf0();
-    open_page((int)DAT_00525f40, (int)DAT_00526520, (int)no_key_action);
+    open_page((int)draw_tv_coverage_page, (int)tv_coverage_page_action, (int)no_key_action);
     add_control(2, (int)DAT_0071c4d8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     add_control(-1, (int)DAT_0071c4dc, 0xaa, 0x188, 1, 0, 0, (DAT_0066d264 == 0 ? 0 : 2) + 0xb, 0x8000);
     disable_control(control_count - 1);

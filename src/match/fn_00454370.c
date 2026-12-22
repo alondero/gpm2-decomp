@@ -8,7 +8,7 @@
 #include "chassis.h"
 
 extern int unused_0;
-extern short DAT_00645d02;
+extern short page_context;
 extern int DAT_00680404;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -37,7 +37,7 @@ void FUN_00454370(unsigned int param_1)
     local_34 = 0xb8;
     DAT_00680404 = page_choice_2;
     FUN_00458b00(4, 4);
-    if (DAT_00645d02 == 5) {
+    if (page_context == 5) {
         local_34 = local_34 - 0x20;
     }
     text_colour = 0xb;

@@ -32,13 +32,13 @@ int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, 
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int find_control(int param_1);
 int disable_control(int param_1);
-int FUN_0047b670(void);
-int FUN_0047b800(void);
+int draw_sponsor_offers_panel(void);
+int sponsor_offers_panel_action(void);
 unsigned int FUN_0047e350(int param_1, unsigned int param_2);
 unsigned int FUN_0047e590(int param_1, int param_2, int param_3);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
 
-void FUN_0047b280(void)
+void show_sponsor_offers_panel(void)
 {
     struct frame {
         int ss;
@@ -121,7 +121,7 @@ void FUN_0047b280(void)
         DAT_0067dc25 = 0;
         LoadStringA(app_instance, 0x18a6, &text_buffer, 0xff);
         f.ss = (int)&text_buffer;
-        open_panel(f.ss, 0x140, 0x180, 4, FUN_0047b670, FUN_0047b800);
+        open_panel(f.ss, 0x140, 0x180, 4, draw_sponsor_offers_panel, sponsor_offers_panel_action);
         add_panel_buttons(2);
         for (f.local_50 = 0; f.local_50 < 10; f.local_50 = f.local_50 + 1) {
             add_panel_hotspot((&DAT_0067dc30)[f.local_50], 0x12, f.local_50 * 0x12 + 0x32, panel_width - 0x24, 0x12);

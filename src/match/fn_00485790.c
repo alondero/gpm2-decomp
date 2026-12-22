@@ -18,10 +18,10 @@ int draw_text();
 int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
 unsigned char * driver_name(int param_1);
 int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_00527180(int param_1);
+int car_number(int param_1);
 int sprintf();
 
-void FUN_00485790(void)
+void draw_car_details_panel(void)
 {
     struct frame {
         char *slot2;
@@ -70,7 +70,7 @@ void FUN_00485790(void)
         f.x, f.y, 0);
     LoadStringA(app_instance, 0x25e6, &text_buffer, 0xff);
     f.slot0 = &text_buffer;
-    sprintf(f.local_68, f.slot0, FUN_00527180(_DAT_00645fcc));
+    sprintf(f.local_68, f.slot0, car_number(_DAT_00645fcc));
     f.y = f.y + 0x10;
     draw_text(f.local_68, f.x, f.y, 0);
     if (session_type == 5) {

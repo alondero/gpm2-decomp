@@ -11,7 +11,7 @@ int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_page_background(char param_1);
 int FUN_00411410(int param_1, int param_2);
 
-void FUN_0043bc80(void)
+void draw_career_options_page(void)
 {
     int iVar1;
 

@@ -3,18 +3,15 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "event.h"
 #include "team.h"
 
 #include <stdarg.h>
 
-extern unsigned char DAT_005ca008;
-extern unsigned char DAT_005ca180;
-extern unsigned char DAT_005ca181;
-extern unsigned char DAT_005ca182;
-extern unsigned char DAT_005ca184;
+extern unsigned char event_count;
 extern unsigned int _DAT_005ca098;
 
-void FUN_004c3c40(unsigned char param_1, unsigned char param_2, unsigned char param_3, ...)
+void add_event(unsigned char param_1, unsigned char param_2, unsigned char param_3, ...)
 {
     struct {
         unsigned char local_14;
@@ -24,21 +21,21 @@ void FUN_004c3c40(unsigned char param_1, unsigned char param_2, unsigned char pa
     } s;
 
     s.local_14 = 0;
-    s.uVar2 = (unsigned int)DAT_005ca008;
+    s.uVar2 = (unsigned int)event_count;
     if (teams[(unsigned int)param_2].control != 1) {
     }
     else {
-        (&DAT_005ca180)[s.uVar2 * 0x2c] = param_1;
-        (&DAT_005ca181)[s.uVar2 * 0x2c] = param_2;
-        (&DAT_005ca182)[s.uVar2 * 0x2c] = param_3;
+        events[s.uVar2].kind = param_1;
+        events[s.uVar2].team = param_2;
+        events[s.uVar2].next = param_3;
         va_start(s.local_10, param_3);
         do {
             s.iVar1 = va_arg(s.local_10, int);
-            *(int *)(&DAT_005ca184 + (unsigned int)s.local_14 * 4 + s.uVar2 * 0x2c) = s.iVar1;
+            events[s.uVar2].values[(unsigned int)s.local_14] = s.iVar1;
             s.local_14++;
         } while ((s.iVar1 != -1) && ((unsigned int)s.local_14 < 10));
         va_end(s.local_10);
         _DAT_005ca098 = _DAT_005ca098 + 1;
-        DAT_005ca008++;
+        event_count++;
     }
 }

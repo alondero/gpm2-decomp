@@ -10,7 +10,7 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 
-void FUN_004742b0(void)
+void draw_loan_amount_panel(void)
 {
     struct {
         char *third;

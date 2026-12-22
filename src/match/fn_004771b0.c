@@ -20,7 +20,7 @@ extern int panel_control;
 extern int active_control;
 unsigned int change_cash(int param_1, int param_2);
 int advance_game(char param_1);
-int FUN_0040d630(int param_1);
+int draw_team_bar(int param_1);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int icon_bar_action(void);
@@ -28,11 +28,11 @@ int add_to_ledger(int param_1, int param_2, int param_3);
 int FUN_004757b0(void);
 int FUN_00477030(void);
 unsigned int FUN_004777f0(int param_1, int param_2);
-int FUN_00477b50(void);
+int show_research_menu_page(void);
 unsigned char * money_text(unsigned int param_1);
 int sprintf();
 
-void FUN_004771b0(void)
+void acquire_technology_page_action(void)
 {
     struct frame {
         char *pcVar12;
@@ -100,7 +100,7 @@ void FUN_004771b0(void)
                         LoadStringA(app_instance, 0x25ee, &text_buffer, 0xff);
                         f.pcVar10 = &text_buffer;
                         show_message(main_window, f.pcVar10, f.pcVar9, 0);
-                        FUN_00477b50();
+                        show_research_menu_page();
                         return;
                     }
                 }
@@ -111,7 +111,7 @@ void FUN_004771b0(void)
                     f.pcVar12 = &text_buffer;
                     show_message(main_window, f.pcVar12, f.pcVar11, 0);
                 }
-                FUN_0040d630(1);
+                draw_team_bar(1);
             }
         }
         break;

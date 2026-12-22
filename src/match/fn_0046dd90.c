@@ -5,12 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "part.h"
 #include "chassis.h"
 #include "team.h"
 
-extern unsigned char DAT_0069ced4;
+extern unsigned char newest_legal_part;
 extern unsigned char DAT_0069f16c;
-extern unsigned char DAT_006b2250;
 extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
@@ -45,7 +45,7 @@ void FUN_0046dd90(int param_1, int param_2, int param_3, int param_4)
         if ((FUN_004ce400(param_1, param_2, f.local_dc) != 0) &&
             (chassis[param_1][param_2].condition[f.local_dc] != 100)) {
             f.iVar1 = fitted_part(param_1, param_2, f.local_dc, 0, 2);
-            f.local_d8 = f.local_d8 + *(int *)(&DAT_006b2250 + (f.local_dc * 0x10 + f.iVar1) * 6);
+            f.local_d8 = f.local_d8 + parts[f.local_dc * 0x10 + f.iVar1].cost;
             f.local_d4 = f.local_d4 + 10;
         }
     }
@@ -62,7 +62,7 @@ void FUN_0046dd90(int param_1, int param_2, int param_3, int param_4)
                     f.iVar1 = fitted_part(param_1, param_2, f.local_dc, 0, 2);
                     if (FUN_0045bae0(param_1, param_2, f.local_dc, f.iVar1, 0) == 0) {
                         if (FUN_0045c000(param_1, (int)(unsigned char)(&DAT_0069f16c + (param_1 * 0x39e * 4 + (&f.iVar1)[0]))[f.local_dc * 0x10]) != 0) {
-                            FUN_0045bae0(param_1, param_2, f.local_dc, (int)(unsigned char)((char *)&teams[param_1].part_owned[0][(int)(char)(&DAT_0069ced4)[f.local_dc]])[f.local_dc * 0x10], 0);
+                            FUN_0045bae0(param_1, param_2, f.local_dc, (int)(unsigned char)((char *)&teams[param_1].part_owned[0][(int)(char)(&newest_legal_part)[f.local_dc]])[f.local_dc * 0x10], 0);
                         }
                     }
                 }

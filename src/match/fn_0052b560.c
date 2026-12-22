@@ -10,8 +10,8 @@ extern unsigned char text_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int panel_control_count;
-int FUN_0052b6b0();
-int FUN_0052b7e0();
+int draw_select_car_panel();
+int select_car_panel_action();
 void open_panel();
 void add_panel_buttons();
 void add_panel_hotspot();
@@ -19,7 +19,7 @@ void show_panel();
 void store_window();
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int size);
 
-void FUN_0052b560(void)
+void show_select_car_panel(void)
 {
     int pp;
     int mm;
@@ -31,7 +31,7 @@ void FUN_0052b560(void)
     page_choice_2 = page_choice_1;
     LoadStringA(app_instance, 0x277b, (char *)text_buffer, 0xff);
     gg = (int)text_buffer;
-    open_panel(gg, 0x1e2, 0x170, 0, (int)FUN_0052b6b0, (int)FUN_0052b7e0);
+    open_panel(gg, 0x1e2, 0x170, 0, (int)draw_select_car_panel, (int)select_car_panel_action);
     add_panel_buttons(2);
     for (pp = 0; pp < 0x1a; pp++) {
         jj = teams[pp >> 1].race_driver[pp & 1];

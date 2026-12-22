@@ -12,7 +12,7 @@ int draw_panel_title(int param_1);
 int FUN_00441aa0(int param_1, int param_2);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_00441a10(void)
+void draw_quality_ratings_panel(void)
 {
     int iVar1;
 

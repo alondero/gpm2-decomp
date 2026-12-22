@@ -3,7 +3,7 @@
 
 int FUN_00481270();
 
-void FUN_00481250()
+void draw_race_page()
 {
     FUN_00481270(1);
 }

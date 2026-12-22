@@ -4,7 +4,7 @@
 extern int mouse_x;
 extern int mouse_y;
 extern short player_team;
-extern int DAT_006e8b04;
+extern int page_subject;
 extern int memory_dc;
 extern char DAT_00715070;
 int draw_number();
@@ -19,7 +19,7 @@ int FUN_00401630(int param_1, int param_2)
             draw_number(mouse_x, 0x20d, 0xbe, 0xa);
             draw_number(mouse_y, 0x20d, 0xcb, 0xa);
             draw_number(player_team, 0x20d, 0xdf, 0);
-            draw_number(DAT_006e8b04, 0x20d, 0xf3, 0);
+            draw_number(page_subject, 0x20d, 0xf3, 0);
         }
         WinGBitBlt(param_2, 0, 0, 0x27e, 0x1cb, memory_dc, 0, 0);
     }

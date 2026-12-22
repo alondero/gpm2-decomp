@@ -12,17 +12,17 @@ int FUN_0044e9c0(unsigned int param_1, unsigned int param_2, unsigned int param_
 int show_page(unsigned int param_1);
 int add_icon_bar(void);
 int FUN_0047c780(void);
-int FUN_0047c9d0(void);
-int FUN_0047cfa0(void);
-int FUN_004e06a0(int param_1);
+int draw_merchandise_page(void);
+int merchandise_page_action(void);
+int show_advice_panel(int param_1);
 
-void FUN_0047c680(void)
+void show_merchandise_page(void)
 {
     int local_8;
 
     local_8 = 0;
     page_choice_3 = 0xffffffff;
-    open_page(FUN_0047c9d0, FUN_0047cfa0, ignore_key);
+    open_page(draw_merchandise_page, merchandise_page_action, ignore_key);
     add_control(0, &DAT_00718690, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (; local_8 < 0x14; local_8 = local_8 + 1) {
         FUN_0044e9c0(local_8, (&DAT_00718150)[local_8] - 8, (&DAT_007181a0)[local_8] - 8, 0x30, 0x30);
@@ -33,5 +33,5 @@ void FUN_0047c680(void)
     }
     add_icon_bar();
     show_page(0);
-    FUN_004e06a0(0x1c);
+    show_advice_panel(0x1c);
 }

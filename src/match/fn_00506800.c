@@ -10,7 +10,7 @@ struct player_record {
 };
 #pragma pack(pop)
 
-extern struct player_record DAT_00589f00[];
+extern struct player_record link_players[];
 
 int FUN_00506800(int param_1)
 {
@@ -20,12 +20,12 @@ int FUN_00506800(int param_1)
         return -1;
     }
     for (pp = param_1; network_players[0] > pp; pp++) {
-        DAT_00589f00[pp] = DAT_00589f00[pp + 1];
+        link_players[pp] = link_players[pp + 1];
         if (pp + 1 == network_player[0] + 0) {
             network_player[0]--;
         }
     }
     if (param_1 == 0) {
-        DAT_00589f00[0].data[0] = 1;
+        link_players[0].data[0] = 1;
     }
 }

@@ -20,7 +20,7 @@ extern char session_type;
 extern unsigned short race_flags;
 extern short DAT_0067d82e;
 extern short DAT_0067d830;
-extern short DAT_0067db2c;
+extern short race_seat;
 extern int page_choice_1;
 extern short race_index;
 extern short player_team;
@@ -32,9 +32,9 @@ int FUN_00488930(int param_1);
 int FUN_00489800(void);
 int FUN_004952d0(int param_1);
 int team_car(int param_1, int param_2);
-int FUN_00507f90(unsigned int param_1);
+int wait_for_network(unsigned int param_1);
 int FUN_0050add0(int param_1);
-int FUN_0050bbd0(unsigned int param_1, int param_2);
+int next_running_seat(unsigned int param_1, int param_2);
 int FUN_0050bd90(void);
 int FUN_0050be40(unsigned int param_1);
 int FUN_0051dff0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
@@ -92,7 +92,7 @@ void FUN_00480090(void)
         }
         if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
             FUN_005329d0(1, 0, 0x66, (int)target_weather, (int)weather_now);
-            FUN_00507f90(0x5dc);
+            wait_for_network(0x5dc);
         }
         FUN_00488930(0);
         if ((frame.mode == 4) || (frame.mode == 8)) {
@@ -115,9 +115,9 @@ void FUN_00480090(void)
     if ((race_flags & 8) != 0) {
         FUN_00487180();
     }
-    DAT_0067db2c = 0;
-    DAT_0067db2c = FUN_0050bbd0((int)race_team, 0);
-    focus_car = team_car((int)DAT_0067db2c, (int)race_team);
+    race_seat = 0;
+    race_seat = next_running_seat((int)race_team, 0);
+    focus_car = team_car((int)race_seat, (int)race_team);
     DAT_00661100 = 9;
     if (frame.mode == 8) {
     }

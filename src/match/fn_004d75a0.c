@@ -6,11 +6,11 @@
 #include "control.h"
 
 extern char mail_count;
-extern short DAT_00645d02;
+extern short page_context;
 extern unsigned int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern char text_buffer;
 extern short player_team;
 extern char title_buffer;
@@ -23,12 +23,12 @@ int advance_game(char param_1);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int icon_bar_action(void);
 int FUN_004d71a0(void);
-int FUN_004d7290(void);
-int FUN_004d7960(void);
+int show_mail_list_page(void);
+int show_mail_message_page(void);
 int FUN_004de500(int param_1, int param_2);
 int FUN_004de580(int param_1, int param_2, int param_3, int param_4);
 
-void FUN_004d75a0(void)
+void mail_list_page_action(void)
 {
     struct frame {
         int gg;
@@ -40,7 +40,7 @@ void FUN_004d75a0(void)
 
     switch(active_control) {
     case 0:
-        if (DAT_00645d02 != 10) {
+        if (page_context != 10) {
             advance_game(0);
         }
         break;
@@ -50,9 +50,9 @@ void FUN_004d75a0(void)
         LoadStringA(app_instance, 0x23a3, &text_buffer, 0xff);
         f.jj = (int)&text_buffer;
         if (show_message(main_window, f.jj, f.mm, 0x34) == 6) {
-            DAT_006b3d28 = 1;
+            unsaved_changes = 1;
             *(unsigned short *)(&mail_count + player_team * 2) = 0;
-            FUN_004d7290();
+            show_mail_list_page();
         }
         break;
     case 2:
@@ -80,7 +80,7 @@ void FUN_004d75a0(void)
             }
             else {
                 page_choice_3 = FUN_004de580((int)player_team, page_choice_1, 0xffffffff, 1);
-                FUN_004d7960();
+                show_mail_message_page();
             }
         }
         break;

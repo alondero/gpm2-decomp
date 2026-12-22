@@ -4,8 +4,8 @@
 #include "team.h"
 
 extern char ignore_key[];
-extern char DAT_004725b0[];
-extern char DAT_00472a20[];
+extern char draw_insurance_page[];
+extern char insurance_page_action[];
 extern char DAT_00680398;
 extern char DAT_00680399;
 extern char DAT_0068039a;
@@ -31,9 +31,9 @@ extern int add_control();
 extern int show_page();
 extern int add_icon_bar();
 extern int FUN_00474f00();
-extern int FUN_004e06a0();
+extern int show_advice_panel();
 
-void FUN_00472180(void)
+void show_insurance_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -68,7 +68,7 @@ void FUN_00472180(void)
     FUN_00474f00(player_team);
     control_pictures = page_button_pictures;
     load_file("okadvice.edy", control_pictures, 0x2940);
-    open_page((int)DAT_004725b0, (int)DAT_00472a20, (int)ignore_key);
+    open_page((int)draw_insurance_page, (int)insurance_page_action, (int)ignore_key);
     add_control(0, (int)DAT_00717d70, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (_f.local_1c = 0; _f.local_1c < 3; _f.local_1c++) {
         if ((teams[player_team].insurance_policy[_f.local_1c] & 1) != 0 && find_driver(player_team, _f.local_1c) != 0) {
@@ -96,6 +96,6 @@ void FUN_00472180(void)
     add_icon_bar();
     show_page(0);
     if ((game_options & 8) != 0) {
-        FUN_004e06a0(0x24);
+        show_advice_panel(0x24);
     }
 }

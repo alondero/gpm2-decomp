@@ -16,7 +16,7 @@ extern unsigned char DAT_00717348;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 
-void FUN_00448020(void)
+void draw_time_control_panel(void)
 {
     struct {
         int cc;

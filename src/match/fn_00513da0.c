@@ -39,10 +39,10 @@ int FUN_005144a0(int param_1);
 int FUN_005146b0(int param_1);
 int FUN_00514a50(int param_1);
 int FUN_00514b30(int param_1);
-int FUN_00527180(int param_1);
+int car_number(int param_1);
 int sprintf();
 
-void FUN_00513da0(void)
+void draw_pit_stops_page(void)
 {
     struct {
         int c_a4;
@@ -92,7 +92,7 @@ void FUN_00513da0(void)
     text_colour = 0xdc;
     frame.y = 0x3d;
     frame.driver = (int)cars[page_choice_3].driver;
-    sprintf(frame.text, &DAT_0071bf88, FUN_00527180(page_choice_3));
+    sprintf(frame.text, &DAT_0071bf88, car_number(page_choice_3));
     frame.width = draw_text(frame.text, 0x33, frame.y, 0);
     if (0x5f < frame.driver) {
         frame.driver = 0;

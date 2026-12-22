@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "team.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_1;
 extern char text_buffer;
 extern short player_team;
@@ -24,11 +24,11 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int show_page(unsigned int param_1);
 int disable_control(int param_1);
 int add_icon_bar(void);
-int FUN_00459110(void);
-int FUN_00459890(void);
-int FUN_004e06a0(int param_1);
+int draw_driver_aids_page(void);
+int driver_aids_page_action(void);
+int show_advice_panel(int param_1);
 
-void FUN_00458d90(void)
+void show_driver_aids_page(void)
 {
     int local_50;
     char *ss;
@@ -53,13 +53,13 @@ void FUN_00458d90(void)
     local_4c[6] = 0x136;
     local_4c[7] = 0x136;
     local_4c[8] = 0x136;
-    if ((DAT_00645d02 == 5) || (DAT_00645d02 == 7)) {
-        open_page(FUN_00459110, FUN_00459890, no_key_action);
+    if ((page_context == 5) || (page_context == 7)) {
+        open_page(draw_driver_aids_page, driver_aids_page_action, no_key_action);
     }
     else {
-        open_page(FUN_00459110, FUN_00459890, ignore_key);
+        open_page(draw_driver_aids_page, driver_aids_page_action, ignore_key);
     }
-    if (DAT_00645d02 == 6) {
+    if (page_context == 6) {
         add_control(0, &DAT_00717940, 0x23a, 0x167, 4, 0x71, 0, 0xfffffff7, 0);
         add_control(0, &DAT_00717944, 0x23a, 0x135, 4, 0x66, 0, 0xfffffff5, 0);
     }
@@ -70,13 +70,13 @@ void FUN_00458d90(void)
         add_control(0, ss, 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
         disable_control(control_count - 1);
     }
-    if ((DAT_00645d02 == 5) || (DAT_00645d02 == 7)) {
+    if ((page_context == 5) || (page_context == 7)) {
         disable_control(control_count - 1);
         disable_control(control_count - 2);
     }
     add_control(0, &DAT_0071794c, 0x23a, 0x199, 4, 0x400d, 0, 0xfffffff9, 0);
     add_control(0, &DAT_00717950, 0x92, 0x1a9, 0, 0x20, 0, 0, 2);
-    if ((DAT_00645d02 == 5) || (DAT_00645d02 == 6)) {
+    if ((page_context == 5) || (page_context == 6)) {
         disable_control(control_count - 1);
     }
     for (; local_50 < 9; local_50 = local_50 + 1) {
@@ -89,14 +89,14 @@ void FUN_00458d90(void)
             disable_control(control_count - 1);
         }
     }
-    if (DAT_00645d02 == 0) {
+    if (page_context == 0) {
         add_icon_bar();
     }
     if (teams[player_team].difficulty != 0) {
         disable_control(1);
     }
     show_page(0);
-    if (DAT_00645d02 == 0) {
-        FUN_004e06a0(0x18);
+    if (page_context == 0) {
+        show_advice_panel(0x18);
     }
 }

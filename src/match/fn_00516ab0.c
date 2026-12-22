@@ -8,7 +8,7 @@ extern unsigned char *DAT_00638ba8;
 void close_panel();
 void FUN_00514b30();
 
-void FUN_00516ab0(void)
+void pit_job_menu_panel_action(void)
 {
     int mode;
 

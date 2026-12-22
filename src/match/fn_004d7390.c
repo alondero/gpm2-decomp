@@ -20,7 +20,7 @@ unsigned int FUN_004e4810(unsigned int param_1, unsigned int param_2, unsigned i
 int sprintf();
 int strcpy();
 
-void FUN_004d7390(void)
+void draw_mail_list_page(void)
 {
     int iVar1;
     int local_134;

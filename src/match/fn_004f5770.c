@@ -7,7 +7,7 @@ int FUN_004f5ec0(void);
 int push_window(int param_1);
 int pop_window(void);
 
-void FUN_004f5770(int param_1)
+void redraw_window(int param_1)
 {
     int iVar1;
 

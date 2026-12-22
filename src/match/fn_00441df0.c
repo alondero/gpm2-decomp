@@ -14,7 +14,7 @@ int draw_panel_title(int param_1);
 int FUN_00441e90(int param_1, int param_2);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_00441df0(void)
+void draw_choose_engine_panel(void)
 {
     int iVar1;
 

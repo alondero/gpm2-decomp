@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char DAT_00692f9c[];
 extern int page_choice_2;
 extern int page_choice_3;
@@ -17,11 +17,11 @@ extern int FUN_0043cc80();
 extern int FUN_00443f30();
 extern int FUN_00447270();
 extern int FUN_00447300();
-extern int FUN_00450160();
+extern int shade_control();
 extern int enable_control();
 extern int FUN_00451620();
 
-void FUN_00447400(void)
+void car_colours_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -45,11 +45,11 @@ void FUN_00447400(void)
         }
     case 0:
         close_panel(4);
-        if (DAT_00645d02 == 1) {
+        if (page_context == 1) {
             FUN_00443f30();
         }
         else {
-            if (DAT_00645d02 == 2) {
+            if (page_context == 2) {
                 FUN_0043cc80();
             }
         }
@@ -67,7 +67,7 @@ void FUN_00447400(void)
         FUN_00447300(_f.local_8, 1);
         page_choice_3 = 0;
         FUN_00447270(1);
-        FUN_00450160(2, 0);
+        shade_control(2, 0);
         FUN_00451620(2, 1);
         return;
     default:
@@ -113,7 +113,7 @@ void FUN_00447400(void)
             FUN_00447300(_f.local_8, 1);
             page_choice_3 = 0;
             FUN_00447270(1);
-            FUN_00450160(2, 0);
+            shade_control(2, 0);
             FUN_00451620(2, 1);
         }
         return;

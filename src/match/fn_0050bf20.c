@@ -6,10 +6,10 @@ extern int main_window;
 extern unsigned char DAT_00715080;
 int load_backdrop();
 int FUN_0042bf40();
-int FUN_004a77e0();
+int show_scrutineering_page();
 int FUN_0050bfa0();
 int FUN_0050cd80();
-int FUN_0051fc00();
+int show_post_test_report_page();
 __declspec(dllimport) int __stdcall GetSystemMenu(int, int);
 
 void FUN_0050bf20()
@@ -23,9 +23,9 @@ void FUN_0050bf20()
     }
     DAT_00715080 = 0xff;
     if ((race_flags & 8) == 0) {
-        FUN_004a77e0();
+        show_scrutineering_page();
     } else {
         GetSystemMenu(main_window, 1);
-        FUN_0051fc00();
+        show_post_test_report_page();
     }
 }

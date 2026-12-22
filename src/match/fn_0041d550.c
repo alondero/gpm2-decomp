@@ -6,8 +6,8 @@ extern char DAT_0069d268;
 extern char DAT_006ac506;
 extern char DAT_006ad176;
 extern char DAT_006b3d56;
-extern int DAT_006e8b04;
-extern char DAT_006e9328;
+extern int page_subject;
+extern char staff_kind;
 extern char DAT_00715de8;
 extern char DAT_00715dec;
 extern char DAT_00715df0;
@@ -25,17 +25,17 @@ void FUN_0041d550(int param_1)
     int local_8;
 
     local_8 = 1;
-    switch(DAT_006e9328) {
+    switch(staff_kind) {
     case 4:
         if (param_1 != 0) {
             for (local_8 = 1; local_8 < 6; local_8 = local_8 + 1) {
-                *(long *)(&DAT_006b3d56 + (5 - local_8) * 4 + DAT_006e8b04 * 0x4c) = atol(&page_text + local_8 * 0x32);
+                *(long *)(&DAT_006b3d56 + (5 - local_8) * 4 + page_subject * 0x4c) = atol(&page_text + local_8 * 0x32);
             }
             FUN_00412b30();
         }
         for (local_8 = 1; local_8 < 6; local_8 = local_8 + 1) {
             sprintf(&page_text + local_8 * 0x32, &DAT_00715de8,
-                *(unsigned int *)(&DAT_006b3d56 + (5 - local_8) * 4 + DAT_006e8b04 * 0x4c));
+                *(unsigned int *)(&DAT_006b3d56 + (5 - local_8) * 4 + page_subject * 0x4c));
         }
         FUN_0041e2a0();
         FUN_0041b640();
@@ -45,13 +45,13 @@ void FUN_0041d550(int param_1)
     case 5:
         if (param_1 != 0) {
             for (; local_8 < 6; local_8 = local_8 + 1) {
-                *(long *)(&DAT_006ac506 + (5 - local_8) * 4 + DAT_006e8b04 * 0x4c) = atol(&page_text + local_8 * 0x32);
+                *(long *)(&DAT_006ac506 + (5 - local_8) * 4 + page_subject * 0x4c) = atol(&page_text + local_8 * 0x32);
             }
             FUN_00412b30();
         }
         for (local_8 = 1; local_8 < 6; local_8 = local_8 + 1) {
             sprintf(&page_text + local_8 * 0x32, &DAT_00715dec,
-                *(unsigned int *)(&DAT_006ac506 + (5 - local_8) * 4 + DAT_006e8b04 * 0x4c));
+                *(unsigned int *)(&DAT_006ac506 + (5 - local_8) * 4 + page_subject * 0x4c));
         }
         FUN_0041e2a0();
         FUN_0041b640();
@@ -61,13 +61,13 @@ void FUN_0041d550(int param_1)
     case 6:
         if (param_1 != 0) {
             for (; local_8 < 6; local_8 = local_8 + 1) {
-                *(long *)(&DAT_006ad176 + (5 - local_8) * 4 + DAT_006e8b04 * 0x4c) = atol(&page_text + local_8 * 0x32);
+                *(long *)(&DAT_006ad176 + (5 - local_8) * 4 + page_subject * 0x4c) = atol(&page_text + local_8 * 0x32);
             }
             FUN_00412b30();
         }
         for (local_8 = 1; local_8 < 6; local_8 = local_8 + 1) {
             sprintf(&page_text + local_8 * 0x32, &DAT_00715df0,
-                *(unsigned int *)(&DAT_006ad176 + (5 - local_8) * 4 + DAT_006e8b04 * 0x4c));
+                *(unsigned int *)(&DAT_006ad176 + (5 - local_8) * 4 + page_subject * 0x4c));
         }
         FUN_0041e2a0();
         FUN_0041b640();
@@ -77,13 +77,13 @@ void FUN_0041d550(int param_1)
     case 7:
         if (param_1 != 0) {
             for (; local_8 < 6; local_8 = local_8 + 1) {
-                *(long *)(&DAT_0069d268 + (5 - local_8) * 4 + DAT_006e8b04 * 0x4e) = atol(&page_text + local_8 * 0x32);
+                *(long *)(&DAT_0069d268 + (5 - local_8) * 4 + page_subject * 0x4e) = atol(&page_text + local_8 * 0x32);
             }
             FUN_00412b30();
         }
         for (local_8 = 1; local_8 < 6; local_8 = local_8 + 1) {
             sprintf(&page_text + local_8 * 0x32, &DAT_00715df4,
-                *(unsigned int *)(&DAT_0069d268 + (5 - local_8) * 4 + DAT_006e8b04 * 0x4e));
+                *(unsigned int *)(&DAT_0069d268 + (5 - local_8) * 4 + page_subject * 0x4e));
         }
         FUN_0041e2a0();
         FUN_0041b640();

@@ -14,7 +14,7 @@ int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int palette_is_black(void);
 int load_backdrop(char *param_1, int param_2);
 
-void FUN_0040e6e0(void)
+void draw_advice_options_panel(void)
 {
     struct {
         char *slot3;

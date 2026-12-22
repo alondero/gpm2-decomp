@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502670.
 
-extern char DAT_004259c0[];
+extern char draw_illegal_car_letter_page[];
 extern int DAT_0056c6c8;
 extern int DAT_0056c6cc;
 extern int DAT_0057b294;
 extern int network_player;
 extern int page_draw;
-extern char DAT_006b4756;
+extern char stages_to_play;
 extern int DAT_006b7584;
 extern char text_buffer[];
 extern short player_team;
@@ -17,9 +17,9 @@ extern int app_instance;
 extern int show_main_page();
 extern int FUN_0041f930();
 extern int show_message();
-extern int FUN_00479430();
+extern int show_sponsor_zones_page();
 extern int FUN_004a3e30();
-extern int FUN_004a3e80();
+extern int show_race_announcement_page();
 extern int FUN_00509f70();
 extern int FUN_0050a6f0();
 extern int FUN_00533b50();
@@ -88,7 +88,7 @@ void FUN_00502670(int param_1)
             return;
         case 0x4d:
             FUN_00509f70();
-            FUN_00479430(_f.local_8);
+            show_sponsor_zones_page(_f.local_8);
             return;
         case 0x32:
             FUN_00509f70();
@@ -97,14 +97,14 @@ void FUN_00502670(int param_1)
                 LoadStringA(app_instance, 0x3b26, (int)text_buffer, 0xff);
                 _f.local_14 = (int)text_buffer;
                 show_message(main_window, _f.local_14, "Grand Prix Manager 2", 0);
-                if (ui_mode == 0xb && page_draw == (int)DAT_004259c0 && DAT_006b7584 == 0xa) {
+                if (ui_mode == 0xb && page_draw == (int)draw_illegal_car_letter_page && DAT_006b7584 == 0xa) {
                     player_team = network_player;
                     show_main_page();
                 }
             }
             else {
-                DAT_006b4756 = *(char *)(param_1 + 0x28);
-                FUN_004a3e80();
+                stages_to_play = *(char *)(param_1 + 0x28);
+                show_race_announcement_page();
             }
             return;
         case 0x75:

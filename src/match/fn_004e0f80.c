@@ -3,7 +3,7 @@
 
 int close_panel();
 
-void FUN_004e0f80()
+void advice_panel_action()
 {
     close_panel(0);
 }

@@ -10,10 +10,10 @@ void FUN_00489940(int param_1)
 {
     cars[param_1].fuel_capacity = FUN_00489a20(param_1);
     if ((int)cars[param_1].fuel_capacity <
-        (int)((unsigned int)cars[param_1].field_510 +
+        (int)((unsigned int)cars[param_1].fuel_to_add +
         (int)cars[param_1].fuel_laps)) {
         cars[param_1].fuel_laps =
             cars[param_1].fuel_capacity;
-        cars[param_1].field_510 = 0;
+        cars[param_1].fuel_to_add = 0;
     }
 }

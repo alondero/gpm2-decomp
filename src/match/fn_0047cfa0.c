@@ -9,7 +9,7 @@ extern int DAT_00690a00;
 extern char DAT_00692f9c[];
 extern int DAT_006973c0;
 extern int page_choice_3;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
@@ -40,7 +40,7 @@ extern int FUN_0047e7d0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall ReleaseCapture(void);
 
-void FUN_0047cfa0(void)
+void merchandise_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -153,7 +153,7 @@ void FUN_0047cfa0(void)
                         _f.local_c = *(char *)(DAT_00718240 + page_choice_3);
                         _f.local_8 = FUN_0047d350(player_team, page_choice_3, (unsigned char)_f.local_c);
                         if (FUN_0047da40(player_team, page_choice_3, _f.local_8, _f.local_c) != 0) {
-                            DAT_006b3d28 = 1;
+                            unsaved_changes = 1;
                             FUN_0047ccf0(page_choice_3, 1, 1);
                             FUN_0047c780();
                             FUN_0047c8c0(1);
@@ -165,7 +165,7 @@ void FUN_0047cfa0(void)
                     if (active_control != 0x270f) {
                         DAT_006973c0 = 1;
                         windows[0].page_event = DAT_006973c0;
-                        FUN_0047cfa0();
+                        merchandise_page_action();
                     }
                 }
             }

@@ -4,7 +4,7 @@
 extern short DAT_00647458;
 extern int DAT_00661138;
 extern int DAT_0066d1b0;
-extern char DAT_00678a00[];
+extern char track_path[];
 extern int saved_screen;
 extern char DAT_006be700[];
 extern int framebuffer;
@@ -14,7 +14,7 @@ extern char DAT_00718c04[];
 struct block_19 { char bytes[19]; };
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-extern int FUN_00403510();
+extern int save_file();
 extern int FUN_00412f40();
 extern int FUN_004130c0();
 extern int refresh_area();
@@ -36,7 +36,7 @@ void FUN_004a83c0(void)
 
     *(struct block_19 *)local_44_c = *(struct block_19 *)DAT_00718bf0;
     memset(((local_44_c + 0x13)), 0, 0xb);
-    DAT_0066d1b0 = (int)DAT_00678a00;
+    DAT_0066d1b0 = (int)track_path;
     DAT_00661138 = DAT_0066d1b0;
     DAT_0066d1b0 += 4;
     local_20_c = FUN_00412f40(local_20_c, 0x27e, 1);
@@ -80,5 +80,5 @@ void FUN_004a83c0(void)
     sprintf((int)local_44_c, (int)DAT_00718c04, track_number);
     strcpy((int)DAT_006be700, (int)local_44_c);
     FUN_004130c0(0);
-    FUN_00403510((int)DAT_006be700, DAT_00661138, DAT_0066d1b0 - DAT_00661138 >> 1 << 1);
+    save_file((int)DAT_006be700, DAT_00661138, DAT_0066d1b0 - DAT_00661138 >> 1 << 1);
 }

@@ -11,24 +11,24 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int add_panel_buttons(unsigned char param_1);
 int show_panel(unsigned char param_1);
 int FUN_00407810(unsigned int param_1, unsigned int param_2);
-int FUN_00410f40(void);
-int FUN_00410f50(void);
+int draw_credits_panel(void);
+int credits_panel_action(void);
 int FUN_00410f70(unsigned char param_1);
 int FUN_004eede0(void);
-int FUN_005232f0(void);
-int FUN_00527040(void);
+int disable_race_menus(void);
+int hide_race_windows(void);
 
-void FUN_00410ea0(void)
+void show_credits_panel(void)
 {
     char *ff;
 
-    FUN_005232f0();
-    FUN_00527040();
+    disable_race_menus();
+    hide_race_windows();
     DAT_006ba6e2 = 0;
     FUN_004eede0();
     LoadStringA(app_instance, 0x2520, &text_buffer, 0xff);
     ff = &text_buffer;
-    open_panel(ff, 0x11a, 0x130, 0, FUN_00410f40, FUN_00410f50);
+    open_panel(ff, 0x11a, 0x130, 0, draw_credits_panel, credits_panel_action);
     add_panel_buttons(1);
     show_panel(0);
     FUN_00410f70(0);

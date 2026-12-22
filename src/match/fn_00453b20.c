@@ -6,7 +6,7 @@
 #include <windows.h>
 #undef sprintf
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char DAT_0069f16c;
@@ -27,7 +27,7 @@ void FUN_00453b20(void)
     } f;
     for (f.loop = 0; f.loop < 8; f.loop = f.loop + 1) {
         sprintf(f.text, s_part_part_d_edy_007176f8, f.loop);
-        if (DAT_00645d02 == 6) {
+        if (page_context == 6) {
             f.value = (int)newest_part(page_choice_1, f.loop);
             f.value = (unsigned int)(unsigned char)*(&DAT_0069f16c + (page_choice_1 * 0xe78) * 1 + f.loop * 0x10 + f.value);
         }

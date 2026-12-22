@@ -4,7 +4,7 @@
 int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
 int FUN_0044b000(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 
-void FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5)
+void draw_box(int param_1, int param_2, int param_3, int param_4, int param_5)
 {
     unsigned int local_c;
     unsigned int local_8;

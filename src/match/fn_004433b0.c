@@ -9,7 +9,7 @@ int text_width(int param_1, unsigned int param_2);
 int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
 
-void FUN_004433b0(unsigned int param_1, int param_2, int param_3, int param_4, unsigned int param_5)
+void redraw_text(unsigned int param_1, int param_2, int param_3, int param_4, unsigned int param_5)
 {
     struct {
         int kk;

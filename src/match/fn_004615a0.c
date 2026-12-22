@@ -9,7 +9,7 @@
 #include "team.h"
 
 extern int page_choice_1;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned char title_buffer;
@@ -24,13 +24,13 @@ int close_panel(int param_1);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int show_page(int a1);
 int enable_control(int param_1, int param_2);
-int FUN_00461290(void);
-int FUN_00473090(int param_1, int param_2, unsigned int param_3, int param_4);
+int show_sell_facility_panel(void);
+int set_controls_on(int param_1, int param_2, unsigned int param_3, int param_4);
 int book_payment(unsigned int param_1, int param_2, int param_3);
 char *money_text(int param_1);
 int sprintf();
 
-void FUN_004615a0(void)
+void sell_facility_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -65,14 +65,14 @@ void FUN_004615a0(void)
         LoadStringA(app_instance, 0x1cd4, &text_buffer, 0xff);
         _f.vv = (int)&text_buffer;
         if (show_message(main_window, _f.local_cc, _f.vv, 4) == 6) {
-            DAT_006b3d28 = 1;
+            unsaved_changes = 1;
             book_payment((int)player_team, 0x1c, *(unsigned int *)(&DAT_00717698 + page_choice_1 * 4));
             teams[player_team].facility_state[page_choice_1] = 0;
             close_panel(4);
-            FUN_00473090(page_choice_1 + 4, page_choice_1 + 4, 0, 0);
+            set_controls_on(page_choice_1 + 4, page_choice_1 + 4, 0, 0);
             enable_control(page_choice_1 + 4, 0);
             show_page(4);
-            FUN_00461290();
+            show_sell_facility_panel();
         }
         break;
     }

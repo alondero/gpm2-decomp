@@ -18,8 +18,8 @@
 
 extern unsigned char DAT_006dadf0;
 extern unsigned int DAT_006dc714;
-extern unsigned char DAT_006dd3f0;
-extern unsigned int DAT_006e8ee8;
+extern unsigned char game_folder;
+extern unsigned int game_drive;
 extern unsigned short DAT_0071525c;
 extern unsigned char DAT_00715278;
 extern unsigned char DAT_007152b4;
@@ -50,9 +50,9 @@ void FUN_004056c0(void)
             s_GPM2MICP_INI_00715260);
         _chdir(local_cc);
     }
-    DAT_006e8ee8 = _getdrive();
-    _getdcwd(DAT_006e8ee8, &DAT_006dd3f0, 0x104);
-    strcpy(&DAT_006dadf0, &DAT_006dd3f0);
+    game_drive = _getdrive();
+    _getdcwd(game_drive, &game_folder, 0x104);
+    strcpy(&DAT_006dadf0, &game_folder);
     strcat(&DAT_006dadf0, (char *)local_d0);
     sprintf(local_cc, s__stunnel1_wtd_0071528c, &DAT_006dadf0);
     if (load_file(local_cc, local_cc, 0) == 0) {

@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004eff60.
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_1;
 extern char DAT_006bec10;
 extern char DAT_006bec2e;
@@ -14,13 +14,13 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int show_page(unsigned int param_1);
 int disable_control(int param_1);
 int add_icon_bar(void);
-int FUN_004e06a0(int param_1);
-int FUN_004f00f0(void);
-int FUN_004f0ae0(void);
-unsigned int FUN_00511610(unsigned int *param_1, unsigned int *param_2);
+int show_advice_panel(int param_1);
+int draw_tyre_contract_page(void);
+int tyre_contract_page_action(void);
+unsigned int compare_unsigned(unsigned int *param_1, unsigned int *param_2);
 int qsort();
 
-void FUN_004eff60(void)
+void show_tyre_contract_page(void)
 {
     int local_2c;
     unsigned char abStack_24 [30];
@@ -30,13 +30,13 @@ void FUN_004eff60(void)
         abStack_24[local_2c * 6 + 4] = (unsigned char)local_2c;
         *(int *)(abStack_24 + local_2c * 6) = 10 - *(short *)(&DAT_006bec2e + local_2c * 0x24);
     }
-    qsort(abStack_24, 5, 6, FUN_00511610);
+    qsort(abStack_24, 5, 6, compare_unsigned);
     page_choice_1 = (int)player_team;
-    if (DAT_00645d02 == 10) {
-        open_page(FUN_004f00f0, FUN_004f0ae0, no_key_action);
+    if (page_context == 10) {
+        open_page(draw_tyre_contract_page, tyre_contract_page_action, no_key_action);
     }
     else {
-        open_page(FUN_004f00f0, FUN_004f0ae0, ignore_key);
+        open_page(draw_tyre_contract_page, tyre_contract_page_action, ignore_key);
     }
     add_control(0, &DAT_0071b2a4, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     local_8 = 0x56;
@@ -45,12 +45,12 @@ void FUN_004eff60(void)
             , local_8, 5, 0, 0, 0, 0);
         local_8 = local_8 + 0x26;
     }
-    if (DAT_00645d02 == 10) {
+    if (page_context == 10) {
         disable_control(0);
     }
     else {
         add_icon_bar();
     }
     show_page(0);
-    FUN_004e06a0(0x19);
+    show_advice_panel(0x19);
 }

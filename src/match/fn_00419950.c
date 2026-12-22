@@ -49,7 +49,7 @@ int FUN_00419950(int param_1, int param_2, int param_3, int param_4, int param_5
     }
     (*(char *)(local_4_l))++;
     if (drivers[param_2].pays_to_drive != 0) {
-        if (drivers[param_2].field_2c * 0xb / 0xa < param_3) {
+        if (drivers[param_2].asking_price * 0xb / 0xa < param_3) {
             return 0x12;
         }
         else {
@@ -190,7 +190,7 @@ int FUN_00419950(int param_1, int param_2, int param_3, int param_4, int param_5
     if (param_7 == 1 && drivers[param_2].seat == 0 && teams[local_1c_a].position < *(unsigned char *)(DAT_0069f2a6 + param_1 * 0xe78)) {
         return 8;
     }
-    if (teams[player_team].field_772 > 5) {
+    if (teams[player_team].dismissals > 5) {
         return 0xf;
     }
     return 0;

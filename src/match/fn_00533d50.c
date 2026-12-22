@@ -23,7 +23,7 @@ extern int DAT_0054ba60;
 extern unsigned char DAT_0054cb10;
 extern unsigned char DAT_0054cb90;
 extern int DAT_0054ce80;
-extern int DAT_0057b2c0;
+extern int link_window;
 extern int DAT_0057b2c4;
 extern unsigned char text_buffer;
 extern int app_instance;
@@ -62,7 +62,7 @@ unsigned int FUN_00533d50(void)
         MessageBoxA((HWND)0x0, s.slot0, s_Grand_Prix_Manager_2_00715030, 0);
         return 0;
     }
-    DAT_005424ec = DAT_0057b2c0;
+    DAT_005424ec = link_window;
     DAT_005425bc = DAT_005424ec;
     DAT_005488f8 = DAT_0057b2c4;
     DAT_0071c8cc = 0;

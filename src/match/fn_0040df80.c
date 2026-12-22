@@ -10,7 +10,7 @@ extern unsigned int app_instance;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
 int palette_is_black(void);
 
-void FUN_0040df80(void)
+void draw_race_news_options_panel(void)
 {
     struct {
         char *slot3;

@@ -39,7 +39,7 @@ unsigned int FUN_0047e590(int param_1, int param_2, int param_3)
             *(unsigned int *)(&DAT_00717ec8 + *(short *)(&DAT_006b2e40 + param_2 * 0x1a) * 4);
         frame.percent = frame.percent < 100 ? frame.percent : 100;
     }
-    if ((teams[frame.zero].field_774 == 3) && (frame.percent < 10)) {
+    if ((teams[frame.zero].scenario == 3) && (frame.percent < 10)) {
         frame.percent = 10;
     }
     frame.value = (frame.value + 0) * frame.percent;

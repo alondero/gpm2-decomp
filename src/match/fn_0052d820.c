@@ -9,11 +9,11 @@ extern int network_mode;
 extern int DAT_00638ba8;
 extern short race_team;
 extern short focus_car;
-extern short DAT_00645d02;
+extern short page_context;
 extern short DAT_00645fc6;
 extern char DAT_0067d9d0[];
-extern short DAT_0067d9d6;
-extern char DAT_0067db2b;
+extern short two_cars_view_on;
+extern char session_started;
 extern char page_text[];
 extern char DAT_00692f74[];
 extern char DAT_00692f78[];
@@ -35,7 +35,7 @@ extern int find_control();
 extern int disable_control();
 extern int enable_control();
 extern int FUN_00451620();
-extern int FUN_00480420();
+extern int open_race_page();
 extern int resume_race_clock();
 extern int stop_race_clock();
 extern int FUN_004a1eb0();
@@ -43,11 +43,11 @@ extern int store_window();
 extern int FUN_0050bf00();
 extern int FUN_00511840();
 extern int FUN_00516750();
-extern int FUN_0051e1a0();
+extern int show_driver_orders_panel();
 extern int FUN_00523150();
 extern int FUN_00525ac0();
-extern int FUN_0052bcb0();
-extern int FUN_0052c5d0();
+extern int open_two_cars_page();
+extern int draw_two_cars_panel();
 extern int FUN_0052e550();
 extern int FUN_0052e910();
 extern int FUN_00532820();
@@ -56,7 +56,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int atoi();
 extern int sprintf();
 
-void FUN_0052d820(void)
+void two_cars_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -108,24 +108,24 @@ void FUN_0052d820(void)
             if (cars[focus_car].state == 0x82 || cars[focus_car].status >= 8) {
                 return;
             }
-            if (cars[focus_car].field_078 == 0) {
-                cars[focus_car].field_078 = 1;
-                FUN_0052e550(0xf, _f.local_1c, cars[_f.local_1c].field_078);
+            if (cars[focus_car].pit_request == 0) {
+                cars[focus_car].pit_request = 1;
+                FUN_0052e550(0xf, _f.local_1c, cars[_f.local_1c].pit_request);
             }
             else {
-                if (cars[focus_car].field_078 == 1) {
-                    cars[focus_car].field_078 = 0;
-                    FUN_0052e550(0xf, _f.local_1c, cars[_f.local_1c].field_078);
+                if (cars[focus_car].pit_request == 1) {
+                    cars[focus_car].pit_request = 0;
+                    FUN_0052e550(0xf, _f.local_1c, cars[_f.local_1c].pit_request);
                 }
             }
             if (network_mode != 0 && network_player != 0) {
-                send_race_action(0, focus_car, 5, cars[focus_car].field_078, 0);
+                send_race_action(0, focus_car, 5, cars[focus_car].pit_request, 0);
             }
             break;
         case 0xc:
         case 0xd:
-            DAT_00645d02 = 1;
-            FUN_0051e1a0();
+            page_context = 1;
+            show_driver_orders_panel();
             break;
         case 0xe:
         case 0xf:
@@ -143,7 +143,7 @@ void FUN_0052d820(void)
             _f.local_10 = race_team;
             FUN_004a1eb0();
             if ((race_team + 0) != _f.local_10) {
-                FUN_0052bcb0();
+                open_two_cars_page();
             }
             break;
         case 0x28:
@@ -207,7 +207,7 @@ void FUN_0052d820(void)
             if (network_mode != 0 && network_player != 0) {
                 send_race_action(0, focus_car, 0xb, focus_car, 0);
             }
-            if (DAT_0067db2b != 0) {
+            if (session_started != 0) {
                 resume_race_clock();
             }
             break;
@@ -227,7 +227,7 @@ void FUN_0052d820(void)
             }
             FUN_00511840(_f.local_10, _f.local_24);
             if (_f.local_28 != _f.local_24) {
-                FUN_0052c5d0(1, 1);
+                draw_two_cars_panel(1, 1);
             }
             break;
         }
@@ -248,10 +248,10 @@ void FUN_0052d820(void)
         break;
     case 1:
         send_race_action(0, 0, 0xe, 0, 0);
-        DAT_0067d9d6 = 0;
+        two_cars_view_on = 0;
         DAT_0054df34 = 0;
-        DAT_0067d9d6 = 0;
-        FUN_00480420();
+        two_cars_view_on = 0;
+        open_race_page();
         resume_race_clock();
         if (network_mode != 0) {
             FUN_00523150();
@@ -294,7 +294,7 @@ void FUN_0052d820(void)
         }
         break;
     case 0x22:
-        DAT_00645d02 = 1;
+        page_context = 1;
         page_choice_1 = 2;
         FUN_00532820();
         break;

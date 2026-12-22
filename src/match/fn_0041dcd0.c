@@ -3,8 +3,8 @@
 
 extern short player_team;
 extern char text_colour;
-extern int DAT_006e8b04;
-extern char DAT_006e9328;
+extern int page_subject;
+extern char staff_kind;
 int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_00403830();
 unsigned int FUN_0041ddc0(unsigned int param_1, int param_2);
@@ -21,14 +21,14 @@ void FUN_0041dcd0(unsigned char param_1)
         unsigned int text;
     } f;
 
-    f.first = FUN_0041ddc0((int)DAT_006e9328, DAT_006e8b04);
+    f.first = FUN_0041ddc0((int)staff_kind, page_subject);
     f.width = 0xf4;
     restore_area(0x6e, 0xe9, 0x19, 0x11);
     restore_area(f.width, 0xe9, 0x13a - f.width, 0x11);
     text_colour = 0xb;
-    f.text = FUN_0041de80((int)player_team, (int)DAT_006e9328);
+    f.text = FUN_0041de80((int)player_team, (int)staff_kind);
     draw_number(f.text, 0x6e, 0xec, 0);
-    FUN_00403830(f.first + FUN_0041e0c0((int)player_team, (int)DAT_006e9328), f.width, 0xec, 0);
+    FUN_00403830(f.first + FUN_0041e0c0((int)player_team, (int)staff_kind), f.width, 0xec, 0);
     if ((param_1 & 2) == 2) {
         refresh_area(0x6e, 0xef, 0x126, 0xfa);
     }

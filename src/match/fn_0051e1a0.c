@@ -7,7 +7,7 @@
 
 extern int DAT_0054e130;
 extern short focus_car;
-extern short DAT_00645d02;
+extern short page_context;
 extern unsigned char session_type;
 extern char text_buffer;
 extern char title_buffer;
@@ -23,12 +23,12 @@ unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, un
 int disable_control(int param_1);
 int stop_race_clock(void);
 int store_window(int param_1, unsigned int param_2);
-int FUN_0051e690(void);
-int FUN_0051e7c0(void);
-int FUN_005232f0(void);
-int FUN_00527040(void);
+int draw_driver_orders_panel(void);
+int driver_orders_panel_action(void);
+int disable_race_menus(void);
+int hide_race_windows(void);
 
-void FUN_0051e1a0(void)
+void show_driver_orders_panel(void)
 {
     struct {
         int temp9;
@@ -66,16 +66,16 @@ void FUN_0051e1a0(void)
         show_message(main_window, frame.error_text, frame.error_title, 0);
     }
     else {
-        DAT_0054e130 = (unsigned int)cars[focus_car].field_016;
+        DAT_0054e130 = (unsigned int)cars[focus_car].orders;
         stop_race_clock();
-        FUN_005232f0();
-        FUN_00527040();
+        disable_race_menus();
+        hide_race_windows();
         LoadStringA(app_instance, 0x2340, &text_buffer, 0xff);
         frame.fmt0 = &text_buffer;
-        open_panel(frame.fmt0, 0x1e0, 0x140, 0, FUN_0051e690, FUN_0051e7c0);
+        open_panel(frame.fmt0, 0x1e0, 0x140, 0, draw_driver_orders_panel, driver_orders_panel_action);
         add_panel_buttons(1);
         add_panel_control(0, &DAT_0071c2d8, 0x1a8, 0xf6, 1, 0x70, 0,
-            ((((unsigned int)cars[focus_car].field_074) & 0x200) < 1 ? 2 : 0) + 0xb,
+            ((((unsigned int)cars[focus_car].flags) & 0x200) < 1 ? 2 : 0) + 0xb,
             0x8000);
         LoadStringA(app_instance, 0x2342, &text_buffer, 0xff);
         frame.fmt1 = &text_buffer;
@@ -125,7 +125,7 @@ void FUN_0051e1a0(void)
         LoadStringA(app_instance, frame.temp9, &text_buffer, 0xff);
         frame.fmt10 = &text_buffer;
         add_panel_control(3, frame.fmt10, 0, 0xd4, 6, 0x74, 1, 0, 0x800);
-        if ((session_type != 5) || (DAT_00645d02 == 5)) {
+        if ((session_type != 5) || (page_context == 5)) {
             disable_control(panel_control_count - 1);
         }
         show_panel(0);

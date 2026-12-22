@@ -1,14 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004877e0.
 
+#include "result.h"
 #include "car.h"
 #include "team.h"
 
-extern char DAT_006b1ca0[];
-extern char DAT_006b1ca8[];
-extern char DAT_006b1caa[];
-extern char DAT_006b1cac[];
-extern short DAT_006b1fac;
+extern short qualifying_count;
 extern int FUN_004c3230();
 
 void FUN_004877e0(void)
@@ -37,11 +34,11 @@ void FUN_004877e0(void)
     for (; _f.local_1e4 < 0x27; _f.local_1e4++) {
         cars[_f.local_1e4].grid_slot = 0x27;
     }
-    for (_f.local_1e4 = 0; (DAT_006b1fac + 0) > _f.local_1e4; _f.local_1e4++) {
-        _f.local_1f0 = *(short *)(DAT_006b1ca0 + _f.local_1e4 * 0x1a);
-        cars[_f.local_1f0].qualifying_minutes = *(short *)(DAT_006b1ca8 + _f.local_1e4 * 0x1a);
-        cars[_f.local_1f0].qualifying_seconds = *(short *)(DAT_006b1caa + _f.local_1e4 * 0x1a);
-        cars[_f.local_1f0].qualifying_fraction = *(short *)(DAT_006b1cac + _f.local_1e4 * 0x1a);
+    for (_f.local_1e4 = 0; (qualifying_count + 0) > _f.local_1e4; _f.local_1e4++) {
+        _f.local_1f0 = qualifying_times[_f.local_1e4].car;
+        cars[_f.local_1f0].qualifying_minutes = qualifying_times[_f.local_1e4].minutes;
+        cars[_f.local_1f0].qualifying_seconds = qualifying_times[_f.local_1e4].seconds;
+        cars[_f.local_1f0].qualifying_fraction = qualifying_times[_f.local_1e4].fraction;
         cars[_f.local_1f0].grid_slot = _f.local_1e4;
     }
     return;

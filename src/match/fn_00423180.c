@@ -11,7 +11,7 @@ extern int DAT_006b74b0;
 extern int DAT_006b74b8;
 extern int DAT_006b74d0;
 extern short player_team;
-extern char DAT_006e9328;
+extern char staff_kind;
 extern int FUN_0041de80();
 extern int FUN_0041e2a0();
 
@@ -99,7 +99,7 @@ int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5
     }
     if ((param_1 + 0) == _f.local_1c) {
         if (_f.local_10 < param_4) {
-            DAT_006e9328 = (char)param_2;
+            staff_kind = (char)param_2;
             FUN_0041e2a0();
             _f.local_18 = DAT_006b74b0 >> 2;
             _f.local_18 = (teams[_f.local_1c].position >> 2) * _f.local_18;
@@ -182,7 +182,7 @@ int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5
         }
     }
     if (teams[_f.local_1c].position < 3) {
-        DAT_006e9328 = (char)param_2;
+        staff_kind = (char)param_2;
         FUN_0041e2a0();
         if (param_2 == 7) {
             if (param_6 > 9) {
@@ -199,14 +199,14 @@ int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5
             }
         }
     }
-    if (DAT_006e9328 == 7) {
+    if (staff_kind == 7) {
     }
     else {
         if (((&param_6)[0] + 0) < _f.local_28 || ((&param_7)[0] + 0) < _f.local_14) {
             return 5;
         }
     }
-    if (teams[player_team].field_772 > 5) {
+    if (teams[player_team].dismissals > 5) {
         return 0xc;
     }
     if (_f.local_c >= 0x41) {

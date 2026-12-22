@@ -4,11 +4,11 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_006dacd0;
+extern unsigned int window_dc;
 extern unsigned int framebuffer;
 extern unsigned int main_window;
 extern unsigned int palette;
-UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
 int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044dae0(int param_1, int param_2);
 
@@ -33,7 +33,7 @@ void FUN_004127b0(int param_1)
             DeleteObject(palette);
         }
         palette = (HGDIOBJ)FUN_0044dae0(ww, 0x100);
-        FUN_00408740(DAT_006dacd0, palette, 0);
+        use_palette(window_dc, palette, 0);
         for (jj = 0; jj < 0x100; jj = jj + 1) {
             ww[jj * 4 + 2] = ww[jj * 4 + 2] + 5;
             if (*(unsigned char *)(param_1 + 2 + jj * 4) < ww[jj * 4 + 2]) {

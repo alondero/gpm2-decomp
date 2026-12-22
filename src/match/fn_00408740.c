@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3)
+UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3)
 {
     HPALETTE ho;
 

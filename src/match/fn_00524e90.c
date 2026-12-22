@@ -8,7 +8,7 @@ extern int active_control;
 void FUN_00524f00();
 void FUN_005250c0();
 
-void FUN_00524e90()
+void track_edit_page_action()
 {
     int pp;
 

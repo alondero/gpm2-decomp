@@ -10,14 +10,14 @@ extern int mouse_y;
 extern int scratch_buffer;
 extern int panel_control;
 extern int close_panel();
-extern int FUN_0043cf50();
+extern int show_customise_game_panel();
 extern int find_driver();
 extern int FUN_00445c10();
 extern int FUN_00445cf0();
-extern int FUN_00450160();
+extern int shade_control();
 extern int enable_control();
 
-void FUN_00445e60(void)
+void swap_drivers_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -45,11 +45,11 @@ void FUN_00445e60(void)
     case 0:
         page_choice_1 = 0;
         close_panel(4);
-        FUN_0043cf50();
+        show_customise_game_panel();
         return;
     case 2:
         page_choice_1 = 0;
-        FUN_00450160(2, 1);
+        shade_control(2, 1);
         FUN_00445cf0(*(int *)page_choice_3, *(int *)page_choice_3, *(int *)page_choice_2, 0xb, 0, 1);
         FUN_00445c10(1);
         return;
@@ -77,7 +77,7 @@ void FUN_00445e60(void)
                 }
                 FUN_00445cf0(_f.local_10, _f.local_10, panel_control - 3, 0xb, 0, 1);
                 FUN_00445cf0(*(int *)page_choice_3, *(int *)page_choice_3, *(int *)page_choice_2, 0xb, 0, 1);
-                FUN_00450160(2, 1);
+                shade_control(2, 1);
                 FUN_00445c10(1);
             }
         }

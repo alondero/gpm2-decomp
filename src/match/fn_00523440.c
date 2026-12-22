@@ -8,12 +8,12 @@ void FUN_004114f0();
 void FUN_00411600();
 void FUN_00411700();
 void FUN_00411a40();
-void FUN_0040e1c0();
-void FUN_0040dad0();
-void FUN_0040dea0();
+void show_sound_options_panel();
+void show_race_stages_panel();
+void show_race_news_options_panel();
 void FUN_0040a750();
-void FUN_0040e580();
-void FUN_00410ea0();
+void show_advice_options_panel();
+void show_credits_panel();
 void FUN_0040a770();
 
 int FUN_00523440(unsigned int param_1)
@@ -38,22 +38,22 @@ int FUN_00523440(unsigned int param_1)
         FUN_00411a40();
         break;
     case 0x9c4b:
-        FUN_0040e1c0(1);
+        show_sound_options_panel(1);
         break;
     case 0x9c4c:
-        FUN_0040dad0();
+        show_race_stages_panel();
         break;
     case 0x9c4d:
-        FUN_0040dea0();
+        show_race_news_options_panel();
         break;
     case 0x9c5e:
         FUN_0040a750();
         break;
     case 0x9c4f:
-        FUN_0040e580();
+        show_advice_options_panel();
         break;
     case 0x9c5f:
-        FUN_00410ea0();
+        show_credits_panel();
         break;
     case 0x9c5d:
         FUN_0040a770();

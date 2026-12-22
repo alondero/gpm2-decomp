@@ -17,9 +17,9 @@ extern int panel_control;
 extern int active_control;
 extern short track_number;
 extern char DAT_0071c498[];
-extern int FUN_00403510();
+extern int save_file();
 extern int FUN_0046f7d0();
-extern int FUN_00480420();
+extern int open_race_page();
 extern int FUN_005242b0();
 extern int FUN_005244d0();
 extern int FUN_00524cf0();
@@ -57,7 +57,7 @@ void FUN_00525320(void)
         }
         switch (local_80_a) {
         case 1:
-            FUN_00480420();
+            open_race_page();
             return;
         case 2:
             local_78_a = *(short *)(DAT_006811aa + DAT_0054dfc8 * 0xe);
@@ -92,7 +92,7 @@ void FUN_00525320(void)
             return;
         case 4:
             sprintf((int)local_70_a, (int)DAT_0071c498, track_number);
-            FUN_00403510((int)local_70_a, (int)DAT_006811a0, 0xf63e);
+            save_file((int)local_70_a, (int)DAT_006811a0, 0xf63e);
             return;
         case 5:
         case 6:

@@ -3,11 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "event.h"
 #include "driver.h"
 
-extern unsigned char DAT_005ca094;
-extern unsigned char DAT_005ca180;
-extern unsigned char DAT_005ca188;
+extern unsigned char event_index;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned int app_instance;
@@ -15,24 +14,24 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int add_panel_buttons(unsigned char param_1);
 int show_panel(unsigned char param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
-int FUN_004c3df0(void);
-int FUN_004cf4c0(void);
-int FUN_004cf780(void);
+int next_event(void);
+int draw_contract_expired_panel(void);
+int contract_expired_panel_action(void);
 
-void FUN_004cf3d0(void)
+void show_contract_expired_panel(void)
 {
     int iVar1;
     int ff;
 
-    iVar1 = find_driver((int)player_team, *(unsigned int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)) - 1;
-    if (((&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c] == 17) &&
+    iVar1 = find_driver((int)player_team, events[(unsigned int)event_index].values[1]) - 1;
+    if ((events[(unsigned int)event_index].kind == 17) &&
         ((iVar1 < 0 || ((int)drivers[iVar1].contract_races_left > 0)))) {
-        FUN_004c3df0();
+        next_event();
     }
     else {
         LoadStringA(app_instance, 0x1b6c, &text_buffer, 0xff);
         ff = (int)&text_buffer;
-        open_panel(ff, 0x1e0, 0x100, 0, FUN_004cf4c0, FUN_004cf780);
+        open_panel(ff, 0x1e0, 0x100, 0, draw_contract_expired_panel, contract_expired_panel_action);
         add_panel_buttons(1);
         show_panel(0);
     }

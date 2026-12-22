@@ -23,7 +23,7 @@ int frame_controls(int param_1, int param_2, unsigned int param_3);
 int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int sprintf();
 
-void FUN_0047b670(void)
+void draw_sponsor_offers_panel(void)
 {
     unsigned int local_34;
     int uVar1;

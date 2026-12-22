@@ -6,7 +6,7 @@
 
 extern int page_choice_1;
 extern int page_choice_2;
-extern unsigned short DAT_0069cefc;
+extern unsigned short banned_driver_aids;
 extern unsigned char DAT_006b9560;
 extern int graphics_buffer;
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
@@ -46,7 +46,7 @@ void FUN_00459650(unsigned int param_1, int param_2)
             draw_picture(0, local_4c[param_1 + 9] - 0x29, local_4c[param_1] + 2, 0x28, 0x24, &DAT_006b9560);
         }
     }
-    if (DAT_0069cefc & 1 << param_1) {
+    if (banned_driver_aids & 1 << param_1) {
         draw_picture(3, local_4c[param_1 + 9] + 0x41, local_4c[param_1] + 2, 0x28, 0x2c, graphics_buffer + 15000
             );
     }

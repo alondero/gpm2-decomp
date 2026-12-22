@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004de580.
 
-extern unsigned char DAT_005beb90;
+#include "mail.h"
+
 extern unsigned char mail_count;
 int abs();
 
@@ -25,7 +26,7 @@ int FUN_004de580(int param_1, int param_2, int param_3, int param_4)
     s.local_c = param_4 + param_3;
     if (param_4 == 1) {
         for (; (s.local_c + 0) <= s.local_8; s.local_c = s.local_c + 1) {
-            if (abs((int)*(short *)(&DAT_005beb90 + s.local_c * 0x2a + param_1 * 0xb7c)) == param_2) {
+            if (abs((int)mail[param_1][s.local_c].kind) == param_2) {
                 return s.local_c;
             }
             else {
@@ -34,7 +35,7 @@ int FUN_004de580(int param_1, int param_2, int param_3, int param_4)
     }
     else {
         for (; s.local_c >= 0; s.local_c = s.local_c - 1) {
-            if (abs((int)*(short *)(&DAT_005beb90 + s.local_c * 0x2a + param_1 * 0xb7c)) == param_2) {
+            if (abs((int)mail[param_1][s.local_c].kind) == param_2) {
                 return s.local_c;
             }
         }

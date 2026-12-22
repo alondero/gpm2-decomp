@@ -21,7 +21,7 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char DAT_0071be80;
 extern unsigned int DAT_0071be90;
-extern unsigned char *PTR_s_Electrical_System_0071d330;
+extern unsigned char *component_names;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 unsigned int FUN_00487130(void);
@@ -64,7 +64,7 @@ void FUN_005146b0(int param_1)
             LoadStringA(app_instance, 0x1c9e, &text_buffer, 0xff);
             _f.slot2 = &text_buffer;
             sprintf(_f.local_cc, _f.slot2,
-                (&PTR_s_Electrical_System_0071d330)[(unsigned char)(&DAT_0071be80)[DAT_0071be90]]);
+                (&component_names)[(unsigned char)(&DAT_0071be80)[DAT_0071be90]]);
             draw_text(_f.local_cc, 0x6e, 0x1a5, 0);
             LoadStringA(app_instance, (rand() * 3) / 0x7fff + 0x896, &text_buffer, 0xff);
             _f.slot7 = &text_buffer;

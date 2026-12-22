@@ -13,9 +13,9 @@
 extern int page_choice_1;
 extern short DAT_0069ced0;
 extern short DAT_0069ced2;
-extern char DAT_0069ced4;
-extern short DAT_0069cefa;
-extern unsigned short DAT_0069cefc;
+extern char newest_legal_part;
+extern short minimum_weight;
+extern unsigned short banned_driver_aids;
 extern int DAT_0069cf08;
 extern char text_buffer;
 extern short player_team;
@@ -23,24 +23,24 @@ extern char text_colour;
 extern char title_buffer;
 extern int app_instance;
 extern char DAT_006f7390;
-extern char DAT_00715f80;
+extern char part_count;
 extern short current_year;
 extern char DAT_0071a910;
 extern char DAT_0071a914;
 extern unsigned char *PTR_s_Active_Suspension_0071e6f8;
-extern unsigned char *PTR_s_Electrical_System_0071d330;
+extern unsigned char *component_names;
 extern char s__s__s_0071a908[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int draw_page_background(char param_1);
-int FUN_00411bf0(unsigned char *param_1);
+int upper_case(unsigned char *param_1);
 unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
 unsigned char * newest_part(int param_1, int param_2);
 unsigned int FUN_004e4810(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int sprintf();
 int strcpy();
 
-void FUN_004df870(void)
+void draw_rules_page(void)
 {
     char *ss;
     char *cc;
@@ -91,10 +91,10 @@ void FUN_004df870(void)
     }
     text_colour = 0xb;
     if (page_choice_1 == 3) {
-        LoadStringA(app_instance, (unsigned int)teams[0].field_774, &title_buffer, 0xff);
+        LoadStringA(app_instance, (unsigned int)teams[0].scenario, &title_buffer, 0xff);
         nn = &title_buffer;
         strcpy(qq, nn);
-        FUN_00411bf0(qq);
+        upper_case(qq);
         LoadStringA(app_instance, 0x3b82, &text_buffer, 0xff);
         ggg = &text_buffer;
         sprintf(ccc, s__s__s_0071a908, ggg, qq);
@@ -122,22 +122,22 @@ void FUN_004df870(void)
             if (((jjj != 0x10) && (jjj != 0x12)) && (jjj != 10)) {
                 dd = 1 << (jjj + 9);
                 text_colour = 0xb;
-                draw_text((&PTR_s_Electrical_System_0071d330)[jjj], pp, tt, 0);
-                if ((*(char *)((int)&DAT_0069ced4 + jjj) == 0) &&
+                draw_text((&component_names)[jjj], pp, tt, 0);
+                if ((*(char *)((int)&newest_legal_part + jjj) == 0) &&
                     ((jjj == 0x11 || (jjj == 0xf)))) {
                     LoadStringA(app_instance, 0x104d, &text_buffer, 0xff);
                     xx = &text_buffer;
                     draw_text(xx, iii, tt, 0);
                 }
-                else if ((unsigned char)(&DAT_00715f80)[jjj] - 1 ==
-                    (int)*(char *)((int)&DAT_0069ced4 + jjj)) {
+                else if ((unsigned char)(&part_count)[jjj] - 1 ==
+                    (int)*(char *)((int)&newest_legal_part + jjj)) {
                     LoadStringA(app_instance, 0x104e, &text_buffer, 0xff);
                     ee = &text_buffer;
                     draw_text(ee, iii, tt, 0);
                 }
                 else {
                     sprintf(ccc, &DAT_0071a910,
-                        part_name(0, 0, jjj, (int)*(char *)((int)&DAT_0069ced4 + jjj), &aa));
+                        part_name(0, 0, jjj, (int)*(char *)((int)&newest_legal_part + jjj), &aa));
                     draw_text(ccc, iii, tt, 0);
                 }
                 text_colour = 0xdc;
@@ -148,10 +148,10 @@ void FUN_004df870(void)
                 }
 
                 part_name((int)player_team, 0, jjj, 0, &ww);
-                if ((unsigned char)(&DAT_00715f80)[jjj] - 1 == ww) {
+                if ((unsigned char)(&part_count)[jjj] - 1 == ww) {
                     ww = newest_part((int)player_team, jjj);
                 }
-                if (*(char *)((int)&DAT_0069ced4 + jjj) < ww) {
+                if (*(char *)((int)&newest_legal_part + jjj) < ww) {
                     draw_picture(2, jj, tt - 2, 0x14, 0x14, &DAT_006f7390);
                 }
                 else {
@@ -175,7 +175,7 @@ void FUN_004df870(void)
         draw_text(kkk, pp, 0x6e, 0);
         LoadStringA(app_instance, 0x1053, &text_buffer, 0xff);
         oo = &text_buffer;
-        sprintf(ccc, oo, (int)DAT_0069cefa);
+        sprintf(ccc, oo, (int)minimum_weight);
         draw_text(ccc, iii, 0x6e, 0);
         text_colour = 0xdc;
         if ((DAT_0069cf08 & 0x10000000) != 0) {
@@ -188,9 +188,9 @@ void FUN_004df870(void)
             eee = &text_buffer;
             draw_text(eee, fff, 0x5f, 0);
         }
-        if (((chassis[player_team][0].weight < DAT_0069cefa) ||
-            (chassis[player_team][1].weight < DAT_0069cefa)) ||
-            (chassis[player_team][2].weight < DAT_0069cefa)) {
+        if (((chassis[player_team][0].weight < minimum_weight) ||
+            (chassis[player_team][1].weight < minimum_weight)) ||
+            (chassis[player_team][2].weight < minimum_weight)) {
             draw_picture(2, jj, 0x6d, 0x14, 0x14, &DAT_006f7390);
         }
         else {
@@ -200,7 +200,7 @@ void FUN_004df870(void)
         tt = 0x7f;
         for (jjj = 0; jjj < 9; jjj = jjj + 1) {
             text_colour = 0xb;
-            mm = (unsigned int)DAT_0069cefc & (1 << jjj);
+            mm = (unsigned int)banned_driver_aids & (1 << jjj);
             gg = (unsigned int)((DAT_0069cf08 & 1 << jjj) != 0);
             draw_text((&PTR_s_Active_Suspension_0071e6f8)[jjj], pp, tt, 0);
             if (mm != 0) {
@@ -235,23 +235,23 @@ void FUN_004df870(void)
             if ((jjj != 0x12) && (jjj != 0x10)) {
                 dd = 1 << (jjj + 9);
                 text_colour = 0xb;
-                draw_text((&PTR_s_Electrical_System_0071d330)[jjj], pp, tt, 0);
-                if ((*(char *)((int)&DAT_0069ced4 + jjj) == 0) &&
+                draw_text((&component_names)[jjj], pp, tt, 0);
+                if ((*(char *)((int)&newest_legal_part + jjj) == 0) &&
                     ((jjj == 0x11 || (jjj == 0xf)))) {
                     LoadStringA(app_instance, 0x1054, &text_buffer, 0xff);
                     ff = &text_buffer;
                     draw_text(ff, iii, tt, 0);
                 }
-                else if ((unsigned char)(&DAT_00715f80)[jjj] - 1 ==
-                    (int)*(char *)((int)&DAT_0069ced4 + jjj)) {
+                else if ((unsigned char)(&part_count)[jjj] - 1 ==
+                    (int)*(char *)((int)&newest_legal_part + jjj)) {
                     LoadStringA(app_instance, 0x1056, &text_buffer, 0xff);
                     vv = &text_buffer;
                     draw_text(vv, iii, tt, 0);
                 }
                 else {
                     sprintf(ccc, &DAT_0071a914,
-                        part_name(0, 0, jjj, (int)*(char *)((int)&DAT_0069ced4 + jjj), &aa));
-                    FUN_00411bf0(ccc);
+                        part_name(0, 0, jjj, (int)*(char *)((int)&newest_legal_part + jjj), &aa));
+                    upper_case(ccc);
                     draw_text(ccc, iii, tt, 0);
                 }
                 text_colour = 0xdc;
@@ -262,10 +262,10 @@ void FUN_004df870(void)
                 }
 
                 part_name((int)player_team, 0, jjj, 0, &ww);
-                if ((unsigned char)(&DAT_00715f80)[jjj] - 1 == ww) {
+                if ((unsigned char)(&part_count)[jjj] - 1 == ww) {
                     ww = newest_part((int)player_team, jjj);
                 }
-                if (*(char *)((int)&DAT_0069ced4 + jjj) < ww) {
+                if (*(char *)((int)&newest_legal_part + jjj) < ww) {
                     draw_picture(2, jj, tt - 2, 0x14, 0x14, &DAT_006f7390);
                 }
                 else {
@@ -277,7 +277,7 @@ void FUN_004df870(void)
     }
     else if (page_choice_1 == 3) {
         tt = 0x5f;
-        aa = (teams[0].field_774 - 1) * 7 + 7;
+        aa = (teams[0].scenario - 1) * 7 + 7;
         text_colour = 0xdc;
         for (jjj = 0; jjj < 7; jjj = jjj + 1) {
             LoadStringA(app_instance, aa, &text_buffer, 0xff);

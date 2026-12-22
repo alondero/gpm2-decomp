@@ -17,18 +17,18 @@ int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int show_page(unsigned int param_1);
 int add_icon_bar(void);
-int FUN_004733b0(void);
-int FUN_00473e40(void);
-int FUN_004e06a0(int param_1);
+int draw_bank_loans_page(void);
+int bank_loans_page_action(void);
+int show_advice_panel(int param_1);
 
-void FUN_00473290(void)
+void show_bank_loans_page(void)
 {
     char *pp;
     char *mm;
 
     control_pictures = page_button_pictures;
     load_file(s_okadvice_edy_00717d8c, control_pictures, 0x2940);
-    open_page(FUN_004733b0, FUN_00473e40, ignore_key);
+    open_page(draw_bank_loans_page, bank_loans_page_action, ignore_key);
     add_control(0, &DAT_00717d9c, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     LoadStringA(app_instance, 0x17c1, &text_buffer, 0xff);
     pp = &text_buffer;
@@ -39,6 +39,6 @@ void FUN_00473290(void)
     add_icon_bar();
     show_page(0);
     if ((game_options & 8) != 0) {
-        FUN_004e06a0(0x15);
+        show_advice_panel(0x15);
     }
 }

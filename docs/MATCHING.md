@@ -163,8 +163,8 @@ Give a global the type its instructions imply: `mov eax, dword ptr [X]` is a 4-b
 
 Every function is exact, so this work changes only how the C reads. The byte check decides: a rewrite that changes one byte is thrown away.
 
-1. **Find what a value means.** On-screen labels are the best evidence: the string number in a `LoadStringA` call beside the use names it. Next come `docs/` and the developer page `FUN_004d3a40`. Keep `field_XXX` for a member whose meaning is not proven.
-2. **Record it once.** A name goes in `src/match/names.tsv` (name, address, evidence). A table goes in a header: the structure, `extern struct x table[n];`, and a row in `names.tsv`. The `+0x` comments beside the members are tested against the layout.
+1. **Find what a value means.** On-screen labels are the best evidence: the string number in a `LoadStringA` call beside the use names it. `open_page` and `open_panel` take the functions that draw a screen and answer its clicks, so one title names several functions at once: `show_X_panel`, `draw_X_panel`, `X_panel_action`. Next come `docs/` and the developer page `FUN_004d3a40`. Keep `field_XXX` for a member whose meaning is not proven.
+2. **Record it once.** A name goes in `src/match/names.tsv` (name, address, evidence). A table goes in a header: the structure, `extern struct x table[n];`, and a row in `names.tsv`. The `+0x` comments beside the members are tested against the layout. Give the table the shape the code indexes: the parts are one row of 304 because the game adds the component and part numbers before it multiplies. To name a member, edit the header and every `table[...].field_XXX`, then run `check`.
 3. **Apply it everywhere:**
 
 ```powershell

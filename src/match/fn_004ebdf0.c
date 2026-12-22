@@ -15,7 +15,7 @@ int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, u
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int draw_page_background(char param_1);
 
-void FUN_004ebdf0(void)
+void draw_teams_podium_page(void)
 {
     struct {
         int ss;

@@ -12,7 +12,7 @@
 extern unsigned int memory_dc;
 extern unsigned int palette;
 extern unsigned int current_window;
-UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
 int push_window(int param_1);
 int pop_window(void);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
@@ -57,7 +57,7 @@ void FUN_004f60b0(int param_1, int param_2, int param_3, int param_4, int param_
         if (0x5af < s.local_2c.bottom + s.local_30) {
             s.local_2c.bottom = 0x5af - s.local_30;
         }
-        FUN_00408740(s.local_18, palette, 0);
+        use_palette(s.local_18, palette, 0);
         if ((param_6 & 2) == 2) {
             WinGStretchBlt(s.local_18, s.local_2c.left, s.local_2c.top, s.local_2c.right, s.local_2c.bottom, memory_dc
                 , param_2, param_3, param_4, param_5);

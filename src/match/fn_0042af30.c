@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-unsigned int FUN_0042af30(unsigned int param_1)
+unsigned int driver_has_next_contract(unsigned int param_1)
 {
     int local_c;
     int local_8;

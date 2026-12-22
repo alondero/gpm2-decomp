@@ -22,7 +22,7 @@ int save_screen(void);
 int restore_screen(void);
 int sprintf();
 
-void FUN_004a2ad0(void)
+void draw_grid_editor_page(void)
 {
     struct {
         int third;

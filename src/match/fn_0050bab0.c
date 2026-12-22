@@ -10,10 +10,10 @@ void stop_page_timer();
 void start_page_timer();
 int FUN_0050b920();
 void FUN_0050bca0();
-void FUN_00507f90();
+void wait_for_network();
 void FUN_00523150();
 
-void FUN_0050bab0()
+void start_lights_page_action()
 {
     if (active_control == 0) {
     } else {
@@ -25,7 +25,7 @@ void FUN_0050bab0()
             start_page_timer(FUN_0050b920, 8);
         } else {
             FUN_0050bca0();
-            FUN_00507f90(0x5dc);
+            wait_for_network(0x5dc);
             if (network_mode != 0 && network_mode == 2) {
                 FUN_00523150();
             }

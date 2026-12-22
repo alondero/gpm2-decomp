@@ -1,9 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045ad50.
 
+#include "part.h"
+#include "team.h"
+
+extern int unused_0;
 extern int network_player;
 extern int network_mode;
-extern short DAT_00645d02;
+extern short page_context;
 extern int DAT_006909e0;
 extern int page_flags;
 extern char DAT_00692f9c[];
@@ -12,8 +16,7 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern char DAT_0069f16c[];
-extern char DAT_006b2250[];
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_flags;
@@ -21,12 +24,12 @@ extern int panel_control;
 extern int panel_event;
 extern int active_control;
 extern int close_panel();
-extern int FUN_0040d630();
+extern int draw_team_bar();
 extern int FUN_00453a20();
 extern int FUN_00453b20();
 extern int FUN_00454760();
 extern int FUN_004548b0();
-extern int FUN_00456290();
+extern int show_pick_internal_part_panel();
 extern int fitted_part();
 extern int FUN_0045a1d0();
 extern int FUN_0045aa80();
@@ -35,7 +38,7 @@ extern int FUN_0045bae0();
 extern int send_race_action();
 extern int FUN_005329d0();
 
-void FUN_0045ad50(void)
+void part_shelf_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -60,18 +63,18 @@ void FUN_0045ad50(void)
         _f.local_c = DAT_006909e0;
         close_panel(0);
         _f.local_c = ((unsigned char (*)[16])(DAT_0069f16c + page_choice_1 * 0xe78 + _f.local_c))[page_choice_3][0];
-        if (_f.local_c != 0x10 && *(int *)(DAT_006b2250 + ((page_choice_3 << 4) + _f.local_c) * 6) >= 0) {
+        if (_f.local_c != 0x10 && parts[(page_choice_3 << 4) + _f.local_c].cost >= 0) {
             if (FUN_0045bae0(page_choice_1, page_choice_2, page_choice_3, _f.local_c, 1) == 0) {
             }
             else {
-                DAT_006b3d28 = 1;
+                unsaved_changes = 1;
                 fitted_part(page_choice_1, page_choice_2, page_choice_3, _f.local_c, 1);
-                if (network_mode != 0 && network_player != 0 && DAT_00645d02 == 5) {
+                if (network_mode != 0 && network_player != 0 && page_context == 5) {
                     _f.local_10 = page_choice_1 * 3 + page_choice_2;
                     send_race_action(0, _f.local_10, 6, page_choice_3, _f.local_c);
                 }
                 else {
-                    if (network_mode != 0 && DAT_00645d02 == 0) {
+                    if (network_mode != 0 && page_context == 0) {
                         _f.local_10 = page_choice_1 * 3 + page_choice_2;
                         FUN_005329d0(0, _f.local_10, 0xc9, page_choice_3, _f.local_c);
                     }
@@ -87,7 +90,7 @@ void FUN_0045ad50(void)
                 FUN_00454760(page_choice_3, 1);
                 FUN_0045a1d0(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
             }
-            FUN_0040d630(1);
+            draw_team_bar(1);
         }
         return;
     case 1:
@@ -95,10 +98,10 @@ void FUN_0045ad50(void)
         return;
     case 2:
         close_panel(4);
-        FUN_00456290(page_choice_3);
+        show_pick_internal_part_panel(page_choice_3);
         return;
     default:
-        if (*(int *)(DAT_006b2250 + ((page_choice_3 << 4) + _f.local_c) * 6) < 0) {
+        if (parts[(page_choice_3 << 4) + _f.local_c].cost < 0) {
             return;
         }
         if (ui_mode == 0xa) {

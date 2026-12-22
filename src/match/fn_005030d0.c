@@ -3,7 +3,7 @@
 
 extern char DAT_0054e6c0[];
 extern int DAT_0054e6c4;
-extern int DAT_0057b2c0;
+extern int link_window;
 extern int DAT_0057b2ce;
 extern int page_choice_1;
 extern char team_names[];
@@ -73,7 +73,7 @@ int FUN_005030d0(int param_1)
     if (FUN_00507f70((int)&_f.local_164) == 0) {
         LoadStringA(app_instance, 0x3b5c, (int)text_buffer, 0xff);
         _f.local_168 = (int)text_buffer;
-        MessageBoxA(DAT_0057b2c0, _f.local_168, DAT_0057b2ce, 0x30);
+        MessageBoxA(link_window, _f.local_168, DAT_0057b2ce, 0x30);
         return 0;
     }
     else {

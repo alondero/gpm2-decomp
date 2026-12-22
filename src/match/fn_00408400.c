@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00408400.
 
 extern char text_buffer[];
-extern char DAT_006dd3f0;
+extern char game_folder;
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
@@ -37,7 +37,7 @@ int FUN_00408400(void)
 
     local_4_l = 0;
     GetPrivateProfileStringA((int)DAT_007152f8, "CD", "d:\\", (int)&local_90_a, 0x14, (int)DAT_007152e0);
-    local_94_a = DAT_006dd3f0;
+    local_94_a = game_folder;
     *(char *)DAT_00715008 = local_90_a;
     sprintf((int)(DAT_00715008 + 1), ":\\gpm2\\tunnel1.wtd");
     while (local_4_l == 0) {

@@ -8,10 +8,10 @@ extern int main_window;
 extern int window_handle;
 extern int DAT_0071c39c;
 extern int DAT_0071c3a0;
-void FUN_004f4b30();
+void close_windows();
 int no_key_action();
-int FUN_00524e90();
-int FUN_00524a80();
+int track_edit_page_action();
+int draw_track_edit_page();
 void open_page(int, int, int);
 void disable_control(int);
 void FUN_0044e980(int, int, int, int, int);
@@ -20,26 +20,26 @@ void show_page(int);
 void store_window(int, int);
 int FUN_00525320();
 int FUN_00524fb0();
-void FUN_004f78a0(int, int, char *, int, int, int, int);
-void FUN_0046f600(int, int, int, int, int, int, int, int);
+void open_window(int, int, char *, int, int, int, int);
+void add_text_field(int, int, int, int, int, int, int, int);
 void add_control(int, char *, int, int, int, int, int, int, int);
 void add_hotspot(int, int, int, int, int);
 __declspec(dllimport) int __stdcall SetWindowPos(int, int, int, int, int, int, int);
 
-void FUN_00524740()
+void show_track_edit_page()
 {
     DAT_0054dfac = 0;
     DAT_0054dfc8 = 2;
-    FUN_004f4b30();
-    open_page((int)FUN_00524a80, (int)FUN_00524e90, (int)no_key_action);
+    close_windows();
+    open_page((int)draw_track_edit_page, (int)track_edit_page_action, (int)no_key_action);
     disable_control(0);
     FUN_0044e980(1, 0, 0, 0x280, 0x190);
     page_right_click = (int)FUN_00524f90;
     show_page(0);
     store_window(0, main_window);
-    FUN_004f78a0(0xa, 0, "Track Edit", 4, (int)FUN_00524fb0, (int)FUN_00525320, (int)no_key_action);
-    FUN_0046f600(0x32, 0x14, 0x73, 0x2a, 0, 7, (int)&DAT_0071c39c, 0);
-    FUN_0046f600(0x32, 0x2d, 0x73, 0x43, 0, 7, (int)&DAT_0071c3a0, 0);
+    open_window(0xa, 0, "Track Edit", 4, (int)FUN_00524fb0, (int)FUN_00525320, (int)no_key_action);
+    add_text_field(0x32, 0x14, 0x73, 0x2a, 0, 7, (int)&DAT_0071c39c, 0);
+    add_text_field(0x32, 0x2d, 0x73, 0x43, 0, 7, (int)&DAT_0071c3a0, 0);
     add_control(7, "Set Left", 0x78, 0xf, 2, 0x6e, 5, 0, 0);
     add_control(8, "Set Right", 0x78, 0x2d, 2, 0x6e, 5, 0, 0);
     add_control(9, "Set As Range", 0x14, 0x49, 3, 0x400d, 0, 0, 0);

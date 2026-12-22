@@ -8,7 +8,7 @@
 #include "control.h"
 #include "chassis.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char DAT_006909d8;
 extern char page_text;
 extern int page_choice_1;
@@ -32,23 +32,23 @@ int icon_bar_action(void);
 int FUN_00453950();
 int FUN_00453a20(void);
 unsigned int FUN_00459df0(int param_1);
-int FUN_0045a3c0(void);
-int FUN_0045d3f0(void);
-int FUN_0045ebd0(void);
-int FUN_0045f220(void);
+int show_part_shelf_panel(void);
+int show_wind_tunnel_page(void);
+int show_other_car_designs_panel(void);
+int show_copy_plans_panel(void);
 int FUN_00462e60(char param_1);
-int FUN_00464f30(int param_1);
+int show_staff_time_panel(int param_1);
 int FUN_004655a0(int param_1, int param_2);
-int FUN_00465780(int param_1);
+int show_car_report_page(int param_1);
 int FUN_00467da0();
-int FUN_0046d620(void);
-int FUN_00477b50(void);
-int FUN_00480000(int param_1);
+int show_new_parts_panel(void);
+int show_research_menu_page(void);
+int start_session(int param_1);
 int FUN_004c1760(int param_1, int param_2);
 int FUN_005135d0(int a1, int a2, int a3);
 int sprintf();
 
-void FUN_004585a0(void)
+void externals_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -70,26 +70,26 @@ void FUN_004585a0(void)
     _f.valid = 1;
     switch(active_control) {
     case 0:
-        if ((DAT_00645d02 != 5) && (DAT_00645d02 != 7)) {
+        if ((page_context != 5) && (page_context != 7)) {
             advance_game(0);
         }
         break;
     case 1:
-        if (DAT_00645d02 == 6) {
+        if (page_context == 6) {
             FUN_00462e60(2);
         }
         else {
-            FUN_0045ebd0();
+            show_other_car_designs_panel();
         }
         return;
     case 2:
-        if (DAT_00645d02 == 6) {
+        if (page_context == 6) {
             FUN_00462e60(1);
         }
         else {
             if (player_team == page_choice_1) {
                 if (FUN_004655a0(page_choice_1, page_choice_2) != 0) {
-                    FUN_0045f220();
+                    show_copy_plans_panel();
                 }
                 else {
                 }
@@ -105,20 +105,20 @@ void FUN_004585a0(void)
         return;
     case 3:
         FUN_0042cbf0();
-        if (DAT_00645d02 == 0) {
+        if (page_context == 0) {
             FUN_00453950();
         }
-        else if (DAT_00645d02 == 5) {
+        else if (page_context == 5) {
             FUN_005135d0((int)player_team, page_choice_2, 0);
         }
-        else if (DAT_00645d02 == 7) {
+        else if (page_context == 7) {
             FUN_00467da0();
         }
-        else if (DAT_00645d02 == 6) {
-            FUN_00477b50();
+        else if (page_context == 6) {
+            show_research_menu_page();
         }
         else {
-            FUN_00480000((int)DAT_00645d02);
+            start_session((int)page_context);
         }
         return;
     case 4:
@@ -149,20 +149,20 @@ void FUN_004585a0(void)
         case 0xb:
         case 0xc:
             page_choice_3 = active_control + 6;
-            FUN_0045a3c0();
+            show_part_shelf_panel();
             break;
         case 0xd:
-            FUN_00465780(2);
+            show_car_report_page(2);
             break;
         case 0xe:
-            if (DAT_00645d02 == 5) {
+            if (page_context == 5) {
                 LoadStringA(app_instance, 0x1aff, &title_buffer, 0xff);
                 _f.s3 = &title_buffer;
                 LoadStringA(app_instance, 0x2395, &text_buffer, 0xff);
                 _f.s4 = &text_buffer;
                 show_message(main_window, _f.s4, _f.s3, 0);
             }
-            else if (DAT_00645d02 == 7) {
+            else if (page_context == 7) {
                 LoadStringA(app_instance, 0x1aff, &title_buffer, 0xff);
                 _f.s5 = &title_buffer;
                 LoadStringA(app_instance, 0x26ff, &text_buffer, 0xff);
@@ -172,15 +172,15 @@ void FUN_004585a0(void)
             else {
                 if (FUN_004c1760((int)player_team, 0x32) == 1) {
                     DAT_006909d8 = 0;
-                    FUN_0045d3f0();
+                    show_wind_tunnel_page();
                 }
             }
             break;
         case 0xf:
-            FUN_00464f30(2);
+            show_staff_time_panel(2);
             break;
         case 0x10:
-            FUN_0046d620();
+            show_new_parts_panel();
             break;
         }
     }

@@ -3,7 +3,7 @@
 
 extern int DAT_00541ea0;
 extern char DAT_0055d5c0[];
-extern int DAT_0055d5c4;
+extern int notice_window;
 extern int DAT_0055d5c8;
 extern int DAT_0055d5cc;
 extern int DAT_0055dc00;
@@ -11,7 +11,7 @@ extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int centre_window();
-extern int FUN_00507e90();
+extern int close_notice();
 extern int FUN_00509970();
 __declspec(dllimport) int __stdcall BeginPaint(int, int);
 __declspec(dllimport) int __stdcall DrawTextA(int, int, int, int, int);
@@ -83,7 +83,7 @@ int __stdcall FUN_00507650(int param_1, int param_2, int param_3, int param_4)
         case 2:
             DAT_0055dc00 = 1;
             DAT_0055d5c8 = 1;
-            FUN_00507e90();
+            close_notice();
             return 1;
         default:
             break;
@@ -95,7 +95,7 @@ int __stdcall FUN_00507650(int param_1, int param_2, int param_3, int param_4)
     case 0xf:
         _f.local_48 = BeginPaint(param_1, (int)_f.local_40);
         GetClientRect(param_1, (int)&_f.local_58);
-        if ((DAT_0055d5c4 + 0) == param_1) {
+        if ((notice_window + 0) == param_1) {
             _f.local_58 += 0xa;
             _f.local_50 -= 0x14;
             _f.local_54 += 0x14;

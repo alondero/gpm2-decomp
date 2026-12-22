@@ -48,10 +48,10 @@ typedef int code();
 #define halt_baddata() 0
 
 extern unsigned char DAT_00000067;
-extern unsigned int DAT_0057b2c0;
+extern unsigned int link_window;
 extern unsigned int DAT_0057b2c4;
 extern unsigned char DAT_00589fd8;
-extern unsigned char DAT_006dd3f0;
+extern unsigned char game_folder;
 extern unsigned char DAT_007174a8;
 extern unsigned int _DAT_00589fd4;
 extern char s__s_SaveGame_Net_007174ac[];
@@ -60,11 +60,11 @@ extern char s_sending_SM_MSG_LOADED_GAME_START_007174bc[];
 int FUN_00402aa0(void);
 int show_main_page(void);
 undefined4 FUN_0044ca00();
-int FUN_004ac150(int param_1,char *param_2);
-int FUN_005068a0(undefined4 param_1,LPCSTR param_2,undefined1 param_3);
+int save_or_load(int param_1,char *param_2);
+int send_file(undefined4 param_1,LPCSTR param_2,undefined1 param_3);
 undefined4 send_packet(int param_1,int param_2,int param_3,uint param_4);
-int FUN_00507c60(void);
-int FUN_00509b10(void);
+int show_waiting_notice(void);
+int no_action(void);
 int sprintf();
 
 
@@ -77,24 +77,24 @@ void FUN_0044c8e0(void)
   
   FUN_00402aa0();
   local_d0 = (void *)FUN_0044ca00;
-  local_d4 = DialogBoxParamA(DAT_0057b2c4,(LPSTR)0x67,DAT_0057b2c0,(void *)local_d0,0);
+  local_d4 = DialogBoxParamA(DAT_0057b2c4,(LPSTR)0x67,link_window,(void *)local_d0,0);
   if (local_d4 == 1) {
   }
   else if (local_d4 == 2) {
-    FUN_004ac150(8,&DAT_007174a8);
+    save_or_load(8,&DAT_007174a8);
   }
   if (local_d4 != 0) {
-    sprintf(local_cc,s__s_SaveGame_Net_007174ac,&DAT_006dd3f0);
-    FUN_004ac150(1,local_cc);
+    sprintf(local_cc,s__s_SaveGame_Net_007174ac,&game_folder);
+    save_or_load(1,local_cc);
     DAT_00589fd8 = 0;
     _DAT_00589fd4 = 1;
-    FUN_00509b10(s_sending_SM_MSG_LOADED_GAME_START_007174bc);
+    no_action(s_sending_SM_MSG_LOADED_GAME_START_007174bc);
     send_packet(0x82,0,0xfc,0,&local_d4,1);
-    FUN_00509b10(s_sending_FILE_007174e0);
+    no_action(s_sending_FILE_007174e0);
     if (local_d4 == 1) {
       show_main_page();
     }
-    FUN_005068a0(0xfe,local_cc,0x62);
-    FUN_00507c60();
+    send_file(0xfe,local_cc,0x62);
+    show_waiting_notice();
   }
 }

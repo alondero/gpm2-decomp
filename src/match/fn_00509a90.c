@@ -4,7 +4,7 @@
 extern int DAT_0057b2d6;
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-void FUN_00509a90(int param_1)
+void log_network_text(int param_1)
 {
     int pp;
 

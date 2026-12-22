@@ -21,7 +21,7 @@ int draw_panel_title(int param_1);
 int sprintf();
 int strcpy();
 
-void FUN_0043e1b0(void)
+void draw_winning_points_panel(void)
 {
     struct {
         int cache7;

@@ -6,7 +6,7 @@
 extern short focus_car;
 int team_car();
 
-int FUN_0050bbd0(int mode, int start)
+int next_running_seat(int mode, int start)
 {
     int pp;
     int mm;

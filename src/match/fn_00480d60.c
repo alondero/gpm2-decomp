@@ -4,7 +4,7 @@
 #include "window.h"
 #include "car.h"
 
-extern char DAT_00481250[];
+extern char draw_race_page[];
 extern short focus_car;
 extern unsigned short DAT_00645fe0;
 extern short DAT_00645fe2;
@@ -13,7 +13,7 @@ extern unsigned char session_type;
 extern int page_draw;
 extern int pressed_key;
 extern int current_window;
-extern int FUN_00482840();
+extern int update_race_panel();
 extern int FUN_004f6460();
 extern int FUN_004f6650();
 extern int send_packet();
@@ -35,11 +35,11 @@ void FUN_00480d60(void)
     } _f;
 #pragma pack(pop)
 
-    if (page_draw == (int)DAT_00481250 && current_window == 0) {
+    if (page_draw == (int)draw_race_page && current_window == 0) {
         switch (pressed_key) {
         case 0x25:
             DAT_00661100 = DAT_00661100 - 8 > 8 ? DAT_00661100 - 8 : 8;
-            FUN_00482840(0x20, 1);
+            update_race_panel(0x20, 1);
             _f.local_14 = 0;
             _f.local_10 = 0x6d;
             _f.local_c = DAT_00661100;
@@ -47,7 +47,7 @@ void FUN_00480d60(void)
             break;
         case 0x27:
             DAT_00661100 = DAT_00661100 + 8 < 0x38 ? DAT_00661100 + 8 : 0x38;
-            FUN_00482840(0x20, 1);
+            update_race_panel(0x20, 1);
             _f.local_20 = 0;
             _f.local_1c = 0x6d;
             _f.local_18 = DAT_00661100;

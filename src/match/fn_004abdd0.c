@@ -8,7 +8,7 @@ extern int DAT_0065123c;
 extern char DAT_0066d1cc;
 extern int DAT_0071879c;
 extern int DAT_007191ec;
-int FUN_004a0a20(int param_1);
+int car_in_place(int param_1);
 int play_commentary(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int rand();
 
@@ -18,7 +18,7 @@ void FUN_004abdd0(int param_1)
 
     if ((DAT_007191ec == 0) && ((rand() * 7) / 0x7fff == 0)) {
         if (DAT_0065123c < param_1) {
-            iVar1 = FUN_004a0a20(DAT_0065123c);
+            iVar1 = car_in_place(DAT_0065123c);
             if (DAT_0071879c == iVar1) {
                 DAT_0071879c = -1;
                 DAT_0065123c = param_1;

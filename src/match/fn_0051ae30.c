@@ -174,7 +174,7 @@ void FUN_0051ae30(void)
             strcpy((int)_f.local_34, (int)DAT_0071c260);
         }
         else {
-            sprintf((int)_f.local_34, (int)DAT_0071c264, cars[_f.local_184].field_505);
+            sprintf((int)_f.local_34, (int)DAT_0071c264, cars[_f.local_184].best_lap_number);
         }
         if (session_type == 5) {
             draw_text((int)_f.local_34, _f.local_3c + 0x12e - text_width((int)_f.local_34, 0), _f.local_dc, 0);

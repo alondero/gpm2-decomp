@@ -3,13 +3,13 @@
 
 int close_panel();
 int resume_race_clock();
-int FUN_00523390();
-int FUN_005270a0();
+int enable_race_menus();
+int show_race_windows();
 
-void FUN_00512500()
+void car_numbers_panel_action()
 {
     close_panel(0);
-    FUN_005270a0();
+    show_race_windows();
     resume_race_clock();
-    FUN_00523390();
+    enable_race_menus();
 }

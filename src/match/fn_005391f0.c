@@ -6,7 +6,7 @@ extern int DAT_005487d8;
 extern int DAT_005487dc;
 extern char network_player[];
 extern int network_players;
-extern char DAT_00589f00[];
+extern char link_players[];
 extern char DAT_00589f1c[];
 extern char DAT_00589f20[];
 extern char DAT_00589f21[];
@@ -27,8 +27,8 @@ extern int FUN_0044d190();
 extern int show_message();
 extern int FUN_005050f0();
 extern int FUN_005072d0();
-extern int FUN_00507c60();
-extern int FUN_00509b10();
+extern int show_waiting_notice();
+extern int no_action();
 extern int set_cursor();
 extern int FUN_0050ab30();
 extern int FUN_00538260();
@@ -100,7 +100,7 @@ void FUN_005391f0(int param_1)
         memcpy((int)DAT_0069c930, _f.local_d0, 0xe);
         FUN_0044d030(GetDlgItem(DAT_0069c8b4, 0x3f5));
         sprintf((int)_f.local_cc, "dplay data: num=%d", network_players);
-        FUN_00509b10((int)_f.local_cc);
+        no_action((int)_f.local_cc);
         return;
     case 7:
         _f.local_d0++;
@@ -108,7 +108,7 @@ void FUN_005391f0(int param_1)
         _f.local_d0++;
         if (((&*(int *)network_player)[0] + 0) > _f.local_dc) {
             (*(int *)network_player)--;
-            *(struct block_34 *)(DAT_00589f00 + *(int *)network_player * 0x22) = *(struct block_34 *)(DAT_00589f00 + (*(int *)network_player + 1) * 0x22);
+            *(struct block_34 *)(link_players + *(int *)network_player * 0x22) = *(struct block_34 *)(link_players + (*(int *)network_player + 1) * 0x22);
         }
         memcpy((int)DAT_0069c930, _f.local_d0, 0xe);
         FUN_0044d030(GetDlgItem(DAT_0069c8b4, 0x3f5));
@@ -120,13 +120,13 @@ void FUN_005391f0(int param_1)
         *(int *)network_player = *(unsigned char *)(_f.local_d0);
         _f.local_d0++;
         sprintf((int)_f.local_cc, (int)DAT_0071eb24, network_players);
-        FUN_00509b10((int)_f.local_cc);
+        no_action((int)_f.local_cc);
         *(char *)(DAT_00589f21 + *(int *)network_player * 0x22) = (char)_f.local_dc;
         *(char *)(DAT_00589f20 + *(int *)network_player * 0x22) = DAT_0069c94c;
         *(int *)(DAT_00589f1c + *(int *)network_player * 0x22) = DAT_005487dc;
-        *(char *)(DAT_00589f00 + *(int *)network_player * 0x22) = 0;
+        *(char *)(link_players + *(int *)network_player * 0x22) = 0;
         sprintf((int)_f.local_cc, "index=%d\tid=%ld", *(int *)network_player, DAT_005487dc);
-        FUN_00509b10((int)_f.local_cc);
+        no_action((int)_f.local_cc);
         memcpy((int)DAT_0069c930, _f.local_d0, 0xe);
         _f.local_d0 += 0xe;
         *(int *)DAT_00589f1c = *(int *)(_f.local_d0);
@@ -139,20 +139,20 @@ void FUN_005391f0(int param_1)
         FUN_0044d190();
         return;
     case 8:
-        FUN_00509b10("DP_MSG_NET_MACHINE rcv'd");
+        no_action("DP_MSG_NET_MACHINE rcv'd");
         _f.local_d0++;
         network_players = *(unsigned char *)(_f.local_d0);
         _f.local_d0++;
         sprintf((int)_f.local_cc, (int)DAT_0071eb58, network_players);
-        FUN_00509b10((int)_f.local_cc);
+        no_action((int)_f.local_cc);
         _f.local_dc = *(unsigned char *)(_f.local_d0);
         _f.local_d0++;
-        memcpy((int)DAT_00589f00, _f.local_d0, 0x88);
+        memcpy((int)link_players, _f.local_d0, 0x88);
         PostMessageA(DAT_0069c8b4, 0x10, 0, 0);
         FUN_005050f0();
         DAT_005487d4 = 1;
         if (_f.local_dc == 2) {
-            FUN_00507c60();
+            show_waiting_notice();
         }
         return;
     case 6:
@@ -161,7 +161,7 @@ void FUN_005391f0(int param_1)
         _f.local_d0++;
         *(char *)(DAT_00589f20 + _f.local_dc * 0x22) = *(char *)(_f.local_d0);
         _f.local_d0++;
-        FUN_00509b10("Diff rcv");
+        no_action("Diff rcv");
         return;
     default:
         _f.local_d0++;

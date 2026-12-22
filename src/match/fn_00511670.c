@@ -5,7 +5,7 @@
 
 extern signed char DAT_006ad151[];
 int find_mechanic();
-int FUN_00511610();
+int compare_unsigned();
 void qsort(void *base, int count, int size, int (*compare)());
 
 #pragma pack(push, 1)
@@ -31,7 +31,7 @@ void FUN_00511670(int unused, char *out)
             *(short *)(DAT_006ad151 + index * 76 + 0x23) * 10 +
             mechanics[index].assistants[1];
     }
-    qsort(entries, 0xd, 6, FUN_00511610);
+    qsort(entries, 0xd, 6, compare_unsigned);
     for (ii = 0; ii < 0xd; ii++) {
         *out = entries[ii].value;
         out++;

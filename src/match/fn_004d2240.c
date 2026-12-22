@@ -27,12 +27,12 @@ int no_key_action(void);
 int start_page_timer(unsigned int param_1, unsigned int param_2);
 int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044e7c0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6);
+int add_hotspot_key(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6);
 int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int FUN_0044e9c0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int show_page(unsigned int param_1);
 int FUN_0046f490(int param_1);
-int FUN_0046f600(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int add_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
 int FUN_00470100(void);
 int FUN_004d2660(void);
 int FUN_004d2690(void);
@@ -66,7 +66,7 @@ void FUN_004d2240(void)
     open_page((void *)FUN_004d2660, (void *)FUN_004d2690, (void *)no_key_action);
     if (page_choice_1 == 0) {
         DAT_00690a42 = 0;
-        FUN_0046f600(0x15e, 0x8c, 0x1d6, 0x9e, 0, 0x14, &page_text + 0x32, 8);
+        add_text_field(0x15e, 0x8c, 0x1d6, 0x9e, 0, 0x14, &page_text + 0x32, 8);
     }
     else if (page_choice_1 == 10) {
         for (f.count = 0; f.count < 0xe; f.count = f.count + 1) {
@@ -74,17 +74,17 @@ void FUN_004d2240(void)
         }
     }
     else if (page_choice_1 == 0xb) {
-        FUN_0046f600(100, 0x8c, 200, 0x9e, 0, 0x14, &DAT_00719f48, 8);
-        FUN_0046f600(100, 0xaa, 200, 0xbc, 0, 0x14, &DAT_00719f4c, 0);
-        FUN_0046f600(100, 200, 200, 0xda, 0, 0x14, &DAT_00719f50, 0);
-        FUN_0046f600(100, 0xe6, 200, 0xf8, 0, 0x14, &DAT_00719f54, 0);
+        add_text_field(100, 0x8c, 200, 0x9e, 0, 0x14, &DAT_00719f48, 8);
+        add_text_field(100, 0xaa, 200, 0xbc, 0, 0x14, &DAT_00719f4c, 0);
+        add_text_field(100, 200, 200, 0xda, 0, 0x14, &DAT_00719f50, 0);
+        add_text_field(100, 0xe6, 200, 0xf8, 0, 0x14, &DAT_00719f54, 0);
         strcpy(&page_text + 0x32, s_welcome_00719f58);
         strcpy(&page_text + 100, &DAT_00719f60);
         strcpy(&page_text + 150, &DAT_00719f64);
         strcpy(&page_text + 200, &DAT_00719f68);
-        FUN_0044e7c0(0, 0x32, 0x104, 100, 0x14, 0x400d);
-        FUN_0044e7c0(0, 0x32, 0x122, 100, 0x14, 0x61);
-        FUN_0046f600(0xa0, 0x122, 200, 0x134, 0, 0x14, &DAT_00719f6c, 0);
+        add_hotspot_key(0, 0x32, 0x104, 100, 0x14, 0x400d);
+        add_hotspot_key(0, 0x32, 0x122, 100, 0x14, 0x61);
+        add_text_field(0xa0, 0x122, 200, 0x134, 0, 0x14, &DAT_00719f6c, 0);
         strcpy(&page_text + (control_count - 1) * 5 * 10, &DAT_00719f70);
     }
     else {

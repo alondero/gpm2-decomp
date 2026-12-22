@@ -24,7 +24,7 @@ unsigned char * driver_name(int param_1);
 int FUN_00417310(int param_1, int param_2);
 unsigned int FUN_0042b1d0(unsigned int param_1, unsigned int param_2);
 int refresh_area(int a1, int a2, int a3, int a4);
-int FUN_00450160(int param_1, int param_2);
+int shade_control(int param_1, int param_2);
 int FUN_00451620(int param_1, int param_2);
 char *prefixed_money_text(int param_1, int param_2);
 int last_name(int param_1);
@@ -84,7 +84,7 @@ void FUN_00426fe0(int param_1, unsigned int param_2, unsigned int param_3)
             LoadStringA(app_instance, 0x19ab, &text_buffer, 0xff);
             f.slot4 = &text_buffer;
             draw_text(f.slot4, f.iVar1 + 10, DAT_006b742c, 0);
-            FUN_00450160(DAT_006ba6e4 - 1, 0);
+            shade_control(DAT_006ba6e4 - 1, 0);
             FUN_00451620(DAT_006ba6e4 - 1, 1);
         }
         refresh_area(0x1e, 0xfa, 0x1c2, 0x1ea);

@@ -12,9 +12,9 @@ extern unsigned char title_buffer;
 extern int main_window;
 extern int app_instance;
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_00462980(void);
+int show_car_design_page(void);
 int FUN_00475730(void);
-int FUN_00476b50(void);
+int show_acquire_technology_page(void);
 int FUN_00477e70(void);
 
 void FUN_00475820(int param_1)
@@ -29,7 +29,7 @@ void FUN_00475820(int param_1)
         FUN_00477e70();
         break;
     case 1:
-        FUN_00462980();
+        show_car_design_page();
         break;
     case 2:
         if (teams[player_team].field_0e0 > 0) {
@@ -40,7 +40,7 @@ void FUN_00475820(int param_1)
             show_message(main_window, iVar2, iVar1, 0);
         }
         else {
-            FUN_00476b50();
+            show_acquire_technology_page();
         }
         break;
     }

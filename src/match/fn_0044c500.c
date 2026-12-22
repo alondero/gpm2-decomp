@@ -9,22 +9,22 @@
 extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned int page_choice_1;
-extern unsigned char DAT_006dd3f0;
+extern unsigned char game_folder;
 extern unsigned int panel_control;
 extern unsigned char DAT_00717490;
 extern char s__s_SaveGame_GPS_00717494[];
 int show_panel(unsigned char param_1);
 int close_panel(unsigned char param_1);
-int FUN_0043b8a0(void);
+int show_career_options_page(void);
 int FUN_0044c620();
-int FUN_004ac150(int param_1, char *param_2);
+int save_or_load(int param_1, char *param_2);
 unsigned int FUN_00504ca0(void);
-int FUN_005068a0(unsigned int param_1, LPCSTR param_2, unsigned char param_3);
+int send_file(unsigned int param_1, LPCSTR param_2, unsigned char param_3);
 int FUN_00506b90(unsigned int param_1, unsigned int param_2, unsigned int *param_3, int param_4);
-int FUN_00507c60(void);
+int show_waiting_notice(void);
 int sprintf();
 
-void FUN_0044c500(void)
+void link_team_selection_panel_action(void)
 {
     struct frame {
         int values[4];
@@ -35,7 +35,7 @@ void FUN_0044c500(void)
 
     switch (panel_control) {
     case 0:
-        FUN_00507c60();
+        show_waiting_notice();
         f.command = 2;
         f.values[0] = page_choice_1;
         FUN_00506b90(0xfc, 0, f.values, (void *)FUN_0044c620);
@@ -43,13 +43,13 @@ void FUN_0044c500(void)
     case 1:
         close_panel(4);
         FUN_00504ca0();
-        FUN_0043b8a0();
+        show_career_options_page();
         break;
     case 2:
-        if (((FUN_004ac150(8, &DAT_00717490) == 0) && (network_mode != 0)) && (network_player == 0)) {
-            sprintf(f.text, s__s_SaveGame_GPS_00717494, &DAT_006dd3f0);
-            FUN_004ac150(1, f.text);
-            FUN_005068a0(0xfe, f.text, 0x20);
+        if (((save_or_load(8, &DAT_00717490) == 0) && (network_mode != 0)) && (network_player == 0)) {
+            sprintf(f.text, s__s_SaveGame_GPS_00717494, &game_folder);
+            save_or_load(1, f.text);
+            send_file(0xfe, f.text, 0x20);
         }
         break;
     default:

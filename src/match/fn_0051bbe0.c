@@ -4,21 +4,21 @@
 extern int active_control;
 extern int network_mode;
 extern int DAT_0054dfbc;
-extern int DAT_00589fa4;
+extern int race_list_owner;
 extern int network_player;
 extern char player_team[];
 extern int scratch_buffer;
-extern short DAT_00645d02;
-extern short DAT_0067d9d6;
-extern signed char DAT_0067db2b;
+extern short page_context;
+extern short two_cars_view_on;
+extern signed char session_started;
 extern unsigned char DAT_00645fd0;
 void send_packet();
 void stop_page_timer();
 void load_file();
 void FUN_00533b50();
 void FUN_00518c50();
-void FUN_0052bcb0();
-void FUN_00480420();
+void open_two_cars_page();
+void open_race_page();
 void resume_race_clock();
 void FUN_005117d0();
 void FUN_00487f10();
@@ -26,22 +26,22 @@ void FUN_00513270();
 int FUN_0051bd00();
 void FUN_005131c0();
 
-void FUN_0051bbe0(void)
+void live_results_page_action(void)
 {
     if (active_control != 0) {
-        if (network_mode != 0 && DAT_0054dfbc != 0xc && network_player == DAT_00589fa4) {
+        if (network_mode != 0 && DAT_0054dfbc != 0xc && network_player == race_list_owner) {
             send_packet(0x64, 0, 0xfe, 0, player_team, 1);
         }
         stop_page_timer();
         load_file("tinycars.edy", scratch_buffer, 0x5a68);
-        if (DAT_00645d02 == 1) {
+        if (page_context == 1) {
             FUN_00533b50();
-            if (DAT_0067d9d6 != 0) {
+            if (two_cars_view_on != 0) {
                 FUN_00518c50();
-                FUN_0052bcb0();
+                open_two_cars_page();
             } else {
-                FUN_00480420();
-                if (DAT_0067db2b == 1) {
+                open_race_page();
+                if (session_started == 1) {
                     resume_race_clock();
                 }
             }

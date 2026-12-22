@@ -15,11 +15,11 @@ extern int network_player;
 extern int network_mode;
 extern short DAT_0061b262;
 extern short race_team;
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern char DAT_0067d9d0;
 extern short DAT_0067d9d2;
 extern short DAT_0067d9d4;
-extern short DAT_0067d9d6;
+extern short two_cars_view_on;
 extern int control_pictures;
 extern short player_team;
 extern int page_button_pictures;
@@ -50,23 +50,23 @@ int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_
 int show_page(unsigned int param_1);
 int find_control(int param_1);
 int disable_control(int param_1);
-int FUN_0046f600(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
-int FUN_004875c0(void);
+int add_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int start_race_clock(void);
 int fade_to_black(code *param_1);
 int FUN_004ab610(void);
-int FUN_004edd10(int param_1);
-int FUN_004f4b30(void);
+int stop_movie(int param_1);
+int close_windows(void);
 int store_window(int param_1, unsigned int param_2);
 HCURSOR set_cursor(LPCSTR param_1);
 int FUN_0050abc0(void);
 unsigned int car_is_running(int param_1);
 int FUN_00526e60(void);
-int FUN_0052c400(void);
+int draw_two_cars_page(void);
 int FUN_0052c4f0(void);
-int FUN_0052d820(void);
+int two_cars_page_action(void);
 int sprintf();
 
-void FUN_0052bd30(void)
+void show_two_cars_page(void)
 {
     struct frame {
         int local_44;
@@ -97,17 +97,17 @@ void FUN_0052bd30(void)
         DAT_0067d9d2 = DAT_0067d9d4;
         DAT_0067d9d4 = -1;
     }
-    FUN_004f4b30();
+    close_windows();
     if (palette_is_black() != 0) {
         fade_to_black((void *)no_key_action);
         load_backdrop(s_dumgame_pcx_0071c598, 0x104);
     }
-    FUN_004edd10(0);
+    stop_movie(0);
     control_pictures = page_button_pictures;
     load_file(s_studbutt_edy_0071c5a4, control_pictures, 0x2940);
     load_file(s_lrgslide_edy_0071c5b4, scratch_buffer + 25000, 300);
     DAT_0061b262 = 7;
-    open_page((void *)FUN_0052c400, (void *)FUN_0052d820, (void *)no_key_action);
+    open_page((void *)draw_two_cars_page, (void *)two_cars_page_action, (void *)no_key_action);
     add_control(1, &DAT_0071c5c4, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
     add_control(2, &DAT_0071c5c8, 500, 0x199, 2, 0x400d, 0, 3, 0);
     if ((network_mode != 0) && (network_player != 0)) {
@@ -144,7 +144,7 @@ void FUN_0052bd30(void)
             for (f.local_40 = 0; f.local_40 < 4; f.local_40 = f.local_40 + 1) {
                 sprintf(f.local_10, &DAT_0071c5e0,
                     (unsigned int)cars[*(short *)(&DAT_0067d9d0 + f.local_44 * 2)].pit_lap[f.local_40]);
-                FUN_0046f600(f.xpos, f.consty, f.xpos + 0x19, f.consty + 0x10, f.consty, 2, f.local_10, 0x580);
+                add_text_field(f.xpos, f.consty, f.xpos + 0x19, f.consty + 0x10, f.consty, 2, f.local_10, 0x580);
                 page_controls[control_count - 1].value = f.local_44 * 5 + f.local_40 + 0x28;
                 if ((car_is_running((int)*(short *)(&DAT_0067d9d0 + f.local_44 * 2)) == 0) ||
                     (cars[*(short *)(&DAT_0067d9d0 + f.local_44 * 2)].pit_lap[f.local_40] == 0xff)) {
@@ -190,11 +190,11 @@ LAB_0052c2f7:
         }
     }
     add_hotspot(5, 0x115, 0x25, 0x140, 200);
-    DAT_0066d40a = 0;
-    DAT_0067d9d6 = 1;
+    race_view_on = 0;
+    two_cars_view_on = 1;
     show_page(0);
     store_window(0, main_window);
     set_cursor(0x7f00);
     FUN_0050abc0();
-    FUN_004875c0();
+    start_race_clock();
 }

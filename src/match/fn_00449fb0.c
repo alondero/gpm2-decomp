@@ -16,7 +16,7 @@ extern char DAT_00717438[];
 extern char DAT_0071743c[];
 extern int add_panel_control();
 
-void FUN_00449fb0(int param_1)
+void add_customise_buttons(int param_1)
 {
 #pragma pack(push, 1)
     struct {

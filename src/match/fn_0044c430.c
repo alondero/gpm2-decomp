@@ -10,7 +10,7 @@ int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int
 int draw_panel_title(int param_1);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_0044c430(void)
+void draw_link_team_selection_panel(void)
 {
     unsigned int local_c;
     unsigned int local_8;

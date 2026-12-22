@@ -5,7 +5,7 @@
 
 extern unsigned char DAT_005b0b10;
 extern unsigned int page_choice_1;
-unsigned int FUN_00511610(unsigned int *param_1, unsigned int *param_2);
+unsigned int compare_unsigned(unsigned int *param_1, unsigned int *param_2);
 int qsort();
 
 void FUN_004ec420(void)
@@ -25,7 +25,7 @@ void FUN_004ec420(void)
             page_choice_1 = page_choice_1 + 1;
         }
     }
-    qsort(&local_1dc, 0x4e, 6, FUN_00511610);
+    qsort(&local_1dc, 0x4e, 6, compare_unsigned);
     for (local_8 = 0; local_8 < 0x4e; local_8 = local_8 + 1) {
         *(unsigned char **)(&DAT_005b0b10 + local_8 * 4) =
             &drivers[(unsigned int)abStack_1d8[local_8 * 6]];

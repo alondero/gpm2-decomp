@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00507c30.
 
-extern int DAT_0055d5c4;
+extern int notice_window;
 
-int FUN_00507c30()
+int notice_is_open()
 {
-    return DAT_0055d5c4 != 0 ? 1 : 0;
+    return notice_window != 0 ? 1 : 0;
 }

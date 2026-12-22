@@ -17,7 +17,7 @@ int draw_page_background(char param_1);
 int FUN_00462c10(int param_1);
 int sprintf();
 
-void FUN_00462a80(void)
+void draw_car_design_page(void)
 {
     int ff;
     int cc;

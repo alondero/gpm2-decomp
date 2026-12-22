@@ -11,7 +11,7 @@ __declspec(dllimport) int __stdcall PeekMessageA(int, int, int, int, int);
 __declspec(dllimport) int __stdcall TranslateMessage(int);
 __declspec(dllimport) int __stdcall DispatchMessageA(int);
 
-int FUN_00537790(int timeout)
+int wait_for_messages(int timeout)
 {
     struct {
         int callback;

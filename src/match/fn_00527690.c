@@ -19,7 +19,7 @@ extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern char DAT_0071c504[];
-extern char DAT_0071d330[];
+extern char component_names[];
 extern int draw_text();
 extern int driver_name();
 extern int load_backdrop();
@@ -30,7 +30,7 @@ extern int sprintf();
 extern int strchr();
 extern int strcpy();
 
-void FUN_00527690(void)
+void draw_car_out_panel(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -187,7 +187,7 @@ void FUN_00527690(void)
             }
             LoadStringA(app_instance, 0x26dd, (int)text_buffer, 0xff);
             _f.local_220 = (int)text_buffer;
-            sprintf(strchr((int)_f.local_d4, 0), _f.local_220, *(int *)(DAT_0071d330 + _f.local_1a8 * 4));
+            sprintf(strchr((int)_f.local_d4, 0), _f.local_220, *(int *)(component_names + _f.local_1a8 * 4));
             break;
         }
     }

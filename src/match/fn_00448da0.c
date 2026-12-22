@@ -20,7 +20,7 @@ int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3,
 int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 
-void FUN_00448da0(void)
+void draw_drop_down_panel(void)
 {
     struct frame {
         char *slot3;

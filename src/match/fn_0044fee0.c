@@ -7,7 +7,7 @@
 
 extern int unused_0;
 extern int control_count;
-int FUN_00450160(int param_1, int param_2);
+int shade_control(int param_1, int param_2);
 
 int FUN_0044fee0(int param_1, unsigned int param_2)
 {
@@ -16,7 +16,7 @@ int FUN_0044fee0(int param_1, unsigned int param_2)
 
     for (local_c = 0; local_c < control_count; local_c = local_c + 1) {
         if (page_controls[local_c].value == param_1) {
-            FUN_00450160(local_c, param_2);
+            shade_control(local_c, param_2);
             local_8 = local_c;
         }
     }

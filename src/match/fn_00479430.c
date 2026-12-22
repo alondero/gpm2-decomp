@@ -32,12 +32,12 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int show_page(int a1);
 int add_icon_bar();
 int FUN_00479850(void);
-int FUN_004799b0(void);
-int FUN_00479e70(void);
+int draw_sponsor_zones_page(void);
+int sponsor_zones_page_action(void);
 unsigned int FUN_0047e350(int param_1, unsigned int param_2);
-int FUN_004e06a0(int param_1);
+int show_advice_panel(int param_1);
 
-void FUN_00479430(int param_1)
+void show_sponsor_zones_page(int param_1)
 {
     struct frame {
         char *slot3;
@@ -94,7 +94,7 @@ void FUN_00479430(int param_1)
             }
         }
         page_choice_2 = 0;
-        open_page((void *)FUN_004799b0, (void *)FUN_00479e70, (void *)FUN_00479850);
+        open_page((void *)draw_sponsor_zones_page, (void *)sponsor_zones_page_action, (void *)FUN_00479850);
         add_control(99, &DAT_007184a8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
         for (f.local_18 = 0; f.local_18 < 0x16; f.local_18 = f.local_18 + 1) {
             if (((&DAT_0067dc20)[*(int *)(&DAT_007180f0 + f.local_18 * 4)] == 1) &&
@@ -130,7 +130,7 @@ void FUN_00479430(int param_1)
             f.slot3 = &text_buffer;
             show_message(main_window, f.slot3, f.cache3, 0);
         }
-        FUN_004e06a0(0x22);
+        show_advice_panel(0x22);
         pressed_key = 0;
     }
 }

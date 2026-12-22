@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00451200.
 
 extern int network_mode;
-extern short DAT_00645d02;
+extern short page_context;
 extern int DAT_0066d1a4;
 extern unsigned char season_number;
 extern short player_team;
@@ -16,7 +16,7 @@ extern int FUN_004a8b90();
 extern int FUN_004a8ce0();
 extern int FUN_004c0ca0();
 extern int FUN_004d71d0();
-extern int FUN_004e78e0();
+extern int show_all_news();
 extern int FUN_004e8470();
 extern int FUN_004ef360();
 extern int FUN_00518c80();
@@ -62,7 +62,7 @@ void FUN_00451200(int param_1)
         FUN_0047f430(param_1 - 0x16);
         return;
     case 0x1a:
-        FUN_004e78e0(0);
+        show_all_news(0);
         return;
     case 0x1b:
         DAT_0066d1a4 = 0;
@@ -73,7 +73,7 @@ void FUN_00451200(int param_1)
     case 0x1c:
     case 0x1d:
     case 0x1e:
-        DAT_00645d02 = 0;
+        page_context = 0;
         FUN_004707e0(param_1 - 0x1c);
         return;
     case 0x1f:
@@ -105,7 +105,7 @@ void FUN_00451200(int param_1)
     case 0x27:
     case 0x28:
     case 0x29:
-        DAT_00645d02 = 0;
+        page_context = 0;
         FUN_004ef360(param_1 - 0x24);
         return;
     }

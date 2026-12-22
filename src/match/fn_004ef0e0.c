@@ -9,7 +9,7 @@ int fade_to_black();
 int FUN_004ef140();
 int FUN_004ef170();
 
-void FUN_004ef0e0()
+void draw_title_page()
 {
     fade_to_black(no_key_action);
     load_backdrop("gpmtitle.pcx", 4);

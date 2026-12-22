@@ -90,7 +90,7 @@ char FUN_0049b730(int param_1, int param_2, int param_3)
         if (((&param_1)[0] + 0) == _f.local_8) {
             continue;
         }
-        if (cars[_f.local_8].field_018 != 0) {
+        if (cars[_f.local_8].hidden != 0) {
             continue;
         }
         if (FUN_00403710(cars[_f.local_8].x, cars[_f.local_8].y, param_2, param_3, 5) == 1) {

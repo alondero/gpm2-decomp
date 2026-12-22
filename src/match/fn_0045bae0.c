@@ -1,20 +1,22 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045bae0.
 
+#include "part.h"
 #include "chassis.h"
 #include "team.h"
 
 extern int unused_0;
-extern char DAT_0069ced4[];
-extern char DAT_006b2250[];
+extern int unused_1;
+extern int unused_0;
+extern char newest_legal_part[];
 extern char text_buffer[];
 extern int control_pictures;
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
-extern char DAT_00715f80[];
+extern char part_count[];
 extern char DAT_007179a0[];
-extern char DAT_0071d330[];
+extern char component_names[];
 extern int load_file_block();
 extern int show_message();
 extern int FUN_0044d8a0();
@@ -50,7 +52,7 @@ int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5
     if (FUN_004ce4c0(param_3) == 0) {
         return 0;
     }
-    if (*(unsigned char *)(DAT_00715f80 + param_3) - 1 == param_4) {
+    if (*(unsigned char *)(part_count + param_3) - 1 == param_4) {
         _f.local_f8 = newest_part(param_1, param_3);
     }
     else {
@@ -59,10 +61,10 @@ int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5
     if (_f.local_f8 >= 0x10) {
         return 0;
     }
-    if (*(char *)(DAT_0069ced4 + param_3) < _f.local_f8 && teams[param_1].control == 1) {
+    if (*(char *)(newest_legal_part + param_3) < _f.local_f8 && teams[param_1].control == 1) {
         LoadStringA(app_instance, 0x1a50, (int)text_buffer, 0xff);
         _f.local_fc = (int)text_buffer;
-        sprintf((int)_f.local_e8, _f.local_fc, *(int *)(DAT_0071d330 + param_3 * 4));
+        sprintf((int)_f.local_e8, _f.local_fc, *(int *)(component_names + param_3 * 4));
         LoadStringA(app_instance, 0x1a51, (int)title_buffer, 0xff);
         _f.local_100 = (int)title_buffer;
         if (show_message(main_window, (int)_f.local_e8, _f.local_100, 0x104) == 7) {
@@ -72,13 +74,13 @@ int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5
     if (FUN_0045c000(param_1, param_4) == 0) {
         LoadStringA(app_instance, 0x3bb1, (int)text_buffer, 0xff);
         _f.local_104 = (int)text_buffer;
-        sprintf((int)_f.local_e8, _f.local_104, *(int *)(DAT_0071d330 + param_3 * 4));
+        sprintf((int)_f.local_e8, _f.local_104, *(int *)(component_names + param_3 * 4));
         LoadStringA(app_instance, 0x1a51, (int)title_buffer, 0xff);
         _f.local_108 = (int)title_buffer;
         FUN_0044d8a0(main_window, (int)_f.local_e8, _f.local_108, 0);
         return 0;
     }
-    _f.local_f4 = *(int *)(DAT_006b2250 + ((param_3 << 4) + param_4) * 6);
+    _f.local_f4 = parts[(param_3 << 4) + param_4].cost;
     if ((unsigned int)teams[param_1].cash >= _f.local_f4 && FUN_004c17b0(param_1, 0xa) == 1) {
         _f.local_ec = 1;
         book_payment(param_1, 0xf, _f.local_f4);
@@ -102,7 +104,7 @@ int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5
     }
     else {
         if (teams[param_1].control == 1) {
-            _f.local_f4 = *(int *)(DAT_006b2250 + ((param_3 << 4) + param_4) * 6);
+            _f.local_f4 = parts[(param_3 << 4) + param_4].cost;
             if ((unsigned int)teams[param_1].cash < _f.local_f4) {
                 LoadStringA(app_instance, 0x1a53, (int)title_buffer, 0xff);
                 _f.local_10c = (int)title_buffer;

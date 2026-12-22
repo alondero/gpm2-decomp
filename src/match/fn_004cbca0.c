@@ -4,7 +4,7 @@
 extern char DAT_0069eb30;
 extern short DAT_006adb1c;
 extern char DAT_006b3940;
-extern char DAT_006e9328;
+extern char staff_kind;
 int FUN_004075d0(void);
 int FUN_0041fa00(void);
 int rand();
@@ -14,7 +14,7 @@ void FUN_004cbca0(int param_1, int param_2)
 {
     int pointer;
 
-    DAT_006e9328 = (unsigned char)param_2;
+    staff_kind = (unsigned char)param_2;
     FUN_0041fa00();
     pointer = (int)&DAT_0069eb30 + param_1 * 0xe78 + (param_2 - 4) * 0x34 + 0x3b4;
     *(char *)pointer = 0x20;

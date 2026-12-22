@@ -42,7 +42,7 @@ int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, u
 int sprintf();
 int strcpy();
 
-void FUN_004ea070(void)
+void draw_drivers_points_page(void)
 {
 #pragma pack(push, 1)
     struct {

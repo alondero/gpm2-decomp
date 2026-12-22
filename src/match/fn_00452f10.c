@@ -19,7 +19,7 @@ extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern short player_team;
 extern char text_colour;
-extern unsigned int DAT_006e8b04;
+extern unsigned int page_subject;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern char s________0071766c[];
@@ -45,7 +45,7 @@ void FUN_00452f10(unsigned int param_1, int param_2)
     if (param_2 != 0) {
         shade_area(panel_x + 0x14, frame.row_y * 1 + panel_y, 100, 0x10, 0x700);
     }
-    if (param_1 == DAT_006e8b04) {
+    if (param_1 == page_subject) {
         text_colour = -0x24;
     }
     else {

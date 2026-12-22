@@ -6,7 +6,7 @@ extern char DAT_0071a97c[];
 extern int FUN_004e0fa0();
 extern int strcpy();
 
-void FUN_004e0b10(void)
+void draw_advice_panel(void)
 {
 #pragma pack(push, 1)
     struct {

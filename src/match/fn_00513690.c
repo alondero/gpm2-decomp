@@ -18,7 +18,7 @@ extern unsigned int network_mode;
 extern unsigned short DAT_0061b262;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern char DAT_0067db2b;
+extern char session_started;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
@@ -55,23 +55,23 @@ int load_backdrop(char *param_1, unsigned int param_2);
 int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int show_page(unsigned int param_1);
-int FUN_0044fe20(int param_1, int param_2);
+int dim_control(int param_1, int param_2);
 int disable_control(int param_1);
-int FUN_0046f600(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int add_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
 int activate_window(int param_1);
 int store_window(int param_1, unsigned int param_2);
 int FUN_004f8bf0(void);
 int FUN_0050ac70(void);
 int FUN_005134f0(int param_1, int param_2);
-int FUN_00513da0(void);
+int draw_pit_stops_page(void);
 int FUN_00514450(void);
-int FUN_00514fd0(void);
+int pit_stops_page_action(void);
 int FUN_00523130(void);
 int memcpy();
 int sprintf();
 int strcpy();
 
-void FUN_00513690(void)
+void show_pit_stops_page(void)
 {
     struct {
         int ff;
@@ -110,7 +110,7 @@ void FUN_00513690(void)
             }
         }
     }
-    open_page(FUN_00513da0, FUN_00514fd0, FUN_00514450);
+    open_page(draw_pit_stops_page, pit_stops_page_action, FUN_00514450);
     add_control(0, &DAT_0071bf2c, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     LoadStringA(app_instance, 0x1c93, &text_buffer, 0xff);
     frame.ff = (int)&text_buffer;
@@ -124,7 +124,7 @@ void FUN_00513690(void)
     else {
         sprintf(frame.text, &DAT_0071bf34, (int)cars[page_choice_3].fuel_laps);
     }
-    FUN_0046f600(0x65, 0x5f, 0x8d, 0x73, 0, 2, frame.text, 0);
+    add_text_field(0x65, 0x5f, 0x8d, 0x73, 0, 2, frame.text, 0);
     add_control(0, &DAT_0071bf38, 0xa2, 0x5f, 2, 0, 0, 0, 8);
     add_control(0, &DAT_0071bf3c, 0x8e, 0x5f, 2, 0, 0, 0, 0x10);
     for (frame.loop = 0; (int)frame.loop < 8; frame.loop = frame.loop + 1) {
@@ -138,7 +138,7 @@ void FUN_00513690(void)
             0xff) ? -1 : 0) & 2), 0x8000);
         sprintf(frame.text, &DAT_0071bf48,
             (unsigned int)cars[page_choice_3].pit_lap[frame.loop]);
-        FUN_0046f600(frame.x + 0x15, frame.y, frame.x + 0x3d, frame.y + 0x12, 0, 2, frame.text, 0);
+        add_text_field(frame.x + 0x15, frame.y, frame.x + 0x3d, frame.y + 0x12, 0, 2, frame.text, 0);
         if (cars[page_choice_3].pit_lap[frame.loop] == 0xff) {
             disable_control(control_count - 1);
         }
@@ -148,7 +148,7 @@ void FUN_00513690(void)
     add_control(0xc, &DAT_0071bf50, 0x1ae, 0x199, 2, 0x20, 1, 5, 0);
     if ((session_type == 5) && ((race_flags & 0x200) != 0)) {
         if (DAT_0071be90 == 0xffffffff) {
-            FUN_0044fe20(control_count - 1, 0);
+            dim_control(control_count - 1, 0);
         }
     }
     else {
@@ -159,7 +159,7 @@ void FUN_00513690(void)
     add_control(0, &DAT_0071bf58, 0x23a, 0x103, 0, 0, 0, 9, 0);
     add_control(0, &DAT_0071bf5c, 0x23a, 0x135, 0, 0, 0, 0xb, 0);
     add_control(0, &DAT_0071bf60, 0x23a, 0x167, 0, 0, 0, 0x11, 0);
-    if ((session_type == 5) && (DAT_0067db2b == 1)) {
+    if ((session_type == 5) && (session_started == 1)) {
         disable_control(control_count - 1);
         disable_control(control_count - 2);
         disable_control(control_count - 3);

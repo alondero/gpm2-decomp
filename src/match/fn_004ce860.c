@@ -25,15 +25,15 @@ extern char DAT_007199ac[];
 extern int draw_number();
 extern int draw_text();
 extern int draw_page_background();
-extern int FUN_00411bf0();
+extern int upper_case();
 extern int load_page_picture();
 extern int fill_area();
 extern int FUN_00475400();
-extern int FUN_004e7f30();
+extern int draw_wrapped_text();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_004ce860(void)
+void draw_career_end_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -112,8 +112,8 @@ void FUN_004ce860(void)
         sprintf((int)_f.local_150, (int)DAT_007199ac, teams[page_choice_2].livery + 0x41);
         break;
     }
-    FUN_00411bf0((int)_f.local_130);
-    FUN_004e7f30((int)_f.local_130, 0x141, 0x118, 0xa, 0xa, 0x24e);
+    upper_case((int)_f.local_130);
+    draw_wrapped_text((int)_f.local_130, 0x141, 0x118, 0xa, 0xa, 0x24e);
     load_page_picture((int)_f.local_150, 0x1a, 0x40, 0x24e, 0xc8, 0x27);
     fill_area(0x19, 0x162, 0x1a4, 0x40, 0xb);
     _f.local_158 = 0x1e;

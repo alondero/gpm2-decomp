@@ -5,7 +5,7 @@
 
 extern int network_player;
 extern int network_mode;
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern unsigned char session_type;
 extern int current_window;
 extern int FUN_004a1450();
@@ -39,7 +39,7 @@ void FUN_004f6bb0(int param_1, int param_2)
         }
         pop_window();
     }
-    if (network_mode != 0 && network_mode == 2 && network_player == 0 && (DAT_0066d40a != 0 || session_type == 5)) {
+    if (network_mode != 0 && network_mode == 2 && network_player == 0 && (race_view_on != 0 || session_type == 5)) {
         _f.local_c = _f.local_4;
         _f.local_4--;
         if (_f.local_c == 0) {

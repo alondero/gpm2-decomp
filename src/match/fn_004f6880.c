@@ -18,7 +18,7 @@ int FUN_004a1880(void);
 int FUN_004f69f0(void);
 int FUN_004f6ac0(void);
 int FUN_004f6ce0(void);
-unsigned int FUN_004f78a0(int param_1, unsigned int param_2, char *param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
+unsigned int open_window(int param_1, unsigned int param_2, char *param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
 int send_race_action(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 
 void FUN_004f6880(void)
@@ -40,7 +40,7 @@ void FUN_004f6880(void)
     f.second[3] = 0xe2;
     LoadStringA(app_instance, 0x25ef, &text_buffer, 0xff);
     f.cache_first = (int)&text_buffer;
-    if (FUN_004f78a0(3, f.first, f.cache_first, 0x24, FUN_004f69f0, no_key_action, 0) != 0) {
+    if (open_window(3, f.first, f.cache_first, 0x24, FUN_004f69f0, no_key_action, 0) != 0) {
         send_race_action(0, 0, 0xc, 1, network_player);
         load_page_picture(s_racepan2_pcx_0071b358, 0, 0, 0x280, 0x1cc, 0x14);
         FUN_004a1880();
@@ -49,7 +49,7 @@ void FUN_004f6880(void)
     }
     LoadStringA(app_instance, 0x25f0, &text_buffer, 0xff);
     f.cache_second = (int)&text_buffer;
-    if (FUN_004f78a0(7, f.second, f.cache_second, 0x24, FUN_004f6ac0, no_key_action, 0) != 0) {
+    if (open_window(7, f.second, f.cache_second, 0x24, FUN_004f6ac0, no_key_action, 0) != 0) {
         send_race_action(0, 0, 0xc, 5, network_player);
         load_page_picture(s_racepan2_pcx_0071b368, 0, 0, 0x280, 0x1cc, 0x14);
         FUN_004a1450();

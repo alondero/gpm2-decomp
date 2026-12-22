@@ -5,8 +5,6 @@
 #include "car.h"
 #include "team.h"
 
-extern int DAT_00693038;
-extern int DAT_00693078;
 extern char text_buffer[];
 extern char text_colour;
 extern int graphics_buffer;
@@ -20,7 +18,7 @@ extern int draw_aligned_text();
 extern int FUN_00526450();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_00525f40(void)
+void draw_tv_coverage_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -120,12 +118,12 @@ void FUN_00525f40(void)
     }
     LoadStringA(app_instance, 0x2521, (int)text_buffer, 0xff);
     _f.local_48 = (int)text_buffer;
-    draw_text(_f.local_48, page_controls[3].left + 0x1c, DAT_00693038 - 0x14, 0);
+    draw_text(_f.local_48, page_controls[3].left + 0x1c, page_controls[3].top - 0x14, 0);
     LoadStringA(app_instance, 0x2685, (int)text_buffer, 0xff);
     _f.local_4c = (int)text_buffer;
-    draw_text(_f.local_4c, page_controls[3].left + 0x1c, DAT_00693038 + 4, 0);
+    draw_text(_f.local_4c, page_controls[3].left + 0x1c, page_controls[3].top + 4, 0);
     LoadStringA(app_instance, 0x2686, (int)text_buffer, 0xff);
     _f.local_50 = (int)text_buffer;
-    draw_text(_f.local_50, page_controls[4].left + 0x1c, DAT_00693078 + 4, 0);
+    draw_text(_f.local_50, page_controls[4].left + 0x1c, page_controls[4].top + 4, 0);
     FUN_00526450(0);
 }

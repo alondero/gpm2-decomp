@@ -1,18 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00538a00.
 
-extern int DAT_0057b2c0;
+extern int link_window;
 extern int DAT_0071eaa8;
-void FUN_00509b10();
+void no_action();
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 __declspec(dllimport) int __stdcall TerminateThread(int, int);
 
 void FUN_00538a00()
 {
-    KillTimer(DAT_0057b2c0, 0x11);
-    FUN_00509b10("timer kill!");
+    KillTimer(link_window, 0x11);
+    no_action("timer kill!");
     if (DAT_0071eaa8 != 0) {
         TerminateThread(DAT_0071eaa8, 0);
-        FUN_00509b10("Thread destroyed!");
+        no_action("Thread destroyed!");
     }
 }

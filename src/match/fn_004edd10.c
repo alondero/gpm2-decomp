@@ -10,7 +10,7 @@ extern unsigned int main_window;
 extern unsigned int DAT_0071b1cc;
 int FUN_004ee530(void);
 
-void FUN_004edd10(int param_1)
+void stop_movie(int param_1)
 {
     if (DAT_0071b1cc != 0) {
         KillTimer(main_window, 0x1f);

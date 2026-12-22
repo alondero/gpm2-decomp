@@ -7,13 +7,13 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int DAT_005caf60;
+extern int current_music;
 extern char commentary_text;
-extern char DAT_0069ced4;
-extern char DAT_0069cee7;
-extern short DAT_0069cefa;
-extern short DAT_0069cefc;
-extern short DAT_0069cefe;
+extern char newest_legal_part;
+extern char next_legal_part;
+extern short minimum_weight;
+extern short banned_driver_aids;
+extern short next_banned_driver_aids;
 extern int DAT_0069cf08;
 extern char DAT_0069eb5a;
 extern char DAT_0069eccc;
@@ -22,21 +22,21 @@ extern char DAT_0069f16c;
 extern char DAT_006ba644;
 extern short player_team;
 extern int panel_control;
-extern char DAT_00715f80;
+extern char part_count;
 extern char DAT_007191f0;
 extern char s_WAVTEST_TXT_00715b20[];
 int draw_panel_control(int param_1, unsigned char param_2);
 int close_panel(unsigned char param_1);
 int refresh_panel(void);
 unsigned int change_cash(int param_1, int param_2);
-int FUN_0040d630(int param_1);
+int draw_team_bar(int param_1);
 int FUN_0040fbc0(void);
-int FUN_00410350(void);
+int draw_cheat_panel(void);
 int FUN_004b2e70(int param_1, int param_2);
 unsigned int FUN_004bf7b0(int param_1, int param_2);
 int newest_part(int param_1, int param_2);
 
-void FUN_0040fda0(void)
+void cheat_panel_action(void)
 {
     struct frame {
         int row;
@@ -55,13 +55,13 @@ void FUN_0040fda0(void)
     switch(panel_control) {
     case 0:
         close_panel(0);
-        FUN_0040d630(1);
+        draw_team_bar(1);
         break;
     case 1:
         for (; f.row < 0x13; f.row = f.row + 1) {
             if (FUN_004bf7b0((int)player_team, f.row) == 0) {
                 f.inner = newest_part((int)player_team, f.row);
-                if (f.inner < (int)((unsigned char)(&DAT_00715f80)[f.row] - 1)) {
+                if (f.inner < (int)((unsigned char)(&part_count)[f.row] - 1)) {
                     *(&DAT_0069f16c + (((player_team * 0xe78 * 1) + (f.inner + 1 | 0)) + f.row * 0x10)) = (unsigned char)(f.inner + 1);
                 }
             }
@@ -69,7 +69,7 @@ void FUN_0040fda0(void)
         break;
     case 2:
         for (; f.row < 0x13; f.row = f.row + 1) {
-            for (f.inner = 0; f.inner < (int)(unsigned int)(unsigned char)(&DAT_00715f80)[f.row]; f.inner = f.inner + 1) {
+            for (f.inner = 0; f.inner < (int)(unsigned int)(unsigned char)(&part_count)[f.row]; f.inner = f.inner + 1) {
                 *(&DAT_0069f16c + ((player_team * 0xe78 + (f.inner | 0)) + f.row * 0x10)) = (unsigned char)f.inner;
             }
         }
@@ -81,22 +81,22 @@ void FUN_0040fda0(void)
         break;
     case 4:
         for (; f.row < 0x13; f.row = f.row + 1) {
-            *(char *)((int)&DAT_0069ced4 + f.row) = (unsigned char)(&DAT_00715f80)[f.row] - 1;
-            (&DAT_0069cee7)[f.row] = *(unsigned char *)((int)&DAT_0069ced4 + f.row);
+            *(char *)((int)&newest_legal_part + f.row) = (unsigned char)(&part_count)[f.row] - 1;
+            (&next_legal_part)[f.row] = *(unsigned char *)((int)&newest_legal_part + f.row);
         }
-        DAT_0069cefa = 0;
-        DAT_0069cefc = 0;
-        DAT_0069cefe = DAT_0069cefc;
+        minimum_weight = 0;
+        banned_driver_aids = 0;
+        next_banned_driver_aids = banned_driver_aids;
         DAT_0069cf08 = 0;
         break;
     case 6:
         change_cash((int)player_team, 5000000);
-        FUN_00410350();
+        draw_cheat_panel();
         refresh_panel();
         break;
     case 5:
         change_cash((int)player_team, -5000000);
-        FUN_00410350();
+        draw_cheat_panel();
         refresh_panel();
         break;
     case 7:
@@ -110,7 +110,7 @@ void FUN_0040fda0(void)
         _hread(f.hfile, &commentary_text, 100);
         _lclose(f.hfile);
         DAT_007191f0 = 1;
-        DAT_005caf60 = 0;
+        current_music = 0;
         FUN_004b2e70(0x32, 0);
         DAT_007191f0 = 0;
         break;

@@ -26,7 +26,7 @@ struct chief {
     int championship_bonus;             /* +0x18 "Winning the Championship" */
     short assistants[5];                /* +0x1c "No. Employed", excellent to trainee */
     int assistant_salary[5];            /* +0x26 */
-    unsigned char field_3a;             /* +0x3a */
+    unsigned char seasons_without_team; /* +0x3a */
     char unknown_3b[17];                /* +0x3b */
 };
 
@@ -49,7 +49,7 @@ struct commercial_manager {
     int championship_bonus;             /* +0x1a "Winning the Championship" */
     short assistants[5];                /* +0x1e "No. Employed", excellent to trainee */
     int assistant_salary[5];            /* +0x28 */
-    unsigned char field_3c;             /* +0x3c */
+    unsigned char seasons_without_team; /* +0x3c */
     char unknown_3d[17];                /* +0x3d */
 };
 

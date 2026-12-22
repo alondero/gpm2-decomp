@@ -20,12 +20,12 @@ int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int show_page(unsigned int param_1);
-int FUN_0044fe20(int param_1, int param_2);
+int dim_control(int param_1, int param_2);
 int add_icon_bar(void);
-int FUN_0047ec10(void);
-int FUN_0047f4a0(void);
+int draw_sponsors_time_page(void);
+int sponsors_time_page_action(void);
 
-void FUN_0047e8e0(void)
+void show_sponsors_time_page(void)
 {
     int local_64;
     int local_60;
@@ -52,7 +52,7 @@ void FUN_0047e8e0(void)
     local_5c[0x12] = 0x30;
     local_5c[0x13] = 0x70;
     local_64 = 0;
-    open_page(FUN_0047ec10, FUN_0047f4a0, ignore_key);
+    open_page(draw_sponsors_time_page, sponsors_time_page_action, ignore_key);
     add_control(0, &DAT_007186e0, 0x23a, 0xd1, 2, 0, 1, 0xb, 0);
     add_control(0, &DAT_007186e4, 0x23a, 0x103, 2, 0, 1, 7, 0);
     add_control(0, &DAT_007186e8, 0x23a, 0x135, 2, 0, 1, 5, 0);
@@ -60,11 +60,11 @@ void FUN_0047e8e0(void)
     add_control(0, &DAT_007186f0, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     add_control(0, &DAT_007186f4, 500, 0x199, 2, 0x4027, 1, 0xd, 0);
     if (page_choice_1 + 10 >= 0x1a) {
-        FUN_0044fe20(control_count - 1, 0);
+        dim_control(control_count - 1, 0);
     }
     add_control(0, &DAT_007186f8, 0x1ae, 0x199, 2, 0x4025, 1, 0xf, 0);
     if (page_choice_1 - 10 < 0) {
-        FUN_0044fe20(control_count - 1, 0);
+        dim_control(control_count - 1, 0);
     }
     add_control(0, &DAT_007186fc, 0x113, 0x48, 0, 0x3d, 0, 0, 8);
     add_control(0, &DAT_00718700, 0xff, 0x48, 0, 0x2d, 0, 0, 0x10);

@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ec330.
 
-extern char DAT_005b0ae0;
-extern int DAT_005b0b04;
+extern char roll_row;
+extern int roll_y;
 extern int graphics_buffer;
 extern int DAT_0071b16c;
 int load_file();
@@ -12,18 +12,18 @@ int open_page();
 int add_control();
 int show_page();
 int play_music();
-int FUN_004ec3d0();
-int FUN_004ec3f0();
+int draw_drivers_roll_page();
+int drivers_roll_page_action();
 int FUN_004ec420();
 int FUN_004ec540();
 
-void FUN_004ec330()
+void show_drivers_roll_page()
 {
     play_music(0x22, 0);
     FUN_004ec420();
-    DAT_005b0ae0 = 0;
-    DAT_005b0b04 = 350;
-    open_page(FUN_004ec3d0, FUN_004ec3f0, no_key_action);
+    roll_row = 0;
+    roll_y = 350;
+    open_page(draw_drivers_roll_page, drivers_roll_page_action, no_key_action);
     add_control(2, &DAT_0071b16c, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     show_page(0);
     load_file("resulcar.edy", graphics_buffer, 0xf230);

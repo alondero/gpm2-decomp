@@ -3,20 +3,20 @@
 
 #include "control.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char ui_mode;
 extern int panel_control;
 extern unsigned int team_bar_shown;
 extern int active_control;
 int advance_game(char param_1);
 int icon_bar_action(void);
-int FUN_00480000(int param_1);
-int FUN_004a3d20(void);
-int FUN_004c3df0(void);
+int start_session(int param_1);
+int free_race_cars(void);
+int next_event(void);
 int FUN_004e8400();
-int FUN_00521050();
+int show_retirements_page();
 
-void FUN_004e8d00(void)
+void race_results_page_action(void)
 {
     int local_8;
 
@@ -27,16 +27,16 @@ void FUN_004e8d00(void)
         }
         break;
     case 1:
-        FUN_004a3d20();
-        switch ((int)DAT_00645d02) {
+        free_race_cars();
+        switch ((int)page_context) {
         case 0:
             FUN_004e8400();
             break;
         case 10:
-            FUN_004c3df0();
+            next_event();
             break;
         default:
-            FUN_00480000(1);
+            start_session(1);
             break;
         }
         break;
@@ -51,7 +51,7 @@ void FUN_004e8d00(void)
             icon_bar_action();
         }
         else {
-            FUN_00521050();
+            show_retirements_page();
         }
         break;
     default:

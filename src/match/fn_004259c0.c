@@ -1,13 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004259c0.
 
+#include "event.h"
 #include "staff.h"
 #include "driver.h"
 #include "team.h"
 
-extern unsigned char DAT_005ca094;
-extern char DAT_005ca188[];
-extern char DAT_005ca18c[];
+extern unsigned char event_index;
 extern int page_choice_1;
 extern char mechanic_names[];
 extern char team_names[];
@@ -20,7 +19,7 @@ extern int DAT_006b7584;
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
-extern char DAT_006e9328;
+extern char staff_kind;
 extern int app_instance;
 extern char manager_names[];
 extern char DAT_0071d30c[];
@@ -40,7 +39,7 @@ extern int sprintf();
 extern int strchr();
 extern int strcpy();
 
-void FUN_004259c0(void)
+void draw_illegal_car_letter_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -93,7 +92,7 @@ void FUN_004259c0(void)
     _f.local_1c8 += 0xf;
     switch (DAT_006b7584) {
     case 0xa:
-        _f.local_8c = find_driver(player_team, *(int *)(DAT_005ca188 + DAT_005ca094 * 0x2c)) - 1;
+        _f.local_8c = find_driver(player_team, events[event_index].values[1]) - 1;
         trim_name(driver_name(_f.local_8c), (int)_f.local_258);
         LoadStringA(app_instance, 0x1997, (int)text_buffer, 0xff);
         _f.local_264 = (int)text_buffer;
@@ -104,7 +103,7 @@ void FUN_004259c0(void)
         LoadStringA(app_instance, 0x1998, (int)text_buffer, 0xff);
         _f.local_268 = (int)text_buffer;
         draw_text(_f.local_268, 0x91, _f.local_1c8, 0);
-        _f.local_25c = *(int *)(DAT_005ca18c + DAT_005ca094 * 0x2c);
+        _f.local_25c = events[event_index].values[2];
         for (_f.local_1d0 = 0; _f.local_1d0 < 0x1c && _f.local_1c8 < 0x104 && _f.local_88 < 3; _f.local_1d0++) {
             _f.local_1c0 = 0x91;
             if ((_f.local_25c & 1 << (char)_f.local_1d0) != 0) {
@@ -156,7 +155,7 @@ void FUN_004259c0(void)
         LoadStringA(app_instance, 0x199e, (int)text_buffer, 0xff);
         _f.local_280 = (int)text_buffer;
         strcpy((int)_f.local_1bc, _f.local_280);
-        if (DAT_006e9328 == 8) {
+        if (staff_kind == 8) {
             _f.local_90 = *(int *)(manager_names + teams[drivers[DAT_006b7578].team].manager * 4);
         }
         else {
@@ -164,7 +163,7 @@ void FUN_004259c0(void)
         }
         sprintf(strchr((int)_f.local_1bc, 0), " %s", _f.local_90);
         trim_name((int)_f.local_1bc, (int)_f.local_1bc);
-        if (DAT_006e9328 == 8) {
+        if (staff_kind == 8) {
             LoadStringA(app_instance, 0x199f, (int)text_buffer, 0xff);
             _f.local_284 = (int)text_buffer;
             sprintf(strchr((int)_f.local_1bc, 0), _f.local_284, (int)(team_names + teams[drivers[DAT_006b7578].team].name * 0x14));
@@ -177,7 +176,7 @@ void FUN_004259c0(void)
         trim_name((int)_f.local_1bc, (int)_f.local_1bc);
         _f.local_1c8 += 0xf;
         draw_text((int)_f.local_1bc, 0x91, _f.local_1c8, 0);
-        switch (DAT_006e9328) {
+        switch (staff_kind) {
         case 4:
             _f.local_1cc = (int)(designer_names + (char)designers[DAT_006b7578].id * 0x14);
             break;
@@ -241,7 +240,7 @@ void FUN_004259c0(void)
         LoadStringA(app_instance, 0x19a3, (int)text_buffer, 0xff);
         _f.local_2a0 = (int)text_buffer;
         draw_text(_f.local_2a0, 0x91, _f.local_1c8, 0);
-        switch (DAT_006e9328) {
+        switch (staff_kind) {
         case 4:
             _f.local_1d4 = find_designer(player_team);
             _f.local_1cc = (int)(designer_names + (char)designers[_f.local_1d4].id * 0x14);
@@ -284,14 +283,14 @@ void FUN_004259c0(void)
         _f.local_1c8 += 0xf;
         draw_text(_f.local_1cc, 0x91, _f.local_1c8, 0);
         _f.local_1c8 += 0xf;
-        switch (DAT_006e9328) {
+        switch (staff_kind) {
         case 8:
             LoadStringA(app_instance, 0x19a4, (int)text_buffer, 0xff);
             _f.local_2b0 = (int)text_buffer;
             draw_text(_f.local_2b0, 0x91, _f.local_1c8, 0);
             break;
         default:
-            LoadStringA(app_instance, 4 - DAT_006e9328 + 0x12c, (int)text_buffer, 0xff);
+            LoadStringA(app_instance, 4 - staff_kind + 0x12c, (int)text_buffer, 0xff);
             _f.local_2b4 = (int)text_buffer;
             draw_text(_f.local_2b4, draw_text("ex-", 0x91, _f.local_1c8, 0), _f.local_1c8, 0);
             break;

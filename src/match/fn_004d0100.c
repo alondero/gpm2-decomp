@@ -4,11 +4,11 @@
 extern int control_pictures;
 extern int page_button_pictures;
 int load_file();
-int FUN_004d0300();
+int show_buy_parts_page();
 
 void FUN_004d0100()
 {
     control_pictures = page_button_pictures;
     load_file("chasbutt.edy", control_pictures, 0x2940);
-    FUN_004d0300();
+    show_buy_parts_page();
 }

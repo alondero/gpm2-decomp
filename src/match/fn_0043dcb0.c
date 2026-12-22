@@ -18,10 +18,10 @@ extern int draw_picture();
 extern int FUN_0043cc80();
 extern int FUN_0043dc10();
 extern int FUN_00443f30();
-extern int FUN_00446130();
+extern int show_quick_start_page();
 extern int FUN_0044b000();
 
-void FUN_0043dcb0(void)
+void team_logo_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -50,7 +50,7 @@ void FUN_0043dcb0(void)
             }
             else {
                 if (page_choice_2 == 2) {
-                    FUN_00446130();
+                    show_quick_start_page();
                 }
             }
         }

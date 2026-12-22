@@ -10,7 +10,7 @@
 extern int memory_dc;
 extern int palette;
 extern int current_window;
-UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
 void FUN_004f8630(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4)
@@ -23,7 +23,7 @@ void FUN_004f8630(int param_1, unsigned int param_2, unsigned int param_3, unsig
     if (current_window >= 0) {
         jj = *(HWND *)((int)&windows[current_window].handle);
         pp = GetDC(jj);
-        FUN_00408740(pp, palette, 0);
+        use_palette(pp, palette, 0);
         WinGBitBlt(pp, param_1, param_2, param_3, param_4, memory_dc, param_1, mm);
         ReleaseDC(jj, pp);
     }

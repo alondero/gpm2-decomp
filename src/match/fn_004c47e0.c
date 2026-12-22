@@ -1,20 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c47e0.
 
+#include "event.h"
 #include "track.h"
 
-extern unsigned char DAT_005ca094;
+extern unsigned char event_index;
 extern char DAT_005ca184[];
-extern char DAT_005ca188[];
-extern char DAT_005ca18c[];
-extern char DAT_005ca190[];
-extern char DAT_005ca194[];
-extern char DAT_005ca198[];
 extern short DAT_0069ced0;
 extern short DAT_0069ced2;
 extern char DAT_0069cede[];
-extern short DAT_0069cefa;
-extern unsigned short DAT_0069cefc;
+extern short minimum_weight;
+extern unsigned short banned_driver_aids;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -31,7 +27,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-void FUN_004c47e0(void)
+void draw_fia_notice_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -82,12 +78,12 @@ void FUN_004c47e0(void)
     _f.local_d8 = 0x4b;
     _f.local_4 = 0x3c;
     _f.local_8 = 0x55;
-    _f.local_d0 = *(char *)(DAT_005ca184 + DAT_005ca094 * 0x2c);
-    *(int *)_f.local_f0 = *(int *)(DAT_005ca188 + DAT_005ca094 * 0x2c);
-    _f.local_dc = *(int *)(DAT_005ca18c + DAT_005ca094 * 0x2c);
-    _f.local_e8 = *(int *)(DAT_005ca190 + DAT_005ca094 * 0x2c);
-    _f.local_cc = *(int *)(DAT_005ca194 + DAT_005ca094 * 0x2c);
-    _f.local_ec = *(int *)(DAT_005ca198 + DAT_005ca094 * 0x2c);
+    _f.local_d0 = *(char *)(DAT_005ca184 + event_index * 0x2c);
+    *(int *)_f.local_f0 = events[event_index].values[1];
+    _f.local_dc = events[event_index].values[2];
+    _f.local_e8 = events[event_index].values[3];
+    _f.local_cc = events[event_index].values[4];
+    _f.local_ec = events[event_index].values[5];
     switch (_f.local_d0) {
     case 4:
         draw_page_background(0x2f);
@@ -100,22 +96,22 @@ void FUN_004c47e0(void)
         LoadStringA(app_instance, 0x1b26, (int)text_buffer, 0xff);
         _f.local_f8 = (int)text_buffer;
         draw_text(_f.local_f8, _f.local_4, _f.local_d8, 0);
-        *(int *)_f.local_f0 = *(int *)(DAT_005ca188 + DAT_005ca094 * 0x2c);
-        *(int *)_f.local_f0 = *(int *)(DAT_005ca18c + DAT_005ca094 * 0x2c);
-        *(int *)_f.local_f0 = *(int *)(DAT_005ca190 + DAT_005ca094 * 0x2c);
-        *(int *)_f.local_f0 = *(int *)(DAT_005ca194 + DAT_005ca094 * 0x2c);
-        trim_name((int)(tracks[*(int *)(DAT_005ca18c + DAT_005ca094 * 0x2c)].name), (int)_f.local_c8);
+        *(int *)_f.local_f0 = events[event_index].values[1];
+        *(int *)_f.local_f0 = events[event_index].values[2];
+        *(int *)_f.local_f0 = events[event_index].values[3];
+        *(int *)_f.local_f0 = events[event_index].values[4];
+        trim_name((int)(tracks[events[event_index].values[2]].name), (int)_f.local_c8);
         text_colour = 0xb;
         _f.local_d8 += 6;
         _f.local_d8 += 0x10;
         _f.local_d4 = draw_text((int)_f.local_c8, _f.local_8, _f.local_d8, 0);
-        if (*(int *)(DAT_005ca194 + DAT_005ca094 * 0x2c) != -2) {
+        if (events[event_index].values[4] != -2) {
             text_colour = 0xdc;
             LoadStringA(app_instance, 0x22e0, (int)text_buffer, 0xff);
             _f.local_fc = (int)text_buffer;
             _f.local_d4 = draw_text(_f.local_fc, _f.local_d4, _f.local_d8, 0);
             text_colour = 0xb;
-            draw_text((int)(tracks[*(int *)(DAT_005ca194 + DAT_005ca094 * 0x2c)].name), _f.local_d4, _f.local_d8, 0);
+            draw_text((int)(tracks[events[event_index].values[4]].name), _f.local_d4, _f.local_d8, 0);
         }
         _f.local_d8 += 0x10;
         text_colour = 0xdc;
@@ -123,17 +119,17 @@ void FUN_004c47e0(void)
         LoadStringA(app_instance, 0x1b27, (int)text_buffer, 0xff);
         _f.local_100 = (int)text_buffer;
         draw_text(_f.local_100, _f.local_4, _f.local_d8, 0);
-        trim_name((int)(tracks[*(int *)(DAT_005ca188 + DAT_005ca094 * 0x2c)].name), (int)_f.local_c8);
+        trim_name((int)(tracks[events[event_index].values[1]].name), (int)_f.local_c8);
         text_colour = 0xb;
         _f.local_d8 += 0x10;
         _f.local_d4 = draw_text((int)_f.local_c8, _f.local_8, _f.local_d8, 0);
-        if (*(int *)(DAT_005ca190 + DAT_005ca094 * 0x2c) != -2) {
+        if (events[event_index].values[3] != -2) {
             text_colour = 0xdc;
             LoadStringA(app_instance, 0x22e0, (int)text_buffer, 0xff);
             _f.local_104 = (int)text_buffer;
             _f.local_d4 = draw_text(_f.local_104, _f.local_d4, _f.local_d8, 0);
             text_colour = 0xb;
-            draw_text((int)(tracks[*(int *)(DAT_005ca190 + DAT_005ca094 * 0x2c)].name), _f.local_d4, _f.local_d8, 0);
+            draw_text((int)(tracks[events[event_index].values[3]].name), _f.local_d4, _f.local_d8, 0);
         }
         return;
     case 2:
@@ -227,14 +223,14 @@ void FUN_004c47e0(void)
         if ((*(int *)_f.local_ed & 0x10) != 0) {
             LoadStringA(app_instance, 0x1b34, (int)text_buffer, 0xff);
             _f.local_140 = (int)text_buffer;
-            sprintf((int)_f.local_c8, _f.local_140, DAT_0069cefa);
+            sprintf((int)_f.local_c8, _f.local_140, minimum_weight);
             _f.local_d8 += 0x10;
             draw_text((int)_f.local_c8, _f.local_8, _f.local_d8, 0);
         }
         for (_f.local_e4 = 0; _f.local_e4 < 0x1c; _f.local_e4++) {
             if ((*(int *)_f.local_f0 & 1 << (char)_f.local_e4) != 0) {
                 if (_f.local_e4 < 9) {
-                    if ((DAT_0069cefc & 1 << (char)_f.local_e4) != 0) {
+                    if ((banned_driver_aids & 1 << (char)_f.local_e4) != 0) {
                         LoadStringA(app_instance, 0x1b35, (int)text_buffer, 0xff);
                         _f.local_144 = (int)text_buffer;
                         sprintf((int)_f.local_c8, _f.local_144, *(int *)(DAT_0071e6f8 + _f.local_e4 * 4));

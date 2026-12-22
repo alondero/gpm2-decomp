@@ -6,7 +6,7 @@
 #include "team.h"
 
 extern char DAT_00680396;
-extern unsigned char DAT_006b3d28;
+extern unsigned char unsaved_changes;
 extern int common_button_pictures;
 extern char text_buffer;
 extern int control_pictures;
@@ -17,21 +17,21 @@ int no_key_action(void);
 int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int show_page(unsigned int param_1);
-int FUN_00477ce0(void);
-int FUN_00477dc0(void);
+int draw_research_menu_page(void);
+int research_menu_page_action(void);
 
-void FUN_00477b50(void)
+void show_research_menu_page(void)
 {
     int pp;
     int mm;
     int jj;
     int ww;
 
-    DAT_006b3d28 = 1;
+    unsaved_changes = 1;
     teams[player_team].field_0e0++;
     DAT_00680396 = 0;
     control_pictures = common_button_pictures;
-    open_page(FUN_00477ce0, FUN_00477dc0, no_key_action);
+    open_page(draw_research_menu_page, research_menu_page_action, no_key_action);
     LoadStringA(app_instance, 0x19d2, &text_buffer, 0xff);
     pp = (int)&text_buffer;
     add_control(0, pp, 0x1e, 0x50, 5, 0x69, 5, 0, 0);

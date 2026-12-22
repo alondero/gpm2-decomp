@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x004b00d0.
 
 extern char DAT_005b0af0[];
-extern char DAT_005b4300[];
+extern char latest_news[];
 extern char DAT_005b7980[];
-extern char DAT_005b7ae0[];
+extern char race_news[];
 extern char DAT_005bb150[];
 extern char DAT_005beb90[];
 extern char mail_count[];
@@ -122,10 +122,10 @@ int FUN_004b00d0(int param_1)
     if (_lwrite(param_1, (int)DAT_006514e0, 0xb6) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_005b4300, 0x3662) == -1) {
+    if (_lwrite(param_1, (int)latest_news, 0x3662) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_005b7ae0, 0x3662) == -1) {
+    if (_lwrite(param_1, (int)race_news, 0x3662) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_005bb150, 0x3662) == -1) {

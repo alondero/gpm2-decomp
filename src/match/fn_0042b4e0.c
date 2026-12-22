@@ -10,7 +10,7 @@ extern unsigned char DAT_006b4700;
 extern unsigned short DAT_006b470e;
 extern unsigned char DAT_006b4748;
 extern unsigned short game_options;
-extern unsigned char DAT_006b4756;
+extern unsigned char stages_to_play;
 extern unsigned char DAT_006b4757;
 extern unsigned int _DAT_00716122;
 extern unsigned int _DAT_00716126;
@@ -48,7 +48,7 @@ void FUN_0042b4e0(void)
     strcpy(&DAT_006b4700, s_main3_pcx_007162d0);
     DAT_006b470e = 0;
     game_options = 0;
-    DAT_006b4756 = 0x3f;
+    stages_to_play = 0x3f;
     game_options = game_options & 0xfff7;
     game_options = game_options | 1;
     game_options = game_options & 0xfffd;

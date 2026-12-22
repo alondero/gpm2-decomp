@@ -1,8 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005274b0.
 
-extern char DAT_00527690[];
-extern char DAT_00527fb0[];
+extern char draw_car_out_panel[];
 extern char DAT_0066d270[];
 extern char DAT_0066d274[];
 extern int DAT_0066d3ac;
@@ -15,16 +14,16 @@ extern int show_panel();
 extern int resume_race_clock();
 extern int activate_window();
 extern int store_window();
-extern int FUN_005184a0();
-extern int FUN_00523390();
-extern int FUN_005270a0();
-extern int FUN_00527fb0();
+extern int show_pit_board_panel();
+extern int enable_race_menus();
+extern int show_race_windows();
+extern int car_out_panel_action();
 extern int FUN_00528030();
 extern int FUN_00528050();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int strcpy();
 
-void FUN_005274b0(void)
+void show_car_out_panel(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -40,18 +39,18 @@ void FUN_005274b0(void)
     }
     else {
         if (*(int *)(DAT_0066d274 + DAT_0066d3ac * 0xc) == 0x1c) {
-            if (FUN_005184a0(*(int *)(DAT_0066d270 + DAT_0066d3ac * 0xc)) == 0) {
+            if (show_pit_board_panel(*(int *)(DAT_0066d270 + DAT_0066d3ac * 0xc)) == 0) {
                 if (FUN_00528050() <= DAT_0066d3ac + 1) {
-                    FUN_00527fb0();
+                    car_out_panel_action();
                     return;
                     FUN_00528030();
-                    FUN_005270a0();
-                    FUN_00523390();
+                    show_race_windows();
+                    enable_race_menus();
                     resume_race_clock();
                     return;
                 }
                 else {
-                    FUN_00527fb0();
+                    car_out_panel_action();
                 }
             }
             else {
@@ -72,14 +71,14 @@ void FUN_005274b0(void)
                 strcpy((int)_f.local_c8, _f.local_d0);
                 break;
             }
-            open_panel((int)_f.local_c8, 0x140, 0x100, 0, (int)DAT_00527690, (int)DAT_00527fb0);
+            open_panel((int)_f.local_c8, 0x140, 0x100, 0, (int)draw_car_out_panel, (int)car_out_panel_action);
             add_panel_buttons(1);
             show_panel(0);
             store_window(0, main_window);
             goto LAB_00527676;
         LAB_00527671:
             ;
-            FUN_00527fb0();
+            car_out_panel_action();
         }
     LAB_00527676:
         ;

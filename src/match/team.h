@@ -86,7 +86,7 @@ struct team {
     unsigned char tyre_races_left;      /* +0x00f */
     int tyre_cost;                      /* +0x010 per race */
     unsigned char parts_supplier;       /* +0x014 */
-    unsigned char field_015;            /* +0x015 */
+    unsigned char parts_renewal;        /* +0x015 10 drops parts_supplier after the race */
     char unknown_016[2];                /* +0x016 */
     unsigned char fuel_supplier;        /* +0x018 */
     char unknown_019;                   /* +0x019 */
@@ -114,7 +114,7 @@ struct team {
     unsigned char part_facility_hired[19]; /* +0x0c2 */
     unsigned char training_result[7];   /* +0x0d5 by area: 1 car, 2 driver, 3 pit stops, 4 distance, 5 improvements */
     unsigned char training_area;        /* +0x0dc */
-    unsigned char field_0dd;            /* +0x0dd */
+    unsigned char test_laps;            /* +0x0dd laps for the next test, 3 to 100 */
     unsigned char tests_today;          /* +0x0de two at most */
     unsigned char field_0df;            /* +0x0df */
     unsigned char field_0e0;            /* +0x0e0 */
@@ -156,9 +156,9 @@ struct team {
     int field_76c;                      /* +0x76c */
     unsigned char times_cheated;        /* +0x770 "Times Cheated" */
     unsigned char absent;               /* +0x771 not at this race (docs/RACE-CAR-STATE.md) */
-    unsigned char field_772;            /* +0x772 */
+    unsigned char dismissals;           /* +0x772 contracts bought out this season; people refuse to sign above 5 */
     unsigned char quality;              /* +0x773 0 is best */
-    unsigned char field_774;            /* +0x774 */
+    unsigned char scenario;             /* +0x774 short term contract chosen before the game starts, 1 to 5; 0 is a full career */
     unsigned char morale;               /* +0x775 "Team morale" */
     unsigned char position;             /* +0x776 in the championship, 0 leads */
     unsigned char successive_wins;      /* +0x777 "Successive wins" */
@@ -200,9 +200,9 @@ struct team {
     char race_driver[3];                /* +0xaf1 */
     unsigned short offences;            /* +0xaf4 caught spying; docs/CAR-COMPONENTS.md */
     unsigned short enquiries;           /* +0xaf6 teams already investigated, bits */
-    short field_af8;                    /* +0xaf8 */
-    unsigned short field_afa;           /* +0xafa */
-    unsigned short field_afc;           /* +0xafc */
+    short newest_chassis;               /* +0xaf8 season_built of the newest design */
+    unsigned short chassis_test_laps;   /* +0xafa the newest chassis needs 300 */
+    unsigned short engine_test_laps;    /* +0xafc a new engine needs 100 */
     char setup_name[3][66];             /* +0xafe */
     char unknown_bc4[2];                /* +0xbc4 */
     struct test_run tests[12];          /* +0xbc6 */

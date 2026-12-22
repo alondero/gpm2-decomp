@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040b450.
 
-extern short DAT_00645d02;
+extern short page_context;
 extern unsigned int DAT_0067dc3c;
 extern unsigned char season_number;
 int FUN_00412a50(unsigned int param_1);
@@ -28,7 +28,7 @@ void FUN_0040b450(char param_1, unsigned char param_2)
             FUN_00412a50((int)param_1);
             break;
         case 2:
-            DAT_00645d02 = 0;
+            page_context = 0;
             FUN_004e8470((int)param_1);
             break;
         case 3:
@@ -39,15 +39,15 @@ void FUN_0040b450(char param_1, unsigned char param_2)
             FUN_0047f430((int)param_1);
             break;
         case 7:
-            DAT_00645d02 = 0;
+            page_context = 0;
             FUN_004707e0((int)param_1);
             break;
         case 9:
-            DAT_00645d02 = 0;
+            page_context = 0;
             FUN_004d71d0((int)param_1);
             break;
         case 10:
-            DAT_00645d02 = 0;
+            page_context = 0;
             FUN_004ef360((int)param_1);
             break;
         }

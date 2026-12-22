@@ -11,9 +11,9 @@ extern int panel_control;
 int close_panel(int param_1);
 int refresh_panel();
 int show_page_busy(int a1);
-int FUN_00469f20(void);
+int draw_swap_car_panel(void);
 
-void FUN_0046a030(void)
+void swap_car_panel_action(void)
 {
     unsigned int local_94 [36];
 
@@ -33,7 +33,7 @@ void FUN_0046a030(void)
         break;
     default:
         page_choice_2 = panel_control - 1;
-        FUN_00469f20();
+        draw_swap_car_panel();
         refresh_panel();
         break;
     }

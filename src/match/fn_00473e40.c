@@ -15,10 +15,10 @@ int advance_game(char param_1);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int icon_bar_action(void);
 int FUN_004707d0();
-int FUN_00474040(int param_1);
+int show_loan_amount_panel(int param_1);
 int FUN_00475610(void);
 
-void FUN_00473e40(void)
+void bank_loans_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -40,7 +40,7 @@ void FUN_00473e40(void)
         break;
     case 2:
         if (teams[player_team].loan_remaining != 0) {
-            FUN_00474040(0);
+            show_loan_amount_panel(0);
         }
         else {
             LoadStringA(app_instance, 0x17ca, &title_buffer, 0xff);
@@ -68,7 +68,7 @@ void FUN_00473e40(void)
             }
         }
         else {
-            FUN_00474040(1);
+            show_loan_amount_panel(1);
         }
         break;
     default:

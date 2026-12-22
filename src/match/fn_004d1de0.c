@@ -36,7 +36,7 @@ void FUN_004d1de0(unsigned int param_1, int param_2)
     *frame.out = (unsigned int)teams[param_2].chassis_year;
     frame.out = frame.out + 1;
     for (frame.loop[0] = 0; frame.loop[0] < 3; frame.loop[0] = frame.loop[0] + 1) {
-        *frame.out = (unsigned int)(unsigned char)((unsigned char (*)[0x90])(&chassis[param_2][0].field_88))[frame.loop[0]][0];
+        *frame.out = (unsigned int)(unsigned char)((unsigned char (*)[0x90])(&chassis[param_2][0].engine_fitted))[frame.loop[0]][0];
         frame.out = frame.out + 1;
         *frame.out = (int)*(short *)&((unsigned char (*)[0x90])(&chassis[param_2][0].season_built))[frame.loop[0]][0];
         frame.out = frame.out + 1;

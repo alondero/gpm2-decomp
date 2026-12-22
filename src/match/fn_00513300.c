@@ -5,7 +5,7 @@ extern unsigned int network_mode;
 extern unsigned int DAT_00638ba8;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern char DAT_0067db2b;
+extern char session_started;
 extern unsigned int DAT_00718758;
 extern unsigned int DAT_0071be78;
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
@@ -35,7 +35,7 @@ void FUN_00513300(int param_1, unsigned int param_2, unsigned int param_3)
     } s;
 
     s.local_44 = 2;
-    s.local_40 = (int)DAT_0067db2b;
+    s.local_40 = (int)session_started;
     s.local_3c = (unsigned int)session_type;
     s.local_38 = 0;
     s.local_34 = 0;

@@ -31,7 +31,7 @@ void FUN_00531890(int param_1, unsigned int param_2)
     }
     for (frame.loop = 0; (int)frame.loop < 0x27; frame.loop = frame.loop + 1) {
         if ((((car_is_running(frame.loop) != 0) &&
-            (cars[frame.loop].field_018 == 0)) ||
+            (cars[frame.loop].hidden == 0)) ||
             (frame.loop == 0)) || (frame.loop == 0x10)) {
             *frame.out = *(unsigned char *)(frame.loop * 0x606 + 10 + DAT_00638ba8) | (unsigned char)((frame.loop & 0xf) << 4);
             frame.out = frame.out + 1;
@@ -40,7 +40,7 @@ void FUN_00531890(int param_1, unsigned int param_2)
             *frame.out = (unsigned char)((int)cars[frame.loop].y / 2);
             frame.out = frame.out + 1;
             if ((car_is_running(frame.loop) != 0) &&
-                (cars[frame.loop].field_018 == 0)) {
+                (cars[frame.loop].hidden == 0)) {
                 *frame.out = *(unsigned char *)(frame.loop * 0x606 + 6 + DAT_00638ba8);
                 frame.out = frame.out + 1;
             }

@@ -10,7 +10,7 @@ extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern char DAT_0071a890[];
-extern char DAT_0071d330[];
+extern char component_names[];
 extern int draw_text();
 extern int driver_name();
 extern int draw_coloured_panel_text();
@@ -79,7 +79,7 @@ void FUN_004db4b0(int param_1)
             for (_f.local_d4 = 0; _f.local_d4 < 0x11 && _f.local_e0 < 3; _f.local_d4++) {
                 if ((*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((param_1 + 0) * 0xb7c) + page_choice_3 * 0x2a) + _f.local_d8 * 4) & 1 << _f.local_d4) != 0) {
                     _f.local_dc += 0x10;
-                    draw_text(*(int *)(DAT_0071d330 + _f.local_d4 * 4), _f.local_d0, _f.local_dc, 0);
+                    draw_text(*(int *)(component_names + _f.local_d4 * 4), _f.local_d0, _f.local_dc, 0);
                     _f.local_e0++;
                 }
             }

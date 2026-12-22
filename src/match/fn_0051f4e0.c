@@ -23,6 +23,6 @@ void FUN_0051f4e0(int param_1, int param_2)
         *(unsigned short *)(&DAT_0068ec6e + *(short *)(&DAT_006907c2 + param_2 * 2) * 0xe);
     cars[param_1].field_02c = 0;
     cars[param_1].pit_position = *(short *)(&DAT_006907c2 + param_2 * 2) + 1;
-    cars[param_1].field_57a =
+    cars[param_1].pit_progress =
         (short)((cars[param_1].pit_position * 0xbe) / DAT_0068ec62);
 }

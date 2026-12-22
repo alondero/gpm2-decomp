@@ -23,7 +23,7 @@ extern char DAT_00717480[];
 extern int active_control;
 struct block_16 { char bytes[16]; };
 extern int close_panel();
-extern int FUN_0043b8a0();
+extern int show_career_options_page();
 extern int FUN_00446c30();
 extern int FUN_0044c8e0();
 extern int show_message();
@@ -44,7 +44,7 @@ extern int strcpy();
 extern int strlen();
 extern int strstr();
 
-void FUN_0044bad0(void)
+void link_play_panel_action(void)
 {
     int local_e4_h;
     int local_e0_h;
@@ -68,7 +68,7 @@ void FUN_0044bad0(void)
             local_d4_h = 0;
         }
         panel_control = local_d4_h + 5;
-        FUN_0044bad0();
+        link_play_panel_action();
         page_choice_1 = local_d4_h;
     }
     else {
@@ -104,7 +104,7 @@ void FUN_0044bad0(void)
         switch (panel_control) {
         case 0:
             close_panel(4);
-            FUN_0043b8a0();
+            show_career_options_page();
             return;
         case 1:
             local_d4_h = 0;
@@ -132,7 +132,7 @@ void FUN_0044bad0(void)
                 FUN_0050ab30();
                 FUN_00538730();
                 close_panel(4);
-                FUN_0043b8a0();
+                show_career_options_page();
             }
             if (local_d4_h == 0) {
                 LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
@@ -160,7 +160,7 @@ void FUN_0044bad0(void)
             }
             else {
                 close_panel(4);
-                FUN_0043b8a0();
+                show_career_options_page();
             }
             if (local_d4_h == 0) {
                 LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);

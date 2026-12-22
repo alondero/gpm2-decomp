@@ -15,13 +15,13 @@ extern char ui_mode;
 extern char DAT_00715080;
 extern int panel_control;
 extern int active_control;
-extern int FUN_0043cf50();
+extern int show_customise_game_panel();
 extern int FUN_004428f0();
 extern int FUN_00443bd0();
 extern int show_area();
 extern int restore_area();
 
-void FUN_00443cb0(void)
+void race_calendar_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -45,7 +45,7 @@ void FUN_00443cb0(void)
     case 1:
         current_track = tracks[*(short *)season_tracks];
         DAT_00715080 = 0xff;
-        FUN_0043cf50();
+        show_customise_game_panel();
         return;
     default:
         if (ui_mode == 0xa) {

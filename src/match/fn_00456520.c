@@ -11,7 +11,7 @@
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern char DAT_0069ced4;
+extern char newest_legal_part;
 extern char DAT_0069f16c;
 extern char DAT_006b2250;
 extern char DAT_006b2254;
@@ -66,7 +66,7 @@ void FUN_00456520(int param_1, int param_2)
             else {
                 strcpy(f.local_60, (char *)prefixed_money_text(&DAT_00717818, f.table_value));
             }
-            if (*(char *)((int)&DAT_0069ced4 + page_choice_3) < param_1) {
+            if (*(char *)((int)&newest_legal_part + page_choice_3) < param_1) {
                 f.local_30 = 100;
             }
             else {

@@ -15,7 +15,7 @@ extern int app_instance;
 extern int panel_control;
 int close_panel(unsigned char param_1);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_00462e80(void);
+int show_acquire_part_panel(void);
 int FUN_004641b0(int param_1, int param_2);
 unsigned int FUN_00464a80(int param_1, int param_2, int param_3);
 int FUN_00464bd0(int param_1, int param_2, int param_3, unsigned char param_4);
@@ -45,6 +45,6 @@ void FUN_00464920(void)
     }
     else if (panel_control == 0) {
         close_panel(4);
-        FUN_00462e80();
+        show_acquire_part_panel();
     }
 }

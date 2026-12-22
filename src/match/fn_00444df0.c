@@ -28,7 +28,7 @@ int show_main_page(void);
 int FUN_00445380(int param_1);
 int show_page(unsigned int param_1);
 int activate_window(int param_1);
-int FUN_004f51e0(int param_1);
+int close_window(int param_1);
 int _itoa();
 int strcat();
 int strcpy();
@@ -73,7 +73,7 @@ void FUN_00444df0(void)
         }
         strcpy(&DAT_006b4700, &DAT_0069c910);
     case 7:
-        FUN_004f51e0(1);
+        close_window(1);
         show_main_page();
         break;
     default:

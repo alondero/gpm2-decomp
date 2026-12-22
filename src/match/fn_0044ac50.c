@@ -7,7 +7,7 @@ extern char DAT_00692f78[];
 extern char DAT_00692f9c[];
 extern int glyph_index;
 extern int DAT_006f7378;
-extern int FUN_004097f0();
+extern int draw_shadowed_picture();
 extern int show_area();
 
 void FUN_0044ac50(int param_1, int param_2)
@@ -34,10 +34,10 @@ void FUN_0044ac50(int param_1, int param_2)
         glyph_index++;
     }
     if (_f.local_4 >= 0) {
-        FUN_004097f0(glyph_index, _f.local_8, _f.local_c, 0x3c, 0x2c, DAT_00692f6c);
+        draw_shadowed_picture(glyph_index, _f.local_8, _f.local_c, 0x3c, 0x2c, DAT_00692f6c);
     }
     else {
-        FUN_004097f0(glyph_index, _f.local_8, _f.local_c, 0x3c, 0x2c, DAT_006f7378);
+        draw_shadowed_picture(glyph_index, _f.local_8, _f.local_c, 0x3c, 0x2c, DAT_006f7378);
     }
     if ((param_2 & 2) != 0) {
         show_area(_f.local_8, _f.local_c, 0x3c, 0x2c);

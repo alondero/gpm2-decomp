@@ -3,7 +3,7 @@
 
 int draw_page_background();
 
-void FUN_004ed030()
+void draw_calendar_roll_page()
 {
     draw_page_background(0x4f);
 }

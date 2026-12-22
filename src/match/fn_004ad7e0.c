@@ -11,7 +11,7 @@ extern int FUN_004ae600();
 extern int FUN_004afd40();
 extern int FUN_004b00d0();
 extern int FUN_004b07a0();
-extern int FUN_004b07f0();
+extern int write_race_state();
 extern int FUN_004b2080();
 __declspec(dllimport) int __stdcall _lclose(int);
 __declspec(dllimport) int __stdcall _lcreat(int, int);
@@ -20,7 +20,7 @@ extern int strcpy();
 extern int strlen();
 struct block_63 { char bytes[63]; };
 
-int FUN_004ad7e0(int param_1, int param_2, int param_3)
+int write_save_file(int param_1, int param_2, int param_3)
 {
 #pragma pack(push, 1)
     struct {
@@ -62,7 +62,7 @@ int FUN_004ad7e0(int param_1, int param_2, int param_3)
                 else {
                     if (param_2 == 0x80 || session_type != 0) {
                         _f.local_48 = 0;
-                        if (FUN_004afd40(_f.local_44) != 0 && FUN_004b00d0(_f.local_44) != 0 && FUN_004b07f0(_f.local_44) != 0) {
+                        if (FUN_004afd40(_f.local_44) != 0 && FUN_004b00d0(_f.local_44) != 0 && write_race_state(_f.local_44) != 0) {
                             if (param_3 != 0) {
                                 strcpy("none", param_1);
                             }

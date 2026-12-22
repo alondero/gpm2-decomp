@@ -7,11 +7,11 @@ extern unsigned int page_choice_2;
 extern unsigned char panel_text;
 extern unsigned int scratch_buffer;
 extern unsigned int panel_control;
-int FUN_0043e580(void);
+int show_customise_driver_panel(void);
 int FUN_0046f700(int param_1, int param_2);
 int atol();
 
-void FUN_0043fad0(void)
+void driver_salary_panel_action(void)
 {
     struct {
         int local_c;
@@ -28,9 +28,9 @@ void FUN_0043fad0(void)
             switch (s.local_c) {
             case 0:
                 drivers[page_choice_2].salary = s.lVar1;
-                drivers[page_choice_2].field_2c =
+                drivers[page_choice_2].asking_price =
                     drivers[page_choice_2].salary;
-                *(unsigned int *)(scratch_buffer + 0x2c) = drivers[page_choice_2].field_2c;
+                *(unsigned int *)(scratch_buffer + 0x2c) = drivers[page_choice_2].asking_price;
                 *(unsigned int *)(scratch_buffer + 4) = drivers[page_choice_2].salary;
                 break;
             case 1:
@@ -45,6 +45,6 @@ void FUN_0043fad0(void)
         }
     }
     if ((panel_control == 0) || (panel_control == 1)) {
-        FUN_0043e580();
+        show_customise_driver_panel();
     }
 }

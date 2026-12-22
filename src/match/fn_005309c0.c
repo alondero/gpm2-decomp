@@ -7,22 +7,17 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "result.h"
 #include "team.h"
 
-extern unsigned char DAT_00645dda;
+extern unsigned char roll_length;
 extern unsigned char team_names;
-extern unsigned short DAT_006b1ca0;
-extern unsigned short DAT_006b1ca2;
-extern unsigned char DAT_006b1ca4;
-extern unsigned char DAT_006b1ca8;
-extern unsigned char DAT_006b1caa;
-extern unsigned short DAT_006b1cac;
 extern unsigned short DAT_006b1cb2;
-extern unsigned short DAT_006b1fac;
+extern unsigned short qualifying_count;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned int DAT_006f7350;
+extern unsigned int icon_bar_pictures;
 extern unsigned char DAT_0071c7a8;
 extern char s___2d__0071c7ac[];
 extern char s___2d___2d___3d_0071c7c0[];
@@ -31,8 +26,8 @@ int draw_text();
 unsigned char * driver_name(int param_1);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_004a9d50(void);
-int FUN_00507e90(void);
+int draw_qualifying_times_page(void);
+int close_notice(void);
 int set_cursor(int param_1);
 int sprintf();
 int strcpy();
@@ -57,8 +52,8 @@ void FUN_005309c0(unsigned char *param_1)
 
     fr.cursor = param_1;
     fr.base = fr.cursor;
-    FUN_00507e90();
-    FUN_004a9d50();
+    close_notice();
+    draw_qualifying_times_page();
     if (fr.cursor[2] != 0) {
         LoadStringA(app_instance, 0x2670, &text_buffer, 0xff);
         fr.slot0 = &text_buffer;
@@ -67,12 +62,12 @@ void FUN_005309c0(unsigned char *param_1)
         draw_text(fr.text, 8, 0x178, 0);
     }
     text_colour = 0xdc;
-    draw_picture(fr.cursor[1] + 0x4e, 0x140, 0x176, 0x14, 0x14, DAT_006f7350);
+    draw_picture(fr.cursor[1] + 0x4e, 0x140, 0x176, 0x14, 0x14, icon_bar_pictures);
     LoadStringA(app_instance, fr.cursor[1] + 0x267b, &text_buffer, 0xff);
     fr.slot1 = &text_buffer;
     draw_text(fr.slot1, 0x159, 0x178, 0);
     fr.count = (unsigned int)*fr.cursor;
-    DAT_006b1fac = (unsigned short)fr.count;
+    qualifying_count = (unsigned short)fr.count;
     for (fr.row = 0; fr.row < ((int)(unsigned int)fr.count + 0); fr.row = fr.row + 1) {
         fr.cursor = fr.cursor + 8;
         if (fr.row >= 0xd) {
@@ -117,12 +112,12 @@ void FUN_005309c0(unsigned char *param_1)
             sprintf(fr.text, s___2d___2d___3d_0071c7c0, (unsigned int)fr.cursor[4], (unsigned int)fr.cursor[5],
                 (int)*(short *)(fr.cursor + 6));
         }
-        (&DAT_006b1ca2)[fr.row * 0xd] = (unsigned short)fr.cursor[0];
-        *(unsigned short *)(&DAT_006b1ca4 + fr.row * 0x1a) = (unsigned short)fr.cursor[1];
-        *(unsigned short *)(&DAT_006b1ca8 + fr.row * 0x1a) = (unsigned short)fr.cursor[4];
-        *(unsigned short *)(&DAT_006b1caa + fr.row * 0x1a) = (unsigned short)fr.cursor[5];
-        (&DAT_006b1cac)[fr.row * 0xd] = *(unsigned short *)(fr.cursor + 6);
-        (&DAT_006b1ca0)[fr.row * 0xd] = (unsigned short)fr.cursor[2];
+        qualifying_times[fr.row].driver = (unsigned short)fr.cursor[0];
+        qualifying_times[fr.row].team = (unsigned short)fr.cursor[1];
+        qualifying_times[fr.row].minutes = (unsigned short)fr.cursor[4];
+        qualifying_times[fr.row].seconds = (unsigned short)fr.cursor[5];
+        qualifying_times[fr.row].fraction = *(unsigned short *)(fr.cursor + 6);
+        qualifying_times[fr.row].car = (unsigned short)fr.cursor[2];
         draw_text(fr.text, fr.x + 0xe0, fr.y, 0);
     }
     show_area(0, 0, 0x280, 0x1cc);
@@ -135,8 +130,8 @@ void FUN_005309c0(unsigned char *param_1)
             sprintf(fr.text, fr.slot2, driver_name((unsigned int)fr.cursor[0]), (unsigned int)fr.cursor[4], (unsigned int)fr.cursor[5],
                 (int)*(short *)(fr.cursor + 6));
         }
-        *(unsigned char *)&DAT_006b1fac = (unsigned char)fr.count;
-        DAT_00645dda = (unsigned char)DAT_006b1fac;
+        *(unsigned char *)&qualifying_count = (unsigned char)fr.count;
+        roll_length = (unsigned char)qualifying_count;
         set_cursor(0x7f00);
     }
 }

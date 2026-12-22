@@ -7,14 +7,14 @@
 
 extern int unused_0;
 extern int unused_1;
-extern char DAT_0052c400[];
+extern char draw_two_cars_page[];
 extern short focus_car;
 extern char DAT_00662c80[];
 extern short DAT_0066d24e;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char DAT_0067d9d0[];
-extern short DAT_0067d9d6;
+extern short two_cars_view_on;
 extern short DAT_0067d9d8;
 extern char DAT_0067d9da[];
 extern char DAT_00680420[];
@@ -49,14 +49,14 @@ extern int show_area();
 extern int find_control();
 extern int draw_bar();
 extern int restore_area();
-extern int FUN_004a0a20();
+extern int car_in_place();
 extern int car_is_running();
 extern int last_name();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-void FUN_0052c5d0(int param_1, int param_2)
+void draw_two_cars_panel(int param_1, int param_2)
 {
 #pragma pack(push, 1)
     struct {
@@ -110,10 +110,10 @@ void FUN_0052c5d0(int param_1, int param_2)
     _f.local_c = 0xa2;
     _f.local_8 = 0xd8;
     _f.local_a4 = 1;
-    if (DAT_0067d9d6 == 0) {
+    if (two_cars_view_on == 0) {
     }
     else {
-        if (ui_mode != 0xb || page_draw != (int)DAT_0052c400) {
+        if (ui_mode != 0xb || page_draw != (int)draw_two_cars_page) {
         }
         else {
             for (_f.local_98 = 0; _f.local_98 < 2; _f.local_98++) {
@@ -134,8 +134,8 @@ void FUN_0052c5d0(int param_1, int param_2)
                         _f.local_74 = *(int *)(DAT_00692f80 + (_f.local_78 << 6)) - *(int *)(DAT_00692f78 + (_f.local_78 << 6));
                         if (_f.local_a4 != 0) {
                             draw_picture(0, cars[_f.local_a0].field_06e + _f.local_7c, _f.local_80, 5, 0x15, (int)DAT_00680420);
-                            draw_picture(0, cars[_f.local_a0].field_070 + _f.local_7c + 0x3c, _f.local_80, 5, 0x15, (int)DAT_00680420);
-                            draw_picture(0, cars[_f.local_a0].field_072 + _f.local_7c + 0x78, _f.local_80, 5, 0x15, (int)DAT_00680420);
+                            draw_picture(0, cars[_f.local_a0].fuel_mix + _f.local_7c + 0x3c, _f.local_80, 5, 0x15, (int)DAT_00680420);
+                            draw_picture(0, cars[_f.local_a0].tyre_use + _f.local_7c + 0x78, _f.local_80, 5, 0x15, (int)DAT_00680420);
                         }
                         if (param_2 != 0) {
                             show_area(_f.local_7c - 2, _f.local_80, 0xb4, 0x19);
@@ -251,7 +251,7 @@ void FUN_0052c5d0(int param_1, int param_2)
                 restore_area(0xb, 0x20, 0xe6, 0x190);
                 _f.local_78 = DAT_0067d9d8;
                 _f.local_80 = 0x1d;
-                _f.local_90 = FUN_004a0a20(0);
+                _f.local_90 = car_in_place(0);
                 if (cars[_f.local_90].lap != 0) {
                     *(struct block_12 *)_f.local_70 = *(struct block_12 *)(DAT_00662c80 + _f.local_90 * 0x438 + (cars[_f.local_90].lap - 1) * 0xc);
                 }
@@ -263,7 +263,7 @@ void FUN_0052c5d0(int param_1, int param_2)
                 }
                 _f.local_9c = 0;
                 for (; _f.local_9c < 0x1a; _f.local_9c++, _f.local_78++, _f.local_80 += 0xf) {
-                    _f.local_64 = FUN_004a0a20(_f.local_78);
+                    _f.local_64 = car_in_place(_f.local_78);
                     if (cars[_f.local_64].position != _f.local_78 || !((_f.local_b0 = cars[_f.local_64].status == session_type || cars[_f.local_64].status == session_type + 0x14 ? 1 : 0) != 0)) {
                         break;
                     }

@@ -6,7 +6,7 @@
 extern int page_choice_1;
 extern int page_choice_2;
 extern short player_team;
-int FUN_0040d630(int param_1);
+int draw_team_bar(int param_1);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_control(int param_1, unsigned int param_2);
 int FUN_00454da0(unsigned int param_1);
@@ -42,7 +42,7 @@ void FUN_00454760(int param_1, int param_2)
         show_area(f.x1 - 0xb, f.y1, f.width + 0x12, f.height + 0x1a);
     }
     FUN_0045a1d0(page_choice_1, page_choice_2, 0x191, 0x19b, param_2);
-    FUN_0040d630(param_2);
+    draw_team_bar(param_2);
     FUN_004555a0(0x56, 0x3a, param_2);
     if (param_2 != 0) {
         show_area(0xd2, 0x1ae, 0xdc, 0x20);

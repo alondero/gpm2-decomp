@@ -7,7 +7,7 @@ extern int control_count;
 int draw_control(int param_1, unsigned int param_2);
 int disable_control(int param_1);
 
-void FUN_0044fe20(int param_1, int param_2)
+void dim_control(int param_1, int param_2)
 {
     if ((param_1 >= 0) && (param_1 < control_count)) {
         disable_control(param_1);

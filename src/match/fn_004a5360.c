@@ -62,17 +62,17 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int FUN_0044e980(int param_1, int param_2, int param_3, int param_4, int param_5);
 int show_page(int a1);
 int disable_control(int param_1);
-int FUN_00480000(int param_1);
+int start_session(int param_1);
 int FUN_004a51a0(void);
-int FUN_004a6590(void);
-int FUN_004a68a0(void);
+int draw_transport_page(void);
+int transport_page_action(void);
 int FUN_004a7600(int param_1);
 int FUN_004a7780();
 int FUN_004a8310(void);
 int set_cursor(int param_1);
 int FUN_00530970();
 
-void FUN_004a5360(void)
+void show_transport_page(void)
 {
     int dd;
     int gg;
@@ -114,7 +114,7 @@ void FUN_004a5360(void)
     }
     if ((network_mode != 0) && (network_player != 0)) {
         set_cursor(0x7f02);
-        FUN_00480000(8);
+        start_session(8);
         control_pictures = common_button_pictures;
         set_cursor(0x7f00);
     }
@@ -210,13 +210,13 @@ void FUN_004a5360(void)
     }
     if (page_choice_1 == -1) {
         FUN_004a8310();
-        FUN_00480000(4);
+        start_session(4);
     }
     else {
         DAT_0066d264 = 0;
         race_flags = race_flags & 0xffef;
         DAT_0064604e = 0;
-        open_page((void *)FUN_004a6590, (void *)FUN_004a68a0, (void *)no_key_action);
+        open_page((void *)draw_transport_page, (void *)transport_page_action, (void *)no_key_action);
         for (qq = 0; qq < 7; qq = qq + 1) {
             jj = 0x78;
             if (qq >= 4) {

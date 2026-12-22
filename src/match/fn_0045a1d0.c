@@ -7,8 +7,8 @@
 #undef sprintf
 #include "chassis.h"
 
-extern short DAT_00645d02;
-extern short DAT_0069cefa;
+extern short page_context;
+extern short minimum_weight;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
@@ -37,7 +37,7 @@ void FUN_0045a1d0(unsigned int param_1, int param_2, int param_3, int param_4, i
     jj = &text_buffer;
     draw_text(jj, param_3 + 5, param_4 + 0x19, 0);
     text_colour = 0xb;
-    if (DAT_00645d02 == 6) {
+    if (page_context == 6) {
         sprintf(pp, s________00717960);
     }
     else {
@@ -50,7 +50,7 @@ void FUN_0045a1d0(unsigned int param_1, int param_2, int param_3, int param_4, i
     text_colour = 0xb;
     LoadStringA(app_instance, 0x385, &text_buffer, 0xff);
     tt = &text_buffer;
-    sprintf(pp, tt, (int)DAT_0069cefa);
+    sprintf(pp, tt, (int)minimum_weight);
     draw_text(pp, param_3 + 100, param_4 + 0x19, 0);
     if (param_5 != 0) {
         show_area(param_3 - 1, param_4 - 1, 0x90, 0x2e);

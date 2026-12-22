@@ -7,7 +7,7 @@
 typedef DWORD MCIERROR;
 #undef strcmp
 
-extern int DAT_005caf60;
+extern int current_music;
 extern int DAT_0061b23c;
 extern int DAT_0061b250;
 extern int DAT_0061b258;
@@ -36,28 +36,28 @@ void FUN_004b3a50(void)
         }
         else if (DAT_0061b258 == 1) {
             if (strcmp(&DAT_007191f8, &DAT_007194a0) != 0) {
-                if ((DAT_005caf60 == 0x24) || (DAT_005caf60 == 0x25)) {
+                if ((current_music == 0x24) || (current_music == 0x25)) {
                     play_music(0x23, 0);
                 }
-                else if ((DAT_005caf60 >= 0x12) && (DAT_005caf60 <= 0x21)) {
+                else if ((current_music >= 0x12) && (current_music <= 0x21)) {
                     play_music(0x22, 0);
                 }
-                else if (DAT_005caf60 == 0x26) {
+                else if (current_music == 0x26) {
                     FUN_004810e0();
                 }
-                else if (DAT_005caf60 == 1) {
+                else if (current_music == 1) {
                     FUN_004b38b0();
                 }
                 else {
                     local_4 = (char *)&DAT_007191f8 + 0xb;
-                    play_music(DAT_005caf60 + 1, 9);
+                    play_music(current_music + 1, 9);
                 }
             }
         }
         else {
             FUN_004b38b0();
         }
-        if (DAT_0061b25c == DAT_005caf60) {
+        if (DAT_0061b25c == current_music) {
             FUN_004b3770(0, main_window, &DAT_007191f8);
         }
     }

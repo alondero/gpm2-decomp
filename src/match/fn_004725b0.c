@@ -23,7 +23,7 @@ int FUN_00472930(void);
 int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int sprintf();
 
-void FUN_004725b0(void)
+void draw_insurance_page(void)
 {
     struct {
         char *row_format;

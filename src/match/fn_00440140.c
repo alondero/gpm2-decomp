@@ -8,7 +8,7 @@ extern unsigned char DAT_0069c950;
 extern unsigned int page_choice_2;
 extern unsigned char DAT_006adb2b;
 extern unsigned char ui_mode;
-int FUN_0043e580(void);
+int show_customise_driver_panel(void);
 int FUN_00448940(int param_1, int param_2);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int memcpy();
@@ -28,5 +28,5 @@ void FUN_00440140(char param_1, unsigned char param_2)
         show_area(panel_controls[0].left, panel_controls[0].top, 0xa0, 0x20);
         ui_mode = 0xb;
     }
-    FUN_0043e580();
+    show_customise_driver_panel();
 }

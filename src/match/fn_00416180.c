@@ -16,11 +16,11 @@ extern unsigned int app_instance;
 extern unsigned int panel_control_count;
 int draw_panel_text();
 unsigned char * driver_name(int param_1);
-unsigned int FUN_0042af30(unsigned int param_1);
+unsigned int driver_has_next_contract(unsigned int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_00416180(void)
+void draw_pick_driver_to_hire_panel(void)
 {
     struct frame {
         char *string5;
@@ -76,7 +76,7 @@ outer_test:
             }
             f.index = find_driver(f.team, f.inner) - 1;
             if (0 <= f.index) {
-                if (FUN_0042af30(f.index) != 0) {
+                if (driver_has_next_contract(f.index) != 0) {
                     text_colour = -0x20;
                 }
             }

@@ -5,19 +5,19 @@ int close_panel();
 int push_window();
 int pop_window();
 int FUN_005185a0();
-int FUN_00523390();
-int FUN_005270a0();
-int FUN_00527fb0();
+int enable_race_menus();
+int show_race_windows();
+int car_out_panel_action();
 int FUN_00533b50();
 
-void FUN_00518af0()
+void pit_board_panel_action()
 {
     push_window(0);
     close_panel(0);
     pop_window();
-    FUN_005270a0();
-    FUN_00523390();
+    show_race_windows();
+    enable_race_menus();
     FUN_00533b50();
     FUN_005185a0();
-    FUN_00527fb0();
+    car_out_panel_action();
 }

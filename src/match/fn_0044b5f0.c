@@ -10,7 +10,7 @@ int draw_page_background(char param_1);
 int draw_panel_title(int param_1);
 int FUN_00446c30(int param_1, int param_2, int param_3, int param_4, unsigned int param_5, int param_6, int param_7);
 
-void FUN_0044b5f0(void)
+void draw_link_play_panel(void)
 {
     int local_8;
 

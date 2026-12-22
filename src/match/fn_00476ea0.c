@@ -13,7 +13,7 @@ int draw_page_background(char param_1);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 int FUN_00477030(void);
 
-void FUN_00476ea0(void)
+void draw_acquire_technology_page(void)
 {
     int iVar1;
     int ii;

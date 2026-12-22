@@ -3,8 +3,8 @@
 
 #include "driver.h"
 
-extern char DAT_0043fe10[];
-extern char DAT_0043ffc0[];
+extern char draw_driver_nationality_panel[];
+extern char driver_nationality_panel_action[];
 extern int page_choice_2;
 extern int DAT_0069c9a0;
 extern int DAT_0069cba8;
@@ -20,11 +20,11 @@ extern int open_panel();
 extern int add_panel_hotspot();
 extern int show_panel();
 extern int driver_name();
-extern int FUN_00449fb0();
+extern int add_customise_buttons();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_0043fca0(void)
+void show_driver_nationality_panel(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -43,11 +43,11 @@ void FUN_0043fca0(void)
     sprintf((int)_f.local_64, _f.local_74, driver_name(page_choice_2));
     DAT_0069cba8 = drivers[page_choice_2].country;
     DAT_0069c9a0 = DAT_0069cba8;
-    open_panel((int)_f.local_64, 0x1a8, 0x180, 8, (int)DAT_0043fe10, (int)DAT_0043ffc0);
+    open_panel((int)_f.local_64, 0x1a8, 0x180, 8, (int)draw_driver_nationality_panel, (int)driver_nationality_panel_action);
     panel_flags |= 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
-    FUN_00449fb0(2);
+    add_customise_buttons(2);
     for (_f.local_70 = 0; _f.local_70 < 0x18; _f.local_70++) {
         _f.local_68 = _f.local_70 % 4 * 0x66 + 0xf;
         _f.local_6c = _f.local_70 / 4 * 0x39 + 0x23;

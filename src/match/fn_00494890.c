@@ -26,17 +26,17 @@ int FUN_00494890(int param_1)
     if (session_type == 5) {
         if ((cars[param_1].lap < 1) &&
             (5 < cars[param_1].position)) {
-            if (4000 < cars[param_1].field_530) {
-                cars[param_1].field_530 = 4000;
-                return (int)cars[param_1].field_530;
+            if (4000 < cars[param_1].speed) {
+                cars[param_1].speed = 4000;
+                return (int)cars[param_1].speed;
             }
         }
         else if ((cars[param_1].lap == 1) &&
             ((int)cars[param_1].track_position <
             cars[param_1].position * 0x32 + 700)) {
-            cars[param_1].field_530 =
+            cars[param_1].speed =
                 10000 - cars[param_1].position * 100;
-            return (int)cars[param_1].field_530;
+            return (int)cars[param_1].speed;
         }
     }
     else if (session_type == 4) {
@@ -91,11 +91,11 @@ int FUN_00494890(int param_1)
             }
         }
     LAB_00494e88:
-        cars[param_1].field_530 = mm;
-        return (int)cars[param_1].field_530;
+        cars[param_1].speed = mm;
+        return (int)cars[param_1].speed;
     }
-    mm = (int)cars[param_1].field_530;
-    if ((cars[param_1].field_534 == 0) &&
+    mm = (int)cars[param_1].speed;
+    if ((cars[param_1].gear == 0) &&
         ((jj[10] & 2) != 0)) {
         mm += (int)((unsigned int)teams[ww].line_progress[1] * 100 + 500);
     }
@@ -137,7 +137,7 @@ int FUN_00494890(int param_1)
         (1 < cars[param_1].lap)) {
         mm -= 500;
     }
-    if (cars[param_1].field_016 == 4) {
+    if (cars[param_1].orders == 4) {
         mm += 500;
         if ((((rand() * 1000) / 0x7fff) == 0) && (cars[param_1].pit_wish < 2)) {
             cars[param_1].pit_wish = 2;

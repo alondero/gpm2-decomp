@@ -9,10 +9,10 @@ extern char DAT_0066d3b2;
 extern int active_control;
 extern char DAT_00718788;
 char FUN_00403630(int param_1, int param_2, int param_3, int param_4);
-int FUN_004805b0(void);
+int show_race_page(void);
 void show_page(int param_1);
-int FUN_00484ef0(void);
-int FUN_00485690(unsigned int param_1);
+int draw_pick_car_on_track_page(void);
+int show_car_details_panel(unsigned int param_1);
 unsigned int FUN_00485fc0(int param_1);
 int resume_race_clock(void);
 int restore_window(int param_1);
@@ -34,7 +34,7 @@ void FUN_00485500(void)
                     cars[frame.index].y - 1,
                     cars[frame.index].x + 0x11,
                     cars[frame.index].y + 0xc) != 0) {
-                    FUN_00485690(frame.index);
+                    show_car_details_panel(frame.index);
                     break;
                 }
             }
@@ -44,7 +44,7 @@ void FUN_00485500(void)
         if ((int)(char)DAT_00718788 >= 2) {
             DAT_00718788 = 0;
         }
-        FUN_00484ef0();
+        draw_pick_car_on_track_page();
         show_page(0);
         break;
     default:
@@ -54,7 +54,7 @@ void FUN_00485500(void)
             frame.packetzero = 0;
             send_packet(0x1d, 0, 0xfe, 0, &frame.packettype, 8);
         }
-        FUN_004805b0();
+        show_race_page();
         restore_window(0);
         resume_race_clock();
         break;

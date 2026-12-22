@@ -13,7 +13,7 @@ extern int DAT_0056c6c8;
 extern int DAT_0056c6cc;
 extern int DAT_0057b294;
 extern char DAT_0057b2a0[];
-extern int DAT_0057b2c0;
+extern int link_window;
 extern int DAT_0057b2ca;
 extern int network_player;
 extern int network_players;
@@ -26,7 +26,7 @@ struct block_18 { char bytes[18]; };
 struct block_132 { char bytes[132]; };
 extern int FUN_005072d0();
 extern int FUN_005080d0();
-extern int FUN_00509b10();
+extern int no_action();
 extern int FUN_00538510();
 __declspec(dllimport) int __stdcall GlobalUnlock(int);
 extern int memcpy();
@@ -71,7 +71,7 @@ int send_packet(int param_1, int param_2, int param_3, int param_4, int param_5)
     } _f;
 #pragma pack(pop)
 
-    _f.local_24 = DAT_0057b2c0;
+    _f.local_24 = link_window;
     if (DAT_0071b944 == 0 && network_mode == 1) {
         return 0;
     }
@@ -213,7 +213,7 @@ LAB_00506c8e:
     for (_f.local_8 = _f.local_14; _f.local_4 >= _f.local_8; _f.local_8++) {
         if (((&network_player)[0] + 0) == _f.local_8) {
             if (param_3 != 0xfe) {
-                FUN_00509b10("Self-Process msg:");
+                no_action("Self-Process msg:");
                 FUN_005072d0((int)&_f.local_40, _f.local_18);
             }
         }
@@ -221,12 +221,12 @@ LAB_00506c8e:
             *(struct block_18 *)DAT_0057b2a0 = *(struct block_18 *)&_f.local_40;
             DAT_0054e8c8 = _f.local_18;
             sprintf((int)DAT_0054e9b0, "chunk size=%d  type=%d", _f.local_3a, _f.local_3e);
-            FUN_00509b10((int)DAT_0054e9b0);
+            no_action((int)DAT_0054e9b0);
             *(char *)DAT_0054e9b0 = 0;
             memcpy((int)(DAT_0054e9b0 + 1), (int)&_f.local_40, 0x12);
             memcpy((int)(DAT_0054e9b0 + 0x13), DAT_0054e8c8, _f.local_3a);
             if (_f.local_3e == 0x17) {
-                FUN_00509b10("Send SM_MSG_LOAD_NET_FILE");
+                no_action("Send SM_MSG_LOAD_NET_FILE");
             }
             _f.local_58 = FUN_00538510(*(int *)(DAT_00589f1c + network_player * 0x22), *(int *)(DAT_00589f1c + _f.local_8 * 0x22), 1, (int)DAT_0054e9b0, _f.local_3a + 0x13);
             goto LAB_005071e3;
@@ -247,7 +247,7 @@ LAB_00506c8e:
                 (*(int (*)())DAT_0057b2f6)((int)&_f.local_6c, 0);
             }
             else {
-                FUN_00509b10("Failed to DPlaySend");
+                no_action("Failed to DPlaySend");
             }
         }
     }

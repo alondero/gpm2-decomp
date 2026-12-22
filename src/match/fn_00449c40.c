@@ -12,14 +12,14 @@ extern char DAT_006e5728[];
 extern int panel_control;
 extern short game_difficulty;
 extern int close_panel();
-extern int FUN_0043b8a0();
-extern int FUN_0043be40();
-extern int FUN_00446130();
-extern int FUN_00446900();
+extern int show_career_options_page();
+extern int show_team_selection_panel();
+extern int show_quick_start_page();
+extern int show_scenarios_panel();
 extern int FUN_00446ac0();
-extern int FUN_0044b210();
+extern int show_link_play_panel();
 
-void FUN_00449c40(void)
+void difficulty_panel_action(void)
 {
     int local_4;
 
@@ -30,23 +30,23 @@ void FUN_00449c40(void)
         switch (DAT_006973e0) {
         case 0:
             DAT_00697439 = 0;
-            FUN_00446130();
+            show_quick_start_page();
             break;
         case 1:
-            FUN_0043be40();
+            show_team_selection_panel();
             break;
         case 2:
-            FUN_00446900();
+            show_scenarios_panel();
             break;
         case 3:
             DAT_0069c94c = *(int *)page_choice_1;
-            FUN_0044b210();
+            show_link_play_panel();
             break;
         }
         return;
     case 1:
         close_panel(4);
-        FUN_0043b8a0();
+        show_career_options_page();
         return;
     case 7:
         panel_control = *(int *)page_choice_1 + 2;
@@ -54,7 +54,7 @@ void FUN_00449c40(void)
         if (panel_control > 6) {
             panel_control = 2;
         }
-        FUN_00449c40();
+        difficulty_panel_action();
         return;
     default:
         local_4 = *(int *)page_choice_1;

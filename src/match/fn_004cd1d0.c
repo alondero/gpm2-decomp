@@ -25,7 +25,7 @@ void FUN_004cd1d0(int param_1, int param_2, int param_3)
         designers[param_3].contract_left = iVar1[6];
         designers[param_3].contract_length = (unsigned int)designers[param_3].contract_left;
         designers[param_3].team = (unsigned char)param_1;
-        designers[param_3].field_3a = 0;
+        designers[param_3].seasons_without_team = 0;
         strcpy(&designer_names + (char)designers[param_3].id * 0x14, iVar1 + 0x12);
         break;
     case 5:
@@ -36,7 +36,7 @@ void FUN_004cd1d0(int param_1, int param_2, int param_3)
         engineers[param_3].contract_left = iVar1[6];
         engineers[param_3].contract_length = (unsigned int)engineers[param_3].contract_left;
         engineers[param_3].team = (unsigned char)param_1;
-        engineers[param_3].field_3a = 0;
+        engineers[param_3].seasons_without_team = 0;
         strcpy(&engineer_names + (char)engineers[param_3].id * 0x14, iVar1 + 0x12);
         break;
     case 6:
@@ -47,7 +47,7 @@ void FUN_004cd1d0(int param_1, int param_2, int param_3)
         mechanics[param_3].contract_left = iVar1[6];
         mechanics[param_3].contract_length = (unsigned int)mechanics[param_3].contract_left;
         mechanics[param_3].team = (unsigned char)param_1;
-        mechanics[param_3].field_3a = 0;
+        mechanics[param_3].seasons_without_team = 0;
         strcpy(&mechanic_names + (char)mechanics[param_3].id * 0x14, iVar1 + 0x12);
         break;
     case 7:
@@ -59,7 +59,7 @@ void FUN_004cd1d0(int param_1, int param_2, int param_3)
         commercial_managers[param_3].contract_left = iVar1[6];
         commercial_managers[param_3].contract_length = (unsigned int)commercial_managers[param_3].contract_left;
         commercial_managers[param_3].team = (unsigned char)param_1;
-        commercial_managers[param_3].field_3c = 0;
+        commercial_managers[param_3].seasons_without_team = 0;
         strcpy(&commercial_manager_names + (char)commercial_managers[param_3].id * 0x14, iVar1 + 0x12);
         break;
     }

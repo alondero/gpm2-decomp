@@ -3,7 +3,7 @@
 
 extern short DAT_00716250;
 void FUN_0043d790();
-void FUN_0043cf50();
+void show_customise_game_panel();
 
 void FUN_0043d670(char param_1)
 {
@@ -11,5 +11,5 @@ void FUN_0043d670(char param_1)
         DAT_00716250 = param_1;
         FUN_0043d790();
     }
-    FUN_0043cf50();
+    show_customise_game_panel();
 }

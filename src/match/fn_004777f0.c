@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern char DAT_00511610[];
+extern char compare_unsigned[];
 extern char DAT_006dfa4e[];
 extern int qsort();
 extern int rand();
@@ -96,7 +96,7 @@ int FUN_004777f0(int param_1, int param_2)
         *(char *)(_f.local_b8 + _f.local_9c * 6) = (char)_f.local_9c;
         *(int *)(_f.local_bc + _f.local_9c * 6) = 0xa - *(short *)(DAT_006dfa4e + _f.local_9c * 0x24);
     }
-    qsort((int)_f.local_bc, 5, 6, (int)DAT_00511610);
+    qsort((int)_f.local_bc, 5, 6, (int)compare_unsigned);
     for (_f.local_4 = 0; _f.local_4 < 5 && *(unsigned char *)(_f.local_b8 + _f.local_4 * 6) != teams[param_1].security_adviser; _f.local_4++) {
     }
     for (_f.local_98 = 0; _f.local_98 < 5 && *(unsigned char *)(_f.local_b8 + _f.local_98 * 6) != teams[param_2].security_adviser; _f.local_98++) {

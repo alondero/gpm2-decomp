@@ -5,7 +5,7 @@ extern int panel_y;
 extern char text_colour;
 extern int panel_x;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00411bf0(unsigned char *param_1);
+int upper_case(unsigned char *param_1);
 int strchr();
 int strcpy();
 
@@ -18,7 +18,7 @@ int FUN_0044c800(char *param_1)
 
     local_8 = (int)text_colour;
     strcpy(local_6c, param_1);
-    FUN_00411bf0(local_6c);
+    upper_case(local_6c);
     local_70 = strchr(local_6c, 0x3a);
     if (local_70 != (char *)0x0) {
         local_70 = local_70 + 1;

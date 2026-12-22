@@ -464,22 +464,39 @@ def records_pass(paths, session, log=print):
 ADDRESS_NAME = re.compile(r"\b(?:FUN|DAT|PTR|UNK|LAB)_\w*?([0-9a-f]{8})\b")
 
 
+def declaration(name):
+    """Pattern of a one-line declaration of name at file scope."""
+    return re.compile(r"(?m)^extern [^\n;(]*?\b%s\b[^\n;]*;\n" % name)
+
+
 def rename_proposals(text):
     """The text with every address that names.tsv lists written as its name. Tables belong to the records pass."""
     tables = set(match_records.Headers().tables)
     names = {va: name for name, va in match.ledger_names().items() if name not in tables}
     code = code_only(text)
     used = set(IDENTIFIER.findall(code))
-    changes = {}
+    fresh, joined = {}, {}
     for found in ADDRESS_NAME.finditer(code):
         name = names.get(int(found[1], 16))
         if name and name not in used:
-            changes[found[0]] = name
-    if not changes:
-        return []
-    pattern = re.compile(r"\b(?:%s)\b" % "|".join(sorted(changes)))
-    full = in_code(text, lambda part: pattern.sub(lambda found: changes[found[0]], part))
-    return [full] + [shifted(full, count) for count in SHIFTS]
+            fresh[found[0]] = name
+        elif name and declaration(name).search(code):
+            joined[found[0]] = name
+
+    def renamed(changes):
+        # One address can have two old names, as data and as a function. The name keeps one declaration: the function's.
+        base = text
+        for old, name in changes.items():
+            others = [other for other in changes if changes[other] == name and other != old]
+            if old in joined or (old.startswith("DAT_") and any(other.startswith("FUN_") for other in others)):
+                base = declaration(old).sub("", base)
+        pattern = re.compile(r"\b(?:%s)\b" % "|".join(sorted(changes)))
+        return in_code(base, lambda part: pattern.sub(lambda found: changes[found[0]], part))
+    proposals = []
+    for changes in ([{**fresh, **joined}] if joined else []) + ([fresh] if fresh else []):
+        full = renamed(changes)
+        proposals += [full] + [shifted(full, count) for count in SHIFTS]
+    return proposals
 
 
 # --------------------------------------------------------------------------

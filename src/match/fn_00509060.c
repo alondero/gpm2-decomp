@@ -21,7 +21,7 @@ extern char DAT_0071bce8[];
 extern int FUN_005092d0(char);
 extern int FUN_00509370(char);
 extern int FUN_005093a0();
-extern int FUN_00509a90();
+extern int log_network_text();
 extern int FUN_00509ed0();
 extern int __fastcall FUN_0053a1d0(int, int, int);
 extern int memcpy();
@@ -52,7 +52,7 @@ void FUN_00509060(char param_1, int param_2)
             DAT_0055d410 = DAT_0071b984;
             break;
         case 4:
-            FUN_00509a90((int)DAT_0071bce8);
+            log_network_text((int)DAT_0071bce8);
             (*(int (__fastcall *)(int))*(int *)(_f.local_8 + 0x54))(_f.local_8);
             _f.local_4 = 0x20;
             DAT_0055d410 = (int)DAT_0055dc20;

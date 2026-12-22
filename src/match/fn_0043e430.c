@@ -9,12 +9,12 @@ extern char DAT_007170d0[];
 extern int draw_panel_control();
 extern int close_panel();
 extern int refresh_panel();
-extern int FUN_0043cf50();
+extern int show_customise_game_panel();
 extern int FUN_0046f700();
 extern int atoi();
 extern int sprintf();
 
-void FUN_0043e430(void)
+void winning_points_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -41,7 +41,7 @@ void FUN_0043e430(void)
         }
     case 0:
         close_panel(4);
-        FUN_0043cf50();
+        show_customise_game_panel();
         return;
     default:
         _f.local_c = panel_control - 2;

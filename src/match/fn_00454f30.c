@@ -15,7 +15,7 @@
 #include "team.h"
 
 extern int unused_0;
-extern short DAT_00645d02;
+extern short page_context;
 extern char DAT_00692f74;
 extern char DAT_00692f78;
 extern char DAT_00692f80;
@@ -26,13 +26,13 @@ extern char DAT_006b47ae;
 extern short player_team;
 extern char text_colour;
 extern int page_button_pictures;
-extern unsigned char DAT_00715f80;
+extern unsigned char part_count;
 extern char DAT_00717808;
 extern char DAT_0071780c;
-extern unsigned char *PTR_s_Electrical_System_0071d330;
+extern unsigned char *component_names;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int text_width(int param_1, unsigned int param_2);
-void FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
+void draw_shadowed_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
 int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
 int FUN_0045b510(int param_1, int param_2, int param_3);
 unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
@@ -85,11 +85,11 @@ void FUN_00454f30(int param_1)
             text_colour = 0xb;
             f.row = f.row - 2;
         }
-        strcpy(f.text, (&PTR_s_Electrical_System_0071d330)[param_1]);
+        strcpy(f.text, (&component_names)[param_1]);
         draw_text(f.text,
             (page_controls[f.row].left + 0x1e) - (text_width((int)f.text, 0) >> 1),
             page_controls[f.row].top - 0xe, 0);
-        if (DAT_00645d02 != 6) {
+        if (page_context != 6) {
             f.otherrank = fitted_part(page_choice_1, page_choice_2, param_1, 0, 2);
             sprintf(f.text, &DAT_00717808, part_name(page_choice_1, page_choice_2, param_1, f.otherrank, (unsigned int *)&f.rank));
         }
@@ -102,23 +102,23 @@ void FUN_00454f30(int param_1)
             *f.pc = 0;
         }
         f.halfwidth = text_width((int)f.text, 0) >> 1;
-        if (((DAT_00645d02 == 0) || (DAT_00645d02 == 6)) &&
+        if (((page_context == 0) || (page_context == 6)) &&
             ((player_team != page_choice_1 && (param_1 != 10)))) {
             f.savedcolor = (int)text_colour;
             f.zero = 0;
             f.yrow = page_controls[f.row].bottom;
-            if (DAT_00645d02 == 6) {
+            if (page_context == 6) {
                 f.rank = newest_part((int)player_team, param_1);
                 f.otherrank = newest_part(page_choice_1, param_1);
             }
             else {
                 part_name((int)player_team, page_choice_2, param_1, 0, (unsigned int *)&f.rank);
-                for (f.scan = 0; (int)f.scan < (int)(unsigned int)(unsigned char)(&DAT_00715f80)[param_1]; f.scan = f.scan + 1) {
+                for (f.scan = 0; (int)f.scan < (int)(unsigned int)(unsigned char)(&part_count)[param_1]; f.scan = f.scan + 1) {
                     if (teams[(int)player_team].part_owned[param_1][(unsigned int)f.scan] == f.rank) break;
                 }
                 f.rank = f.scan;
                 part_name(page_choice_1, page_choice_2, param_1, 0, (unsigned int *)&f.otherrank);
-                for (f.scan = 0; (int)f.scan < (int)(unsigned int)(unsigned char)(&DAT_00715f80)[param_1]; f.scan = f.scan + 1) {
+                for (f.scan = 0; (int)f.scan < (int)(unsigned int)(unsigned char)(&part_count)[param_1]; f.scan = f.scan + 1) {
                     if (teams[page_choice_1].part_owned[param_1][(unsigned int)f.scan] == f.otherrank) break;
                 }
                 f.otherrank = f.scan;
@@ -149,7 +149,7 @@ void FUN_00454f30(int param_1)
         }
         draw_text(f.text, (page_controls[f.row].left + 0x1e) - f.halfwidth,
             page_controls[f.row].bottom - 1, 0);
-        if ((param_1 != 10) && (DAT_00645d02 != 6)) {
+        if ((param_1 != 10) && (page_context != 6)) {
             draw_bar(page_controls[f.row].left - 6,
                 page_controls[f.row].bottom + 0xe, 0x44, 8,
                 (int)((short (*)[3][0x48])&DAT_006b47ae)[page_choice_1][page_choice_2][param_1], 100, 4);
@@ -160,7 +160,7 @@ void FUN_00454f30(int param_1)
             f.rank = f.scan2;
             f.rank = FUN_0045b510(page_choice_1, param_1, f.rank) / 10;
             f.rank = (f.rank < 9 ? f.rank : 9) > 0 ? (f.rank < 9 ? f.rank : 9) : 0;
-            FUN_004097f0(f.rank, page_controls[f.row].left - 7,
+            draw_shadowed_picture(f.rank, page_controls[f.row].left - 7,
                 page_controls[f.row].top, 5, 0x2c, page_button_pictures + 0xe2e0);
         }
     }

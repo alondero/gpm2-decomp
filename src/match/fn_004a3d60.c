@@ -2,10 +2,10 @@
 // Oracle function at virtual address 0x004a3d60.
 
 extern int page_choice_1;
-int FUN_004a3e80();
+int show_race_announcement_page();
 
 void FUN_004a3d60()
 {
     page_choice_1 = 1;
-    FUN_004a3e80();
+    show_race_announcement_page();
 }

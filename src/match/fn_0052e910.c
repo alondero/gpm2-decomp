@@ -5,11 +5,11 @@
 #include "car.h"
 #include "team.h"
 
-extern char DAT_0052c400[];
+extern char draw_two_cars_page[];
 extern char DAT_0052f3b0[];
 extern char DAT_0054df40[];
 extern unsigned short DAT_0066d3bc;
-extern short DAT_0067d9d6;
+extern short two_cars_view_on;
 extern int DAT_0067da28;
 extern short DAT_0067da2c;
 extern char DAT_0067da2e[];
@@ -37,7 +37,7 @@ extern int load_helmet();
 extern int show_area();
 extern int stop_race_clock();
 extern int FUN_004ed300();
-extern int FUN_00511ec0();
+extern int draw_weather_report_panel();
 extern int FUN_0052f3b0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
@@ -69,7 +69,7 @@ void FUN_0052e910(void)
     } _f;
 #pragma pack(pop)
 
-    if (DAT_0067d9d6 == 0) {
+    if (two_cars_view_on == 0) {
     }
     else {
         if (DAT_0067da2c != 0) {
@@ -77,7 +77,7 @@ void FUN_0052e910(void)
             if (ui_mode != 0xb) {
                 return;
             }
-            if (DAT_00695f00 != (int)DAT_0052c400 && windows[0].page_draw != (int)DAT_0052c400) {
+            if (DAT_00695f00 != (int)draw_two_cars_page && windows[0].page_draw != (int)draw_two_cars_page) {
                 return;
             }
             _f.local_7c = *(short *)(DAT_0067da2e + DAT_0067da2c * 0xa);
@@ -85,7 +85,7 @@ void FUN_0052e910(void)
             _f.local_80 = *(short *)(DAT_0067da32 + DAT_0067da2c * 0xa);
             switch (_f.local_7c) {
             case 0xb:
-                FUN_00511ec0();
+                draw_weather_report_panel();
                 break;
             case 0xe:
                 stop_race_clock();

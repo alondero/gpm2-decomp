@@ -13,10 +13,10 @@ extern unsigned char DAT_0069d25e;
 extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b3d4c;
-extern unsigned char DAT_006dd3f0;
+extern unsigned char game_folder;
 extern char s__s_DataFile_tmp_0071b918[];
 int FUN_004415c0(unsigned int param_1, unsigned int param_2);
-int FUN_005068a0(unsigned int param_1, LPCSTR param_2, unsigned char param_3);
+int send_file(unsigned int param_1, LPCSTR param_2, unsigned char param_3);
 int sprintf();
 
 void FUN_00504160(unsigned int param_1, int param_2, unsigned int param_3)
@@ -31,7 +31,7 @@ void FUN_00504160(unsigned int param_1, int param_2, unsigned int param_3)
         int inner;
     } f;
 
-    sprintf(f.path, s__s_DataFile_tmp_0071b918, &DAT_006dd3f0);
+    sprintf(f.path, s__s_DataFile_tmp_0071b918, &game_folder);
     f.file = _lcreat(f.path, 0);
     _lwrite(f.file, (LPCCH)&param_2, 4);
     _lwrite(f.file, &teams[param_2], 0xe78);
@@ -74,5 +74,5 @@ void FUN_00504160(unsigned int param_1, int param_2, unsigned int param_3)
     }
     _lwrite(f.file, f.output, 0x18);
     _lclose(f.file);
-    FUN_005068a0(param_1, f.path, param_3);
+    send_file(param_1, f.path, param_3);
 }

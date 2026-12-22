@@ -15,7 +15,7 @@ extern int DAT_00695f0c;
 extern int page_event;
 extern char ui_mode;
 extern int main_window;
-extern int DAT_006f7350;
+extern int icon_bar_pictures;
 extern int panel_flags;
 extern int panel_event;
 extern char active_control[];
@@ -47,7 +47,7 @@ void icon_bar_action(void)
             }
             FUN_00451550();
             if (DAT_00695ef4 != -1) {
-                draw_picture(*(int *)(DAT_00692f90 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, DAT_006f7350);
+                draw_picture(*(int *)(DAT_00692f90 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, icon_bar_pictures);
                 show_area(*(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14);
             }
             if (_f.local_4 != 0) {
@@ -90,13 +90,13 @@ void icon_bar_action(void)
             DAT_00717614 = 1;
         }
         if (((ui_mode == 0xa ? panel_flags & 4 : page_flags & 4) || (ui_mode == 0xa ? panel_event == 5 : page_event == 5)) && DAT_00695ef4 != -1 && (DAT_00695ef4 + 0) == DAT_00695f0c && !(ui_mode == 0xa ? panel_event == 3 : page_event == 3)) {
-            draw_picture(*(int *)(DAT_00692f94 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, DAT_006f7350);
+            draw_picture(*(int *)(DAT_00692f94 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, icon_bar_pictures);
             show_area(*(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14);
         }
         if (ui_mode == 0xa ? panel_event == 3 : page_event == 3) {
             FUN_00451550();
             if (DAT_00695ef4 != -1 && (DAT_00695ef4 + 0) == DAT_00695f0c) {
-                draw_picture(*(int *)(DAT_00692f90 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, DAT_006f7350);
+                draw_picture(*(int *)(DAT_00692f90 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, icon_bar_pictures);
                 show_area(*(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14);
             }
         }

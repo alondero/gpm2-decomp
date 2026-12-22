@@ -11,13 +11,13 @@ int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int show_page(unsigned int param_1);
 int add_icon_bar(void);
-int FUN_004e3510(void);
-int FUN_004e46f0(void);
+int draw_personnel_summary_page(void);
+int personnel_summary_page_action(void);
 
-void FUN_004e3460(void)
+void show_personnel_summary_page(void)
 {
     page_choice_1 = (int)player_team;
-    open_page(FUN_004e3510, FUN_004e46f0, ignore_key);
+    open_page(draw_personnel_summary_page, personnel_summary_page_action, ignore_key);
     add_control(0, &DAT_0071aaa0, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     add_control(0, &DAT_0071aaa4, 500, 0x199, 0, 0x4027, 0, 5, 0);
     add_control(0, &DAT_0071aaa8, 0x1ae, 0x199, 0, 0x4025, 0, 3, 0);

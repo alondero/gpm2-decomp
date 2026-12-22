@@ -5,11 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "event.h"
 
 extern int DAT_005bb144;
-extern unsigned char DAT_005ca094;
-extern char DAT_005ca184;
-extern short DAT_00645d02;
+extern unsigned char event_index;
+extern short page_context;
 extern int page_choice_1;
 extern short race_index;
 extern char text_colour;
@@ -27,10 +27,10 @@ int draw_page_background(char param_1);
 unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6);
 unsigned int helmet_number(int param_1);
 char * FUN_00475400(char *param_1, unsigned int param_2, int param_3, int param_4);
-int FUN_004e7f30(char *param_1, unsigned int param_2, int param_3, unsigned char param_4, int param_5, int param_6);
+int draw_wrapped_text(char *param_1, unsigned int param_2, int param_3, unsigned char param_4, int param_5, int param_6);
 int sprintf();
 
-void FUN_004e7af0(void)
+void draw_news_page(void)
 {
     unsigned int gg;
     unsigned char ww [4];
@@ -42,7 +42,7 @@ void FUN_004e7af0(void)
     text_colour = 10;
     if ((*(char *)(mm + 0xec) & 1) == 1) {
         draw_page_background(0x37);
-        FUN_004e7f30(mm, 0xba, 0x40, 10, 10, 0x140);
+        draw_wrapped_text(mm, 0xba, 0x40, 10, 10, 0x140);
         if ((*(unsigned char *)(mm + 0xec) & 2) == 2) {
             if (0x4e < *(short *)(mm + 0xe8)) {
                 *(unsigned short *)(mm + 0xe8) = 0;
@@ -59,7 +59,7 @@ void FUN_004e7af0(void)
     }
     else {
         draw_page_background(0x36);
-        FUN_004e7f30(mm, 0x141, 0x10e, 10, 10, 0x24e);
+        draw_wrapped_text(mm, 0x141, 0x10e, 10, 10, 0x24e);
         sprintf(jj, s_news__s_0071afb8, mm + 200);
         load_page_picture(jj, 0x1a, 0x40, 0x24e, 200, 0x27);
     }
@@ -69,7 +69,7 @@ void FUN_004e7af0(void)
         pp = pp + 0x1f;
         gg = gg - 1;
     }
-    if ((DAT_00645d02 == 10) && (*(int *)(&DAT_005ca184 + (unsigned int)DAT_005ca094 * 0x2c) != 0)) {
+    if ((page_context == 10) && (events[(unsigned int)event_index].values[0] != 0)) {
         FUN_00475400(jj, pp, 0xb, (int)current_year);
     }
     else {

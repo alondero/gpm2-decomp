@@ -3,7 +3,7 @@
 
 #include <windows.h>
 
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern unsigned char text_colour;
 extern int app_instance;
 extern short focus_car;
@@ -14,7 +14,7 @@ extern int network_player;
 extern unsigned short race_flags;
 int sprintf();
 int strlen();
-int FUN_00527180();
+int car_number();
 void send_packet();
 void FUN_00512650();
 
@@ -25,14 +25,14 @@ void FUN_00512530(int param_1, int param_2)
         char buf[200];
     } f;
 
-    if (DAT_0066d40a == 0) {
+    if (race_view_on == 0) {
         return;
     }
     text_colour = 0xb;
     if (param_1 == 1) {
         LoadStringA(app_instance, param_2, text_buffer, 0xff);
         f.text = text_buffer;
-        sprintf(f.buf, "%d: %s", FUN_00527180(focus_car), f.text);
+        sprintf(f.buf, "%d: %s", car_number(focus_car), f.text);
     } else {
         strcpy(f.buf, &DAT_00646080[param_2 * 151]);
         if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {

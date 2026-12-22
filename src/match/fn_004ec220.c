@@ -14,7 +14,7 @@ int draw_page_background(char param_1);
 int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
 int sprintf();
 
-void FUN_004ec220(void)
+void draw_season_end_page(void)
 {
     int iVar1;
 

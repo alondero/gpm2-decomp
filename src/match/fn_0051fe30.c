@@ -33,7 +33,7 @@ int draw_page_background(char param_1);
 int sprintf();
 int strcpy();
 
-void FUN_0051fe30(void)
+void draw_post_test_report_page(void)
 {
     struct frame {
         int cache2356;

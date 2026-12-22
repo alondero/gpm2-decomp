@@ -27,19 +27,19 @@ int show_main_page(void);
 int load_team_logo();
 int FUN_00430b50(void);
 int FUN_0043c3a0(void);
-int FUN_0043dfa0(void);
-int FUN_00440210(int param_1);
-int FUN_004438b0(void);
+int show_winning_points_panel(void);
+int show_customise_engine_panel(int param_1);
+int show_race_calendar_page(void);
 int FUN_00443f30();
-int FUN_00445730(void);
-unsigned int FUN_00447e90(void);
-int FUN_00448530(void);
-int FUN_00449390(void);
+int show_swap_drivers_panel(void);
+unsigned int show_time_control_panel(void);
+int start_time_limit(void);
+int show_customise_drivers_panel(void);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_004ac150(int param_1, char *param_2);
+int save_or_load(int param_1, char *param_2);
 int strcat();
 
-void FUN_0043d3a0(void)
+void customise_game_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -58,8 +58,8 @@ void FUN_0043d3a0(void)
         load_team_logo();
         if (DAT_00697439 == 1) {
             FUN_0043c3a0();
-            if (FUN_00447e90() == 1) {
-                FUN_00448530();
+            if (show_time_control_panel() == 1) {
+                start_time_limit();
             }
             else {
                 show_main_page();
@@ -73,11 +73,11 @@ void FUN_0043d3a0(void)
     case 1:
         page_choice_1 = 0;
         close_panel(4);
-        FUN_00449390();
+        show_customise_drivers_panel();
         break;
     case 2:
         close_panel(4);
-        FUN_00445730();
+        show_swap_drivers_panel();
         break;
     case 3:
     case 4:
@@ -85,22 +85,22 @@ void FUN_0043d3a0(void)
     case 6:
     case 7:
         close_panel(4);
-        FUN_004ac150(1, s_gptmp__tm_00717048);
-        FUN_00440210(panel_control - 2);
+        save_or_load(1, s_gptmp__tm_00717048);
+        show_customise_engine_panel(panel_control - 2);
         break;
     case 8:
         close_panel(4);
-        FUN_0043dfa0();
+        show_winning_points_panel();
         break;
     case 9:
-        if (FUN_004ac150(0x10, &DAT_00717054) == 0) {
+        if (save_or_load(0x10, &DAT_00717054) == 0) {
             LoadStringA(app_instance, 0x3b86, &text_buffer, 0xff);
             _f.text1 = &text_buffer;
             show_message(main_window, _f.text1, s_Grand_Prix_Manager_2_00715030, 0);
         }
         break;
     case 10:
-        if (FUN_004ac150(2, &DAT_00717058) == 0) {
+        if (save_or_load(2, &DAT_00717058) == 0) {
             LoadStringA(app_instance, 0x2409, &text_buffer, 0xff);
             _f.text2 = &text_buffer;
             show_message(main_window, _f.text2, s_Grand_Prix_Manager_2_00715030, 0);
@@ -111,7 +111,7 @@ void FUN_0043d3a0(void)
             (s_GPM_PATHS_00717080, &DAT_00717078, s_c__mps_gpm2_0071706c, _f.local_cc, 200,
             s_GPM2MICP_INI_0071705c);
         strcat(_f.local_cc, s__defaults_gcf_0071708c);
-        if (FUN_004ac150(0x10, _f.local_cc) == 0) {
+        if (save_or_load(0x10, _f.local_cc) == 0) {
             LoadStringA(app_instance, 0x3bad, &text_buffer, 0xff);
             _f.text3 = &text_buffer;
             show_message(main_window, _f.text3, s_Grand_Prix_Manager_2_00715030, 0);
@@ -122,7 +122,7 @@ void FUN_0043d3a0(void)
         FUN_00443f30();
         break;
     case 0xd:
-        FUN_004438b0();
+        show_race_calendar_page();
         break;
     }
 }

@@ -6,7 +6,6 @@
 
 extern unsigned int network_mode;
 extern unsigned short DAT_00645fe4;
-extern unsigned char DAT_006b1ca0;
 extern unsigned char DAT_006b3380;
 unsigned int FUN_00522c70(int param_1);
 
@@ -23,12 +22,12 @@ void FUN_004a8310(void)
         local_8 = 0;
     }
     for (local_c = 0; local_c < 0x1a; local_c = local_c + 1) {
-        cars[local_c].field_074 = local_8;
+        cars[local_c].flags = local_8;
     }
     if (network_mode != 0) {
         DAT_00645fe4 = 0;
     }
     FUN_00522c70(&race_finishers[0]);
-    FUN_00522c70(&DAT_006b1ca0);
+    FUN_00522c70(&qualifying_times[0]);
     FUN_00522c70(&DAT_006b3380);
 }

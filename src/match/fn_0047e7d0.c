@@ -3,11 +3,11 @@
 
 int draw_page_background();
 int FUN_0047e770();
-int FUN_0047e8e0();
+int show_sponsors_time_page();
 
 void FUN_0047e7d0()
 {
     FUN_0047e770();
     draw_page_background(0xd);
-    FUN_0047e8e0();
+    show_sponsors_time_page();
 }

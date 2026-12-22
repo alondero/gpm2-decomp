@@ -6,7 +6,7 @@
 #include "control.h"
 
 extern int DAT_00589fdc;
-extern short DAT_00645d02;
+extern short page_context;
 extern unsigned char DAT_00681190;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -21,19 +21,19 @@ extern int active_control;
 int advance_game(char param_1);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int show_page(int a1);
-int FUN_00453c40(void);
-int FUN_00453db0(void);
-int FUN_00457140(void);
-int FUN_004572b0(void);
-int FUN_00458c60(void);
-int FUN_00465780(int param_1);
-int FUN_0046a170(void);
-int FUN_0046a260(void);
+int load_internals_page(void);
+int show_internals_page(void);
+int load_externals_page(void);
+int show_externals_page(void);
+int load_driver_aids_page(void);
+int show_car_report_page(int param_1);
+int load_car_setup_page(void);
+int show_car_setup_page(void);
 int FUN_004f9d10(void);
 int FUN_004f9db0(int param_1);
 int FUN_004fccf0();
 
-void FUN_00467de0(void)
+void car_report_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -48,7 +48,7 @@ void FUN_00467de0(void)
     if (active_control == 0) {
         advance_game(0);
     }
-    else if (DAT_00645d02 == 7) {
+    else if (page_context == 7) {
         if (ui_mode == '\n') {
             _f.local_8 = panel_controls[panel_control].value;
         }
@@ -77,28 +77,28 @@ void FUN_00467de0(void)
                 _f.local_14 = page_controls[active_control].value;
             }
             if (_f.local_14 == 4) {
-                FUN_00465780(3);
+                show_car_report_page(3);
             }
             else {
-                FUN_00465780(4);
+                show_car_report_page(4);
             }
             break;
         case 4:
             DAT_00589fdc = 0;
             page_choice_1 = (int)player_team;
-            FUN_0046a170();
+            load_car_setup_page();
             break;
         case 5:
             page_choice_1 = (int)player_team;
-            FUN_00458c60();
+            load_driver_aids_page();
             break;
         case 6:
             page_choice_1 = (int)player_team;
-            FUN_00457140();
+            load_externals_page();
             break;
         case 7:
             page_choice_1 = (int)player_team;
-            FUN_00453c40();
+            load_internals_page();
             break;
         case 8:
             page_choice_2 = FUN_004f9db0(page_choice_2);
@@ -115,13 +115,13 @@ void FUN_00467de0(void)
         }
         switch(_f.local_18) {
         case 3:
-            FUN_00453db0();
+            show_internals_page();
             break;
         case 2:
-            FUN_004572b0();
+            show_externals_page();
             break;
         case 4:
-            FUN_0046a260();
+            show_car_setup_page();
             break;
         }
     }

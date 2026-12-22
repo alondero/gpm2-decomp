@@ -17,7 +17,7 @@ unsigned int FUN_004940e0(unsigned int param_1)
     int local_c;
     int local_8;
 
-    if ((car_is_running(param_1) != 0) && (cars[param_1].field_018 == 0)) {
+    if ((car_is_running(param_1) != 0) && (cars[param_1].hidden == 0)) {
         local_8 = (unsigned int)teams[cars[param_1].team].livery
             * 0x10 + (int)cars[param_1].heading;
         if ((race_flags & 0x10) != 0) {

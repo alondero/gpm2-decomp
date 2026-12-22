@@ -10,12 +10,12 @@ int no_key_action(void);
 int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int show_page(unsigned int param_1);
-int FUN_004a5000(void);
-int FUN_004a5140(void);
-int FUN_004a5360(void);
+int draw_banned_teams_page(void);
+int banned_teams_page_action(void);
+int show_transport_page(void);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 
-void FUN_004a4ed0(void)
+void show_banned_teams_page(void)
 {
     unsigned int local_10;
     int local_c;
@@ -35,10 +35,10 @@ void FUN_004a4ed0(void)
         send_packet(0x1d, 0, 0xfe, 0, &local_10, 4);
     }
     if (local_8 == 0) {
-        FUN_004a5360();
+        show_transport_page();
     }
     else {
-        open_page(FUN_004a5000, FUN_004a5140, no_key_action);
+        open_page(draw_banned_teams_page, banned_teams_page_action, no_key_action);
         if ((network_mode != 0) && (network_player != 0)) {
         }
         else {

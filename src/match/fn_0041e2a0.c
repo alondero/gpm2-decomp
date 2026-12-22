@@ -5,7 +5,7 @@
 #include "team.h"
 
 extern int DAT_006b7430;
-extern char DAT_006e9328;
+extern char staff_kind;
 
 void FUN_0041e2a0(void)
 {
@@ -29,7 +29,7 @@ void FUN_0041e2a0(void)
         f.max1 = 0;
         f.max2 = 0;
         for (f.inner = 0; f.inner < 0x20; f.inner = f.inner + 1) {
-            switch(DAT_006e9328) {
+            switch(staff_kind) {
             case 4:
                 if (f.outer < 5) {
                     f.value = designers[f.inner].assistant_salary[f.outer];

@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0042bf70.
 
+#include "part.h"
+
 extern char DAT_006b2250[];
-extern char DAT_006b2254[];
 extern char DAT_006b3690[];
 extern char DAT_006b3940[];
 extern char DAT_006b9560[];
@@ -330,47 +331,47 @@ void FUN_0042bf70(void)
         }
         *(int *)(DAT_006b2250 + local_128_l * 0x60) = local_a0_h;
         for (local_124_l = 1; local_124_l < 0xf; local_124_l++) {
-            *(int *)(DAT_006b2250 + ((local_128_l << 4) + local_124_l) * 6) = *(int *)(DAT_006b2250 + ((local_128_l << 4) + local_124_l - 1) * 6) + local_9c_p;
+            parts[(local_128_l << 4) + local_124_l].cost = parts[((local_128_l << 4) + local_124_l) - 1].cost + local_9c_p;
             if (local_124_l % local_40_b == 0) {
-                *(int *)(DAT_006b2250 + ((local_128_l << 4) + local_124_l) * 6) += local_120;
+                parts[(local_128_l << 4) + local_124_l].cost += local_120;
             }
         }
         *(int *)(DAT_006b2250 + ((local_128_l * 0x10 + 0xf) * 3) * 2) = *(int *)(DAT_006b2250 + ((local_128_l * 0x10 + 0xe) * 3) * 2) * local_a4_h;
     }
-    *(int *)(DAT_006b2250 + (DAT_00715f8f + 0xef) * 6) = 0;
+    parts[DAT_00715f8f + 239].cost = 0;
     FUN_0043a250();
     for (local_124_l = 0; local_124_l < 0x10; local_124_l++) {
         if (*(char *)(*(int *)(DAT_0071d940 + local_124_l * 4)) == 0x2d) {
-            *(short *)(DAT_006b2254 + (local_124_l + 0xb0) * 6) = 0xffff;
-            *(int *)(DAT_006b2250 + (local_124_l + 0xb0) * 6) = -1;
+            parts[local_124_l + 176].score = 0xffff;
+            parts[local_124_l + 176].cost = -1;
         }
         if (*(char *)(*(int *)(DAT_0071ddf8 + local_124_l * 4)) == 0x2d) {
-            *(short *)(DAT_006b2254 + (local_124_l + 0xd0) * 6) = 0xffff;
-            *(int *)(DAT_006b2250 + (local_124_l + 0xd0) * 6) = -1;
+            parts[local_124_l + 208].score = 0xffff;
+            parts[local_124_l + 208].cost = -1;
         }
         if (*(char *)(*(int *)(DAT_0071dea0 + local_124_l * 4)) == 0x2d) {
-            *(short *)(DAT_006b2254 + (local_124_l + 0xe0) * 6) = 0xffff;
-            *(int *)(DAT_006b2250 + (local_124_l + 0xe0) * 6) = -1;
+            parts[local_124_l + 224].score = 0xffff;
+            parts[local_124_l + 224].cost = -1;
         }
         if (*(char *)(*(int *)(DAT_0071e058 + local_124_l * 4)) == 0x2d) {
-            *(short *)(DAT_006b2254 + (local_124_l + 0x110) * 6) = 0xffff;
-            *(int *)(DAT_006b2250 + (local_124_l + 0x110) * 6) = -1;
+            parts[local_124_l + 272].score = 0xffff;
+            parts[local_124_l + 272].cost = -1;
         }
         if (*(char *)(*(int *)(DAT_0071dfc0 + local_124_l * 4)) == 0x2d) {
-            *(short *)(DAT_006b2254 + (local_124_l + 0x100) * 6) = 0xffff;
-            *(int *)(DAT_006b2250 + (local_124_l + 0x100) * 6) = -1;
+            parts[local_124_l + 256].score = 0xffff;
+            parts[local_124_l + 256].cost = -1;
         }
         if (*(char *)(*(int *)(DAT_0071df40 + local_124_l * 4)) == 0x2d) {
-            *(short *)(DAT_006b2254 + (local_124_l + 0xf0) * 6) = 0xffff;
-            *(int *)(DAT_006b2250 + (local_124_l + 0xf0) * 6) = -1;
+            parts[local_124_l + 240].score = 0xffff;
+            parts[local_124_l + 240].cost = -1;
         }
         if (*(char *)(*(int *)(DAT_0071e1a0 + local_124_l * 4)) == 0x2d) {
-            *(short *)(DAT_006b2254 + (local_124_l + 0x120) * 6) = 0xffff;
-            *(int *)(DAT_006b2250 + (local_124_l + 0x120) * 6) = -1;
+            parts[local_124_l + 288].score = 0xffff;
+            parts[local_124_l + 288].cost = -1;
         }
         if (*(char *)(*(int *)(DAT_0071e110 + local_124_l * 4)) == 0x2d) {
-            *(short *)(DAT_006b2254 + (local_124_l + 0xa0) * 6) = 0xffff;
-            *(int *)(DAT_006b2250 + (local_124_l + 0xa0) * 6) = -1;
+            parts[local_124_l + 160].score = 0xffff;
+            parts[local_124_l + 160].cost = -1;
         }
     }
     FUN_0042cc20();

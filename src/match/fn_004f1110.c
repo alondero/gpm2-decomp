@@ -29,7 +29,7 @@ int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
 int FUN_004f16f0(int param_1);
 int sprintf();
 
-void FUN_004f1110(void)
+void draw_fuel_contract_page(void)
 {
     struct frame {
         char *slot8;

@@ -14,7 +14,7 @@ int FUN_004b3430(void);
 int FUN_004b82a0(void);
 int FUN_00538980(int param_1);
 
-void FUN_004a8080(void)
+void scrutineering_page_action(void)
 {
     if (active_control != 0) {
         FUN_004b3430();

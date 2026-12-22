@@ -8,16 +8,16 @@ extern unsigned char DAT_0071aa9c;
 int advance_game(char param_1);
 int show_page(unsigned int param_1);
 int FUN_00450380(int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6);
-int FUN_004dee50(void);
+int show_achievement_page(void);
 
-void FUN_004e33a0(void)
+void achievement_graph_page_action(void)
 {
     switch (active_control) {
     case 0:
         advance_game(0);
         break;
     case 1:
-        FUN_004dee50();
+        show_achievement_page();
         break;
     case 2:
         page_choice_2 = 1 - page_choice_2;

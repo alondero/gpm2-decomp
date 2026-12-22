@@ -23,11 +23,11 @@ void FUN_00511840(unsigned int param_1, int param_2)
     *(short *)(focus_car * 0x606 + param_1 * 2 - -0x6e + DAT_00638ba8) = (short)param_2;
     if (*pbVar1 != 100) {
         local_c = (int)cars[focus_car].field_06e;
-        if (local_c < cars[focus_car].field_070) {
-            local_c = (int)cars[focus_car].field_070;
+        if (local_c < cars[focus_car].fuel_mix) {
+            local_c = (int)cars[focus_car].fuel_mix;
         }
-        if (local_c < cars[focus_car].field_072) {
-            local_c = (int)cars[focus_car].field_072;
+        if (local_c < cars[focus_car].tyre_use) {
+            local_c = (int)cars[focus_car].tyre_use;
         }
         iVar2 = (int)(char)drivers[cars[focus_car].driver].experience < (int)(char)drivers[cars[focus_car].driver].quickness ? (int)(char)drivers[cars[focus_car].driver].experience : (int)(char)drivers[cars[focus_car].driver].quickness;
         iVar2 = iVar2 * 3;

@@ -1,48 +1,48 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004cf780.
 
-extern unsigned char DAT_005ca094;
-extern unsigned char DAT_005ca180;
-extern unsigned char DAT_005ca184;
+#include "event.h"
+
+extern unsigned char event_index;
 extern int page_choice_1;
 extern short player_team;
-extern int DAT_006e8b04;
-extern unsigned char DAT_006e9328;
+extern int page_subject;
+extern unsigned char staff_kind;
 int close_panel(unsigned char param_1);
-int FUN_00413200(void);
-int FUN_0041ea80(void);
+int load_team_drivers_page(void);
+int show_recruitment_panel(void);
 
-void FUN_004cf780(void)
+void contract_expired_panel_action(void)
 {
     close_panel(4);
-    switch((&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c]) {
+    switch(events[(unsigned int)event_index].kind) {
     case 0xd:
-        DAT_006e9328 = 4;
-        DAT_006e8b04 = *(int *)(&DAT_005ca184 + (unsigned int)DAT_005ca094 * 0x2c);
-        page_choice_1 = DAT_006e8b04;
-        FUN_0041ea80();
+        staff_kind = 4;
+        page_subject = events[(unsigned int)event_index].values[0];
+        page_choice_1 = page_subject;
+        show_recruitment_panel();
         break;
     case 0xe:
-        DAT_006e9328 = 5;
-        DAT_006e8b04 = *(int *)(&DAT_005ca184 + (unsigned int)DAT_005ca094 * 0x2c);
-        page_choice_1 = DAT_006e8b04;
-        FUN_0041ea80();
+        staff_kind = 5;
+        page_subject = events[(unsigned int)event_index].values[0];
+        page_choice_1 = page_subject;
+        show_recruitment_panel();
         break;
     case 0xf:
-        DAT_006e9328 = 6;
-        DAT_006e8b04 = *(int *)(&DAT_005ca184 + (unsigned int)DAT_005ca094 * 0x2c);
-        page_choice_1 = DAT_006e8b04;
-        FUN_0041ea80();
+        staff_kind = 6;
+        page_subject = events[(unsigned int)event_index].values[0];
+        page_choice_1 = page_subject;
+        show_recruitment_panel();
         break;
     case 0x10:
-        DAT_006e9328 = 7;
-        DAT_006e8b04 = *(int *)(&DAT_005ca184 + (unsigned int)DAT_005ca094 * 0x2c);
-        page_choice_1 = DAT_006e8b04;
-        FUN_0041ea80();
+        staff_kind = 7;
+        page_subject = events[(unsigned int)event_index].values[0];
+        page_choice_1 = page_subject;
+        show_recruitment_panel();
         break;
     case 0x11:
-        DAT_006e8b04 = (int)player_team;
-        FUN_00413200();
+        page_subject = (int)player_team;
+        load_team_drivers_page();
         break;
     }
 }

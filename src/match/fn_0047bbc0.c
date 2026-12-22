@@ -23,7 +23,7 @@ extern int FUN_0047c3e0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_0047bbc0(void)
+void draw_sponsorship_revenue_panel(void)
 {
     int local_60_c;
     int local_5c;

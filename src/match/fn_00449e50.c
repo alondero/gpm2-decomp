@@ -15,7 +15,7 @@ extern unsigned char DAT_00717414;
 extern char s_f__gpm2_flis__s_cpal_fli_007173f8[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_0043b8a0(void);
+int show_career_options_page(void);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 unsigned int FUN_004ed300(char *param_1, unsigned int param_2, int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
 int sprintf();
@@ -52,7 +52,7 @@ void FUN_00449e50(void)
     show_area(0, 0, 100, 0x14);
     if (FUN_004ed300(f.local_20, &DAT_00717414, 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50) == 0) {
         if (0x13 < DAT_0069c8c4) {
-            FUN_0043b8a0();
+            show_career_options_page();
         }
         else {
             f.flag = 1;

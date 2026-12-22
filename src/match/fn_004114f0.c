@@ -8,7 +8,7 @@ extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned int DAT_00589fa8;
 extern unsigned char DAT_00589fd8;
-extern unsigned char DAT_006b3d28;
+extern unsigned char unsaved_changes;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
@@ -16,9 +16,9 @@ extern char s_Grand_Prix_Manager_2_00715030[];
 int load_team_logo(void);
 int FUN_00411b80(unsigned int param_1);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_004ac150(int param_1, char *param_2);
-int FUN_00507c60(void);
-int FUN_00507f90(unsigned int param_1);
+int save_or_load(int param_1, char *param_2);
+int show_waiting_notice(void);
+int wait_for_network(unsigned int param_1);
 
 void FUN_004114f0(unsigned char *param_1)
 {
@@ -35,20 +35,20 @@ void FUN_004114f0(unsigned char *param_1)
     }
     else {
         DAT_00589fa8 = 1;
-        if (FUN_004ac150(8, param_1) == 0) {
+        if (save_or_load(8, param_1) == 0) {
             if ((network_mode != 0) && (network_player == 0)) {
                 DAT_00589fd8 = 1;
-                FUN_00507f90(2000);
+                wait_for_network(2000);
                 FUN_00411b80(0x20);
                 if (network_mode == 2) {
-                    FUN_00507f90(2000);
-                    FUN_00507c60();
+                    wait_for_network(2000);
+                    show_waiting_notice();
                 }
                 else {
                 }
             }
             load_team_logo();
-            DAT_006b3d28 = 0;
+            unsaved_changes = 0;
         }
         DAT_00589fa8 = 0;
     }

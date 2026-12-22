@@ -9,7 +9,7 @@ extern unsigned int DAT_0061b250;
 extern unsigned int DAT_0061b258;
 extern unsigned int DAT_00647488;
 extern unsigned char DAT_006510d0;
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern unsigned char DAT_0066dea0;
 extern unsigned short race_flags;
 extern unsigned int DAT_00695f00;
@@ -25,17 +25,17 @@ int FUN_0040faa0(unsigned int param_1);
 int load_backdrop(char *param_1, unsigned int param_2);
 int stop_race_clock(void);
 int FUN_004b38b0(void);
-int FUN_004f5540(void);
+int hide_windows(void);
 int store_window(int param_1, unsigned int param_2);
-int FUN_00513da0(void);
+int draw_pit_stops_page(void);
 unsigned int FUN_00517340(void);
-int FUN_00517fd0(void);
-int FUN_00518200(void);
+int draw_tv_report_panel(void);
+int tv_report_panel_action(void);
 int FUN_00518580(void);
 unsigned int FUN_00520e50(void);
 int FUN_00520e70(void);
 
-void FUN_00517190(void)
+void show_tv_report_panel(void)
 {
     struct {
         int dispatch;
@@ -45,16 +45,16 @@ void FUN_00517190(void)
 
     f.dead_low = -1;
     f.dead_high = -1;
-    if (((race_flags & 8) != 0) || (FUN_00520e50() == 0) || (DAT_0066d40a == 0)) goto function_done;
-    if (((int)DAT_00695f00 == (int)FUN_00513da0) || (windows[0].page_draw == (int)FUN_00513da0)) goto function_done;
+    if (((race_flags & 8) != 0) || (FUN_00520e50() == 0) || (race_view_on == 0)) goto function_done;
+    if (((int)DAT_00695f00 == (int)draw_pit_stops_page) || (windows[0].page_draw == (int)draw_pit_stops_page)) goto function_done;
     FUN_00518580();
     FUN_00520e70();
     stop_race_clock();
     DAT_0054df40 = 0;
-    FUN_004f5540();
+    hide_windows();
     DAT_006510d0 = DAT_0066dea0;
     DAT_00647488 = 0;
-    open_panel(&DAT_0071bfc8, 0, 0, 1, (void *)FUN_00517fd0, (void *)FUN_00518200);
+    open_panel(&DAT_0071bfc8, 0, 0, 1, (void *)draw_tv_report_panel, (void *)tv_report_panel_action);
     panel_flags = panel_flags | 0x20;
     add_panel_hotspot(0, 0, 0, 0x280, 0x1cc);
     panel_controls[panel_control_count - 1].key = 0x400d;
@@ -73,7 +73,7 @@ dispatch_body:
     FUN_0040faa0(1);
     load_backdrop(s_tv_set_pcx_0071bfcc, 0x20);
     if (FUN_00517340() == 0) {
-        FUN_00518200();
+        tv_report_panel_action();
     }
     goto function_done;
 dispatch_dead1:

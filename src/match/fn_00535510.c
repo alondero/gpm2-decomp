@@ -13,7 +13,7 @@ extern int DAT_0054cf90[];
 extern unsigned char DAT_00661100;
 extern unsigned char session_type;
 extern int DAT_0054cb58;
-int FUN_00482840(unsigned int param_1, unsigned int param_2);
+int update_race_panel(unsigned int param_1, unsigned int param_2);
 int FUN_00535760(int param_1, int param_2, int param_3, int param_4);
 void FUN_00535a00(void);
 int FUN_00535b30(int param_1);
@@ -50,7 +50,7 @@ LAB_00535666:
             FUN_00535a00();
             if (session_type != 0) {
                 DAT_00661100 = 8;
-                FUN_00482840(0x20, 1);
+                update_race_panel(0x20, 1);
             }
         }
     }
@@ -58,7 +58,7 @@ LAB_00535666:
         FUN_00535a00();
         if (session_type != 0) {
             DAT_00661100 = 8;
-            FUN_00482840(0x20, 1);
+            update_race_panel(0x20, 1);
         }
     }
 }

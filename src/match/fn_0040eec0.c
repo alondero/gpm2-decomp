@@ -9,7 +9,7 @@ extern unsigned char DAT_006ba680;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned int DAT_006f7350;
+extern unsigned int icon_bar_pictures;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_0044b000(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
@@ -23,7 +23,7 @@ void FUN_0040eec0(int param_1, int param_2)
         FUN_0044b000((param_1 / 0xe) * 0xc3 + 0x4e, (param_1 % 0xe) * 0x14 + 0x42, 0x8c, 0x14, 0x700);
     }
     draw_picture((unsigned int)(unsigned char)(&DAT_006ba680)[param_1 * 2] * 2 + 1, (param_1 / 0xe) * 0xc3 + 0x1e,
-        (param_1 % 0xe) * 0x14 + 0x42, 0x14, 0x14, DAT_006f7350);
+        (param_1 % 0xe) * 0x14 + 0x42, 0x14, 0x14, icon_bar_pictures);
     if (page_choice_1 == param_1) {
         text_colour = 0xdc;
     }

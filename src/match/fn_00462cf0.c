@@ -6,7 +6,7 @@
 #include "control.h"
 #include "team.h"
 
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern int mouse_x;
 extern short player_team;
 extern char ui_mode;
@@ -17,7 +17,7 @@ int icon_bar_action(void);
 int FUN_00453950(void);
 int FUN_00462c10(int param_1);
 
-void FUN_00462cf0(void)
+void car_design_page_action(void)
 {
     short *mm;
     int pp;
@@ -34,21 +34,21 @@ void FUN_00462cf0(void)
     case 2:
         if (0 < *mm) {
             (*mm)--;
-            DAT_006b3d28 = 1;
+            unsaved_changes = 1;
         }
         FUN_00462c10(1);
         break;
     case 3:
         if (*mm < 100) {
             (*mm)++;
-            DAT_006b3d28 = 1;
+            unsaved_changes = 1;
         }
         FUN_00462c10(1);
         break;
     case 4:
         pp = mouse_x - 0x14;
         *mm = 100 - max(0, min(pp, 100));
-        DAT_006b3d28 = 1;
+        unsaved_changes = 1;
         FUN_00462c10(1);
         break;
     default:

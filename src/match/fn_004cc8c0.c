@@ -22,7 +22,7 @@ extern unsigned int app_instance;
 unsigned char * driver_name(int param_1);
 int FUN_00427580(int param_1, int param_2);
 unsigned char * FUN_0042aef0(int param_1, int param_2);
-unsigned int FUN_0042af30(unsigned int param_1);
+unsigned int driver_has_next_contract(unsigned int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_0044d8a0(unsigned int param_1, LPCSTR param_2, LPCSTR param_3, unsigned int param_4);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
@@ -70,7 +70,7 @@ void FUN_004cc8c0(int param_1, int param_2)
                         f.durability = 1;
                     }
                     else {
-                        if (FUN_0042af30(f.slot) != 0) {
+                        if (driver_has_next_contract(f.slot) != 0) {
                             f.compound = (int)FUN_0042aef0(f.row, f.session);
                             if (*(short *)(f.compound + 0x32) > 0) {
                                 f.durability = (int)*(short *)(f.compound + 0x32);

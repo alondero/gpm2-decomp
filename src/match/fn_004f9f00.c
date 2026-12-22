@@ -4,11 +4,11 @@
 extern int page_button_pictures;
 extern int control_pictures;
 int load_file();
-void FUN_004f9f40();
+void show_testing_page();
 
 void FUN_004f9f00()
 {
     control_pictures = page_button_pictures + 0x400;
     load_file("testbutt.edy", control_pictures, 0xce40);
-    FUN_004f9f40();
+    show_testing_page();
 }

@@ -6,7 +6,7 @@ int draw_panel_title(int param_1);
 int FUN_00447270(int param_1);
 int FUN_00447300(int param_1, int param_2);
 
-void FUN_00447210(void)
+void draw_car_colours_panel(void)
 {
     int local_8;
 

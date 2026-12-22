@@ -8,19 +8,19 @@
 #undef strcat
 #undef strcpy
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_2;
 extern char text_buffer;
 extern int app_instance;
 int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
 int show_panel(unsigned char param_1);
-int FUN_0045f640(void);
-int FUN_0045f690(void);
+int draw_copy_plans_panel(void);
+int copy_plans_panel_action(void);
 int strcat();
 int strcpy();
 
-void FUN_0045f220(void)
+void show_copy_plans_panel(void)
 {
     struct {
         char *slot12;
@@ -54,7 +54,7 @@ void FUN_0045f220(void)
     LoadStringA(app_instance, 0x1af4, &text_buffer, 0xff);
     frame.slot2 = &text_buffer;
     strcpy(frame.local_a0, frame.slot2);
-    if (DAT_00645d02 == 6) {
+    if (page_context == 6) {
         frame.mode = 2;
     }
     switch (frame.mode) {
@@ -88,7 +88,7 @@ void FUN_0045f220(void)
     }
     LoadStringA(app_instance, 0x1af8, &text_buffer, 0xff);
     frame.slot10 = &text_buffer;
-    open_panel(frame.slot10, 0xe1, 0x100, 0, FUN_0045f640, FUN_0045f690);
+    open_panel(frame.slot10, 0xe1, 0x100, 0, draw_copy_plans_panel, copy_plans_panel_action);
     LoadStringA(app_instance, 0x11de, &text_buffer, 0xff);
     frame.slot11 = &text_buffer;
     add_panel_control(0, frame.slot11, 0, 0, 2, 99, 1, 0, 0x4100);
@@ -97,7 +97,7 @@ void FUN_0045f220(void)
     add_panel_control(0, frame.slot12, 0, 0x28, 5, 0x31, 0, 0, 0x200);
     add_panel_control(0, frame.local_38, 0, 0x50, 5, 0x32, 0, 0, 0x200);
     add_panel_control(0, frame.local_6c, 0, 0x78, 5, 0x33, 0, 0, 0x200);
-    if (DAT_00645d02 == 6) {
+    if (page_context == 6) {
         add_panel_control(0, frame.local_a0, 0, 0xa0, 5, 0x34, 0, 0, 0x200);
     }
     show_panel(0);

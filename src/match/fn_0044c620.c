@@ -8,7 +8,7 @@
 #include "team.h"
 
 extern unsigned int network_player;
-extern unsigned char DAT_00589f00;
+extern unsigned char link_players;
 extern unsigned int page_choice_1;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
@@ -17,7 +17,7 @@ extern unsigned int main_window;
 extern unsigned int app_instance;
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_00506b90(unsigned int param_1, unsigned int param_2, unsigned int *param_3, int param_4);
-int FUN_00507e90(void);
+int close_notice(void);
 int strcpy();
 
 void FUN_0044c620(int param_1)
@@ -63,7 +63,7 @@ void FUN_0044c620(int param_1)
 outer_mode_body:
     do {
         if (f.available == 0) {
-            FUN_00507e90();
+            close_notice();
             LoadStringA(app_instance, 0x3a9f, &title_buffer, 0xff);
             f.entity = (int)&title_buffer;
             LoadStringA(app_instance, 0x3aa0, &text_buffer, 0xff);
@@ -74,7 +74,7 @@ outer_mode_body:
             f.packet[4] = 3;
             f.packet[0] = page_choice_1;
             f.packet[1] = network_player;
-            strcpy(&DAT_00589f00 + network_player * 0x22 + 4,
+            strcpy(&link_players + network_player * 0x22 + 4,
                 &team_names + (unsigned int)teams[page_choice_1].name * 0x14);
             FUN_00506b90(0xfc, 0, f.packet, 0);
         }

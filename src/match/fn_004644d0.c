@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "part.h"
 #include "control.h"
 #include "team.h"
 
@@ -14,7 +15,6 @@ extern int page_draw;
 extern int page_choice_1;
 extern int page_choice_3;
 extern char team_names;
-extern char DAT_006b2250;
 extern int DAT_006b7414;
 extern int panel_handler;
 extern char text_buffer;
@@ -22,14 +22,14 @@ extern short player_team;
 extern char text_colour;
 extern char panel_text;
 extern int app_instance;
-extern char DAT_00715f80;
+extern char part_count;
 extern char DAT_00717ae0;
-extern unsigned char *PTR_s_Electrical_System_0071d330;
+extern unsigned char *component_names;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00404210(unsigned char param_1);
 int refresh_panel(void);
 int enable_control(int param_1, int param_2);
-int FUN_00459110(void);
+int draw_driver_aids_page(void);
 int FUN_00464030(void);
 int FUN_00464750(void);
 int FUN_00464920(void);
@@ -60,12 +60,11 @@ void FUN_004644d0(void)
     panel_handler = FUN_00464030;
     s.local_8 = FUN_00464cd0(page_choice_1, (int)player_team, page_choice_3);
     if (s.local_8 == -1) {
-        if (page_draw == FUN_00459110) {
+        if (page_draw == draw_driver_aids_page) {
             s.local_d4 = FUN_00476d50(page_choice_1, page_choice_3 - 0x13);
         }
         else {
-            s.local_d4 = *(int *)(&DAT_006b2250 +
-                (((unsigned int)(unsigned char)(&DAT_00715f80)[page_choice_3] + page_choice_3 * 0x10) - 1) * 6);
+            s.local_d4 = parts[(unsigned int)(unsigned char)(&part_count)[page_choice_3] + page_choice_3 * 0x10 - 1].cost;
         }
         LoadStringA(app_instance, 0x1f3b, &text_buffer, 0xff);
         s.ff = (int)&text_buffer;
@@ -82,7 +81,7 @@ void FUN_004644d0(void)
         s.ss = (int)&text_buffer;
         sprintf(s.local_d0, s.ss,
             &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
-            (&PTR_s_Electrical_System_0071d330)[s.local_8]);
+            (&component_names)[s.local_8]);
         text_colour = 0xb;
         draw_text(s.local_d0, 0xaf, 0x140, 0);
         panel_handler = FUN_00464920;

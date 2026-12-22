@@ -8,9 +8,9 @@ unsigned int FUN_004d14f0(int param_1);
 void FUN_004d1570(int param_1)
 {
     if (FUN_004d14f0(param_1) != 0) {
-        teams[param_1].field_afc = 200;
+        teams[param_1].engine_test_laps = 200;
     }
     else {
-        teams[param_1].field_afc = 0;
+        teams[param_1].engine_test_laps = 0;
     }
 }

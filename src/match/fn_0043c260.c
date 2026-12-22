@@ -11,12 +11,12 @@ extern char game_difficulty;
 extern int active_control;
 extern short _DAT_00716254;
 int close_panel(unsigned char param_1);
-int FUN_0043b8a0(void);
+int show_career_options_page(void);
 int FUN_0043c0e0(int param_1, int param_2);
 int FUN_0043c3a0(void);
 int FUN_0043cc80(void);
 
-void FUN_0043c260(void)
+void team_selection_panel_action(void)
 {
     struct {
         int value;
@@ -35,7 +35,7 @@ void FUN_0043c260(void)
         break;
     case 1:
         close_panel(4);
-        FUN_0043b8a0();
+        show_career_options_page();
         break;
     default:
         f.old = page_choice_1;

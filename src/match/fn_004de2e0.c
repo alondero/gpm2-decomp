@@ -1,10 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004de2e0.
 
+#include "mail.h"
 #include "team.h"
 
-extern char DAT_005beb90[];
-extern char DAT_005beb92[];
 extern char mail_count[];
 extern char text_buffer[];
 extern char title_buffer[];
@@ -38,13 +37,13 @@ int send_mail(int param_1, int param_2, int param_3, int param_4)
     do {
         _f.local_8 += 4;
         _f.local_4 = *(int *)(_f.local_8 - 4);
-        ((int *)(DAT_005beb92 + param_1 * 0xb7c + *(short *)(mail_count + param_1 * 2) * 0x2a))[_f.local_c] = _f.local_4;
+        ((int *)(mail[param_1][*(short *)(mail_count + param_1 * 2)].values))[_f.local_c] = _f.local_4;
         _f.local_c++;
     } while (_f.local_4 != -1 && (unsigned int)_f.local_c < 0xa);
 LAB_004de3c6:
     ;
     _f.local_8 = 0;
-    *(short *)(DAT_005beb90 + param_1 * 0xb7c + *(short *)(mail_count + param_1 * 2) * 0x2a) = param_3;
+    mail[param_1][*(short *)(mail_count + param_1 * 2)].kind = param_3;
     (*(short *)(mail_count + param_1 * 2))++;
     if (*(short *)(mail_count + param_1 * 2) == 0x46) {
         LoadStringA(app_instance, 0x101e, (int)title_buffer, 0xff);
@@ -56,7 +55,7 @@ LAB_004de3c6:
             goto LAB_004de4bb;
         LAB_004de48f:
             ;
-            ((short (*)[21])(DAT_005beb90 + param_1 * 0xb7c))[_f.local_10][0] = 0xffff;
+            ((short (*)[21])(mail[param_1]))[_f.local_10][0] = 0xffff;
             _f.local_10++;
         LAB_004de4bb:
             ;

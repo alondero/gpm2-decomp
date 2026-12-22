@@ -5,10 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "mail.h"
 #include "team.h"
 
-extern unsigned char DAT_005beb92;
-extern unsigned char DAT_005beb9a;
+extern int unused_0;
 extern unsigned char DAT_005beb9e;
 extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
@@ -50,7 +50,7 @@ void FUN_004da0b0(int param_1)
     f.cache3 = (int)&text_buffer;
     sprintf(f.text, f.cache3,
         (&PTR_s_Alonso_Oil_0071e380)
-        [*(int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c)]);
+        [mail[param_1][page_choice_3].values[0]]);
     draw_text(f.text, 0x78, 0x57, 0);
     f.row = f.row + 0x10;
     LoadStringA(app_instance, 0xbec, &text_buffer, 0xff);
@@ -60,15 +60,15 @@ void FUN_004da0b0(int param_1)
     f.cache5 = (int)&text_buffer;
     sprintf(f.text, f.cache5,
         prefixed_money_text(&DAT_0071a88c,
-        *(unsigned int *)(&DAT_005beb9a + page_choice_3 * 0x2a + param_1 * 0xb7c)),
+        mail[param_1][page_choice_3].values[2]),
         (unsigned int)*(unsigned short *)(&DAT_005beb9e + page_choice_3 * 0x2a + param_1 * 0xb7c));
     f.row = f.row + 0x10;
     draw_text(f.text, 0x78, f.row, 0);
     f.row = f.row + 0x10;
     draw_coloured_panel_text((&PTR_s_Roger_Entwhistle_0071e588)
-        [*(int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c)], 0x122, f.row + 0x20, 0xb);
+        [mail[param_1][page_choice_3].values[0]], 0x122, f.row + 0x20, 0xb);
     text_colour = 0xb;
     draw_text((&PTR_s_Roger_Entwhistle_0071e588)
-        [*(int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c)], 0x122,
+        [mail[param_1][page_choice_3].values[0]], 0x122,
         f.row + 0x32, 0);
 }

@@ -1,15 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00508000.
 
-void FUN_00507e90();
+void close_notice();
 void FUN_00504ca0();
-void FUN_0043b8a0();
+void show_career_options_page();
 
 void FUN_00508000(int param_1)
 {
     if (param_1 == 0) {
-        FUN_00507e90();
+        close_notice();
         FUN_00504ca0();
-        FUN_0043b8a0();
+        show_career_options_page();
     }
 }

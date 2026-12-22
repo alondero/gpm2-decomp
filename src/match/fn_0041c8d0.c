@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041c8d0.
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char page_text[];
 extern char DAT_0069d25e[];
 extern char DAT_0069d268[];
@@ -10,14 +10,14 @@ extern char DAT_006ac4fc[];
 extern char DAT_006ac506[];
 extern char DAT_006ad16c[];
 extern char DAT_006ad176[];
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern char DAT_006b3d4c[];
 extern char DAT_006b3d56[];
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
-extern int DAT_006e8b04;
-extern char DAT_006e9328;
+extern int page_subject;
+extern char staff_kind;
 extern int main_window;
 extern int app_instance;
 extern short current_year;
@@ -31,7 +31,7 @@ extern int FUN_0041dcd0();
 extern int FUN_0041de80();
 extern int FUN_0041e2a0();
 extern int FUN_0041e790();
-extern int FUN_0041ea80();
+extern int show_recruitment_panel();
 extern int FUN_00428040();
 extern int refresh_area();
 extern int show_message();
@@ -45,7 +45,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int atol();
 extern int sprintf();
 
-void FUN_0041c8d0(void)
+void staff_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -72,7 +72,7 @@ void FUN_0041c8d0(void)
         FUN_0046f7d0(1, 5);
         return;
     case 0:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
         }
         else {
             advance_game(0);
@@ -83,9 +83,9 @@ void FUN_0041c8d0(void)
     case 3:
     case 4:
     case 5:
-        switch (DAT_006e9328) {
+        switch (staff_kind) {
         case 4:
-            if (*(int *)(DAT_006b3d56 + DAT_006e8b04 * 0x4c + (6 - active_control) * 4) < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && *(int *)(DAT_006b3d56 + DAT_006e8b04 * 0x4c + (5 - active_control) * 4) > atol((int)(page_text + active_control * 0x32)))) {
+            if (*(int *)(DAT_006b3d56 + page_subject * 0x4c + (6 - active_control) * 4) < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && *(int *)(DAT_006b3d56 + page_subject * 0x4c + (5 - active_control) * 4) > atol((int)(page_text + active_control * 0x32)))) {
                 FUN_00428040();
             }
             else {
@@ -93,7 +93,7 @@ void FUN_0041c8d0(void)
             }
             break;
         case 5:
-            if (*(int *)(DAT_006ac506 + DAT_006e8b04 * 0x4c + (6 - active_control) * 4) < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && *(int *)(DAT_006ac506 + DAT_006e8b04 * 0x4c + (5 - active_control) * 4) > atol((int)(page_text + active_control * 0x32)))) {
+            if (*(int *)(DAT_006ac506 + page_subject * 0x4c + (6 - active_control) * 4) < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && *(int *)(DAT_006ac506 + page_subject * 0x4c + (5 - active_control) * 4) > atol((int)(page_text + active_control * 0x32)))) {
                 FUN_00428040();
             }
             else {
@@ -101,7 +101,7 @@ void FUN_0041c8d0(void)
             }
             break;
         case 6:
-            if (*(int *)(DAT_006ad176 + DAT_006e8b04 * 0x4c + (6 - active_control) * 4) < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && *(int *)(DAT_006ad176 + DAT_006e8b04 * 0x4c + (5 - active_control) * 4) > atol((int)(page_text + active_control * 0x32)))) {
+            if (*(int *)(DAT_006ad176 + page_subject * 0x4c + (6 - active_control) * 4) < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && *(int *)(DAT_006ad176 + page_subject * 0x4c + (5 - active_control) * 4) > atol((int)(page_text + active_control * 0x32)))) {
                 FUN_00428040();
             }
             else {
@@ -109,7 +109,7 @@ void FUN_0041c8d0(void)
             }
             break;
         case 7:
-            if (*(int *)(DAT_0069d268 + DAT_006e8b04 * 0x4e + (6 - active_control) * 4) < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && *(int *)(DAT_0069d268 + DAT_006e8b04 * 0x4e + (5 - active_control) * 4) > atol((int)(page_text + active_control * 0x32)))) {
+            if (*(int *)(DAT_0069d268 + page_subject * 0x4e + (6 - active_control) * 4) < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && *(int *)(DAT_0069d268 + page_subject * 0x4e + (5 - active_control) * 4) > atol((int)(page_text + active_control * 0x32)))) {
                 FUN_00428040();
             }
             else {
@@ -123,38 +123,38 @@ void FUN_0041c8d0(void)
     case 8:
     case 9:
     case 0xa:
-        switch (DAT_006e9328) {
+        switch (staff_kind) {
         case 4:
-            if (*(short *)(DAT_006b3d4c + DAT_006e8b04 * 0x4c + (0xa - active_control) * 2) < 0x32) {
-                DAT_006b3d28 = 1;
-                (*(short *)(DAT_006b3d4c + DAT_006e8b04 * 0x4c + (0xa - active_control) * 2))++;
+            if (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xa - active_control) * 2) < 0x32) {
+                unsaved_changes = 1;
+                (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xa - active_control) * 2))++;
                 FUN_0041e2a0();
                 FUN_0041db30(2);
                 FUN_0041dcd0(2);
             }
             break;
         case 5:
-            if (*(short *)(DAT_006ac4fc + DAT_006e8b04 * 0x4c + (0xa - active_control) * 2) < 0x32) {
-                DAT_006b3d28 = 1;
-                (*(short *)(DAT_006ac4fc + DAT_006e8b04 * 0x4c + (0xa - active_control) * 2))++;
+            if (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xa - active_control) * 2) < 0x32) {
+                unsaved_changes = 1;
+                (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xa - active_control) * 2))++;
                 FUN_0041e2a0();
                 FUN_0041db30(2);
                 FUN_0041dcd0(2);
             }
             break;
         case 6:
-            if (*(short *)(DAT_006ad16c + DAT_006e8b04 * 0x4c + (0xa - active_control) * 2) < 0x32) {
-                DAT_006b3d28 = 1;
-                (*(short *)(DAT_006ad16c + DAT_006e8b04 * 0x4c + (0xa - active_control) * 2))++;
+            if (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xa - active_control) * 2) < 0x32) {
+                unsaved_changes = 1;
+                (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xa - active_control) * 2))++;
                 FUN_0041e2a0();
                 FUN_0041db30(2);
                 FUN_0041dcd0(2);
             }
             break;
         case 7:
-            if (*(short *)(DAT_0069d25e + DAT_006e8b04 * 0x4e + (0xa - active_control) * 2) < 0x32) {
-                DAT_006b3d28 = 1;
-                (*(short *)(DAT_0069d25e + DAT_006e8b04 * 0x4e + (0xa - active_control) * 2))++;
+            if (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xa - active_control) * 2) < 0x32) {
+                unsaved_changes = 1;
+                (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xa - active_control) * 2))++;
                 FUN_0041e2a0();
                 FUN_0041db30(2);
                 FUN_0041dcd0(2);
@@ -167,10 +167,10 @@ void FUN_0041c8d0(void)
     case 0xd:
     case 0xe:
     case 0xf:
-        switch (DAT_006e9328) {
+        switch (staff_kind) {
         case 4:
-            if (*(short *)(DAT_006b3d4c + DAT_006e8b04 * 0x4c + (0xf - active_control) * 2) > 0) {
-                if (FUN_0041de80(player_team, DAT_006e9328) == 1) {
+            if (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xf - active_control) * 2) > 0) {
+                if (FUN_0041de80(player_team, staff_kind) == 1) {
                     FUN_00450770();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
                     _f.local_d0 = (int)title_buffer;
@@ -180,8 +180,8 @@ void FUN_0041c8d0(void)
                 }
                 else {
                     FUN_004c18f0(player_team, 0xf - active_control, 1);
-                    DAT_006b3d28 = 1;
-                    (*(short *)(DAT_006b3d4c + DAT_006e8b04 * 0x4c + (0xf - active_control) * 2))--;
+                    unsaved_changes = 1;
+                    (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xf - active_control) * 2))--;
                     FUN_0041e2a0();
                     FUN_0041db30(2);
                     FUN_0041dcd0(2);
@@ -189,8 +189,8 @@ void FUN_0041c8d0(void)
             }
             break;
         case 5:
-            if (*(short *)(DAT_006ac4fc + DAT_006e8b04 * 0x4c + (0xf - active_control) * 2) > 0) {
-                if (FUN_0041de80(player_team, DAT_006e9328) == 2) {
+            if (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xf - active_control) * 2) > 0) {
+                if (FUN_0041de80(player_team, staff_kind) == 2) {
                     FUN_00450770();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
                     _f.local_d8 = (int)title_buffer;
@@ -200,8 +200,8 @@ void FUN_0041c8d0(void)
                 }
                 else {
                     FUN_004c1b80(player_team, 0xf - active_control, 1);
-                    DAT_006b3d28 = 1;
-                    (*(short *)(DAT_006ac4fc + DAT_006e8b04 * 0x4c + (0xf - active_control) * 2))--;
+                    unsaved_changes = 1;
+                    (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xf - active_control) * 2))--;
                     FUN_0041e2a0();
                     FUN_0041db30(2);
                     FUN_0041dcd0(2);
@@ -209,8 +209,8 @@ void FUN_0041c8d0(void)
             }
             break;
         case 6:
-            if (*(short *)(DAT_006ad16c + DAT_006e8b04 * 0x4c + (0xf - active_control) * 2) > 0) {
-                if (FUN_0041de80(player_team, DAT_006e9328) == 3) {
+            if (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xf - active_control) * 2) > 0) {
+                if (FUN_0041de80(player_team, staff_kind) == 3) {
                     FUN_00450770();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
                     _f.local_e0 = (int)title_buffer;
@@ -220,8 +220,8 @@ void FUN_0041c8d0(void)
                 }
                 else {
                     FUN_004c1620(player_team, 0xf - active_control, 1);
-                    DAT_006b3d28 = 1;
-                    (*(short *)(DAT_006ad16c + DAT_006e8b04 * 0x4c + (0xf - active_control) * 2))--;
+                    unsaved_changes = 1;
+                    (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xf - active_control) * 2))--;
                     FUN_0041e2a0();
                     FUN_0041db30(2);
                     FUN_0041dcd0(2);
@@ -229,8 +229,8 @@ void FUN_0041c8d0(void)
             }
             break;
         case 7:
-            if (*(short *)(DAT_0069d25e + DAT_006e8b04 * 0x4e + (0xf - active_control) * 2) > 0) {
-                if (FUN_0041de80(player_team, DAT_006e9328) == 1) {
+            if (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xf - active_control) * 2) > 0) {
+                if (FUN_0041de80(player_team, staff_kind) == 1) {
                     FUN_00450770();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
                     _f.local_e8 = (int)title_buffer;
@@ -239,8 +239,8 @@ void FUN_0041c8d0(void)
                     show_message(main_window, _f.local_ec, _f.local_e8, 0x30);
                 }
                 else {
-                    DAT_006b3d28 = 1;
-                    (*(short *)(DAT_0069d25e + DAT_006e8b04 * 0x4e + (0xf - active_control) * 2))--;
+                    unsaved_changes = 1;
+                    (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xf - active_control) * 2))--;
                     FUN_0041e2a0();
                     FUN_0041db30(2);
                     FUN_0041dcd0(2);
@@ -250,13 +250,13 @@ void FUN_0041c8d0(void)
         }
         return;
     case 0x11:
-        FUN_0041e790(DAT_006e9328, DAT_006e8b04, 2);
+        FUN_0041e790(staff_kind, page_subject, 2);
     case 0x10:
         FUN_00412a40();
         return;
     case 0x12:
         _f.local_4 = 1;
-        if (*(unsigned char *)(DAT_0069eee4 + player_team * 0xe78 + (DAT_006e9328 - 4) * 0x34) == 0x21) {
+        if (*(unsigned char *)(DAT_0069eee4 + player_team * 0xe78 + (staff_kind - 4) * 0x34) == 0x21) {
             _f.local_4 = 0;
         }
         if (_f.local_4 == 1) {
@@ -268,7 +268,7 @@ void FUN_0041c8d0(void)
             show_message(main_window, (int)_f.local_cc, _f.local_f4, 0);
         }
         else {
-            FUN_0041ea80();
+            show_recruitment_panel();
         }
         return;
     default:

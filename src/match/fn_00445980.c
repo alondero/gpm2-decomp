@@ -19,7 +19,7 @@ int FUN_00445c10(void);
 int FUN_00445cf0(unsigned int param_1, int param_2, int param_3, unsigned char param_4, int param_5, char param_6);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_00445980(void)
+void draw_swap_drivers_panel(void)
 {
     struct {
         int cccc;

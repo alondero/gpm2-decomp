@@ -6,7 +6,7 @@ int draw_panel_title(int param_1);
 int FUN_00446680(unsigned int param_1, int param_2);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_00446620(void)
+void draw_select_team_panel(void)
 {
     int local_8;
 

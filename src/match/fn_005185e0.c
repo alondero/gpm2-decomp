@@ -1,11 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005185e0.
 
+#include "result.h"
 #include "car.h"
 
-extern char DAT_00638818[];
-extern char DAT_0063881a[];
-extern char DAT_0063881c[];
 extern short DAT_00651b78;
 extern char DAT_0066d110[];
 extern short car_count;
@@ -18,11 +16,11 @@ extern char text_colour;
 extern int app_instance;
 extern int load_backdrop();
 extern int FUN_0050b630();
-extern int FUN_00527180();
+extern int car_number();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_005185e0(void)
+void draw_pit_board_panel(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -53,15 +51,15 @@ void FUN_005185e0(void)
     _f.local_ec = 0;
     _f.local_f0 = -1;
     _f.local_e0 = -1;
-    DAT_00651b78 = *(short *)(DAT_00638818 + page_choice_1 * 0xe);
-    DAT_0066d26c = *(short *)(DAT_0063881a + page_choice_1 * 0xe);
-    DAT_0066d408 = *(short *)(DAT_0063881c + page_choice_1 * 0xe);
+    DAT_00651b78 = last_lap_times[page_choice_1].minutes;
+    DAT_0066d26c = last_lap_times[page_choice_1].seconds;
+    DAT_0066d408 = last_lap_times[page_choice_1].fraction;
     load_backdrop("pitboard.pcx", 0x34);
     text_colour = 0xb;
     FUN_0050b630((int)DAT_0066d110, _f.local_dc, _f.local_e4);
     LoadStringA(app_instance, 0x23bd, (int)text_buffer, 0xff);
     _f.local_f4 = (int)text_buffer;
-    sprintf((int)_f.local_cc, _f.local_f4, FUN_00527180(page_choice_1));
+    sprintf((int)_f.local_cc, _f.local_f4, car_number(page_choice_1));
     _f.local_e4 += 0x19;
     FUN_0050b630((int)_f.local_cc, _f.local_dc, _f.local_e4);
     if (session_type == 5) {
@@ -75,9 +73,9 @@ void FUN_005185e0(void)
     else {
         _f.local_e4 += 0x1b;
     }
-    _f.local_e8 = *(short *)(DAT_00638818 + page_choice_1 * 0xe);
-    _f.local_4 = *(short *)(DAT_0063881a + page_choice_1 * 0xe);
-    _f.local_d4 = *(short *)(DAT_0063881c + page_choice_1 * 0xe);
+    _f.local_e8 = last_lap_times[page_choice_1].minutes;
+    _f.local_4 = last_lap_times[page_choice_1].seconds;
+    _f.local_d4 = last_lap_times[page_choice_1].fraction;
     LoadStringA(app_instance, 0x23bf, (int)text_buffer, 0xff);
     _f.local_fc = (int)text_buffer;
     sprintf((int)_f.local_cc, _f.local_fc, _f.local_e8, _f.local_4, _f.local_d4);
@@ -99,7 +97,7 @@ void FUN_005185e0(void)
     if (_f.local_f0 != -1 && session_type == 5) {
         LoadStringA(app_instance, 0x23c0, (int)text_buffer, 0xff);
         _f.local_100 = (int)text_buffer;
-        sprintf((int)_f.local_cc, _f.local_100, FUN_00527180(_f.local_f0));
+        sprintf((int)_f.local_cc, _f.local_100, car_number(_f.local_f0));
     }
     else {
         LoadStringA(app_instance, 0x23c2, (int)text_buffer, 0xff);
@@ -111,7 +109,7 @@ void FUN_005185e0(void)
     if (_f.local_e0 != -1 && session_type == 5) {
         LoadStringA(app_instance, 0x23c1, (int)text_buffer, 0xff);
         _f.local_108 = (int)text_buffer;
-        sprintf((int)_f.local_cc, _f.local_108, FUN_00527180(_f.local_e0));
+        sprintf((int)_f.local_cc, _f.local_108, car_number(_f.local_e0));
     }
     else {
         LoadStringA(app_instance, 0x23c3, (int)text_buffer, 0xff);

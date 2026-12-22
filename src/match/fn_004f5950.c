@@ -11,8 +11,8 @@ extern int DAT_0071755c;
 extern int DAT_00717608;
 extern int current_window;
 extern int __stdcall FUN_00401710(int, int, int, int);
-extern int FUN_00408740();
-extern int FUN_004f5250();
+extern int use_palette();
+extern int destroy_window();
 extern int FUN_004f5dc0();
 extern int FUN_004f5e30();
 extern int store_window();
@@ -72,7 +72,7 @@ int __stdcall FUN_004f5950(int param_1, int param_2, int param_3, int param_4)
     case 0xf:
         _f.local_48 = BeginPaint(param_1, (int)_f.local_40);
         if (palette != 0) {
-            FUN_00408740(_f.local_48, palette, 0);
+            use_palette(_f.local_48, palette, 0);
         }
         FUN_004f5dc0(param_1);
         EndPaint(param_1, (int)_f.local_40);
@@ -126,7 +126,7 @@ int __stdcall FUN_004f5950(int param_1, int param_2, int param_3, int param_4)
         }
         return 0;
     case 0x10:
-        FUN_004f5250(current_window);
+        destroy_window(current_window);
         return 0;
     }
     return DefWindowProcA(param_1, param_2 & 0xffff, param_3, param_4);

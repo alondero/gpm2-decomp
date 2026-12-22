@@ -9,10 +9,10 @@ void FUN_005197b0();
 void FUN_0051a3e0();
 void FUN_0051ae30();
 void FUN_0051b890();
-void FUN_00528d40();
-void FUN_005300e0();
+void draw_car_data_page();
+void draw_fastest_pit_times_page();
 
-void FUN_00519530(void)
+void draw_race_list_page(void)
 {
     switch (page_choice_1) {
     case 0:
@@ -35,10 +35,10 @@ void FUN_00519530(void)
         FUN_0051b890();
         break;
     case 6:
-        FUN_00528d40();
+        draw_car_data_page();
         break;
     case 9:
-        FUN_005300e0();
+        draw_fastest_pit_times_page();
         break;
     default:
         load_backdrop("lastrace.pcx", 4);

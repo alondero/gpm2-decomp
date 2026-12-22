@@ -17,7 +17,7 @@ int FUN_004f4600(void);
 int atoi();
 int sprintf();
 
-void FUN_004f36f0(void)
+void supplier_offer_panel_action(void)
 {
     int iVar1;
 

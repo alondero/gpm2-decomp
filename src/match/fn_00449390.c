@@ -16,11 +16,11 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int show_panel(unsigned char param_1);
 int load_backdrop(char *param_1, unsigned int param_2);
-int FUN_004494d0(void);
-int FUN_004498b0(void);
-int FUN_00449fb0(unsigned char param_1);
+int draw_customise_drivers_panel(void);
+int customise_drivers_panel_action(void);
+int add_customise_buttons(unsigned char param_1);
 
-void FUN_00449390(void)
+void show_customise_drivers_panel(void)
 {
     struct {
         int ff;
@@ -41,11 +41,11 @@ void FUN_00449390(void)
     load_backdrop(s_custom_pcx_00717380, 0x14);
     LoadStringA(app_instance, 0x242f, &text_buffer, 0xff);
     f.ff = (int)&text_buffer;
-    open_panel(f.ff, 0x260, 0x168, 0, FUN_004494d0, FUN_004498b0);
+    open_panel(f.ff, 0x260, 0x168, 0, draw_customise_drivers_panel, customise_drivers_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     panel_flags = panel_flags | 0x20;
-    FUN_00449fb0(1);
+    add_customise_buttons(1);
     add_panel_hotspot(1, f.y1 - panel_x, f.kk, 0x88, 0xd0);
     add_panel_hotspot(1, f.y2 - panel_x, f.kk, 0x88, 0xd0);
     add_panel_hotspot(2, f.y3 - panel_x, f.kk, 0x88, 0xd0);

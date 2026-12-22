@@ -6,17 +6,17 @@
 #include "team.h"
 
 extern short car_count;
-extern unsigned char DAT_0069ced4;
-extern short DAT_0069cefa;
-extern unsigned short DAT_0069cefc;
+extern unsigned char newest_legal_part;
+extern short minimum_weight;
+extern unsigned short banned_driver_aids;
 extern short race_index;
 extern unsigned char DAT_006b4794;
 extern unsigned char DAT_006b47f4;
-extern unsigned char DAT_00715f80;
+extern unsigned char part_count;
 unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
-void FUN_004c3c40(unsigned char param_1, unsigned char param_2, unsigned char param_3, ...);
+void add_event(unsigned char param_1, unsigned char param_2, unsigned char param_3, ...);
 int newest_part(int param_1, int param_2);
-void FUN_004e59b0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+void add_news(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int rand();
 
 void FUN_004c8680(int param_1)
@@ -40,7 +40,7 @@ void FUN_004c8680(int param_1)
             f.flagged = 0;
             f.driver = (int)cars[f.row].team;
             f.session = (unsigned int)drivers[cars[f.row].driver].seat;
-            if ((DAT_0069cefc & *(unsigned short *)(&DAT_006b4794 + ((f.session * 9) << 4) + ((f.driver * 0x1b) << 4))) != 0) {
+            if ((banned_driver_aids & *(unsigned short *)(&DAT_006b4794 + ((f.session * 9) << 4) + ((f.driver * 0x1b) << 4))) != 0) {
                 f.flagged = 1;
             }
             for (f.inner = 0; f.inner < 0x10; f.inner = f.inner + 1) {
@@ -51,10 +51,10 @@ void FUN_004c8680(int param_1)
                     f.candidate = f.inner;
                 }
                 part_name(f.driver, f.session, f.candidate, 0, &f.value);
-                if ((unsigned char)(&DAT_00715f80)[f.candidate] - 1 == f.value) {
+                if ((unsigned char)(&part_count)[f.candidate] - 1 == f.value) {
                     f.value = newest_part(f.driver, f.candidate);
                 }
-                if ((int)*(char *)((int)&DAT_0069ced4 + f.candidate) < (int)f.value) {
+                if ((int)*(char *)((int)&newest_legal_part + f.candidate) < (int)f.value) {
                     f.flagged = 1;
                 }
             }
@@ -62,8 +62,8 @@ void FUN_004c8680(int param_1)
                 teams[f.driver].times_cheated++;
                 f.value = (unsigned int)teams[f.driver].times_cheated;
                 if (((((int)((0x13 - (unsigned int)teams[f.driver].position) * rand()) / 0x7fff < (int)f.value) ||
-                    ((DAT_0069cefc & (*(unsigned short *)(&DAT_006b4794 + ((f.session * 9) << 4) + ((f.driver * 0x1b) << 4)) & 4 | 0x40)) != 0)) ||
-                    (*(short *)(&DAT_006b47f4 + ((f.session * 9) << 4) + ((f.driver * 0x1b) << 4)) < DAT_0069cefa)) &&
+                    ((banned_driver_aids & (*(unsigned short *)(&DAT_006b4794 + ((f.session * 9) << 4) + ((f.driver * 0x1b) << 4)) & 4 | 0x40)) != 0)) ||
+                    (*(short *)(&DAT_006b47f4 + ((f.session * 9) << 4) + ((f.driver * 0x1b) << 4)) < minimum_weight)) &&
                     (*(unsigned char *)(f.driver + param_1) == 0)) {
                     f.amount = 0;
                     f.small_level = 0;
@@ -89,9 +89,9 @@ void FUN_004c8680(int param_1)
                     if (f.value != 2) {
                         f.not_two = 1;
                     }
-                    FUN_004c3c40(2, f.driver, 1, 2, f.session, f.value, f.amount, f.small_level, f.not_two, f.row, 0xffffffff);
+                    add_event(2, f.driver, 1, 2, f.session, f.value, f.amount, f.small_level, f.not_two, f.row, 0xffffffff);
                     if (((race_index & 7) == 0) && (teams[f.driver].control == 0)) {
-                        FUN_004e59b0(0x10, f.driver, ((rand() * 10) / 0x7fff) << 2);
+                        add_news(0x10, f.driver, ((rand() * 10) / 0x7fff) << 2);
                     }
                     *(unsigned char *)(f.driver + param_1) = 1;
                 }

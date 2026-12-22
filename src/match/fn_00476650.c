@@ -16,7 +16,7 @@ extern int FUN_004757b0();
 extern int FUN_00476520();
 extern int FUN_00476ab0();
 
-void FUN_00476650(void)
+void design_spending_page_action(void)
 {
 #pragma pack(push, 1)
     struct {

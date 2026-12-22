@@ -3,7 +3,7 @@
 
 extern int network_player;
 extern int network_players;
-extern unsigned char DAT_00589f00[];
+extern unsigned char link_players[];
 extern int DAT_005487a0;
 extern int DAT_005487b0;
 extern int DAT_005487dc;
@@ -13,7 +13,7 @@ int FUN_00537fc0(int, int, int, int, int);
 int set_cursor(int);
 int FUN_00538a50();
 int FUN_00538390(int);
-void FUN_00509b10(char *);
+void no_action(char *);
 void FUN_00538980(int);
 int sprintf(char *, char *, ...);
 __declspec(dllimport) int __stdcall GetComputerNameA(char *name, int *length);
@@ -27,7 +27,7 @@ int FUN_005387b0(int param_1, int param_2)
     } f;
 
     f.length = 0x14;
-    GetComputerNameA((char *)DAT_00589f00 + 4, &f.length);
+    GetComputerNameA((char *)link_players + 4, &f.length);
     DAT_005487b0 = param_2;
     if (param_2 != 0) {
         f.result = FUN_00538030(param_1);
@@ -35,9 +35,9 @@ int FUN_005387b0(int param_1, int param_2)
             return 0;
         }
         network_player = 0;
-        f.result = FUN_00537fc0((int)&DAT_005487dc, (int)(DAT_00589f00 + 4), 0, 0, 0);
-        DAT_00589f00[network_player * 0x22 + 0x21] = 0;
-        DAT_00589f00[network_player * 0x22] = 1;
+        f.result = FUN_00537fc0((int)&DAT_005487dc, (int)(link_players + 4), 0, 0, 0);
+        link_players[network_player * 0x22 + 0x21] = 0;
+        link_players[network_player * 0x22] = 1;
     } else {
         set_cursor(0x7f00);
         if (FUN_00538a50() == 0) {
@@ -47,7 +47,7 @@ int FUN_005387b0(int param_1, int param_2)
         if (f.result < 0) {
             return 0;
         }
-        f.result = FUN_00537fc0((int)&DAT_005487dc, (int)(DAT_00589f00 + 4), 0, 0, 0);
+        f.result = FUN_00537fc0((int)&DAT_005487dc, (int)(link_players + 4), 0, 0, 0);
     }
     if (f.result < 0) {
         return 0;
@@ -55,7 +55,7 @@ int FUN_005387b0(int param_1, int param_2)
     DAT_00589f1c = DAT_005487dc;
     network_players++;
     sprintf(f.text, "num=%d", network_players);
-    FUN_00509b10(f.text);
+    no_action(f.text);
     FUN_00538980(0);
     return 1;
 }

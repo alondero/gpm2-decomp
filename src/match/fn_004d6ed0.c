@@ -10,7 +10,7 @@ extern double DAT_007140f0;
 extern double DAT_007140f8;
 extern int FUN_0040fba0();
 extern int show_area();
-extern int FUN_00507f90();
+extern int wait_for_network();
 extern int abs();
 extern double acos();
 extern double asin();
@@ -94,6 +94,6 @@ void FUN_004d6ed0(void)
             }
         }
         show_area(0, 0, 0x280, 0x1cc);
-        FUN_00507f90(0xa);
+        wait_for_network(0xa);
     }
 }

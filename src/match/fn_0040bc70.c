@@ -6,7 +6,7 @@ extern int pressed_key;
 extern char DAT_00715434[];
 struct block_10 { char bytes[10]; };
 extern int ignore_key();
-extern int FUN_0040fc10();
+extern int show_cheat_panel();
 extern int tolower();
 
 void FUN_0040bc70(void)
@@ -22,7 +22,7 @@ void FUN_0040bc70(void)
         DAT_006ba6e3++;
         if (*(char *)(_f.local_c + DAT_006ba6e3) == 0) {
             DAT_006ba6e3 = 0;
-            FUN_0040fc10();
+            show_cheat_panel();
         }
     }
     else {

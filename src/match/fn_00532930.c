@@ -1,14 +1,14 @@
 // MATCH: exact
 extern int network_player;
-extern int DAT_00589fa4;
+extern int race_list_owner;
 extern int active_control;
 void FUN_00532910();
-void FUN_00519670();
+void race_list_page_action();
 
 void __stdcall FUN_00532930(int a, int b, int c, int d)
 {
     FUN_00532910();
-    DAT_00589fa4 = network_player;
+    race_list_owner = network_player;
     active_control = 1;
-    FUN_00519670();
+    race_list_page_action();
 }

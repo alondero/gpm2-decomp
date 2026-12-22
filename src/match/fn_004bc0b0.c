@@ -16,7 +16,7 @@ int FUN_004724d0(void);
 int FUN_004bc6b0(void);
 int FUN_004bedf0(void);
 int FUN_004bf170(void);
-int FUN_004c3c40(unsigned char param_1, unsigned char param_2, unsigned char param_3);
+int add_event(unsigned char param_1, unsigned char param_2, unsigned char param_3);
 int FUN_004cbb90(unsigned char param_1, unsigned char param_2, unsigned char param_3);
 int FUN_004d1630(void);
 int rand();
@@ -34,7 +34,7 @@ void FUN_004bc0b0(void)
     for (dd = 0; dd < 0xd; dd = dd + 1) {
         if ((teams[dd].control == 1) &&
             ((((unsigned int)teams[dd].cash <= 0 || (season_number == '\n')) ||
-            ((season_number == 2 && (teams[0].field_774 != 0)))))) {
+            ((season_number == 2 && (teams[0].scenario != 0)))))) {
             teams[dd].control = 5;
         }
     }
@@ -43,15 +43,15 @@ void FUN_004bc0b0(void)
             jj = (rand() * 3) / 0x7fff;
             switch (jj) {
             case 1:
-                if (500000 < drivers[dd].field_2c) {
-                    drivers[dd].field_2c =
-                        drivers[dd].field_2c - 500000;
+                if (500000 < drivers[dd].asking_price) {
+                    drivers[dd].asking_price =
+                        drivers[dd].asking_price - 500000;
                 }
                 break;
             case 2:
-                if (drivers[dd].field_2c < 3500000) {
-                    drivers[dd].field_2c =
-                        drivers[dd].field_2c + 500000;
+                if (drivers[dd].asking_price < 3500000) {
+                    drivers[dd].asking_price =
+                        drivers[dd].asking_price + 500000;
                 }
                 break;
             }
@@ -62,21 +62,21 @@ void FUN_004bc0b0(void)
             jj = (rand() * 3) / 0x7fff;
             switch (jj) {
             case 1:
-                if (500000 < drivers[dd].field_2c) {
-                    drivers[dd].field_2c =
-                        drivers[dd].field_2c - 500000;
+                if (500000 < drivers[dd].asking_price) {
+                    drivers[dd].asking_price =
+                        drivers[dd].asking_price - 500000;
                 }
                 break;
             case 2:
-                if (drivers[dd].field_2c < 3500000) {
-                    drivers[dd].field_2c =
-                        drivers[dd].field_2c + 5000000;
+                if (drivers[dd].asking_price < 3500000) {
+                    drivers[dd].asking_price =
+                        drivers[dd].asking_price + 5000000;
                 }
                 break;
             }
         }
     }
-    FUN_004c3c40(0x26, 0, 1, 1, 0xffffffff);
+    add_event(0x26, 0, 1, 1, 0xffffffff);
     if ((network_mode != 0) && (network_player == 0)) {
         for (dd = 1; dd < (network_players + 0); dd = dd + 1) {
             if (teams[dd].control == 1) {
@@ -109,13 +109,13 @@ void FUN_004bc0b0(void)
     for (dd = 0; dd < 0xd; dd = dd + 1) {
         if ((teams[dd].control == 1) &&
             (teams[dd].facility_state[5] == 2)) {
-            teams[dd].field_afa =
-                teams[dd].field_afa + 100;
-            teams[dd].field_afc =
-                teams[dd].field_afc + 0x3c;
+            teams[dd].chassis_test_laps =
+                teams[dd].chassis_test_laps + 100;
+            teams[dd].engine_test_laps =
+                teams[dd].engine_test_laps + 0x3c;
         }
     }
-    FUN_004c3c40(9, 0, 1, 1, 0xffffffff);
+    add_event(9, 0, 1, 1, 0xffffffff);
     if ((network_mode != 0) && (network_player == 0)) {
         for (dd = 1; dd < (network_players + 0); dd = dd + 1) {
             if (teams[dd].control == 1) {

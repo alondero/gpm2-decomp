@@ -5,7 +5,7 @@
 #include "team.h"
 
 extern int DAT_00589fdc;
-extern short DAT_00645d02;
+extern short page_context;
 extern int DAT_0066d1a4;
 extern unsigned char DAT_006973d8;
 extern char DAT_006973d9;
@@ -26,7 +26,7 @@ extern int FUN_00443160();
 extern int FUN_00443f30();
 extern int show_area();
 extern int show_message();
-extern int FUN_0046a170();
+extern int load_car_setup_page();
 extern int book_payment();
 extern int restore_area();
 extern int money_text();
@@ -35,7 +35,7 @@ extern int FUN_00518d50();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_00443460(void)
+void choose_circuit_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -59,7 +59,7 @@ void FUN_00443460(void)
     switch (active_control) {
         return;
     case 1:
-        if (DAT_00645d02 == 0) {
+        if (page_context == 0) {
             teams[page_choice_1].home_circuit = (char)DAT_006973d8;
             teams[page_choice_1].home_country = DAT_006973d9;
         }
@@ -87,7 +87,7 @@ void FUN_00443460(void)
             return;
         }
     case 2:
-        if (DAT_00645d02 == 0) {
+        if (page_context == 0) {
             draw_page_background(0x63);
             if (page_choice_2 == 0) {
                 FUN_0043cc80();
@@ -98,9 +98,9 @@ void FUN_00443460(void)
         }
         else {
             if (DAT_0066d1a4 == 1) {
-                DAT_00645d02 = 0;
+                page_context = 0;
                 DAT_00589fdc = 0;
-                FUN_0046a170();
+                load_car_setup_page();
             }
             else {
                 FUN_00518d50(0, 0);
@@ -108,7 +108,7 @@ void FUN_00443460(void)
         }
         return;
     default:
-        if (DAT_00645d02 == 7 && FUN_00442a60(player_team, active_control - 3) == 0) {
+        if (page_context == 7 && FUN_00442a60(player_team, active_control - 3) == 0) {
             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
             _f.local_ec = (int)title_buffer;
             LoadStringA(app_instance, 0x3b33, (int)text_buffer, 0xff);

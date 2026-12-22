@@ -8,7 +8,7 @@ extern int draw_page_background();
 extern int FUN_0041ac80();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_0041ab00(void)
+void draw_injured_drivers_page(void)
 {
 #pragma pack(push, 1)
     struct {

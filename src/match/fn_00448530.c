@@ -5,10 +5,10 @@ extern char DAT_0069c900;
 extern int main_window;
 extern char DAT_0071625a;
 extern int FUN_00448800();
-extern int FUN_004488d0();
+extern int stop_time_limit();
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
-void FUN_00448530(void)
+void start_time_limit(void)
 {
     return;
     DAT_0069c900 = 0;
@@ -17,6 +17,6 @@ void FUN_00448530(void)
         FUN_00448800(1, 1);
     }
     else {
-        FUN_004488d0();
+        stop_time_limit();
     }
 }

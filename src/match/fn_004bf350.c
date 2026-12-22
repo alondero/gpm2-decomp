@@ -10,7 +10,7 @@ extern unsigned char DAT_006bec30;
 extern unsigned char DAT_006dfa4e;
 extern unsigned char DAT_006dfa50;
 extern unsigned char DAT_006e8b30;
-int FUN_004e59b0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int add_news(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 unsigned int FUN_004f1d00(unsigned int param_1, int param_2, unsigned int param_3);
 int rand();
 
@@ -60,14 +60,14 @@ void FUN_004bf350(void)
     if ((season_number != 9) || (race_index != 0)) {
         if (s.uVar5 < 5) {
             if (s.sVar1 < *(short *)(&DAT_006dfa4e + s.uVar5 * 0x24)) {
-                FUN_004e59b0(0x2a, 0, 0);
+                add_news(0x2a, 0, 0);
             }
             else if (*(short *)(&DAT_006dfa4e + s.uVar5 * 0x24) < s.sVar1) {
-                FUN_004e59b0(0x2b, 0, 0);
+                add_news(0x2b, 0, 0);
             }
         }
         if (*(short *)(&DAT_006bec2e + (unsigned int)teams[0].tyre_supplier * 0x24) != s.sVar2) {
-            FUN_004e59b0(0x1e, 0, 0);
+            add_news(0x1e, 0, 0);
         }
     }
 }

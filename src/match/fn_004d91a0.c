@@ -18,7 +18,7 @@ extern short player_team;
 extern char text_colour;
 extern char title_buffer[];
 extern int app_instance;
-extern char DAT_0071d330[];
+extern char component_names[];
 extern char DAT_0071e6f8[];
 extern int draw_text();
 extern int draw_coloured_panel_text();
@@ -260,7 +260,7 @@ void FUN_004d91a0(int param_1)
     case 4:
         LoadStringA(app_instance, 0x2359, (int)text_buffer, 0xff);
         _f.local_284 = (int)text_buffer;
-        sprintf((int)_f.local_100, _f.local_284, *(int *)(DAT_0071d330 + *(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a) * 4));
+        sprintf((int)_f.local_100, _f.local_284, *(int *)(component_names + *(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a) * 4));
         draw_text((int)_f.local_100, 0x78, _f.local_10c, 0);
         break;
     }

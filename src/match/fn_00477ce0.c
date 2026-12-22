@@ -20,7 +20,7 @@ int load_backdrop(char *param_1, unsigned int param_2);
 int save_screen(void);
 int sprintf();
 
-void FUN_00477ce0(void)
+void draw_research_menu_page(void)
 {
     int iVar1;
     int iVar2;

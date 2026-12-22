@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045f690.
 
-extern char DAT_004544d0[];
-extern char DAT_00457870[];
+extern char draw_internals_page[];
+extern char draw_externals_page[];
 extern int network_mode;
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_draw;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
@@ -18,17 +18,17 @@ extern int panel_control;
 extern char DAT_007179f8[];
 extern char DAT_007179fc[];
 extern int close_panel();
-extern int FUN_0040d630();
+extern int draw_team_bar();
 extern int show_message();
 extern int FUN_00454370();
 extern int FUN_004555a0();
 extern int FUN_0045fc30();
 extern int FUN_0046d070();
 extern int FUN_0046ec20();
-extern int FUN_004ac150();
+extern int save_or_load();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_0045f690(void)
+void copy_plans_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -56,7 +56,7 @@ void FUN_0045f690(void)
     _f.local_c = page_choice_2;
     _f.local_14 = 0;
     close_panel(0);
-    if (DAT_00645d02 == 6) {
+    if (page_context == 6) {
         _f.local_4 = player_team;
         _f.local_c = 2;
     }
@@ -64,7 +64,7 @@ void FUN_0045f690(void)
         _f.local_4 = page_choice_1;
     }
     if (_f.local_8 != 0) {
-        DAT_006b3d28 = 1;
+        unsaved_changes = 1;
     }
     switch (_f.local_8) {
     case 0:
@@ -73,7 +73,7 @@ void FUN_0045f690(void)
     case 1:
         _f.local_1c = 0;
         _f.local_10 = _f.local_1c;
-        if (DAT_00645d02 == 6) {
+        if (page_context == 6) {
             for (_f.local_18 = 0; _f.local_18 < 3; _f.local_18++) {
                 _f.local_10++;
                 if (FUN_0045fc30(page_choice_1, page_choice_2, _f.local_4, _f.local_18) != 0) {
@@ -155,7 +155,7 @@ void FUN_0045f690(void)
         _f.local_14 = 1;
         break;
     case 4:
-        if (DAT_00645d02 == 6) {
+        if (page_context == 6) {
             if (FUN_0045fc30(page_choice_1, page_choice_2, _f.local_4, 2) != 0) {
                 LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
                 _f.local_40 = (int)title_buffer;
@@ -165,12 +165,12 @@ void FUN_0045f690(void)
             }
         }
         else {
-            FUN_004ac150(0x100, (int)DAT_007179f8);
+            save_or_load(0x100, (int)DAT_007179f8);
         }
         FUN_004555a0(0x56, 0x3a, 1);
         break;
     case 5:
-        if (FUN_004ac150(0x200, (int)DAT_007179fc) != 0) {
+        if (save_or_load(0x200, (int)DAT_007179fc) != 0) {
             return;
         }
         else {
@@ -185,14 +185,14 @@ void FUN_0045f690(void)
         FUN_0046ec20();
     }
     else {
-        if (page_draw == (int)DAT_004544d0) {
+        if (page_draw == (int)draw_internals_page) {
             FUN_004555a0(0x56, 0x3a, 1);
         }
         else {
-            if (page_draw == (int)DAT_00457870) {
+            if (page_draw == (int)draw_externals_page) {
                 FUN_004555a0(0x56, 0x3a, 1);
             }
         }
-        FUN_0040d630(1);
+        draw_team_bar(1);
     }
 }

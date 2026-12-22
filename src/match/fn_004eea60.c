@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004eea60.
 
-int FUN_004eea70();
+int show_microprose_logo_page();
 
 void FUN_004eea60()
 {
-    FUN_004eea70();
+    show_microprose_logo_page();
 }

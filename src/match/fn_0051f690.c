@@ -7,7 +7,7 @@ extern int DAT_0054dfb0;
 extern int DAT_0054e134;
 extern signed char DAT_00645de0[];
 extern unsigned char *DAT_00638ba8;
-extern unsigned short DAT_00638bb0[];
+extern unsigned short grid_slots[];
 void FUN_0051f4e0();
 
 void FUN_0051f690(void)
@@ -23,7 +23,7 @@ void FUN_0051f690(void)
             cars[ii].state = 0x85;
             cars[ii].stop_counter = 0x10e;
             jj = 0x82;
-            cars[ii].track_position = DAT_00638bb0[jj];
+            cars[ii].track_position = grid_slots[jj];
             jj++;
             FUN_0051f4e0(ii, 0xa);
             cars[ii].laps_since_pit = 1;

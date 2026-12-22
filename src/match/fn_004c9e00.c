@@ -19,7 +19,7 @@ extern char designer_names[];
 extern char commercial_manager_names[];
 extern char DAT_006b3d4c[];
 extern char text_buffer[];
-extern char DAT_006e9328;
+extern char staff_kind;
 extern int main_window;
 extern int app_instance;
 extern int FUN_0041de80();
@@ -31,7 +31,7 @@ extern int find_mechanic();
 extern int find_commercial_manager();
 extern int FUN_0044d8a0();
 extern int trim_name();
-extern int FUN_004c3c40();
+extern int add_event();
 extern int FUN_004cbb90();
 extern int FUN_004cce10();
 extern int FUN_004cd1d0();
@@ -153,7 +153,7 @@ void FUN_004c9e00(void)
             if (teams[_f.local_7c4].engine_seasons == 0 && teams[_f.local_7c4].engine_races_left == 0x10) {
                 send_mail(_f.local_7c4, 0, 0xe, 7, teams[_f.local_7c4].engine_seasons, -1);
                 if (season_number != 9 || race_index != 0) {
-                    FUN_004c3c40(0x13, _f.local_7c4, 1, -1);
+                    add_event(0x13, _f.local_7c4, 1, -1);
                     FUN_004cbb90(0x13, _f.local_7c4, 1, -1);
                 }
             }
@@ -253,7 +253,7 @@ void FUN_004c9e00(void)
         if (teams[_f.local_7c4].control != 2) {
             if (*(int *)(_f.local_670 + _f.local_7c4 * 4) != -1) {
                 if (*(int *)(_f.local_800 + _f.local_7c4 * 4) == -1) {
-                    DAT_006e9328 = 4;
+                    staff_kind = 4;
                     FUN_0041fa00();
                     _f.local_7c8 = FUN_00426e40(4, 0);
                     FUN_004cce10(_f.local_7c4, 4, _f.local_7c8);
@@ -265,9 +265,9 @@ void FUN_004c9e00(void)
             }
             if (*(int *)(_f.local_498 + _f.local_7c4 * 4) != -1) {
                 if (*(int *)(_f.local_6a8 + _f.local_7c4 * 4) == -1) {
-                    DAT_006e9328 = 5;
+                    staff_kind = 5;
                     FUN_0041fa00();
-                    _f.local_7c8 = FUN_00426e40(DAT_006e9328, 0);
+                    _f.local_7c8 = FUN_00426e40(staff_kind, 0);
                     FUN_004cce10(_f.local_7c4, 5, _f.local_7c8);
                 }
                 if (*(int *)(_f.local_6a8 + _f.local_7c4 * 4) == 0x20) {
@@ -277,7 +277,7 @@ void FUN_004c9e00(void)
             }
             if (*(int *)(_f.local_634 + _f.local_7c4 * 4) != -1) {
                 if (*(int *)(_f.local_700 + _f.local_7c4 * 4) == -1) {
-                    DAT_006e9328 = 6;
+                    staff_kind = 6;
                     FUN_0041fa00();
                     _f.local_7c8 = FUN_00426e40(6, 0);
                     FUN_004cce10(_f.local_7c4, 6, _f.local_7c8);
@@ -289,7 +289,7 @@ void FUN_004c9e00(void)
             }
             if (*(int *)(_f.local_7bc + _f.local_7c4 * 4) != -1) {
                 if (*(int *)(_f.local_5fc + _f.local_7c4 * 4) == -1) {
-                    DAT_006e9328 = 7;
+                    staff_kind = 7;
                     FUN_0041fa00();
                     _f.local_7c8 = FUN_00426e40(7, 0);
                     FUN_004cce10(_f.local_7c4, 7, _f.local_7c8);

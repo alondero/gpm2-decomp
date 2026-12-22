@@ -21,11 +21,11 @@ int advance_game(char param_1);
 int show_main_page(void);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int icon_bar_action(void);
-int FUN_0047b280(void);
-int FUN_0047e8e0(void);
+int show_sponsor_offers_panel(void);
+int show_sponsors_time_page(void);
 int FUN_004d77a0(void);
 
-void FUN_00479e70(void)
+void sponsor_zones_page_action(void)
 {
     struct {
         int ss;
@@ -43,7 +43,7 @@ void FUN_00479e70(void)
         case 1:
             FUN_004d77a0();
             if (DAT_0067dc3c == 1) {
-                FUN_0047e8e0();
+                show_sponsors_time_page();
             }
             else {
                 show_main_page();
@@ -77,7 +77,7 @@ void FUN_00479e70(void)
                     show_message(main_window, frame.ss, frame.ff, 0);
                 }
                 else {
-                    FUN_0047b280();
+                    show_sponsor_offers_panel();
                 }
             }
             break;

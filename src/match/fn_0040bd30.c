@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char DAT_0066d410[];
 extern int page_choice_1;
 extern char team_names[];
@@ -12,7 +12,7 @@ extern char manufacturer_names[];
 extern char DAT_006daf00[];
 extern short player_team;
 extern char text_colour;
-extern int DAT_006e8b04;
+extern int page_subject;
 extern char DAT_00715080;
 extern char team_bar_shown;
 extern char DAT_007156f4[];
@@ -93,7 +93,7 @@ void draw_page_background(char param_1)
         _f.local_14 = 0x189;
         _f.local_8 = 9;
         _f.local_124 = page_choice_1;
-        if (DAT_00645d02 == 5 || DAT_00645d02 == 7) {
+        if (page_context == 5 || page_context == 7) {
             _f.local_1c = 0;
         }
         break;
@@ -102,7 +102,7 @@ void draw_page_background(char param_1)
         _f.local_14 = 0x189;
         _f.local_8 = 9;
         _f.local_124 = page_choice_1;
-        if (DAT_00645d02 == 5 || DAT_00645d02 == 7) {
+        if (page_context == 5 || page_context == 7) {
             _f.local_1c = 0;
         }
         break;
@@ -111,7 +111,7 @@ void draw_page_background(char param_1)
         _f.local_8 = 0x13;
         strcat((int)&_f.local_120, "bench2.pcx");
         _f.local_124 = page_choice_1;
-        if (DAT_00645d02 == 5 || DAT_00645d02 == 7) {
+        if (page_context == 5 || page_context == 7) {
             _f.local_1c = 0;
         }
         break;
@@ -120,7 +120,7 @@ void draw_page_background(char param_1)
         _f.local_14 = 0x189;
         _f.local_8 = 9;
         _f.local_124 = page_choice_1;
-        if (DAT_00645d02 == 5 || DAT_00645d02 == 7) {
+        if (page_context == 5 || page_context == 7) {
             _f.local_1c = 0;
         }
         break;
@@ -144,10 +144,10 @@ void draw_page_background(char param_1)
         strcat((int)&_f.local_120, "wind.pcx");
         break;
     case 0x5b:
-        if (DAT_00645d02 != 0) {
+        if (page_context != 0) {
             _f.local_1c = 0;
         }
-        if (DAT_00645d02 != 7) {
+        if (page_context != 7) {
             _f.local_530 = 1;
         }
         else {
@@ -159,7 +159,7 @@ void draw_page_background(char param_1)
         _f.local_530 = 1;
         strcat((int)&_f.local_120, "buyparts.pcx");
         _f.local_530 = 1;
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         break;
@@ -188,7 +188,7 @@ void draw_page_background(char param_1)
         _f.local_8 = -1;
         _f.local_534 = 5;
         _f.local_4 = 0x1ae;
-        _f.local_124 = DAT_006e8b04;
+        _f.local_124 = page_subject;
         _f.local_530 = 1;
         _f.local_52c = FUN_004f16f0(_f.local_124);
         break;
@@ -216,21 +216,21 @@ void draw_page_background(char param_1)
         _f.local_1c = 0;
         break;
     case 0x23:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         _f.local_8 = 0;
         strcat((int)&_f.local_120, "res_dr.pcx");
         break;
     case 0x24:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         _f.local_8 = 0;
         strcat((int)&_f.local_120, "res_tm.pcx");
         break;
     case 0x3c:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
             _f.local_8 = 0;
         }
@@ -242,56 +242,56 @@ void draw_page_background(char param_1)
     case 0x21:
         _f.local_1c = 0;
     case 0x22:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         _f.local_8 = 0;
         strcat((int)&_f.local_120, "lastrace.pcx");
         break;
     case 0x66:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         _f.local_8 = 0;
         strcat((int)&_f.local_120, "lastpit.pcx");
         break;
     case 0x67:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         _f.local_8 = 0;
         strcat((int)&_f.local_120, "lastlap.pcx");
         break;
     case 0x68:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         _f.local_8 = 0;
         strcat((int)&_f.local_120, "lastpos.pcx");
         break;
     case 0x3b:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         _f.local_8 = 0;
         strcat((int)&_f.local_120, "dyearly.pcx");
         break;
     case 0x53:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         _f.local_8 = 0;
         strcat((int)&_f.local_120, "dyearly7.pcx");
         break;
     case 0x4b:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         _f.local_8 = 0;
         strcat((int)&_f.local_120, "res_dr2.pcx");
         break;
     case 0x4c:
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         _f.local_8 = 0;
@@ -304,7 +304,7 @@ void draw_page_background(char param_1)
         break;
     case 0x3e:
         _f.local_530 = 1;
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         strcat((int)&_f.local_120, "achieve.pcx");
@@ -485,7 +485,7 @@ void draw_page_background(char param_1)
     case 0x2b:
         _f.local_530 = 1;
         strcat((int)&_f.local_120, "engine.pcx");
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         break;
@@ -580,7 +580,7 @@ void draw_page_background(char param_1)
         break;
     case 0x1d:
         strcat((int)&_f.local_120, "opt13.pcx");
-        if (DAT_00645d02 == 0xa) {
+        if (page_context == 0xa) {
             _f.local_1c = 0;
         }
         _f.local_530 = 1;

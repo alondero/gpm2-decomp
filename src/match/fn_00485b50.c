@@ -12,15 +12,15 @@ extern int _DAT_00645fcc;
 int close_panel(unsigned char param_1);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_00485500(void);
-int FUN_00485690(unsigned int param_1);
+int show_car_details_panel(unsigned int param_1);
 unsigned int FUN_00485fc0(int param_1);
-int FUN_004f5770(int param_1);
+int redraw_window(int param_1);
 int find_window(int param_1);
 int push_window(int param_1);
 int pop_window(void);
-int FUN_00527180(int param_1);
+int car_number(int param_1);
 
-void FUN_00485b50(void)
+void car_details_panel_action(void)
 {
     struct frame {
         int selection;
@@ -40,12 +40,12 @@ void FUN_00485b50(void)
         FUN_00485500();
     }
     else if (panel_control == 0x3df) {
-        f.baseline = FUN_00527180(f.original);
+        f.baseline = car_number(f.original);
         f.threshold = -1;
         for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
             if (FUN_00485fc0(_DAT_00645fcc) != 0) {
-                if (FUN_00527180(_DAT_00645fcc) < f.baseline) {
-                    if (f.threshold < FUN_00527180(_DAT_00645fcc)) {
+                if (car_number(_DAT_00645fcc) < f.baseline) {
+                    if (f.threshold < car_number(_DAT_00645fcc)) {
                         f.selection = _DAT_00645fcc;
                         f.threshold = (int)cars[_DAT_00645fcc].position;
                     }
@@ -55,15 +55,15 @@ void FUN_00485b50(void)
         if (f.threshold == -1) {
             f.selection = f.original;
         }
-        FUN_00485690(f.selection);
+        show_car_details_panel(f.selection);
     }
     else if (panel_control == 0x3e0) {
         f.threshold = 9999;
-        f.baseline = FUN_00527180(f.original);
+        f.baseline = car_number(f.original);
         for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
             if (FUN_00485fc0(_DAT_00645fcc) != 0) {
-                if (f.baseline < FUN_00527180(_DAT_00645fcc)) {
-                    if (FUN_00527180(_DAT_00645fcc) < f.threshold) {
+                if (f.baseline < car_number(_DAT_00645fcc)) {
+                    if (car_number(_DAT_00645fcc) < f.threshold) {
                         f.selection = _DAT_00645fcc;
                         f.threshold = (int)cars[_DAT_00645fcc].position;
                     }
@@ -73,7 +73,7 @@ void FUN_00485b50(void)
         if (f.threshold == 9999) {
             f.selection = f.original;
         }
-        FUN_00485690(f.selection);
+        show_car_details_panel(f.selection);
     }
     else if (panel_control == 3) {
         f.threshold = -1;
@@ -89,7 +89,7 @@ void FUN_00485b50(void)
         if (f.threshold == -1) {
             f.selection = f.original;
         }
-        FUN_00485690(f.selection);
+        show_car_details_panel(f.selection);
     }
     else if (panel_control == 4) {
         f.threshold = 9999;
@@ -105,11 +105,11 @@ void FUN_00485b50(void)
         if (f.threshold == 9999) {
             f.selection = f.original;
         }
-        FUN_00485690(f.selection);
+        show_car_details_panel(f.selection);
     }
     if (_DAT_00645fcc == -1) {
         show_area(0, 0, 0x280, 0x1cc);
-        FUN_004f5770(find_window(1));
+        redraw_window(find_window(1));
     }
     pop_window();
 }

@@ -5,13 +5,13 @@
 
 extern char DAT_00502670[];
 extern int network_mode;
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char text_buffer[];
 extern char panel_text[];
 extern char title_buffer[];
-extern char DAT_006e9328;
+extern char staff_kind;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
@@ -21,15 +21,15 @@ extern int close_panel();
 extern int FUN_0041d4d0();
 extern int FUN_0041ec30();
 extern int FUN_0041fa00();
-extern int FUN_0041fd80();
+extern int show_staff_offer_page();
 extern int show_message();
-extern int FUN_004cf8e0();
+extern int show_vacancy_panel();
 extern int FUN_00506b90();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-void FUN_0041f5c0(void)
+void recruitment_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -52,8 +52,8 @@ void FUN_0041f5c0(void)
     switch (panel_control) {
     case 0:
         close_panel(0);
-        if (DAT_00645d02 == 0xa) {
-            FUN_004cf8e0();
+        if (page_context == 0xa) {
+            show_vacancy_panel();
         }
         return;
     case 1:
@@ -90,9 +90,9 @@ void FUN_0041f5c0(void)
         else {
             _f.local_8 = page_choice_2 + page_choice_1;
         }
-        if (FUN_0041d4d0(DAT_006e9328, _f.local_8) != 0xe) {
+        if (FUN_0041d4d0(staff_kind, _f.local_8) != 0xe) {
             _f.local_8 = current_year;
-            if (DAT_00645d02 != 0xa) {
+            if (page_context != 0xa) {
                 _f.local_8++;
             }
             LoadStringA(app_instance, 0x2009, (int)text_buffer, 0xff);
@@ -105,7 +105,7 @@ void FUN_0041f5c0(void)
         }
         if (network_mode != 0 && _f.local_8 < 0x20) {
             _f.local_d8 = 0x47;
-            _f.local_e8 = DAT_006e9328;
+            _f.local_e8 = staff_kind;
             _f.local_e0 = _f.local_8;
             FUN_00506b90(0xfe, 0, (int)&_f.local_e8, (int)DAT_00502670);
             return;
@@ -113,7 +113,7 @@ void FUN_0041f5c0(void)
         if (_f.local_8 <= 0x20) {
             page_choice_1 = _f.local_8;
             close_panel(4);
-            FUN_0041fd80();
+            show_staff_offer_page();
         }
         return;
     default:

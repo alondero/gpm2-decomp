@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
@@ -18,7 +18,7 @@ void FUN_00429f90(void)
     int ff;
 
     pp = text_colour;
-    if (DAT_00645d02 != 10) {
+    if (page_context != 10) {
     }
     else {
         load_backdrop(s_mtcstrip_pcx_00715f44, 0x24);

@@ -1,19 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00532e50.
 
+#include "result.h"
 #include "car.h"
 #include "chassis.h"
 
-extern char DAT_004544d0[];
-extern char DAT_00457870[];
-extern char DAT_00459110[];
-extern char DAT_0046ac90[];
-extern char DAT_0050b460[];
+extern char draw_internals_page[];
+extern char draw_externals_page[];
+extern char draw_driver_aids_page[];
+extern char draw_car_setup_page[];
+extern char draw_start_lights_page[];
 extern char DAT_0050b920[];
 extern int network_player;
-extern char DAT_00638818[];
-extern char DAT_0063881a[];
-extern char DAT_0063881c[];
 extern short focus_car;
 extern short DAT_00645fc6;
 extern char weather_now;
@@ -24,12 +22,12 @@ extern short DAT_0066d1ac;
 extern short DAT_0066d266;
 extern char target_weather;
 extern char session_type;
-extern short DAT_0067d9d6;
-extern char DAT_0067db2b;
+extern short two_cars_view_on;
+extern char session_started;
 extern int page_draw;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char DAT_006b4756;
+extern char stages_to_play;
 extern char ui_mode;
 extern int main_window;
 extern int start_page_timer();
@@ -41,14 +39,14 @@ extern int FUN_0045bae0();
 extern int FUN_0045c0a0();
 extern int FUN_0046aad0();
 extern int FUN_0046d0f0();
-extern int FUN_00480420();
+extern int open_race_page();
 extern int FUN_00481230();
-extern int FUN_004823f0();
-extern int FUN_00482840();
+extern int draw_race_buttons();
+extern int update_race_panel();
 extern int FUN_00484bc0();
 extern int stop_race_clock();
 extern int FUN_004a4af0();
-extern int FUN_004f5770();
+extern int redraw_window();
 extern int find_window();
 extern int store_window();
 extern int FUN_0050a390();
@@ -87,11 +85,11 @@ void FUN_00532e50(int param_1)
     else {
         switch (_f.local_10) {
         case 2:
-            cars[_f.local_18].field_070 = *(int *)(param_1);
+            cars[_f.local_18].fuel_mix = *(int *)(param_1);
             param_1 += 4;
             return;
         case 3:
-            cars[_f.local_18].field_072 = *(int *)(param_1);
+            cars[_f.local_18].tyre_use = *(int *)(param_1);
             param_1 += 4;
             return;
         case 1:
@@ -105,7 +103,7 @@ void FUN_00532e50(int param_1)
             param_1 += 4;
             cars[_f.local_18].tyres[cars[_f.local_18].tyre_set].condition = *(char *)(param_1);
             param_1 += 4;
-            FUN_00482840(0x1c, 1);
+            update_race_panel(0x1c, 1);
             return;
         case 0x70:
             cars[_f.local_18].state = *(int *)(param_1);
@@ -113,51 +111,51 @@ void FUN_00532e50(int param_1)
             cars[_f.local_18].status = *(char *)(param_1);
             param_1 += 4;
             if ((focus_car + 0) == _f.local_18) {
-                FUN_00482840(0xffff, 1);
-                FUN_004823f0(0, 1);
+                update_race_panel(0xffff, 1);
+                draw_race_buttons(0, 1);
             }
             return;
         case 0x74:
-            cars[*(int *)(param_1)].field_078 = 0;
+            cars[*(int *)(param_1)].pit_request = 0;
             if (focus_car == *(int *)(param_1)) {
                 FUN_00484bc0(focus_car);
-                FUN_00482840(0x80, 1);
+                update_race_panel(0x80, 1);
                 store_window(0, main_window);
             }
             return;
         case 4:
-            cars[_f.local_18].field_016 = *(char *)(param_1);
+            cars[_f.local_18].orders = *(char *)(param_1);
             param_1 += 4;
             cars[_f.local_18].field_06e = *(int *)(param_1);
             param_1 += 4;
-            cars[_f.local_18].field_070 = *(int *)(param_1);
+            cars[_f.local_18].fuel_mix = *(int *)(param_1);
             param_1 += 4;
-            cars[_f.local_18].field_072 = *(int *)(param_1);
+            cars[_f.local_18].tyre_use = *(int *)(param_1);
             param_1 += 4;
             return;
         case 0x68:
-            DAT_0067db2b = *(char *)(param_1);
-            if (DAT_0067db2b != 0 && page_draw == (int)DAT_0050b460) {
-                FUN_00480420();
+            session_started = *(char *)(param_1);
+            if (session_started != 0 && page_draw == (int)draw_start_lights_page) {
+                open_race_page();
             }
             return;
         case 0x6d:
             DAT_00661100 = *(char *)(param_1);
-            FUN_00482840(0x20, 1);
+            update_race_panel(0x20, 1);
             return;
         case 0x65:
             DAT_00645fc6 = *(int *)(param_1);
-            FUN_00482840(1, 1);
+            update_race_panel(1, 1);
             return;
         case 5:
-            cars[_f.local_18].field_078 = *(int *)(param_1);
+            cars[_f.local_18].pit_request = *(int *)(param_1);
             return;
         case 8:
-            if (DAT_0067d9d6 != 0) {
+            if (two_cars_view_on != 0) {
             }
             else {
                 cars[_f.local_18].position = *(int *)(param_1);
-                FUN_00482840(0x40, 1);
+                update_race_panel(0x40, 1);
             }
             return;
         case 0x66:
@@ -172,13 +170,13 @@ void FUN_00532e50(int param_1)
             param_1 += 4;
             DAT_0066d1ac = *(int *)(param_1);
             param_1 += 4;
-            FUN_00482840(0x200, 1);
+            update_race_panel(0x200, 1);
             return;
         case 0xca:
             _f.local_20 = _f.local_18 / 3;
             _f.local_1c = _f.local_18 % 3;
             chassis[_f.local_20][_f.local_1c].driver_aids = *(int *)(param_1);
-            if (((&page_choice_1)[0] + 0) == _f.local_20 && ((&page_choice_2)[0] + 0) == _f.local_1c && page_draw == (int)DAT_00459110) {
+            if (((&page_choice_1)[0] + 0) == _f.local_20 && ((&page_choice_2)[0] + 0) == _f.local_1c && page_draw == (int)draw_driver_aids_page) {
                 show_page(0);
             }
             return;
@@ -192,13 +190,13 @@ void FUN_00532e50(int param_1)
             part_name(_f.local_28, _f.local_24, _f.local_14, 0, (int)_f.local_8);
             if (FUN_0045bae0(_f.local_28, _f.local_24, _f.local_14, _f.local_c, 0) != 0 && ui_mode == 0xb) {
                 if (_f.local_14 <= 7 || _f.local_14 == 0xa) {
-                    if (_f.local_28 == page_choice_1 && _f.local_24 == page_choice_2 && page_draw == (int)DAT_004544d0) {
+                    if (_f.local_28 == page_choice_1 && _f.local_24 == page_choice_2 && page_draw == (int)draw_internals_page) {
                         FUN_00453b20();
                         show_page(0);
                     }
                 }
                 else {
-                    if (_f.local_14 >= 0xb && _f.local_28 == page_choice_1 && _f.local_24 == page_choice_2 && page_draw == (int)DAT_00457870) {
+                    if (_f.local_14 >= 0xb && _f.local_28 == page_choice_1 && _f.local_24 == page_choice_2 && page_draw == (int)draw_externals_page) {
                         FUN_00453a20();
                         show_page(0);
                     }
@@ -223,7 +221,7 @@ void FUN_00532e50(int param_1)
             return;
         case 0x6c:
         case 0x72:
-            DAT_006b4756 = *(char *)(param_1);
+            stages_to_play = *(char *)(param_1);
             param_1 += 4;
             session_type = *(char *)(param_1);
             param_1 += 4;
@@ -239,7 +237,7 @@ void FUN_00532e50(int param_1)
             _f.local_30 += 4;
             _f.local_34 = (int)(chassis[_f.local_c][_f.local_2c].part);
             FUN_0046d0f0(_f.local_30);
-            if (page_draw == (int)DAT_0046ac90 && _f.local_c == page_choice_1 && _f.local_2c == page_choice_2) {
+            if (page_draw == (int)draw_car_setup_page && _f.local_c == page_choice_1 && _f.local_2c == page_choice_2) {
                 FUN_0046aad0();
                 show_page(0);
             }
@@ -275,21 +273,21 @@ void FUN_00532e50(int param_1)
             param_1 += 4;
             _f.local_c = find_window(3);
             if (_f.local_c != -1) {
-                FUN_004f5770(_f.local_c);
+                redraw_window(_f.local_c);
             }
             _f.local_c = find_window(7);
             if (_f.local_c != -1) {
-                FUN_004f5770(_f.local_c);
+                redraw_window(_f.local_c);
             }
             return;
         case 0x6b:
             cars[_f.local_18].position = *(int *)(param_1);
             param_1 += 4;
-            *(short *)(DAT_00638818 + _f.local_18 * 0xe) = *(int *)(param_1);
+            last_lap_times[_f.local_18].minutes = *(int *)(param_1);
             param_1 += 4;
-            *(short *)(DAT_0063881a + _f.local_18 * 0xe) = *(int *)(param_1);
+            last_lap_times[_f.local_18].seconds = *(int *)(param_1);
             param_1 += 4;
-            *(short *)(DAT_0063881c + _f.local_18 * 0xe) = *(int *)(param_1);
+            last_lap_times[_f.local_18].fraction = *(int *)(param_1);
             param_1 += 4;
             if (cars[_f.local_18].team == network_player) {
             }

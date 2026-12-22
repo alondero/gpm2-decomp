@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00506540.
 
-extern unsigned char DAT_00589f00[];
+extern unsigned char link_players[];
 extern int DAT_0057b2da;
 extern int network_player[];
 extern int network_players[];
@@ -26,7 +26,7 @@ void FUN_00506540(void)
         char buf[200];
     } f;
 
-    sprintf(f.buf, (int)&DAT_0071ba68, DAT_00589f00 + network_player[0] * 34 + 4);
+    sprintf(f.buf, (int)&DAT_0071ba68, link_players + network_player[0] * 34 + 4);
     f.len = strlen(f.buf);
     *(short *)f.temp = 0xc7;
     f.len += SendMessageA(DAT_0057b2da, 0xc4, 0, (int)f.temp);

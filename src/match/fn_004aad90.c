@@ -3,13 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "result.h"
 
 #pragma pack(push, 1)
 typedef struct { unsigned char b[26]; } _copy_26;
 #pragma pack(pop)
-extern short DAT_006b1ca8;
-extern short DAT_006b1caa;
-extern short DAT_006b1cac;
 
 unsigned int * FUN_004aad90(unsigned int *param_1)
 {
@@ -24,7 +22,7 @@ unsigned int * FUN_004aad90(unsigned int *param_1)
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = (unsigned int)((int)DAT_006b1cac + (DAT_006b1ca8 * 0x3c + (int)DAT_006b1caa) * 1000);
+    _f.local_8 = (unsigned int)((int)qualifying_times[0].fraction + (qualifying_times[0].minutes * 0x3c + (int)qualifying_times[0].seconds) * 1000);
     _f.local_8 = _f.local_8 * 0x6b;
     _f.local_8 = _f.local_8 / 100;
     _f.local_1c = (short)((unsigned int)_f.local_8 / 60000);

@@ -15,9 +15,9 @@ extern int app_instance;
 extern int panel_control;
 int close_panel(unsigned char param_1);
 int refresh_panel(void);
-int FUN_0040d630(int param_1);
+int draw_team_bar(int param_1);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_00462e80(void);
+int show_acquire_part_panel(void);
 int FUN_004641b0(int param_1, int param_2);
 unsigned int FUN_00464a80(int param_1, int param_2, int param_3);
 int FUN_00464bd0(int param_1, int param_2, int param_3, unsigned char param_4);
@@ -41,7 +41,7 @@ void FUN_00464030(void)
         if (book_payment((int)player_team, 0x16, DAT_006b7414) != 3) {
             FUN_00464a80(page_choice_1, (int)player_team, page_choice_3);
             FUN_00464bd0(page_choice_1, (int)player_team, page_choice_3, 1);
-            FUN_0040d630(1);
+            draw_team_bar(1);
             FUN_004e5950(0x26, page_choice_1, 0);
             if (newest_part(page_choice_1, page_choice_3) >= newest_part((int)player_team, page_choice_3)) {
                 FUN_004641b0((int)player_team, page_choice_3);
@@ -54,6 +54,6 @@ void FUN_00464030(void)
     }
     else if (panel_control == 0) {
         close_panel(4);
-        FUN_00462e80();
+        show_acquire_part_panel();
     }
 }

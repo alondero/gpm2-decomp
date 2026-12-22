@@ -4,36 +4,36 @@
 extern int DAT_00589fdc;
 extern int page_choice_1;
 extern short player_team;
-int FUN_00453c40(void);
-int FUN_00457140(void);
-int FUN_00458c60(void);
-int FUN_004601a0(void);
+int load_internals_page(void);
+int load_externals_page(void);
+int load_driver_aids_page(void);
+int show_facilities_page(void);
 int FUN_004618a0(void);
-int FUN_004695a0(void);
-int FUN_0046a170(void);
+int show_seat_and_car_page(void);
+int load_car_setup_page(void);
 
 void FUN_00453970(unsigned int param_1)
 {
     page_choice_1 = (int)player_team;
     switch(param_1) {
     case 0:
-        FUN_00453c40();
+        load_internals_page();
         break;
     case 1:
-        FUN_00457140();
+        load_externals_page();
         break;
     case 2:
-        FUN_00458c60();
+        load_driver_aids_page();
         break;
     case 3:
         DAT_00589fdc = 0;
-        FUN_0046a170();
+        load_car_setup_page();
         break;
     case 4:
-        FUN_004695a0();
+        show_seat_and_car_page();
         break;
     case 5:
-        FUN_004601a0();
+        show_facilities_page();
         break;
     case 6:
         FUN_004618a0();

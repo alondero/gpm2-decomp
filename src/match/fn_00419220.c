@@ -14,17 +14,17 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
 int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int show_panel(unsigned char param_1);
-int FUN_004192f0(void);
-int FUN_004193c0(void);
+int draw_choose_seat_panel(void);
+int choose_seat_panel_action(void);
 
-void FUN_00419220(void)
+void show_choose_seat_panel(void)
 {
     int iVar1;
 
     int local_8;
 
     local_8 = 0;
-    open_panel(&DAT_00715d68, 0xb1, 100, 0, FUN_004192f0, FUN_004193c0);
+    open_panel(&DAT_00715d68, 0xb1, 100, 0, draw_choose_seat_panel, choose_seat_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_y = 0x61;
     panel_x = panel_y;

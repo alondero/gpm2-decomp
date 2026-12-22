@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b8250.
 
-extern int DAT_005caf60;
+extern int current_music;
 extern int DAT_0061b258;
 extern int main_window;
 int sprintf();
@@ -11,6 +11,6 @@ void FUN_004b8250(int param_1)
 {
     char aa[200];
 
-    sprintf(aa, "S-OFF:restart_sound=%d    last_music_index=%d  index=%d", DAT_0061b258, DAT_005caf60, param_1);
+    sprintf(aa, "S-OFF:restart_sound=%d    last_music_index=%d  index=%d", DAT_0061b258, current_music, param_1);
     SetWindowTextA(main_window, aa);
 }

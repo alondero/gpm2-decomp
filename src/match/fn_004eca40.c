@@ -12,7 +12,7 @@ extern int unused_1;
 extern unsigned char DAT_005b0ab0;
 extern unsigned char DAT_005b0bd0;
 extern unsigned int page_choice_1;
-unsigned int FUN_00511610(unsigned int *param_1, unsigned int *param_2);
+unsigned int compare_unsigned(unsigned int *param_1, unsigned int *param_2);
 int qsort();
 
 void FUN_004eca40(void)
@@ -34,7 +34,7 @@ void FUN_004eca40(void)
             page_choice_1 = page_choice_1 + 1;
         }
     }
-    qsort(s.table, page_choice_1, 6, FUN_00511610);
+    qsort(s.table, page_choice_1, 6, compare_unsigned);
     for (s.local_c = 0; s.local_c < ((int)page_choice_1 + 0); s.local_c = s.local_c + 1) {
         *(unsigned char **)(&DAT_005b0bd0 + s.local_c * 4) =
             &teams[(unsigned int)s.table[s.local_c * 6 + 4]];

@@ -111,11 +111,11 @@ void FUN_0042b670(void)
         frame.random = (rand() * 6) / 0x7fff;
         frame.random = (frame.random < 7 ? frame.random : 7) > 1 ? (frame.random < 7 ? frame.random : 7) : 1;
         drivers[frame.values[0xc]].pays_to_drive = 1;
-        drivers[frame.values[0xc]].field_2c = frame.random * 500000;
+        drivers[frame.values[0xc]].asking_price = frame.random * 500000;
         drivers[frame.values[0xc]].race_bonus = 0;
         drivers[frame.values[0xc]].championship_bonus = 0;
         drivers[frame.values[0xc]].salary =
-            drivers[frame.values[0xc]].field_2c;
+            drivers[frame.values[0xc]].asking_price;
     }
     for (frame.loop = 0; frame.loop < 0xe; frame.loop = frame.loop + 1) {
         drivers[frame.table[frame.loop + 0xc]].helmet = 99;

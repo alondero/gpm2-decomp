@@ -8,7 +8,7 @@
 
 int _chmod();
 
-unsigned int FUN_00403510(LPCSTR param_1, LPCCH param_2, UINT param_3)
+unsigned int save_file(LPCSTR param_1, LPCCH param_2, UINT param_3)
 {
     HFILE local_8;
 

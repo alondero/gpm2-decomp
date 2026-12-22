@@ -37,7 +37,7 @@ char * last_name(char *param_1);
 int strcpy();
 int strrchr();
 
-void FUN_00469930(void)
+void draw_seat_and_car_page(void)
 {
     struct frame {
         int stringptr;

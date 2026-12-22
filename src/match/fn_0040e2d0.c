@@ -8,7 +8,7 @@ extern unsigned char text_buffer;
 extern int app_instance;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 
-void FUN_0040e2d0(void)
+void draw_sound_options_panel(void)
 {
     int iVar1;
     int ff;

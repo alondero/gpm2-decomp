@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_1;
 extern char text_buffer;
 extern int control_pictures;
@@ -17,12 +17,12 @@ extern short current_year;
 extern char s_general_edy_0071aff8[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_004dee50(void);
+int show_achievement_page(void);
 int FUN_004e85a0(void);
-int FUN_004e9040(void);
-int FUN_004e9750(void);
-int FUN_004e9f30(void);
-int FUN_004ea7b0(void);
+int show_drivers_championship_page(void);
+int show_constructors_championship_page(void);
+int show_drivers_points_page(void);
+int show_past_winners_page(void);
 
 void FUN_004e8470(unsigned int param_1)
 {
@@ -36,13 +36,13 @@ void FUN_004e8470(unsigned int param_1)
     page_choice_1 = (int)(short)player_team;
     switch(param_1) {
     case 0:
-        FUN_004e9040();
+        show_drivers_championship_page();
         break;
     case 1:
-        FUN_004e9750();
+        show_constructors_championship_page();
         break;
     case 2:
-        FUN_004e9f30();
+        show_drivers_points_page();
         break;
     case 3:
         if ((int)(short)current_year == 0x7cc) {
@@ -53,15 +53,15 @@ void FUN_004e8470(unsigned int param_1)
             show_message(main_window, f.message, f.title, 0x30);
         }
         else {
-            DAT_00645d02 = 0xffff;
-            FUN_004dee50();
+            page_context = 0xffff;
+            show_achievement_page();
         }
         break;
     case 4:
         FUN_004e85a0();
         break;
     case 5:
-        FUN_004ea7b0();
+        show_past_winners_page();
         break;
     }
 }

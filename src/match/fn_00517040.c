@@ -14,11 +14,11 @@ extern unsigned short DAT_0071be88[];
 extern int DAT_0071be90;
 int close_panel();
 int find_mechanic();
-int FUN_0044fe20();
+int dim_control();
 int find_control();
 int FUN_005146b0();
 
-void FUN_00517040(void)
+void pit_repair_panel_action(void)
 {
     int changed;
 
@@ -35,7 +35,7 @@ void FUN_00517040(void)
     if (changed != 0) {
         DAT_0071be90 = -1;
         FUN_005146b0(1);
-        FUN_0044fe20(find_control(0xc), 1);
+        dim_control(find_control(0xc), 1);
         DAT_0067d828 = 1;
     }
 }

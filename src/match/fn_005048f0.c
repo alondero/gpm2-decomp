@@ -11,7 +11,7 @@
 extern unsigned char DAT_0054e6c0;
 extern int DAT_0054e6c4;
 extern unsigned char DAT_0055d430;
-extern int DAT_0057b2c0;
+extern int link_window;
 extern int DAT_0057b2c4;
 extern int DAT_0057b2ca;
 extern int DAT_0057b2ce;
@@ -40,7 +40,7 @@ int FUN_005048f0(unsigned int param_1, unsigned int param_2, unsigned int param_
     bVar4 = 0;
     network_players = 0;
     network_mode = 0;
-    DAT_0057b2c0 = param_2;
+    link_window = param_2;
     DAT_0057b2c4 = param_1;
     DAT_0057b2f6 = 0;
     DAT_0057b2f2 = 0;

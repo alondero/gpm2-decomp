@@ -16,7 +16,7 @@ int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00411410(int param_1, int param_2);
 int FUN_00446ac0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 
-void FUN_00449a90(void)
+void draw_difficulty_panel(void)
 {
     int iVar1;
 

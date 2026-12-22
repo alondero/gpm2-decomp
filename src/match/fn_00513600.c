@@ -10,14 +10,14 @@ extern int DAT_0054dfcc;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-int FUN_0050bbd0();
+int next_running_seat();
 int team_car();
 void FUN_00489940();
 
 void FUN_00513600(int param_1, int param_2, int param_3)
 {
     page_choice_1 = param_1;
-    page_choice_2 = FUN_0050bbd0(param_1, param_2);
+    page_choice_2 = next_running_seat(param_1, param_2);
     page_choice_3 = team_car(param_2, param_1);
     FUN_00489940(page_choice_3);
     DAT_0054dfcc = param_1;

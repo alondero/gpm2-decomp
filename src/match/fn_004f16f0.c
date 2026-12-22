@@ -3,14 +3,14 @@
 
 #include "team.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern short race_index;
 
 int FUN_004f16f0(int param_1)
 {
     int result;
 
-    if (((int)(short)DAT_00645d02 == 10) && ((int)(short)race_index == 0)) {
+    if (((int)(short)page_context == 10) && ((int)(short)race_index == 0)) {
         if ((int)teams[param_1].engine_seasons > 1) {
             result = (unsigned int)teams[param_1].engine + 0;
         }

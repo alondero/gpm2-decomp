@@ -11,11 +11,11 @@ extern int active_control;
 int advance_game(char param_1);
 int FUN_00412a40(void);
 int FUN_0041ac80(int param_1, int param_2);
-int FUN_0044fe20(int param_1, int param_2);
-int FUN_0044fe90(int param_1, int param_2);
+int dim_control(int param_1, int param_2);
+int undim_control(int param_1, int param_2);
 int icon_bar_action(void);
 
-void FUN_0041aef0(void)
+void injured_drivers_page_action(void)
 {
     int local_c;
     int local_8;
@@ -41,11 +41,11 @@ void FUN_0041aef0(void)
             if (page_choice_1 >= 10) {
                 page_choice_1 = page_choice_1 - 10;
                 if (page_choice_1 == 0) {
-                    FUN_0044fe20(2, 1);
+                    dim_control(2, 1);
                 }
                 FUN_0041ac80(1, 1);
             }
-            FUN_0044fe90(3, 1);
+            undim_control(3, 1);
         }
         break;
     case 3:
@@ -62,11 +62,11 @@ void FUN_0041aef0(void)
             if (page_choice_1 < page_choice_2 - 10) {
                 page_choice_1 = page_choice_1 + 10;
                 if (page_choice_1 + 10 >= page_choice_2) {
-                    FUN_0044fe20(3, 1);
+                    dim_control(3, 1);
                 }
                 FUN_0041ac80(1, 1);
             }
-            FUN_0044fe90(2, 1);
+            undim_control(2, 1);
         }
         break;
     default:

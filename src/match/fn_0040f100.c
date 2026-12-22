@@ -29,12 +29,12 @@ extern int FUN_0040f060();
 extern int show_message();
 extern int show_page_busy();
 extern int draw_control();
-extern int FUN_00472f60();
-extern int FUN_00473090();
+extern int toggle_control();
+extern int set_controls_on();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int memset();
 
-void FUN_0040f100(void)
+void toolbar_options_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -74,7 +74,7 @@ void FUN_0040f100(void)
         _f.local_4 = 0;
         for (_f.local_3c = 0; _f.local_3c < 0x30; _f.local_3c++) {
             if (*(unsigned char *)(_f.local_38 + _f.local_3c) == 0) {
-                FUN_00473090(_f.local_4 + DAT_006ba648, _f.local_4 + DAT_006ba648, 0, 0);
+                set_controls_on(_f.local_4 + DAT_006ba648, _f.local_4 + DAT_006ba648, 0, 0);
                 *(char *)(DAT_006ba681 + _f.local_4 * 2) = 0;
                 _f.local_4++;
             }
@@ -149,14 +149,14 @@ void FUN_0040f100(void)
             if (*(unsigned char *)(DAT_006ba681 + _f.local_8 * 2) != 0) {
                 *(char *)(DAT_006ba681 + _f.local_8 * 2) = *(unsigned char *)(DAT_006ba681 + _f.local_8 * 2) ^ 1;
                 DAT_006ba6f1--;
-                FUN_00472f60(active_control, 0);
+                toggle_control(active_control, 0);
                 draw_control(active_control, 0);
             }
             else {
                 if (DAT_006ba6f1 < 0xa) {
                     *(char *)(DAT_006ba681 + _f.local_8 * 2) = *(unsigned char *)(DAT_006ba681 + _f.local_8 * 2) ^ 1;
                     DAT_006ba6f1++;
-                    FUN_00472f60(active_control, 0);
+                    toggle_control(active_control, 0);
                     draw_control(active_control, 0);
                 }
                 else {
@@ -172,7 +172,7 @@ void FUN_0040f100(void)
         return;
     case 6:
         DAT_0071540c = (unsigned char)DAT_0071540c ^ 1;
-        FUN_00472f60(active_control, 0);
+        toggle_control(active_control, 0);
         draw_control(active_control, 0);
         return;
     }

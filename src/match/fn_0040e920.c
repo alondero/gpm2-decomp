@@ -26,16 +26,16 @@ extern unsigned int _DAT_006ba648;
 extern char s_cfghots_edy_00715994[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int no_key_action(void);
-int FUN_0040ec50(void);
+int draw_toolbar_options_page(void);
 int FUN_0040ed20(void);
-int FUN_0040f100(void);
+int toolbar_options_page_action(void);
 int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int show_page(unsigned int param_1);
 int memset();
 
-void FUN_0040e920(void)
+void show_toolbar_options_page(void)
 {
     int ff;
     char *ss;
@@ -50,7 +50,7 @@ void FUN_0040e920(void)
     FUN_0040ed20();
     control_pictures = page_button_pictures;
     load_file(s_cfghots_edy_00715994, control_pictures, 0x7bc0);
-    open_page(FUN_0040ec50, FUN_0040f100, no_key_action);
+    open_page(draw_toolbar_options_page, toolbar_options_page_action, no_key_action);
     add_control(10, &DAT_007159a0, 500, 0x199, 0, 0x401b, 0, 3, 0);
     add_control(1, &DAT_007159a4, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     add_control(0xb, &DAT_007159a8, 0x1ae, 0x199, 0, 0x72, 0, 5, 0);

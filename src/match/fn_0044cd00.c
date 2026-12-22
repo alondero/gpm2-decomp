@@ -3,7 +3,7 @@
 
 extern int network_player;
 extern char network_players[];
-extern char DAT_00589f00[];
+extern char link_players[];
 extern char DAT_00589f1c[];
 extern char DAT_00589f21[];
 extern int DAT_0069c8c0;
@@ -11,7 +11,7 @@ extern char DAT_0069c930[];
 extern int FUN_0044cea0();
 extern int FUN_0044cfd0();
 extern int FUN_0044d030();
-extern int FUN_00509b10();
+extern int no_action();
 extern int FUN_00538510();
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 extern int memcpy();
@@ -48,11 +48,11 @@ int FUN_0044cd00(int param_1)
     _f.local_1c += 4;
     FUN_0044d030(GetDlgItem(DAT_0069c8c0, 0x3f5));
     sprintf((int)_f.local_e8, "sending DP_MSG_INITIAL_TEAM to %d", *(int *)network_players);
-    FUN_00509b10((int)_f.local_e8);
+    no_action((int)_f.local_e8);
     FUN_00538510(*(int *)(DAT_00589f1c + network_player * 0x22), *(int *)(param_1 + 8), 1, (int)_f.local_18, 0x16);
     *(char *)(DAT_00589f21 + *(int *)network_players * 0x22) = (char)_f.local_20;
     *(int *)(DAT_00589f1c + *(int *)network_players * 0x22) = *(int *)(param_1 + 8);
-    strcpy((int)(DAT_00589f00 + *(int *)network_players * 0x22 + 4), *(int *)(param_1 + 0x20));
+    strcpy((int)(link_players + *(int *)network_players * 0x22 + 4), *(int *)(param_1 + 0x20));
     (*(int *)network_players)++;
     FUN_0044cfd0();
     FUN_0044cea0();

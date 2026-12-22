@@ -12,16 +12,16 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int show_page(unsigned int param_1);
 int add_icon_bar(void);
-int FUN_00478860(void);
-int FUN_00478e80(void);
+int draw_research_project_page(void);
+int research_project_page_action(void);
 
-void FUN_00478710(void)
+void show_research_project_page(void)
 {
     int iVar2;
     int iVar1;
     int local_8;
 
-    open_page(FUN_00478860, FUN_00478e80, ignore_key);
+    open_page(draw_research_project_page, research_project_page_action, ignore_key);
     add_control(0, &DAT_00717e98, 0x23a, 0x199, 2, 0x400d, 1, 0xb, 0);
     add_control(0, &DAT_00717e9c, 0x1ae, 0x199, 2, 0x4025, 1, 0xd, 0);
     add_control(0, &DAT_00717ea0, 500, 0x199, 2, 0x4027, 1, 0xf, 0);

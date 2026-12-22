@@ -7,7 +7,7 @@ extern int text_width();
 extern int strcpy();
 extern int strlen();
 
-void FUN_004e7f30(int param_1, int param_2, int param_3, char param_4, int param_5, int param_6)
+void draw_wrapped_text(int param_1, int param_2, int param_3, char param_4, int param_5, int param_6)
 {
 #pragma pack(push, 1)
     struct {

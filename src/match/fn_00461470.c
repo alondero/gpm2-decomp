@@ -14,7 +14,7 @@ extern unsigned int panel_control_count;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_00461470(void)
+void draw_sell_facility_panel(void)
 {
     struct {
         int cache_inner;

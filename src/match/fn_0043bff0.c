@@ -16,7 +16,7 @@ int FUN_0043c0e0(int param_1, int param_2);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 int sprintf();
 
-void FUN_0043bff0(void)
+void draw_team_selection_panel(void)
 {
     int iVar1;
     int cc;

@@ -13,7 +13,7 @@ int FUN_0040ee70(void);
 int FUN_0040f750(void);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_0040ec50(void)
+void draw_toolbar_options_page(void)
 {
     int ff;
     int ss;

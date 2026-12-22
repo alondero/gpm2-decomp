@@ -1,24 +1,24 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004707e0.
 
-extern unsigned short DAT_00645d02;
+extern unsigned short page_context;
 extern unsigned int page_choice_2;
-int FUN_00470860(void);
-int FUN_00472180(void);
-int FUN_00473290(void);
+int show_finance_page(void);
+int show_insurance_page(void);
+int show_bank_loans_page(void);
 
 void FUN_004707e0(int param_1)
 {  switch (param_1) {
     case 0:
-        FUN_00473290();
+        show_bank_loans_page();
         break;
     case 1:
-        DAT_00645d02 = 0;
-        FUN_00470860();
+        page_context = 0;
+        show_finance_page();
         break;
     case 2:
         page_choice_2 = 1;
-        FUN_00472180();
+        show_insurance_page();
         break;
     }
 }

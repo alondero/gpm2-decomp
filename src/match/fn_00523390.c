@@ -6,7 +6,7 @@ __declspec(dllimport) int __stdcall GetSystemMenu(int, int);
 __declspec(dllimport) int __stdcall GetSubMenu(int, int);
 __declspec(dllimport) int __stdcall EnableMenuItem(int, int, int);
 
-void FUN_00523390()
+void enable_race_menus()
 {
     struct {
         int submenu;

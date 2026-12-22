@@ -17,10 +17,10 @@ extern unsigned char DAT_00715f68;
 extern unsigned char DAT_00715f6c;
 extern unsigned char *country_names;
 int draw_text();
-unsigned char * FUN_00408860(int param_1);
+unsigned char * driver_name_from_byte(int param_1);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int load_helmet(unsigned int param_1);
-int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_box(int param_1, int param_2, int param_3, int param_4, int param_5);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int sprintf();
@@ -41,7 +41,7 @@ void FUN_0042a680(int param_1)
     } f;
 
     f.row = 0;
-    FUN_0044af20(0x24, 0x143, 0x108, 0x5f, 0);
+    draw_box(0x24, 0x143, 0x108, 0x5f, 0);
     f.row = panel_controls[DAT_006b7580].value;
     f.base = (int)&drivers[f.row];
     text_colour = 0xdc;
@@ -54,7 +54,7 @@ void FUN_0042a680(int param_1)
     f.cache2 = (int)&text_buffer;
     f.temp = draw_text(f.cache2, 0x2d, f.y, 0);
     text_colour = 0xb;
-    draw_text(FUN_00408860((int)*(char *)f.base), f.temp + 5, f.y, 0);
+    draw_text(driver_name_from_byte((int)*(char *)f.base), f.temp + 5, f.y, 0);
     f.y = f.y + 0x10;
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x268d, &text_buffer, 0xff);

@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-extern int FUN_0042af30();
+extern int driver_has_next_contract();
 
 int FUN_00427ab0(void)
 {
@@ -14,7 +14,7 @@ int FUN_00427ab0(void)
 #pragma pack(pop)
 
     for (_f.local_4 = 0; _f.local_4 < 0x4e; _f.local_4++) {
-        if (drivers[_f.local_4].team == 0xe && FUN_0042af30(_f.local_4) == 0) {
+        if (drivers[_f.local_4].team == 0xe && driver_has_next_contract(_f.local_4) == 0) {
             return _f.local_4;
         }
     }

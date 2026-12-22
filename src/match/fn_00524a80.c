@@ -3,7 +3,7 @@
 
 int FUN_00524cf0();
 
-void FUN_00524a80()
+void draw_track_edit_page()
 {
     FUN_00524cf0(0);
 }

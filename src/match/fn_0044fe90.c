@@ -4,7 +4,7 @@
 extern char DAT_00692fac[];
 void draw_control();
 
-void FUN_0044fe90(int param_1, int param_2)
+void undim_control(int param_1, int param_2)
 {
     *(int *)&DAT_00692fac[param_1 * 64] &= -4;
     if (param_2 != 0) {

@@ -2,13 +2,13 @@
 // Oracle function at virtual address 0x005270f0.
 
 extern int DAT_00589fdc;
-extern short DAT_00645d02;
+extern short page_context;
 extern int DAT_0066d1a4;
 extern short season_tracks[];
 extern short race_index;
 void show_main_page();
 void FUN_0042bf40();
-void FUN_0046a170();
+void load_car_setup_page();
 
 #pragma pack(push, 1)
 struct mode_record {
@@ -31,9 +31,9 @@ body:
     if (DAT_0066d1a4 == 0) {
         show_main_page();
     } else {
-        DAT_00645d02 = 0;
+        page_context = 0;
         DAT_00589fdc = 0;
-        FUN_0046a170();
+        load_car_setup_page();
     }
     goto end;
 dead:

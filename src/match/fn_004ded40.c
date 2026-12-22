@@ -14,7 +14,7 @@ int icon_bar_action(void);
 int FUN_004a3d80(void);
 int FUN_004d71a0();
 
-void FUN_004ded40(void)
+void diary_page_action(void)
 {
     int local_8;
 

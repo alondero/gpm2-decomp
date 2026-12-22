@@ -5,7 +5,7 @@
 #include "car.h"
 
 extern char no_key_action[];
-extern char DAT_00481250[];
+extern char draw_race_page[];
 extern int DAT_00638ba8;
 extern short focus_car;
 extern char DAT_00645d10[];
@@ -47,7 +47,7 @@ void FUN_00530580(int param_1)
 
     _f.local_8 = param_1;
     _f.local_20 = 0;
-    if (windows[0].page_draw == (int)DAT_00481250 && ui_mode == 0xb) {
+    if (windows[0].page_draw == (int)draw_race_page && ui_mode == 0xb) {
         _f.local_20 = 1;
     }
     if (_f.local_20 != 0) {

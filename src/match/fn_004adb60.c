@@ -120,7 +120,7 @@ unsigned int FUN_004adb60(HFILE param_1)
             frame.total = frame.total + 1;
             _lread(param_1, &drivers[frame.loop[0]].pays_to_drive, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &drivers[frame.loop[0]].field_2c, 4);
+            _lread(param_1, &drivers[frame.loop[0]].asking_price, 4);
             frame.total = frame.total + 4;
             _lread(param_1, &drivers[frame.loop[0]].salary, 4);
             frame.total = frame.total + 4;

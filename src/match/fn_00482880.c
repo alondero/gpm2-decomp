@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern char DAT_00481250[];
+extern char draw_race_page[];
 extern int DAT_00638ba8;
 extern short focus_car;
 extern char DAT_00651b80[];
@@ -12,7 +12,7 @@ extern short DAT_0066d1ac;
 extern short DAT_0066d24e;
 extern short DAT_0066d266;
 extern unsigned char DAT_0066d3b2;
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char DAT_00680420[];
@@ -35,7 +35,7 @@ extern int text_width();
 extern int draw_bevel();
 extern int driver_name();
 extern int draw_picture();
-extern int FUN_004097f0();
+extern int draw_shadowed_picture();
 extern int show_area();
 extern int draw_control();
 extern int find_control();
@@ -44,10 +44,10 @@ extern int draw_bar();
 extern int restore_area();
 extern int car_is_running();
 extern int FUN_00520f60();
-extern int FUN_00527180();
+extern int car_number();
 extern int sprintf();
 
-void FUN_00482880(int param_1, int param_2)
+void draw_race_panel(int param_1, int param_2)
 {
 #pragma pack(push, 1)
     struct {
@@ -65,7 +65,7 @@ void FUN_00482880(int param_1, int param_2)
     if (focus_car >= 0 && car_is_running(focus_car) != 0) {
         _f.local_e0 = 1;
     }
-    if (DAT_0066d40a == 0 || ui_mode != 0xb || page_draw != (int)DAT_00481250) {
+    if (race_view_on == 0 || ui_mode != 0xb || page_draw != (int)draw_race_page) {
     }
     else {
         text_colour = 0xb;
@@ -78,7 +78,7 @@ void FUN_00482880(int param_1, int param_2)
                 _f.local_d4 = draw_text(driver_name(cars[focus_car].driver), _f.local_d0 + 4, _f.local_d8 + 2, 0);
                 _f.local_d4 = draw_text((int)DAT_00718840, _f.local_d4, _f.local_d8 + 2, 0);
                 text_colour = 0xdc;
-                draw_number(FUN_00527180(focus_car), _f.local_d4, _f.local_d8 + 2, 0);
+                draw_number(car_number(focus_car), _f.local_d4, _f.local_d8 + 2, 0);
                 text_colour = 0xb;
                 if ((race_flags & 0x10) != 0) {
                     if (cars[focus_car].seat == 0) {
@@ -201,7 +201,7 @@ void FUN_00482880(int param_1, int param_2)
         if ((param_1 & 0x40) != 0) {
             _f.local_d8 = 0x192;
             restore_area(2, _f.local_d8, 0x14, 0x14);
-            FUN_004097f0(0x27 - DAT_0066d3b2, 0, _f.local_d8, 0x1e, 0x1c, (int)DAT_00651b80);
+            draw_shadowed_picture(0x27 - DAT_0066d3b2, 0, _f.local_d8, 0x1e, 0x1c, (int)DAT_00651b80);
             if (focus_car >= 0) {
                 if (cars[focus_car].state == 0x8e || cars[focus_car].state == 0x82) {
                     draw_text((int)DAT_00718858, 8, _f.local_d8 + 6, 0);

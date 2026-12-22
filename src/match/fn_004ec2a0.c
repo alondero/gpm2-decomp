@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ec2a0.
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int active_control;
-int FUN_00480000(int param_1);
-int FUN_004c3df0(void);
+int start_session(int param_1);
+int next_event(void);
 int FUN_004e8400(void);
 
-void FUN_004ec2a0(void)
+void season_end_page_action(void)
 {
     struct frame {
         int enabled;
@@ -17,15 +17,15 @@ void FUN_004ec2a0(void)
     goto outer_test;
 outer_body:
     do {
-        switch ((int)DAT_00645d02) {
+        switch ((int)page_context) {
         case 0:
             FUN_004e8400();
             break;
         case 10:
-            FUN_004c3df0();
+            next_event();
             break;
         default:
-            FUN_00480000(1);
+            start_session(1);
             break;
         }
         goto function_done;

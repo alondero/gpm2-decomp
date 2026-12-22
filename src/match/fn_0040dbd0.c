@@ -12,7 +12,7 @@ int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int
 int palette_is_black(void);
 int load_backdrop(char *param_1, unsigned int param_2);
 
-void FUN_0040dbd0(void)
+void draw_race_stages_panel(void)
 {
     int local_8;
     int mm;

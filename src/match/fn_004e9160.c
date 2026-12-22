@@ -39,7 +39,7 @@ int load_helmet(unsigned int param_1);
 int sprintf();
 int strcpy();
 
-void FUN_004e9160(void)
+void draw_drivers_championship_page(void)
 {
     struct frame {
         char *slot7;

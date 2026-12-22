@@ -13,10 +13,10 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_page_background(char param_1);
-int FUN_004e7f30(char *param_1, unsigned int param_2, int param_3, unsigned char param_4, int param_5, int param_6);
+int draw_wrapped_text(char *param_1, unsigned int param_2, int param_3, unsigned char param_4, int param_5, int param_6);
 int sprintf();
 
-void FUN_004a9d50(void)
+void draw_qualifying_times_page(void)
 {
     struct {
         char *second_optional;
@@ -38,9 +38,9 @@ void FUN_004a9d50(void)
     sprintf(frame.text, frame.title_format, session_track.name);
     frame.y = 0x3e;
     text_colour = 10;
-    FUN_004e7f30(frame.text, 0x13e, frame.y + 2, 10, 9, 400);
+    draw_wrapped_text(frame.text, 0x13e, frame.y + 2, 10, 9, 400);
     text_colour = 0xe0;
-    FUN_004e7f30(frame.text, 0x140, frame.y, 0xe0, 9, 400);
+    draw_wrapped_text(frame.text, 0x140, frame.y, 0xe0, 9, 400);
     text_colour = 0xdc;
     frame.y = 0x8a;
     LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);

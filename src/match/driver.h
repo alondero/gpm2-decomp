@@ -39,7 +39,7 @@ struct driver {
     unsigned short poles;               /* +0x26 */
     unsigned short fastest_laps;        /* +0x28 */
     unsigned short points_finishes;     /* +0x2a */
-    int field_2c;                       /* +0x2c money; salary demands start from it */
+    int asking_price;                   /* +0x2c salary talks start from it; for a driver who pays, what they bring */
     unsigned char pays_to_drive;        /* +0x30 1 brings "Income" and takes no salary */
     unsigned char last_season_races;    /* +0x31 */
     unsigned char season_races;         /* +0x32 */

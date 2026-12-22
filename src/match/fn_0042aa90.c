@@ -15,8 +15,8 @@ extern int add_panel_control();
 extern int add_panel_area();
 extern int show_panel();
 extern int close_panel();
-extern int FUN_00415ee0();
-extern int FUN_0042b350();
+extern int show_pick_driver_to_hire_panel();
+extern int driver_is_known();
 extern int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
@@ -48,7 +48,7 @@ void FUN_0042aa90(void)
     DAT_006b7580 = 2;
     for (_f.local_8 = 0; _f.local_8 < 0x4e; _f.local_8++) {
         _f.local_4 = (int)(&drivers[_f.local_8]);
-        if (FUN_0042b350(_f.local_8) != 0 && drivers[_f.local_8].team >= 0xd) {
+        if (driver_is_known(_f.local_8) != 0 && drivers[_f.local_8].team >= 0xd) {
             add_panel_area(_f.local_8, _f.local_c % 4 * 0x96 + 0x2d, _f.local_c / 4 * 0x11 + 0x46, _f.local_c % 4 * 0x96 + 0xb9, _f.local_c / 4 * 0x11 + 0x56);
             _f.local_c++;
         }
@@ -60,7 +60,7 @@ void FUN_0042aa90(void)
         _f.local_20 = (int)text_buffer;
         show_message(main_window, _f.local_20, _f.local_1c, 0);
         close_panel(4);
-        FUN_00415ee0();
+        show_pick_driver_to_hire_panel();
     }
     else {
         show_panel(0);

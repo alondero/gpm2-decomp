@@ -16,12 +16,12 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, int pa
 int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
 int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int show_panel(int param_1);
-int FUN_00416180(void);
-int FUN_00416490(void);
-unsigned int FUN_0042af30(unsigned int param_1);
+int draw_pick_driver_to_hire_panel(void);
+int pick_driver_to_hire_panel_action(void);
+unsigned int driver_has_next_contract(unsigned int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
 
-void FUN_00415ee0(void)
+void show_pick_driver_to_hire_panel(void)
 {
     struct frame {
         char *text4;
@@ -41,7 +41,7 @@ void FUN_00415ee0(void)
     DAT_006b7575 = (char)page_choice_2;
     do {
         f.iVar2 = find_driver(DAT_006b7588, DAT_006b7575);
-        if ((f.iVar2 != 0) && (FUN_0042af30(f.iVar2) == 0)) {
+        if ((f.iVar2 != 0) && (driver_has_next_contract(f.iVar2) == 0)) {
             f.bVar1 = 1;
         }
         if (!f.bVar1) {
@@ -57,7 +57,7 @@ void FUN_00415ee0(void)
     } while (!f.bVar1);
     LoadStringA(app_instance, 0x1914, &text_buffer, 0xff);
     f.text0 = &text_buffer;
-    open_panel(f.text0, 0, 0, 1, (void *)FUN_00416180, (void *)FUN_00416490);
+    open_panel(f.text0, 0, 0, 1, (void *)draw_pick_driver_to_hire_panel, (void *)pick_driver_to_hire_panel_action);
     LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
     f.text1 = &text_buffer;
     add_panel_control(0, f.text1, 0, 0, 2, 0x6f, 1, 0, 0x4100);

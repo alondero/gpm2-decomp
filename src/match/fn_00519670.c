@@ -3,37 +3,37 @@
 
 extern int network_player;
 extern int network_mode;
-extern int DAT_00589fa4;
-extern short DAT_00645d02;
-extern short DAT_0067d9d6;
+extern int race_list_owner;
+extern short page_context;
+extern short two_cars_view_on;
 extern short player_team;
 extern int scratch_buffer;
 extern char DAT_0071c1f0[];
 extern int active_control;
 void load_file();
-void FUN_0044fe20();
-void FUN_004e8650();
+void dim_control();
+void show_race_results_page();
 void send_packet();
 void set_cursor();
 void FUN_00519760();
-void FUN_0052bcb0();
+void open_two_cars_page();
 void FUN_00533b50();
 
-void FUN_00519670(void)
+void race_list_page_action(void)
 {
     switch (active_control) {
     case 0:
         break;
     case 1:
-        if (network_mode != 0 && network_player + 0 == DAT_00589fa4) {
+        if (network_mode != 0 && network_player + 0 == race_list_owner) {
             send_packet(0x64, 0, 0xfe, 0, &player_team, 1);
-            FUN_0044fe20(1, 1);
+            dim_control(1, 1);
             set_cursor(0x7f02);
         }
-        if (DAT_00645d02 == 10) {
-            FUN_004e8650();
-        } else if (DAT_0067d9d6 != 0) {
-            FUN_0052bcb0();
+        if (page_context == 10) {
+            show_race_results_page();
+        } else if (two_cars_view_on != 0) {
+            open_two_cars_page();
         } else {
             load_file((int)DAT_0071c1f0, scratch_buffer, 0x5a68);
             FUN_00533b50();

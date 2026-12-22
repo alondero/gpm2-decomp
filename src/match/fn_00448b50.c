@@ -21,12 +21,12 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int show_panel(unsigned char param_1);
 int close_panel(unsigned char param_1);
 int FUN_00407420(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
-int FUN_00448da0(void);
-int FUN_00449010(void);
+int draw_shadowed_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
+int draw_drop_down_panel(void);
+int drop_down_panel_action(void);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
-void FUN_00448b50(int param_1, unsigned char param_2, unsigned int param_3)
+void show_drop_down_panel(int param_1, unsigned char param_2, unsigned int param_3)
 {
     struct {
         int loop;
@@ -61,10 +61,10 @@ void FUN_00448b50(int param_1, unsigned char param_2, unsigned int param_3)
     DAT_0069c8b0 = 0;
     DAT_0069c8bc = param_3;
     if (DAT_0069c8cd == 1) {
-        FUN_004097f0(0x15, frame.x, frame.y, 0x20, 0x20, &DAT_006dfb10);
+        draw_shadowed_picture(0x15, frame.x, frame.y, 0x20, 0x20, &DAT_006dfb10);
         show_area(frame.x, frame.y, 0x20, 0x20);
     }
-    open_panel(&DAT_00717378, 0, 0, 1, FUN_00448da0, FUN_00449010);
+    open_panel(&DAT_00717378, 0, 0, 1, draw_drop_down_panel, drop_down_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_flags = panel_flags | 0x20;
     panel_flags = panel_flags | 4;

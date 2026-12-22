@@ -1,21 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0048a090.
 
-#define WIN32_LEAN_AND_MEAN
-#define memset memset_hidden
-#include <windows.h>
-#undef memset
+#include "result.h"
 #include "track.h"
 #include "car.h"
 
 extern int unused_0;
 extern int DAT_00638ba8;
-extern short DAT_00638bb0[];
-extern unsigned char DAT_00651256;
-extern unsigned char DAT_00651258;
-extern unsigned char DAT_0065125a;
-extern unsigned char DAT_0065125c;
-extern unsigned char DAT_0066d189;
+extern short grid_slots[];
 extern unsigned char session_type;
 extern unsigned char DAT_00680f90;
 extern unsigned char DAT_006907e0;
@@ -39,15 +31,15 @@ void FUN_0048a090(unsigned char param_1)
     tt = (int)cars[(unsigned int)param_1].driver;
     ww = (unsigned int)cars[(unsigned int)param_1].seat;
     pp = 0x82;
-    cars[(unsigned int)param_1].track_position = DAT_00638bb0[pp];
+    cars[(unsigned int)param_1].track_position = grid_slots[pp];
     pp = pp + 1;
-    cars[(unsigned int)param_1].x = DAT_00638bb0[pp];
+    cars[(unsigned int)param_1].x = grid_slots[pp];
     pp = pp + 1;
-    cars[(unsigned int)param_1].y = DAT_00638bb0[pp];
+    cars[(unsigned int)param_1].y = grid_slots[pp];
     pp = pp + 1;
-    cars[(unsigned int)param_1].heading = DAT_00638bb0[pp];
+    cars[(unsigned int)param_1].heading = grid_slots[pp];
     pp = pp + 1;
-    cars[(unsigned int)param_1].lane_target = DAT_00638bb0[pp];
+    cars[(unsigned int)param_1].lane_target = grid_slots[pp];
     pp = pp + 1;
     cars[(unsigned int)param_1].lane_offset =
         cars[(unsigned int)param_1].lane_target;
@@ -77,10 +69,10 @@ void FUN_0048a090(unsigned char param_1)
         cars[(unsigned int)param_1].race_seconds;
     cars[(unsigned int)param_1].race_hours =
         cars[(unsigned int)param_1].race_minutes;
-    *(unsigned short *)(&DAT_00651256 + (unsigned int)param_1 * 0xe) = 0;
-    *(unsigned short *)(&DAT_00651258 + (unsigned int)param_1 * 0xe) = 0;
-    *(unsigned short *)(&DAT_0065125a + (unsigned int)param_1 * 0xe) = 0;
-    *(unsigned short *)(&DAT_0065125c + (unsigned int)param_1 * 0xe) = 0;
+    race_times[(unsigned int)param_1].hours = 0;
+    race_times[(unsigned int)param_1].minutes = 0;
+    race_times[(unsigned int)param_1].seconds = 0;
+    race_times[(unsigned int)param_1].fraction = 0;
     if ((session_type == 2) && (cars[(unsigned int)param_1].qualifying_minutes != 9999)
         ) {
         cars[(unsigned int)param_1].best_minutes =

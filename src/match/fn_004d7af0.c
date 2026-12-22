@@ -4,10 +4,10 @@
 extern short player_team;
 extern int page_choice_3;
 void draw_page_background();
-void FUN_004d85a0();
+void draw_mail_message();
 
-void FUN_004d7af0()
+void draw_mail_message_page()
 {
     draw_page_background(0x1d);
-    FUN_004d85a0(player_team, page_choice_3);
+    draw_mail_message(player_team, page_choice_3);
 }

@@ -2,14 +2,14 @@
 // Oracle function at virtual address 0x00504890.
 
 extern int network_mode;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 int send_packet();
 
 void FUN_00504890(int param_1, int param_2, int param_3, int param_4)
 {
     char aa[4];
 
-    DAT_006b3d28 = 1;
+    unsaved_changes = 1;
     if (network_mode != 0) {
         aa[0] = param_1;
         aa[1] = param_2;

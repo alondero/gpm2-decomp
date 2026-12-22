@@ -34,11 +34,11 @@ struct block_32 { char bytes[32]; };
 extern int show_message();
 extern int send_packet();
 extern int FUN_005072d0();
-extern int FUN_00507e90();
+extern int close_notice();
 extern int FUN_00509060();
 extern int FUN_005094c0();
 extern int FUN_00509780();
-extern int FUN_00509a90();
+extern int log_network_text();
 extern int FUN_00509c50();
 extern int __fastcall FUN_0053a060(int, int, int, int);
 extern int __fastcall FUN_0053a110(int, int, int, int);
@@ -85,7 +85,7 @@ void FUN_00508950(void)
 LAB_005089ce:
     ;
     if (_f.local_34 != 0) {
-        FUN_00509a90("Didn't read 5 bytes for header.");
+        log_network_text("Didn't read 5 bytes for header.");
         _f.local_2c = 0;
         _f.local_14 = 0;
         do {
@@ -98,7 +98,7 @@ LAB_005089ce:
     LAB_00508a5b:
         ;
         if (_f.local_2c != 5) {
-            FUN_00509a90("Could not read 5 byte with retries, exiting...");
+            log_network_text("Could not read 5 byte with retries, exiting...");
             return;
         }
     }
@@ -119,7 +119,7 @@ LAB_005089ce:
         else {
             _f.local_34 = FUN_0053a060(_f.local_3c, (int)DAT_0055d6a0, _f.local_40, 0xc8);
             if (_f.local_34 != 0) {
-                FUN_00509a90("Didn't read size bytes in body.");
+                log_network_text("Didn't read size bytes in body.");
                 _f.local_2c = 0;
                 _f.local_14 = 0;
                 do {
@@ -132,7 +132,7 @@ LAB_005089ce:
             LAB_00508b97:
                 ;
                 if (_f.local_40 != _f.local_2c) {
-                    FUN_00509a90("Could not read the msg body with retries, exiting...");
+                    log_network_text("Could not read the msg body with retries, exiting...");
                     return;
                 }
             }
@@ -153,7 +153,7 @@ LAB_005089ce:
             if (_f.local_40 < 1) {
                 *(char *)DAT_0056c820 = 0xa1;
                 FUN_0053a110(_f.local_3c, (int)DAT_0056c820, 2, 0xc8);
-                FUN_00509a90("Error in Size.");
+                log_network_text("Error in Size.");
             }
             else {
                 for (_f.local_30 = 0; _f.local_30 < _f.local_40; _f.local_30++) {
@@ -163,7 +163,7 @@ LAB_005089ce:
                 if (_f.local_c != _f.local_38) {
                     *(char *)DAT_0056c820 = 0xa1;
                     FUN_0053a110(_f.local_3c, (int)DAT_0056c820, 2, 0xc8);
-                    FUN_00509a90("Error in Send.");
+                    log_network_text("Error in Send.");
                 }
                 else {
                     *(char *)DAT_0056c820 = 0x97;
@@ -178,7 +178,7 @@ LAB_005089ce:
                             return;
                         }
                     case 1:
-                        FUN_00509a90("Baton = YES");
+                        log_network_text("Baton = YES");
                         DAT_0057b3cc = 0;
                         DAT_0054e7fa = 1;
                         if (DAT_0071b994 > 0) {
@@ -187,7 +187,7 @@ LAB_005089ce:
                                 DAT_0071b994 = 0;
                                 DAT_0071b998 = 0;
                                 DAT_0071b99c = 0;
-                                FUN_00507e90();
+                                close_notice();
                                 LoadStringA(app_instance, 0x3b63, (int)text_buffer, 0xff);
                                 _f.local_48 = (int)text_buffer;
                                 show_message(main_window, _f.local_48, "Grand Prix Manager 2", 0);
@@ -214,7 +214,7 @@ LAB_005089ce:
                         }
                         return;
                     case 4:
-                        FUN_00509a90("In M_ZMODEM_REC");
+                        log_network_text("In M_ZMODEM_REC");
                         *(struct block_32 *)DAT_0055dc20 = *(struct block_32 *)((char *)&DAT_0053e891 + 4);
                         FUN_00509c50();
                         return;
@@ -223,11 +223,11 @@ LAB_005089ce:
                         return;
                     case 3:
                         if (_f.local_8 == 0x63) {
-                            FUN_00509a90("In M_SPLIT_MESSAGE_END");
+                            log_network_text("In M_SPLIT_MESSAGE_END");
                             FUN_005072d0((int)DAT_0055dc40, (int)(DAT_0055dc40 + 0x12));
                         }
                         else {
-                            FUN_00509a90("In M_SPLIT_MESSAGE");
+                            log_network_text("In M_SPLIT_MESSAGE");
                             memcpy((int)(DAT_0055dc40 + _f.local_8 * 0x78), (int)(DAT_0053e890 + 5), 0x78);
                         }
                         return;

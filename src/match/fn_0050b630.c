@@ -3,7 +3,7 @@
 
 extern int graphics_buffer;
 extern int draw_picture();
-extern int FUN_00411bf0();
+extern int upper_case();
 extern int strcpy();
 
 void FUN_0050b630(int param_1, int param_2, int param_3)
@@ -19,7 +19,7 @@ void FUN_0050b630(int param_1, int param_2, int param_3)
 #pragma pack(pop)
 
     strcpy((int)_f.local_30, param_1);
-    FUN_00411bf0((int)_f.local_30);
+    upper_case((int)_f.local_30);
     _f.local_4 = (int)_f.local_30;
     while ((_f.local_8 = *(char *)(_f.local_4++)) != 0) {
         switch ((unsigned char)_f.local_8) {

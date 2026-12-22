@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00503030.
 
 extern int DAT_00589fcc;
-extern int DAT_0067db2b;
+extern int session_started;
 void FUN_00508290();
 
 void FUN_00503030(int *param_1, int *param_2, int *param_3)
@@ -23,7 +23,7 @@ void FUN_00503030(int *param_1, int *param_2, int *param_3)
         break;
     case 0x3a:
         *param_3 = 1;
-        *(int *)((char *)param_3 + 0xc) = (int)&DAT_0067db2b;
+        *(int *)((char *)param_3 + 0xc) = (int)&session_started;
         break;
     }
 }

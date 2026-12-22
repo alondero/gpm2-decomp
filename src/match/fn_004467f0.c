@@ -9,10 +9,10 @@ extern char game_difficulty;
 extern int close_panel();
 extern int FUN_00444910();
 extern int FUN_004449a0();
-extern int FUN_00446130();
+extern int show_quick_start_page();
 extern int FUN_00446680();
 
-void FUN_004467f0(void)
+void select_team_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -30,7 +30,7 @@ void FUN_004467f0(void)
         FUN_00444910();
     case 1:
         close_panel(4);
-        FUN_00446130();
+        show_quick_start_page();
         return;
     default:
         _f.local_4 = DAT_0069c8b8;

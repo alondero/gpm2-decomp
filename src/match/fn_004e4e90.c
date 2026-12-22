@@ -5,7 +5,7 @@
 #include <windows.h>
 
 extern short DAT_005beb80;
-extern short DAT_00645d02;
+extern short page_context;
 extern int control_pictures;
 extern short player_team;
 extern int page_button_pictures;
@@ -24,26 +24,26 @@ int show_page(unsigned int param_1);
 int disable_control(int param_1);
 int add_icon_bar(void);
 int FUN_004b3d40(int param_1);
-int FUN_004e4fb0(void);
-int FUN_004e5220(void);
+int draw_high_scores_page(void);
+int high_scores_page_action(void);
 int FUN_004e5490(void);
 
-void FUN_004e4e90(void)
+void show_high_scores_page(void)
 {
-    if (DAT_00645d02 != 0) {
+    if (page_context != 0) {
         control_pictures = page_button_pictures;
         FUN_004b3d40((int)player_team);
         load_file(s_contcanc_edy_0071ab8c, control_pictures, 0x14a0);
     }
     load_file_block(s_cfghots_edy_0071ab9c, control_pictures + 0x14a0, 0x14a0, 2);
     FUN_004e5490();
-    open_page((void *)FUN_004e4fb0, (void *)FUN_004e5220, (void *)no_key_action);
+    open_page((void *)draw_high_scores_page, (void *)high_scores_page_action, (void *)no_key_action);
     add_control(0, &DAT_0071aba8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     add_control(0, &DAT_0071abac, 500, 0x199, 0, 0x401b, 0, 3, 0);
     if (DAT_005beb80 == 0) {
         disable_control(control_count - 1);
     }
-    if (DAT_00645d02 == 0) {
+    if (page_context == 0) {
         add_icon_bar();
     }
     show_page(0);

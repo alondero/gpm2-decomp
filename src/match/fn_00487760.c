@@ -6,8 +6,8 @@ extern unsigned short race_flags;
 extern unsigned int page_draw;
 extern unsigned int _DAT_0066d3b8;
 int stop_page_timer(void);
-int FUN_00481250(void);
-int FUN_004823f0(unsigned int param_1, int param_2);
+int draw_race_page(void);
+int draw_race_buttons(unsigned int param_1, int param_2);
 
 void stop_race_clock(void)
 {
@@ -22,7 +22,7 @@ void stop_race_clock(void)
     }
     race_flags = race_flags & 0xfeff;
     stop_page_timer();
-    if (page_draw == FUN_00481250) {
-        FUN_004823f0(0, 1);
+    if (page_draw == draw_race_page) {
+        draw_race_buttons(0, 1);
     }
 }

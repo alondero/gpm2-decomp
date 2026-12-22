@@ -1,28 +1,29 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049de50.
 
+#include "result.h"
 #include "car.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
 extern int network_player;
 extern int network_mode;
 extern char DAT_00638a32;
 extern int DAT_00638ba8;
 extern short race_team;
 extern short focus_car;
-extern short DAT_0064745c;
-extern char DAT_00651254[];
+extern short first_finisher;
 extern char DAT_00651256[];
 extern char DAT_00651258[];
-extern char DAT_0065125a[];
 extern char DAT_0065125c[];
 extern char DAT_006515fa[];
 extern char DAT_0066d200[];
 extern short car_count;
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern short DAT_0067db2c;
+extern short race_seat;
 extern char team_names[];
 extern char text_buffer[];
 extern char text_colour;
@@ -39,12 +40,12 @@ extern int draw_text();
 extern int text_width();
 extern int driver_name();
 extern int fill_area();
-extern int FUN_00482840();
+extern int update_race_panel();
 extern int FUN_0049fa30();
-extern int FUN_004a0a20();
+extern int car_in_place();
 extern int team_car();
 extern int FUN_004aba40();
-extern int FUN_004f5890();
+extern int window_is_open();
 extern int find_window();
 extern int FUN_004f5fd0();
 extern int push_window();
@@ -140,9 +141,9 @@ void FUN_0049de50(void)
     }
     else {
         for (_f.local_46c = 0; _f.local_46c < 0x27; _f.local_46c++) {
-            cars[_f.local_46c].field_014 = cars[_f.local_46c].position;
-            *(char *)(_f.local_460 + _f.local_46c) = FUN_004a0a20(cars[_f.local_46c].position - 1);
-            *(char *)(_f.local_258 + _f.local_46c) = FUN_004a0a20(cars[_f.local_46c].position + 1);
+            cars[_f.local_46c].previous_position = cars[_f.local_46c].position;
+            *(char *)(_f.local_460 + _f.local_46c) = car_in_place(cars[_f.local_46c].position - 1);
+            *(char *)(_f.local_258 + _f.local_46c) = car_in_place(cars[_f.local_46c].position + 1);
             *(int *)(_f.local_438 + _f.local_46c * 4) = _f.local_46c;
             if (!((_f.local_498 = cars[_f.local_46c].status == 5 || cars[_f.local_46c].status == 0x19 ? 1 : 0) != 0)) {
                 *(int *)(_f.local_39c + _f.local_46c * 4) = -3;
@@ -196,11 +197,11 @@ void FUN_0049de50(void)
             *(short *)(DAT_0066d200 + _f.local_46c * 2) = *(int *)(_f.local_438 + _f.local_46c * 4);
             *(int *)((char *)&_f.local_a0 + _f.local_46c * 4) = *(int *)(_f.local_438 + _f.local_46c * 4);
         }
-        if (network_mode != 0 && network_player == 0 && DAT_0066d40a != 0) {
+        if (network_mode != 0 && network_player == 0 && race_view_on != 0) {
             _f.local_478 = (int)_f.local_493;
             _f.local_494 = 0;
             for (_f.local_46c = 3; _f.local_46c < 0x1a; _f.local_46c++) {
-                if (teams[cars[_f.local_46c].team].control == 1 && cars[_f.local_46c].field_014 != cars[_f.local_46c].position) {
+                if (teams[cars[_f.local_46c].team].control == 1 && cars[_f.local_46c].previous_position != cars[_f.local_46c].position) {
                     *(char *)(_f.local_478) = (char)_f.local_46c;
                     _f.local_478++;
                     *(char *)(_f.local_478) = *(char *)(_f.local_46c * 0x606 + DAT_00638ba8 + 0xc);
@@ -213,13 +214,13 @@ void FUN_0049de50(void)
             }
         }
     }
-    FUN_00482840(0x40, 1);
+    update_race_panel(0x40, 1);
     if (session_type == 5) {
         for (_f.local_46c = 0; _f.local_46c < 0x27; _f.local_46c++) {
             if (cars[_f.local_46c].status < 8) {
-                if (cars[_f.local_46c].field_014 > cars[_f.local_46c].position && DAT_00638a32 > 0 && DAT_0064745c == -1) {
+                if (cars[_f.local_46c].previous_position > cars[_f.local_46c].position && DAT_00638a32 > 0 && first_finisher == -1) {
                     if (cars[_f.local_46c].state != 0x82 && (cars[_f.local_46c].lane_marker == 0x71 || cars[_f.local_46c].lane_marker == 0x72 || cars[_f.local_46c].lane_marker == 0x3e8)) {
-                        _f.local_300 = FUN_004a0a20(cars[_f.local_46c].position + 1);
+                        _f.local_300 = car_in_place(cars[_f.local_46c].position + 1);
                         if (*(unsigned char *)(_f.local_258 + _f.local_46c) != _f.local_300) {
                             FUN_005209f0(_f.local_300, _f.local_46c, 1);
                         }
@@ -227,9 +228,9 @@ void FUN_0049de50(void)
                     break;
                 }
                 else {
-                    if (cars[_f.local_46c].field_014 < cars[_f.local_46c].position && DAT_00638a32 > 0 && DAT_0064745c == -1) {
+                    if (cars[_f.local_46c].previous_position < cars[_f.local_46c].position && DAT_00638a32 > 0 && first_finisher == -1) {
                         if (cars[_f.local_46c].state != 0x82 && cars[_f.local_46c].state != 0x84 && cars[_f.local_46c].state != 0x85 && cars[_f.local_46c].state != 0x86) {
-                            _f.local_300 = FUN_004a0a20(cars[_f.local_46c].position - 1);
+                            _f.local_300 = car_in_place(cars[_f.local_46c].position - 1);
                             if ((cars[_f.local_300].lane_marker == 0x71 || cars[_f.local_300].lane_marker == 0x72 || cars[_f.local_300].lane_marker == 0x3e8) && *(unsigned char *)(_f.local_460 + _f.local_46c) != _f.local_300) {
                                 FUN_005209f0(_f.local_46c, _f.local_300, 0xa);
                             }
@@ -240,7 +241,7 @@ void FUN_0049de50(void)
             }
         }
     }
-    if (FUN_004f5890(5) == 0 || car_count == 0) {
+    if (window_is_open(5) == 0 || car_count == 0) {
     }
     else {
         push_window(find_window(5));
@@ -258,7 +259,7 @@ void FUN_0049de50(void)
             return;
         }
         text_colour = 0xa;
-        _f.local_218 = team_car(DAT_0067db2c, race_team);
+        _f.local_218 = team_car(race_seat, race_team);
         if ((focus_car + 0) != _f.local_218) {
             focus_car = _f.local_218;
         }
@@ -271,8 +272,8 @@ void FUN_0049de50(void)
                 *(int *)(_f.local_140 + _f.local_46c * 4) = -3;
             }
             else {
-                *(int *)(_f.local_39c + _f.local_46c * 4) = *(short *)(DAT_0065125c + _f.local_a4 * 0xe) / 0x64 + *(short *)(DAT_00651256 + _f.local_a4 * 0xe) * 0x57e40 + ((short (*)[7])DAT_00651258)[_f.local_a4][0] * 0x1770 + ((&*(short *)(DAT_0065125a + _f.local_a4 * 0xe))[0] + 0) * 0x64;
-                *(int *)(_f.local_140 + _f.local_46c * 4) = *(short *)(DAT_00651254 + _f.local_a4 * 0xe);
+                *(int *)(_f.local_39c + _f.local_46c * 4) = *(short *)(DAT_0065125c + _f.local_a4 * 0xe) / 0x64 + *(short *)(DAT_00651256 + _f.local_a4 * 0xe) * 0x57e40 + ((short (*)[7])DAT_00651258)[_f.local_a4][0] * 0x1770 + ((&race_times[_f.local_a4].seconds)[0] + 0) * 0x64;
+                *(int *)(_f.local_140 + _f.local_46c * 4) = race_times[_f.local_a4].laps;
             }
         }
         for (_f.local_46c = 0; _f.local_46c < 0x26; _f.local_46c++) {

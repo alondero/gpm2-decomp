@@ -24,7 +24,7 @@ int draw_page_background(char param_1);
 int FUN_00521d40(unsigned int param_1, char *param_2);
 int sprintf();
 
-void FUN_005210b0(void)
+void draw_retirements_page(void)
 {
     struct {
         char *slot10;

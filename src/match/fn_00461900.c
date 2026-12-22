@@ -16,11 +16,11 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int show_page(unsigned int param_1);
 int add_icon_bar(void);
-int FUN_00461b80(void);
-int FUN_00462210(void);
-int FUN_004e06a0(int param_1);
+int draw_manufacturing_page(void);
+int manufacturing_page_action(void);
+int show_advice_panel(int param_1);
 
-void FUN_00461900(void)
+void show_manufacturing_page(void)
 {
     struct frame {
         int local_60;
@@ -50,7 +50,7 @@ void FUN_00461900(void)
     f.local_50[0xf] = 0x69;
     f.local_50[0x10] = 0x39;
     f.local_50[0x11] = 0x6f;
-    open_page((void *)FUN_00461b80, (void *)FUN_00462210, (void *)ignore_key);
+    open_page((void *)draw_manufacturing_page, (void *)manufacturing_page_action, (void *)ignore_key);
     add_control(0, &DAT_00717a70, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     if (page_choice_1 == 0) {
         add_control(0, &DAT_00717a74, 500, 0x199, 2, 0x4027, 1, 9, 0);
@@ -73,5 +73,5 @@ void FUN_00461900(void)
     }
     add_icon_bar();
     show_page(0);
-    FUN_004e06a0(0x29);
+    show_advice_panel(0x29);
 }

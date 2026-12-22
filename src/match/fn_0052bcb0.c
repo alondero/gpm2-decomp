@@ -4,26 +4,26 @@
 extern int DAT_0054df34;
 extern int network_player;
 extern int network_mode;
-extern short DAT_0067d9d6;
-void FUN_00480420();
+extern short two_cars_view_on;
+void open_race_page();
 void FUN_00523130();
 void send_race_action();
-void FUN_0052bd30();
+void show_two_cars_page();
 
-void FUN_0052bcb0()
+void open_two_cars_page()
 {
     if (DAT_0054df34 == 0) {
-        FUN_00480420();
+        open_race_page();
     } else {
         if (network_mode != 0) {
             FUN_00523130();
         }
         send_race_action(0, 0, 0xc, 0, 0);
         if (network_mode != 0 && network_player != 0) {
-            DAT_0067d9d6 = 0;
+            two_cars_view_on = 0;
             return;
         } else {
-            FUN_0052bd30();
+            show_two_cars_page();
         }
     }
 }

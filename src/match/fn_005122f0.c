@@ -9,12 +9,12 @@ extern char team_names;
 extern char DAT_0071bf00;
 int draw_panel_text();
 unsigned char * driver_name(int param_1);
-unsigned int FUN_00511610();
-int FUN_00527180(int param_1);
+unsigned int compare_unsigned();
+int car_number(int param_1);
 int qsort();
 int sprintf();
 
-void FUN_005122f0(void)
+void draw_car_numbers_panel(void)
 {
     struct frame {
         int index;
@@ -32,15 +32,15 @@ void FUN_005122f0(void)
     f.x = 0x17;
     for (; f.index < car_count; f.index = f.index + 1) {
         if ((cars[f.index].status < 8) && (f.index >= 0)) {
-            *(unsigned int *)(f.records + f.count * 6) = FUN_00527180(f.index);
+            *(unsigned int *)(f.records + f.count * 6) = car_number(f.index);
             f.records[f.count * 6 + 4] = (unsigned char)f.index;
             f.count = f.count + 1;
         }
     }
-    qsort(f.records, f.count, 6, (void *)FUN_00511610);
+    qsort(f.records, f.count, 6, (void *)compare_unsigned);
     for (f.row = 0; f.row < f.count; f.row = f.row + 1) {
         f.index = (unsigned int)f.records[f.row * 6 + 4];
-        sprintf(f.text, &DAT_0071bf00, FUN_00527180(f.index));
+        sprintf(f.text, &DAT_0071bf00, car_number(f.index));
         draw_panel_text(f.text, f.x, f.y, 0, 0xb);
         draw_panel_text(driver_name((int)cars[f.index].driver), f.x + 0x19,
             f.y, 0, 0xdc);

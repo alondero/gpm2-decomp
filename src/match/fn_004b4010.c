@@ -3,11 +3,11 @@
 
 extern int network_player;
 extern int network_mode;
-extern int DAT_005caf60;
+extern int current_music;
 extern char DAT_0061b260;
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern unsigned char session_type;
-extern short DAT_0067d9d6;
+extern short two_cars_view_on;
 extern unsigned short game_options;
 extern int DAT_007191ec;
 extern int DAT_00719388;
@@ -1050,11 +1050,11 @@ void play_commentary(int param_1, int param_2, int param_3, int param_4, int par
         default:
             return;
         }
-        if (DAT_0067d9d6 == 0) {
-            if (DAT_0066d40a == 0 && param_1 == 0x49 && param_2 == 1) {
+        if (two_cars_view_on == 0) {
+            if (race_view_on == 0 && param_1 == 0x49 && param_2 == 1) {
             }
             else {
-                if (DAT_0066d40a == 0) {
+                if (race_view_on == 0) {
                     return;
                 }
                 if (session_type == 1 || session_type == 3) {
@@ -1084,7 +1084,7 @@ void play_commentary(int param_1, int param_2, int param_3, int param_4, int par
         }
         else {
             if (DAT_0061b260 == 0) {
-                DAT_005caf60 = 0;
+                current_music = 0;
                 FUN_004b2e70(0x32, 0);
             }
             FUN_004b81e0("do speech");

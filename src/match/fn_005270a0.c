@@ -2,19 +2,19 @@
 // Oracle function at virtual address 0x005270a0.
 
 extern int network_mode;
-extern short DAT_00645d02;
+extern short page_context;
 extern unsigned char session_type;
-void FUN_004f55b0();
+void show_windows();
 void FUN_004f8c20();
 void FUN_00533b50();
 
-void FUN_005270a0()
+void show_race_windows()
 {
     if (session_type != 0) {
         FUN_004f8c20();
-        FUN_004f55b0();
+        show_windows();
         if (network_mode != 0) {
-            if (DAT_00645d02 != 5) {
+            if (page_context != 5) {
                 FUN_00533b50();
             }
         }

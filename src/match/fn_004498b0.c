@@ -10,13 +10,13 @@ extern int scratch_buffer;
 extern int panel_control;
 int close_panel(unsigned char param_1);
 unsigned char * driver_name(int param_1);
-int FUN_0043cf50(void);
-int FUN_0043e580(void);
+int show_customise_game_panel(void);
+int show_customise_driver_panel(void);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int memcpy();
 int strcpy();
 
-void FUN_004498b0(void)
+void customise_drivers_panel_action(void)
 {
     int iVar1;
 
@@ -24,7 +24,7 @@ void FUN_004498b0(void)
     switch (panel_control) {
     case 0:
         close_panel(4);
-        FUN_0043cf50();
+        show_customise_game_panel();
         break;
     default:
         if (iVar1 < 0xd) {
@@ -34,7 +34,7 @@ void FUN_004498b0(void)
                 memcpy(scratch_buffer, &drivers[page_choice_2], 0xae);
                 strcpy(&DAT_0069c860, (char *)driver_name(page_choice_2));
                 close_panel(4);
-                FUN_0043e580();
+                show_customise_driver_panel();
             }
         }
         break;

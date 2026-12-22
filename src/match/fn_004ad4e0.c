@@ -16,7 +16,7 @@ extern int FUN_004adb60();
 extern int FUN_004af1d0();
 extern int FUN_004af9c0();
 extern int FUN_004b05b0();
-extern int FUN_004b1810();
+extern int read_race_state();
 extern int FUN_004b20e0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall _lclose(int);
@@ -29,7 +29,7 @@ extern int strlen();
 extern int strncmp();
 struct block_63 { char bytes[63]; };
 
-int FUN_004ad4e0(int param_1, int param_2, int param_3)
+int read_save_file(int param_1, int param_2, int param_3)
 {
 #pragma pack(push, 1)
     struct {
@@ -58,7 +58,7 @@ int FUN_004ad4e0(int param_1, int param_2, int param_3)
             }
             _llseek(_f.local_ac, -3, 1);
             if (session_type != 0) {
-                FUN_004b1810(_f.local_ac);
+                read_race_state(_f.local_ac);
             }
             if (param_3 != 0) {
                 strcpy("none", param_1);

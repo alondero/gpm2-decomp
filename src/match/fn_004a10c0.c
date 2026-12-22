@@ -5,7 +5,7 @@
 
 extern int DAT_00638ba8;
 extern short focus_car;
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern unsigned char session_type;
 extern int draw_line();
 extern int find_window();
@@ -51,7 +51,7 @@ void FUN_004a10c0(int param_1, int param_2)
         }
         cars[param_1].lap_speed[*(short *)(_f.local_14)] = (char)param_2;
         cars[param_1].lap_zone[*(short *)(_f.local_14)] = *(char *)(param_1 * 0x606 + DAT_00638ba8 + 0x28);
-        if (DAT_0066d40a == 0) {
+        if (race_view_on == 0) {
             return;
         }
         else {

@@ -20,14 +20,14 @@ int add_panel_buttons(unsigned char param_1);
 int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int show_panel(unsigned char param_1);
 int store_window(int param_1, unsigned int param_2);
-unsigned int FUN_00511610();
-int FUN_005232f0(void);
-int FUN_00526b00(void);
-int FUN_00526d10(void);
-int FUN_00527180(int param_1);
+unsigned int compare_unsigned();
+int disable_race_menus(void);
+int draw_pick_focus_car_panel(void);
+int pick_focus_car_panel_action(void);
+int car_number(int param_1);
 int qsort();
 
-void FUN_005268a0(void)
+void show_pick_focus_car_panel(void)
 {
     struct frame {
         int local_100;
@@ -42,12 +42,12 @@ void FUN_005268a0(void)
     f.local_8 = 0;
     for (; f.local_f8 < (car_count + 0); f.local_f8 = f.local_f8 + 1) {
         if ((cars[f.local_f8].status < 8) && (f.local_f8 >= 0)) {
-            *(unsigned int *)((int)&f.local_f4 + f.local_8 * 6) = FUN_00527180(f.local_f8);
+            *(unsigned int *)((int)&f.local_f4 + f.local_8 * 6) = car_number(f.local_f8);
             f.abStack_f0[f.local_8 * 6] = (unsigned char)f.local_f8;
             f.local_8 = f.local_8 + 1;
         }
     }
-    qsort(&f.local_f4, f.local_8, 6, (void *)FUN_00511610);
+    qsort(&f.local_f4, f.local_8, 6, (void *)compare_unsigned);
     for (f.local_f8 = 0; f.local_f8 < (int)(f.local_8 + 0); f.local_f8 = f.local_f8 + 1) {
         *(unsigned short *)(&DAT_00645fe6 + f.local_f8 * 2) = (unsigned short)f.abStack_f0[f.local_f8 * 6];
         if (f.abStack_f0[f.local_f8 * 6] == DAT_00645fe2) {
@@ -55,10 +55,10 @@ void FUN_005268a0(void)
         }
     }
     DAT_00646046 = (unsigned short)f.local_8;
-    FUN_005232f0();
+    disable_race_menus();
     LoadStringA(app_instance, 0x2687, &text_buffer, 0xff);
     f.string_ptr = (int)&text_buffer;
-    open_panel(f.string_ptr, 0x1e2, 0x170, 0, (void *)FUN_00526b00, (void *)FUN_00526d10);
+    open_panel(f.string_ptr, 0x1e2, 0x170, 0, (void *)draw_pick_focus_car_panel, (void *)pick_focus_car_panel_action);
     add_panel_buttons(2);
     for (f.local_f8 = 0; f.local_f8 < (int)(f.local_8 + 0); f.local_f8 = f.local_f8 + 1) {
         if (f.local_f8 >= 0xd) {

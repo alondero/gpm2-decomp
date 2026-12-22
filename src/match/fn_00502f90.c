@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502f90.
 
-extern char DAT_0067db2b;
+extern char session_started;
 void FUN_005166c0();
 void FUN_005165f0();
 
@@ -17,9 +17,9 @@ void FUN_00502f90(int *param_1, int *param_2, char *param_3)
     case 0:
         break;
     case 0x3a:
-        DAT_0067db2b = *param_3;
+        session_started = *param_3;
         if (*param_2 == 0) {
-            if (DAT_0067db2b != 0) {
+            if (session_started != 0) {
                 FUN_005166c0();
             } else {
                 FUN_005165f0();

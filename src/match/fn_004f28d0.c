@@ -12,7 +12,7 @@
 #include "control.h"
 #include "team.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char text_buffer;
@@ -31,14 +31,14 @@ unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, un
 int show_page(unsigned int param_1);
 int icon_bar_action(void);
 char *money_text(int param_1);
-int FUN_004c3df0(void);
-int FUN_004f2e30(unsigned int param_1);
+int next_event(void);
+int show_supplier_offer_panel(unsigned int param_1);
 void FUN_00504890(int param_1, int param_2, int param_3, int param_4);
 int sprintf();
 int strcat();
 int strchr();
 
-void FUN_004f28d0(void)
+void security_contract_page_action(void)
 {
     struct {
         char *prompt_format;
@@ -51,13 +51,13 @@ void FUN_004f28d0(void)
 
     switch (active_control) {
     case 0:
-        if (DAT_00645d02 != 10) {
+        if (page_context != 10) {
             advance_game(0);
         }
         break;
     case 1:
-        if (DAT_00645d02 == 10) {
-            FUN_004c3df0();
+        if (page_context == 10) {
+            next_event();
         }
         else {
             show_main_page();
@@ -108,7 +108,7 @@ void FUN_004f28d0(void)
                 show_page(0);
             }
             else {
-                FUN_004f2e30(4);
+                show_supplier_offer_panel(4);
             }
         }
         else {

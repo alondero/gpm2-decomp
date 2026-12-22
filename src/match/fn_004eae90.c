@@ -7,9 +7,9 @@
 typedef int code();
 
 extern unsigned int network_mode;
-extern char DAT_005b0ae0;
-extern int DAT_005b0b04;
-extern short DAT_00645d02;
+extern char roll_row;
+extern int roll_y;
+extern short page_context;
 extern int graphics_buffer;
 extern int scratch_buffer;
 extern char DAT_0071b140;
@@ -26,24 +26,24 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int show_page(unsigned int param_1);
 int add_icon_bar(void);
 int fade_to_black(code *param_1);
-int FUN_004eafb0(void);
-int FUN_004eafd0(void);
+int draw_results_roll_page(void);
+int results_roll_page_action(void);
 int FUN_004eb040(void);
 int FUN_004eb3f0(void);
 
-void FUN_004eae90(void)
+void show_results_roll_page(void)
 {
-    DAT_005b0ae0 = 0;
+    roll_row = 0;
     DAT_0071be7c = 2;
-    DAT_005b0b04 = 0x15e;
+    roll_y = 0x15e;
     if (network_mode != 0) {
         fade_to_black(no_key_action);
     }
     load_file(s_resulcar_edy_0071b120, graphics_buffer, 62000);
     load_file(s_redbloks_edy_0071b130, scratch_buffer, 0x6e9a);
-    open_page(FUN_004eafb0, FUN_004eafd0, no_key_action);
+    open_page(draw_results_roll_page, results_roll_page_action, no_key_action);
     add_control(2, &DAT_0071b140, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
-    if (DAT_00645d02 != 10) {
+    if (page_context != 10) {
         add_icon_bar();
     }
     show_page(0);

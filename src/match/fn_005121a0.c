@@ -7,7 +7,7 @@ extern char DAT_00646080[];
 extern unsigned char DAT_0066e510[];
 int draw_panel_text();
 
-void FUN_005121a0()
+void draw_driver_messages_panel()
 {
     int aa[4];
 

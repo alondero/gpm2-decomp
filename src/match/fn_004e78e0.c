@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e78e0.
 
-extern int DAT_005b4300;
-int FUN_004e7900();
+extern int latest_news;
+int show_news_page();
 
-void FUN_004e78e0(int a1)
+void show_all_news(int a1)
 {
-    FUN_004e7900(a1, &DAT_005b4300);
+    show_news_page(a1, &latest_news);
 }

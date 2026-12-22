@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-int FUN_00418e90(int param_1)
+int contract_value(int param_1)
 {
     int local_8;
 

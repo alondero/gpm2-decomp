@@ -9,13 +9,13 @@
 
 extern int page_choice_3;
 extern unsigned char text_buffer;
-extern int DAT_006e8b04;
+extern int page_subject;
 extern int app_instance;
-extern unsigned char *PTR_s_Brazilian_0071e958;
+extern unsigned char *nationality_names;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int sprintf();
 
-void FUN_004533b0(void)
+void draw_engine_reply_panel(void)
 {
     int cc;
 
@@ -27,7 +27,7 @@ void FUN_004533b0(void)
         LoadStringA(app_instance, local_d0, &text_buffer, 0xff);
         cc = (int)&text_buffer;
         sprintf(local_cc, cc,
-            (&PTR_s_Brazilian_0071e958)[engines[DAT_006e8b04].country]);
+            (&nationality_names)[engines[page_subject].country]);
         draw_panel_text(local_cc, 0x12, local_d4 * 0x10 + 0x20, 0, 0xdc);
         local_d0 = local_d0 + 1;
     }

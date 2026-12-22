@@ -18,7 +18,7 @@ extern short DAT_0067d830;
 extern char DAT_0069def2[];
 extern char DAT_006b4780[];
 extern int fitted_part();
-extern int FUN_00482840();
+extern int update_race_panel();
 extern int FUN_00487130();
 extern int FUN_0049d1f0();
 extern int FUN_0049d290();
@@ -29,7 +29,7 @@ extern int FUN_005115b0();
 extern int FUN_005126f0();
 extern int FUN_0051f7e0();
 extern int FUN_0051f8a0();
-extern int FUN_00527180();
+extern int car_number();
 extern int FUN_00528070();
 extern int FUN_0052a910();
 extern int FUN_005329d0();
@@ -70,7 +70,7 @@ void FUN_0049bba0(int param_1)
             }
             cars[param_1].stability = cars[param_1].stability + _f.local_10 / 0xa + 1;
             if (FUN_0052a910(param_1) == 2) {
-                FUN_005126f0(param_1, FUN_00527180(param_1), 0x76, 0);
+                FUN_005126f0(param_1, car_number(param_1), 0x76, 0);
             }
         }
         else {
@@ -81,7 +81,7 @@ void FUN_0049bba0(int param_1)
                 }
                 cars[param_1].stability = cars[param_1].stability - _f.local_10 / 0xc;
                 if (FUN_0052a910(param_1) == -2) {
-                    FUN_005126f0(param_1, FUN_00527180(param_1), 0x77, 0);
+                    FUN_005126f0(param_1, car_number(param_1), 0x77, 0);
                 }
             }
             else {
@@ -96,7 +96,7 @@ void FUN_0049bba0(int param_1)
             }
         }
         if (FUN_00487130() != *(unsigned char *)(_f.local_1c)) {
-            FUN_005126f0(param_1, FUN_00527180(param_1), 0x79, 0);
+            FUN_005126f0(param_1, car_number(param_1), 0x79, 0);
         }
         cars[param_1].field_5a2 = (cars[param_1].stability - 0x64) * 5 + cars[param_1].field_5a4;
         if (weather_now >= 2 && cars[param_1].stability > 0x5b) {
@@ -111,7 +111,7 @@ void FUN_0049bba0(int param_1)
         if (cars[param_1].laps_since_pit >= 0 && (session_type != 5 || cars[param_1].lap > 1)) {
             if (*(char *)(_f.local_1c + 2) < _f.local_18) {
                 *(char *)(_f.local_1c + 2) = 0;
-                cars[param_1].field_50e = rand() * (track_points - 4) / 0x7fff + 2;
+                cars[param_1].incident_point = rand() * (track_points - 4) / 0x7fff + 2;
                 cars[param_1].pit_wish = 0x64;
                 *(char *)(car_incident + param_1) = 3;
                 FUN_005126f0(param_1, param_1, 0x68, 0);
@@ -140,7 +140,7 @@ void FUN_0049bba0(int param_1)
                     }
                 }
                 if (cars[param_1].fuel_laps < 2 && teams[cars[param_1].team].control == 1) {
-                    FUN_005126f0(param_1, FUN_00527180(param_1), 0x78, 0);
+                    FUN_005126f0(param_1, car_number(param_1), 0x78, 0);
                 }
             }
         }
@@ -149,7 +149,7 @@ void FUN_0049bba0(int param_1)
             cars[param_1].state = 0x82;
             *(char *)(car_incident + param_1) = 2;
             FUN_005126f0(param_1, param_1, 0x6a, 0);
-            FUN_00482840(0xffff, 1);
+            update_race_panel(0xffff, 1);
             if (network_mode != 0) {
                 FUN_005329d0(1, param_1, 0x70, cars[param_1].state, cars[param_1].status);
             }
@@ -200,7 +200,7 @@ void FUN_0049bba0(int param_1)
         }
         FUN_0049d630(param_1);
         if (cars[param_1].state != 0x84) {
-            FUN_00482840(0x18, 1);
+            update_race_panel(0x18, 1);
             if (teams[cars[param_1].team].control == 1 && cars[param_1].laps_since_pit >= 1) {
                 FUN_00528070(param_1, 0x1c, 0);
             }
@@ -213,7 +213,7 @@ void FUN_0049bba0(int param_1)
                         cars[param_1].tyres[cars[param_1].tyre_set].compound = FUN_00487130();
                     }
                     else {
-                        cars[param_1].field_078 = 1;
+                        cars[param_1].pit_request = 1;
                     }
                 }
                 break;
@@ -223,27 +223,27 @@ void FUN_0049bba0(int param_1)
                         cars[param_1].tyres[cars[param_1].tyre_set].compound = FUN_00487130();
                     }
                     else {
-                        cars[param_1].field_078 = 1;
+                        cars[param_1].pit_request = 1;
                     }
                 }
                 if (weather_now == 2 && rand() * 3 / 0x7fff == 1) {
-                    cars[param_1].field_078 = 0;
+                    cars[param_1].pit_request = 0;
                 }
                 break;
             }
             if (*(char *)(_f.local_1c + 2) <= 0xa) {
-                cars[param_1].field_078 = 1;
+                cars[param_1].pit_request = 1;
             }
             if (cars[param_1].fuel_laps <= 2 && rand() * 2 / 0x7fff == 0) {
-                cars[param_1].field_078 = 1;
+                cars[param_1].pit_request = 1;
             }
         }
         else {
             if (*(char *)(_f.local_1c + 2) <= 0xa) {
-                FUN_005126f0(param_1, FUN_00527180(param_1), 0x65, 0);
+                FUN_005126f0(param_1, car_number(param_1), 0x65, 0);
             }
             if (cars[param_1].fuel_laps <= 2 && rand() * 2 / 0x7fff == 0) {
-                FUN_005126f0(param_1, FUN_00527180(param_1), 0x66, 0);
+                FUN_005126f0(param_1, car_number(param_1), 0x66, 0);
             }
             if ((char)FUN_0051f8a0(param_1) == 1) {
                 FUN_0051f7e0(param_1, 0xc);
@@ -277,9 +277,9 @@ void FUN_0049bba0(int param_1)
         }
         if (cars[param_1].lap == session_track.laps - 0x15 && DAT_0067d830 > 0xe) {
             _f.local_20 = *(unsigned char *)(_f.local_4 + 2) * 2 + 0x1a;
-            if (rand() * _f.local_20 / 0x7fff == 1 && cars[param_1].field_535 == *(short *)(_f.local_4 + 0x2a)) {
-                (cars[param_1].field_535)--;
-                FUN_005126f0(param_1, FUN_00527180(param_1), 0x75, 0);
+            if (rand() * _f.local_20 / 0x7fff == 1 && cars[param_1].top_gear == *(short *)(_f.local_4 + 0x2a)) {
+                (cars[param_1].top_gear)--;
+                FUN_005126f0(param_1, car_number(param_1), 0x75, 0);
             }
         }
         if (session_type != 4) {

@@ -3,7 +3,7 @@
 
 int draw_page_background();
 
-void FUN_004ec3d0()
+void draw_drivers_roll_page()
 {
     draw_page_background(0x47);
 }

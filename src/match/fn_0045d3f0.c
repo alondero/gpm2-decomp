@@ -48,13 +48,13 @@ int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_
 int show_page(unsigned int param_1);
 int add_icon_bar(void);
 int FUN_0045c0a0(int param_1);
-int FUN_0045d700(void);
-int FUN_0045d7e0(void);
+int draw_wind_tunnel_page(void);
+int wind_tunnel_page_action(void);
 unsigned char * money_text(unsigned int param_1);
 unsigned int FUN_004c17b0(int param_1, int param_2);
 int sprintf();
 
-void FUN_0045d3f0(void)
+void show_wind_tunnel_page(void)
 {
     struct {
         int vv;
@@ -97,7 +97,7 @@ void FUN_0045d3f0(void)
     control_pictures = graphics_buffer;
     load_file(s_continue_edy_007179bc, graphics_buffer, 0x14a0);
     load_file(s_windbutt_edy_007179cc, control_pictures + 0x14a0, 0x2940);
-    open_page(FUN_0045d700, FUN_0045d7e0, ignore_key);
+    open_page(draw_wind_tunnel_page, wind_tunnel_page_action, ignore_key);
     add_control(0, &DAT_007179dc, 0x23a, 0x199, 4, 0x400d, 0, 1, 0);
     add_control(0, &DAT_007179e0, 0x1ae, 0x199, 4, 0x20, 0, 3, 0);
     add_control(0, &DAT_007179e4, 500, 0x199, 4, 0x401b, 0, 5, 0);

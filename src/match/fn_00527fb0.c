@@ -5,15 +5,15 @@ extern int DAT_0066d3ac;
 extern char ui_mode;
 void close_panel();
 void resume_race_clock();
-void FUN_00517190();
+void show_tv_report_panel();
 int FUN_00520e50();
-void FUN_00523390();
-void FUN_005270a0();
-void FUN_005274b0();
+void enable_race_menus();
+void show_race_windows();
+void show_car_out_panel();
 void FUN_00528030();
 int FUN_00528050();
 
-void FUN_00527fb0()
+void car_out_panel_action()
 {
     DAT_0066d3ac++;
     if (FUN_00528050() <= DAT_0066d3ac) {
@@ -22,14 +22,14 @@ void FUN_00527fb0()
         }
         FUN_00528030();
         if (FUN_00520e50() != 0) {
-            FUN_00517190();
+            show_tv_report_panel();
         } else {
-            FUN_005270a0();
-            FUN_00523390();
+            show_race_windows();
+            enable_race_menus();
             resume_race_clock();
         }
     } else {
         close_panel(4);
-        FUN_005274b0();
+        show_car_out_panel();
     }
 }

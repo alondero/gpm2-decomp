@@ -4,10 +4,10 @@
 extern int network_player;
 extern int network_mode;
 extern int active_control;
-int FUN_004a5360();
+int show_transport_page();
 int send_packet();
 
-void FUN_004a5140()
+void banned_teams_page_action()
 {
     int pp;
 
@@ -16,6 +16,6 @@ void FUN_004a5140()
         send_packet(0x1d, 0, 0xfe, 0, &pp, 4);
     }
     if (active_control != 0) {
-        FUN_004a5360();
+        show_transport_page();
     }
 }

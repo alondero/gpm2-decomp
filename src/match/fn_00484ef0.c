@@ -19,9 +19,9 @@ extern int FUN_00407da0();
 extern int restore_area();
 extern int team_car();
 extern int car_is_running();
-extern int FUN_00527180();
+extern int car_number();
 
-void FUN_00484ef0(void)
+void draw_pick_car_on_track_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -83,7 +83,7 @@ void FUN_00484ef0(void)
             draw_line(_f.local_c, _f.local_10 + 1, _f.local_c, _f.local_10 + 0xd, _f.local_14);
             draw_line(_f.local_c + 0x11, _f.local_10 + 1, _f.local_c + 0x11, _f.local_10 + 0xd, _f.local_14);
             FUN_00407da0(_f.local_c + 1, _f.local_10 + 1, _f.local_c + 0x11, _f.local_10 + 0xc, _f.local_4);
-            _f.local_8 = FUN_00527180(_f.local_1c);
+            _f.local_8 = car_number(_f.local_1c);
             if (_f.local_8 < 0xa) {
                 _f.local_c += 4;
             }

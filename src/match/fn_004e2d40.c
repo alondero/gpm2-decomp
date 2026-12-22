@@ -54,7 +54,7 @@ typedef int code();
 #define NAN(x) 0
 #define halt_baddata() 0
 
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_2;
 extern short race_index;
 extern char DAT_0069f3e2;
@@ -74,7 +74,7 @@ int FUN_0047c3e0(int param_1,int param_2,int param_3,int param_4,int param_5,int
 int sprintf();
 int strcpy();
 
-void FUN_004e2d40(void)
+void draw_achievement_graph_page(void)
 
 {
   struct frame {
@@ -117,7 +117,7 @@ void FUN_004e2d40(void)
   f.slot0 = &text_buffer;
   draw_text(f.slot0,0x3c,0x2b,4);
   f.drivers = (uint)season_number;
-  if ((race_index == 0) && (DAT_00645d02 == 10)) {
+  if ((race_index == 0) && (page_context == 10)) {
     f.drivers = f.drivers + 1;
   }
   if (page_choice_2 == 0) {

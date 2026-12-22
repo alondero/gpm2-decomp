@@ -8,7 +8,7 @@
 extern unsigned char *DAT_00638ba8;
 extern unsigned char DAT_006b4780[];
 extern unsigned char DAT_0069eb3b[];
-extern short DAT_0069cefa;
+extern short minimum_weight;
 char FUN_0051f8a0();
 
 int FUN_005111e0(int car)
@@ -31,7 +31,7 @@ int FUN_005111e0(int car)
     if (FUN_0051f8a0(car) == 1) {
         return 0x1f4;
     }
-    f.diff = *(short *)(f.row + 0x74) - DAT_0069cefa;
+    f.diff = *(short *)(f.row + 0x74) - minimum_weight;
     if (f.diff > 0xc8) {
         return f.diff / 10 + 0x96;
     }

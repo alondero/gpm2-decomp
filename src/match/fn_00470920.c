@@ -5,7 +5,7 @@
 
 extern int unused_0;
 extern int unused_1;
-extern short DAT_00645d02;
+extern short page_context;
 extern int page_choice_1;
 extern char text_buffer[];
 extern short player_team;
@@ -45,7 +45,7 @@ extern int FUN_00465570();
 extern int FUN_004a6230();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_00470920(void)
+void draw_finance_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -175,7 +175,7 @@ void FUN_00470920(void)
     _f.local_8 = 0;
     _f.local_4 = 0;
     draw_page_background(0x11);
-    if (DAT_00645d02 == 0xa) {
+    if (page_context == 0xa) {
         LoadStringA(app_instance, 0x2414, (int)text_buffer, 0xff);
         _f.local_4c = (int)text_buffer;
         FUN_00465570(_f.local_4c);

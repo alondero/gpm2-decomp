@@ -4,7 +4,7 @@
 #include "control.h"
 
 extern char ui_mode;
-int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_box(int param_1, int param_2, int param_3, int param_4, int param_5);
 
 void frame_controls(int param_1, int param_2, unsigned int param_3)
 {
@@ -46,5 +46,5 @@ void frame_controls(int param_1, int param_2, unsigned int param_3)
         f.local_8 = f.local_8 - f.local_10;
         f.local_c = f.local_c - f.local_14;
     }
-    FUN_0044af20(f.local_10, f.local_14, f.local_8, f.local_c, param_3);
+    draw_box(f.local_10, f.local_14, f.local_8, f.local_c, param_3);
 }

@@ -7,12 +7,12 @@
 #undef sprintf
 #include "track.h"
 
-extern char DAT_00638bb0;
+extern char grid_slots;
 extern int DAT_0066d258;
 extern int DAT_0066d25c;
 extern short track_points;
 extern char DAT_0066d410;
-extern short DAT_00678a00;
+extern short track_path;
 extern char DAT_006811a0;
 extern unsigned int scratch_buffer;
 extern short track_number;
@@ -33,11 +33,11 @@ void FUN_00489800(void)
     load_file_block(s_flagpics_edy_007188a8, &DAT_0066d410, 0x800,
         tracks[track_number - 1].country);
     sprintf(local_68, s_tracks_track_d_trk_007188b8, (int)track_number);
-    load_file(local_68, &DAT_00678a00, 20000);
+    load_file(local_68, &track_path, 20000);
     load_file(s_tinycars_edy_007188cc, scratch_buffer, 0x5a68);
     sprintf(local_68, s_tracks_track_d_ttd_007188dc, (int)track_number);
-    load_file(local_68, &DAT_00638bb0, 0x140);
-    track_points = DAT_00678a00 * 2;
+    load_file(local_68, &grid_slots, 0x140);
+    track_points = track_path * 2;
     _DAT_00638800 = 0x16b;
     sprintf(local_68, s_tracks_file_d_trd_007188f0, (int)track_number);
     load_file(local_68, &DAT_006811a0, 0xf63e);

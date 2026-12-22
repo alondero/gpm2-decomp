@@ -26,11 +26,11 @@ extern int DAT_0071c8d8;
 extern int DAT_0071c8e4;
 extern char DAT_0071cb90[];
 extern int centre_window();
-extern int FUN_00507c60();
+extern int show_waiting_notice();
 extern int FUN_005352d0();
 extern int FUN_00536700();
 extern int FUN_00536cd0();
-extern int FUN_00537790();
+extern int wait_for_messages();
 extern int FUN_00537960();
 extern int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
 __declspec(dllimport) int __stdcall EndDialog(int, int);
@@ -61,7 +61,7 @@ int __stdcall FUN_00536360(int param_1, int param_2, int param_3, int param_4)
         DdeClientTransaction((int)DAT_0054b990, 0x3f, DAT_0071c8e4, DAT_0054cc10, 1, 0x4090, -1, 0);
         DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054ba50, 1, 0x8048, -1, 0);
         if (DAT_0054cc30 != 0) {
-            FUN_00507c60();
+            show_waiting_notice();
         }
         break;
     case 0x110:
@@ -93,7 +93,7 @@ int __stdcall FUN_00536360(int param_1, int param_2, int param_3, int param_4)
             strcpy((int)_f.local_cc, (int)DAT_0054cb90);
             DAT_005498b4 = 1;
             DdeClientTransaction((int)_f.local_cc, lstrlenA((int)_f.local_cc) + 5, DAT_0071c8e4, DAT_005498dc, 1, 0x4090, -1, 0);
-            FUN_00537790(0x7d0);
+            wait_for_messages(0x7d0);
             DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054ba50, 1, 0x8048, -1, 0);
             DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054df30, 1, 0x8048, -1, 0);
             FUN_005352d0(0, 0, 0, 0);

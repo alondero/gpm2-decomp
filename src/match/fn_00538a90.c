@@ -6,7 +6,7 @@ extern int DAT_005425c4;
 extern int DAT_005425c8;
 extern char DAT_005487a0[];
 extern char DAT_0054e6c0[];
-extern int DAT_0057b2c0;
+extern int link_window;
 extern char text_buffer[];
 extern int app_instance;
 extern char DAT_0071eb08[];
@@ -38,7 +38,7 @@ int __stdcall FUN_00538a90(int param_1, int param_2, int param_3, int param_4)
 
     switch (param_2) {
     case 0x110:
-        centre_window(param_1, DAT_0057b2c0);
+        centre_window(param_1, link_window);
         DAT_005425c8 = GetDlgItem(param_1, 0x3ee);
         _f.local_8 = FUN_00538170(0, (int)DAT_00538da0, DAT_005425c8, 0);
         if (_f.local_8 < 0) {

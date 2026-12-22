@@ -21,7 +21,7 @@ extern int DAT_006e86cc;
 extern int DAT_006e86d0;
 extern int page_button_pictures;
 extern int graphics_buffer;
-extern int DAT_006f7350;
+extern int icon_bar_pictures;
 extern int DAT_006f7360;
 extern int DAT_006f7364;
 extern int DAT_006f7368;
@@ -40,7 +40,7 @@ void FUN_004080c0()
     scratch_buffer = GlobalLock(DAT_006e86b0);
     graphics_buffer = GlobalLock(DAT_006e86b4);
     DAT_006be740 = GlobalLock(DAT_006e86b8);
-    DAT_006f7350 = GlobalLock(DAT_006e86bc);
+    icon_bar_pictures = GlobalLock(DAT_006e86bc);
     DAT_006f7368 = GlobalLock(DAT_006e86c0);
     DAT_006f736c = GlobalLock(DAT_006e86c4);
     common_button_pictures = GlobalLock(DAT_006e86c8);

@@ -8,17 +8,17 @@ int open_panel();
 int add_panel_buttons();
 int show_panel();
 int store_window();
-int FUN_00516dd0();
-int FUN_00517040();
+int draw_pit_repair_panel();
+int pit_repair_panel_action();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 
-void FUN_00516d50()
+void show_pit_repair_panel()
 {
     int pp;
 
     LoadStringA(app_instance, 0x1cb8, text_buffer, 0xff);
     pp = (int)text_buffer;
-    open_panel(pp, 0x140, 0xe0, 0, FUN_00516dd0, FUN_00517040);
+    open_panel(pp, 0x140, 0xe0, 0, draw_pit_repair_panel, pit_repair_panel_action);
     add_panel_buttons(2);
     show_panel(0);
     store_window(0, main_window);

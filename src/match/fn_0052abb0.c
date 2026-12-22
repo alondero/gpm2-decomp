@@ -26,7 +26,7 @@ extern int sprintf();
 extern int strcpy();
 struct block_12 { char bytes[12]; };
 
-void FUN_0052abb0(void)
+void draw_lap_times_page(void)
 {
 #pragma pack(push, 1)
     struct {

@@ -329,7 +329,7 @@ void FUN_00431ca0(void)
     drivers[local_4].race_bonus = 0x3d090;
     drivers[local_4].championship_bonus = 0x3d090;
     drivers[local_4].pays_to_drive = 0x1;
-    drivers[local_4].field_2c = 0x2dc6c0;
+    drivers[local_4].asking_price = 0x2dc6c0;
     local_4++;
     drivers[local_4].age = 0x1e;
     drivers[local_4].races = 0x20;
@@ -1003,7 +1003,7 @@ void FUN_00431ca0(void)
     drivers[local_4].race_bonus = 0x0;
     drivers[local_4].championship_bonus = 0x0;
     drivers[local_4].pays_to_drive = 0x1;
-    drivers[local_4].field_2c = 0x2dc6c0;
+    drivers[local_4].asking_price = 0x2dc6c0;
     local_4++;
     drivers[local_4].age = 0x1b;
     drivers[local_4].races = 0x0;

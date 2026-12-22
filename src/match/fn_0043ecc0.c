@@ -23,14 +23,14 @@ extern int draw_panel_control();
 extern int close_panel();
 extern int driver_name();
 extern int FUN_0043ebd0();
-extern int FUN_0043f200();
-extern int FUN_0043f840();
-extern int FUN_0043fca0();
+extern int show_driver_history_panel();
+extern int show_driver_salary_panel();
+extern int show_driver_nationality_panel();
 extern int FUN_00440070();
-extern int FUN_00449390();
+extern int show_customise_drivers_panel();
 extern int show_message();
 extern int FUN_0046f700();
-extern int FUN_00472f60();
+extern int toggle_control();
 extern int trim_name();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int atoi();
@@ -38,7 +38,7 @@ extern int memcpy();
 extern int sprintf();
 extern int strcpy();
 
-void FUN_0043ecc0(void)
+void customise_driver_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -61,14 +61,14 @@ void FUN_0043ecc0(void)
     case 0x1a:
         close_panel(4);
         if (panel_control == 0x1a) {
-            FUN_0043fca0();
+            show_driver_nationality_panel();
         }
         else {
-            FUN_00449390();
+            show_customise_drivers_panel();
         }
         return;
     case 0x1e:
-        FUN_00472f60(panel_control, 0);
+        toggle_control(panel_control, 0);
         if (drivers[page_choice_2].pays_to_drive != 0) {
             drivers[page_choice_2].pays_to_drive = 0;
         }
@@ -81,7 +81,7 @@ void FUN_0043ecc0(void)
         memcpy((int)(&drivers[page_choice_2]), scratch_buffer, 0xae);
         strcpy(driver_name(page_choice_2), (int)DAT_0069c860);
         close_panel(4);
-        FUN_00449390();
+        show_customise_drivers_panel();
         return;
     case 0x1c:
         _f.local_10 = atoi((int)(panel_text + 0x578));
@@ -112,11 +112,11 @@ void FUN_0043ecc0(void)
         return;
     case 0x1f:
         close_panel(4);
-        FUN_0043f200();
+        show_driver_history_panel();
         return;
     case 0x20:
         close_panel(4);
-        FUN_0043f840();
+        show_driver_salary_panel();
         return;
     default:
         _f.local_8 = (panel_control - 2) / 2;

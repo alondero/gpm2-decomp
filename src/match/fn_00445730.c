@@ -25,11 +25,11 @@ int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsign
 int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
 int add_panel_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int show_panel(unsigned char param_1);
-int FUN_00445980(void);
-int FUN_00445e60(void);
+int draw_swap_drivers_panel(void);
+int swap_drivers_panel_action(void);
 int disable_control(int param_1);
 
-void FUN_00445730(void)
+void show_swap_drivers_panel(void)
 {
     struct {
         char *title_format;
@@ -58,7 +58,7 @@ void FUN_00445730(void)
     load_file(s_abort_edy_007172b8, control_pictures, 0x3de0);
     LoadStringA(app_instance, 0x1249, &text_buffer, 0xff);
     frame.title_format = &text_buffer;
-    open_panel(frame.title_format, 0x260, 0x168, 0, FUN_00445980, FUN_00445e60);
+    open_panel(frame.title_format, 0x260, 0x168, 0, draw_swap_drivers_panel, swap_drivers_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     panel_flags = panel_flags | 0x20;

@@ -22,7 +22,7 @@ extern int draw_page_background();
 extern int FUN_004555d0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_00477fe0(void)
+void draw_research_projects_page(void)
 {
 #pragma pack(push, 1)
     struct {

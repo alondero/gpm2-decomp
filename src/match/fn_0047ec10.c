@@ -28,7 +28,7 @@ int FUN_0047f1a0(int param_1);
 int FUN_0047f320(int param_1, int param_2);
 unsigned int FUN_004e4810(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
-void FUN_0047ec10(void)
+void draw_sponsors_time_page(void)
 {
     struct frame {
         char *slot8;

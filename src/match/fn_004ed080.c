@@ -9,8 +9,8 @@
 #undef strchr
 #include "track.h"
 
-extern unsigned char DAT_005b0ae0;
-extern int DAT_005b0b04;
+extern unsigned char roll_row;
+extern int roll_y;
 extern unsigned char races_in_season;
 extern unsigned short season_tracks;
 extern unsigned char text_buffer;
@@ -42,8 +42,8 @@ void FUN_004ed080(void)
         char text[52];
         int zero;
     } f;
-    f.y = DAT_005b0b04;
-    f.row = (unsigned int)DAT_005b0ae0;
+    f.y = roll_y;
+    f.row = (unsigned int)roll_row;
     f.zero = 0;
     restore_screen();
     while ((f.y < 0x168) && (f.row < (int)(unsigned int)races_in_season)) {
@@ -53,13 +53,13 @@ void FUN_004ed080(void)
         f.y = f.y + 0x23;
         f.row = f.row + 1;
     }
-    DAT_005b0b04 = DAT_005b0b04 - 4;
-    if (DAT_005b0b04 < 0x32) {
-        DAT_005b0b04 = DAT_005b0b04 + 0x23;
-        DAT_005b0ae0++;
-        if (races_in_season == DAT_005b0ae0) {
-            DAT_005b0b04 = 0x168;
-            DAT_005b0ae0 = 0;
+    roll_y = roll_y - 4;
+    if (roll_y < 0x32) {
+        roll_y = roll_y + 0x23;
+        roll_row++;
+        if (races_in_season == roll_row) {
+            roll_y = 0x168;
+            roll_row = 0;
         }
     }
     restore_area(0x32, 0x28, 0x244, 0x1e);

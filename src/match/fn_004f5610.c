@@ -7,14 +7,14 @@
 
 extern int page_draw;
 extern char ui_mode;
-int FUN_00481250(void);
+int draw_race_page(void);
 
-void FUN_004f5610(int param_1)
+void show_window(int param_1)
 {
     if ((((param_1 >= 0) && (windows[param_1].handle != 0)) &&
         (windows[param_1].in_use != 0)) &&
         ((windows[param_1].kind != 1 ||
-        ((ui_mode == 11 && (page_draw == FUN_00481250)))))) {
+        ((ui_mode == 11 && (page_draw == draw_race_page)))))) {
         ShowWindow(*(HWND *)((int)&windows[param_1].handle), 5);
     }
 }

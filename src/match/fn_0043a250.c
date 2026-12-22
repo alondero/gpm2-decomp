@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043a250.
 
-extern unsigned char DAT_006b2254;
+#include "part.h"
 
 void FUN_0043a250(void)
 {
@@ -316,7 +316,7 @@ void FUN_0043a250(void)
     local_4cc[0x12f] = 0xffffffff;
     for (; local_4cc[0x130] < 0x13; local_4cc[0x130] = local_4cc[0x130] + 1) {
         for (local_4d0 = 0; local_4d0 < 0x10; local_4d0 = local_4d0 + 1) {
-            *(short *)(&DAT_006b2254 + (local_4cc[0x130] * 0x10 + local_4d0) * 6) =
+            parts[local_4cc[0x130] * 0x10 + local_4d0].score =
                 (short)local_4cc[local_4cc[0x131]];
             local_4cc[0x131] = local_4cc[0x131] + 1;
         }

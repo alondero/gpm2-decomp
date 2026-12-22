@@ -17,11 +17,11 @@ int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int show_page(unsigned int param_1);
 int add_icon_bar(void);
 unsigned int FUN_00464e40(unsigned int param_1);
-int FUN_00476ea0(void);
-int FUN_004771b0(void);
-int FUN_004e06a0(int param_1);
+int draw_acquire_technology_page(void);
+int acquire_technology_page_action(void);
+int show_advice_panel(int param_1);
 
-void FUN_00476b50(void)
+void show_acquire_technology_page(void)
 {
     struct {
         int copy;
@@ -54,7 +54,7 @@ void FUN_00476b50(void)
         page_choice_1 = 0;
     }
     page_choice_1 = 0xffffffff;
-    open_page(FUN_00476ea0, FUN_004771b0, ignore_key);
+    open_page(draw_acquire_technology_page, acquire_technology_page_action, ignore_key);
     add_control(0, &DAT_00717e60, 500, 0x199, 2, 0x71, 0, 9, 0);
     add_control(0, &DAT_00717e64, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
     for (; s.values[0] < 0xd; s.values[0] = s.values[0] + 1) {
@@ -71,6 +71,6 @@ void FUN_00476b50(void)
     add_icon_bar();
     show_page(0);
     if ((game_options & 8) != 0) {
-        FUN_004e06a0(0x23);
+        show_advice_panel(0x23);
     }
 }

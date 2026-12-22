@@ -17,7 +17,7 @@ extern unsigned short car_count;
 extern unsigned short race_flags;
 extern unsigned int page_choice_1;
 extern short race_index;
-extern unsigned char DAT_006b4756;
+extern unsigned char stages_to_play;
 extern unsigned int common_button_pictures;
 extern unsigned char text_buffer;
 extern unsigned int control_pictures;
@@ -37,17 +37,17 @@ int show_page(unsigned int param_1);
 int disable_control(int param_1);
 int FUN_004a3e30(void);
 int FUN_004a41b0(void);
-int FUN_004a42c0(void);
-int FUN_004a4c90(void);
+int draw_race_announcement_page(void);
+int race_announcement_page_action(void);
 int FUN_004a7780(void);
-int FUN_004ac150(int param_1, char *param_2);
+int save_or_load(int param_1, char *param_2);
 int play_music(int param_1);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_00531b40(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int FUN_00538980(int param_1);
 int memset();
 
-void FUN_004a3e80(void)
+void show_race_announcement_page(void)
 {
     struct {
         char *backup_text;
@@ -77,10 +77,10 @@ void FUN_004a3e80(void)
     }
     DAT_00589fa2 = 1;
     if (DAT_0071505c != 0) {
-        open_page(FUN_004a42c0, FUN_004a4c90, FUN_004a41b0);
+        open_page(draw_race_announcement_page, race_announcement_page_action, FUN_004a41b0);
     }
     else {
-        open_page(FUN_004a42c0, FUN_004a4c90, no_key_action);
+        open_page(draw_race_announcement_page, race_announcement_page_action, no_key_action);
     }
     if (((network_mode != 0) && (network_player != 0)) && (page_choice_1 == 0)) {
         show_page(0);
@@ -102,12 +102,12 @@ void FUN_004a3e80(void)
                     frame.row_y = frame.loop * 0x30 + 0xdc;
                 }
                 add_control(0, &DAT_00718aa4, ((frame.loop < 3) - 1 & 0xb8) + 0x88, frame.row_y, 0x3c,
-                    0, 0, ((((unsigned int)(((int)(unsigned int)DAT_006b4756 >> (char)frame.loop) & 1U) < 1) ? -1 : 0) & 0xfffffffe) + 3, 0);
+                    0, 0, ((((unsigned int)(((int)(unsigned int)stages_to_play >> (char)frame.loop) & 1U) < 1) ? -1 : 0) & 0xfffffffe) + 3, 0);
             }
         }
         show_page(0);
         if (((network_mode != 0) && (network_player == 0)) && (page_choice_1 == 0)) {
-            FUN_004ac150(1, s_Backup_Gps_00718aa8);
+            save_or_load(1, s_Backup_Gps_00718aa8);
             LoadStringA(app_instance, 0x3b4d, &text_buffer, 0xff);
             frame.backup_text = &text_buffer;
             FUN_00531b40(0xfe, main_window, frame.backup_text, s_Grand_Prix_Manager_2_00715030, 0);

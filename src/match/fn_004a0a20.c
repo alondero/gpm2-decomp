@@ -5,7 +5,7 @@
 
 extern unsigned char session_type;
 
-int FUN_004a0a20(int param_1)
+int car_in_place(int param_1)
 {
     struct {
         int valid;

@@ -5,7 +5,7 @@
 #include "chassis.h"
 #include "driver.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char weather_now;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -43,7 +43,7 @@ extern int strcat();
 extern int strchr();
 extern int strcpy();
 
-void FUN_004680a0(void)
+void draw_drivers_report_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -130,7 +130,7 @@ void FUN_004680a0(void)
     _f.local_100 = (int)(chassis[page_choice_1][page_choice_2].part);
     draw_page_background(0x5b);
     FUN_004654a0();
-    if (DAT_00645d02 == 7) {
+    if (page_context == 7) {
         _f.local_104 = find_driver(page_choice_1, page_choice_2) - 1;
         if (_f.local_104 != -1) {
             load_helmet(_f.local_104);

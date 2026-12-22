@@ -13,12 +13,12 @@ extern char ui_mode;
 extern int panel_control;
 extern int active_control;
 extern int close_panel();
-extern int FUN_0043b8a0();
+extern int show_career_options_page();
 extern int FUN_00446ac0();
-extern int FUN_0044b210();
+extern int show_link_play_panel();
 extern int FUN_0044b490();
 extern int FUN_0044b5d0();
-extern int FUN_0044c2b0();
+extern int show_link_team_selection_panel();
 extern int FUN_004fce80();
 extern int FUN_005030d0();
 extern int FUN_00503700();
@@ -42,7 +42,7 @@ void FUN_0044b680(void)
             switch (panel_control) {
             case 0:
                 close_panel(4);
-                FUN_0043b8a0();
+                show_career_options_page();
                 return;
             case 1:
             case 2:
@@ -51,11 +51,11 @@ void FUN_0044b680(void)
                 if (FUN_005030d0(panel_control == 2 ? 1 : 0) != 0) {
                     close_panel(4);
                     network_players = 2;
-                    FUN_0044c2b0();
+                    show_link_team_selection_panel();
                 }
                 else {
                     close_panel(4);
-                    FUN_0044b210();
+                    show_link_play_panel();
                 }
                 return;
             }
@@ -63,7 +63,7 @@ void FUN_0044b680(void)
         else {
             if (panel_control == 1) {
                 close_panel(4);
-                FUN_0043b8a0();
+                show_career_options_page();
                 return;
             }
         }
@@ -104,10 +104,10 @@ void FUN_0044b680(void)
             DAT_0054e6c0 = 1;
             if (FUN_005030d0(0) != 0) {
                 network_players = 2;
-                FUN_0044c2b0();
+                show_link_team_selection_panel();
             }
             else {
-                FUN_0044b210();
+                show_link_play_panel();
             }
             break;
         case 2:
@@ -117,7 +117,7 @@ void FUN_0044b680(void)
             switch (_f.local_4) {
             case 3:
                 FUN_00504ca0();
-                FUN_0043b8a0();
+                show_career_options_page();
                 break;
             case 0:
                 FUN_00504ca0();
@@ -136,12 +136,12 @@ void FUN_0044b680(void)
                 break;
             default:
                 close_panel(4);
-                FUN_0044b210();
+                show_link_play_panel();
                 break;
             }
             goto LAB_0044b97b;
             close_panel(4);
-            FUN_0044b210();
+            show_link_play_panel();
         LAB_0044b97b:
             ;
             break;
@@ -149,7 +149,7 @@ void FUN_0044b680(void)
         return;
     case 1:
         close_panel(4);
-        FUN_0043b8a0();
+        show_career_options_page();
         return;
     case 3:
     case 4:

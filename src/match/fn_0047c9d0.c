@@ -15,7 +15,7 @@ int FUN_0047cad0(int param_1);
 int FUN_0047ccf0(int param_1, int param_2, int param_3);
 unsigned int FUN_004e4810(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
-void FUN_0047c9d0(void)
+void draw_merchandise_page(void)
 {
     int local_c;
     int ff;

@@ -13,7 +13,7 @@ int draw_page_background(char param_1);
 int FUN_00429f90(void);
 int FUN_00451a80(int param_1);
 
-void FUN_00451830(void)
+void draw_engine_contract_page(void)
 {
     struct {
         int resourcetemp2;

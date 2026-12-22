@@ -52,7 +52,7 @@ extern char DAT_0071af10[];
 extern char DAT_0071af20[];
 extern char DAT_0071af30[];
 extern char manager_names[];
-extern char DAT_0071d330[];
+extern char component_names[];
 extern int driver_name();
 extern int trim_name();
 extern int money_text();
@@ -62,7 +62,7 @@ extern int rand();
 extern int sprintf();
 extern int strcpy();
 
-void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
+void write_news_story(int param_1, int param_2, int param_3, int param_4)
 {
 #pragma pack(push, 1)
     struct {
@@ -477,7 +477,7 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
     case 0x2c:
         LoadStringA(app_instance, 0x271e, (int)text_buffer, 0xff);
         _f.local_3c0 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3c0, _f.local_304, *(int *)(DAT_0071d330 + param_4 * 4));
+        sprintf((int)_f.local_b0, _f.local_3c0, _f.local_304, *(int *)(component_names + param_4 * 4));
         strcpy((int)_f.local_d4, (int)DAT_0071ae88);
         break;
     case 0x21:

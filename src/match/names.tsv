@@ -206,3 +206,632 @@ play_music	0x004b3530	(number) sound file named by string 16999 + number
 team_bar_shown	0x007153fc	FUN_0040d630 draws the track name and the team's box at the top only when this is set
 draw_coloured_panel_text	0x00427c40	(text, x, y, colour) draw_panel_text in another colour
 frame_controls	0x0044ad40	(first, last, flags) draws a frame around the controls from first to last
+show_race_stages_panel	0x0040dad0	"CONFIGURE RACE"
+draw_race_stages_panel	0x0040dbd0	draw function of show_race_stages_panel
+race_stages_panel_action	0x0040dda0	handler of show_race_stages_panel
+show_race_news_options_panel	0x0040dea0	"AFTER-RACE NEWS"
+draw_race_news_options_panel	0x0040df80	draw function of show_race_news_options_panel
+race_news_options_panel_action	0x0040e0e0	handler of show_race_news_options_panel
+show_sound_options_panel	0x0040e1c0	"CONFIGURE SOUND OPTIONS"
+draw_sound_options_panel	0x0040e2d0	draw function of show_sound_options_panel
+sound_options_panel_action	0x0040e390	handler of show_sound_options_panel
+show_advice_options_panel	0x0040e580	"HELP": "Rookie help is currently on!"
+draw_advice_options_panel	0x0040e6e0	draw function of show_advice_options_panel
+advice_options_panel_action	0x0040e870	handler of show_advice_options_panel
+show_toolbar_options_page	0x0040e920	"HOT ICON TOOLBAR"
+draw_toolbar_options_page	0x0040ec50	draw function of show_toolbar_options_page
+toolbar_options_page_action	0x0040f100	handler of show_toolbar_options_page
+show_cheat_panel	0x0040fc10	"Game Testers' Cheat Box!"
+draw_cheat_panel	0x00410350	draw function of show_cheat_panel
+cheat_panel_action	0x0040fda0	handler of show_cheat_panel
+show_best_team_vote_page	0x004105b0	"Racing News vote %s Best Team Ever!"
+draw_best_team_vote_page	0x00410640	draw function of show_best_team_vote_page
+best_team_vote_page_action	0x00410830	handler of show_best_team_vote_page
+show_credits_panel	0x00410ea0	"Credits"
+draw_credits_panel	0x00410f40	draw function of show_credits_panel
+credits_panel_action	0x00410f50	handler of show_credits_panel
+show_team_drivers_page	0x00413280	"Number 1 Driver", "Number 2 Driver", "Test Driver"
+draw_team_drivers_page	0x004134c0	draw function of show_team_drivers_page
+team_drivers_page_action	0x004148c0	handler of show_team_drivers_page
+load_team_drivers_page	0x00413200	loads the pictures, then calls show_team_drivers_page
+show_driver_new_role_panel	0x004158a0	"Choose new role for"
+draw_driver_new_role_panel	0x004159b0	draw function of show_driver_new_role_panel
+driver_new_role_panel_action	0x00415b20	handler of show_driver_new_role_panel
+show_pick_driver_to_hire_panel	0x00415ee0	"FORMULA ONE DRIVERS" with an "Offer Deal" button
+draw_pick_driver_to_hire_panel	0x00416180	draw function of show_pick_driver_to_hire_panel
+pick_driver_to_hire_panel_action	0x00416490	handler of show_pick_driver_to_hire_panel
+show_pick_driver_to_view_panel	0x00416830	"Select a team to see driver details"
+draw_pick_driver_to_view_panel	0x00416930	draw function of show_pick_driver_to_view_panel
+pick_driver_to_view_panel_action	0x00416ce0	handler of show_pick_driver_to_view_panel
+show_driver_offer_page	0x00416f20	"YOUR OFFER:", "Races Contracted:"
+draw_driver_offer_page	0x00417c60	draw function of show_driver_offer_page
+driver_offer_page_action	0x004189d0	handler of show_driver_offer_page
+show_choose_seat_panel	0x00419220	"1st Driver", "2nd Driver", "Test Driver"
+draw_choose_seat_panel	0x004192f0	draw function of show_choose_seat_panel
+choose_seat_panel_action	0x004193c0	handler of show_choose_seat_panel
+show_injured_drivers_page	0x0041a990	"Injured Drivers"
+draw_injured_drivers_page	0x0041ab00	draw function of show_injured_drivers_page
+injured_drivers_page_action	0x0041aef0	handler of show_injured_drivers_page
+show_staff_page	0x0041b090	"PERSONNEL:", "JOB TITLE:"
+draw_staff_page	0x0041b680	draw function of show_staff_page
+staff_page_action	0x0041c8d0	handler of show_staff_page
+show_recruitment_panel	0x0041ea80	"RECRUITMENT AGENCY"
+draw_recruitment_panel	0x0041f210	draw function of show_recruitment_panel
+recruitment_panel_action	0x0041f5c0	handler of show_recruitment_panel
+show_staff_offer_page	0x0041fd80	"YOUR OFFER:", "Seasons Contracted:"
+draw_staff_offer_page	0x004203c0	draw function of show_staff_offer_page
+staff_offer_page_action	0x00422a10	handler of show_staff_offer_page
+show_letter_page	0x00424860	"Dear ", "Yours Sincerely,"
+draw_letter_page	0x004248d0	draw function of show_letter_page
+letter_page_action	0x00424d10	handler of show_letter_page
+show_illegal_car_letter_page	0x00425900	"The car set-up for %s is illegal in the following areas:"
+draw_illegal_car_letter_page	0x004259c0	draw function of show_illegal_car_letter_page
+illegal_car_letter_page_action	0x00426a70	handler of show_illegal_car_letter_page
+show_career_options_page	0x0043b8a0	"CAREER OPTIONS"
+draw_career_options_page	0x0043bc80	draw function of show_career_options_page
+career_options_page_action	0x0043bcf0	handler of show_career_options_page
+show_team_selection_panel	0x0043be40	"TEAM SELECTION"
+draw_team_selection_panel	0x0043bff0	draw function of show_team_selection_panel
+team_selection_panel_action	0x0043c260	handler of show_team_selection_panel
+show_customise_game_panel	0x0043cf50	"CUSTOMISE: GAME"
+draw_customise_game_panel	0x0043d340	draw function of show_customise_game_panel
+customise_game_panel_action	0x0043d3a0	handler of show_customise_game_panel
+show_team_logo_panel	0x0043d810	"CUSTOMISE: TEAM LOGO"
+draw_team_logo_panel	0x0043da90	draw function of show_team_logo_panel
+team_logo_panel_action	0x0043dcb0	handler of show_team_logo_panel
+show_winning_points_panel	0x0043dfa0	"CUSTOMISE: WINNING POINTS"
+draw_winning_points_panel	0x0043e1b0	draw function of show_winning_points_panel
+winning_points_panel_action	0x0043e430	handler of show_winning_points_panel
+show_customise_driver_panel	0x0043e580	"CUSTOMISE DRIVER: %s"
+draw_customise_driver_panel	0x0043e940	draw function of show_customise_driver_panel
+customise_driver_panel_action	0x0043ecc0	handler of show_customise_driver_panel
+show_driver_history_panel	0x0043f200	edits races, wins, points and poles of a driver
+draw_driver_history_panel	0x0043f4c0	draw function of show_driver_history_panel
+driver_history_panel_action	0x0043f590	handler of show_driver_history_panel
+show_driver_salary_panel	0x0043f840	edits salary and bonuses of a driver
+draw_driver_salary_panel	0x0043fa00	draw function of show_driver_salary_panel
+driver_salary_panel_action	0x0043fad0	handler of show_driver_salary_panel
+show_driver_nationality_panel	0x0043fca0	edits drivers.country from pictures of flags
+draw_driver_nationality_panel	0x0043fe10	draw function of show_driver_nationality_panel
+driver_nationality_panel_action	0x0043ffc0	handler of show_driver_nationality_panel
+show_customise_engine_panel	0x00440210	"Which details do you want to change", "Manufacturer"
+draw_customise_engine_panel	0x00440620	draw function of show_customise_engine_panel
+customise_engine_panel_action	0x00440b00	handler of show_customise_engine_panel
+show_swap_team_panel	0x00441060	"Please select a new team."
+draw_swap_team_panel	0x004411f0	draw function of show_swap_team_panel
+swap_team_panel_action	0x00441380	handler of show_swap_team_panel
+show_quality_ratings_panel	0x00441860	"QUALITY RATINGS"
+draw_quality_ratings_panel	0x00441a10	draw function of show_quality_ratings_panel
+quality_ratings_panel_action	0x00441b60	handler of show_quality_ratings_panel
+show_choose_engine_panel	0x00441ce0	"CUSTOMISE: ENGINES"
+draw_choose_engine_panel	0x00441df0	draw function of show_choose_engine_panel
+choose_engine_panel_action	0x00442000	handler of show_choose_engine_panel
+show_choose_circuit_page	0x004421c0	"SELECT HOME SITE"; also picks the circuit of a test
+draw_choose_circuit_page	0x00442300	draw function of show_choose_circuit_page
+choose_circuit_page_action	0x00443460	handler of show_choose_circuit_page
+show_race_calendar_page	0x004438b0	"RACE CALENDAR"
+draw_race_calendar_page	0x00443a50	draw function of show_race_calendar_page
+race_calendar_page_action	0x00443cb0	handler of show_race_calendar_page
+show_customise_teams_panel	0x00443f50	"CUSTOMISE: TEAMS"
+draw_customise_teams_panel	0x004442c0	draw function of show_customise_teams_panel
+customise_teams_panel_action	0x00444620	handler of show_customise_teams_panel
+show_main_picture_page	0x004449f0	"Choose new main screen picture"
+draw_main_picture_page	0x00444ce0	draw function of show_main_picture_page
+main_picture_page_action	0x00444db0	handler of show_main_picture_page
+show_swap_drivers_panel	0x00445730	"CUSTOMISE: SWAP DRIVERS"
+draw_swap_drivers_panel	0x00445980	draw function of show_swap_drivers_panel
+swap_drivers_panel_action	0x00445e60	handler of show_swap_drivers_panel
+show_quick_start_page	0x00446130	"QUICK START OPTIONS:"
+draw_quick_start_page	0x004462c0	draw function of show_quick_start_page
+quick_start_page_action	0x004463c0	handler of show_quick_start_page
+show_select_team_panel	0x00446550	"Select Team"
+draw_select_team_panel	0x00446620	draw function of show_select_team_panel
+select_team_panel_action	0x004467f0	handler of show_select_team_panel
+show_scenarios_panel	0x00446900	"SHORT TERM CONTRACTS"
+draw_scenarios_panel	0x004469f0	draw function of show_scenarios_panel
+scenarios_panel_action	0x00446e70	handler of show_scenarios_panel
+show_car_colours_panel	0x00446fe0	"CUSTOMISE: CAR COLOURS"
+draw_car_colours_panel	0x00447210	draw function of show_car_colours_panel
+car_colours_panel_action	0x00447400	handler of show_car_colours_panel
+show_time_control_panel	0x00447e90	"TIME CONTROL"
+draw_time_control_panel	0x00448020	draw function of show_time_control_panel
+time_control_panel_action	0x00448320	handler of show_time_control_panel
+show_team_to_play_panel	0x00448630	"TIME CONTROL", team name, "to play"
+draw_team_to_play_panel	0x004486c0	draw function of show_team_to_play_panel
+team_to_play_panel_action	0x00448770	handler of show_team_to_play_panel
+show_drop_down_panel	0x00448b50	(control, list, function) list of choices under a control
+draw_drop_down_panel	0x00448da0	draw function of show_drop_down_panel
+drop_down_panel_action	0x00449010	handler of show_drop_down_panel
+show_customise_drivers_panel	0x00449390	"CUSTOMISE: DRIVERS"
+draw_customise_drivers_panel	0x004494d0	draw function of show_customise_drivers_panel
+customise_drivers_panel_action	0x004498b0	handler of show_customise_drivers_panel
+show_difficulty_panel	0x004499a0	"SELECT DIFFICULTY"
+draw_difficulty_panel	0x00449a90	draw function of show_difficulty_panel
+difficulty_panel_action	0x00449c40	handler of show_difficulty_panel
+show_toolbar_menu_panel	0x0044a170	(control, menu, function) menu under a button of the main interface
+draw_toolbar_menu_panel	0x0044a4c0	draw function of show_toolbar_menu_panel
+toolbar_menu_panel_action	0x0044a6e0	handler of show_toolbar_menu_panel
+show_link_play_panel	0x0044b210	"LINK PLAY"
+draw_link_play_panel	0x0044b5f0	draw function of show_link_play_panel
+link_play_panel_action	0x0044bad0	handler of show_link_play_panel
+show_link_team_selection_panel	0x0044c2b0	"TEAM SELECTION", "Load Link Game"
+draw_link_team_selection_panel	0x0044c430	draw function of show_link_team_selection_panel
+link_team_selection_panel_action	0x0044c500	handler of show_link_team_selection_panel
+show_engine_contract_page	0x00451710	"CONTRACTS: ENGINE"
+draw_engine_contract_page	0x00451830	draw function of show_engine_contract_page
+engine_contract_page_action	0x00452030	handler of show_engine_contract_page
+show_engine_suppliers_panel	0x00452980	"TEAMS AND ENGINE SUPPLIERS"
+draw_engine_suppliers_panel	0x00452ae0	draw function of show_engine_suppliers_panel
+engine_suppliers_panel_action	0x00452b70	handler of show_engine_suppliers_panel
+show_next_engine_panel	0x00452cb0	"NEXT YEAR CONTRACT"
+draw_next_engine_panel	0x00452e80	draw function of show_next_engine_panel
+next_engine_panel_action	0x00453250	handler of show_next_engine_panel
+show_engine_reply_panel	0x00453320	"OFFER DEAL": "Sorry, we can't help you."
+draw_engine_reply_panel	0x004533b0	draw function of show_engine_reply_panel
+engine_reply_panel_action	0x00453480	handler of show_engine_reply_panel
+show_engine_terms_panel	0x004534a0	"Each engine will cost", "Do you accept?"
+draw_engine_terms_panel	0x00453530	draw function of show_engine_terms_panel
+engine_terms_panel_action	0x00453760	handler of show_engine_terms_panel
+show_internals_page	0x00453db0	docs/CONTROL-SYSTEM.md
+draw_internals_page	0x004544d0	draw function of show_internals_page
+internals_page_action	0x00455820	handler of show_internals_page
+load_internals_page	0x00453c40	loads the pictures, then calls show_internals_page
+show_pick_internal_part_panel	0x00456290	"INTERNAL COMPONENTS"
+draw_pick_internal_part_panel	0x00456930	draw function of show_pick_internal_part_panel
+pick_internal_part_panel_action	0x004569e0	handler of show_pick_internal_part_panel
+show_externals_page	0x004572b0	docs/CONTROL-SYSTEM.md
+draw_externals_page	0x00457870	draw function of show_externals_page
+externals_page_action	0x004585a0	handler of show_externals_page
+load_externals_page	0x00457140	loads the pictures, then calls show_externals_page
+show_driver_aids_page	0x00458d90	docs/CONTROL-SYSTEM.md
+draw_driver_aids_page	0x00459110	draw function of show_driver_aids_page
+driver_aids_page_action	0x00459890	handler of show_driver_aids_page
+load_driver_aids_page	0x00458c60	loads the pictures, then calls show_driver_aids_page
+show_part_shelf_panel	0x0045a3c0	title is the component's name; draws shelves.edy
+draw_part_shelf_panel	0x0045a680	draw function of show_part_shelf_panel
+part_shelf_panel_action	0x0045ad50	handler of show_part_shelf_panel
+show_wind_tunnel_page	0x0045d3f0	"WIND TUNNEL"
+draw_wind_tunnel_page	0x0045d700	draw function of show_wind_tunnel_page
+wind_tunnel_page_action	0x0045d7e0	handler of show_wind_tunnel_page
+show_other_car_designs_panel	0x0045ebd0	"CAR DESIGNS FOR ALL TEAMS"
+draw_other_car_designs_panel	0x0045ed60	draw function of show_other_car_designs_panel
+other_car_designs_panel_action	0x0045efe0	handler of show_other_car_designs_panel
+show_copy_plans_panel	0x0045f220	"Copy Plans to "
+draw_copy_plans_panel	0x0045f640	draw function of show_copy_plans_panel
+copy_plans_panel_action	0x0045f690	handler of show_copy_plans_panel
+show_facilities_page	0x004601a0	"DESIGN: FACILITIES"
+draw_facilities_page	0x00460350	draw function of show_facilities_page
+facilities_page_action	0x00460720	handler of show_facilities_page
+show_build_facility_panel	0x00460c70	"There's nothing left to build!"
+draw_build_facility_panel	0x00460e50	draw function of show_build_facility_panel
+build_facility_panel_action	0x00460f80	handler of show_build_facility_panel
+show_sell_facility_panel	0x00461290	"There's nothing to sell!"
+draw_sell_facility_panel	0x00461470	draw function of show_sell_facility_panel
+sell_facility_panel_action	0x004615a0	handler of show_sell_facility_panel
+show_manufacturing_page	0x00461900	"DESIGN: MANUFACTURING"
+draw_manufacturing_page	0x00461b80	draw function of show_manufacturing_page
+manufacturing_page_action	0x00462210	handler of show_manufacturing_page
+show_car_design_page	0x00462980	"%d CAR DESIGN"
+draw_car_design_page	0x00462a80	draw function of show_car_design_page
+car_design_page_action	0x00462cf0	handler of show_car_design_page
+show_acquire_part_panel	0x00462e80	"ACQUIRE", "Cost to Buy"
+draw_acquire_part_panel	0x00463140	draw function of show_acquire_part_panel
+acquire_part_panel_action	0x00463a80	handler of show_acquire_part_panel
+show_staff_time_panel	0x00464f30	"DESIGNERS TIME", "MECHANICS TIME", "ENGINEERS TIME"
+draw_staff_time_panel	0x004650b0	draw function of show_staff_time_panel
+staff_time_panel_action	0x004653a0	handler of show_staff_time_panel
+show_car_report_page	0x00465780	(control) driver's or chief mechanic's report on the car
+car_report_page_action	0x00467de0	handler of show_car_report_page
+show_seat_and_car_page	0x004695a0	"Driver" and "Car" choices with chasbutt.edy
+draw_seat_and_car_page	0x00469930	draw function of show_seat_and_car_page
+seat_and_car_page_action	0x00469d60	handler of show_seat_and_car_page
+show_swap_car_panel	0x00469e30	"SWAP CAR"
+draw_swap_car_panel	0x00469f20	draw function of show_swap_car_panel
+swap_car_panel_action	0x0046a030	handler of show_swap_car_panel
+show_car_setup_page	0x0046a260	docs/CONTROL-SYSTEM.md
+draw_car_setup_page	0x0046ac90	draw function of show_car_setup_page
+car_setup_page_action	0x0046b130	handler of show_car_setup_page
+load_car_setup_page	0x0046a170	loads the pictures, then calls show_car_setup_page
+show_new_parts_panel	0x0046d620	"NEW PARTS", "Refit worn parts"
+draw_new_parts_panel	0x0046d880	draw function of show_new_parts_panel
+new_parts_panel_action	0x0046d8f0	handler of show_new_parts_panel
+show_finance_page	0x00470860	"PROFIT AND LOSS REPORT"
+draw_finance_page	0x00470920	draw function of show_finance_page
+finance_page_action	0x00472080	handler of show_finance_page
+show_insurance_page	0x00472180	"FINANCE: INSURANCE"
+draw_insurance_page	0x004725b0	draw function of show_insurance_page
+insurance_page_action	0x00472a20	handler of show_insurance_page
+show_bank_loans_page	0x00473290	"FINANCE: BANK LOANS"
+draw_bank_loans_page	0x004733b0	draw function of show_bank_loans_page
+bank_loans_page_action	0x00473e40	handler of show_bank_loans_page
+show_loan_amount_panel	0x00474040	"Enter the amount you wish to borrow"
+draw_loan_amount_panel	0x004742b0	draw function of show_loan_amount_panel
+loan_amount_panel_action	0x00474390	handler of show_loan_amount_panel
+show_design_spending_page	0x00475920	"The Design team overall spends"
+draw_design_spending_page	0x00475b50	draw function of show_design_spending_page
+design_spending_page_action	0x00476650	handler of show_design_spending_page
+show_acquire_technology_page	0x00476b50	"R & D: ACQUIRE TECHNOLOGY"
+draw_acquire_technology_page	0x00476ea0	draw function of show_acquire_technology_page
+acquire_technology_page_action	0x004771b0	handler of show_acquire_technology_page
+show_research_menu_page	0x00477b50	"RESEARCH AND DEVELOPMENT"
+draw_research_menu_page	0x00477ce0	draw function of show_research_menu_page
+research_menu_page_action	0x00477dc0	handler of show_research_menu_page
+show_research_projects_page	0x00477ea0	"R & D: PROJECTS"
+draw_research_projects_page	0x00477fe0	draw function of show_research_projects_page
+research_projects_page_action	0x00478620	handler of show_research_projects_page
+show_research_project_page	0x00478710	"Project to develop level %d technology"
+draw_research_project_page	0x00478860	draw function of show_research_project_page
+research_project_page_action	0x00478e80	handler of show_research_project_page
+show_sponsor_zones_page	0x00479430	"Select a zone for sponsorship."
+draw_sponsor_zones_page	0x004799b0	draw function of show_sponsor_zones_page
+sponsor_zones_page_action	0x00479e70	handler of show_sponsor_zones_page
+show_sponsor_deal_page	0x0047a3e0	"Here's the deal from %s."
+draw_sponsor_deal_page	0x0047a5e0	draw function of show_sponsor_deal_page
+sponsor_deal_page_action	0x0047a7f0	handler of show_sponsor_deal_page
+show_sponsor_offers_panel	0x0047b280	"We've received these offers:"
+draw_sponsor_offers_panel	0x0047b670	draw function of show_sponsor_offers_panel
+sponsor_offers_panel_action	0x0047b800	handler of show_sponsor_offers_panel
+show_sponsorship_revenue_panel	0x0047bb50	"SPONSORSHIP REVENUE"
+draw_sponsorship_revenue_panel	0x0047bbc0	draw function of show_sponsorship_revenue_panel
+sponsorship_revenue_panel_action	0x0047c640	handler of show_sponsorship_revenue_panel
+show_merchandise_page	0x0047c680	"SPONSORS: MERCHANDISE"
+draw_merchandise_page	0x0047c9d0	draw function of show_merchandise_page
+merchandise_page_action	0x0047cfa0	handler of show_merchandise_page
+show_sponsors_time_page	0x0047e8e0	"SPONSORS TIME"
+draw_sponsors_time_page	0x0047ec10	draw function of show_sponsors_time_page
+sponsors_time_page_action	0x0047f4a0	handler of show_sponsors_time_page
+show_sponsor_contracts_page	0x0047f7e0	"SPONSOR CONTRACTS"
+draw_sponsor_contracts_page	0x0047f9b0	draw function of show_sponsor_contracts_page
+sponsor_contracts_page_action	0x0047fef0	handler of show_sponsor_contracts_page
+show_race_page	0x004805b0	race view with the track (docs/BOOTABLE-SHELL.md)
+draw_race_page	0x00481250	draw function of show_race_page
+race_page_action	0x00483730	handler of show_race_page
+show_pick_car_on_track_page	0x00484d80	a hotspot over every car on the track
+draw_pick_car_on_track_page	0x00484ef0	draw function of show_pick_car_on_track_page
+pick_car_on_track_page_action	0x00485330	handler of show_pick_car_on_track_page
+show_car_details_panel	0x00485690	"Car number: %d", "Position: Pits"
+draw_car_details_panel	0x00485790	draw function of show_car_details_panel
+car_details_panel_action	0x00485b50	handler of show_car_details_panel
+show_grid_editor_page	0x004a2340	"Load", "Save"; places cars on a track and stores grid_slots
+draw_grid_editor_page	0x004a2ad0	draw function of show_grid_editor_page
+grid_editor_page_action	0x004a2ce0	handler of show_grid_editor_page
+show_race_announcement_page	0x004a3e80	"RACE ANNOUNCEMENT"
+draw_race_announcement_page	0x004a42c0	draw function of show_race_announcement_page
+race_announcement_page_action	0x004a4c90	handler of show_race_announcement_page
+show_banned_teams_page	0x004a4ed0	"Teams banned for this race:"
+draw_banned_teams_page	0x004a5000	draw function of show_banned_teams_page
+banned_teams_page_action	0x004a5140	handler of show_banned_teams_page
+show_transport_page	0x004a5360	"TRANSPORT OPTIONS"
+draw_transport_page	0x004a6590	draw function of show_transport_page
+transport_page_action	0x004a68a0	handler of show_transport_page
+show_scrutineering_page	0x004a77e0	loads scruit.edy; follows the cars that finished
+draw_scrutineering_page	0x004a7c00	draw function of show_scrutineering_page
+scrutineering_page_action	0x004a8080	handler of show_scrutineering_page
+show_qualifying_times_page	0x004a8f30	"Qualifying Times For The %s Grand Prix"
+draw_qualifying_times_page	0x004a9d50	draw function of show_qualifying_times_page
+qualifying_times_page_action	0x004aa050	handler of show_qualifying_times_page
+show_failed_to_qualify_page	0x004aa1c0	"FAILED TO QUALIFY"
+draw_failed_to_qualify_page	0x004aa220	draw function of show_failed_to_qualify_page
+failed_to_qualify_page_action	0x004aae50	handler of show_failed_to_qualify_page
+show_fia_notice_page	0x004c4720	"RULE CHANGES", "RULES INFRINGEMENT"
+draw_fia_notice_page	0x004c47e0	draw function of show_fia_notice_page
+fia_notice_page_action	0x004c54d0	handler of show_fia_notice_page
+show_career_end_page	0x004ce7e0	"HEAD RETIRES", "HEAD SACKED", "Manager's Record:"
+draw_career_end_page	0x004ce860	draw function of show_career_end_page
+career_end_page_action	0x004cf1b0	handler of show_career_end_page
+show_contract_expired_panel	0x004cf3d0	"The contract for your %s has just expired."
+draw_contract_expired_panel	0x004cf4c0	draw function of show_contract_expired_panel
+contract_expired_panel_action	0x004cf780	handler of show_contract_expired_panel
+show_vacancy_panel	0x004cf8e0	"Currently, there is no %s"
+draw_vacancy_panel	0x004cfb80	draw function of show_vacancy_panel
+vacancy_panel_action	0x004cfe70	handler of show_vacancy_panel
+show_buy_parts_page	0x004d0300	"BUY PARTS: CHASSIS"
+draw_buy_parts_page	0x004d04d0	draw function of show_buy_parts_page
+buy_parts_page_action	0x004d0cc0	handler of show_buy_parts_page
+show_mail_list_page	0x004d7290	"E - MAIL", "%d item(s) of Mail"
+draw_mail_list_page	0x004d7390	draw function of show_mail_list_page
+mail_list_page_action	0x004d75a0	handler of show_mail_list_page
+show_mail_message_page	0x004d7960	draws one message (FUN_004d85a0)
+draw_mail_message_page	0x004d7af0	draw function of show_mail_message_page
+mail_message_page_action	0x004d7b20	handler of show_mail_message_page
+show_new_mail_page	0x004d7f60	draws one message; the event queue opens it between races
+new_mail_page_action	0x004d81c0	handler of show_new_mail_page
+load_new_mail_page	0x004d7f00	loads the pictures, then calls show_new_mail_page
+show_diary_page	0x004de950	"YOUR DESK: DIARY"
+draw_diary_page	0x004deaa0	draw function of show_diary_page
+diary_page_action	0x004ded40	handler of show_diary_page
+show_achievement_page	0x004dee50	"ACHIEVEMENT"
+draw_achievement_page	0x004def90	draw function of show_achievement_page
+achievement_page_action	0x004df680	handler of show_achievement_page
+show_rules_page	0x004df7b0	"YOUR DESK: RULES %d"
+draw_rules_page	0x004df870	draw function of show_rules_page
+rules_page_action	0x004e0580	handler of show_rules_page
+show_advice_panel	0x004e06a0	(kind) "ADVICE FROM THE CHIEF MECHANIC" and others
+draw_advice_panel	0x004e0b10	draw function of show_advice_panel
+advice_panel_action	0x004e0f80	handler of show_advice_panel
+show_achievement_graph_page	0x004e2cc0	"ACHIEVEMENT" as bars
+draw_achievement_graph_page	0x004e2d40	draw function of show_achievement_graph_page
+achievement_graph_page_action	0x004e33a0	handler of show_achievement_graph_page
+show_personnel_summary_page	0x004e3460	"YOUR DESK: PERSONNEL"
+draw_personnel_summary_page	0x004e3510	draw function of show_personnel_summary_page
+personnel_summary_page_action	0x004e46f0	handler of show_personnel_summary_page
+show_high_scores_page	0x004e4e90	"High Score Table"
+draw_high_scores_page	0x004e4fb0	draw function of show_high_scores_page
+high_scores_page_action	0x004e5220	handler of show_high_scores_page
+show_news_page	0x004e7900	(story, stories) loads news%d.pcx
+draw_news_page	0x004e7af0	draw function of show_news_page
+news_page_action	0x004e7d60	handler of show_news_page
+show_news_flash_page	0x004e80b0	(kind, ...) writes one story and shows it like the news
+draw_news_flash_page	0x004e8160	draw function of show_news_flash_page
+news_flash_page_action	0x004e81d0	handler of show_news_flash_page
+show_race_results_page	0x004e8650	"RACE RESULTS FOR THE LAST GRAND PRIX"
+draw_race_results_page	0x004e8710	draw function of show_race_results_page
+race_results_page_action	0x004e8d00	handler of show_race_results_page
+show_drivers_championship_page	0x004e9040	"THE %d DRIVERS CHAMPIONSHIP RESULTS"
+draw_drivers_championship_page	0x004e9160	draw function of show_drivers_championship_page
+show_constructors_championship_page	0x004e9750	"THE %d CONSTRUCTORS CHAMPIONSHIP"
+draw_constructors_championship_page	0x004e97d0	draw function of show_constructors_championship_page
+show_drivers_points_page	0x004e9f30	"THE %d DRIVERS CHAMPIONSHIP POINTS"
+draw_drivers_points_page	0x004ea070	draw function of show_drivers_points_page
+drivers_points_page_action	0x004ea670	handler of show_drivers_points_page
+show_past_winners_page	0x004ea7b0	"Winning Team", "Winning Driver" for each year
+draw_past_winners_page	0x004ea8e0	draw function of show_past_winners_page
+past_winners_page_action	0x004ead70	handler of show_past_winners_page
+show_results_roll_page	0x004eae90	results of the race, scrolling
+draw_results_roll_page	0x004eafb0	draw function of show_results_roll_page
+results_roll_page_action	0x004eafd0	handler of show_results_roll_page
+show_drivers_podium_page	0x004eb8a0	"RACE WINNER" with drivers and helmets
+draw_drivers_podium_page	0x004eb900	draw function of show_drivers_podium_page
+drivers_podium_page_action	0x004ebcf0	handler of show_drivers_podium_page
+show_teams_podium_page	0x004ebd80	"RACE WINNER" with teams and cars
+draw_teams_podium_page	0x004ebdf0	draw function of show_teams_podium_page
+teams_podium_page_action	0x004ec130	handler of show_teams_podium_page
+show_season_end_page	0x004ec1c0	"END OF SEASON %d"
+draw_season_end_page	0x004ec220	draw function of show_season_end_page
+season_end_page_action	0x004ec2a0	handler of show_season_end_page
+show_drivers_roll_page	0x004ec330	drivers in order of season points, scrolling
+draw_drivers_roll_page	0x004ec3d0	draw function of show_drivers_roll_page
+drivers_roll_page_action	0x004ec3f0	handler of show_drivers_roll_page
+show_teams_roll_page	0x004ec960	teams in final order, scrolling
+draw_teams_roll_page	0x004ec9f0	draw function of show_teams_roll_page
+teams_roll_page_action	0x004eca10	handler of show_teams_roll_page
+show_calendar_roll_page	0x004ecf90	season_tracks, scrolling
+draw_calendar_roll_page	0x004ed030	draw function of show_calendar_roll_page
+calendar_roll_page_action	0x004ed050	handler of show_calendar_roll_page
+show_microprose_logo_page	0x004eea70	mplogo picture
+draw_microprose_logo_page	0x004eead0	draw function of show_microprose_logo_page
+show_title_page	0x004eec70	gpmtitle.pcx
+draw_title_page	0x004ef0e0	draw function of show_title_page
+show_spares_contract_page	0x004ef440	"CONTRACTS: SPARES"
+draw_spares_contract_page	0x004ef570	draw function of show_spares_contract_page
+spares_contract_page_action	0x004efa60	handler of show_spares_contract_page
+show_tyre_contract_page	0x004eff60	"CONTRACTS: TYRES"
+draw_tyre_contract_page	0x004f00f0	draw function of show_tyre_contract_page
+tyre_contract_page_action	0x004f0ae0	handler of show_tyre_contract_page
+show_fuel_contract_page	0x004f0f90	"CONTRACTS: FUEL"
+draw_fuel_contract_page	0x004f1110	draw function of show_fuel_contract_page
+fuel_contract_page_action	0x004f17c0	handler of show_fuel_contract_page
+show_security_contract_page	0x004f2070	"CONTRACTS: SECURITY"
+draw_security_contract_page	0x004f2290	draw function of show_security_contract_page
+security_contract_page_action	0x004f28d0	handler of show_security_contract_page
+show_supplier_offer_panel	0x004f2e30	"Please enter your offer price:"
+draw_supplier_offer_panel	0x004f3110	draw function of show_supplier_offer_panel
+supplier_offer_panel_action	0x004f36f0	handler of show_supplier_offer_panel
+show_testing_page	0x004f9f40	"TESTING:"
+draw_testing_page	0x004fa210	draw function of show_testing_page
+testing_page_action	0x004fa5e0	handler of show_testing_page
+show_test_report_page	0x004fb610	"TESTING: TEST REPORT"
+draw_test_report_page	0x004fb680	draw function of show_test_report_page
+test_report_page_action	0x004fbbf0	handler of show_test_report_page
+show_start_lights_page	0x0050b100	loads stlites.edy and draws pit_boy.pcx
+draw_start_lights_page	0x0050b460	draw function of show_start_lights_page
+start_lights_page_action	0x0050bab0	handler of show_start_lights_page
+show_weather_report_panel	0x00511e20	draws weatpic%d.pcx for target_weather
+draw_weather_report_panel	0x00511ec0	draw function of show_weather_report_panel
+weather_report_panel_action	0x005120e0	handler of show_weather_report_panel
+show_driver_messages_panel	0x00512110	"DRIVER MESSAGES"
+draw_driver_messages_panel	0x005121a0	draw function of show_driver_messages_panel
+driver_messages_panel_action	0x00512230	handler of show_driver_messages_panel
+show_car_numbers_panel	0x00512260	"CAR NUMBERS"
+draw_car_numbers_panel	0x005122f0	draw function of show_car_numbers_panel
+car_numbers_panel_action	0x00512500	handler of show_car_numbers_panel
+show_pit_stops_page	0x00513690	"PITSTOPS"
+draw_pit_stops_page	0x00513da0	draw function of show_pit_stops_page
+pit_stops_page_action	0x00514fd0	handler of show_pit_stops_page
+show_pit_job_menu_panel	0x005168e0	list of four jobs beside a line of the pit stop screen
+draw_pit_job_menu_panel	0x005169e0	draw function of show_pit_job_menu_panel
+pit_job_menu_panel_action	0x00516ab0	handler of show_pit_job_menu_panel
+show_pit_repair_panel	0x00516d50	"We're replacing the %s.", "Should we repair it?"
+draw_pit_repair_panel	0x00516dd0	draw function of show_pit_repair_panel
+pit_repair_panel_action	0x00517040	handler of show_pit_repair_panel
+show_tv_report_panel	0x00517190	loads tv_set.edy
+draw_tv_report_panel	0x00517fd0	draw function of show_tv_report_panel
+tv_report_panel_action	0x00518200	handler of show_tv_report_panel
+show_pit_board_panel	0x005184a0	pitboard.pcx, "P: %d", "T: %.1d:%.2d:%.3d"
+draw_pit_board_panel	0x005185e0	draw function of show_pit_board_panel
+pit_board_panel_action	0x00518af0	handler of show_pit_board_panel
+show_race_list_page	0x005191d0	page_choice_1 picks positions, last lap, retirements and other lists
+draw_race_list_page	0x00519530	draw function of show_race_list_page
+race_list_page_action	0x00519670	handler of show_race_list_page
+show_live_results_page	0x00519340	positions of the session in progress, scrolling
+draw_live_results_page	0x0051bbc0	draw function of show_live_results_page
+live_results_page_action	0x0051bbe0	handler of show_live_results_page
+show_driver_orders_panel	0x0051e1a0	"SPECIAL DRIVER ORDERS"
+draw_driver_orders_panel	0x0051e690	draw function of show_driver_orders_panel
+driver_orders_panel_action	0x0051e7c0	handler of show_driver_orders_panel
+show_post_test_report_page	0x0051fc00	"POST-TEST REPORT"
+draw_post_test_report_page	0x0051fe30	draw function of show_post_test_report_page
+post_test_report_page_action	0x00520420	handler of show_post_test_report_page
+show_retirements_page	0x00521050	"RETIREMENTS"
+draw_retirements_page	0x005210b0	draw function of show_retirements_page
+retirements_page_action	0x00521710	handler of show_retirements_page
+show_track_edit_page	0x00524740	window called "Track Edit"
+draw_track_edit_page	0x00524a80	draw function of show_track_edit_page
+track_edit_page_action	0x00524e90	handler of show_track_edit_page
+show_tv_coverage_page	0x00525ae0	"TV Coverage"
+draw_tv_coverage_page	0x00525f40	draw function of show_tv_coverage_page
+tv_coverage_page_action	0x00526520	handler of show_tv_coverage_page
+show_pick_focus_car_panel	0x005268a0	"SELECT FOCUS CAR "
+draw_pick_focus_car_panel	0x00526b00	draw function of show_pick_focus_car_panel
+pick_focus_car_panel_action	0x00526d10	handler of show_pick_focus_car_panel
+show_car_out_panel	0x005274b0	"Out Of Race"
+draw_car_out_panel	0x00527690	draw function of show_car_out_panel
+car_out_panel_action	0x00527fb0	handler of show_car_out_panel
+show_car_data_page	0x00528c80	"CAR DATA FOR: %s"
+draw_car_data_page	0x00528d40	draw function of show_car_data_page
+car_data_page_action	0x0052a7a0	handler of show_car_data_page
+show_lap_times_page	0x0052aa70	"LAP TIMES FOR %s"
+draw_lap_times_page	0x0052abb0	draw function of show_lap_times_page
+lap_times_page_action	0x0052b340	handler of show_lap_times_page
+load_lap_times_page	0x0052aa10	loads the pictures, then calls show_lap_times_page
+show_select_car_panel	0x0052b560	"SELECT CAR"
+draw_select_car_panel	0x0052b6b0	draw function of show_select_car_panel
+select_car_panel_action	0x0052b7e0	handler of show_select_car_panel
+show_two_cars_page	0x0052bd30	race without the track: bars and buttons for both cars of the team
+draw_two_cars_page	0x0052c400	draw function of show_two_cars_page
+two_cars_page_action	0x0052d820	handler of show_two_cars_page
+show_fastest_pit_times_page	0x00530060	"FASTEST PIT TIMES"
+draw_fastest_pit_times_page	0x005300e0	draw function of show_fastest_pit_times_page
+fastest_pit_times_page_action	0x00530520	handler of show_fastest_pit_times_page
+draw_drivers_report_page	0x004680a0	"DRIVERS REPORT"
+draw_mechanics_report_page	0x00465ab0	"CHIEF MECHANICS REPORT"
+draw_session_times_page	0x004a9420	"Cut off time: %d:%.2d.%.3d", "Crashed"; the other draw function of show_qualifying_times_page
+championship_page_action	0x004e8e20	shared by the drivers and constructors championship pages
+show_mail_from	0x004de790	(team, message) shows one message outside the mail list
+draw_mail_message	0x004d85a0	(team, message) "Message %d of %d.", "To: %s"
+show_all_news	0x004e78e0	(story) show_news_page with latest_news
+show_race_news	0x004e78c0	show_news_page with race_news
+add_news	0x004e59b0	(kind, value, value) writes a story of that kind; 0 empties the lists
+write_news_story	0x004e5b00	(list, kind, value, value) headline, picture and text, such as "New Rules For '%d"
+news_is_new	0x004e7850	(list, kind) 0 when the list holds a story of that kind
+race_news	0x005b7ae0	stories of kind 0x22 (FUN_004e59b0); 0xf0 bytes each, count at +0x3660
+latest_news	0x005b4300	all other stories (FUN_004e59b0); the same layout as race_news
+draw_wrapped_text	0x004e7f30	(text, x, y, colour, style, width) centred, broken at spaces and hyphens
+next_event	0x004c3df0	opens the screen of the next record in the event queue (docs/CALENDAR-SEASON-LIMIT.md)
+start_events	0x004c3dc0	sets event_index before the first record and calls next_event
+clear_events	0x004c3c10	empties the event queue
+add_event	0x004c3c40	(kind, team, then, values ending in -1) appends to the event queue for a player's team
+event_index	0x005ca094	record of the event queue in use (FUN_004c3df0)
+event_count	0x005ca008	records in the event queue (FUN_004c3c40)
+dim_control	0x0044fe20	(control, show) sets flags 1 and 2 and draws it again
+undim_control	0x0044fe90	(control, show) clears flags 1 and 2 and draws it again
+shade_control	0x00450160	(control, show) disable_control, then shades its area
+toggle_control	0x00472f60	(control, kind) swaps the on and off pictures of a tick box
+set_controls_on	0x00473090	(first, last, on, kind) gives a range of controls the on or off picture
+add_text_field	0x0046f600	(left, top, right, bottom, y, x, text, flags) control of type 3 holding page_text
+add_panel_text_field	0x0046f4f0	add_text_field for a panel
+add_hotspot_key	0x0044e7c0	(value, x, y, width, height, key) add_hotspot with a keyboard shortcut
+add_panel_hotspot_key	0x004066b0	(value, x, y, width, height, key) add_panel_hotspot with a keyboard shortcut
+add_customise_buttons	0x00449fb0	(mask) buttons shared by the CUSTOMISE panels
+redraw_text	0x004433b0	(text, x, y, width, style) clears the area, then draws the text
+draw_box	0x0044af20	(x, y, width, height, style) shaded area with a bevel
+draw_team_bar	0x0040d630	(show) track name and team box at the top of the screen
+draw_shadowed_picture	0x004097f0	(index, x, y, width, height, pictures) colours 1 to 6 shade what is behind
+upper_case	0x00411bf0	(text) also turns four accented letters into capitals
+save_file	0x00403510	(name, source, size)
+compare_unsigned	0x00511610	qsort order for unsigned values
+use_palette	0x00408740	(device context, palette, background) SelectPalette, then RealizePalette
+close_windows	0x004f4b30	close_window for all seven
+close_window	0x004f51e0	(index) does nothing when the window is not open
+destroy_window	0x004f5250	(index) frees the buffers of a window and closes it
+open_window	0x004f78a0	(kind, ?, title, ?, draw, handler, key handler) finds a free record in windows
+window_is_open	0x004f5890	(kind)
+redraw_window	0x004f5770	(index) draws a window that is not in front
+hide_window	0x004f56e0	(index) ShowWindow 0
+show_window	0x004f5610	(index) ShowWindow 5
+hide_windows	0x004f5540	hides every extra window and stores the one in front
+show_windows	0x004f55b0	shows the windows hide_windows hid
+change_screen	0x004a2080	(function, show) hides the windows, fades to black, calls the function
+hide_race_windows	0x00527040	hides the extra windows during a session
+show_race_windows	0x005270a0	undoes hide_race_windows
+disable_race_menus	0x005232f0	greys five items of the system menu
+enable_race_menus	0x00523390	undoes disable_race_menus
+save_or_load	0x004ac150	(action, name) 1 save, 8 load, 2 and 0x10 .gcf, 0x100 and 0x200 .csu; "Save Successful!"
+write_save_file	0x004ad7e0	(name, action, remember name)
+read_save_file	0x004ad4e0	(name, action, remember name)
+compress_file	0x004b26f0	(from, to) blocks of up to 50000 bytes, each after an X; Z ends the file
+expand_file	0x004b28a0	(from, to) reads what compress_file writes
+ask_open_name	0x004ad420	(window, name, title) common dialog for opening a file
+ask_save_name	0x004ad480	(window, name, title) common dialog for saving a file
+add_gps_extension	0x004b2640	(path) replaces the extension by GPS
+write_race_state	0x004b07f0	(file) the part of a save that exists only during a session
+read_race_state	0x004b1810	(file) reads what write_race_state writes
+start_session	0x00480000	(kind) 1 is a race weekend, 2 a test (race_flags bit 8); 4 and 8 clear race_flags
+open_race_page	0x00480420	change_screen to show_race_page and turns race_view_on
+open_two_cars_page	0x0052bcb0	change to the two-car view; open_race_page when it is not chosen
+start_race_clock	0x004875c0	first start of a session; page timer calls race_timer
+race_timer	0x0048b2a0	calls race_step, never twice at once
+race_step	0x0048b350	one step of the session: moves every car (docs/RACE-CAR-STATE.md)
+set_session_started	0x0050b040	(started) also tells the other players
+draw_race_buttons	0x004823f0	(?, show) buttons of the race page whose picture shows a state
+update_race_panel	0x00482840	(parts, show) draws parts of the panel of the view in use
+draw_race_panel	0x00482880	(parts, show) for the race page
+draw_two_cars_panel	0x0052c5d0	(parts, show) for the two-car page
+show_next_car	0x004a1d00	moves race_seat to the next seat whose car is running
+next_running_seat	0x0050bbd0	(team, seat) first seat from there on whose car is running
+car_number	0x00527180	(car) number painted on the car
+car_in_place	0x004a0a20	(place) index in cars of the car in that place
+driver_has_next_contract	0x0042af30	(driver) 1 when a team has signed the driver for later
+driver_is_known	0x0042b350	(driver) 1 with experience, races or a team
+contract_value	0x00418e90	(driver) salary for the races left
+find_ended_team	0x004cf360	first team with control 5, or -1
+finish_career	0x004ce500	adds up the points and chooses the last screen
+next_player_team	0x0040bbf0	player_team becomes the next team that a player runs
+driver_name_from_byte	0x00408860	(driver) from driver_names; negative numbers use the names at 0x006b3940
+start_time_limit	0x00448530	returns at once; the timer code after it never runs
+stop_time_limit	0x004488d0	stops timer 6
+stop_movie	0x004edd10	(call function) closes the .fli file that is playing
+random_music	0x004b3bb0	plays one of eight tunes chosen by race_index
+free_race_cars	0x004a3d20	frees the memory that cars points to
+set_window_title	0x00533c90	(kind) 1 adds "Waiting for another player..."
+open_notice	0x00507d60	(text, kind, function) dialog without buttons over the game
+show_notice	0x00507cc0	(text, kind, function) open_notice unless a panel is open
+close_notice	0x00507e90	closes the dialog open_notice made
+notice_is_open	0x00507c30	1 while notice_window is set
+notice_window	0x0055d5c4	dialog open_notice made
+show_waiting_notice	0x00507c60	"Awaiting data from other players..."
+wait_for_messages	0x00537790	(milliseconds) handles window messages until the time is up
+wait_for_network	0x00507f90	(milliseconds) wait_for_messages with the hourglass, in network modes 1 and 99 only
+log_network_text	0x00509a90	(text) adds a line to a list box
+send_file	0x005068a0	(player, name, kind)
+no_action	0x00509b10	empty
+link_window	0x0057b2c0	window that owns the link play dialogs (FUN_005048f0)
+page_context	0x00645d02	why a screen is open: 5 pit stop, 6 research, 7 testing, 10 event queue, 11 high scores, else 0
+page_subject	0x006e8b04	index of the team, engine or member of staff a contract or personnel screen is about
+staff_kind	0x006e9328	4 designer, 5 engineer, 6 mechanic, 7 commercial manager, 8 driver (FUN_0041b090, FUN_00412a50)
+unsaved_changes	0x006b3d28	"You have made changes to the game since you last saved it!" (FUN_004103e0)
+race_view_on	0x0066d40a	1 while the race page shows the session; 0 when it runs without the track (FUN_00480420, FUN_0050c600)
+two_cars_view_on	0x0067d9d6	1 while the two-car page shows the session (FUN_0052bd30)
+race_page_open	0x0067db2a	1 when the clock may go on after a message (FUN_0044d6d0)
+session_started	0x0067db2b	set when the race clock first starts (FUN_0050b040, FUN_004875c0)
+race_seat	0x0067db2c	seat of the car the race page shows (FUN_00480420)
+part_count	0x00715f80	parts that exist for each component (FUN_0042cc20, FUN_00454f30)
+newest_legal_part	0x0069ced4	newest part the rules allow for each component (FUN_004df870); signed bytes
+next_legal_part	0x0069cee7	newest_legal_part after the rules change (FUN_004c3a60)
+minimum_weight	0x0069cefa	kg; "The car is too light for current rules" (FUN_004259c0, FUN_00426a70)
+banned_driver_aids	0x0069cefc	one bit for each driver aid (FUN_00426a70, FUN_004c3a60)
+next_banned_driver_aids	0x0069cefe	banned_driver_aids after the rules change (FUN_004c3a60)
+component_names	0x0071d330	"Electrical System" and 18 more
+nationality_names	0x0071e958	"Brazilian" and others, indexed by country
+qualifying_times	0x006b1ca0	result.h (docs/RACE-CAR-STATE.md)
+qualifying_count	0x006b1fac	rows used in qualifying_times
+first_finisher	0x0064745c	car that won, -1 before that (docs/RACE-CAR-STATE.md)
+track_path	0x00678a00	track%d.trk: number of steps, then x and y of each (docs/TRACK-FILES.md)
+grid_slots	0x00638bb0	track%d.ttd: five words for each place on the grid (docs/RACE-CAR-STATE.md)
+roll_y	0x005b0b04	where the first line of a scrolling list is (FUN_004ec540)
+roll_row	0x005b0ae0	first line shown of a scrolling list (FUN_004ec540)
+roll_length	0x00645dda	lines in a scrolling list (FUN_004eb040)
+window_dc	0x006dacd0	GetDC of main_window (FUN_00401000)
+game_folder	0x006dd3f0	current folder when the game started (FUN_004056c0)
+game_drive	0x006e8ee8	drive of game_folder (FUN_004056c0)
+icon_bar_pictures	0x006f7350	hotbutts.edy (FUN_0042bf40)
+current_music	0x005caf60	number play_music was given
+stages_to_play	0x006b4756	one bit for each stage on the CONFIGURE RACE panel (FUN_0040dda0)
+race_list_owner	0x00589fa4	player who may close the race list on show; 200 is anybody (FUN_005191d0)
+link_players	0x00589f00	34 bytes for each player; the name is at +4 (FUN_004fceb0)
+network_game	0x0071eaa4	interface pointer the network library fills in (FUN_00537f50)
+events	0x005ca180	event.h (docs/CALENDAR-SEASON-LIMIT.md)
+mail	0x005beb90	mail.h (FUN_004de2e0)
+parts	0x006b2250	part.h (docs/CAR-COMPONENTS.md)
+race_times	0x00651250	result.h; total time of each car (FUN_004972e0)
+last_lap_times	0x00638810	result.h; last lap of each car (FUN_004972e0)

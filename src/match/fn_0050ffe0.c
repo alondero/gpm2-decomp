@@ -50,11 +50,11 @@ void FUN_0050ffe0(void)
             gg[aa] =
                 (0 + (*(short *)(&DAT_0065125a + aa * 0xe) * 1)) * 100 +
                 (0 + (*(short *)(&DAT_00651256 + aa * 0xe) * 1)) * 360000 +
-                (int)(*(short *)(&DAT_0065125c + aa * 0xe) * 1) / 100 +
-                *(short *)(&DAT_00651258 + aa * 0xe) * 6000;
+                (int)(race_times[aa].fraction * 1) / 100 +
+                race_times[aa].minutes * 6000;
             gg[aa] =
                 gg[aa] + cars[aa].position * 20000;
-            pp[aa] = (int)*(short *)(&DAT_00651254 + aa * 0xe);
+            pp[aa] = (int)race_times[aa].laps;
         }
     }
     for (aa = 0; aa < 0x26; aa = aa + 1) {

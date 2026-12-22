@@ -7,13 +7,12 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "part.h"
 
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern char DAT_0069f16c;
-extern char DAT_006b2250;
-extern char DAT_006b2254;
 extern int panel_y;
 extern char text_buffer;
 extern short player_team;
@@ -72,7 +71,7 @@ void FUN_0045b1e0(unsigned int param_1)
             _f.iVar2 = param_1 - 2;
             param_1 = (unsigned int)(unsigned char)*(&(&DAT_0069f16c)[(page_choice_1 * 926 << 2) + _f.iVar2] + page_choice_3 * 0x10);
             text_colour = 0xe0;
-            _f.val = *(int *)(&DAT_006b2250 + (page_choice_3 * 0x10 + param_1) * 6);
+            _f.val = parts[page_choice_3 * 0x10 + param_1].cost;
             if (_f.val == 0) {
                 LoadStringA(app_instance, 900, &text_buffer, 0xff);
                 _f.format1 = &text_buffer;
@@ -81,7 +80,7 @@ void FUN_0045b1e0(unsigned int param_1)
             else {
                 draw_money(&DAT_00717998, _f.val, panel_x + 0x82, _f.width, 0);
             }
-            _f.sVar1 = (int)*(short *)(&DAT_006b2254 + (page_choice_3 * 0x10 + param_1) * 6);
+            _f.sVar1 = (int)parts[page_choice_3 * 0x10 + param_1].score;
             if (page_choice_3 == 10) {
                 LoadStringA(app_instance, 0x26cd, &text_buffer, 0xff);
                 _f.format2 = &text_buffer;

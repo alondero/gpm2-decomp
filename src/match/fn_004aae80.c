@@ -3,17 +3,14 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "result.h"
 #include "car.h"
 
 #pragma pack(push, 1)
 typedef struct { unsigned char b[26]; } _copy_26;
 #pragma pack(pop)
-extern short DAT_006b1ca0;
-extern short DAT_006b1ca8;
-extern short DAT_006b1caa;
-extern short DAT_006b1cac;
 extern char DAT_006b1cb0;
-extern short DAT_006b1fac;
+extern short qualifying_count;
 unsigned int * FUN_004aad90(unsigned int *param_1);
 unsigned int FUN_004c32f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
 
@@ -35,12 +32,12 @@ void FUN_004aae80(void)
     } f;
 
     *(_copy_26 *)(f.a2c) = *(_copy_26 *)((unsigned int *)FUN_004aad90(f.ec));
-    f.local_10 = (int)DAT_006b1fac;
+    f.local_10 = (int)qualifying_count;
     f.local_8 = 0;
-    for (f.d0 = 0; 0 + (int)DAT_006b1fac > f.d0; f.d0++) {
-        if (FUN_004c32f0(0, (int)(short)(&DAT_006b1ca8)[f.d0 * 0xd],
-            (int)(short)(&DAT_006b1caa)[f.d0 * 0xd],
-            (int)(short)(&DAT_006b1cac)[f.d0 * 0xd], 0, (int)f.s24, (int)f.s22,
+    for (f.d0 = 0; 0 + (int)qualifying_count > f.d0; f.d0++) {
+        if (FUN_004c32f0(0, (int)qualifying_times[f.d0].minutes,
+            (int)qualifying_times[f.d0].seconds,
+            (int)qualifying_times[f.d0].fraction, 0, (int)f.s24, (int)f.s22,
             (int)f.s20) != 0) {
             f.local_8++;
         }
@@ -60,9 +57,9 @@ void FUN_004aae80(void)
     }
     for (f.cc = 0; f.cc + 0 < f.local_8; f.cc++) {
         f.d0 = f.arr[f.cc];
-        f.local_c = (int)(short)(&DAT_006b1ca0)[f.d0 * 0xd];
+        f.local_c = (int)qualifying_times[f.d0].car;
         if (f.cc < 3) {
-            (DAT_006b1fac)--;
+            (qualifying_count)--;
             *(unsigned short *)(&DAT_006b1cb0 + f.d0 * 0x1a) = 0;
             cars[f.local_c].status =
                 cars[f.local_c].status + 20;

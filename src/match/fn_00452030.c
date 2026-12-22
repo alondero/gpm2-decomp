@@ -7,7 +7,7 @@
 #undef sprintf
 #include "team.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned char title_buffer;
@@ -19,15 +19,15 @@ int advance_game(char param_1);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int show_page(int a1);
 int icon_bar_action(void);
-int FUN_00452980(void);
-int FUN_00452cb0(void);
+int show_engine_suppliers_panel(void);
+int show_next_engine_panel(void);
 int FUN_0046f7d0(int param_1, int param_2);
-int FUN_004c3df0(void);
+int next_event(void);
 int FUN_004ef350();
 int FUN_00504890();
 int sprintf();
 
-void FUN_00452030(void)
+void engine_contract_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -47,7 +47,7 @@ void FUN_00452030(void)
         _f.local_8 = 0;
         break;
     case 0:
-        if (DAT_00645d02 == 10) {
+        if (page_context == 10) {
         }
         else {
             advance_game(0);
@@ -55,7 +55,7 @@ void FUN_00452030(void)
         _f.local_8 = 0;
         break;
     case 1:
-        FUN_00452980();
+        show_engine_suppliers_panel();
         _f.local_8 = 0;
         break;
     case 2:
@@ -68,7 +68,7 @@ void FUN_00452030(void)
             show_message(main_window, _f.local_d0, _f.format2, 0);
             return;
         }
-        FUN_00452cb0();
+        show_next_engine_panel();
         _f.local_8 = 0;
         break;
     case 3:
@@ -83,8 +83,8 @@ void FUN_00452030(void)
             teams[player_team].engine_seasons = 1;
             teams[player_team].engine = 0xe;
         }
-        if (DAT_00645d02 == 10) {
-            FUN_004c3df0();
+        if (page_context == 10) {
+            next_event();
         }
         else {
             FUN_004ef350();

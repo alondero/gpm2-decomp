@@ -9,8 +9,8 @@ extern char DAT_006ac506;
 extern char DAT_006ad176;
 extern char DAT_006b3d56;
 extern char text_colour;
-extern int DAT_006e8b04;
-extern char DAT_006e9328;
+extern int page_subject;
+extern char staff_kind;
 extern char DAT_00715df8;
 int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_004a6230(unsigned int param_1, unsigned int param_2, int param_3, unsigned int param_4, unsigned int param_5);
@@ -29,18 +29,18 @@ void FUN_0041d970(int param_1, int param_2)
     frame.baseline = page_controls[param_1].left;
     frame.value = atol(&page_text + param_1 * 0x32);
     frame.width = (5 - param_1) * 6;
-    switch(DAT_006e9328) {
+    switch(staff_kind) {
     case 4:
-        frame.value = *(long *)(&DAT_006b3d56 + (5 - param_1) * 4 + DAT_006e8b04 * 0x4c);
+        frame.value = *(long *)(&DAT_006b3d56 + (5 - param_1) * 4 + page_subject * 0x4c);
         break;
     case 5:
-        frame.value = *(long *)(&DAT_006ac506 + (5 - param_1) * 4 + DAT_006e8b04 * 0x4c);
+        frame.value = *(long *)(&DAT_006ac506 + (5 - param_1) * 4 + page_subject * 0x4c);
         break;
     case 6:
-        frame.value = *(long *)(&DAT_006ad176 + (5 - param_1) * 4 + DAT_006e8b04 * 0x4c);
+        frame.value = *(long *)(&DAT_006ad176 + (5 - param_1) * 4 + page_subject * 0x4c);
         break;
     case 7:
-        frame.value = *(long *)(&DAT_0069d268 + (5 - param_1) * 4 + DAT_006e8b04 * 0x4e);
+        frame.value = *(long *)(&DAT_0069d268 + (5 - param_1) * 4 + page_subject * 0x4e);
         break;
     }
     text_colour = 0xb;

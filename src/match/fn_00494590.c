@@ -4,11 +4,11 @@
 #include "window.h"
 #include "car.h"
 
-extern char DAT_00481250[];
+extern char draw_race_page[];
 extern int network_player;
 extern int network_mode;
 extern short car_count;
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern int show_area();
 extern int FUN_004940e0();
 extern int FUN_00494860();
@@ -35,7 +35,7 @@ void FUN_00494590(int param_1, int param_2)
     _f.local_20 = 0;
     _f.local_c = 0x1cb;
     _f.local_4 = 0;
-    if (DAT_0066d40a == 0 || windows[0].page_draw != (int)DAT_00481250) {
+    if (race_view_on == 0 || windows[0].page_draw != (int)draw_race_page) {
     }
     else {
         if (network_mode != 0 && network_player != 0) {
@@ -43,7 +43,7 @@ void FUN_00494590(int param_1, int param_2)
         }
         else {
             for (_f.local_18 = 0; (car_count + 0) > _f.local_18; _f.local_18++) {
-                if (param_1 != 0 && car_is_running(_f.local_18) != 0 && cars[_f.local_18].field_018 == 0) {
+                if (param_1 != 0 && car_is_running(_f.local_18) != 0 && cars[_f.local_18].hidden == 0) {
                     _f.local_10 = cars[_f.local_18].x - 4;
                     _f.local_14 = cars[_f.local_18].y - 4;
                     _f.local_10 = (_f.local_10 < 0x26a ? _f.local_10 : 0x26a) > 0 ? (_f.local_10 < 0x26a ? _f.local_10 : 0x26a) : 0;

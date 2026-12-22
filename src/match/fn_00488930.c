@@ -33,7 +33,7 @@ extern short DAT_0066d262;
 extern unsigned char DAT_0066d3b2;
 extern short track_points;
 extern unsigned char session_type;
-extern short DAT_00678a00;
+extern short track_path;
 extern unsigned char DAT_00678a02;
 extern unsigned short DAT_0067d82c;
 extern unsigned int DAT_0067dbd0;
@@ -72,11 +72,11 @@ void FUN_00488930(int param_1)
     f.row = 0;
     f.initial_seed = (int)car_count;
     FUN_00489800();
-    DAT_00661208 = (unsigned short)(((unsigned int)session_track.lap_length * 100) / (unsigned int)(int)DAT_00678a00);
+    DAT_00661208 = (unsigned short)(((unsigned int)session_track.lap_length * 100) / (unsigned int)(int)track_path);
     f.total_time = (unsigned int)session_track.fastest_lap_minutes * 60000;
     f.total_time += (unsigned int)session_track.fastest_lap_seconds * 1000 + 5000;
     f.total_time += (unsigned int)session_track.fastest_lap_fraction;
-    f.total_time = f.total_time / (unsigned int)(int)DAT_00678a00;
+    f.total_time = f.total_time / (unsigned int)(int)track_path;
     DAT_0067dbd0 = f.total_time;
     for (f.row = 0; (int)f.row < 0x10; f.row = f.row + 1) {
         (&DAT_006515a0)[f.row] = 0;
@@ -108,23 +108,23 @@ void FUN_00488930(int param_1)
             find_driver((int)cars[f.row].team,
             cars[f.row].seat) - 1;
         cars[f.row].field_02a = 0;
-        cars[f.row].field_074 =
-            cars[f.row].field_074 & 0x220;
+        cars[f.row].flags =
+            cars[f.row].flags & 0x220;
         cars[f.row].lap = 0;
-        cars[f.row].field_018 = 0;
+        cars[f.row].hidden = 0;
         cars[f.row].speed_step = 0;
         cars[f.row].lane_marker = 0x73;
         cars[f.row].braking = 1;
         cars[f.row].speed_class = 4;
-        cars[f.row].field_576 =
+        cars[f.row].weight =
             chassis[cars[f.row].team][(unsigned int)cars[f.row].seat].weight;
-        cars[f.row].field_50e = 0;
+        cars[f.row].incident_point = 0;
         cars[f.row].pit_wish = 0;
         (&car_incident)[f.row] = 0;
         cars[f.row].stop_counter = 0;
-        cars[f.row].field_078 = 0;
+        cars[f.row].pit_request = 0;
         cars[f.row].fuel_laps = 5;
-        cars[f.row].field_510 = 0;
+        cars[f.row].fuel_to_add = 0;
         FUN_00489940(f.row);
         if (param_1 != 1) {
             cars[f.row].qualifying_minutes = 9999;
@@ -135,7 +135,7 @@ void FUN_00488930(int param_1)
         if (DAT_0066d262 == 0) {
             cars[f.row].track_position = track_points - (f.row * 10 + 2);
             cars[f.row].x =
-                (&DAT_00678a00)[cars[f.row].track_position] - 4;
+                (&track_path)[cars[f.row].track_position] - 4;
             cars[f.row].y =
                 *(short *)(&DAT_00678a02 + cars[f.row].track_position * 2) - 4;
             cars[f.row].heading =
@@ -154,8 +154,8 @@ void FUN_00488930(int param_1)
             cars[f.row].y = *(unsigned short *)((int)&f.coordinate_pair + 2);
         }
         cars[f.row].field_06e = 0x17;
-        cars[f.row].field_070 = 0x17;
-        cars[f.row].field_072 = 0x17;
+        cars[f.row].fuel_mix = 0x17;
+        cars[f.row].tyre_use = 0x17;
         if (param_1 != 1) {
             cars[f.row].best_fraction = 9999;
             cars[f.row].best_seconds =
@@ -173,7 +173,7 @@ void FUN_00488930(int param_1)
             cars[f.row].tyres[0].condition = 100;
             cars[f.row].tyres[0].laps = 0;
             cars[f.row].tyre_set = 0;
-            cars[f.row].field_510 = 0;
+            cars[f.row].fuel_to_add = 0;
             FUN_00516ca0(f.row);
             if ((((*(short *)(&DAT_006515d4 + cars[f.row].team * 0x62)
                 & 1) != 0) ||

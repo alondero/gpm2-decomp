@@ -7,7 +7,7 @@ extern unsigned char DAT_0054e124[];
 extern int network_player;
 extern int network_mode;
 extern unsigned char session_type;
-extern char DAT_0067db2b;
+extern char session_started;
 int FUN_0050bb50();
 
 int FUN_005134f0(int player, int slot)
@@ -21,7 +21,7 @@ int FUN_005134f0(int player, int slot)
         return DAT_0054e124[slot];
         goto ret1;
     }
-    if (DAT_0067db2b != 0 || session_type != 5) {
+    if (session_started != 0 || session_type != 5) {
         if (session_type < 5) {
             if (pp + 0 != slot) {
                 if (cars[player * 3 + pp].state == 0x8d) {

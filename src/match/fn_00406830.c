@@ -8,11 +8,11 @@ extern char text_colour;
 extern char panel_text;
 extern char DAT_006dfb10;
 extern char DAT_006e575c[];
-extern int DAT_006f7350;
+extern int icon_bar_pictures;
 extern int DAT_006f7374;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-int FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
+int draw_shadowed_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
 int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0046f310(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
@@ -50,7 +50,7 @@ void draw_panel_control(int param_1, int param_2)
         if (((panel_controls[param_1].type == 8) ||
             (panel_controls[param_1].type == 0x10)) ||
             (panel_controls[param_1].type == 0x20)) {
-            FUN_004097f0(f.local_14, f.local_10, f.iVar1, 0x14, 0x14, &DAT_006db300);
+            draw_shadowed_picture(f.local_14, f.local_10, f.iVar1, 0x14, 0x14, &DAT_006db300);
             if ((param_2 & 4) != 0) goto function_end;
             refresh_area(panel_controls[param_1].left, panel_controls[param_1].top,
                 panel_controls[param_1].field_38,
@@ -59,7 +59,7 @@ void draw_panel_control(int param_1, int param_2)
         }
         else if ((panel_controls[param_1].type == 2) &&
             (panel_controls[param_1].tiles == -2)) {
-            FUN_004097f0(f.local_14, f.local_10, f.iVar1, 0x20, 0x20, &DAT_006dfb10);
+            draw_shadowed_picture(f.local_14, f.local_10, f.iVar1, 0x20, 0x20, &DAT_006dfb10);
             if ((param_2 & 4) != 0) goto function_end;
             refresh_area(panel_controls[param_1].left, panel_controls[param_1].top,
                 panel_controls[param_1].field_38,
@@ -79,23 +79,23 @@ void draw_panel_control(int param_1, int param_2)
             return;
         }
         if (panel_controls[param_1].field_14 == 0) {
-            FUN_004097f0(f.local_14, f.local_10, f.iVar1, 0x20, 0x20, &DAT_006dfb10);
+            draw_shadowed_picture(f.local_14, f.local_10, f.iVar1, 0x20, 0x20, &DAT_006dfb10);
             f.local_14 = f.local_14 + 1;
             if (0 < f.iVar2) {
                 for (f.local_24 = 0; f.local_24 < f.iVar2; f.local_24 = f.local_24 + 1) {
                     f.local_10 = f.local_10 + 0x20;
-                    FUN_004097f0(f.local_14, f.local_10, f.iVar1, 0x20, 0x20, &DAT_006dfb10);
+                    draw_shadowed_picture(f.local_14, f.local_10, f.iVar1, 0x20, 0x20, &DAT_006dfb10);
                 }
             }
             f.local_14 = f.local_14 + 1;
             f.local_10 = f.local_10 + 0x20;
-            FUN_004097f0(f.local_14, f.local_10, f.iVar1, 0x20, 0x20, &DAT_006dfb10);
+            draw_shadowed_picture(f.local_14, f.local_10, f.iVar1, 0x20, 0x20, &DAT_006dfb10);
         }
         else if (panel_controls[param_1].type == -0x8000) {
-            FUN_004097f0(f.local_14, f.local_10, f.iVar1, 0x14, 0x14, DAT_006f7350);
+            draw_shadowed_picture(f.local_14, f.local_10, f.iVar1, 0x14, 0x14, icon_bar_pictures);
         }
         else {
-            FUN_004097f0(f.local_14, f.local_10, f.iVar1, 0x3c, 0x2c, DAT_006f7374);
+            draw_shadowed_picture(f.local_14, f.local_10, f.iVar1, 0x3c, 0x2c, DAT_006f7374);
         }
         text_colour = 0xb;
         if (panel_controls[param_1].type == 2) {

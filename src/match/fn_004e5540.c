@@ -11,7 +11,7 @@
 extern char DAT_005be7c0;
 extern short DAT_005beb80;
 extern char s_records_dat_0071abd4[];
-unsigned int FUN_00403510(LPCSTR param_1, LPCCH param_2, UINT param_3);
+unsigned int save_file(LPCSTR param_1, LPCCH param_2, UINT param_3);
 unsigned int FUN_004e5610();
 int memmove();
 int qsort();
@@ -36,5 +36,5 @@ void FUN_004e5540(int param_1)
             param_1 = param_1 + 0x3c;
         }
     }
-    FUN_00403510(s_records_dat_0071abd4, &DAT_005be7c0, 0x3c2);
+    save_file(s_records_dat_0071abd4, &DAT_005be7c0, 0x3c2);
 }

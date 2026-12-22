@@ -2,19 +2,19 @@
 // Oracle function at virtual address 0x00507d60.
 
 extern int DAT_0055d5c0;
-extern int DAT_0055d5c4;
+extern int notice_window;
 extern int DAT_0055d5c8;
 extern int DAT_0055d5cc;
 extern int DAT_0055d5d0;
 extern int DAT_0055d69c;
-extern int DAT_0057b2c0;
+extern int link_window;
 extern int network_player;
 extern unsigned char session_type;
 extern int DAT_0071b948;
 extern int DAT_0071b94c;
 extern int DAT_0071b974;
 int FUN_00507650();
-int FUN_00507e90();
+int close_notice();
 int FUN_0050a690();
 int FUN_0050ab10();
 int FUN_0050ab80();
@@ -24,18 +24,18 @@ __declspec(dllimport) int __stdcall CreateDialogParamA(int instance, int name, i
 __declspec(dllimport) int __stdcall GetWindowLongA(int window, int index);
 __declspec(dllimport) int __stdcall SetTimer(int window, int id, int interval, int proc);
 
-int FUN_00507d60(int param_1, int param_2, int param_3)
+int open_notice(int param_1, int param_2, int param_3)
 {
     int owner;
 
-    owner = DAT_0057b2c0;
+    owner = link_window;
     if (DAT_0071b974 != 0) {
         return 0;
     }
-    FUN_00507e90();
+    close_notice();
     strcpy((char *)&DAT_0055d5c0 + 0x14, param_1);
     DAT_0055d5c0 = (int)FUN_00507650;
-    DAT_0055d5c4 = CreateDialogParamA(GetWindowLongA(owner, -6), 0x6d, owner, DAT_0055d5c0, 2);
+    notice_window = CreateDialogParamA(GetWindowLongA(owner, -6), 0x6d, owner, DAT_0055d5c0, 2);
     DAT_0055d5cc = param_2;
     DAT_0055d69c = param_3;
     DAT_0055d5c8 = 0;
@@ -51,5 +51,5 @@ int FUN_00507d60(int param_1, int param_2, int param_3)
     } else {
         DAT_0071b94c = SetTimer(0, 1, 0x3a98, DAT_0071b948);
     }
-    return DAT_0055d5c4;
+    return notice_window;
 }

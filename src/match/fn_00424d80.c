@@ -22,13 +22,13 @@ extern int DAT_006ba6e4;
 extern unsigned char text_buffer;
 extern short player_team;
 extern char text_colour;
-extern char DAT_006e9328;
+extern char staff_kind;
 extern int app_instance;
 extern char DAT_00715f00;
 extern int control_count;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int refresh_area(int a1, int a2, int a3, int a4);
-int FUN_00450160(int param_1, int param_2);
+int shade_control(int param_1, int param_2);
 int FUN_00451620(int param_1, int param_2);
 char *prefixed_money_text(int param_1, int param_2);
 int last_name(int param_1);
@@ -70,7 +70,7 @@ void FUN_00424d80(int param_1, unsigned int param_2, unsigned int param_3)
     DAT_006b742c = DAT_006b742c + 0xf;
     draw_text(fr.local_cc, fr.iVar2 + 10, DAT_006b742c, 0);
     text_colour = 0xb;
-    switch(DAT_006e9328) {
+    switch(staff_kind) {
     case 4:
         fr.local_d8 = &designer_names + (char)designers[page_choice_1].id * 0x14;
         break;
@@ -146,7 +146,7 @@ void FUN_00424d80(int param_1, unsigned int param_2, unsigned int param_3)
         LoadStringA(app_instance, 0x1982, &text_buffer, 0xff);
         fr.slot9 = &text_buffer;
         draw_text(fr.slot9, fr.iVar2 + 10, DAT_006b742c, 0);
-        FUN_00450160(control_count - 1, 0);
+        shade_control(control_count - 1, 0);
         FUN_00451620(control_count - 1, 1);
         control_count = DAT_006ba6e4 - 5;
         refresh_area(0, 0x122, 0x280, 0x1cc);

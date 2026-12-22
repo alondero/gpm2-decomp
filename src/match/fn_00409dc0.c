@@ -26,17 +26,17 @@ extern int FUN_0040a840();
 extern int FUN_0040ac00();
 extern int FUN_0040adf0();
 extern int FUN_0040ae50();
-extern int FUN_0040dea0();
-extern int FUN_0040e1c0();
-extern int FUN_0040e920();
-extern int FUN_00410ea0();
+extern int show_race_news_options_panel();
+extern int show_sound_options_panel();
+extern int show_toolbar_options_page();
+extern int show_credits_panel();
 extern int FUN_004114f0();
 extern int FUN_00411600();
 extern int FUN_00411700();
 extern int FUN_00411a40();
 extern int save_screen();
-extern int FUN_0043cf50();
-extern int FUN_004449f0();
+extern int show_customise_game_panel();
+extern int show_main_picture_page();
 extern int refresh_area();
 extern int show_message();
 extern int FUN_004ab610();
@@ -237,7 +237,7 @@ void advance_game(char param_1)
                 switch (_f.local_4) {
                 case 0:
                     FUN_0040a840();
-                    FUN_0040e1c0(0);
+                    show_sound_options_panel(0);
                     break;
                 case 1:
                     FUN_0040a840();
@@ -249,7 +249,7 @@ void advance_game(char param_1)
                         show_message(main_window, _f.local_14, _f.local_10, 0);
                     }
                     else {
-                        if (teams[0].field_774 != 0 || FUN_004ab610() != 1) {
+                        if (teams[0].scenario != 0 || FUN_004ab610() != 1) {
                             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
                             _f.local_18 = (int)title_buffer;
                             LoadStringA(app_instance, 0x2433, (int)text_buffer, 0xff);
@@ -260,7 +260,7 @@ void advance_game(char param_1)
                             if (DAT_0071505c != 0 || (race_index == 0 && current_year == 0x7cc)) {
                                 save_screen();
                                 DAT_00697439 = 0;
-                                FUN_0043cf50();
+                                show_customise_game_panel();
                             }
                             else {
                                 LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
@@ -274,15 +274,15 @@ void advance_game(char param_1)
                     break;
                 case 2:
                     FUN_0040a840();
-                    FUN_0040e920();
+                    show_toolbar_options_page();
                     break;
                 case 3:
                     FUN_0040a840();
-                    FUN_004449f0();
+                    show_main_picture_page();
                     break;
                 case 4:
                     FUN_0040a840();
-                    FUN_0040dea0();
+                    show_race_news_options_panel();
                     break;
                 default:
                     break;
@@ -323,7 +323,7 @@ void advance_game(char param_1)
                     break;
                 case 1:
                     FUN_0040a840();
-                    FUN_00410ea0();
+                    show_credits_panel();
                     break;
                 default:
                     break;

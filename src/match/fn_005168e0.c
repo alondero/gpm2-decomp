@@ -14,11 +14,11 @@ void add_panel_control();
 void add_panel_hotspot();
 void show_panel();
 void store_window();
-int FUN_005169e0();
-int FUN_00516ab0();
+int draw_pit_job_menu_panel();
+int pit_job_menu_panel_action();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_005168e0(int mode)
+void show_pit_job_menu_panel(int mode)
 {
     struct frame {
         int text;
@@ -27,7 +27,7 @@ void FUN_005168e0(int mode)
 
     f.ii = 0;
     DAT_0054e138 = mode;
-    open_panel((int)&DAT_0071bfc0, 0xa0, 0x70, 0, (int)FUN_005169e0, (int)FUN_00516ab0);
+    open_panel((int)&DAT_0071bfc0, 0xa0, 0x70, 0, (int)draw_pit_job_menu_panel, (int)pit_job_menu_panel_action);
     panel_flags |= 0x20;
     panel_y = mode * 0x16 + 0xca;
     panel_x = 0x9c;

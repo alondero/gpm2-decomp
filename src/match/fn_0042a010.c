@@ -4,17 +4,17 @@
 #include "team.h"
 
 extern short player_team;
-extern char DAT_006e9328;
+extern char staff_kind;
 extern int DAT_00715ca4;
 extern char s_Malcolm_Dugdale_00715f54[];
-int FUN_00424860(void);
+int show_letter_page(void);
 int strcpy();
 
 void FUN_0042a010(void)
 {
     strcpy((char *)(((char *)&teams[player_team]) + 0x3c6), s_Malcolm_Dugdale_00715f54);
     teams[player_team].contracts[0].ability = 0;
-    DAT_006e9328 = 4;
+    staff_kind = 4;
     DAT_00715ca4 = 0;
-    FUN_00424860();
+    show_letter_page();
 }

@@ -12,7 +12,7 @@ extern unsigned char DAT_00716fc0;
 int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
 int FUN_0044a590(int param_1, int param_2);
 
-void FUN_0044a4c0(void)
+void draw_toolbar_menu_panel(void)
 {
     struct frame {
         int unused_global;

@@ -8,7 +8,7 @@
 
 extern int page_choice_1;
 extern unsigned char text_buffer;
-extern char DAT_006e9328;
+extern char staff_kind;
 extern int app_instance;
 extern short current_year;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
@@ -16,7 +16,7 @@ int FUN_0041ec30(int param_1, int param_2);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 int sprintf();
 
-void FUN_0041f210(void)
+void draw_recruitment_panel(void)
 {
     struct frame {
         char *slot4;
@@ -38,7 +38,7 @@ void FUN_0041f210(void)
     f.local_8 = 0x99;
     f.dead_e6 = 0xe6;
     frame_controls(3, 0x12, 1);
-    switch(DAT_006e9328) {
+    switch(staff_kind) {
     case 4:
         LoadStringA(app_instance, 0x193e, &text_buffer, 0xff);
         f.slot0 = &text_buffer;
@@ -72,7 +72,7 @@ void FUN_0041f210(void)
         f.base_index = 0x10;
         f.bound = 0x1f;
     }
-    switch(DAT_006e9328) {
+    switch(staff_kind) {
     case 4:
         for (f.loop_index = f.base_index - 1; (f.loop_index + 0) < f.bound; f.loop_index = f.loop_index + 1) {
             FUN_0041ec30(f.loop_index - f.base_index, 0);

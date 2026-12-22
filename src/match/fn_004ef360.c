@@ -9,15 +9,15 @@ extern int page_choice_1;
 extern int control_pictures;
 extern short player_team;
 extern char text_colour;
-extern int DAT_006e8b04;
+extern int page_subject;
 extern int page_button_pictures;
 extern char s_okadvice_edy_0071b288[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-int FUN_00451710(void);
-int FUN_004ef440(void);
-int FUN_004eff60(void);
-int FUN_004f0f90(void);
-int FUN_004f2070(void);
+int show_engine_contract_page(void);
+int show_spares_contract_page(void);
+int show_tyre_contract_page(void);
+int show_fuel_contract_page(void);
+int show_security_contract_page(void);
 
 void FUN_004ef360(unsigned int param_1)
 {
@@ -27,20 +27,20 @@ void FUN_004ef360(unsigned int param_1)
     page_choice_1 = (int)player_team;
     switch(param_1) {
     case 0:
-        DAT_006e8b04 = (unsigned int)teams[player_team].engine;
-        FUN_00451710();
+        page_subject = (unsigned int)teams[player_team].engine;
+        show_engine_contract_page();
         break;
     case 1:
-        FUN_004eff60();
+        show_tyre_contract_page();
         break;
     case 2:
-        FUN_004ef440();
+        show_spares_contract_page();
         break;
     case 3:
-        FUN_004f0f90();
+        show_fuel_contract_page();
         break;
     case 4:
-        FUN_004f2070();
+        show_security_contract_page();
         break;
     }
 }

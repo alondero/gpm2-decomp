@@ -25,13 +25,13 @@ extern unsigned char DAT_0071b2f4;
 int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
 int show_panel(unsigned char param_1);
-int FUN_0046f4f0(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
-int FUN_004f3110(void);
-int FUN_004f36f0(void);
+int add_panel_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int draw_supplier_offer_panel(void);
+int supplier_offer_panel_action(void);
 int sprintf();
 int strcpy();
 
-void FUN_004f2e30(unsigned int param_1)
+void show_supplier_offer_panel(unsigned int param_1)
 {
     struct {
         int cccc;
@@ -71,7 +71,7 @@ void FUN_004f2e30(unsigned int param_1)
         f.local_3c = *(unsigned int *)(&DAT_006dfa50 + page_choice_2 * 0x24);
         break;
     }
-    open_panel(f.local_38, 0x140, 0x118, 0, FUN_004f3110, FUN_004f36f0);
+    open_panel(f.local_38, 0x140, 0x118, 0, draw_supplier_offer_panel, supplier_offer_panel_action);
     panel_x = 200;
     panel_y = 0x34;
     LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
@@ -82,8 +82,8 @@ void FUN_004f2e30(unsigned int param_1)
     add_panel_control(0, f.cccc, 0, 0, 2, 99, 2, 0, 0x5000);
     add_panel_control(0, &DAT_0071b2e8, 0x119, 0x78, 2, 99, 0, 0, 8);
     add_panel_control(0, &DAT_0071b2ec, 0x105, 0x78, 2, 99, 0, 0, 0x10);
-    FUN_0046f4f0(0xd7, 0x78, 0x104, 0x8c, 0, 3, &DAT_0071b2f0, 0);
+    add_panel_text_field(0xd7, 0x78, 0x104, 0x8c, 0, 3, &DAT_0071b2f0, 0);
     sprintf(f.local_38, &DAT_0071b2f4, f.local_3c);
-    FUN_0046f4f0(0xd7, 0xa0, 0x104, 0xb4, 0, 6, f.local_38, 0);
+    add_panel_text_field(0xd7, 0xa0, 0x104, 0xb4, 0, 6, f.local_38, 0);
     show_panel(0);
 }

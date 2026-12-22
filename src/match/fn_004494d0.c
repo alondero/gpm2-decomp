@@ -19,7 +19,7 @@ int draw_panel_title(int param_1);
 int FUN_004497d0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned char param_5, int param_6);
 int frame_controls(int param_1, int param_2, unsigned int param_3);
 
-void FUN_004494d0(void)
+void draw_customise_drivers_panel(void)
 {
     struct {
         int ccccc;

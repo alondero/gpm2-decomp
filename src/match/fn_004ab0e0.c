@@ -5,21 +5,18 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "result.h"
 #include "car.h"
 #include "team.h"
 
 extern int network_mode;
 extern short DAT_0061b262;
-extern char DAT_0067db2a;
-extern short DAT_006b1ca2;
-extern short DAT_006b1cac;
+extern char race_page_open;
 extern char text_buffer;
 extern char title_buffer;
 extern int main_window;
 extern int app_instance;
 extern short _DAT_0064604c;
-extern short _DAT_006b1ca8;
-extern short _DAT_006b1caa;
 unsigned char * driver_name(int param_1);
 int enable_control(int param_1, int param_2);
 int FUN_004ab2b0(void);
@@ -48,9 +45,9 @@ void FUN_004ab0e0(void)
     if (_DAT_0064604c != 0) {
         LoadStringA(app_instance, 0x3b10, &text_buffer, 0xff);
         local.format = (char *)&text_buffer;
-        sprintf(local.text, local.format, driver_name((int)DAT_006b1ca2),
-            (int)_DAT_006b1ca8, (int)_DAT_006b1caa, (int)DAT_006b1cac);
-        DAT_0067db2a = 0;
+        sprintf(local.text, local.format, driver_name((int)qualifying_times[0].driver),
+            (int)qualifying_times[0].minutes, (int)qualifying_times[0].seconds, (int)qualifying_times[0].fraction);
+        race_page_open = 0;
         if (!((network_mode == 0) || ((network_mode != 99) && (network_mode != 1)))) {
         }
         else {

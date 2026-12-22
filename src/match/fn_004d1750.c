@@ -5,7 +5,7 @@
 
 extern short race_index;
 extern char DAT_0069f16c[];
-extern char DAT_00715f80[];
+extern char part_count[];
 extern int fitted_part();
 extern int newest_part();
 extern int memset();
@@ -61,7 +61,7 @@ void FUN_004d1750(void)
                     if (*(int *)(_f.local_4c + _f.local_50 * 4) != 0) {
                         _f.local_54 = newest_part(_f.local_7c, _f.local_50);
                         if (*(unsigned char *)(DAT_0069f16c + (_f.local_50 << 4) + ((&_f.local_7c)[0] + 0) * 0xe78 + _f.local_54) == _f.local_54) {
-                            teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1] = *(unsigned char *)(DAT_00715f80 + _f.local_50) - 1;
+                            teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1] = *(unsigned char *)(part_count + _f.local_50) - 1;
                             fitted_part(_f.local_7c, 0, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);
                             fitted_part(_f.local_7c, 1, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);
                             fitted_part(_f.local_7c, 2, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);

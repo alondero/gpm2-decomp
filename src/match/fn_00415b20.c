@@ -8,20 +8,20 @@ extern int network_player;
 extern int network_mode;
 extern int page_choice_2;
 extern char DAT_0069ec20;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern unsigned char DAT_006b7588;
 extern short player_team;
 extern int panel_control;
 int close_panel(int param_1);
 int refresh_panel();
-int FUN_004159b0(void);
+int draw_driver_new_role_panel(void);
 int FUN_0042b430(void);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int show_page_busy(int a1);
 int show_page(int a1);
 int FUN_005022a0(int param_1, int param_2, int param_3);
 
-void FUN_00415b20(void)
+void driver_new_role_panel_action(void)
 {
     struct {
         int first;
@@ -39,7 +39,7 @@ void FUN_00415b20(void)
             }
         }
         else {
-            DAT_006b3d28 = 1;
+            unsaved_changes = 1;
             close_panel(4);
             first = *(unsigned int *)(&DAT_0069ec20 + (int)player_team * 0xe78 + (page_choice_2 + 0x40000000 - 0x40000000) * 4);
             *(unsigned int *)(&DAT_0069ec20 + (int)player_team * 0xe78 + (page_choice_2 + 0x40000000 - 0x40000000) * 4) =
@@ -85,7 +85,7 @@ void FUN_00415b20(void)
     default:
         if ((panel_control != 3) || (find_driver((int)player_team, 2) != 0)) {
             DAT_006b7588 = panel_control - 1;
-            FUN_004159b0();
+            draw_driver_new_role_panel();
             refresh_panel();
         }
         break;

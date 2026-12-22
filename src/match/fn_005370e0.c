@@ -29,7 +29,7 @@ extern int DAT_0071c8d8;
 extern int DAT_0071c8e4;
 extern int centre_window();
 extern int FUN_00536ce0();
-extern int FUN_00537790();
+extern int wait_for_messages();
 extern int FUN_00537890();
 extern int FUN_005378f0();
 extern int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
@@ -95,7 +95,7 @@ int __stdcall FUN_005370e0(int param_1, int param_2, int param_3, int param_4)
             FUN_00537890(param_1);
             DAT_005498b4 = 1;
             DdeClientTransaction((int)DAT_0054cb90, lstrlenA((int)DAT_0054cb90) + 1, DAT_0071c8e4, DAT_0054ce7c, 1, 0x4090, -1, 0);
-            DAT_00542554 = FUN_00537790(0x4e20);
+            DAT_00542554 = wait_for_messages(0x4e20);
             SetCursor(*(int *)DAT_0054cf80);
             SetClassLongA(param_1, -0xc, *(unsigned short *)DAT_0054cf80);
             if (DAT_00542554 != 0) {

@@ -26,7 +26,7 @@ extern unsigned char DAT_00718b50;
 extern unsigned char DAT_00718b54;
 extern unsigned char DAT_00718b58;
 extern char s__d____00718b40[];
-int FUN_004433b0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
+int redraw_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
@@ -79,24 +79,24 @@ void FUN_004a5ce0(int param_1, int param_2)
         LoadStringA(app_instance, _f.local_2c + 600, &text_buffer, 0xff);
         _f.ptr_38 = &text_buffer;
         strcpy(_f.local_28, _f.ptr_38);
-        FUN_004433b0(_f.local_28, _f.local_30 + 0x9b, _f.local_38, 0x28, 0);
+        redraw_text(_f.local_28, _f.local_30 + 0x9b, _f.local_38, 0x28, 0);
     }
     else if (param_1 < 5) {
         sprintf(_f.local_28, &DAT_00718b38,
             (int)*(short *)(&DAT_006515b0 + param_1 * 2 + page_choice_1 * 0x62));
-        _f.uVar1 = FUN_004433b0(_f.local_28, _f.local_30 + 0x9b, _f.local_38, 0x28, 0);
+        _f.uVar1 = redraw_text(_f.local_28, _f.local_30 + 0x9b, _f.local_38, 0x28, 0);
         text_colour = 100;
         LoadStringA(app_instance, 0x1c1b, &text_buffer, 0xff);
         _f.ptr_3c = &text_buffer;
-        _f.uVar1 = FUN_004433b0(_f.ptr_3c, _f.uVar1, _f.local_38, 0x28, 0);
+        _f.uVar1 = redraw_text(_f.ptr_3c, _f.uVar1, _f.local_38, 0x28, 0);
         text_colour = 0xb;
         sprintf(_f.local_28, &DAT_00718b3c,
             (int)*(short *)(&DAT_006515bc + param_1 * 2 + page_choice_1 * 0x62));
-        FUN_004433b0(_f.local_28, _f.uVar1, _f.local_38, 0x28, 0);
+        redraw_text(_f.local_28, _f.uVar1, _f.local_38, 0x28, 0);
     }
     else if (param_1 == 5) {
         sprintf(_f.local_28, s__d____00718b40, (int)*(short *)(&DAT_006515b0 + param_1 * 2 + page_choice_1 * 0x62));
-        FUN_004433b0(_f.local_28, _f.local_30 + 0x9b, _f.local_38, 0x28, 0);
+        redraw_text(_f.local_28, _f.local_30 + 0x9b, _f.local_38, 0x28, 0);
     }
     if (param_1 < 4) {
         FUN_004a6300(&DAT_00718b48,
@@ -119,7 +119,7 @@ void FUN_004a5ce0(int param_1, int param_2)
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1c1c, &text_buffer, 0xff);
     _f.ptr_40 = &text_buffer;
-    _f.uVar1 = FUN_004433b0(_f.ptr_40, 0x1e, 0x133, 0x82, 0);
+    _f.uVar1 = redraw_text(_f.ptr_40, 0x1e, 0x133, 0x82, 0);
     text_colour = 0xb;
     FUN_004a6300(&DAT_00718b58, FUN_004a7600(page_choice_1), _f.uVar1, 0x133, 0x3c, 0);
     if (param_2 != 0) {

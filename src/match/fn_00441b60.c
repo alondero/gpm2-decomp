@@ -10,10 +10,10 @@ extern int page_choice_3;
 extern char DAT_0069df01[];
 extern int panel_control;
 extern int close_panel();
-extern int FUN_00440210();
+extern int show_customise_engine_panel();
 extern int FUN_00441aa0();
 
-void FUN_00441b60(void)
+void quality_ratings_panel_action(void)
 {
     int local_4;
 
@@ -38,7 +38,7 @@ void FUN_00441b60(void)
         }
     case 1:
         close_panel(4);
-        FUN_00440210(page_choice_2);
+        show_customise_engine_panel(page_choice_2);
         return;
     default:
         local_4 = *(int *)DAT_00697430;

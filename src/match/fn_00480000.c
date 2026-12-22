@@ -9,7 +9,7 @@ int FUN_00480090(void);
 int FUN_004a8720(void);
 int FUN_00518b90(void);
 
-void FUN_00480000(int param_1)
+void start_session(int param_1)
 {
     int pp;
     int mm;

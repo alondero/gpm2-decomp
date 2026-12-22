@@ -24,12 +24,12 @@ extern char DAT_006b9560[];
 extern char DAT_006db300[];
 extern char text_colour;
 extern char DAT_006dfb10[];
-extern int DAT_006f7350;
+extern int icon_bar_pictures;
 extern int DAT_006f7378;
 extern int draw_text();
 extern int draw_line();
 extern int draw_picture();
-extern int FUN_004097f0();
+extern int draw_shadowed_picture();
 extern int FUN_00409980();
 extern int FUN_0044ac50();
 extern int refresh_area();
@@ -79,7 +79,7 @@ void draw_control(int param_1, int param_2)
                 _f.local_10 = *(int *)(DAT_00692f94 + (param_1 << 6));
             }
             if (*(int *)(DAT_00692f70 + (param_1 << 6)) == 8 || *(int *)(DAT_00692f70 + (param_1 << 6)) == 0x10 || *(int *)(DAT_00692f70 + (param_1 << 6)) == 0x20) {
-                FUN_004097f0(_f.local_10, _f.local_14, _f.local_20, 0x14, 0x14, (int)DAT_006db300);
+                draw_shadowed_picture(_f.local_10, _f.local_14, _f.local_20, 0x14, 0x14, (int)DAT_006db300);
                 if ((param_2 & 4) != 0) {
                     return;
                 }
@@ -88,7 +88,7 @@ void draw_control(int param_1, int param_2)
             }
             else {
                 if (*(int *)(DAT_00692f70 + (param_1 << 6)) == 0x11) {
-                    FUN_004097f0(_f.local_10, _f.local_14, _f.local_20, 0x1e, 0x1c, (int)DAT_00651b80);
+                    draw_shadowed_picture(_f.local_10, _f.local_14, _f.local_20, 0x1e, 0x1c, (int)DAT_00651b80);
                     if ((param_2 & 4) != 0) {
                         return;
                     }
@@ -97,7 +97,7 @@ void draw_control(int param_1, int param_2)
                 }
                 else {
                     if (*(int *)(DAT_00692f70 + (param_1 << 6)) == -0x8000) {
-                        FUN_004097f0(_f.local_10, _f.local_14, _f.local_20, *(int *)(DAT_00692f7c + (param_1 << 6)) - *(int *)(DAT_00692f74 + (param_1 << 6)), 0x14, DAT_006f7350);
+                        draw_shadowed_picture(_f.local_10, _f.local_14, _f.local_20, *(int *)(DAT_00692f7c + (param_1 << 6)) - *(int *)(DAT_00692f74 + (param_1 << 6)), 0x14, icon_bar_pictures);
                         if ((param_2 & 4) != 0) {
                             return;
                         }
@@ -109,7 +109,7 @@ void draw_control(int param_1, int param_2)
                             if ((*(int *)(DAT_00692fac + (param_1 << 6)) & 1) != 0) {
                                 return;
                             }
-                            FUN_004097f0(_f.local_10, _f.local_14, _f.local_20, 0x20, 0x20, (int)DAT_006dfb10);
+                            draw_shadowed_picture(_f.local_10, _f.local_14, _f.local_20, 0x20, 0x20, (int)DAT_006dfb10);
                             if ((param_2 & 4) != 0) {
                                 return;
                             }
@@ -143,17 +143,17 @@ void draw_control(int param_1, int param_2)
                 }
             }
             if (*(int *)(DAT_00692f84 + (param_1 << 6)) == 0) {
-                FUN_004097f0(_f.local_10, _f.local_14, _f.local_20, 0x20, 0x20, (int)DAT_006dfb10);
+                draw_shadowed_picture(_f.local_10, _f.local_14, _f.local_20, 0x20, 0x20, (int)DAT_006dfb10);
                 _f.local_10++;
                 if (_f.local_1c > 0) {
                     for (_f.local_30 = 0; _f.local_1c > _f.local_30; _f.local_30++) {
                         _f.local_14 += 0x20;
-                        FUN_004097f0(_f.local_10, _f.local_14, _f.local_20, 0x20, 0x20, (int)DAT_006dfb10);
+                        draw_shadowed_picture(_f.local_10, _f.local_14, _f.local_20, 0x20, 0x20, (int)DAT_006dfb10);
                     }
                 }
                 _f.local_10++;
                 _f.local_14 += 0x20;
-                FUN_004097f0(_f.local_10, _f.local_14, _f.local_20, 0x20, 0x20, (int)DAT_006dfb10);
+                draw_shadowed_picture(_f.local_10, _f.local_14, _f.local_20, 0x20, 0x20, (int)DAT_006dfb10);
             }
             else {
                 if (*(int *)(DAT_00692f9c + (param_1 << 6)) == 0x81) {
@@ -166,10 +166,10 @@ void draw_control(int param_1, int param_2)
                 }
                 else {
                     if (_f.local_10 >= 0) {
-                        FUN_004097f0(_f.local_10, _f.local_14, _f.local_20, 0x3c, 0x2c, DAT_00692f6c);
+                        draw_shadowed_picture(_f.local_10, _f.local_14, _f.local_20, 0x3c, 0x2c, DAT_00692f6c);
                     }
                     else {
-                        FUN_004097f0(-_f.local_10 - 1, _f.local_14, _f.local_20, 0x3c, 0x2c, DAT_006f7378);
+                        draw_shadowed_picture(-_f.local_10 - 1, _f.local_14, _f.local_20, 0x3c, 0x2c, DAT_006f7378);
                     }
                 }
                 if ((*(int *)(DAT_00692fac + (param_1 << 6)) & 2) != 0) {

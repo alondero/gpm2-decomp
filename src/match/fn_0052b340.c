@@ -5,33 +5,33 @@
 
 extern int network_player;
 extern int network_mode;
-extern int DAT_00589fa4;
+extern int race_list_owner;
 extern short focus_car;
-extern short DAT_0067d9d6;
+extern short two_cars_view_on;
 extern short player_team;
 extern int active_control;
 void send_packet();
 void FUN_00519760();
 void FUN_0052b420();
-void FUN_0052b560();
-void FUN_0052bcb0();
+void show_select_car_panel();
+void open_two_cars_page();
 
-void FUN_0052b340(void)
+void lap_times_page_action(void)
 {
     switch (active_control) {
     case 1:
-        if (network_mode != 0 && network_player + 0 == DAT_00589fa4) {
+        if (network_mode != 0 && network_player + 0 == race_list_owner) {
             send_packet(0x64, 0, 0xfe, 0, &player_team, 1);
         }
         focus_car = page_controls[1].value;
-        if (DAT_0067d9d6 != 0) {
-            FUN_0052bcb0();
+        if (two_cars_view_on != 0) {
+            open_two_cars_page();
         } else {
             FUN_00519760();
         }
         break;
     case 2:
-        FUN_0052b560();
+        show_select_car_panel();
         break;
     case 3:
         FUN_0052b420(1);

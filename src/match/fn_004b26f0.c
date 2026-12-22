@@ -11,7 +11,7 @@ extern unsigned char DAT_00629da0;
 int FUN_004b2b00(void);
 int _unlink();
 
-unsigned int FUN_004b26f0(LPCSTR param_1, LPCSTR param_2)
+unsigned int compress_file(LPCSTR param_1, LPCSTR param_2)
 {
     struct frame {
         HFILE input;

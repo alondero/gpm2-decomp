@@ -11,6 +11,8 @@
 #undef rand
 #undef strcpy
 #undef strrchr
+#include "control.h"
+#include "result.h"
 #include "car.h"
 #include "chassis.h"
 #include "driver.h"
@@ -18,9 +20,6 @@
 
 extern int DAT_0058a5f8;
 extern int DAT_0058a5fc;
-extern char DAT_00638818;
-extern char DAT_0063881a;
-extern char DAT_0063881c;
 extern unsigned short race_flags;
 extern unsigned char page_text;
 extern char DAT_00692fac;
@@ -36,7 +35,7 @@ int stop_race_clock(void);
 unsigned int FUN_004c3230(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
 int FUN_004ce400(int first, int second, int index);
 int store_window(int param_1, unsigned int param_2);
-int FUN_004fb610();
+int show_test_report_page();
 int set_cursor(int param_1);
 int atoi();
 int rand();
@@ -85,9 +84,9 @@ void FUN_004fc400(int param_1)
     if (f.cache != (char *)0x0) {
         *f.cache = 0;
     }
-    f.rec[9] = *(short *)(&DAT_00638818 + DAT_0058a5f8 * 0xe);
-    f.rec[10] = *(short *)(&DAT_0063881a + DAT_0058a5f8 * 0xe);
-    f.rec[0xb] = *(short *)(&DAT_0063881c + DAT_0058a5f8 * 0xe);
+    f.rec[9] = last_lap_times[DAT_0058a5f8].minutes;
+    f.rec[10] = last_lap_times[DAT_0058a5f8].seconds;
+    f.rec[0xb] = last_lap_times[DAT_0058a5f8].fraction;
     f.rec[0x15] = (short)param_1;
     if (*(int *)(&DAT_006b4804 + DAT_0058a5fc * 0x90 + (int)player_team * 0x1b0) != 0) {
         *f.out = 0x2723;
@@ -100,7 +99,7 @@ void FUN_004fc400(int param_1)
         FUN_0046ed50((int)player_team, drivers[f.car].seat);
         switch(f.local_18) {
         case 1:
-            if ((teams[(int)player_team].field_0dd > 10) &&
+            if ((teams[(int)player_team].test_laps > 10) &&
                 ((rand() * 3) / 0x7fff == 0)) {
                 *f.out = 0x3b40;
             }
@@ -111,7 +110,7 @@ void FUN_004fc400(int param_1)
             break;
         case 2:
             if (((rand() * 10) / 0x7fff == 0) &&
-                (0x1e < teams[(int)player_team].field_0dd)) {
+                (0x1e < teams[(int)player_team].test_laps)) {
                 if ((char)drivers[f.car].quickness < 4) {
                     drivers[f.car].quickness++;
                 }
@@ -145,7 +144,7 @@ void FUN_004fc400(int param_1)
             f.out = f.out + 2;
             break;
         case 5:
-            if ((teams[(int)player_team].field_0dd < 10) ||
+            if ((teams[(int)player_team].test_laps < 10) ||
                 ((rand() * 2) / 0x7fff == 0)) {
                 *f.out = 0x3b4c;
             }
@@ -191,8 +190,8 @@ void FUN_004fc400(int param_1)
         f.out = f.out + 2;
     }
     if (chassis[(int)player_team][DAT_0058a5fc].season_built ==
-        teams[(int)player_team].field_af8) {
-        if (teams[(int)player_team].field_afa < 300) {
+        teams[(int)player_team].newest_chassis) {
+        if (teams[(int)player_team].chassis_test_laps < 300) {
             *f.out = 0x2727;
         }
         else {
@@ -201,7 +200,7 @@ void FUN_004fc400(int param_1)
         f.out = f.out + 2;
     }
     else {
-        if (teams[(int)player_team].field_afc < 100) {
+        if (teams[(int)player_team].engine_test_laps < 100) {
             *f.out = 0x272a;
         }
         else {
@@ -211,6 +210,6 @@ void FUN_004fc400(int param_1)
     }
     ((char *)f.rec)[0xc] = (char)((int)f.out - (int)((char *)f.rec + 0x1a) >> 2);
     ++teams[(int)player_team].test_count;
-    FUN_004fb610();
+    show_test_report_page();
     set_cursor(0x7f00);
 }

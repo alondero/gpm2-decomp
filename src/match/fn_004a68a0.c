@@ -25,7 +25,7 @@ extern int page_choice_1;
 extern char DAT_0069eccc[];
 extern char DAT_006b2e34[];
 extern char DAT_006b2e40[];
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern int mouse_x;
 extern char text_buffer[];
 extern short player_team;
@@ -41,22 +41,22 @@ extern int FUN_0044d8a0();
 extern int show_page();
 extern int disable_control();
 extern int FUN_00451620();
-extern int FUN_00480000();
+extern int start_session();
 extern int FUN_004a3cf0();
-extern int FUN_004a3d20();
+extern int free_race_cars();
 extern int FUN_004a5ce0();
 extern int FUN_004a7350();
 extern int FUN_004a7600();
 extern int FUN_004a8310();
 extern int FUN_005022a0();
 extern int send_packet();
-extern int FUN_00507f90();
+extern int wait_for_network();
 extern int FUN_00530970();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int memcpy();
 extern int rand();
 
-void FUN_004a68a0(void)
+void transport_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -138,7 +138,7 @@ void FUN_004a68a0(void)
     case 0x17:
         load_team_logo();
         FUN_004a3cf0();
-        FUN_004a3d20();
+        free_race_cars();
         session_type = 0;
         show_main_page();
         return;
@@ -171,7 +171,7 @@ void FUN_004a68a0(void)
                 return;
             }
         }
-        DAT_006b3d28 = 1;
+        unsaved_changes = 1;
         if ((unsigned int)teams[(&page_choice_1)[0]].cash < FUN_004a7600(page_choice_1)) {
             LoadStringA(app_instance, 0x1c5a, (int)title_buffer, 0xff);
             _f.local_3c = (int)title_buffer;
@@ -208,7 +208,7 @@ void FUN_004a68a0(void)
             _f.local_1c = page_choice_1;
             memcpy((int)_f.local_1a, (int)(DAT_006514e0 + page_choice_1 * 0xe), 0xe);
             send_packet(0x8b, 0, 0xfc, 0, (int)&_f.local_1c, 0x10);
-            FUN_00507f90(0x5dc);
+            wait_for_network(0x5dc);
         }
         if (*(short *)(DAT_006515b6 + page_choice_1 * 0x62) == 3 && rand() * 7 / 0x7fff == 0) {
             _f.local_8 = find_driver(page_choice_1, 2);
@@ -219,7 +219,7 @@ void FUN_004a68a0(void)
                 if (network_mode != 0 && network_player != 0) {
                 }
                 FUN_005022a0(_f.local_8, 9, 1);
-                FUN_00507f90(0x5dc);
+                wait_for_network(0x5dc);
             }
         }
         if (network_mode != 0) {
@@ -233,7 +233,7 @@ void FUN_004a68a0(void)
             page_choice_1++;
             if (page_choice_1 == 0xd) {
                 FUN_004a8310();
-                FUN_00480000(4);
+                start_session(4);
                 return;
             }
         } while (teams[page_choice_1].control != 1);

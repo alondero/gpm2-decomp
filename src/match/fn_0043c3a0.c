@@ -4,8 +4,6 @@
 #include "team.h"
 
 extern unsigned char mail_count;
-extern unsigned char DAT_0069f9ad;
-extern unsigned char DAT_006a7be5;
 extern unsigned char DAT_006adb2b;
 extern unsigned char DAT_006b2e40;
 extern unsigned char game_difficulty;
@@ -43,11 +41,11 @@ void FUN_0043c3a0(void)
     f.values[7] = 2;
     f.values[8] = 1;
     f.values[9] = 1;
-    if (teams[f.row].field_774 == 1) {
+    if (teams[f.row].scenario == 1) {
         teams[0].control = 0;
         teams[3].control = 1;
     }
-    else if (teams[f.row].field_774 == 3) {
+    else if (teams[f.row].scenario == 3) {
         teams[0].control = 0;
         teams[8].control = 1;
         f.result = find_driver(8, 0);
@@ -65,25 +63,25 @@ void FUN_0043c3a0(void)
             }
         }
     }
-    else if (teams[f.row].field_774 == 4) {
+    else if (teams[f.row].scenario == 4) {
         teams[0].control = 0;
         teams[5].control = 1;
         teams[5].engine = 0;
-        teams[5].engine_races_left = DAT_0069f9ad;
+        teams[5].engine_races_left = teams[1].engine;
         teams[5].field_006 = 0x10;
         teams[5].engine_seasons = 3;
     }
-    else if (teams[f.row].field_774 == 5) {
+    else if (teams[f.row].scenario == 5) {
         teams[0].control = 0;
         teams[10].control = 1;
         teams[10].engine = 0;
-        teams[10].engine_races_left = DAT_006a7be5;
+        teams[10].engine_races_left = teams[10].engine;
         teams[10].field_006 = 0x10;
         teams[10].engine_seasons = 3;
     }
     FUN_00444910();
     FUN_00430f10();
-    if (teams[f.row].field_774 != 0) {
+    if (teams[f.row].scenario != 0) {
         teams[f.row].difficulty = game_difficulty;
     }
     for (; f.row < 0xd; f.row = f.row + 1) {
@@ -108,22 +106,22 @@ void FUN_0043c3a0(void)
         teams[f.row].loan_rate = 10;
         if (teams[f.row].control == 1) {
             teams[f.row].security_adviser = 5;
-            teams[f.row].field_015 = 10;
+            teams[f.row].parts_renewal = 10;
             teams[f.row].parts_supplier = 4;
         }
     }
-    if (teams[0].field_774 == 1) {
+    if (teams[0].scenario == 1) {
         teams[0].cash = 20000000;
     }
-    else if (teams[0].field_774 == 5) {
+    else if (teams[0].scenario == 5) {
         teams[0].cash = 50000000;
     }
-    else if (teams[0].field_774 == 2) {
+    else if (teams[0].scenario == 2) {
         for (f.row = 0; f.row < 9; f.row = f.row + 1) {
             teams[0].line_progress[f.row] = 10;
         }
     }
-    if (teams[0].field_774 == 1) {
+    if (teams[0].scenario == 1) {
         f.countdown = -1;
         do {
             f.countdown = f.countdown + 1;

@@ -31,7 +31,7 @@ unsigned char * prefixed_money_text(unsigned int param_1, unsigned int param_2);
 unsigned int FUN_004e4810(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int sprintf();
 
-void FUN_0047f9b0(void)
+void draw_sponsor_contracts_page(void)
 {
     struct {
         int tail;

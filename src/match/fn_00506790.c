@@ -10,7 +10,7 @@ struct player_record {
 };
 #pragma pack(pop)
 
-extern struct player_record DAT_00589f00[];
+extern struct player_record link_players[];
 
 int FUN_00506790(struct player_record *param_1)
 {
@@ -22,6 +22,6 @@ int FUN_00506790(struct player_record *param_1)
     }
     network_player = network_players;
     network_player = *(short *)((char *)param_1 + 2);
-    DAT_00589f00[network_player] = *param_1;
+    link_players[network_player] = *param_1;
     return network_player;
 }

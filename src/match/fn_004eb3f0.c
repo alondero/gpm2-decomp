@@ -8,9 +8,9 @@
 #include "result.h"
 #include "team.h"
 
-extern unsigned char DAT_005b0ae0;
+extern unsigned char roll_row;
 extern unsigned char DAT_005b0af0;
-extern int DAT_005b0b04;
+extern int roll_y;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern int graphics_buffer;
@@ -20,7 +20,7 @@ extern int active_control;
 unsigned char * driver_name(int param_1);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
-int FUN_00411bf0(unsigned char *param_1);
+int upper_case(unsigned char *param_1);
 int restore_screen(void);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_control(int param_1, unsigned int param_2);
@@ -43,11 +43,11 @@ void FUN_004eb3f0(void)
         int local_8;
     } s;
 
-    s.local_40 = DAT_005b0b04;
-    s.local_50 = (unsigned int)DAT_005b0ae0;
+    s.local_40 = roll_y;
+    s.local_50 = (unsigned int)roll_row;
     restore_screen();
     strcpy(s.local_3c, &DAT_005b0af0);
-    FUN_00411bf0(s.local_3c);
+    upper_case(s.local_3c);
     for (; s.local_40 < 0x168 && s.local_50 < 0x1a;) {
         s.local_8 = (int)race_results[s.local_50].driver;
         s.iVar1 = (int)race_results[s.local_50].team;
@@ -67,14 +67,14 @@ void FUN_004eb3f0(void)
         s.local_40 = s.local_40 + 0x23;
         s.local_50 = s.local_50 + 1;
     }
-    DAT_005b0b04 = DAT_005b0b04 - 4;
-    if (DAT_005b0b04 < 0x28) {
-        DAT_005b0b04 = DAT_005b0b04 + 0x23;
-        DAT_005b0ae0++;
+    roll_y = roll_y - 4;
+    if (roll_y < 0x28) {
+        roll_y = roll_y + 0x23;
+        roll_row++;
 
-        if (DAT_005b0ae0 == 0x1a) {
-            DAT_005b0b04 = 0x168;
-            DAT_005b0ae0 = 0;
+        if (roll_row == 0x1a) {
+            roll_y = 0x168;
+            roll_row = 0;
         }
     }
     restore_area(0x32, 0x1e, 0x244, 0x28);

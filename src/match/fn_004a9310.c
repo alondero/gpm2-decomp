@@ -5,7 +5,7 @@ extern int network_player;
 extern int network_mode;
 extern char weather_now;
 extern char target_weather;
-extern short DAT_0066d40a;
+extern short race_view_on;
 extern unsigned short race_flags;
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 unsigned int car_is_running(int param_1);
@@ -22,7 +22,7 @@ void FUN_004a9310(void)
 
     f.ptr = f.values;
     if ((((network_mode != 0) && (network_player == 0)) && ((network_mode == 99 || (network_mode == 1)))
-        ) && (DAT_0066d40a == 0)) {
+        ) && (race_view_on == 0)) {
         f.count = 0;
         for (f.local_34 = 0; f.local_34 < 0x27; f.local_34 = f.local_34 + 1) {
             if (car_is_running(f.local_34) != 0) {

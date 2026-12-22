@@ -20,7 +20,7 @@ extern unsigned int current_window;
 extern unsigned int _DAT_006e8b00;
 int FUN_00407980(void);
 int FUN_00408280(unsigned int param_1);
-int FUN_00411bf0(unsigned char *param_1);
+int upper_case(unsigned char *param_1);
 int FUN_00451550(void);
 int activate_window(int param_1);
 int strcpy();
@@ -39,7 +39,7 @@ void open_panel(char *param_1, unsigned int param_2, unsigned int param_3, int p
     panel_draw = param_5;
     panel_handler = param_6;
     strcpy(&panel_title, param_1);
-    FUN_00411bf0(&panel_title);
+    upper_case(&panel_title);
     panel_width = param_2 & 0xffe0;
     panel_height = param_3 & 0xffe0;
     if ((param_4 & 2) != 0) {

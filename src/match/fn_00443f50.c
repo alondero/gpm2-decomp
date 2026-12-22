@@ -24,13 +24,13 @@ int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3,
 int add_panel_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int show_panel(unsigned char param_1);
 int load_backdrop(char *param_1, unsigned int param_2);
-int FUN_004442c0(void);
-int FUN_00444620(void);
-int FUN_00449fb0(unsigned char param_1);
-int FUN_0046f4f0(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int draw_customise_teams_panel(void);
+int customise_teams_panel_action(void);
+int add_customise_buttons(unsigned char param_1);
+int add_panel_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
 char * trim_name(char *param_1, char *param_2);
 
-void FUN_00443f50(void)
+void show_customise_teams_panel(void)
 {
     struct {
         char *else_text;
@@ -52,10 +52,10 @@ void FUN_00443f50(void)
     load_backdrop(s_custom_pcx_00717238, 0x14);
     LoadStringA(app_instance, 0x1234, &text_buffer, 0xff);
     local.menu_text = &text_buffer;
-    open_panel(local.menu_text, 0x260, 0x165, 0, FUN_004442c0, FUN_00444620);
+    open_panel(local.menu_text, 0x260, 0x165, 0, draw_customise_teams_panel, customise_teams_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
-    FUN_00449fb0(1);
+    add_customise_buttons(1);
     add_panel_area(6, 0x205, 0x5b, 0x224, local.base + 0x57);
     add_panel_area(7, 0x237, 0x5b, 0x256, local.base + 0x57);
     add_panel_area(8, 0x1d6, 0x5b, 0x1fe, local.base + 0x57);
@@ -63,10 +63,10 @@ void FUN_00443f50(void)
     for (local.index = 0; local.index < 0xd; local.index = local.index + 1) {
         local.row = local.index * 0x12 + 0x37;
         trim_name(&team_names + (unsigned int)teams[local.index].name * 0x14, local.text);
-        FUN_0046f4f0(0x14, local.row, 0xd2, local.row + 0x10, 0, 9, local.text, 8);
+        add_panel_text_field(0x14, local.row, 0xd2, local.row + 0x10, 0, 9, local.text, 8);
         trim_name((&manager_names)[teams[local.index].manager], local.text
             );
-        FUN_0046f4f0(0xe0, local.row, 0x168, local.row + 0x10, 0, 0x11, local.text, 8);
+        add_panel_text_field(0xe0, local.row, 0x168, local.row + 0x10, 0, 0x11, local.text, 8);
     }
     local.lower = 0x1ce;
     if (DAT_00697439 != 0) {

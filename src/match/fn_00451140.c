@@ -3,7 +3,7 @@
 
 #include "control.h"
 
-extern int DAT_006f7350;
+extern int icon_bar_pictures;
 extern int control_count;
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 
@@ -21,7 +21,7 @@ scan:
         if (page_controls[local_8].value < 100) break;
         draw_picture(page_controls[local_8].pressed_picture,
             page_controls[local_8].left,
-            page_controls[local_8].top, 0x14, 0x14, DAT_006f7350);
+            page_controls[local_8].top, 0x14, 0x14, icon_bar_pictures);
         local_8 = local_8 + 1;
     }
 }

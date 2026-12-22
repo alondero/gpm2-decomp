@@ -9,7 +9,7 @@
 #include "team.h"
 
 extern int page_choice_1;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern char text_buffer;
 extern short player_team;
 extern char title_buffer;
@@ -24,12 +24,12 @@ void close_panel(int param_1);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int show_page(unsigned int param_1);
 int disable_control(int param_1);
-int FUN_00460c70(void);
+int show_build_facility_panel(void);
 void book_payment(unsigned int param_1, int param_2, int param_3);
 char * money_text(int param_1);
 int sprintf();
 
-void FUN_00460f80(void)
+void build_facility_panel_action(void)
 {
     struct {
         int caption;
@@ -78,14 +78,14 @@ void FUN_00460f80(void)
                 if (teams[player_team].cash != 0) {
                     teams[player_team].facility_state[page_choice_1] = 1;
                     teams[player_team].facility_races_left[page_choice_1] = 0x10;
-                    DAT_006b3d28 = 1;
+                    unsaved_changes = 1;
                 }
                 close_panel(4);
                 if (teams[player_team].facility_state[page_choice_1] == 1) {
                     disable_control(page_choice_1 + 4);
                 }
                 show_page(4);
-                FUN_00460c70();
+                show_build_facility_panel();
             }
         }
         break;

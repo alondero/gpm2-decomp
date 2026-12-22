@@ -20,13 +20,13 @@ int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int draw_page_background(char param_1);
-int FUN_00411bf0(unsigned char *param_1);
+int upper_case(unsigned char *param_1);
 int FUN_00475ec0(int param_1, int param_2, unsigned char param_3);
 int FUN_00476390(int param_1, int param_2);
 int sprintf();
 int strcpy();
 
-void FUN_00478860(void)
+void draw_research_project_page(void)
 {
     struct {
         char *slot9;
@@ -51,7 +51,7 @@ void FUN_00478860(void)
 
     draw_page_background(0x14);
     strcpy(fr.local_d0, (&PTR_s_Active_Suspension_0071e6f8)[page_choice_2]);
-    FUN_00411bf0(fr.local_d0);
+    upper_case(fr.local_d0);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x17ed, &text_buffer, 0xff);
     fr.slot0 = &text_buffer;

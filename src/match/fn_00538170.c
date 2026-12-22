@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00538170.
 
 extern int DAT_00548778;
-extern int DAT_0071eaa4;
+extern int network_game;
 int memset();
 
 int FUN_00538170(int param_1, int param_2, int param_3, int param_4)
@@ -22,8 +22,8 @@ int FUN_00538170(int param_1, int param_2, int param_3, int param_4)
     if (DAT_00548778 != 0) {
         aa.guid = *(struct copy16 *)DAT_00548778;
     }
-    if (DAT_0071eaa4 != 0) {
-        aa.result = (*(int (__stdcall **)(int, int *, int, int, int, int))(*(int *)DAT_0071eaa4 + 0x34))(DAT_0071eaa4, &aa, param_1, param_2, param_3, param_4);
+    if (network_game != 0) {
+        aa.result = (*(int (__stdcall **)(int, int *, int, int, int, int))(*(int *)network_game + 0x34))(network_game, &aa, param_1, param_2, param_3, param_4);
     }
     return aa.result;
 }

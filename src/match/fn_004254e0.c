@@ -59,9 +59,9 @@ int FUN_004254e0(int param_1, int param_2)
         local_10_f = 0;
         (designers[local_4_l].assistants[local_8])--;
         for (local_c_g = 0; local_c_g < 0x20; local_c_g++) {
-            if ((char)designers[local_c_g].team == 0xd && designers[local_c_g].field_3a >= local_10_f) {
+            if ((char)designers[local_c_g].team == 0xd && designers[local_c_g].seasons_without_team >= local_10_f) {
                 local_8 = local_c_g;
-                local_10_f = designers[local_c_g].field_3a;
+                local_10_f = designers[local_c_g].seasons_without_team;
             }
         }
         return local_8;
@@ -70,9 +70,9 @@ int FUN_004254e0(int param_1, int param_2)
         local_10_f = 0;
         (engineers[local_4_l].assistants[local_8])--;
         for (local_c_g = 0; local_c_g < 0x20; local_c_g++) {
-            if ((char)engineers[local_c_g].team == 0xd && engineers[local_c_g].field_3a >= local_10_f) {
+            if ((char)engineers[local_c_g].team == 0xd && engineers[local_c_g].seasons_without_team >= local_10_f) {
                 local_8 = local_c_g;
-                local_10_f = engineers[local_c_g].field_3a;
+                local_10_f = engineers[local_c_g].seasons_without_team;
             }
         }
         return local_8;
@@ -81,9 +81,9 @@ int FUN_004254e0(int param_1, int param_2)
         local_10_f = 0;
         (mechanics[local_4_l].assistants[local_8])--;
         for (local_c_g = 0; local_c_g < 0x20; local_c_g++) {
-            if ((char)mechanics[local_c_g].team == 0xd && mechanics[local_c_g].field_3a >= local_10_f) {
+            if ((char)mechanics[local_c_g].team == 0xd && mechanics[local_c_g].seasons_without_team >= local_10_f) {
                 local_8 = local_c_g;
-                local_10_f = mechanics[local_c_g].field_3a;
+                local_10_f = mechanics[local_c_g].seasons_without_team;
             }
         }
         return local_8;
@@ -92,9 +92,9 @@ int FUN_004254e0(int param_1, int param_2)
         local_10_f = 0;
         (commercial_managers[local_4_l].assistants[local_8])--;
         for (local_c_g = 0; local_c_g < 0x20; local_c_g++) {
-            if ((char)commercial_managers[local_c_g].team == 0xd && commercial_managers[local_c_g].field_3c >= local_10_f) {
+            if ((char)commercial_managers[local_c_g].team == 0xd && commercial_managers[local_c_g].seasons_without_team >= local_10_f) {
                 local_8 = local_c_g;
-                local_10_f = commercial_managers[local_c_g].field_3c;
+                local_10_f = commercial_managers[local_c_g].seasons_without_team;
             }
         }
         return local_8;

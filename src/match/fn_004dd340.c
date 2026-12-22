@@ -1,10 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004dd340.
 
+#include "mail.h"
 #include "staff.h"
 
-extern char DAT_005beb92[];
-extern char DAT_005beb96[];
 extern int page_choice_3;
 extern char DAT_0069def6[];
 extern char engine_names[];
@@ -75,14 +74,14 @@ void FUN_004dd340(int param_1)
 #pragma pack(pop)
 
     _f.local_d0 = 0x7c;
-    switch (*(int *)(DAT_005beb92 + param_1 * 0xb7c + page_choice_3 * 0x2a)) {
+    switch (mail[param_1][page_choice_3].values[0]) {
     case 0:
         LoadStringA(app_instance, 0x22b3, (int)text_buffer, 0xff);
         _f.local_ec = (int)text_buffer;
         draw_text(_f.local_ec, 0x78, 0x64, 0);
         LoadStringA(app_instance, 0x22ae, (int)text_buffer, 0xff);
         _f.local_f0 = (int)text_buffer;
-        sprintf((int)_f.local_cc, _f.local_f0, (int)(DAT_006be750 + *(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a) * 0x24));
+        sprintf((int)_f.local_cc, _f.local_f0, (int)(DAT_006be750 + mail[param_1][page_choice_3].values[1] * 0x24));
         _f.local_d0 += 0x10;
         _f.local_4 = draw_text((int)_f.local_cc, 0x78, _f.local_d0, 0);
         LoadStringA(app_instance, 0x22ab, (int)text_buffer, 0xff);
@@ -105,7 +104,7 @@ void FUN_004dd340(int param_1)
         draw_text(_f.local_100, 0x78, 0x64, 0);
         LoadStringA(app_instance, 0x22af, (int)text_buffer, 0xff);
         _f.local_104 = (int)text_buffer;
-        sprintf((int)_f.local_cc, _f.local_104, (int)(DAT_006bec10 + *(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a) * 0x24));
+        sprintf((int)_f.local_cc, _f.local_104, (int)(DAT_006bec10 + mail[param_1][page_choice_3].values[1] * 0x24));
         _f.local_d0 += 0x10;
         _f.local_4 = draw_text((int)_f.local_cc, 0x78, _f.local_d0, 0);
         LoadStringA(app_instance, 0x22ab, (int)text_buffer, 0xff);
@@ -128,7 +127,7 @@ void FUN_004dd340(int param_1)
         draw_text(_f.local_114, 0x78, 0x64, 0);
         LoadStringA(app_instance, 0x22b0, (int)text_buffer, 0xff);
         _f.local_118 = (int)text_buffer;
-        sprintf((int)_f.local_cc, _f.local_118, (int)(DAT_006e8b10 + *(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a) * 0x24));
+        sprintf((int)_f.local_cc, _f.local_118, (int)(DAT_006e8b10 + mail[param_1][page_choice_3].values[1] * 0x24));
         _f.local_d0 += 0x10;
         _f.local_4 = draw_text((int)_f.local_cc, 0x78, _f.local_d0, 0);
         LoadStringA(app_instance, 0x22ab, (int)text_buffer, 0xff);
@@ -155,7 +154,7 @@ void FUN_004dd340(int param_1)
         draw_text(_f.local_12c, 0x78, _f.local_d0, 0);
         LoadStringA(app_instance, 0x22ad, (int)text_buffer, 0xff);
         _f.local_130 = (int)text_buffer;
-        sprintf((int)_f.local_cc, _f.local_130, (int)(DAT_006be750 + *(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a) * 0x24));
+        sprintf((int)_f.local_cc, _f.local_130, (int)(DAT_006be750 + mail[param_1][page_choice_3].values[1] * 0x24));
         _f.local_d0 += 0x10;
         _f.local_4 = draw_text((int)_f.local_cc, 0x78, _f.local_d0, 0);
         LoadStringA(app_instance, 0xa18, (int)title_buffer, 0xff);
@@ -175,7 +174,7 @@ void FUN_004dd340(int param_1)
         draw_text(_f.local_13c, 0x78, _f.local_d0, 0);
         LoadStringA(app_instance, 0x22ad, (int)text_buffer, 0xff);
         _f.local_140 = (int)text_buffer;
-        sprintf((int)_f.local_cc, _f.local_140, (int)(DAT_006bec10 + *(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a) * 0x24));
+        sprintf((int)_f.local_cc, _f.local_140, (int)(DAT_006bec10 + mail[param_1][page_choice_3].values[1] * 0x24));
         _f.local_d0 += 0x10;
         _f.local_4 = draw_text((int)_f.local_cc, 0x78, _f.local_d0, 0);
         LoadStringA(app_instance, 0xa18, (int)title_buffer, 0xff);
@@ -195,7 +194,7 @@ void FUN_004dd340(int param_1)
         draw_text(_f.local_14c, 0x78, _f.local_d0, 0);
         LoadStringA(app_instance, 0x22ad, (int)text_buffer, 0xff);
         _f.local_150 = (int)text_buffer;
-        sprintf((int)_f.local_cc, _f.local_150, (int)(DAT_006e8b10 + *(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a) * 0x24));
+        sprintf((int)_f.local_cc, _f.local_150, (int)(DAT_006e8b10 + mail[param_1][page_choice_3].values[1] * 0x24));
         _f.local_d0 += 0x10;
         _f.local_4 = draw_text((int)_f.local_cc, 0x78, _f.local_d0, 0);
         LoadStringA(app_instance, 0xa18, (int)title_buffer, 0xff);
@@ -209,7 +208,7 @@ void FUN_004dd340(int param_1)
         LoadStringA(app_instance, 0x2296, (int)text_buffer, 0xff);
         _f.local_158 = (int)text_buffer;
         draw_text(_f.local_158, 0x78, 0x64, 0);
-        trim_name((int)(manufacturer_names + *(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a) * 0x14), (int)_f.local_e8);
+        trim_name((int)(manufacturer_names + mail[param_1][page_choice_3].values[1] * 0x14), (int)_f.local_e8);
         LoadStringA(app_instance, 0x2297, (int)text_buffer, 0xff);
         _f.local_15c = (int)text_buffer;
         sprintf((int)_f.local_cc, _f.local_15c, (int)_f.local_e8);
@@ -230,7 +229,7 @@ void FUN_004dd340(int param_1)
         _f.local_168 = (int)text_buffer;
         draw_text(_f.local_168, 0x78, 0x64, 0);
         goto LAB_004de0e0;
-        trim_name((int)(engine_names + *(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a) * 0x14), (int)_f.local_e8);
+        trim_name((int)(engine_names + mail[param_1][page_choice_3].values[1] * 0x14), (int)_f.local_e8);
         LoadStringA(app_instance, 0x229a, (int)text_buffer, 0xff);
         _f.local_16c = (int)text_buffer;
         sprintf((int)_f.local_cc, _f.local_16c, (int)_f.local_e8);
@@ -239,11 +238,11 @@ void FUN_004dd340(int param_1)
         _f.local_d0 += 0x14;
         LoadStringA(app_instance, 0x229b, (int)text_buffer, 0xff);
         _f.local_170 = (int)text_buffer;
-        draw_money(_f.local_170, *(int *)(DAT_0069def6 + (*(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a) << 5)) * 3, 0x78, _f.local_d0, 0);
+        draw_money(_f.local_170, *(int *)(DAT_0069def6 + (mail[param_1][page_choice_3].values[1] << 5)) * 3, 0x78, _f.local_d0, 0);
         goto LAB_004de1cd;
     LAB_004de0e0:
         ;
-        trim_name((int)(engine_names + *(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a) * 0x14), (int)_f.local_e8);
+        trim_name((int)(engine_names + mail[param_1][page_choice_3].values[1] * 0x14), (int)_f.local_e8);
         LoadStringA(app_instance, 0x229c, (int)text_buffer, 0xff);
         _f.local_174 = (int)text_buffer;
         sprintf((int)_f.local_cc, _f.local_174, (int)_f.local_e8);

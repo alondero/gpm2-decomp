@@ -8,11 +8,11 @@ extern int page_choice_2;
 extern int panel_y;
 extern int panel_x;
 extern int panel_width;
-void FUN_0044af20();
+void draw_box();
 int driver_name();
 void draw_panel_text();
 
-void FUN_0052b6b0(void)
+void draw_select_car_panel(void)
 {
     struct frame {
         int yy;
@@ -23,7 +23,7 @@ void FUN_0052b6b0(void)
     } f;
 
     f.count = 0;
-    FUN_0044af20(panel_x + 0x12, panel_y + 0x22, panel_width - 0x24, 0xeb, 1);
+    draw_box(panel_x + 0x12, panel_y + 0x22, panel_width - 0x24, 0xeb, 1);
     for (f.ii = 0; f.ii < 0x1a; f.ii++) {
         f.driver = teams[f.ii >> 1].race_driver[f.ii & 1];
         if (f.driver >= 0) {

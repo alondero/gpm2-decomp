@@ -16,7 +16,7 @@ extern int FUN_0043dc10();
 extern int frame_controls();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_0043da90(void)
+void draw_team_logo_panel(void)
 {
 #pragma pack(push, 1)
     struct {

@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "control.h"
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char text_buffer;
 extern char text_colour;
 extern int page_button_pictures;
@@ -21,7 +21,7 @@ int FUN_00454f30(int param_1);
 int FUN_004654a0(void);
 int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
 
-void FUN_004544d0(void)
+void draw_internals_page(void)
 {
     struct {
         int cccc;
@@ -40,7 +40,7 @@ void FUN_004544d0(void)
     draw_page_background(0xc);
     FUN_004654a0();
     text_colour = 0xdc;
-    if (DAT_00645d02 == 6) {
+    if (page_context == 6) {
         for (frame.row = 0; frame.row < 9; frame.row = frame.row + 1) {
             FUN_00409670(frame.row * 2 + 1, page_controls[frame.row + 5].left,
                 page_controls[frame.row + 5].top, 0x3c, 0x2c, page_button_pictures,
@@ -72,7 +72,7 @@ void FUN_004544d0(void)
     draw_text(frame.cccc, 0xf, frame.base + 0x110, 0);
     draw_picture(0, 0x34, 0x6f, 5, 0x2c, page_button_pictures + 0xe2e0);
     draw_bar(0x32, 0xac, 0x50, 8, 0x50, 100, 4);
-    if (DAT_00645d02 != 6) {
+    if (page_context != 6) {
         FUN_00454370(0);
     }
 }

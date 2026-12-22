@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005242b0.
 
-extern char DAT_00678a00[];
+extern char track_path[];
 extern int DAT_0067d820;
 extern short DAT_006811a0;
 extern char DAT_006811a2[];
@@ -33,7 +33,7 @@ void FUN_005242b0(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = (int)(DAT_00678a00 + 4);
+    _f.local_4 = (int)(track_path + 4);
     _f.local_18 = 0x55f0;
     _f.local_14 = 0x4a38;
     _f.local_10 = 0x3e80;

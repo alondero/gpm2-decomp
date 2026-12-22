@@ -2,16 +2,16 @@
 // Oracle function at virtual address 0x004c3dc0.
 
 extern char DAT_005ca098;
-extern char DAT_005ca008;
-extern char DAT_005ca094;
+extern char event_count;
+extern char event_index;
 void FUN_0050ab30();
-void FUN_004c3df0();
+void next_event();
 
-void FUN_004c3dc0()
+void start_events()
 {
     FUN_0050ab30();
-    DAT_005ca008 = DAT_005ca098;
+    event_count = DAT_005ca098;
     *(int *)&DAT_005ca098 = 0;
-    DAT_005ca094 = 0xff;
-    FUN_004c3df0();
+    event_index = 0xff;
+    next_event();
 }

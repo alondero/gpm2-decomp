@@ -5,7 +5,7 @@ int draw_page_background(char param_1);
 int draw_panel_title(int param_1);
 int FUN_0043fe60(unsigned int param_1, int param_2);
 
-void FUN_0043fe10(void)
+void draw_driver_nationality_panel(void)
 {
     int local_8;
 

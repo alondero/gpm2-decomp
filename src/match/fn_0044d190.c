@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044d190.
 
-extern int DAT_0057b2c0;
+extern int link_window;
 extern int DAT_0057b2c4;
 void set_cursor();
 void FUN_00402aa0();
@@ -15,5 +15,5 @@ void FUN_0044d190()
     set_cursor(0x7f00);
     FUN_00402aa0();
     pp = (int)FUN_0044d1e0;
-    DialogBoxParamA(DAT_0057b2c4, 0x68, DAT_0057b2c0, pp, 0);
+    DialogBoxParamA(DAT_0057b2c4, 0x68, link_window, pp, 0);
 }

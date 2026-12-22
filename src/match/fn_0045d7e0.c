@@ -47,10 +47,10 @@ extern int advance_game();
 extern int show_message();
 extern int show_page();
 extern int icon_bar_action();
-extern int FUN_004572b0();
+extern int show_externals_page();
 extern int FUN_00457ed0();
 extern int FUN_0045c0a0();
-extern int FUN_0046a260();
+extern int show_car_setup_page();
 extern int FUN_0046f080();
 extern int book_payment();
 extern int FUN_004e2bd0();
@@ -61,7 +61,7 @@ __declspec(dllimport) int __stdcall _lcreat(int, int);
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 extern double atan2();
 
-void FUN_0045d7e0(void)
+void wind_tunnel_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -101,10 +101,10 @@ void FUN_0045d7e0(void)
             book_payment(player_team, 0x15, 0xc350);
         }
         if (DAT_006909d8 == 0) {
-            FUN_004572b0();
+            show_externals_page();
         }
         else {
-            FUN_0046a260();
+            show_car_setup_page();
         }
         break;
     case 2:

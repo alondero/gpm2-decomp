@@ -8,21 +8,21 @@ extern int panel_flags;
 extern int DAT_0071c0c4;
 void load_file();
 void open_panel();
-void FUN_004066b0(int, int, int, int, int, int);
+void add_panel_hotspot_key(int, int, int, int, int, int);
 void show_panel();
 void store_window();
 void push_window();
 void pop_window();
-void FUN_00507e90();
+void close_notice();
 int FUN_00518310();
 void FUN_00518580();
-void FUN_005185e0();
-void FUN_00518af0();
-void FUN_005232f0();
-void FUN_00527040();
+void draw_pit_board_panel();
+void pit_board_panel_action();
+void disable_race_menus();
+void hide_race_windows();
 void FUN_00533c40();
 
-int FUN_005184a0(int mode)
+int show_pit_board_panel(int mode)
 {
     if (FUN_00518310(mode) == 0) {
         return 0;
@@ -30,13 +30,13 @@ int FUN_005184a0(int mode)
     page_choice_1 = mode;
     load_file("pgmfont.edy", graphics_buffer, 0x2e40);
     FUN_00518580();
-    FUN_00507e90();
+    close_notice();
     push_window(0);
-    FUN_005232f0();
-    FUN_00527040();
-    open_panel((int)&DAT_0071c0c4, 0, 0, 1, FUN_005185e0, FUN_00518af0);
+    disable_race_menus();
+    hide_race_windows();
+    open_panel((int)&DAT_0071c0c4, 0, 0, 1, draw_pit_board_panel, pit_board_panel_action);
     panel_flags |= 0x20;
-    FUN_004066b0(0, 0, 0, 0x280, 0x1cc, 0x400d);
+    add_panel_hotspot_key(0, 0, 0, 0x280, 0x1cc, 0x400d);
     store_window(0, main_window);
     show_panel(0);
     pop_window();

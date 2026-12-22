@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "result.h"
 #include "car.h"
 #include "driver.h"
 #include "team.h"
@@ -15,17 +16,12 @@ extern int network_player;
 extern int network_mode;
 extern int DAT_00638ba8;
 extern char team_names;
-extern short DAT_006b1ca0;
-extern short DAT_006b1ca2;
 extern char DAT_006b1ca8;
 extern char DAT_006b1caa;
-extern short DAT_006b1cac;
-extern short DAT_006b1fac;
+extern short qualifying_count;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
-extern short _DAT_006b1ca8;
-extern short _DAT_006b1caa;
 extern char s___2d___2d___3d_00718c7c[];
 extern char s___2d___2d___3d_00718c8c[];
 int draw_text();
@@ -45,7 +41,7 @@ struct AA220Record {
 };
 #pragma pack(pop)
 
-void FUN_004aa220(void)
+void draw_failed_to_qualify_page(void)
 {
     struct {
         int cache26d5;
@@ -97,15 +93,15 @@ void FUN_004aa220(void)
     f.cursor = f.entries + 0x10;
     f.packet_entries = 0;
     draw_page_background(0x5e);
-    if (DAT_006b1fac != 0) {
+    if (qualifying_count != 0) {
         *(struct AA220Record *)f.current_record =
             *(struct AA220Record *)FUN_004aad90(f.input_record);
     }
     f.finishers = 0;
-    for (f.index = 0; f.index < (DAT_006b1fac + 0); f.index = f.index + 1) {
-        if (FUN_004c32f0(0, (int)*(short *)(&DAT_006b1ca8 + f.index * 0x1a),
-            (int)*(short *)(&DAT_006b1caa + f.index * 0x1a),
-            (int)(&DAT_006b1cac)[f.index * 0xd], 0,
+    for (f.index = 0; f.index < (qualifying_count + 0); f.index = f.index + 1) {
+        if (FUN_004c32f0(0, (int)qualifying_times[f.index].minutes,
+            (int)qualifying_times[f.index].seconds,
+            (int)qualifying_times[f.index].fraction, 0,
             (int)*(short *)(f.current_record + 8),
             (int)*(short *)(f.current_record + 10),
             (int)*(short *)(f.current_record + 12)) != 0) {
@@ -133,7 +129,7 @@ void FUN_004aa220(void)
     LoadStringA(app_instance, 0x26d3, &text_buffer, 0xff);
     f.cache26d3 = (int)&text_buffer;
     draw_text(f.cache26d3, f.right, 0x78, 0);
-    f.total_count = (int)DAT_006b1fac;
+    f.total_count = (int)qualifying_count;
     if (3 < f.finishers) {
         for (f.index = 0; f.index < (f.finishers + 0); f.index = f.index + 1) {
             f.ranking[f.index + 3] = f.total_count - (f.finishers - f.index);
@@ -151,7 +147,7 @@ void FUN_004aa220(void)
     f.y = 0x76;
     for (f.row = 0; f.row < f.finishers; f.row = f.row + 1) {
         f.index = f.ranking[f.row];
-        f.driver = (int)(short)(&DAT_006b1ca0)[f.index * 0xd];
+        f.driver = (int)qualifying_times[f.index].car;
         f.y = f.y + 0x10;
         f.displayed = f.displayed + 1;
         if ((3 < f.finishers) && (f.row == 3)) {
@@ -179,13 +175,13 @@ void FUN_004aa220(void)
                 (unsigned int)teams[cars[f.driver].team].name * 0x14,
                 f.x2, f.y, 0);
             sprintf(f.text, s___2d___2d___3d_00718c7c,
-                (int)*(short *)(&DAT_006b1ca8 + f.index * 0x1a),
-                (int)*(short *)(&DAT_006b1caa + f.index * 0x1a),
-                (int)(&DAT_006b1cac)[f.index * 0xd]);
+                (int)qualifying_times[f.index].minutes,
+                (int)qualifying_times[f.index].seconds,
+                (int)qualifying_times[f.index].fraction);
             draw_text(f.text, f.x4, f.y, 0);
-            f.delta_hour = *(short *)(&DAT_006b1ca8 + f.index * 0x1a) - *(short *)(f.current_record + 8);
-            f.delta_minute = *(short *)(&DAT_006b1caa + f.index * 0x1a) - *(short *)(f.current_record + 10);
-            f.delta_millis = (&DAT_006b1cac)[f.index * 0xd] - *(short *)(f.current_record + 12);
+            f.delta_hour = qualifying_times[f.index].minutes - *(short *)(f.current_record + 8);
+            f.delta_minute = qualifying_times[f.index].seconds - *(short *)(f.current_record + 10);
+            f.delta_millis = qualifying_times[f.index].fraction - *(short *)(f.current_record + 12);
             if (f.delta_millis < 0) {
                 f.delta_millis = f.delta_millis + 1000;
                 f.delta_minute--;
@@ -214,7 +210,7 @@ void FUN_004aa220(void)
                 f.cursor = f.cursor + 8;
                 f.cursor[4] = (&DAT_006b1ca8)[f.index * 0x1a];
                 f.cursor[5] = (&DAT_006b1caa)[f.index * 0x1a];
-                *(short *)(f.cursor + 6) = (&DAT_006b1cac)[f.index * 0xd];
+                *(short *)(f.cursor + 6) = qualifying_times[f.index].fraction;
                 f.cursor = f.cursor + 8;
                 f.packet_entries = f.packet_entries + 1;
             }
@@ -228,7 +224,7 @@ void FUN_004aa220(void)
     draw_text(f.text, 0x32, f.y + 0x20, 0);
     LoadStringA(app_instance, 0x26d5, &text_buffer, 0xff);
     f.cache26d5 = (int)&text_buffer;
-    sprintf(f.text, f.cache26d5, (int)_DAT_006b1ca8, (int)_DAT_006b1caa, (int)DAT_006b1cac);
+    sprintf(f.text, f.cache26d5, (int)qualifying_times[0].minutes, (int)qualifying_times[0].seconds, (int)qualifying_times[0].fraction);
     draw_text(f.text, 0x32, f.y + 0x30, 0);
     if ((network_mode != 0) && (network_player == 0)) {
         f.entries[0] = (unsigned char)f.packet_entries;
@@ -237,7 +233,7 @@ void FUN_004aa220(void)
         *(short *)(f.entries + 6) = *(short *)(f.current_record + 12);
         f.entries[12] = DAT_006b1ca8;
         f.entries[13] = DAT_006b1caa;
-        *(short *)(f.entries + 14) = DAT_006b1cac;
+        *(short *)(f.entries + 14) = qualifying_times[0].fraction;
         send_packet(0x1c, 0, 0xfe, 0, (int)f.entries, (((f.cursor - f.entries) >> 2) >> 1) << 3);
     }
     if (network_mode != 0) {} else {
@@ -251,7 +247,7 @@ void FUN_004aa220(void)
             f.driver = (rand() * 3) / 0x7fff;
             switch (f.driver) {
             case 0:
-                play_commentary(0x49, 1, 0xe, (int)(char)drivers[DAT_006b1ca2].id, 0, 0, 0);
+                play_commentary(0x49, 1, 0xe, (int)(char)drivers[qualifying_times[0].driver].id, 0, 0, 0);
                 break;
             case 1:
                 if (f.finishers == 0) {
@@ -268,7 +264,7 @@ void FUN_004aa220(void)
                 }
                 break;
             case 2:
-                play_commentary(0x49, 1, 0x16, (int)(char)drivers[DAT_006b1ca2].id, 0, 0, 0);
+                play_commentary(0x49, 1, 0x16, (int)(char)drivers[qualifying_times[0].driver].id, 0, 0, 0);
                 break;
             }
         }

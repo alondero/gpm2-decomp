@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00459110.
 
-extern short DAT_00645d02;
+extern short page_context;
 extern char DAT_00692f74[];
 extern char DAT_00692f78[];
 extern int page_choice_1;
@@ -28,7 +28,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-void FUN_00459110(void)
+void draw_driver_aids_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -106,7 +106,7 @@ void FUN_00459110(void)
         text_colour = 0xb;
         _f.local_8 = *(int *)((char *)&_f.local_34 + _f.local_84 * 4) + 0x1e;
         draw_text(*(int *)(DAT_0071e6f8 + _f.local_84 * 4), _f.local_8 - (text_width(*(int *)(DAT_0071e6f8 + _f.local_84 * 4), 0) >> 1), *(int *)((char *)&_f.local_74 + _f.local_84 * 4) - 0x12, 0);
-        if (player_team == page_choice_1 || DAT_0071505c != 0 || DAT_00645d02 == 6) {
+        if (player_team == page_choice_1 || DAT_0071505c != 0 || page_context == 6) {
             _f.local_80 = *(unsigned char *)(DAT_0069f050 + _f.local_84 + page_choice_1 * 0xe78);
             LoadStringA(app_instance, 0x23a4, (int)text_buffer, 0xff);
             _f.local_94 = (int)text_buffer;
@@ -144,7 +144,7 @@ void FUN_00459110(void)
         draw_bar(_f.local_8 - 0x24, *(int *)((char *)&_f.local_74 + _f.local_84 * 4) + 0x2f, 0x46, 0xc, _f.local_80, 0x64, 4);
         draw_text((int)_f.local_40, _f.local_8 - (text_width((int)_f.local_40, 0) >> 1), *(int *)((char *)&_f.local_74 + _f.local_84 * 4) + 0x2e, 0);
         FUN_00459650(_f.local_84, 0);
-        if (DAT_00645d02 == 6) {
+        if (page_context == 6) {
             _f.local_90 = *(unsigned char *)(DAT_0069f050 + _f.local_84 + page_choice_1 * 0xe78);
             _f.local_8c = *(unsigned char *)(DAT_0069f050 + _f.local_84 + player_team * 0xe78);
             if ((_f.local_8c + 0) < _f.local_90) {
@@ -162,13 +162,13 @@ void FUN_00459110(void)
             _f.local_7c++;
         }
     }
-    if (DAT_00645d02 != 6) {
+    if (page_context != 6) {
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x1a21, (int)text_buffer, 0xff);
         _f.local_98 = (int)text_buffer;
         draw_text(_f.local_98, 0xf5, 0x184, 0);
     }
-    if (DAT_00645d02 != 6) {
+    if (page_context != 6) {
         FUN_00454370(0);
     }
 }

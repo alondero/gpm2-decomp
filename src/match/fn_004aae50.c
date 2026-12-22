@@ -3,14 +3,14 @@
 
 extern unsigned int active_control;
 int FUN_004aae80(void);
-int FUN_0050b100(void);
+int show_start_lights_page(void);
 int FUN_00526e60(void);
 
-void FUN_004aae50(void)
+void failed_to_qualify_page_action(void)
 {
     if (active_control != 0) {
         FUN_004aae80();
         FUN_00526e60();
-        FUN_0050b100();
+        show_start_lights_page();
     }
 }

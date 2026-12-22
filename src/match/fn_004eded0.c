@@ -18,7 +18,7 @@ extern int DAT_005b04c4;
 extern int DAT_005b08d0;
 extern int DAT_005b08d8;
 extern int DAT_005b0a84;
-extern unsigned int DAT_006dacd0;
+extern unsigned int window_dc;
 unsigned int FUN_004edd70(int param_1, int *param_2);
 int FUN_004ee3d0(void);
 int FUN_004ee700(int *out, int size);
@@ -58,15 +58,15 @@ int FUN_004eded0(void)
             if (((DAT_005b04bc & 0x10) == 0x10) == 0) {
             }
             if ((DAT_005b04bc & 1) == 1) {
-                WinGStretchBlt(DAT_006dacd0, DAT_005b04b8, DAT_005b04c4, DAT_005b08d0 * 2, DAT_005b0a84 * 2,
+                WinGStretchBlt(window_dc, DAT_005b04b8, DAT_005b04c4, DAT_005b08d0 * 2, DAT_005b0a84 * 2,
                     DAT_005b03e0, 0, 0, DAT_005b08d0, DAT_005b0a84);
             }
             else {
                 if ((DAT_005b04bc & 2) == 2) {
-                    WinGStretchBlt(DAT_006dacd0, 0, 0, 0x280, 0x1cc, DAT_005b03e0, 0, 0, DAT_005b08d0, DAT_005b0a84);
+                    WinGStretchBlt(window_dc, 0, 0, 0x280, 0x1cc, DAT_005b03e0, 0, 0, DAT_005b08d0, DAT_005b0a84);
                 }
                 else {
-                    WinGBitBlt(DAT_006dacd0, DAT_005b04b8, DAT_005b04c4, DAT_005b08d0, DAT_005b0a84, DAT_005b03e0, 0, 0);
+                    WinGBitBlt(window_dc, DAT_005b04b8, DAT_005b04c4, DAT_005b08d0, DAT_005b0a84, DAT_005b03e0, 0, 0);
                 }
             }
             _f.local_24 = DAT_005b04ac;

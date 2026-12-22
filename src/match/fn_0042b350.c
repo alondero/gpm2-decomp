@@ -4,7 +4,7 @@
 #include "driver.h"
 #include "team.h"
 
-int FUN_0042b350(int param_1)
+int driver_is_known(int param_1)
 {
     if ((char)drivers[param_1].experience != 0) {
         return 1;

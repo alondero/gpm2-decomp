@@ -6,8 +6,8 @@
 #include <windows.h>
 #undef sprintf
 
-extern unsigned char DAT_005b0ae0;
-extern int DAT_005b0b04;
+extern unsigned char roll_row;
+extern int roll_y;
 extern unsigned char DAT_005b0b10;
 extern int page_choice_1;
 extern unsigned char DAT_0069eb33;
@@ -20,7 +20,7 @@ extern int active_control;
 extern unsigned char DAT_0071b180;
 extern unsigned char DAT_0071b184;
 extern unsigned char DAT_0071b188;
-unsigned char * FUN_00408860(int param_1);
+unsigned char * driver_name_from_byte(int param_1);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int draw_aligned_text();
 int restore_screen(void);
@@ -40,8 +40,8 @@ void FUN_004ec540(void)
     char mm[52];
     int pp;
 
-    jj = DAT_005b0b04;
-    gg = (int)(unsigned char)DAT_005b0ae0;
+    jj = roll_y;
+    gg = (int)(unsigned char)roll_row;
     pp = 0;
     restore_screen();
     while (jj < 0x168 && (page_choice_1 + 0) > gg) {
@@ -56,13 +56,13 @@ void FUN_004ec540(void)
                 jj, 0x80, 0x1e, graphics_buffer);
         }
         jj = jj + 3;
-        draw_aligned_text(FUN_00408860((int)**(signed char **)(&DAT_005b0b10 + gg * 4)), 0xf2, jj + 2, 10, 0, 0);
+        draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&DAT_005b0b10 + gg * 4)), 0xf2, jj + 2, 10, 0, 0);
         if ((&DAT_0069eb3b)[(unsigned int)*(unsigned char *)(*(int *)(&DAT_005b0b10 + gg * 4) + 1) * 0xe78] ==
             1) {
-            draw_aligned_text(FUN_00408860((int)**(signed char **)(&DAT_005b0b10 + gg * 4)), 0xf0, jj, 0xe0, 0, 0);
+            draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&DAT_005b0b10 + gg * 4)), 0xf0, jj, 0xe0, 0, 0);
         }
         else {
-            draw_aligned_text(FUN_00408860((int)**(signed char **)(&DAT_005b0b10 + gg * 4)), 0xf0, jj, 0xdc, 0, 0);
+            draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&DAT_005b0b10 + gg * 4)), 0xf0, jj, 0xdc, 0, 0);
         }
         sprintf(mm, &DAT_0071b184, (unsigned int)*(unsigned short *)(*(int *)(&DAT_005b0b10 + gg * 4) + 0x3a));
         draw_aligned_text(mm, 0x21e, jj + 2, 10, 0, 0);
@@ -71,13 +71,13 @@ void FUN_004ec540(void)
         gg = gg + 1;
     }
 LAB_004ec7bd:
-    DAT_005b0b04 = DAT_005b0b04 - 4;
-    if (DAT_005b0b04 < 0x28) {
-        DAT_005b0b04 = DAT_005b0b04 + 0x23;
-        DAT_005b0ae0++;
-        if ((int)(unsigned char)DAT_005b0ae0 == page_choice_1) {
-            DAT_005b0b04 = 0x168;
-            DAT_005b0ae0 = 0;
+    roll_y = roll_y - 4;
+    if (roll_y < 0x28) {
+        roll_y = roll_y + 0x23;
+        roll_row++;
+        if ((int)(unsigned char)roll_row == page_choice_1) {
+            roll_y = 0x168;
+            roll_row = 0;
         }
     }
     restore_area(0x32, 0x28, 0x244, 0x1e);

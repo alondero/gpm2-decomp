@@ -29,14 +29,14 @@ int disable_control(int param_1);
 int enable_control(int param_1, int param_2);
 int icon_bar_action(void);
 int FUN_00453950(void);
-int FUN_00460c70(void);
-int FUN_00461290(void);
-int FUN_00473090(int param_1, int param_2, int param_3, int param_4);
+int show_build_facility_panel(void);
+int show_sell_facility_panel(void);
+int set_controls_on(int param_1, int param_2, int param_3, int param_4);
 int book_payment(unsigned int param_1, int param_2, int param_3);
 unsigned char * money_text(unsigned int param_1);
 int sprintf();
 
-void FUN_00460720(void)
+void facilities_page_action(void)
 {
     struct frame {
         int c_f8;
@@ -62,10 +62,10 @@ void FUN_00460720(void)
         FUN_00453950();
         break;
     case 2:
-        FUN_00460c70();
+        show_build_facility_panel();
         break;
     case 3:
-        FUN_00461290();
+        show_sell_facility_panel();
         break;
     default:
         if (ui_mode == '\n') {
@@ -123,7 +123,7 @@ void FUN_00460720(void)
                 if (show_message(main_window, f.local_cc, f.c_f0, 4) == 6) {
                     book_payment((int)player_team, 0x1c, *(unsigned int *)(&DAT_00717698 + f.local_d0 * 4));
                     teams[player_team].facility_state[f.local_d0] = 0;
-                    FUN_00473090(active_control, active_control, 0, 0);
+                    set_controls_on(active_control, active_control, 0, 0);
                     enable_control(active_control, 0);
                     show_page(0);
                 }

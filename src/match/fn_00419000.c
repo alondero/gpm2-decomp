@@ -8,7 +8,7 @@
 
 extern int network_mode;
 extern int page_choice_1;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern int DAT_006b7414;
 extern char text_buffer;
 extern short player_team;
@@ -17,7 +17,7 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 int close_panel(unsigned char param_1);
-int FUN_00413200(void);
+int load_team_drivers_page(void);
 int FUN_0042b430(void);
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int show_page(unsigned int param_1);
@@ -41,14 +41,14 @@ void FUN_00419000(void)
             if (DAT_006b7414 < (unsigned int)teams[player_team].cash) {
                 close_panel(4);
                 book_payment((int)player_team, 0xe, DAT_006b7414);
-                teams[player_team].field_772++;
+                teams[player_team].dismissals++;
 
                 drivers[page_choice_1].team = 0xe;
                 drivers[page_choice_1].absence_cause = 0;
                 drivers[page_choice_1].absence_races = 0;
                 FUN_0042b430();
-                FUN_00413200();
-                DAT_006b3d28 = 1;
+                load_team_drivers_page();
+                unsaved_changes = 1;
             }
             else {
                 close_panel(0);

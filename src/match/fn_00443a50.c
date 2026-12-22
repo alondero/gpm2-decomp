@@ -14,10 +14,10 @@ int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, u
 int draw_page_background(char param_1);
 int FUN_004428f0(int param_1);
 int FUN_00443bd0(int param_1, int param_2);
-int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_box(int param_1, int param_2, int param_3, int param_4, int param_5);
 char * trim_name(char *param_1, char *param_2);
 
-void FUN_00443a50(void)
+void draw_race_calendar_page(void)
 {
     struct {
         int ff2;
@@ -29,7 +29,7 @@ void FUN_00443a50(void)
     } s;
 
     draw_page_background(0x13);
-    FUN_0044af20(0x1cc, 0x32, 0x98, 0x14a, 0);
+    draw_box(0x1cc, 0x32, 0x98, 0x14a, 0);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3af3, &text_buffer, 0xff);
     s.ff1 = (int)&text_buffer;

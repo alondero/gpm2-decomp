@@ -4,20 +4,20 @@
 #include "control.h"
 
 extern char mail_count;
-extern short DAT_00645d02;
+extern short page_context;
 extern int control_pictures;
 extern short player_team;
 extern int page_button_pictures;
 extern int active_control;
 int advance_game(char param_1);
 int FUN_0040b450(char param_1, unsigned char param_2);
-int FUN_0040bbf0(void);
-int FUN_00448530(void);
-int FUN_0044a170(int param_1, unsigned char param_2, unsigned int param_3);
+int next_player_team(void);
+int start_time_limit(void);
+int show_toolbar_menu_panel(int param_1, unsigned char param_2, unsigned int param_3);
 int show_page(unsigned int param_1);
 int icon_bar_action(void);
 int FUN_00451200(int param_1);
-int FUN_004e78e0(unsigned int param_1);
+int show_all_news(unsigned int param_1);
 
 void FUN_0040b310(void)
 {
@@ -34,11 +34,11 @@ void FUN_0040b310(void)
     case 8:
     case 10:
     case 0xb:
-        FUN_0044a170(active_control, active_control - 1, FUN_0040b450);
+        show_toolbar_menu_panel(active_control, active_control - 1, FUN_0040b450);
         break;
     case 6:
-        DAT_00645d02 = 0;
-        FUN_004e78e0(0);
+        page_context = 0;
+        show_all_news(0);
         break;
     case 7:
         FUN_00451200(0x1c);
@@ -47,8 +47,8 @@ void FUN_0040b310(void)
         FUN_00451200(0x20);
         break;
     case 0xc:
-        FUN_0040bbf0();
-        FUN_00448530();
+        next_player_team();
+        start_time_limit();
         if (*(short *)(&mail_count + player_team * 2) != 0) {
             page_controls[10].pressed_picture = 0xfffffffd;
             page_controls[10].picture = 0xfffffffc;

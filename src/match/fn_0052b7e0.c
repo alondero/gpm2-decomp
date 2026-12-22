@@ -14,7 +14,7 @@ extern int driver_name();
 extern int show_area();
 extern int FUN_0052b4d0();
 
-void FUN_0052b7e0(void)
+void select_car_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {

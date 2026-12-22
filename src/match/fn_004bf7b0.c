@@ -9,7 +9,7 @@ extern unsigned char DAT_0069eb30;
 struct timing_entry_004bf7b0 { int value; char pad[2]; };
 #pragma pack(pop)
 extern struct timing_entry_004bf7b0 DAT_006b2250[];
-extern unsigned char DAT_00715f80;
+extern unsigned char part_count;
 
 unsigned int FUN_004bf7b0(int param_1, int param_2)
 {
@@ -25,8 +25,8 @@ unsigned int FUN_004bf7b0(int param_1, int param_2)
     if ((param_2 != 10) && (param_2 != 0x12)) {
         for (; f.slot < 0x10; f.slot = f.slot + 1) {
             if (((DAT_006b2250[(param_2 + 0) * 0x10 + f.slot].value >= 0) &&
-                ((unsigned char)(&DAT_00715f80)[param_2] - 1 == (unsigned int)*f.part)) &&
-                ((unsigned char)(&DAT_00715f80)[param_2] - 1 != f.slot)) {
+                ((unsigned char)(&part_count)[param_2] - 1 == (unsigned int)*f.part)) &&
+                ((unsigned char)(&part_count)[param_2] - 1 != f.slot)) {
                 *f.part = (unsigned char)f.slot;
                 f.found = 1;
                 goto end;

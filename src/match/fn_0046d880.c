@@ -10,7 +10,7 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 
-void FUN_0046d880(void)
+void draw_new_parts_panel(void)
 {
     int iVar1;
     int iVar2;

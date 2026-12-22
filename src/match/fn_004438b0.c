@@ -16,14 +16,14 @@ extern unsigned char DAT_007171fc;
 extern char s_contcanc_edy_007171e8[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int no_key_action(void);
-int FUN_00443a50(void);
-int FUN_00443cb0(void);
+int draw_race_calendar_page(void);
+int race_calendar_page_action(void);
 int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int show_page(unsigned int param_1);
 
-void FUN_004438b0(void)
+void show_race_calendar_page(void)
 {
     int local_8;
 
@@ -36,7 +36,7 @@ void FUN_004438b0(void)
     }
     DAT_006973d9 = (&DAT_006973f0)[DAT_0069c8fc * 4];
     DAT_006973d8 = DAT_006973d9;
-    open_page(FUN_00443a50, FUN_00443cb0, no_key_action);
+    open_page(draw_race_calendar_page, race_calendar_page_action, no_key_action);
     add_control(0, &DAT_007171f8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     add_control(0, &DAT_007171fc, 500, 0x199, 0, 0x401b, 0, 3, 0);
     for (local_8 = 0; local_8 < 0x14; local_8 = local_8 + 1) {

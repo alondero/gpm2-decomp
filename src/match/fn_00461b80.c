@@ -13,7 +13,7 @@ extern short player_team;
 extern char text_colour;
 extern int graphics_buffer;
 extern int app_instance;
-extern unsigned char *PTR_s_Electrical_System_0071d330;
+extern unsigned char *component_names;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int draw_page_background(char param_1);
@@ -21,7 +21,7 @@ int FUN_00461de0(int param_1);
 int FUN_00461ed0(int param_1);
 int FUN_00462050(int param_1, int param_2);
 
-void FUN_00461b80(void)
+void draw_manufacturing_page(void)
 {
     struct {
         char *slot4;
@@ -56,7 +56,7 @@ void FUN_00461b80(void)
         if ((((fr.local_8 != 8) && (fr.local_8 != 9)) && (fr.local_8 != 10)) && (fr.local_8 != 0x10)) {
             FUN_00462050(fr.local_14, 0);
             text_colour = 100;
-            draw_text((&PTR_s_Electrical_System_0071d330)[fr.local_8], 0x32, fr.local_14 * 0x14 + 0x91, 0);
+            draw_text((&component_names)[fr.local_8], 0x32, fr.local_14 * 0x14 + 0x91, 0);
             draw_picture(min(teams[player_team].part_stage[fr.local_8], 9), 0x1e, fr.local_14 * 0x14 + 0x8f, 0x10, 0x10, graphics_buffer);
             fr.local_14 = fr.local_14 + 1;
         }

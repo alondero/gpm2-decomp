@@ -19,14 +19,14 @@ extern int app_instance;
 extern int active_control;
 unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int show_page(int a1);
-int FUN_0044fe20(int param_1, int param_2);
-int FUN_0044fe90(int param_1, int param_2);
-int FUN_0047a3e0(int param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4);
-int FUN_004c3df0(void);
-int FUN_004d7f60(void);
+int dim_control(int param_1, int param_2);
+int undim_control(int param_1, int param_2);
+int show_sponsor_deal_page(int param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4);
+int next_event(void);
+int show_new_mail_page(void);
 int FUN_004d8130(int param_1, int param_2, unsigned int param_3);
 
-void FUN_004d81c0(void)
+void new_mail_page_action(void)
 {
     int pp;
     char *jj;
@@ -39,25 +39,25 @@ void FUN_004d81c0(void)
     case 1:
         page_choice_3 = page_choice_3 + 1;
         if (*(short *)(&mail_count + player_team * 2) - 1 <= page_choice_3) {
-            FUN_0044fe20(1, 0);
+            dim_control(1, 0);
         }
         page_choice_2 = (int)*(short *)(&mail_count + player_team * 2) | page_choice_3 << 8;
-        FUN_0044fe90(2, 0);
+        undim_control(2, 0);
         FUN_004d8130((int)player_team, page_choice_3, 3);
         show_page(0);
         break;
     case 2:
         page_choice_3 = page_choice_3 - 1;
         if (page_choice_3 <= 0) {
-            FUN_0044fe20(2, 0);
+            dim_control(2, 0);
         }
         page_choice_2 = (int)*(short *)(&mail_count + player_team * 2) | page_choice_3 << 8;
-        FUN_0044fe90(1, 0);
+        undim_control(1, 0);
         FUN_004d8130((int)player_team, page_choice_3, 3);
         show_page(0);
         break;
     case 3:
-        FUN_0047a3e0(*(unsigned int *)(&DAT_005beb96 + (pp * 1) * 0xb7c + page_choice_3 * 0x2a),
+        show_sponsor_deal_page(*(unsigned int *)(&DAT_005beb96 + (pp * 1) * 0xb7c + page_choice_3 * 0x2a),
             *(unsigned int *)(&DAT_005beb9a + (pp * 1) * 0xb7c + page_choice_3 * 0x2a),
             *(unsigned int *)(&DAT_005beb9e + (pp * 1) * 0xb7c + page_choice_3 * 0x2a),
             *(unsigned int *)(&DAT_005beba2 + (pp * 1) * 0xb7c + page_choice_3 * 0x2a));
@@ -69,11 +69,11 @@ void FUN_004d81c0(void)
         jj = &text_buffer;
         if (show_message(main_window, jj, mm, 0x31) == 1) {
             *(unsigned short *)(&mail_count + player_team * 2) = 0;
-            FUN_004d7f60();
+            show_new_mail_page();
         }
         break;
     case 5:
-        FUN_004c3df0();
+        next_event();
         break;
     }
 }

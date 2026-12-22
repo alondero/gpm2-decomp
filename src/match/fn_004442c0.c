@@ -15,9 +15,9 @@ int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_00409430(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int draw_panel_title(int param_1);
-int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_box(int param_1, int param_2, int param_3, int param_4, int param_5);
 
-void FUN_004442c0(void)
+void draw_customise_teams_panel(void)
 {
     struct {
         int cache7;
@@ -34,9 +34,9 @@ void FUN_004442c0(void)
     draw_panel_title(0);
     for (f.loop = 0; f.loop < 0xd; f.loop = f.loop + 1) {
         f.y = f.loop * 0x12 + 0x57;
-        FUN_0044af20(0x20c, f.y - 1, 0x11, 0x11, 1);
-        FUN_0044af20(0x1da, f.y - 1, 0x11, 0x11, 1);
-        FUN_0044af20(0x23e, f.y - 1, 0x11, 0x11, 1);
+        draw_box(0x20c, f.y - 1, 0x11, 0x11, 1);
+        draw_box(0x1da, f.y - 1, 0x11, 0x11, 1);
+        draw_box(0x23e, f.y - 1, 0x11, 0x11, 1);
     }
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1236, &text_buffer, 0xff);
@@ -67,7 +67,7 @@ void FUN_004442c0(void)
         FUN_00409430(teams[f.loop].logo, 0x20d, f.y, 0x20, 0x20, graphics_buffer);
         draw_picture(teams[f.loop].engine, 0x1db, f.y, 0x10, 0x10, graphics_buffer + 0xa000);
         draw_picture(teams[f.loop].control + 2, 0x23f, f.y, 0x10, 0x10, page_button_pictures);
-        FUN_0044af20(0x181, f.y, 0x4f, 0x11, 1);
+        draw_box(0x181, f.y, 0x4f, 0x11, 1);
         draw_text((&country_names)[teams[f.loop].home_country], 0x184, f.y + 1, 0);
     }
 }

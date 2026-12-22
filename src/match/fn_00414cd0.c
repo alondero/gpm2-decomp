@@ -8,12 +8,12 @@ extern int network_mode;
 extern char DAT_00692f9c[];
 extern int page_choice_1;
 extern int page_choice_2;
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern char text_buffer[];
 extern char player_team[];
 extern char DAT_006e574c[];
 extern char title_buffer[];
-extern int DAT_006e8b04;
+extern int page_subject;
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
@@ -21,16 +21,16 @@ extern int panel_control;
 extern int active_control;
 extern int close_panel();
 extern int driver_name();
-extern int FUN_0040d630();
+extern int draw_team_bar();
 extern int FUN_00414700();
 extern int FUN_00414a10();
-extern int FUN_004158a0();
-extern int FUN_00415ee0();
+extern int show_driver_new_role_panel();
+extern int show_pick_driver_to_hire_panel();
 extern int FUN_00416e90();
-extern int FUN_00418e90();
+extern int contract_value();
 extern int FUN_0042ae40();
 extern int FUN_0042ae80();
-extern int FUN_0042af30();
+extern int driver_has_next_contract();
 extern int FUN_0042b140();
 extern int FUN_0042b1d0();
 extern int FUN_0042b270();
@@ -90,7 +90,7 @@ void FUN_00414cd0(void)
         close_panel(0);
         return;
     case 1:
-        DAT_006e8b04 = *(short *)player_team;
+        page_subject = *(short *)player_team;
         _f.local_a0 = find_driver(*(short *)player_team, page_choice_2) - 1;
         if (_f.local_a0 == -1) {
             LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
@@ -128,7 +128,7 @@ void FUN_00414cd0(void)
                         return;
                     }
                 }
-                if (FUN_0042af30(_f.local_a0) != 0) {
+                if (driver_has_next_contract(_f.local_a0) != 0) {
                     LoadStringA(app_instance, 0x2204, (int)text_buffer, 0xff);
                     _f.local_100 = (int)text_buffer;
                     sprintf((int)_f.local_98, _f.local_100, driver_name(_f.local_a0));
@@ -179,7 +179,7 @@ void FUN_00414cd0(void)
             }
         }
         close_panel(4);
-        FUN_00415ee0();
+        show_pick_driver_to_hire_panel();
         return;
     case 3:
         if (page_choice_2 == 2 && find_driver(*(short *)player_team, 2) == 0) {
@@ -191,7 +191,7 @@ void FUN_00414cd0(void)
         }
         else {
             close_panel(4);
-            FUN_004158a0();
+            show_driver_new_role_panel();
         }
         return;
     case 4:
@@ -210,9 +210,9 @@ void FUN_00414cd0(void)
             LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
             _f.local_12c = (int)text_buffer;
             if (show_message(main_window, (int)_f.local_98, _f.local_12c, 1) == 1) {
-                DAT_006b3d28 = 1;
+                unsaved_changes = 1;
                 book_payment(*(short *)player_team, 0xe, _f.local_a8);
-                (teams[*(short *)player_team].field_772)++;
+                (teams[*(short *)player_team].dismissals)++;
                 teams[*(short *)player_team].contracts[page_choice_2 + 4].is_signed = 0;
                 if (network_mode != 0) {
                     memcpy((int)_f.local_de, (int)(&teams[*(short *)player_team].contracts[page_choice_2 + 4]), 0x34);
@@ -221,7 +221,7 @@ void FUN_00414cd0(void)
                     send_packet(0x4a, 0, 0xfe, 0, (int)&_f.local_e0, 0x36);
                 }
                 close_panel(4);
-                FUN_0040d630(1);
+                draw_team_bar(1);
                 FUN_00414700(*(short *)player_team, page_choice_2, 1);
                 FUN_00414a10();
             }
@@ -235,16 +235,16 @@ void FUN_00414cd0(void)
             }
             if (_f.local_130 == 2) {
                 _f.local_a0 = find_driver(*(short *)player_team, 2) - 1;
-                _f.local_a8 = FUN_00418e90(_f.local_a0);
+                _f.local_a8 = contract_value(_f.local_a0);
                 LoadStringA(app_instance, 0x1fde, (int)text_buffer, 0xff);
                 _f.local_134 = (int)text_buffer;
                 sprintf((int)_f.local_98, _f.local_134, driver_name(_f.local_a0), money_text(_f.local_a8));
                 LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
                 _f.local_138 = (int)text_buffer;
                 if (show_message(main_window, (int)_f.local_98, _f.local_138, 1) == 1) {
-                    DAT_006b3d28 = 1;
+                    unsaved_changes = 1;
                     book_payment(*(short *)player_team, 0xe, _f.local_a8);
-                    (teams[*(short *)player_team].field_772)++;
+                    (teams[*(short *)player_team].dismissals)++;
                     drivers[_f.local_a0].team = 0xe;
                     drivers[_f.local_a0].absence_cause = 0;
                     drivers[_f.local_a0].absence_races = 0;

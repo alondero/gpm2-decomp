@@ -5,12 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "mail.h"
 #include "team.h"
 
-extern unsigned char DAT_005beb92;
-extern unsigned char DAT_005beb96;
-extern unsigned char DAT_005beb9a;
-extern unsigned char DAT_005beb9e;
 extern unsigned int page_choice_3;
 extern unsigned char commercial_manager_names;
 extern unsigned char text_buffer;
@@ -52,10 +49,10 @@ void FUN_004dc120(int param_1)
     sprintf(f.text, f.cacheinitial, trim_name((&manager_names)[teams[param_1].manager], f.temp1));
     draw_text(f.text, 0x78, f.row, 0);
     f.row = f.row + 0x10;
-    switch (*(unsigned int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c)) {
+    switch ((unsigned int)mail[param_1][page_choice_3].values[0]) {
     case 0:
     case 1:
-        if (*(int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c) == 1) {
+        if (mail[param_1][page_choice_3].values[0] == 1) {
             LoadStringA(app_instance, 0x100e, &text_buffer, 0xff);
             f.cache100e = (int)&text_buffer;
             draw_text(f.cache100e, 0x78, 100, 0);
@@ -65,7 +62,7 @@ void FUN_004dc120(int param_1)
             f.cache2411 = (int)&text_buffer;
             draw_text(f.cache2411, 0x78, 100, 0);
         }
-        FUN_0047e090(*(unsigned int *)(&DAT_005beb96 + page_choice_3 * 0x2a + param_1 * 0xb7c), f.temp2);
+        FUN_0047e090(mail[param_1][page_choice_3].values[1], f.temp2);
         LoadStringA(app_instance, 0x100f, &text_buffer, 0xff);
         f.cache100f = (int)&text_buffer;
         sprintf(f.text, f.cache100f, f.temp2);
@@ -74,22 +71,22 @@ void FUN_004dc120(int param_1)
         LoadStringA(app_instance, 0x1010, &text_buffer, 0xff);
         f.cache1010 = (int)&text_buffer;
         sprintf(f.text, f.cache1010,
-            *(unsigned int *)(&DAT_005beb9e + page_choice_3 * 0x2a + param_1 * 0xb7c));
+            mail[param_1][page_choice_3].values[3]);
         f.row = f.row + 0x10;
         draw_text(f.text, 0x78, f.row, 0);
-        if (*(int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c) == 1) {
+        if (mail[param_1][page_choice_3].values[0] == 1) {
             LoadStringA(app_instance, 0x1011, &text_buffer, 0xff);
             f.cache1011 = (int)&text_buffer;
             sprintf(f.text, f.cache1011,
                 prefixed_money_text(&DAT_0071a898,
-                *(unsigned int *)(&DAT_005beb9a + page_choice_3 * 0x2a + param_1 * 0xb7c)));
+                mail[param_1][page_choice_3].values[2]));
         }
         else {
             LoadStringA(app_instance, 0x1015, &text_buffer, 0xff);
             f.cache1015 = (int)&text_buffer;
             sprintf(f.text, f.cache1015,
                 prefixed_money_text(&DAT_0071a89c,
-                *(unsigned int *)(&DAT_005beb9a + page_choice_3 * 0x2a + param_1 * 0xb7c)));
+                mail[param_1][page_choice_3].values[2]));
         }
         f.row = f.row + 0x10;
         draw_text(f.text, 0x78, f.row, 0);

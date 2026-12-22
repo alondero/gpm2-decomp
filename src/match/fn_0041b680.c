@@ -9,8 +9,8 @@ extern char designer_names[];
 extern char commercial_manager_names[];
 extern char text_buffer[];
 extern char text_colour;
-extern int DAT_006e8b04;
-extern char DAT_006e9328;
+extern int page_subject;
+extern char staff_kind;
 extern int app_instance;
 extern char DAT_00715dd0[];
 extern char DAT_00715dd8[];
@@ -30,7 +30,7 @@ extern int FUN_00429f90();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_0041b680(void)
+void draw_staff_page(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -84,7 +84,7 @@ void FUN_0041b680(void)
     _f.local_1c = 0x26;
     _f.local_38 = 0;
     text_colour = 0xb;
-    switch (DAT_006e9328) {
+    switch (staff_kind) {
     case 4:
         draw_page_background(2);
         break;
@@ -122,7 +122,7 @@ void FUN_0041b680(void)
     LoadStringA(app_instance, 0x2691, (int)text_buffer, 0xff);
     _f.local_5c = (int)text_buffer;
     _f.local_18 = draw_panel_text(_f.local_5c, _f.local_1c, 0xb4, 0, 0xc1);
-    if (DAT_006e9328 == 7) {
+    if (staff_kind == 7) {
         FUN_00422870();
     }
     else {
@@ -164,20 +164,20 @@ void FUN_0041b680(void)
     _f.local_8c = (int)text_buffer;
     draw_panel_text(_f.local_8c, _f.local_1c, 0x164, 0, 0xc1);
     text_colour = 0xb;
-    switch (DAT_006e9328) {
+    switch (staff_kind) {
     case 4:
-        FUN_004253d0(0x105, 0x9b, 0x18, 0xe, designers[DAT_006e8b04].contract_length, 0x24, 0);
-        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, designers[DAT_006e8b04].race_bonus, 0x21, 0);
-        FUN_004253d0(0xd7, 0xc8, 0x46, 0xe, designers[DAT_006e8b04].championship_bonus, 0x27, 0);
-        FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, designers[DAT_006e8b04].salary, 0x1e, 0);
-        sprintf((int)_f.local_30, "%d / %d", designers[DAT_006e8b04].contract_left, designers[DAT_006e8b04].contract_length);
+        FUN_004253d0(0x105, 0x9b, 0x18, 0xe, designers[page_subject].contract_length, 0x24, 0);
+        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, designers[page_subject].race_bonus, 0x21, 0);
+        FUN_004253d0(0xd7, 0xc8, 0x46, 0xe, designers[page_subject].championship_bonus, 0x27, 0);
+        FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, designers[page_subject].salary, 0x1e, 0);
+        sprintf((int)_f.local_30, "%d / %d", designers[page_subject].contract_left, designers[page_subject].contract_length);
         draw_text((int)_f.local_30, 0x109, 0x9b, 0);
-        FUN_00403830(designers[DAT_006e8b04].race_bonus, 0xdc, 0xb5, 0);
-        FUN_00403830(designers[DAT_006e8b04].championship_bonus, 0xdc, 0xc9, 0);
-        FUN_00403830(designers[DAT_006e8b04].salary, 0x54, 0x9b, 0);
-        draw_number(designers[DAT_006e8b04].age, _f.local_c + 5, 0x83, 0);
-        draw_text(*(int *)(DAT_00716050 + (char)designers[DAT_006e8b04].ability * 4), _f.local_10 + 5, 0x83, 0);
-        draw_text((int)(designer_names + (char)designers[DAT_006e8b04].id * 0x14), _f.local_8 + 5, 0x69, 0);
+        FUN_00403830(designers[page_subject].race_bonus, 0xdc, 0xb5, 0);
+        FUN_00403830(designers[page_subject].championship_bonus, 0xdc, 0xc9, 0);
+        FUN_00403830(designers[page_subject].salary, 0x54, 0x9b, 0);
+        draw_number(designers[page_subject].age, _f.local_c + 5, 0x83, 0);
+        draw_text(*(int *)(DAT_00716050 + (char)designers[page_subject].ability * 4), _f.local_10 + 5, 0x83, 0);
+        draw_text((int)(designer_names + (char)designers[page_subject].id * 0x14), _f.local_8 + 5, 0x69, 0);
         LoadStringA(app_instance, 0x1928, (int)text_buffer, 0xff);
         _f.local_90 = (int)text_buffer;
         draw_text(_f.local_90, _f.local_4 + 5, 0x76, 0);
@@ -188,21 +188,21 @@ void FUN_0041b680(void)
         LoadStringA(app_instance, 0x192a, (int)text_buffer, 0xff);
         _f.local_98 = (int)text_buffer;
         _f.local_34 = draw_text(_f.local_98, _f.local_1c, 0x178, 0);
-        draw_text(*(int *)(DAT_0071cd88 + designers[DAT_006e8b04].morale * 4), _f.local_34 + 5, 0x177, 0);
+        draw_text(*(int *)(DAT_0071cd88 + designers[page_subject].morale * 4), _f.local_34 + 5, 0x177, 0);
         break;
     case 5:
-        FUN_004253d0(0x105, 0x9b, 0x18, 0xe, engineers[DAT_006e8b04].contract_length, 0x24, 0);
-        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, engineers[DAT_006e8b04].race_bonus, 0x21, 0);
-        FUN_004253d0(0xd7, 0xc8, 0x46, 0xe, engineers[DAT_006e8b04].championship_bonus, 0x27, 0);
-        FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, engineers[DAT_006e8b04].salary, 0x1e, 0);
-        sprintf((int)_f.local_30, (int)DAT_00715dd0, engineers[DAT_006e8b04].contract_left, engineers[DAT_006e8b04].contract_length);
+        FUN_004253d0(0x105, 0x9b, 0x18, 0xe, engineers[page_subject].contract_length, 0x24, 0);
+        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, engineers[page_subject].race_bonus, 0x21, 0);
+        FUN_004253d0(0xd7, 0xc8, 0x46, 0xe, engineers[page_subject].championship_bonus, 0x27, 0);
+        FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, engineers[page_subject].salary, 0x1e, 0);
+        sprintf((int)_f.local_30, (int)DAT_00715dd0, engineers[page_subject].contract_left, engineers[page_subject].contract_length);
         draw_text((int)_f.local_30, 0x109, 0x9b, 0);
-        FUN_00403830(engineers[DAT_006e8b04].race_bonus, 0xdc, 0xb5, 0);
-        FUN_00403830(engineers[DAT_006e8b04].championship_bonus, 0xdc, 0xc9, 0);
-        FUN_00403830(engineers[DAT_006e8b04].salary, 0x54, 0x9b, 0);
-        draw_number(engineers[DAT_006e8b04].age, _f.local_c + 5, 0x83, 0);
-        draw_text(*(int *)(DAT_00716050 + (char)engineers[DAT_006e8b04].ability * 4), _f.local_10 + 5, 0x83, 0);
-        draw_text((int)(engineer_names + (char)engineers[DAT_006e8b04].id * 0x14), _f.local_8 + 5, 0x69, 0);
+        FUN_00403830(engineers[page_subject].race_bonus, 0xdc, 0xb5, 0);
+        FUN_00403830(engineers[page_subject].championship_bonus, 0xdc, 0xc9, 0);
+        FUN_00403830(engineers[page_subject].salary, 0x54, 0x9b, 0);
+        draw_number(engineers[page_subject].age, _f.local_c + 5, 0x83, 0);
+        draw_text(*(int *)(DAT_00716050 + (char)engineers[page_subject].ability * 4), _f.local_10 + 5, 0x83, 0);
+        draw_text((int)(engineer_names + (char)engineers[page_subject].id * 0x14), _f.local_8 + 5, 0x69, 0);
         LoadStringA(app_instance, 0x192b, (int)text_buffer, 0xff);
         _f.local_9c = (int)text_buffer;
         draw_text(_f.local_9c, _f.local_4 + 5, 0x76, 0);
@@ -213,19 +213,19 @@ void FUN_0041b680(void)
         LoadStringA(app_instance, 0x192a, (int)text_buffer, 0xff);
         _f.local_a4 = (int)text_buffer;
         _f.local_34 = draw_text(_f.local_a4, _f.local_1c, 0x178, 0);
-        draw_text(*(int *)(DAT_0071cd88 + engineers[DAT_006e8b04].morale * 4), _f.local_34 + 5, 0x177, 0);
+        draw_text(*(int *)(DAT_0071cd88 + engineers[page_subject].morale * 4), _f.local_34 + 5, 0x177, 0);
         break;
     case 7:
-        FUN_004253d0(0x105, 0x9b, 0x18, 0xe, commercial_managers[DAT_006e8b04].contract_length, 0x24, 0);
-        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, commercial_managers[DAT_006e8b04].commission, 0x21, 0);
-        FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, commercial_managers[DAT_006e8b04].salary, 0x1e, 0);
-        sprintf((int)_f.local_30, (int)DAT_00715dd8, commercial_managers[DAT_006e8b04].contract_left, commercial_managers[DAT_006e8b04].contract_length);
+        FUN_004253d0(0x105, 0x9b, 0x18, 0xe, commercial_managers[page_subject].contract_length, 0x24, 0);
+        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, commercial_managers[page_subject].commission, 0x21, 0);
+        FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, commercial_managers[page_subject].salary, 0x1e, 0);
+        sprintf((int)_f.local_30, (int)DAT_00715dd8, commercial_managers[page_subject].contract_left, commercial_managers[page_subject].contract_length);
         draw_text((int)_f.local_30, 0x109, 0x9b, 0);
-        FUN_00403830(commercial_managers[DAT_006e8b04].commission, 0xdc, 0xb5, 0);
-        FUN_00403830(commercial_managers[DAT_006e8b04].salary, 0x54, 0x9b, 0);
-        draw_number(commercial_managers[DAT_006e8b04].age, _f.local_c + 5, 0x83, 0);
-        draw_text(*(int *)(DAT_00716050 + (char)commercial_managers[DAT_006e8b04].ability * 4), _f.local_10 + 5, 0x83, 0);
-        draw_text((int)(commercial_manager_names + (char)commercial_managers[DAT_006e8b04].id * 0x14), _f.local_8 + 5, 0x69, 0);
+        FUN_00403830(commercial_managers[page_subject].commission, 0xdc, 0xb5, 0);
+        FUN_00403830(commercial_managers[page_subject].salary, 0x54, 0x9b, 0);
+        draw_number(commercial_managers[page_subject].age, _f.local_c + 5, 0x83, 0);
+        draw_text(*(int *)(DAT_00716050 + (char)commercial_managers[page_subject].ability * 4), _f.local_10 + 5, 0x83, 0);
+        draw_text((int)(commercial_manager_names + (char)commercial_managers[page_subject].id * 0x14), _f.local_8 + 5, 0x69, 0);
         LoadStringA(app_instance, 0x192e, (int)text_buffer, 0xff);
         _f.local_a8 = (int)text_buffer;
         draw_text(_f.local_a8, _f.local_4 + 5, 0x76, 0);
@@ -236,21 +236,21 @@ void FUN_0041b680(void)
         LoadStringA(app_instance, 0x192a, (int)text_buffer, 0xff);
         _f.local_b0 = (int)text_buffer;
         _f.local_34 = draw_text(_f.local_b0, _f.local_1c, 0x178, 0);
-        draw_text(*(int *)(DAT_0071cd88 + commercial_managers[DAT_006e8b04].morale * 4), _f.local_34 + 5, 0x177, 0);
+        draw_text(*(int *)(DAT_0071cd88 + commercial_managers[page_subject].morale * 4), _f.local_34 + 5, 0x177, 0);
         break;
     case 6:
-        FUN_004253d0(0x105, 0x9b, 0x18, 0xe, mechanics[DAT_006e8b04].contract_length, 0x24, 0);
-        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, mechanics[DAT_006e8b04].race_bonus, 0x21, 0);
-        FUN_004253d0(0xd7, 0xc8, 0x46, 0xe, mechanics[DAT_006e8b04].championship_bonus, 0x27, 0);
-        FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, mechanics[DAT_006e8b04].salary, 0x1e, 0);
-        sprintf((int)_f.local_30, (int)DAT_00715de0, mechanics[DAT_006e8b04].contract_left, mechanics[DAT_006e8b04].contract_length);
+        FUN_004253d0(0x105, 0x9b, 0x18, 0xe, mechanics[page_subject].contract_length, 0x24, 0);
+        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, mechanics[page_subject].race_bonus, 0x21, 0);
+        FUN_004253d0(0xd7, 0xc8, 0x46, 0xe, mechanics[page_subject].championship_bonus, 0x27, 0);
+        FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, mechanics[page_subject].salary, 0x1e, 0);
+        sprintf((int)_f.local_30, (int)DAT_00715de0, mechanics[page_subject].contract_left, mechanics[page_subject].contract_length);
         draw_text((int)_f.local_30, 0x109, 0x9b, 0);
-        FUN_00403830(mechanics[DAT_006e8b04].race_bonus, 0xdc, 0xb5, 0);
-        FUN_00403830(mechanics[DAT_006e8b04].championship_bonus, 0xdc, 0xc9, 0);
-        FUN_00403830(mechanics[DAT_006e8b04].salary, 0x54, 0x9b, 0);
-        draw_number(mechanics[DAT_006e8b04].age, _f.local_c + 5, 0x83, 0);
-        draw_text(*(int *)(DAT_00716050 + (char)mechanics[DAT_006e8b04].ability * 4), _f.local_10 + 5, 0x83, 0);
-        draw_text((int)(mechanic_names + (char)mechanics[DAT_006e8b04].id * 0x14), _f.local_8 + 5, 0x69, 0);
+        FUN_00403830(mechanics[page_subject].race_bonus, 0xdc, 0xb5, 0);
+        FUN_00403830(mechanics[page_subject].championship_bonus, 0xdc, 0xc9, 0);
+        FUN_00403830(mechanics[page_subject].salary, 0x54, 0x9b, 0);
+        draw_number(mechanics[page_subject].age, _f.local_c + 5, 0x83, 0);
+        draw_text(*(int *)(DAT_00716050 + (char)mechanics[page_subject].ability * 4), _f.local_10 + 5, 0x83, 0);
+        draw_text((int)(mechanic_names + (char)mechanics[page_subject].id * 0x14), _f.local_8 + 5, 0x69, 0);
         LoadStringA(app_instance, 0x1931, (int)text_buffer, 0xff);
         _f.local_b4 = (int)text_buffer;
         draw_text(_f.local_b4, _f.local_4 + 5, 0x76, 0);
@@ -261,7 +261,7 @@ void FUN_0041b680(void)
         LoadStringA(app_instance, 0x192a, (int)text_buffer, 0xff);
         _f.local_bc = (int)text_buffer;
         _f.local_34 = draw_text(_f.local_bc, _f.local_1c, 0x178, 0);
-        draw_text(*(int *)(DAT_0071cd88 + mechanics[DAT_006e8b04].morale * 4), _f.local_34 + 5, 0x177, 0);
+        draw_text(*(int *)(DAT_0071cd88 + mechanics[page_subject].morale * 4), _f.local_34 + 5, 0x177, 0);
         break;
     }
     FUN_00429f90();

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00531c30.
 
+#include "result.h"
 #include "car.h"
 #include "chassis.h"
 
@@ -63,7 +64,7 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = *(char *)(DAT_0065125a + _f.local_338 * 0xe);
                 _f.local_32c++;
-                *(char *)(_f.local_32c) = *(short *)(DAT_0065125c + _f.local_338 * 0xe) >> 8;
+                *(char *)(_f.local_32c) = race_times[_f.local_338].fraction >> 8;
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = *(char *)(DAT_0065125c + _f.local_338 * 0xe);
                 _f.local_32c++;
@@ -88,7 +89,7 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = *(char *)(DAT_0065125a + _f.local_338 * 0xe);
                 _f.local_32c++;
-                *(char *)(_f.local_32c) = *(short *)(DAT_0065125c + _f.local_338 * 0xe) >> 8;
+                *(char *)(_f.local_32c) = race_times[_f.local_338].fraction >> 8;
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = *(char *)(DAT_0065125c + _f.local_338 * 0xe);
                 _f.local_32c++;
@@ -106,7 +107,7 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
             for (_f.local_338 = 0; _f.local_338 < 0x27; _f.local_338++) {
                 *(char *)(_f.local_32c) = cars[_f.local_338].status;
                 _f.local_32c++;
-                *(char *)(_f.local_32c) = cars[_f.local_338].field_505;
+                *(char *)(_f.local_32c) = cars[_f.local_338].best_lap_number;
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = cars[_f.local_338].lap;
                 _f.local_32c++;

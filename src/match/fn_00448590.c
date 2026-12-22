@@ -6,10 +6,10 @@ extern unsigned char DAT_006ba645;
 extern unsigned char ui_mode;
 extern unsigned char DAT_0071625a;
 int close_panel(unsigned char param_1);
-int FUN_0040bbf0(void);
-int FUN_00448630(unsigned int param_1);
+int next_player_team(void);
+int show_team_to_play_panel(unsigned int param_1);
 int FUN_00448800(int param_1, int param_2);
-int FUN_004488d0(void);
+int stop_time_limit(void);
 
 void FUN_00448590(void)
 {
@@ -18,17 +18,17 @@ void FUN_00448590(void)
         FUN_00448800(0, 1);
     }
     else {
-        FUN_004488d0();
-        FUN_0040bbf0();
+        stop_time_limit();
+        next_player_team();
         if ((int)(char)ui_mode == 10) {
             close_panel(4);
         }
         FUN_00448800(0, 1);
         if ((unsigned int)(unsigned char)DAT_006ba645 != 0) {
-            FUN_00448630(3);
+            show_team_to_play_panel(3);
         }
         else {
-            FUN_00448630(0);
+            show_team_to_play_panel(0);
         }
     }
 }

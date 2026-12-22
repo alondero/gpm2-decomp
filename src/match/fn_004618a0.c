@@ -7,7 +7,7 @@ extern int control_pictures;
 extern int page_button_pictures;
 extern int graphics_buffer;
 int load_file();
-int FUN_00461900();
+int show_manufacturing_page();
 
 void FUN_004618a0()
 {
@@ -16,5 +16,5 @@ void FUN_004618a0()
     control_pictures = page_button_pictures;
     load_file("pitbutts.edy", page_button_pictures, 0x7bc0);
     load_file("flasks.edy", graphics_buffer, 0xa00);
-    FUN_00461900();
+    show_manufacturing_page();
 }

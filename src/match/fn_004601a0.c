@@ -24,11 +24,11 @@ int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int show_page(unsigned int param_1);
 int disable_control(int param_1);
 int add_icon_bar(void);
-int FUN_00460350(void);
-int FUN_00460720(void);
-int FUN_004e06a0(int param_1);
+int draw_facilities_page(void);
+int facilities_page_action(void);
+int show_advice_panel(int param_1);
 
-void FUN_004601a0(void)
+void show_facilities_page(void)
 {
     int cVar1;
     int local_c;
@@ -38,7 +38,7 @@ void FUN_004601a0(void)
     load_file(s_facility_edy_00717a00, control_pictures, 0x5280);
     load_file(s_siteover_edy_00717a10, graphics_buffer, 0xc60c);
     load_file(s_beingblt_edy_00717a20, graphics_buffer + 0xc60c, 400);
-    open_page(FUN_00460350, FUN_00460720, ignore_key);
+    open_page(draw_facilities_page, facilities_page_action, ignore_key);
     add_control(0, &DAT_00717a30, 0x23a, 0x199, 5, 0x400d, 0, 1, 0);
     add_control(0, &DAT_00717a34, 0x168, 0x199, 5, 99, 0, 5, 0);
     add_control(0, &DAT_00717a38, 0x122, 0x199, 5, 0x73, 0, 7, 0);
@@ -52,5 +52,5 @@ void FUN_004601a0(void)
     }
     add_icon_bar();
     show_page(0);
-    FUN_004e06a0(0x1d);
+    show_advice_panel(0x1d);
 }

@@ -10,7 +10,7 @@ int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3
 int FUN_0046f3a0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int strcpy();
 
-void FUN_0046f600(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6,
+void add_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6,
     char *param_7, unsigned int param_8)
 {
     add_hotspot(0, param_1, param_2, param_3 - param_1, param_4 - param_2);

@@ -9,7 +9,7 @@ extern unsigned char DAT_0061b340;
 extern unsigned char DAT_00629da0;
 unsigned int FUN_004b2a00(void);
 
-unsigned int FUN_004b28a0(LPCSTR param_1, LPCSTR param_2)
+unsigned int expand_file(LPCSTR param_1, LPCSTR param_2)
 {
     struct {
         unsigned int local_24;

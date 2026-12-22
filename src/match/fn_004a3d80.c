@@ -10,7 +10,7 @@ extern unsigned int DAT_0066d108;
 extern unsigned int DAT_0067d824;
 extern unsigned int page_choice_1;
 int FUN_004a3e10(void);
-int FUN_004a3e80(void);
+int show_race_announcement_page(void);
 int FUN_00502670();
 int FUN_00506b90(unsigned int param_1, unsigned int param_2, unsigned int *param_3, int param_4);
 int FUN_00509ed0(void);
@@ -31,6 +31,6 @@ void FUN_004a3d80(void)
         FUN_00506b90(0xfc, 0, f.packet, (void *)FUN_00502670);
     }
     else {
-        FUN_004a3e80();
+        show_race_announcement_page();
     }
 }

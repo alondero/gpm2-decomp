@@ -15,7 +15,7 @@ void FUN_0051f7e0(int car, int incident)
     if (session_type == 4 || cars[car].state == 0x84) {
         return;
     }
-    cars[car].field_50e =
+    cars[car].incident_point =
         rand() * (track_points - 4) / 0x7fff + 2;
     DAT_00638ba8[car * 0x606 + 0x50d] = 0x64;
     car_incident[car] = incident;

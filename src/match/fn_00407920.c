@@ -7,7 +7,7 @@ extern int DAT_00715068;
 extern int DAT_0071506c;
 extern int DAT_0071b1cc;
 int FUN_00407840();
-int FUN_004edd10();
+int stop_movie();
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
 void stop_page_timer()
@@ -15,7 +15,7 @@ void stop_page_timer()
     DAT_00715068 = 0;
     KillTimer(main_window, 1);
     if (DAT_0071b1cc != 0) {
-        FUN_004edd10(1);
+        stop_movie(1);
     }
     if (DAT_0071506c != 0) {
         FUN_00407840(1);

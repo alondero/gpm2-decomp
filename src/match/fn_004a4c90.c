@@ -14,20 +14,20 @@ extern unsigned short race_flags;
 extern int page_choice_1;
 extern unsigned short season_tracks;
 extern short race_index;
-extern unsigned char DAT_006b4756;
+extern unsigned char stages_to_play;
 extern unsigned short player_team;
 extern unsigned int main_window;
 extern int active_control;
 int show_main_page(void);
-int FUN_00448530(void);
+int start_time_limit(void);
 int draw_control(int param_1, unsigned int param_2);
-int FUN_00472f60(int param_1, int param_2);
-int FUN_004a4ed0(void);
-int FUN_004de950(void);
+int toggle_control(int param_1, int param_2);
+int show_banned_teams_page(void);
+int show_diary_page(void);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int send_race_action(int param_1, int param_2, int param_3, int param_4, int param_5);
 
-void FUN_004a4c90(void)
+void race_announcement_page_action(void)
 {
     int jj;
     unsigned int mm [8];
@@ -43,39 +43,39 @@ void FUN_004a4c90(void)
             if (network_mode != 0) {
                 player_team = (unsigned short)network_player;
             }
-            FUN_00448530();
+            start_time_limit();
             show_main_page();
         }
         else if (page_choice_1 == 2) {
             current_track = tracks[(short)(&season_tracks)[race_index]];
-            FUN_004de950();
+            show_diary_page();
         }
         else {
             if (network_mode != 0) {
                 if (network_player == 0) {
-                    send_race_action(1, 0, 0x6c, DAT_006b4756, session_type);
+                    send_race_action(1, 0, 0x6c, stages_to_play, session_type);
                 }
                 else if ((network_mode == 2) && (network_player != 0)) {
                     SetTimer(main_window, 0x1e, 4000, (TIMERPROC)0x0);
                 }
             }
-            FUN_004a4ed0();
+            show_banned_teams_page();
             session_type = 1;
         }
         break;
     case 2:
-        FUN_00448530();
+        start_time_limit();
         show_main_page();
         break;
     default:
         pp = active_control - 3;
-        DAT_006b4756 = DAT_006b4756 ^ (1 << pp);
-        FUN_00472f60(active_control, 2);
+        stages_to_play = stages_to_play ^ (1 << pp);
+        toggle_control(active_control, 2);
         draw_control(active_control, 0);
         if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
             mm[0] = 0;
             mm[1] = 0x72;
-            mm[2] = (unsigned int)DAT_006b4756;
+            mm[2] = (unsigned int)stages_to_play;
             mm[3] = (unsigned int)session_type;
             for (jj = 1; jj < (network_players + 0); jj = jj + 1) {
                 if ((&DAT_0066d1b4)[jj] != 0) {

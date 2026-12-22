@@ -6,7 +6,7 @@
 extern char DAT_00692f74[];
 extern int page_choice_2;
 extern char DAT_0069eea0[];
-extern char DAT_006b3d28;
+extern char unsaved_changes;
 extern int mouse_x;
 extern char text_buffer[];
 extern short player_team;
@@ -22,10 +22,10 @@ extern int icon_bar_action();
 extern int FUN_00475ec0();
 extern int FUN_00476390();
 extern int FUN_00476ab0();
-extern int FUN_00477ea0();
+extern int show_research_projects_page();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_00478e80(void)
+void research_project_page_action(void)
 {
     int local_3c_p;
     int local_38_b;
@@ -48,7 +48,7 @@ void FUN_00478e80(void)
         advance_game(0);
         return;
     case 1:
-        FUN_00477ea0();
+        show_research_projects_page();
         return;
     case 2:
         local_20_b = page_choice_2;
@@ -82,7 +82,7 @@ void FUN_00478e80(void)
             if (*(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + local_4_l * 0x18) < 0x64 && FUN_00476ab0(player_team, local_4_l) > 0) {
                 (teams[player_team].line_share[local_4_l].line[page_choice_2])++;
             }
-            DAT_006b3d28 = 1;
+            unsaved_changes = 1;
             FUN_00475ec0(page_choice_2, local_4_l, 2);
             FUN_00476390(local_4_l, 1);
         }
@@ -103,7 +103,7 @@ void FUN_00478e80(void)
             if (*(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + local_4_l * 0x18) > 0) {
                 (teams[player_team].line_share[local_4_l].line[page_choice_2])--;
             }
-            DAT_006b3d28 = 1;
+            unsaved_changes = 1;
             FUN_00475ec0(page_choice_2, local_4_l, 2);
             FUN_00476390(local_4_l, 1);
         }
@@ -134,7 +134,7 @@ void FUN_00478e80(void)
         *(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + local_4_l * 0x18) = local_1c_a;
         FUN_00475ec0(page_choice_2, local_4_l, 2);
         FUN_00476390(local_4_l, 1);
-        DAT_006b3d28 = 1;
+        unsaved_changes = 1;
         return;
         break;
     default:

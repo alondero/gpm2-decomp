@@ -11,7 +11,7 @@ int close_panel(unsigned char param_1);
 int FUN_00417370(unsigned char param_1);
 int FUN_004174c0(unsigned char param_1);
 
-void FUN_004193c0(void)
+void choose_seat_panel_action(void)
 {
     switch (panel_control) {
     default:
