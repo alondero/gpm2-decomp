@@ -3,8 +3,6 @@
 
 #include "team.h"
 
-extern char DAT_0069f4e4;
-extern char DAT_0069f500;
 extern short player_team;
 
 void change_loan(char pay_back)
@@ -13,9 +11,7 @@ void change_loan(char pay_back)
     int loan_remaining;
 
     if (pay_back == 0) {
-        teams[player_team].loan_remaining =
-            *(int *)((int)&DAT_0069f500 + player_team * 0xe78) +
-            *(int *)((int)&DAT_0069f4e4 + player_team * 0xe78);
+        teams[player_team].loan_remaining = teams[player_team].loan_remaining + teams[player_team].loan_borrow;
         teams[player_team].loan_interest = 0;
         loan_remaining = teams[player_team].loan_remaining;
         for (i = 0; i < 0x20; i = i + 1) {
@@ -31,15 +27,13 @@ void change_loan(char pay_back)
             (int)((unsigned int)teams[player_team].loan_rate *
             teams[player_team].loan_remaining) / 0x640 +
             (teams[player_team].loan >> 5);
-        if ((unsigned int)teams[player_team].loan_races_left > 0) {
+        if (teams[player_team].loan_races_left > 0) {
             teams[player_team].loan_rate = teams[player_team].loan_rate + 5;
         }
         teams[player_team].loan_races_left = 0x20;
     }
     else {
-        teams[player_team].loan_remaining =
-            *(int *)((int)&DAT_0069f500 + player_team * 0xe78) -
-            teams[player_team].loan_repay;
+        teams[player_team].loan_remaining = teams[player_team].loan_remaining - (unsigned int)teams[player_team].loan_repay;
         teams[player_team].loan_interest = 0;
         loan_remaining = teams[player_team].loan_remaining;
         if (teams[player_team].loan_remaining == 0) {

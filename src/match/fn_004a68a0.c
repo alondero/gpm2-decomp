@@ -12,17 +12,16 @@ extern int unused_2;
 extern int unused_3;
 extern int unused_4;
 extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 extern int network_player;
 extern int network_mode;
-extern char DAT_006515b0[];
-extern char DAT_006515b2[];
-extern char DAT_006515b4[];
-extern char DAT_006515bc[];
-extern char DAT_006515be[];
-extern char DAT_006515c0[];
 extern char session_type;
 extern int page_choice_1;
-extern char DAT_0069eccc[];
 extern char unsaved_changes;
 extern int mouse_x;
 extern char text_buffer[];
@@ -154,10 +153,10 @@ void transport_page_action(void)
             show_message(main_window, the_text, title, 0);
             return;
         }
-        if (((short (*)[49])DAT_006515be)[page_choice_1][0] + *(short *)(DAT_006515c0 + page_choice_1 * 0x62) + *(short *)(DAT_006515bc + page_choice_1 * 0x62) <= 0xb) {
+        if (team_transport[page_choice_1].available[0] + team_transport[page_choice_1].available[1] + team_transport[page_choice_1].available[2] <= 0xb) {
         }
         else {
-            if (((short (*)[49])DAT_006515b2)[page_choice_1][0] + *(short *)(DAT_006515b4 + page_choice_1 * 0x62) + *(short *)(DAT_006515b0 + page_choice_1 * 0x62) < 0xb) {
+            if (team_transport[page_choice_1].taken[0] + team_transport[page_choice_1].taken[1] + team_transport[page_choice_1].taken[2] < 0xb) {
                 LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
                 title_7 = (int)title_buffer;
                 LoadStringA(app_instance, 0x2403, (int)text_buffer, 0xff);
@@ -167,7 +166,7 @@ void transport_page_action(void)
             }
         }
         unsaved_changes = 1;
-        if ((unsigned int)teams[page_choice_1].cash < cost_of_transport(page_choice_1)) {
+        if (teams[page_choice_1].cash < cost_of_transport(page_choice_1)) {
             LoadStringA(app_instance, 0x1c5a, (int)title_buffer, 0xff);
             title_8 = (int)title_buffer;
             LoadStringA(app_instance, 0x1c59, (int)text_buffer, 0xff);
@@ -179,7 +178,7 @@ void transport_page_action(void)
         teams[page_choice_1].transport_cost = cost_of_transport(page_choice_1);
         for (driver_2 = 0; driver_2 < 0x1a; driver_2++) {
             if (sponsors[driver_2].team == page_choice_1) {
-                local_9 = ((unsigned short *)(DAT_0069eccc + page_choice_1 * 0xe78))[driver_2];
+                local_9 = teams[page_choice_1].sponsor_interest[driver_2];
                 if (team_transport[page_choice_1].hospitality >= sponsors[driver_2].wealth) {
                     local_9 = local_9 * 0x69;
                 }
@@ -192,7 +191,7 @@ void transport_page_action(void)
                     }
                 }
                 local_9 = (unsigned int)local_9 / 0x64;
-                ((short *)(DAT_0069eccc + page_choice_1 * 0xe78))[driver_2] = local_9;
+                teams[page_choice_1].sponsor_interest[driver_2] = local_9;
             }
         }
         for (driver_2 = 0; driver_2 < 6; driver_2++) {
@@ -208,7 +207,7 @@ void transport_page_action(void)
         if (team_transport[page_choice_1].taken[3] == 3 && rand() * 7 / 0x7fff == 0) {
             driver_2 = find_driver(page_choice_1, 2);
             if (driver_2 != 0) {
-                if ((char)drivers[driver_2].experience < 1) {
+                if (drivers[driver_2].experience < 1) {
                     (drivers[driver_2].experience)++;
                 }
                 if (network_mode != 0 && network_player != 0) {

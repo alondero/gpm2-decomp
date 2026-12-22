@@ -122,7 +122,7 @@ void buy_parts_page_action(void)
                     }
                 }
                 this_amount = engines[teams[player_team].engine].price;
-                if ((unsigned int)teams[player_team].cash > this_amount) {
+                if (teams[player_team].cash > this_amount) {
                     LoadStringA(app_instance, 0x26f3, (int)text_buffer, 0xff);
                     this_format = (int)text_buffer;
                     sprintf((int)text_9, this_format, prefixed_money_text("", this_amount));
@@ -159,7 +159,7 @@ void buy_parts_page_action(void)
                     season_m = teams[player_team].chassis_year - 0x7cc;
                 }
                 this_amount = chassis_order_cost(player_team, 1);
-                if ((unsigned int)teams[player_team].cash > this_amount) {
+                if (teams[player_team].cash > this_amount) {
                     LoadStringA(app_instance, 0x26f2, (int)text_buffer, 0xff);
                     format_l = (int)text_buffer;
                     sprintf((int)text_9, format_l, season_m + 0x7cc, prefixed_money_text("", this_amount));

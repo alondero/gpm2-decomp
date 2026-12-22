@@ -108,7 +108,7 @@ int car_is_blocked(int car, int other_x, int other_y)
             else {
             }
             if (cars[car_a].track_position > cars[car].track_position) {
-                if ((char)drivers[cars[car_a].driver].experience >= rand() * 0x39 / 0x7fff || cars[car_a].lap < 2 || cars[car_a].orders == 2 || track_position_3 <= 0x10) {
+                if (drivers[cars[car_a].driver].experience >= rand() * 0x39 / 0x7fff || cars[car_a].lap < 2 || cars[car_a].orders == 2 || track_position_3 <= 0x10) {
                     local_1 = 0;
                     if (race_view_on != 0) {
                         track_position_2 = cars[car_a].track_position;

@@ -17,6 +17,8 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern char app_title[];
 extern char no_key_action[];
 extern char draw_team_drivers_page[];
@@ -67,7 +69,6 @@ extern unsigned char players_ready;
 extern int players_after_race;
 extern int players_before_race;
 extern int events_to_run;
-extern int DAT_00638ba8;
 extern short race_team;
 extern char focus_car[];
 extern short page_context;
@@ -76,7 +77,6 @@ extern unsigned char players_on_results;
 extern char player_focus_cars[];
 extern char lap_positions[];
 extern char car_incident[];
-extern char DAT_00662c80[];
 extern char player_at_announcement[];
 extern short laps_to_run;
 extern int car_out_count;
@@ -95,9 +95,7 @@ extern int page_choice_3;
 extern char chosen_link_team;
 extern char fastest_pit_times[];
 extern char team_names[];
-extern char DAT_0069f978[];
 extern char season_number;
-extern char DAT_006adb2b[];
 extern char stages_to_play;
 extern int panel_draw;
 extern char text_buffer[];
@@ -1473,9 +1471,9 @@ void receive_game_packet(int packet, int name)
         if ((int)&cars[0] != 0 && network_load_is_expected == 0) {
             _f.local_3bc = *(unsigned char *)(_f.data_2);
             _f.data_2++;
-            _f.data_2 = read_car_setup_bytes(_f.local_3bc * 0x1212 + DAT_00638ba8, _f.data_2);
-            _f.data_2 = read_car_setup_bytes((_f.local_3bc * 3 + 1) * 0x606 + DAT_00638ba8, _f.data_2);
-            _f.data_2 = read_car_setup_bytes((_f.local_3bc * 3 + 2) * 0x606 + DAT_00638ba8, _f.data_2);
+            _f.data_2 = read_car_setup_bytes((int)&cars[_f.local_3bc * 3], _f.data_2);
+            _f.data_2 = read_car_setup_bytes((int)&cars[_f.local_3bc * 3 + 1], _f.data_2);
+            _f.data_2 = read_car_setup_bytes((int)&cars[_f.local_3bc * 3 + 2], _f.data_2);
         }
         return;
     case 0x3f:
@@ -1516,21 +1514,21 @@ void receive_game_packet(int packet, int name)
         _f.buffer_4 += 4;
         _f.car = *(int *)(_f.buffer_4);
         _f.buffer_4 += 4;
-        if ((_f.car < 0 && *(char *)(DAT_006adb2b + _f.team * 0xae + _f.local_d8) < _f.car) || _f.car > 0x64) {
+        if ((_f.car < 0 && (&drivers[_f.team].character)[_f.local_d8] < _f.car) || _f.car > 0x64) {
             _f.car = 0;
         }
         else {
-            if (_f.car > 0 && *(char *)(DAT_006adb2b + _f.team * 0xae + _f.local_d8) > 4 - _f.car) {
-                _f.car = 4 - *(char *)(DAT_006adb2b + _f.team * 0xae + _f.local_d8);
+            if (_f.car > 0 && (&drivers[_f.team].character)[_f.local_d8] > 4 - _f.car) {
+                _f.car = 4 - (&drivers[_f.team].character)[_f.local_d8];
             }
         }
-        *(char *)(DAT_006adb2b + _f.team * 0xae + _f.local_d8) = *(char *)(DAT_006adb2b + _f.team * 0xae + _f.local_d8) + _f.car;
-        if (*(char *)(DAT_006adb2b + _f.team * 0xae + _f.local_d8) < 0 || *(char *)(DAT_006adb2b + _f.team * 0xae + _f.local_d8) > 0xa) {
-            *(char *)(DAT_006adb2b + _f.team * 0xae + _f.local_d8) = 0;
+        (&drivers[_f.team].character)[_f.local_d8] = (&drivers[_f.team].character)[_f.local_d8] + _f.car;
+        if ((&drivers[_f.team].character)[_f.local_d8] < 0 || (&drivers[_f.team].character)[_f.local_d8] > 0xa) {
+            (&drivers[_f.team].character)[_f.local_d8] = 0;
         }
         else {
-            if (*(char *)(DAT_006adb2b + _f.team * 0xae + _f.local_d8) > 4) {
-                *(char *)(DAT_006adb2b + _f.team * 0xae + _f.local_d8) = 4;
+            if ((&drivers[_f.team].character)[_f.local_d8] > 4) {
+                (&drivers[_f.team].character)[_f.local_d8] = 4;
             }
         }
         return;
@@ -1624,7 +1622,7 @@ void receive_game_packet(int packet, int name)
                 _f.data_2++;
                 cars[_f.local_d8].status = 5;
                 cars[_f.local_d8].position = _f.car;
-                _f.local_3c4 = (int)(DAT_00662c80 + _f.local_d8 * 0x438 + (cars[_f.local_d8].lap - 1) * 0xc);
+                _f.local_3c4 = (int)&race_time_at_lap[_f.local_d8][cars[_f.local_d8].lap - 1];
                 *(short *)(_f.local_3c4 + 2) = *(unsigned char *)(_f.data_2);
                 _f.data_2++;
                 *(short *)(_f.local_3c4 + 4) = *(unsigned char *)(_f.data_2);
@@ -1846,7 +1844,7 @@ void receive_game_packet(int packet, int name)
         _f.local_d8 = *(unsigned char *)(_f.data_2);
         _f.data_2++;
         for (_f.car = 0; _f.car < 6; _f.car++) {
-            *(char *)(DAT_0069f978 + _f.car * 3 + _f.team * 0xe78 + _f.local_d8) = *(char *)(_f.data_2);
+            teams[_f.team].setup_is_known[_f.car][_f.local_d8] = *(char *)(_f.data_2);
             _f.data_2++;
         }
         return;

@@ -150,7 +150,7 @@ void play_out_race(void)
         local_7 = session_track.race_hours;
         count_n = session_track.race_minutes;
         car_4 = session_track.race_seconds;
-        local_17 = (unsigned short)session_track.race_fraction;
+        local_17 = session_track.race_fraction;
         local_17 += rand() * 0x5dc / 0x7fff;
         while ((unsigned int)local_17 >= 0x3e8) {
             local_17 -= 0x3e8;

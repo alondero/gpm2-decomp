@@ -11,15 +11,6 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
 extern char mail_count[];
 extern char session_type;
 extern int page_choice_1;
@@ -31,21 +22,13 @@ extern short minimum_weight;
 extern short banned_driver_aids;
 extern short next_banned_driver_aids;
 extern short season_tracks;
-extern char DAT_0069d25e[];
 extern char team_names[];
 extern short race_index;
-extern char DAT_0069f16c[];
-extern char DAT_006ac4fc[];
-extern char DAT_006ac506[];
-extern char DAT_006ad16c[];
-extern char DAT_006ad176[];
 extern char season_number;
 extern char driver_names[];
 extern char numbered_part_names[];
 extern char numbered_part_values[];
 extern char points_for_place[];
-extern char DAT_006b3d4c[];
-extern char DAT_006b3d56[];
 extern char part_count[];
 extern short current_year;
 extern int advice_seen;
@@ -856,8 +839,8 @@ void reset_game_data(void)
         designers[_f.local_278].race_bonus = 0x1f4;
         designers[_f.local_278].championship_bonus = 0x1388;
         for (_f.seat = 0; _f.seat < 5; _f.seat++) {
-            ((short (*)[38])(DAT_006b3d4c + _f.seat * 2))[_f.local_278][0] = 0;
-            ((int (*)[19])(DAT_006b3d56 + _f.seat * 4))[_f.local_278][0] = _f.seat * 0x1770 + 0xc738;
+            designers[_f.local_278].assistants[(&_f.seat)[0]] = 0;
+            designers[_f.local_278].assistant_salary[(&_f.seat)[0]] = _f.seat * 0x1770 + 0xc738;
         }
         designers[_f.local_278].assistants[0] = 1;
     }
@@ -874,8 +857,8 @@ void reset_game_data(void)
         engineers[_f.local_278].race_bonus = 0x1f4;
         engineers[_f.local_278].championship_bonus = 0x1388;
         for (_f.seat = 0; _f.seat < 5; _f.seat++) {
-            ((short (*)[38])(DAT_006ac4fc + _f.seat * 2))[_f.local_278][0] = 0;
-            ((int (*)[19])(DAT_006ac506 + _f.seat * 4))[_f.local_278][0] = _f.seat * 0x1388 + 0x4e20;
+            engineers[_f.local_278].assistants[(&_f.seat)[0]] = 0;
+            engineers[_f.local_278].assistant_salary[(&_f.seat)[0]] = _f.seat * 0x1388 + 0x4e20;
         }
         engineers[_f.local_278].assistants[0] = 2;
     }
@@ -892,8 +875,8 @@ void reset_game_data(void)
         mechanics[_f.local_278].race_bonus = 0x1f4;
         mechanics[_f.local_278].championship_bonus = 0x1388;
         for (_f.seat = 0; _f.seat < 5; _f.seat++) {
-            ((short (*)[38])(DAT_006ad16c + _f.seat * 2))[_f.local_278][0] = 0;
-            ((int (*)[19])(DAT_006ad176 + _f.seat * 4))[_f.local_278][0] = _f.seat * 0x1388 + 0x3a98;
+            mechanics[_f.local_278].assistants[(&_f.seat)[0]] = 0;
+            mechanics[_f.local_278].assistant_salary[(&_f.seat)[0]] = _f.seat * 0x1388 + 0x3a98;
         }
         mechanics[_f.local_278].assistants[0] = 3;
     }
@@ -911,7 +894,7 @@ void reset_game_data(void)
         commercial_managers[_f.local_278].championship_bonus = 0x1388;
         commercial_managers[_f.local_278].commission = 2;
         for (_f.seat = 0; _f.seat < 5; _f.seat++) {
-            ((short (*)[39])(DAT_0069d25e + _f.seat * 2))[_f.local_278][0] = 0;
+            commercial_managers[_f.local_278].assistants[(&_f.seat)[0]] = 0;
             commercial_managers[_f.local_278].assistant_salary[(&_f.seat)[0]] = _f.seat * 0xfa0 + 0x7d00;
         }
         commercial_managers[_f.local_278].assistants[0] = 1;
@@ -1256,7 +1239,7 @@ void reset_game_data(void)
                     _f.part = newest_part(_f.local_278, _f.component);
                     if (*(unsigned char *)(part_count + _f.component) - 1 > _f.part) {
                         _f.part++;
-                        *(char *)(DAT_0069f16c + (_f.component << 4) + _f.local_278 * 0xe78 + _f.part) = (char)_f.part;
+                        teams[_f.local_278].part_owned[(&_f.component)[0]][_f.part] = (char)_f.part;
                         switch (_f.component) {
                         case 0xb:
                             (chassis[_f.local_278][_f.seat].part[11])++;

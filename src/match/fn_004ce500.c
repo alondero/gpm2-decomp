@@ -67,7 +67,7 @@ void finish_career(void)
                 }
             }
             else {
-                if ((unsigned int)teams[page_choice_2].cash <= 0) {
+                if (teams[page_choice_2].cash <= 0) {
                     page_choice_3 = 0x18;
                     career_was_lost = 0;
                 }

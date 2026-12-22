@@ -15,7 +15,7 @@
 struct tyre_set {
     unsigned char compound;             /* +0x00 */
     unsigned char laps;                 /* +0x01 laps used */
-    unsigned char condition;            /* +0x02 percent */
+    char condition;                     /* +0x02 percent */
 };
 
 struct gear_speed {
@@ -106,7 +106,7 @@ struct car {
     short incident_point;               /* +0x50e track_position where a coming failure happens */
     unsigned char fuel_to_add;          /* +0x510 laps, at the next stop */
     unsigned char tyre_set;             /* +0x511 index in tyres */
-    short stop_time;                    /* +0x512 thousandths of a second */
+    unsigned short stop_time;           /* +0x512 thousandths of a second */
     unsigned char status;               /* +0x514 taking part or why not; docs/DRIVER-SEASON-END.md */
     char unknown_515[2];                /* +0x515 */
     struct tyre_set tyres[8];           /* +0x517 the last one is compound 6, which is always there to fit (fit_new_tyres) */

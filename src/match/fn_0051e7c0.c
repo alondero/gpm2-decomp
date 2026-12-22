@@ -69,7 +69,7 @@ void driver_orders_panel_action(void)
                 }
                 break;
             case 7:
-                value_2 = (char)drivers[cars[focus_car].driver].experience < (char)drivers[cars[focus_car].driver].quickness ? (char)drivers[cars[focus_car].driver].experience : (char)drivers[cars[focus_car].driver].quickness;
+                value_2 = drivers[cars[focus_car].driver].experience < drivers[cars[focus_car].driver].quickness ? drivers[cars[focus_car].driver].experience : drivers[cars[focus_car].driver].quickness;
                 value_2 = value_2 * 3;
                 value_2 += 0x17;
                 set_race_slider(0, value_2);

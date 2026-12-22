@@ -1,22 +1,19 @@
 // MATCH: exact
-typedef struct {
-    char pad_0000[0x24];
-    int metadata_0024;
-    char pad_0028[0x18];
-} Control517140;
+// Oracle function at virtual address 0x00517140.
 
-extern Control517140 DAT_00692f78[];
+#include "control.h"
+
 int control_under_mouse();
 void show_race_hint();
 
 void show_hint_under_mouse()
 {
-    int metadata_0024_4;
-    int mm;
+    int value_2;
+    int control;
 
-    mm = control_under_mouse();
-    if (mm != 9999) {
-        metadata_0024_4 = DAT_00692f78[mm].metadata_0024;
-        show_race_hint(metadata_0024_4 + 0x190);
+    control = control_under_mouse();
+    if (control != 9999) {
+        value_2 = page_controls[control].value;
+        show_race_hint(value_2 + 0x190);
     }
 }

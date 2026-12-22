@@ -17,9 +17,9 @@ struct contract {
     int salary;                         /* +0x02 */
     unsigned char races;                /* +0x06 */
     char unknown_07;                    /* +0x07 */
-    int race_bonus;                     /* +0x08 */
+    int race_bonus;                     /* +0x08 a commercial manager's commission */
     int championship_bonus;             /* +0x0c */
-    unsigned char field_10;             /* +0x10 */
+    unsigned char age;                  /* +0x10 of a chief; invent_department_head makes up 20 to 40 */
     unsigned char ability;              /* +0x11 copied from the person's record */
     char name[30];                      /* +0x12 */
     unsigned char is_signed;            /* +0x30 the deal counts only when this is not zero */
@@ -53,7 +53,7 @@ struct season_seat {
     short driver;                       /* +0x00 0xff is nobody */
     unsigned short position;            /* +0x02 in the drivers' championship */
     unsigned short points;              /* +0x04 */
-    unsigned short wins;                /* +0x06 */
+    short wins;                         /* +0x06 */
 };
 
 struct season_result {
@@ -62,9 +62,33 @@ struct season_result {
     unsigned short position;            /* +0x1a 0 is champion */
 };
 
-/* One entry of the testing programme (FUN_004fb680). */
+/* A line of a test report: string 0x2723 to 0x272a or 0x3b40 to 0x3b4c. */
+struct test_remark {
+    unsigned short text;                /* +0x00 string number */
+    short component;                    /* +0x02 the part string 0x2724 names */
+};
+
+/* The same as struct lap_time in lap.h. */
+struct run_time {
+    short unknown_00;                   /* +0x00 */
+    short hours;                        /* +0x02 */
+    short minutes;                      /* +0x04 9999 is none */
+    short seconds;                      /* +0x06 */
+    short fraction;                     /* +0x08 thousandths of a second */
+    char unknown_0a[2];                 /* +0x0a */
+};
+
+/* One run of a test session. finish_test_run (0x004fc400) fills it and draw_test_report_page (0x004fb680) lists it.
+ * A run can earn six remarks, two more than fit, so the original can write over was_completed and the bytes behind it. */
 struct test_run {
-    short value[26];                    /* +0x00 */
+    short driver;                       /* +0x00 index in drivers */
+    char setup_name[10];                /* +0x02 file name of the set-up, without folder and extension */
+    unsigned char remark_count;         /* +0x0c */
+    char unknown_0d;                    /* +0x0d */
+    struct run_time time;               /* +0x0e from last_lap_times when the run ends */
+    struct test_remark remarks[4];      /* +0x1a */
+    short was_completed;                /* +0x2a */
+    char unknown_2c[8];                 /* +0x2c */
 };
 
 struct team {
@@ -131,12 +155,12 @@ struct team {
     unsigned char sponsor_count;        /* +0x1ee */
     unsigned char merchandising_time;   /* +0x1ef percent of the commercial department's time, string 0x1f47 */
     unsigned char sponsor[30];          /* +0x1f0 by place on the car; 0xff is empty */
-    int sponsor_value[30];              /* +0x20e */
+    unsigned int sponsor_value[30];     /* +0x20e */
     unsigned char sponsor_races_left[30]; /* +0x286 */
     unsigned char sponsor_races[30];    /* +0x2a4 */
     unsigned char sponsor_is_one_off[30]; /* +0x2c2 by place on the car; books the money under One-off (finish_race) */
     unsigned char goods_state[20];      /* +0x2e0 merchandise: 0 sells, 0x1a costs, 0xff is empty */
-    int goods_value[20];                /* +0x2f4 */
+    unsigned int goods_value[20];       /* +0x2f4 */
     unsigned char goods_races_left[20]; /* +0x344 */
     unsigned char goods_races[20];      /* +0x358 */
     struct line_share line_share[3];    /* +0x36c designer, engineer, mechanic */
@@ -176,12 +200,12 @@ struct team {
     char field_876[34];                 /* +0x876 */
     struct season_result history[10];   /* +0x898 */
     unsigned int loan;                  /* +0x9b0 "Loan amount" */
-    int loan_borrow;                    /* +0x9b4 "Borrow" */
+    unsigned int loan_borrow;           /* +0x9b4 "Borrow" */
     int loan_repay;                     /* +0x9b8 "Repay" */
-    int cash;                           /* +0x9bc "Cash in bank" */
+    unsigned int cash;                  /* +0x9bc "Cash in bank" */
     int loan_interest;                  /* +0x9c0 */
     int total_debt;                     /* +0x9c4 "Total Debt:" */
-    int loan_races_left;                /* +0x9c8 */
+    unsigned int loan_races_left;       /* +0x9c8 */
     int loan_instalment;                /* +0x9cc next payment */
     int loan_remaining;                 /* +0x9d0 */
     int cash_last_race;                 /* +0x9d4 */
@@ -228,6 +252,6 @@ extern struct team teams[14];
 /* Unused. They round this header up to a whole number of the compiler's symbol blocks, so that
  * including it leaves operand order alone. `python tools/match_read.py padding` works out how many. */
 extern int team_padding_0, team_padding_1, team_padding_2, team_padding_3, team_padding_4,
-    team_padding_5, team_padding_6, team_padding_7;
+    team_padding_5;
 
 #endif

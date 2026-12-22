@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00518d50.
 
 #include "team.h"
+#include "track.h"
 
 extern unsigned char unsaved_changes;
 extern short test_track;
@@ -18,15 +19,6 @@ void free_race_cars();
 void show_main_page();
 void clear_old_car_reports();
 void show_car_report_page();
-
-#pragma pack(push, 1)
-struct copy_record {
-    char data[148];
-};
-#pragma pack(pop)
-
-extern struct copy_record DAT_0066d110;
-extern struct copy_record DAT_006ac440;
 
 void start_test_session(int is_new, int kind)
 {
@@ -47,7 +39,7 @@ void start_test_session(int is_new, int kind)
             show_main_page();
             return;
         }
-        DAT_006ac440 = DAT_0066d110;
+        current_track = session_track;
         teams[player_team].test_count = 0;
         teams[player_team].training_area = 0;
         teams[player_team].test_laps = 3;

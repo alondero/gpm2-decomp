@@ -6,14 +6,17 @@
 #include <windows.h>
 #undef sprintf
 
+#include "driver.h"
+#include "team.h"
+
 extern int unused_0;
 extern int unused_1;
+extern int unused_2;
+extern int unused_3;
 extern unsigned char roll_row;
 extern int roll_y;
-extern unsigned char drivers_by_points;
+extern struct driver *drivers_by_points[];
 extern int page_choice_1;
-extern unsigned char DAT_0069eb33;
-extern unsigned char DAT_0069eb3b;
 extern unsigned char text_buffer;
 extern int graphics_buffer;
 extern int app_instance;
@@ -44,32 +47,30 @@ void scroll_drivers_roll(void)
     pp = 0;
     restore_screen();
     while (y_3 < 0x168 && page_choice_1 > gg) {
-        sprintf(this_text, "%d", *(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 0x38) + 1);
+        sprintf(this_text, "%d", drivers_by_points[gg]->position + 1);
         draw_aligned_text(this_text, 0x34, y_3 + 5, 10, 0, 0);
         draw_aligned_text(this_text, 0x32, y_3 + 3, 0xdc, 0, 0);
-        if ((*(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 1) < 0xd) &&
-            ((&DAT_0069eb3b)[(unsigned int)*(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 1) * 0xe78] !=
+        if ((drivers_by_points[gg]->team < 0xd) &&
+            (teams[drivers_by_points[gg]->team].control !=
             2)) {
-            draw_picture((&DAT_0069eb33)
-                [(unsigned int)*(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 1) * 0xe78], 100,
+            draw_picture(teams[drivers_by_points[gg]->team].livery, 100,
                 y_3, 0x80, 0x1e, graphics_buffer);
         }
         y_3 = y_3 + 3;
-        draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&drivers_by_points + gg * 4)), 0xf2, y_3 + 2, 10, 0, 0);
-        if ((&DAT_0069eb3b)[(unsigned int)*(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 1) * 0xe78] ==
+        draw_aligned_text(driver_name_from_byte(drivers_by_points[gg]->id), 0xf2, y_3 + 2, 10, 0, 0);
+        if (teams[drivers_by_points[gg]->team].control ==
             1) {
-            draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&drivers_by_points + gg * 4)), 0xf0, y_3, 0xe0, 0, 0);
+            draw_aligned_text(driver_name_from_byte(drivers_by_points[gg]->id), 0xf0, y_3, 0xe0, 0, 0);
         }
         else {
-            draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&drivers_by_points + gg * 4)), 0xf0, y_3, 0xdc, 0, 0);
+            draw_aligned_text(driver_name_from_byte(drivers_by_points[gg]->id), 0xf0, y_3, 0xdc, 0, 0);
         }
-        sprintf(this_text, "%d", (unsigned int)*(unsigned short *)(*(int *)(&drivers_by_points + gg * 4) + 0x3a));
+        sprintf(this_text, "%d", drivers_by_points[gg]->season_points);
         draw_aligned_text(this_text, 0x21e, y_3 + 2, 10, 0, 0);
         draw_aligned_text(this_text, 0x21c, y_3, 0xdc, 0, 0);
         y_3 = y_3 + 0x20;
         gg = gg + 1;
     }
-LAB_004ec7bd:
     roll_y = roll_y - 4;
     if (roll_y < 0x28) {
         roll_y = roll_y + 0x23;

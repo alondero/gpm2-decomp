@@ -12,6 +12,7 @@ extern int unused_5;
 extern int unused_6;
 extern int unused_7;
 extern int unused_8;
+extern int unused_9;
 extern char compare_unsigned[];
 extern unsigned char raced_track;
 extern char car_was_punished[];
@@ -25,7 +26,6 @@ extern unsigned char races_in_season;
 extern char season_tracks[];
 extern char team_names[];
 extern short race_index;
-extern char DAT_006adb6d[];
 extern char points_for_place[];
 extern short points_for_fastest_lap;
 extern short points_for_pole;
@@ -49,8 +49,6 @@ extern int rand();
 extern int strcpy();
 
 // Below the declarations, because above them it would change the operand order.
-extern int unused_0;
-extern int unused_1;
 #include "car.h"
 #include "chassis.h"
 #include "driver.h"
@@ -273,7 +271,7 @@ void record_race_result(void)
     drivers[driver_4].season_points = drivers[driver_4].season_points + points_for_fastest_lap;
     teams[drivers[driver_4].team].points = teams[drivers[driver_4].team].points + points_for_fastest_lap;
     drivers[driver_4].fastest_laps++;
-    ((char (*)[174])DAT_006adb6d)[driver_4][race_index] = ((unsigned char (*)[174])DAT_006adb6d)[driver_4][race_index] + points_for_fastest_lap;
+    drivers[driver_4].race_points[race_index] += points_for_fastest_lap;
     if (driver_4 >= 0) {
         book_payment(drivers[driver_4].team, 8, 0x1388);
     }
@@ -386,7 +384,7 @@ void record_race_result(void)
                     for (seat_index = 0; seat_index < 3; seat_index++) {
                         driver_a = find_driver(team_2, seat_index);
                         if (driver_a != 0) {
-                            local_6c_c = 0xa - (char)drivers[driver_a - 1].quickness;
+                            local_6c_c = 0xa - drivers[driver_a - 1].quickness;
                         }
                         else {
                             local_6c_c = 0;
@@ -408,7 +406,7 @@ void record_race_result(void)
         }
         else {
             if ((char)drivers[driver_2].latest_position == 1) {
-                drivers[driver_2].morale = (char)drivers[driver_2].morale + 2;
+                drivers[driver_2].morale = drivers[driver_2].morale + 2;
             }
             else {
                 if ((char)drivers[driver_2].latest_position == 2) {
@@ -434,7 +432,7 @@ void record_race_result(void)
                                     case 0:
                                         break;
                                     case 2:
-                                        drivers[driver_2].morale = (char)drivers[driver_2].morale - 2;
+                                        drivers[driver_2].morale = drivers[driver_2].morale - 2;
                                         break;
                                     }
                                     break;
@@ -445,10 +443,10 @@ void record_race_result(void)
                 }
             }
         }
-        if ((char)drivers[driver_2].morale < 0 || (char)drivers[driver_2].morale > 0x80) {
+        if (drivers[driver_2].morale < 0 || drivers[driver_2].morale > 0x80) {
             drivers[driver_2].morale = 0;
         }
-        if ((char)drivers[driver_2].morale > 4) {
+        if (drivers[driver_2].morale > 4) {
             drivers[driver_2].morale = 4;
         }
     }

@@ -5,7 +5,12 @@
 #include "car.h"
 #include "team.h"
 
-extern char DAT_0065125a[];
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern short laps_to_run;
 extern unsigned char session_type;
 extern char session_started;
@@ -72,7 +77,7 @@ void draw_race_order_list(void)
     }
     for (car_4 = 0; car_4 < 0x26; car_4++) {
         for (b = 0; b < 0x26; b++) {
-            if (*(int *)(local_9c_p + b * 4) > *(int *)((char *)&local_a0_i + b * 4)) {
+            if ((*(int *)(local_9c_p + b * 4) + 0) > *(int *)((char *)&local_a0_i + b * 4)) {
                 local_230_l = *(int *)(local_184_l + b * 4);
                 *(int *)(local_184_l + b * 4) = *(int *)(local_188_l + b * 4);
                 *(int *)(local_188_l + b * 4) = local_230_l;
@@ -84,7 +89,7 @@ void draw_race_order_list(void)
                 *(int *)(local_22c_k + b * 4) = laps_a;
                 continue;
             }
-            if (*(int *)(local_9c_p + b * 4) == *(int *)((char *)&local_a0_i + b * 4) && *(int *)(local_184_l + b * 4) < *(int *)(local_188_l + b * 4)) {
+            if ((*(int *)(local_9c_p + b * 4) + 0) == *(int *)((char *)&local_a0_i + b * 4) && *(int *)(local_184_l + b * 4) < *(int *)(local_188_l + b * 4)) {
                 local_230_l = *(int *)(local_184_l + b * 4);
                 *(int *)(local_184_l + b * 4) = *(int *)(local_188_l + b * 4);
                 *(int *)(local_188_l + b * 4) = local_230_l;
@@ -163,7 +168,7 @@ void draw_race_order_list(void)
         draw_text((int)(team_names + teams[race_times[local_238_m].team].name * 0x14), x_a + 0x87, y_a, 0);
         if (car_4 == 0) {
             sprintf((int)text_j, "%d:%.2d:%.2d.%.3d", race_times[local_238_m].hours, race_times[local_238_m].minutes, race_times[local_238_m].seconds, race_times[local_238_m].fraction);
-            local_d8_i = *(short *)(DAT_0065125a + (local_238_m + 0) * 0xe) * 0x64 + race_times[(&local_238_m)[0]].minutes * 0x1770 + race_times[local_238_m].hours * 0x57e40 + race_times[local_238_m].fraction / 0x64;
+            local_d8_i = (race_times[local_238_m].seconds + 0) * 0x64 + race_times[local_238_m].minutes * 0x1770 + race_times[local_238_m].hours * 0x57e40 + race_times[local_238_m].fraction / 0x64;
         }
         else {
             if (*(int *)((char *)&local_a0_i + car_4 * 4) != local_a0_i) {

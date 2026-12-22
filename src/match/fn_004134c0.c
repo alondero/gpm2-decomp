@@ -9,7 +9,6 @@
 #include "control.h"
 #include "driver.h"
 
-extern unsigned char DAT_006adb2b;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int page_subject;
@@ -214,15 +213,15 @@ void draw_team_drivers_page(void)
             draw_text(slot30_3, k + 0x69, 0x118, 0);
             k = k + 8;
             for (inner_3 = 0; inner_3 < 6; inner_3++) {
-                if (4 < (char)(&DAT_006adb2b)[inner_3 + rank_4 * 0xae]) {
-                    (&DAT_006adb2b)[inner_3 + rank_4 * 0xae] = 4;
+                if (4 < (char)(&drivers[rank_4].character)[inner_3]) {
+                    (&drivers[rank_4].character)[inner_3] = 4;
                 }
-                if (4 < (char)(&DAT_006adb2b)[(inner_3 + 6 + 0x40000000 - 0x40000000) + rank_4 * 0xae]) {
-                    (&DAT_006adb2b)[(inner_3 + 6 + 0x40000000 - 0x40000000) + rank_4 * 0xae] = 4;
+                if (4 < (char)(&drivers[rank_4].character)[inner_3 + 6]) {
+                    (&drivers[rank_4].character)[inner_3 + 6] = 4;
                 }
-                draw_text((&short_rating_bars)[(char)(&DAT_006adb2b)[inner_3 + rank_4 * 0xae]],
+                draw_text((&short_rating_bars)[(char)(&drivers[rank_4].character)[inner_3]],
                     k + 0x12, inner_3 * 0xf + 0xcd, 0);
-                draw_text((&short_rating_bars)[(char)(&DAT_006adb2b)[(inner_3 + 6 + 0x40000000 - 0x40000000) + rank_4 * 0xae]],
+                draw_text((&short_rating_bars)[(char)(&drivers[rank_4].character)[inner_3 + 6]],
                     k + 0x76, inner_3 * 0xf + 0xcd, 0);
             }
             text_colour = 0xb;

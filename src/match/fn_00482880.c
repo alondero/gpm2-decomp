@@ -174,7 +174,7 @@ void draw_race_panel(int mask, int now)
             if (this_control != -1 && focus_car != -1) {
                 x = page_controls[this_control].left;
                 y = page_controls[this_control].top - 0x16;
-                local_1 = (char)cars[focus_car].tyres[cars[focus_car].tyre_set].condition;
+                local_1 = cars[focus_car].tyres[cars[focus_car].tyre_set].condition;
                 local_1 = local_1 < 0x64 ? local_1 : 0x64;
                 sprintf((int)this_text, "%d%%", local_1);
                 restore_area(x, y, 0x3c, 0x11);

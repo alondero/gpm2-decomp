@@ -70,7 +70,7 @@ void draw_engine_details(int redraw)
     if (this_count == 0) {
         redraw_text(" ------", 0x11d, 0x69, 100, 0);
     }
-    draw_text((&rating_bars)[(char)engines[page_subject].quality], 0xfa, 0xb9, 0)
+    draw_text((&rating_bars)[engines[page_subject].quality], 0xfa, 0xb9, 0)
         ;
     coord_9 = 0xaa;
     trim_name(&manufacturer_names + engines[page_subject].manufacturer * 0x14, filename_6);

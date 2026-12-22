@@ -39,11 +39,11 @@ void draw_choose_engine_row(int engine, int redraw)
     }
     draw_text(&engine_names + engine * 0x14, i + 0x1e, j, 0);
     if (chosen_engine == engine) {
-        draw_text((&long_rating_bars)[(char)engines[engine].quality], i + 0x8c,
+        draw_text((&long_rating_bars)[engines[engine].quality], i + 0x8c,
             j, 0);
     }
     else {
-        draw_text((&rating_bars)[(char)engines[engine].quality], i + 0x8c,
+        draw_text((&rating_bars)[engines[engine].quality], i + 0x8c,
             j, 0);
     }
     draw_line(panel_controls[2].left, j + 0x10, panel_controls[2].right, j + 0x10, 0xe);

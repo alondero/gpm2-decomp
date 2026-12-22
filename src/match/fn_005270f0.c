@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005270f0.
 
+#include "track.h"
+
 extern int setup_is_for_testing;
 extern short page_context;
 extern int circuit_choice_from_setup;
@@ -10,20 +12,11 @@ void show_main_page();
 void load_icon_bar();
 void load_car_setup_page();
 
-#pragma pack(push, 1)
-struct mode_record {
-    char data[148];
-};
-#pragma pack(pop)
-
-extern struct mode_record DAT_006ac440;
-extern struct mode_record DAT_006b65f0[];
-
 void return_from_testing()
 {
     int pp;
 
-    DAT_006ac440 = DAT_006b65f0[season_tracks[race_index]];
+    current_track = tracks[season_tracks[race_index]];
     load_icon_bar();
     pp = 1;
     goto dispatch;

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00444620.
 
+#include "team.h"
 #include "control.h"
 
 extern short page_context;
@@ -8,8 +9,6 @@ extern char new_game_is_open;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char team_names[];
-extern char DAT_0069eb30[];
-extern char DAT_0069eb31[];
 extern int mouse_y;
 extern char panel_text[];
 extern char ui_mode;
@@ -110,8 +109,8 @@ void customise_teams_panel_action(void)
         return;
     default:
         d = panel_control - 1 | 1;
-        strcpy((int)(team_names + *(unsigned char *)(DAT_0069eb30 + (d - 5 >> 1) * 0xe78) * 0x14), (int)(panel_text + d * 0x32));
-        strcpy(*(int *)(manager_names + *(unsigned char *)(DAT_0069eb31 + (d - 5 >> 1) * 0xe78) * 4), (int)(panel_text + (d + 1) * 0x32));
+        strcpy((int)(team_names + teams[d - 5 >> 1].name * 0x14), (int)(panel_text + d * 0x32));
+        strcpy(*(int *)(manager_names + teams[d - 5 >> 1].manager * 4), (int)(panel_text + (d + 1) * 0x32));
         return;
     }
 }

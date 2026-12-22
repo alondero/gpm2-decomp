@@ -37,9 +37,9 @@ void draw_test_report_page(void)
     int col1_3;
     char the_text[200];
     int i;
-    unsigned short *local_2;
+    struct test_remark *local_2;
     int k;
-    short *psVar2;
+    struct test_run *psVar2;
     char *slot8_4;
     char *slot7_4;
     char *slot6_4;
@@ -87,11 +87,11 @@ void draw_test_report_page(void)
     text_colour = 0xb;
     for (m = 0; m < teams[player_team].test_count;
         m = m + 1) {
-        psVar2 = (short *)(teams[player_team].tests[m].value);
+        psVar2 = &teams[player_team].tests[m];
         draw_number(m + 1, x_3, i, 0);
-        draw_text(driver_name((int)*psVar2), the_x, i, 0);
-        draw_text((char *)psVar2 + 2, col1_3, i, 0);
-        if ((*(unsigned short *)((char *)psVar2 + 0x2a) == 0) || (*(short *)((char *)psVar2 + 0x12) == 9999)) {
+        draw_text(driver_name(psVar2->driver), the_x, i, 0);
+        draw_text(psVar2->setup_name, col1_3, i, 0);
+        if ((*(unsigned short *)&psVar2->was_completed == 0) || (psVar2->time.minutes == 9999)) {
             LoadStringA(app_instance, 0x272b, &text_buffer, 0xff);
             slot7_4 = &text_buffer;
             strcpy(the_text, slot7_4);
@@ -99,26 +99,26 @@ void draw_test_report_page(void)
             i = i + 0x10;
         }
         else {
-            sprintf(the_text, "%d:%.2d:%.3d", (int)*(short *)((char *)psVar2 + 0x12),
-                (int)*(short *)((char *)psVar2 + 0x14), (int)*(short *)((char *)psVar2 + 0x16));
+            sprintf(the_text, "%d:%.2d:%.3d", psVar2->time.minutes,
+                psVar2->time.seconds, psVar2->time.fraction);
             draw_text(the_text, col2_3, i, 0);
-            local_2 = (unsigned short *)((char *)psVar2 + 0x1a);
+            local_2 = psVar2->remarks;
             if (teams[player_team].test_count - 1 == m) {
-                local_1 = (unsigned int)*(unsigned char *)((char *)psVar2 + 0xc);
-                load_helmet((int)*psVar2);
+                local_1 = psVar2->remark_count;
+                load_helmet(psVar2->driver);
                 draw_picture(0, 0x21f, 0x20, 0x40, 0x40, scratch_buffer);
                 text_colour = 0xb;
-                draw_text(driver_name((int)*psVar2), 0x212 - text_width(driver_name((int)*psVar2), 0), 0x2d, 0);
+                draw_text(driver_name(psVar2->driver), 0x212 - text_width(driver_name(psVar2->driver), 0), 0x2d, 0);
             }
             else {
                 local_1 = 1;
             }
             for (g = 0; g < ((int)local_1); g = g + 1) {
-                LoadStringA(app_instance, (unsigned int)*local_2, &text_buffer, 0xff);
+                LoadStringA(app_instance, local_2->text, &text_buffer, 0xff);
                 slot8_4 = &text_buffer;
-                sprintf(the_text, slot8_4, (&component_names)[(short)local_2[1]]);
+                sprintf(the_text, slot8_4, (&component_names)[local_2->component]);
                 draw_text(the_text, col3_3, i, 0);
-                local_2 = local_2 + 2;
+                local_2 = local_2 + 1;
                 i = i + 0x10;
             }
         }

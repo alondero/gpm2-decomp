@@ -28,7 +28,7 @@ void fit_session_tyres(void)
                 the_count = 0;
                 for (this_tyre_set = 0; this_tyre_set < 8; this_tyre_set = this_tyre_set + 1) {
                     if ((cars[this_car].tyres[this_tyre_set].compound != 0) &&
-                        ((char)cars[this_car].tyres[this_tyre_set].condition < 'd')) {
+                        (cars[this_car].tyres[this_tyre_set].condition < 100)) {
                         the_count = the_count + 1;
                     }
                 }

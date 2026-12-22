@@ -5,7 +5,7 @@
 
 int sponsorship_income(int team)
 {
-    int result;
+    unsigned int result;
     int i;
 
     for (i = 0, result = 0; i < 0x1e; i++) {

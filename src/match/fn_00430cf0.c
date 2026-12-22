@@ -4,6 +4,13 @@
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 extern unsigned char part_count;
 int reset_sponsors(void);
 int work_out_insurance(unsigned int team);

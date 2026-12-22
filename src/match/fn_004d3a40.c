@@ -253,7 +253,7 @@ void draw_developer_values(void)
             drivers[page_choice_3].championship_bonus);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, "Morale = %d.", (int)(char)drivers[page_choice_3].morale);
+        sprintf(text, "Morale = %d.", (int)drivers[page_choice_3].morale);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
         break;
@@ -273,7 +273,7 @@ void draw_developer_values(void)
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
         sprintf(text, "Morale = %d.",
-            (int)(char)drivers[page_choice_3 + 16].morale);
+            (int)drivers[page_choice_3 + 16].morale);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
         break;
@@ -293,7 +293,7 @@ void draw_developer_values(void)
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
         sprintf(text, "Morale = %d.",
-            (int)(char)drivers[page_choice_3 + 32].morale);
+            (int)drivers[page_choice_3 + 32].morale);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
         break;

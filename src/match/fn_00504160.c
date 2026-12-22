@@ -10,9 +10,6 @@
 #include "chassis.h"
 #include "team.h"
 
-extern unsigned char DAT_006ac4fc;
-extern unsigned char DAT_006ad16c;
-extern unsigned char DAT_006b3d4c;
 extern unsigned char game_folder;
 int find_department_head(unsigned int kind, unsigned int team);
 int send_file(unsigned int target, LPCSTR name, unsigned char kind);
@@ -46,19 +43,19 @@ void send_team_file(unsigned int target, int team, unsigned int kind)
         switch(the_outer) {
         case 0:
             for (packet_2.inner = 0; packet_2.inner < 5; packet_2.inner = packet_2.inner + 1) {
-                *packet_2.cursor = (&DAT_006b3d4c)[the_result * 0x13 * 4 + packet_2.inner * 2];
+                *packet_2.cursor = designers[packet_2.inner * 0 + the_result].assistants[packet_2.inner];
                 packet_2.cursor = packet_2.cursor + 1;
             }
             break;
         case 1:
             for (packet_2.inner = 0; packet_2.inner < 5; packet_2.inner = packet_2.inner + 1) {
-                *packet_2.cursor = (&DAT_006ac4fc)[the_result * 0x13 * 4 + packet_2.inner * 2];
+                *packet_2.cursor = engineers[packet_2.inner * 0 + the_result].assistants[packet_2.inner];
                 packet_2.cursor = packet_2.cursor + 1;
             }
             break;
         case 2:
             for (packet_2.inner = 0; packet_2.inner < 5; packet_2.inner = packet_2.inner + 1) {
-                *packet_2.cursor = (&DAT_006ad16c)[the_result * 0x13 * 4 + packet_2.inner * 2];
+                *packet_2.cursor = mechanics[packet_2.inner * 0 + the_result].assistants[packet_2.inner];
                 packet_2.cursor = packet_2.cursor + 1;
             }
             break;

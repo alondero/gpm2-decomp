@@ -48,7 +48,7 @@ void draw_bank_mail(int team)
         LoadStringA(app_instance, 0x229e, (int)text_buffer, 0xff);
         this_text = (int)text_buffer;
         draw_text(this_text, 0x78, 0x64, 0);
-        if ((unsigned int)teams[team].loan_races_left < 0x20) {
+        if (teams[team].loan_races_left < 0x20) {
             LoadStringA(app_instance, 0x229f, (int)text_buffer, 0xff);
             format_6 = (int)text_buffer;
             sprintf((int)text_9, format_6, prefixed_money_text("", mail[team][page_choice_3].values[1]));
@@ -78,7 +78,7 @@ void draw_bank_mail(int team)
         LoadStringA(app_instance, 0x22a3, (int)text_buffer, 0xff);
         text_2 = (int)text_buffer;
         draw_text(text_2, 0x78, 0x64, 0);
-        if ((unsigned int)teams[team].loan_races_left > 0) {
+        if (teams[team].loan_races_left > 0) {
             LoadStringA(app_instance, 0x22a4, (int)text_buffer, 0xff);
             format_a = (int)text_buffer;
             sprintf((int)text_9, format_a, prefixed_money_text("", mail[team][page_choice_3].values[1]));

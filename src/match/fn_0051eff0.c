@@ -52,7 +52,7 @@ void stall_cars(void)
         if (cars[loop_4].state == 0x85) continue;
         if (cars[loop_4].state == 0x13) continue;
         if (cars[loop_4].state == 0x8e) continue;
-        the_random = ((int)(char)drivers[cars[loop_4].driver].experience * 0x23 + 0x1a) * rand() / 0x7fff;
+        the_random = ((int)drivers[cars[loop_4].driver].experience * 0x23 + 0x1a) * rand() / 0x7fff;
         if ((the_random == 0) && (!flag_2)) {
             if (session_type == 5) {
                 cars[loop_4].state = 0x8f;

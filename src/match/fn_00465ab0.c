@@ -11,15 +11,23 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_12;
+extern int unused_13;
+extern int unused_14;
 extern char compare_unsigned[];
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
 extern short minimum_weight;
 extern unsigned short banned_driver_aids;
-extern char DAT_0069f16c[];
 extern unsigned char season_number;
-extern char DAT_006b2254[];
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
@@ -365,7 +373,7 @@ void draw_mechanics_report_page(void)
                     _f.component = *(int *)((char *)&_f.local_218 + _f.i * 4);
                     if (part_can_be_changed(page_choice_1, page_choice_2, _f.component) != 0) {
                         part_name(page_choice_1, page_choice_2, _f.component, 0, (int)&_f.part_3);
-                        if (((unsigned char (*)[16])(DAT_0069f16c + (int)((unsigned int)_f.part_3 + 1) + player_team * 0xe78))[_f.component][0] < 0x10) {
+                        if (teams[(&player_team)[0]].part_owned[_f.component][_f.part_3 + 1] < 0x10) {
                             LoadStringA(app_instance, 0x265e, (int)text_buffer, 0xff);
                             _f.format_14 = (int)text_buffer;
                             sprintf(strchr((int)&_f.text_18, 0), _f.format_14, *(int *)(component_names + _f.component * 4));
@@ -377,7 +385,7 @@ void draw_mechanics_report_page(void)
                 if (_f.i < 0x64) {
                     for (_f.i = 0; _f.i < 4; _f.i++) {
                         _f.component = *(int *)((char *)&_f.local_218 + _f.i * 4);
-                        if (*(unsigned char *)(DAT_0069f16c + (int)((unsigned int)*(unsigned char *)(part_count + _f.component) - 1 + player_team * 0xe78) + _f.component * 0x10) != *(unsigned char *)(part_count + _f.component) - 1) {
+                        if (teams[player_team].part_owned[_f.component][*(unsigned char *)(part_count + _f.component) - 1] != *(unsigned char *)(part_count + _f.component) - 1) {
                             LoadStringA(app_instance, 0x265f, (int)text_buffer, 0xff);
                             _f.format_13 = (int)text_buffer;
                             sprintf(strchr((int)&_f.text_18, 0), _f.format_13, *(int *)(component_names + _f.component * 4));
@@ -598,7 +606,7 @@ void draw_mechanics_report_page(void)
                         if (part_can_be_changed(page_choice_1, page_choice_2, _f.component) != 0) {
                             part_name(page_choice_1, page_choice_2, _f.component, 0, (int)&_f.part_3);
                             for (_f.local_7f4 = 0xf; _f.local_7f4 >= 0; _f.local_7f4--) {
-                                if (((unsigned char (*)[16])(&teams[player_team].part_owned[0][_f.local_7f4]))[_f.component][0] < *(unsigned char *)(part_count + _f.component) && ((short (*)[3])DAT_006b2254)[(_f.component << 4) + _f.local_7f4][0] < parts[(_f.component << 4) + _f.part_3].score) {
+                                if (((unsigned char (*)[16])(&teams[player_team].part_owned[0][_f.local_7f4]))[_f.component][0] < *(unsigned char *)(part_count + _f.component) && parts[(_f.component << 4) + _f.part_3].score > parts[(_f.component << 4) + _f.local_7f4].score) {
                                     _f.local_8c8 = _f.count;
                                     _f.count++;
                                     strcpy((int)(&((char *)&_f)[_f.local_8c8 * 0x64 + 0x3a0]), *(int *)(component_names + _f.component * 4));

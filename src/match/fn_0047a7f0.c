@@ -4,6 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
+#include "team.h"
+
 extern char mail_count;
 extern short page_context;
 extern unsigned char offered_sponsor;
@@ -11,7 +13,6 @@ extern unsigned int deal_amount;
 extern unsigned char deal_races;
 extern unsigned char offered_zone;
 extern int page_choice_3;
-extern char DAT_0069edf2;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned char title_buffer;
@@ -45,7 +46,7 @@ void sponsor_deal_page_action(void)
             *(short *)(&mail_count + player_team * 2) = (short)page_choice_3;
             sign_sponsor(offered_sponsor, (int)player_team, offered_zone, deal_amount, deal_races);
             *(unsigned short *)(&mail_count + player_team * 2) = uVar1;
-            ((char (*)[0xe78])&DAT_0069edf2)[player_team][offered_zone] = 1;
+            teams[player_team].sponsor_is_one_off[offered_zone] = 1;
             if (page_context == 10) {
                 show_new_mail_page();
             }

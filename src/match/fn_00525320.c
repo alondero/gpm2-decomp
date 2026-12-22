@@ -1,19 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00525320.
 
-#include "course.h"
-#include "control.h"
-
 extern int editor_right_position;
-extern char DAT_006811a0[];
 extern int editor_left_position;
-extern int DAT_0068ec62;
 extern char page_text[];
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
 extern short track_number;
-extern int unused_0;
 extern int save_file();
 extern int next_page_text_field();
 extern int open_race_page();
@@ -24,6 +18,13 @@ extern int show_editor_speeds();
 extern int refresh_editor_positions();
 extern int atoi();
 extern int sprintf();
+
+// Below the declarations, because above them it would change the operand order.
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+#include "course.h"
+#include "control.h"
 
 void track_edit_page_key(void)
 {

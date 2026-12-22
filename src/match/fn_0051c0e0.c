@@ -9,18 +9,16 @@
 #include "team.h"
 
 extern unsigned char roll_row;
-extern unsigned char last_grand_prix;
-extern int roll_y;
-extern unsigned char roll_length;
-extern unsigned char team_names;
-extern unsigned short DAT_006b1ca2;
-extern unsigned char DAT_006b1ca4;
-extern unsigned short qualifying_count;
-extern unsigned char text_buffer;
-extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
+extern unsigned char roll_length;
 extern unsigned int scratch_buffer;
 extern unsigned int active_control;
+extern unsigned short qualifying_count;
+extern unsigned char team_names;
+extern unsigned int graphics_buffer;
+extern int roll_y;
+extern unsigned char last_grand_prix;
+extern unsigned char text_buffer;
 unsigned char * driver_name(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
@@ -74,7 +72,7 @@ void scroll_qualifying_times(void)
     if (roll_y < 0x28) {
         roll_y = roll_y + 0x23;
         ++roll_row;
-        if (roll_length == roll_row) {
+        if (roll_row == roll_length) {
             roll_y = 0x168;
             roll_row = 0;
         }

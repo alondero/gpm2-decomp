@@ -6,7 +6,7 @@
 #include "window.h"
 #include "car.h"
 
-extern unsigned char *DAT_00590102;
+extern int unused_0;
 extern short focus_car;
 extern unsigned short view_follows_focus;
 extern short view_car;
@@ -57,7 +57,7 @@ void draw_helicopter_view(void)
         if (height_2 + y_3 >= 400) {
             y_3 = 400 - height_2;
         }
-        if (*DAT_00590102 == 0) {
+        if (*(unsigned char *)windows[0].framebuffer == 0) {
             if (push_window(0) == -1) {
                 dd = 0;
             }

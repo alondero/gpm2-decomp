@@ -7,7 +7,6 @@
 
 extern int page_choice_1;
 extern int page_choice_2;
-extern char DAT_0069f16c[];
 extern char unsaved_changes;
 extern int mouse_x;
 extern char text_buffer[];
@@ -113,7 +112,7 @@ void manufacturing_page_action(void)
             icon_bar_action();
         }
         else {
-            if (*(unsigned char *)(DAT_0069f16c + (int)((unsigned int)*(unsigned char *)(part_count + local_12) - 1 + player_team * 0xe78) + local_12 * 0x10) == *(unsigned char *)(part_count + local_12) - 1) {
+            if (teams[player_team].part_owned[local_12][*(unsigned char *)(part_count + local_12) - 1] == *(unsigned char *)(part_count + local_12) - 1) {
                 release_control();
                 active_control = 0x270f;
                 LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);

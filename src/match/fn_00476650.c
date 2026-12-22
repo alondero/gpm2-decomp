@@ -5,7 +5,6 @@
 #include "team.h"
 
 extern int page_choice_1;
-extern char DAT_0069eea0[];
 extern int mouse_x;
 extern short player_team;
 extern int active_control;
@@ -71,8 +70,8 @@ void design_spending_page_action(void)
     case 0x18:
     case 0x1b:
     case 0x1e:
-        if (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 6) / 3 * 2 + page_choice_1 * 0x18) < 0x64 && unshared_line_percent(player_team, page_choice_1) > 0) {
-            (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 6) / 3 * 2 + page_choice_1 * 0x18))++;
+        if (teams[player_team].line_share[page_choice_1].line[(active_control - 6) / 3] < 0x64 && unshared_line_percent(player_team, page_choice_1) > 0) {
+            (teams[player_team].line_share[page_choice_1].line[(active_control - 6) / 3])++;
         }
         return;
     case 7:
@@ -84,8 +83,8 @@ void design_spending_page_action(void)
     case 0x19:
     case 0x1c:
     case 0x1f:
-        if (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 7) / 3 * 2 + page_choice_1 * 0x18) > 0) {
-            (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 7) / 3 * 2 + page_choice_1 * 0x18))--;
+        if (teams[player_team].line_share[page_choice_1].line[(active_control - 7) / 3] > 0) {
+            (teams[player_team].line_share[page_choice_1].line[(active_control - 7) / 3])--;
         }
         return;
     case 8:
@@ -99,7 +98,7 @@ void design_spending_page_action(void)
     case 0x20:
         local_5 = mouse_x - (page_controls[active_control].left + 0xa);
         local_3 = unshared_line_percent(player_team, page_choice_1);
-        local_c = *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + page_choice_1 * 0x18);
+        local_c = teams[player_team].line_share[page_choice_1].line[(active_control - 8) / 3];
         local_4 = (active_control - 8) / 3;
         local_2 = 0x82;
         local_1 = local_4 * 0x14 + 0x82;
@@ -107,7 +106,7 @@ void design_spending_page_action(void)
         if (local_5 - local_c > local_3) {
             local_5 = local_c + local_3;
         }
-        *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + page_choice_1 * 0x18) = local_5;
+        teams[player_team].line_share[page_choice_1].line[(active_control - 8) / 3] = local_5;
         return;
         break;
     default:

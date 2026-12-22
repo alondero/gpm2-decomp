@@ -7,7 +7,6 @@
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char DAT_0069f050[];
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
@@ -104,7 +103,7 @@ void draw_driver_aids_page(void)
         local_8 = *(int *)((char *)&local_18 + n * 4) + 0x1e;
         draw_text(*(int *)(research_line_names + n * 4), local_8 - (text_width(*(int *)(research_line_names + n * 4), 0) >> 1), *(int *)((char *)&local_5 + n * 4) - 0x12, 0);
         if (player_team == page_choice_1 || developer_mode != 0 || page_context == 6) {
-            value_n = *(unsigned char *)(DAT_0069f050 + n + page_choice_1 * 0xe78);
+            value_n = teams[page_choice_1].line_progress[n];
             LoadStringA(app_instance, 0x23a4, (int)text_buffer, 0xff);
             format_2 = (int)text_buffer;
             sprintf((int)text, format_2, value_n / 0xa);
@@ -113,7 +112,7 @@ void draw_driver_aids_page(void)
             strcpy((int)text, "???");
             value_n = 0x64;
             m = *(int *)((char *)&local_5 + n * 4) + 0x2f;
-            local_25 = *(unsigned char *)(DAT_0069f050 + n + page_choice_1 * 0xe78);
+            local_25 = teams[page_choice_1].line_progress[n];
             line_progress_4 = teams[player_team].line_progress[n];
             if (line_progress_4 == local_25) {
                 the_record.text_3 = 0x3d;
@@ -142,7 +141,7 @@ void draw_driver_aids_page(void)
         draw_text((int)text, local_8 - (text_width((int)text, 0) >> 1), *(int *)((char *)&local_5 + n * 4) + 0x2e, 0);
         draw_driver_aid(n, 0);
         if (page_context == 6) {
-            local_90 = *(unsigned char *)(DAT_0069f050 + n + page_choice_1 * 0xe78);
+            local_90 = teams[page_choice_1].line_progress[n];
             line_progress = teams[player_team].line_progress[n];
             if (line_progress < local_90) {
                 picture_2 = 0;

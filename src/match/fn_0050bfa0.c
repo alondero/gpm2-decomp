@@ -30,15 +30,15 @@ void raise_morale_after_test(void)
             (engineers[person].morale)++;
         }
         person = find_driver((int)player_team, 0) - 1;
-        if ((char)drivers[person].morale < 4) {
+        if (drivers[person].morale < 4) {
             drivers[person].morale++;
         }
         person = find_driver((int)player_team, 1) - 1;
-        if ((char)drivers[person].morale < 4) {
+        if (drivers[person].morale < 4) {
             drivers[person].morale++;
         }
         person = find_driver((int)player_team, 2) - 1;
-        if ((person >= 0) && ((char)drivers[person].morale < 4)) {
+        if ((person >= 0) && (drivers[person].morale < 4)) {
             drivers[person].morale++;
         }
     }

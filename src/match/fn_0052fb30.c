@@ -29,7 +29,7 @@ unsigned int car_passes_check(int car, UINT string_id)
 
     if ((car_is_legal((int)cars[car].team,
         cars[car].seat, problems) == 0 &&
-        (10000 < (unsigned int)teams[cars[car].team].cash)
+        (10000 < teams[cars[car].team].cash)
         ) && ((rand() * 3) / 0x7fff == 0)) {
         if (teams[cars[car].team].control == 1) {
             if (network_mode != 0) {

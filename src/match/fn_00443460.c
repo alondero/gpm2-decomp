@@ -60,7 +60,7 @@ void choose_circuit_page_action(void)
         }
         else {
             this_amount = cost_of_testing(player_team, chosen_circuit);
-            if ((unsigned int)teams[player_team].cash >= this_amount) {
+            if (teams[player_team].cash >= this_amount) {
                 LoadStringA(app_instance, 0x1da6, (int)text_buffer, 0xff);
                 format_6 = (int)text_buffer;
                 sprintf((int)text_9, format_6, (int)(tracks[chosen_circuit].name), money_text(this_amount), money_text_2(0x7d0));

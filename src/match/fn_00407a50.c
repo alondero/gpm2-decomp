@@ -22,7 +22,7 @@ unsigned int change_cash(int team, int amount)
     else {
         return 3;
     }
-    if ((unsigned int)teams[team].cash <= 0) {
+    if (teams[team].cash <= 0) {
         teams[team].cash = 0;
         return 3;
     }

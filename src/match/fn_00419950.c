@@ -7,7 +7,7 @@
 
 extern int unused_0;
 extern int unused_1;
-extern char DAT_0069f2a6[];
+extern int unused_2;
 extern int sponsor_order[];
 extern short player_team;
 extern int find_largest_bonuses();
@@ -115,10 +115,10 @@ int driver_reply(int team, int driver, int salary, int races, int race_bonus, in
             return 1;
         }
     }
-    if ((0x78 - (5 - (char)drivers[driver].character) * 5) * salary_p / 0x64 > salary) {
+    if ((0x78 - (5 - drivers[driver].character) * 5) * salary_p / 0x64 > salary) {
         return 1;
     }
-    if ((0x6e - (5 - (char)drivers[driver].ambition) * 2) * salary_p / 0x64 > salary) {
+    if ((0x6e - (5 - drivers[driver].ambition) * 2) * salary_p / 0x64 > salary) {
         return 1;
     }
     if (races < 0x10 && drivers[driver].fame > 0x10) {
@@ -144,10 +144,10 @@ int driver_reply(int team, int driver, int salary, int races, int race_bonus, in
     if (drivers[driver].seat == 2) {
         local_18_b -= 5;
     }
-    if (teams[the_team].position < *(unsigned char *)(DAT_0069f2a6 + team * 0xe78)) {
+    if (teams[the_team].position < teams[team].position) {
         this_position = teams[team].position - teams[the_team].position;
         local_18_b += this_position * 0xa;
-        if (teams[team].position - teams[the_team].position >= 7 - (char)drivers[driver].ambition) {
+        if (teams[team].position - teams[the_team].position >= 7 - drivers[driver].ambition) {
             return 0x11;
         }
     }
@@ -166,7 +166,7 @@ int driver_reply(int team, int driver, int salary, int races, int race_bonus, in
         return 3;
     }
     if (this_morale > 2 && races < 0x10) {
-        if (teams[the_team].position < *(unsigned char *)(DAT_0069f2a6 + team * 0xe78) && races < 0x1f) {
+        if ((teams[the_team].position + 0) < teams[team].position && races < 0x1f) {
             return 0xd;
         }
         else {
@@ -186,7 +186,7 @@ int driver_reply(int team, int driver, int salary, int races, int race_bonus, in
             return 7;
         }
     }
-    if (role == 1 && drivers[driver].seat == 0 && teams[the_team].position < *(unsigned char *)(DAT_0069f2a6 + team * 0xe78)) {
+    if (role == 1 && drivers[driver].seat == 0 && (teams[the_team].position + 0) < teams[team].position) {
         return 8;
     }
     if (teams[player_team].dismissals > 5) {

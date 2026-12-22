@@ -1,13 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041d970.
 
+#include "staff.h"
 #include "control.h"
 
 extern char page_text;
-extern char DAT_0069d268;
-extern char DAT_006ac506;
-extern char DAT_006ad176;
-extern char DAT_006b3d56;
 extern char text_colour;
 extern int page_subject;
 extern char staff_kind;
@@ -28,16 +25,16 @@ void draw_assistant_salary(int control, int flags)
     width_9 = (5 - control) * 6;
     switch(staff_kind) {
     case 4:
-        value_2 = *(long *)(&DAT_006b3d56 + (5 - control) * 4 + page_subject * 0x4c);
+        value_2 = designers[page_subject].assistant_salary[5 - control];
         break;
     case 5:
-        value_2 = *(long *)(&DAT_006ac506 + (5 - control) * 4 + page_subject * 0x4c);
+        value_2 = engineers[page_subject].assistant_salary[5 - control];
         break;
     case 6:
-        value_2 = *(long *)(&DAT_006ad176 + (5 - control) * 4 + page_subject * 0x4c);
+        value_2 = mechanics[page_subject].assistant_salary[5 - control];
         break;
     case 7:
-        value_2 = *(long *)(&DAT_0069d268 + (5 - control) * 4 + page_subject * 0x4e);
+        value_2 = commercial_managers[page_subject].assistant_salary[5 - control];
         break;
     }
     text_colour = 0xb;

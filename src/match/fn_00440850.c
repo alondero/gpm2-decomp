@@ -45,7 +45,7 @@ void draw_customise_engine_row(int row, int redraw)
         the_text = (&ability_names)[commercial_managers[row].ability];
         break;
     case 5:
-        the_text = (&ability_names)[(char)engines[row].quality];
+        the_text = (&ability_names)[engines[row].quality];
         break;
     }
     text_colour = 0xb;

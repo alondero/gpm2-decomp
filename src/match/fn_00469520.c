@@ -13,7 +13,7 @@ unsigned int driver_can_report(unsigned int team, int seat)
         return 1;
     }
     index = find_driver(team, seat);
-    if (index-- != 0 && (char)drivers[index].experience >= 3) {
+    if (index-- != 0 && drivers[index].experience >= 3) {
         return 1;
     }
     return 0;

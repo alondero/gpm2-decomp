@@ -6,7 +6,6 @@
 #include "control.h"
 
 extern unsigned int page_flags;
-extern unsigned char DAT_00692f91;
 extern int (*page_handler)();
 extern unsigned int page_event;
 extern unsigned int window_handle;
@@ -32,7 +31,7 @@ void page_mouse_down(void)
                 active_control = 9999;
             }
             else if (page_controls[active_control].type == 3) {
-                if (((&DAT_00692f91)[active_control * 0x40] & 4) == 4) {
+                if ((page_controls[active_control].pressed_picture & 0x400) == 0x400) {
                     selected = active_control;
                     active_control = 0xfffffffe;
                     (*page_handler)();

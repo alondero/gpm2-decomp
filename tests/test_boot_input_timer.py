@@ -186,12 +186,14 @@ def end_running_session_ok(process, hwnd, continue_qualifying_results=True):
     if not dialog:
         pytest.fail("timed out waiting for dialog 'End Session'")
     click_dialog_button(dialog, IDOK)
-    lines = wait_for_trace(TRACE, "race_session_end", process, timeout=10)
-    time.sleep(0.2)
-    lines = trace_lines(TRACE)
+    # Every ended session traces where it continues; type two shows the results page, which waits for Enter.
+    ended = sum("session_continue target=" in line for line in before)
+    lines = wait_for_trace_count(TRACE, "session_continue target=", ended + 1, process)
     if continue_qualifying_results and any(
-        "qualifying_end_results_ready type=2" in line for line in lines[len(before):]
+        "session_continue target=FUN_004a8f30 type=2" in line for line in lines[len(before):]
     ):
+        shown = sum("qualifying_end_results_ready type=2" in line for line in before)
+        wait_for_trace_count(TRACE, "qualifying_end_results_ready type=2", shown + 1, process)
         press_enter(hwnd, 0.3)
         deadline = time.time() + 10
         while time.time() < deadline:
@@ -4990,6 +4992,48 @@ def pump_qualifying_to_complete_table(process, hwnd):
         if process.poll() is not None:
             pytest.fail("boot process exited before qualifying reached the complete 26-car table")
     pytest.fail("timed out pumping qualifying to the complete 26-car table")
+
+
+def test_end_session_helper_waits_for_a_results_page_that_comes_late(monkeypatch, tmp_path):
+    """On a loaded computer the page came after the helper had looked, so nobody pressed Enter and the test hung.
+    The trace already holds the end of an earlier session, which must not count as the end of this one."""
+    import threading
+    trace = tmp_path / "trace.txt"
+    earlier = ["race_session_end tickcount=0 minute=0", "session_continue target=FUN_0050add0 arg=0 genuine=0x50bed4"]
+    trace.write_text("\n".join(earlier) + "\n", encoding="utf-8")
+
+    def say(*lines):
+        with trace.open("a", encoding="utf-8") as stream:
+            stream.write("\n".join(lines) + "\n")
+
+    def late_page():
+        time.sleep(0.6)
+        say("race_session_end tickcount=9 minute=1", "session_continue target=FUN_004a8f30 type=2 genuine=0x48ba08")
+        time.sleep(0.6)
+        say("qualifying_end_results_ready type=2")
+
+    class Running:
+        pid, returncode = 0, None
+
+        def poll(self):
+            return None
+
+    entered = []
+
+    def enter(hwnd, delay=0.0):
+        entered.append("qualifying_end_results_ready" in trace.read_text(encoding="utf-8"))
+        say("qualifying_skip_results_continue FUN_004aa140 target=FUN_0050b100")
+
+    page = threading.Thread(target=late_page)
+    module = globals()
+    monkeypatch.setitem(module, "TRACE", trace)
+    monkeypatch.setitem(module, "press_key_escape", lambda hwnd: None)
+    monkeypatch.setitem(module, "find_dialog_by_pid", lambda pid, title: 1)
+    monkeypatch.setitem(module, "click_dialog_button", lambda dialog, button: page.start())
+    monkeypatch.setitem(module, "press_enter", enter)
+    end_running_session_ok(Running(), 0)
+    page.join()
+    assert entered == [True]
 
 
 def test_formation_dialog_visible_shell_and_action_chain(boottrace_process_stable_race):

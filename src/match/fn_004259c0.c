@@ -259,7 +259,7 @@ void draw_illegal_car_letter_page(void)
             break;
         case 8:
             other_name = driver_name(page_choice_1);
-            morale_j = (char)drivers[page_choice_1].morale;
+            morale_j = drivers[page_choice_1].morale;
             break;
         }
         a += 0xf;

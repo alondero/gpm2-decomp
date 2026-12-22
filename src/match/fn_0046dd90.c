@@ -10,8 +10,11 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern unsigned char newest_legal_part;
-extern unsigned char DAT_0069f16c;
 extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
@@ -30,13 +33,13 @@ int sprintf();
 
 void replace_worn_parts(int team, int seat, int first_component, int end_component)
 {
-    int this_part;
     int this_cached_title;
     int cached_format_9;
-    char this_text[200];
     int the_work;
+    char this_text[200];
     int component_index;
     int the_amount;
+    int this_part;
 
     the_amount = 0;
     the_work = 0;
@@ -60,8 +63,8 @@ void replace_worn_parts(int team, int seat, int first_component, int end_compone
                     (chassis[team][seat].condition[component_index] != 100)) {
                     this_part = fitted_part(team, seat, component_index, 0, 2);
                     if (fit_part(team, seat, component_index, this_part, 0) == 0) {
-                        if (take_spare_parts(team, (int)(unsigned char)(&DAT_0069f16c + (team * 0x39e * 4 + this_part))[component_index * 0x10]) != 0) {
-                            fit_part(team, seat, component_index, (int)(unsigned char)((char *)&teams[team].part_owned[0][(int)(char)(&newest_legal_part)[component_index]])[component_index * 0x10], 0);
+                        if (take_spare_parts(team, teams[team].part_owned[component_index][this_part]) != 0) {
+                            fit_part(team, seat, component_index, teams[team].part_owned[component_index][(char)(&newest_legal_part)[component_index]], 0);
                         }
                     }
                 }

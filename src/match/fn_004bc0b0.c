@@ -32,7 +32,7 @@ void start_new_season(void)
 
     for (dd = 0; dd < 0xd; dd = dd + 1) {
         if ((teams[dd].control == 1) &&
-            ((((unsigned int)teams[dd].cash <= 0 || (season_number == '\n')) ||
+            (((teams[dd].cash <= 0 || (season_number == '\n')) ||
             ((season_number == 2 && (teams[0].scenario != 0)))))) {
             teams[dd].control = 5;
         }
@@ -92,7 +92,7 @@ void start_new_season(void)
     give_computer_teams_sponsors();
     for (dd = 0; dd < 0xd; dd = dd + 1) {
         driver_a = find_driver(dd, other_seat);
-        leadership_9 = (int)(char)drivers[driver_a].leadership;
+        leadership_9 = (int)drivers[driver_a].leadership;
         for (other_seat = 1; other_seat < 3; other_seat = other_seat + 1) {
             driver_2 = find_driver(dd, other_seat);
             if (driver_2-- != 0) {

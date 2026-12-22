@@ -1,19 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041c8d0.
 
+#include "staff.h"
 #include "team.h"
 
 extern short page_context;
 extern char page_text[];
-extern char DAT_0069d25e[];
-extern char DAT_0069d268[];
-extern char DAT_006ac4fc[];
-extern char DAT_006ac506[];
-extern char DAT_006ad16c[];
-extern char DAT_006ad176[];
 extern char unsaved_changes;
-extern char DAT_006b3d4c[];
-extern char DAT_006b3d56[];
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
@@ -82,7 +75,7 @@ void staff_page_action(void)
     case 5:
         switch (staff_kind) {
         case 4:
-            if (*(int *)(DAT_006b3d56 + page_subject * 0x4c + (6 - active_control) * 4) < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && *(int *)(DAT_006b3d56 + page_subject * 0x4c + (5 - active_control) * 4) > atol((int)(page_text + active_control * 0x32)))) {
+            if (designers[page_subject].assistant_salary[6 - active_control] < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && designers[page_subject].assistant_salary[5 - active_control] > atol((int)(page_text + active_control * 0x32)))) {
                 show_salary_panel();
             }
             else {
@@ -90,7 +83,7 @@ void staff_page_action(void)
             }
             break;
         case 5:
-            if (*(int *)(DAT_006ac506 + page_subject * 0x4c + (6 - active_control) * 4) < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && *(int *)(DAT_006ac506 + page_subject * 0x4c + (5 - active_control) * 4) > atol((int)(page_text + active_control * 0x32)))) {
+            if (engineers[page_subject].assistant_salary[6 - active_control] < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && engineers[page_subject].assistant_salary[5 - active_control] > atol((int)(page_text + active_control * 0x32)))) {
                 show_salary_panel();
             }
             else {
@@ -98,7 +91,7 @@ void staff_page_action(void)
             }
             break;
         case 6:
-            if (*(int *)(DAT_006ad176 + page_subject * 0x4c + (6 - active_control) * 4) < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && *(int *)(DAT_006ad176 + page_subject * 0x4c + (5 - active_control) * 4) > atol((int)(page_text + active_control * 0x32)))) {
+            if (mechanics[page_subject].assistant_salary[6 - active_control] < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && mechanics[page_subject].assistant_salary[5 - active_control] > atol((int)(page_text + active_control * 0x32)))) {
                 show_salary_panel();
             }
             else {
@@ -106,7 +99,7 @@ void staff_page_action(void)
             }
             break;
         case 7:
-            if (*(int *)(DAT_0069d268 + page_subject * 0x4e + (6 - active_control) * 4) < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && *(int *)(DAT_0069d268 + page_subject * 0x4e + (5 - active_control) * 4) > atol((int)(page_text + active_control * 0x32)))) {
+            if (commercial_managers[page_subject].assistant_salary[6 - active_control] < atol((int)(page_text + active_control * 0x32)) || (active_control < 5 && commercial_managers[page_subject].assistant_salary[5 - active_control] > atol((int)(page_text + active_control * 0x32)))) {
                 show_salary_panel();
             }
             else {
@@ -122,36 +115,36 @@ void staff_page_action(void)
     case 0xa:
         switch (staff_kind) {
         case 4:
-            if (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xa - active_control) * 2) < 0x32) {
+            if (designers[page_subject].assistants[0xa - active_control] < 0x32) {
                 unsaved_changes = 1;
-                (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xa - active_control) * 2))++;
+                (designers[page_subject].assistants[0xa - active_control])++;
                 find_salary_ranges();
                 draw_assistant_counts(2);
                 draw_department_wages(2);
             }
             break;
         case 5:
-            if (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xa - active_control) * 2) < 0x32) {
+            if (engineers[page_subject].assistants[0xa - active_control] < 0x32) {
                 unsaved_changes = 1;
-                (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xa - active_control) * 2))++;
+                (engineers[page_subject].assistants[0xa - active_control])++;
                 find_salary_ranges();
                 draw_assistant_counts(2);
                 draw_department_wages(2);
             }
             break;
         case 6:
-            if (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xa - active_control) * 2) < 0x32) {
+            if (mechanics[page_subject].assistants[0xa - active_control] < 0x32) {
                 unsaved_changes = 1;
-                (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xa - active_control) * 2))++;
+                (mechanics[page_subject].assistants[0xa - active_control])++;
                 find_salary_ranges();
                 draw_assistant_counts(2);
                 draw_department_wages(2);
             }
             break;
         case 7:
-            if (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xa - active_control) * 2) < 0x32) {
+            if (commercial_managers[page_subject].assistants[0xa - active_control] < 0x32) {
                 unsaved_changes = 1;
-                (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xa - active_control) * 2))++;
+                (commercial_managers[page_subject].assistants[0xa - active_control])++;
                 find_salary_ranges();
                 draw_assistant_counts(2);
                 draw_department_wages(2);
@@ -166,7 +159,7 @@ void staff_page_action(void)
     case 0xf:
         switch (staff_kind) {
         case 4:
-            if (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xf - active_control) * 2) > 0) {
+            if (designers[page_subject].assistants[0xf - active_control] > 0) {
                 if (count_assistants(player_team, staff_kind) == 1) {
                     release_control();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
@@ -178,7 +171,7 @@ void staff_page_action(void)
                 else {
                     take_designers_away(player_team, 0xf - active_control, 1);
                     unsaved_changes = 1;
-                    (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xf - active_control) * 2))--;
+                    (designers[page_subject].assistants[0xf - active_control])--;
                     find_salary_ranges();
                     draw_assistant_counts(2);
                     draw_department_wages(2);
@@ -186,7 +179,7 @@ void staff_page_action(void)
             }
             break;
         case 5:
-            if (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xf - active_control) * 2) > 0) {
+            if (engineers[page_subject].assistants[0xf - active_control] > 0) {
                 if (count_assistants(player_team, staff_kind) == 2) {
                     release_control();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
@@ -198,7 +191,7 @@ void staff_page_action(void)
                 else {
                     take_engineers_away(player_team, 0xf - active_control, 1);
                     unsaved_changes = 1;
-                    (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xf - active_control) * 2))--;
+                    (engineers[page_subject].assistants[0xf - active_control])--;
                     find_salary_ranges();
                     draw_assistant_counts(2);
                     draw_department_wages(2);
@@ -206,7 +199,7 @@ void staff_page_action(void)
             }
             break;
         case 6:
-            if (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xf - active_control) * 2) > 0) {
+            if (mechanics[page_subject].assistants[0xf - active_control] > 0) {
                 if (count_assistants(player_team, staff_kind) == 3) {
                     release_control();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
@@ -218,7 +211,7 @@ void staff_page_action(void)
                 else {
                     take_mechanics_away(player_team, 0xf - active_control, 1);
                     unsaved_changes = 1;
-                    (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xf - active_control) * 2))--;
+                    (mechanics[page_subject].assistants[0xf - active_control])--;
                     find_salary_ranges();
                     draw_assistant_counts(2);
                     draw_department_wages(2);
@@ -226,7 +219,7 @@ void staff_page_action(void)
             }
             break;
         case 7:
-            if (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xf - active_control) * 2) > 0) {
+            if (commercial_managers[page_subject].assistants[0xf - active_control] > 0) {
                 if (count_assistants(player_team, staff_kind) == 1) {
                     release_control();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
@@ -237,7 +230,7 @@ void staff_page_action(void)
                 }
                 else {
                     unsaved_changes = 1;
-                    (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xf - active_control) * 2))--;
+                    (commercial_managers[page_subject].assistants[0xf - active_control])--;
                     find_salary_ranges();
                     draw_assistant_counts(2);
                     draw_department_wages(2);

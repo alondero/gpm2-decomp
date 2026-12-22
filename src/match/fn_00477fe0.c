@@ -3,8 +3,6 @@
 
 #include "team.h"
 
-extern char DAT_0069f05a[];
-extern char DAT_0069f0c6[];
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
@@ -88,8 +86,8 @@ void draw_research_projects_page(void)
         c = 0x10e;
         for (p = 0; p < 3; p++) {
             c = p * 0x67 + 0x109;
-            local_8 = *(int *)(DAT_0069f0c6 + f * 0xc + player_team * 0xe78 + p * 4);
-            local_9 = *(int *)(DAT_0069f05a + f * 0xc + player_team * 0xe78 + p * 4);
+            local_8 = (&teams[player_team].line_needed[f].design)[p];
+            local_9 = (&teams[player_team].line_done[f].design)[p];
             if (local_8 == 0) {
                 local_17 = 0;
             }

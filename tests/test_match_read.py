@@ -358,3 +358,69 @@ def test_the_type_of_a_member_comes_from_its_own_table(tmp_path, monkeypatch):
 
 def test_marks_leave_casts_alone():
     assert match_read.without_marks("a = (b + 0) + width((int)&c, (char)*d);") == "a = b + width((int)&c, (char)*d);"
+
+
+def test_spellings_give_every_combination_and_make_equal_choices_alike():
+    text = "a = @{x||y}@; b = @{x||y}@; c = @{1||2}@;"
+    found = match_read.spellings(text)
+    assert found[0] == "a = x; b = x; c = 1;"
+    assert sorted(found) == ["a = x; b = x; c = 1;", "a = x; b = x; c = 2;", "a = y; b = y; c = 1;", "a = y; b = y; c = 2;"]
+    assert match_read.spellings("a << 2 | b >> 1;") == ["a << 2 | b >> 1;"]
+    assert len(match_read.spellings(text, 3)) == 3
+
+
+def test_global_orders_only_move_declarations():
+    text = ("#include \"team.h\"\n\nextern int first;\nextern char second[];\nextern short third;\n\n"
+            "int f(void)\n{\n    return first;\n}\n")
+    orders = match_read.global_orders(text, 10)
+    assert orders and text not in orders
+    assert all(sorted(order.splitlines()) == sorted(text.splitlines()) for order in orders)
+    assert all(order.endswith("int f(void)\n{\n    return first;\n}\n") for order in orders)
+
+
+def test_settle_proposals_hold_no_unresolved_choice():
+    text = "// MATCH: exact\n\nextern int player;\n\nint f(void)\n{\n    return @{player||player + 0}@;\n}\n"
+    texts = match_read.settle_proposals(text)
+    assert texts and not any("@{" in item for item in texts)
+    assert any("return player;" in item for item in texts) and any("return player + 0;" in item for item in texts)
+
+
+def test_the_sign_of_a_member_can_be_turned_both_ways():
+    header = "struct team {\n    int cash;   /* +0x00 */\n    unsigned char wins[4];\n};\n"
+    turned, kind = match_read.with_other_sign(header, "cash")
+    assert kind == "unsigned int" and "    unsigned int cash;   /* +0x00 */\n" in turned
+    turned, kind = match_read.with_other_sign(header, "wins")
+    assert kind == "char" and "    char wins[4];\n" in turned
+    with pytest.raises(SystemExit):
+        match_read.with_other_sign(header, "losses")
+
+
+def test_only_casts_of_the_member_itself_are_dropped():
+    text = "a = (unsigned int)teams[i].cash / 2 + (unsigned int)teams[i].wins + (int)teams[i].cash;"
+    assert match_read.without_casts_to(text, "unsigned int", "cash") == (
+        "a = teams[i].cash / 2 + (unsigned int)teams[i].wins + (int)teams[i].cash;", 1)
+
+
+@pytest.mark.skipif(not match.ORACLE.is_file(), reason="oracle executable not present")
+def test_nearest_finds_the_exact_spelling_and_names_the_difference_otherwise(tmp_path):
+    original = (match.SRC / "fn_004c3bb0.c").read_text(encoding="utf-8")
+    assert "0xd" in original
+    path = tmp_path / "fn_004c3bb0.c"
+    path.write_text(original.replace("0xd", "@{0xe||0xd}@", 1), encoding="utf-8")
+    differences, text, _ = match_read.nearest(match.Session(), path)
+    assert differences == -1 and "0xd" in text and "@{" not in text
+    path.write_text(original.replace("0xd", "0xe", 1), encoding="utf-8")
+    differences, _, lines = match_read.nearest(match.Session(), path)
+    assert differences >= 0 and lines
+
+
+@pytest.mark.skipif(not match.ORACLE.is_file(), reason="oracle executable not present")
+def test_each_member_is_tried_in_a_folder_of_its_own(monkeypatch):
+    """Two members tried at the same time once overwrote each other's files and reported nonsense."""
+    folders = []
+    monkeypatch.setattr(match_read, "exact_texts", lambda session, work, trials, objects: folders.append((work, objects)) or [True] * len(trials))
+    said = []
+    for member in ("cash", "wins"):
+        match_read.try_sign(None, "team.h", member, log=said.append)
+    assert folders[0][0] != folders[1][0] and folders[0][1] != folders[1][1]
+    assert "stay exact as int" in said[0]

@@ -4,6 +4,7 @@
 #include "supplier.h"
 #include "team.h"
 
+extern int unused_0;
 extern char compare_unsigned[];
 extern int qsort();
 extern int rand();

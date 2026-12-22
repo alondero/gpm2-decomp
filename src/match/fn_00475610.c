@@ -3,6 +3,7 @@
 
 #include "team.h"
 
+extern int unused_0;
 extern short player_team;
 
 int largest_loan(void)
@@ -10,7 +11,7 @@ int largest_loan(void)
     int the_result;
 
     the_result = (unsigned int)(teams[player_team].cash - teams[player_team].loan) >> 2;
-    if ((unsigned int)teams[player_team].cash < teams[player_team].loan) {
+    if (teams[player_team].cash < teams[player_team].loan) {
         the_result = 0;
     }
     else {

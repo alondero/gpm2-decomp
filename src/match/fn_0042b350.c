@@ -6,7 +6,7 @@
 
 int driver_is_known(int driver)
 {
-    if ((char)drivers[driver].experience != 0) {
+    if (drivers[driver].experience != 0) {
         return 1;
     }
     if (drivers[driver].races != 0) {

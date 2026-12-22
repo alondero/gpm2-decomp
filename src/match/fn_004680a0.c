@@ -399,7 +399,7 @@ void draw_drivers_report_page(void)
             _f.count_3 = 0;
             _f.other_driver = find_driver(page_choice_1, page_choice_2) - 1;
             if (_f.other_driver != -1) {
-                _f.quickness = (char)drivers[_f.other_driver].quickness;
+                _f.quickness = drivers[_f.other_driver].quickness;
                 for (_f.driver = 0; _f.driver < 4; _f.driver++) {
                     if (*(unsigned char *)(_f.driver + _f.part + 0x89) != ideal_suspension(current_track.suspension, _f.quickness, _f.driver)) {
                         _f.count_3++;

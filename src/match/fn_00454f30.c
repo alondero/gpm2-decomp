@@ -11,6 +11,7 @@
 #undef strcpy
 #undef strlen
 #undef strrchr
+#include "chassis.h"
 #include "control.h"
 #include "team.h"
 
@@ -19,12 +20,9 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
-extern unsigned char DAT_0069f16c;
-extern char DAT_006b47ae;
 extern short player_team;
 extern char text_colour;
 extern int page_button_pictures;
@@ -45,27 +43,27 @@ int strrchr();
 
 void draw_component(int component)
 {
+    int scan2_3;
+    int the_rank;
     char *pc_2;
-    int scan_2;
     int the_yrow;
+    int offer_3;
     int first_k;
     int the_second;
-    int signwidth_a;
-    int savedcolor_8;
-    int the_zero;
-    int offer_3;
-    int row_l;
-    int otherrank_2;
-    int scan2_3;
+    char this_text[40];
     int this_halfwidth;
-    int the_rank;
+    int signwidth_a;
+    int row_l;
+    int scan_2;
+    int otherrank_2;
+    int unused15;
+    int savedcolor_8;
     struct {
         char sign;
         char signnul;
         unsigned char pad_sign[2];
     } the_record;
-    char this_text[40];
-    int unused15;
+    int the_zero;
 
     the_record.sign = 0;
     the_record.signnul = 0;
@@ -152,10 +150,10 @@ void draw_component(int component)
         if ((component != 10) && (page_context != 6)) {
             draw_bar(page_controls[row_l].left - 6,
                 page_controls[row_l].bottom + 0xe, 0x44, 8,
-                (int)((short (*)[3][0x48])&DAT_006b47ae)[page_choice_1][page_choice_2][component], 100, 4);
+                chassis[page_choice_1][page_choice_2].condition[component], 100, 4);
             part_name(page_choice_1, page_choice_2, component, 0, (unsigned int *)&the_rank);
             for (scan2_3 = 0; (int)scan2_3 < 0x10; scan2_3 = scan2_3 + 1) {
-                if (((unsigned char (*)[0x10])(&DAT_0069f16c + page_choice_1 * 0xe78 + scan2_3))[component][0] == the_rank) break;
+                if (teams[page_choice_1].part_owned[component][scan2_3] == the_rank) break;
             }
             the_rank = scan2_3;
             the_rank = part_rating(page_choice_1, component, the_rank) / 10;

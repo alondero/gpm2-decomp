@@ -1,17 +1,21 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00514fd0.
 
+#include "window.h"
 #include "control.h"
 #include "car.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern int tyre_set_before_stop;
 extern int pit_repair_time;
 extern int pit_stop_choice;
 extern int network_player;
 extern int network_mode;
 extern int setup_is_for_testing;
-extern char DAT_0058abc0[];
-extern int DAT_00638ba8;
 extern short focus_car;
 extern short page_context;
 extern unsigned char session_type;
@@ -67,27 +71,13 @@ extern int strcpy();
 
 void pit_stops_page_action(void)
 {
-    int text_7;
-    int title_k;
-    int text_6;
-    int title_j;
-    int text_5;
-    int title_9;
-    int text_4;
-    int title_h;
-    int text_3;
-    int title_8;
-    int text_b;
-    int title_g;
-    int text_2;
-    int title_7;
-    int the_text;
-    int title;
-    int this_title;
-    int text_a;
-    int this_format;
-    int text;
-    int the_title;
+    struct {
+        char local_8[2];
+        short local_6;
+    } record_8;
+    int local_8;
+    int local_9;
+    char text_12[200];
     int this_text;
     int title_a;
     struct {
@@ -100,13 +90,27 @@ void pit_stops_page_action(void)
     } packet_3;
     int car_5;
     int local_d8;
-    char text_12[200];
-    int local_9;
-    struct {
-        char local_8[2];
-        short local_6;
-    } record_8;
-    int local_8;
+    int the_title;
+    int this_format;
+    int text;
+    int title;
+    int this_title;
+    int text_a;
+    int text_b;
+    int title_g;
+    int text_2;
+    int title_7;
+    int the_text;
+    int title_h;
+    int text_3;
+    int title_8;
+    int title_9;
+    int text_4;
+    int title_j;
+    int text_5;
+    int title_k;
+    int text_6;
+    int text_7;
 
     local_8 = 0;
     switch (active_control) {
@@ -135,7 +139,7 @@ void pit_stops_page_action(void)
         *(int *)record_8.local_8 = pit_stop_time(cars[page_choice_3].driver, cars[page_choice_3].tyre_set - tyre_set_before_stop == 0 ? 0 : 1, cars[page_choice_3].fuel_to_add);
         cars[page_choice_3].stop_time = *(short *)record_8.local_8;
         if (pit_repair_changed != 0) {
-            cars[page_choice_3].stop_time = (unsigned short)cars[page_choice_3].stop_time + (pit_repair_time * 0x64 & 0xffff);
+            cars[page_choice_3].stop_time = cars[page_choice_3].stop_time + (pit_repair_time * 0x64 & 0xffff);
         }
         cars[page_choice_3].fuel_laps = cars[page_choice_3].fuel_laps + cars[page_choice_3].fuel_to_add;
         cars[page_choice_3].fuel_to_add = 0;
@@ -146,7 +150,7 @@ void pit_stops_page_action(void)
         }
         LoadStringA(app_instance, 0x1cb7, (int)text_buffer, 0xff);
         this_format = (int)text_buffer;
-        sprintf((int)text_12, this_format, (unsigned short)cars[page_choice_3].stop_time / 0x3e8, (unsigned short)cars[page_choice_3].stop_time % 0x3e8 / 0x64);
+        sprintf((int)text_12, this_format, cars[page_choice_3].stop_time / 0x3e8, cars[page_choice_3].stop_time % 0x3e8 / 0x64);
         if (active_control == 1 && session_started != 0 && session_type == 5) {
             if (record_8.local_6 != 0) {
                 strcat((int)text_12, "\n");
@@ -164,7 +168,7 @@ void pit_stops_page_action(void)
         else {
             cars[page_choice_3].stop_time = 0;
         }
-        cars[page_choice_3].stop_counter = pit_time_to_ticks((unsigned short)cars[page_choice_3].stop_time);
+        cars[page_choice_3].stop_counter = pit_time_to_ticks(cars[page_choice_3].stop_time);
         cars[page_choice_3].stop_time = 0;
         raise_stop_counter(page_choice_3);
         if (network_mode != 0 && session_type == 5 && network_player != 0) {
@@ -173,7 +177,7 @@ void pit_stops_page_action(void)
             packet_3.local_ec = *(short *)record_8.local_8;
             packet_3.lap = cars[page_choice_3].lap;
             packet_3.stop_counter = cars[page_choice_3].stop_counter;
-            packet_3.stop_time = (unsigned short)cars[page_choice_3].stop_time;
+            packet_3.stop_time = cars[page_choice_3].stop_time;
             send_packet(0x74, 0, 0xfc, 0, (int)&packet_3.control, 0x18);
         }
         if (network_mode != 0) {
@@ -229,7 +233,7 @@ void pit_stops_page_action(void)
                         show_message(main_window, text_b, title_g, 0);
                         local_9 = cars[page_choice_3].fuel_laps;
                         sprintf((int)(page_text + active_control * 0x32), "%d", local_9);
-                        strcpy((int)(DAT_0058abc0 + active_control * 0x32 + 0x300e), (int)(page_text + active_control * 0x32));
+                        strcpy((int)windows[0].text[active_control], (int)(page_text + active_control * 0x32));
                         draw_control(active_control, 0);
                     }
                 }
@@ -261,7 +265,7 @@ void pit_stops_page_action(void)
                 cars[page_choice_3].tyres[7].condition = 0x64;
                 reset_tyre_pressure(page_choice_3);
             }
-            if ((cars[page_choice_3].tyres[active_control - 6].compound == 0 || (char)cars[page_choice_3].tyres[active_control - 6].condition == 0x64) && active_control != 0xd) {
+            if ((cars[page_choice_3].tyres[active_control - 6].compound == 0 || cars[page_choice_3].tyres[active_control - 6].condition == 0x64) && active_control != 0xd) {
                 pit_stop_choice = active_control - 6;
                 pit_tyres_chosen(2, 0xe);
                 goto LAB_00515cd1;
@@ -343,15 +347,15 @@ void pit_stops_page_action(void)
         else {
             if (active_control != -1) {
                 if ((active_control & 1) != 0) {
-                    *(char *)((active_control - 0xf >> 1) + page_choice_3 * 0x606 + DAT_00638ba8 + 0x5e) = atoi((int)(page_text + active_control * 0x32));
+                    cars[page_choice_3].pit_lap[active_control - 0xf >> 1] = atoi((int)(page_text + active_control * 0x32));
                 }
                 else {
-                    local_d8 = (active_control - 0xe >> 1) + page_choice_3 * 0x606 + DAT_00638ba8 + 0x5e;
+                    local_d8 = (int)&cars[page_choice_3].pit_lap[active_control - 0xe >> 1];
                     if (*(unsigned char *)(local_d8) == 0xff) {
-                        if (active_control < 0x10 || *(unsigned char *)((active_control - 0x10 >> 1) + page_choice_3 * 0x606 + DAT_00638ba8 + 0x5e) != 0xff) {
+                        if (active_control < 0x10 || cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] != 0xff) {
                             *(char *)(local_d8) = (active_control - 0xe >> 1) * 0xa + 0xa;
-                            if (*(unsigned char *)((active_control - 0x10 >> 1) + page_choice_3 * 0x606 + DAT_00638ba8 + 0x5e) > *(unsigned char *)(local_d8)) {
-                                *(char *)(local_d8) = *(unsigned char *)((active_control - 0x10 >> 1) + page_choice_3 * 0x606 + DAT_00638ba8 + 0x5e) + 1;
+                            if (cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] > *(unsigned char *)(local_d8)) {
+                                *(char *)(local_d8) = cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] + 1;
                             }
                             sprintf((int)(page_text + (active_control + 1) * 0x32), "%d", *(unsigned char *)(local_d8));
                             page_controls[active_control].pressed_picture = 0xc;
@@ -367,7 +371,7 @@ void pit_stops_page_action(void)
                         }
                     }
                     else {
-                        if (active_control > 0x12 || *(unsigned char *)((active_control - 0xc >> 1) + page_choice_3 * 0x606 + DAT_00638ba8 + 0x5e) == 0xff) {
+                        if (active_control > 0x12 || cars[page_choice_3].pit_lap[active_control - 0xc >> 1] == 0xff) {
                             *(char *)(local_d8) = 0xff;
                             page_controls[active_control].pressed_picture = 0xa;
                             page_controls[active_control].picture = 0xb;

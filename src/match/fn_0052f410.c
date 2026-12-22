@@ -11,7 +11,6 @@
 
 extern int network_player;
 extern int network_mode;
-extern int DAT_00638ba8;
 extern short grid_slots;
 extern short race_team;
 extern short focus_car;
@@ -68,8 +67,7 @@ void send_watched_car_out(void)
             }
             if ((cars[focus_car].state == 0x87) ||
                 ((cars[focus_car].state == 0x82 ||
-                (cars[focus_car].lap_limit <=
-                *(unsigned char *)(focus_car * 0x606 + 0x22 - 1 + DAT_00638ba8))))) {
+                (cars[focus_car].lap >= cars[focus_car].lap_limit)))) {
                 if ((session_type == 1) || ((race_flags & 8) != 0)) {
                     LoadStringA(app_instance, 0x240f, &text_buffer, 0xff);
                     this_cccc = (int)&text_buffer;

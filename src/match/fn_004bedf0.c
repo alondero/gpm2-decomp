@@ -5,7 +5,8 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned char DAT_0069f16c;
+extern int unused_0;
+extern int unused_1;
 extern unsigned char season_number;
 extern unsigned char part_count;
 int name_chassis(int team, int seat);
@@ -65,7 +66,7 @@ void renew_computer_teams(void)
             position_8 = (int)newest_part(the_record.car, random_row_2);
             if (position_8 < (int)((unsigned char)(&part_count)[random_row_2] - 1)) {
                 position_8 = position_8 + 1;
-                *(&DAT_0069f16c + (unsigned int)the_record.car * 0xe78 + random_row_2 * 0x10 + position_8) = (unsigned char)position_8;
+                teams[the_record.car].part_owned[random_row_2][position_8] = (unsigned char)position_8;
             }
         }
         for (selector_2 = 0; selector_2 < 0x4e; selector_2 = selector_2 + 1) {

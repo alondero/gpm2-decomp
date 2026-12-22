@@ -38,7 +38,7 @@ void termination_panel_action(void)
                 text = (int)&text_buffer;
                 show_message(main_window, text, the_title, 0);
             }
-            if (asking_price < (unsigned int)teams[player_team].cash) {
+            if (asking_price < teams[player_team].cash) {
                 close_panel(4);
                 book_payment((int)player_team, 0xe, asking_price);
                 teams[player_team].dismissals++;

@@ -59,7 +59,7 @@ void signing_panel_action(void)
             load_team_drivers_page();
             return;
         }
-        if ((unsigned int)teams[player_team].cash > asking_price) {
+        if (teams[player_team].cash > asking_price) {
             close_panel(4);
             switch (staff_kind) {
             case 4:
@@ -107,7 +107,7 @@ void signing_panel_action(void)
                     team_3 = drivers[replaced_driver].team;
                     seat_index = drivers[replaced_driver].seat;
                     this_amount = next_contract_salary(team_3, seat_index);
-                    if ((unsigned int)teams[team_3].cash > this_amount) {
+                    if (teams[team_3].cash > this_amount) {
                         book_payment(team_3, 0xe, this_amount);
                         sign_next_contract();
                         LoadStringA(app_instance, 0x220f, (int)text_buffer, 0xff);

@@ -7,7 +7,6 @@
 extern int unused_0;
 extern char driver_name_before[];
 extern int page_choice_2;
-extern char DAT_006adb20[];
 extern char driver_names[];
 extern char text_buffer[];
 extern char panel_text[];
@@ -37,7 +36,7 @@ extern int strcpy();
 void customise_driver_panel_action(void)
 {
     int row;
-    int local_12;
+    char *local_12;
     char the_text[200];
     char the_trimmed[200];
     int entered_2;
@@ -112,15 +111,15 @@ void customise_driver_panel_action(void)
         return;
     default:
         row = (panel_control - 2) / 2;
-        local_12 = (int)(DAT_006adb20 + page_choice_2 * 0xae + row + 0xb);
+        local_12 = &drivers[page_choice_2].character + row;
         if ((panel_control & 1) != 0) {
-            if (*(char *)(local_12) < 4) {
-                (*(char *)(local_12))++;
+            if (*local_12 < 4) {
+                (*local_12)++;
             }
         }
         else {
-            if (*(char *)(local_12) > 0) {
-                (*(char *)(local_12))--;
+            if (*local_12 > 0) {
+                (*local_12)--;
             }
         }
         draw_driver_rating(row, 1);

@@ -18,18 +18,18 @@ struct driver {
     unsigned char contract_races;       /* +0x08 "Contract length" */
     unsigned char contract_races_left;  /* +0x09 */
     unsigned char age;                  /* +0x0a */
-    unsigned char character;            /* +0x0b twelve attributes, 0 to 4 */
-    unsigned char quickness;            /* +0x0c */
-    unsigned char reliability;          /* +0x0d */
-    unsigned char wet_weather;          /* +0x0e */
-    unsigned char stamina;              /* +0x0f */
-    unsigned char intelligence;         /* +0x10 */
-    unsigned char ambition;             /* +0x11 */
-    unsigned char luck;                 /* +0x12 */
-    unsigned char leadership;           /* +0x13 */
-    unsigned char experience;           /* +0x14 */
-    unsigned char overtaking;           /* +0x15 */
-    unsigned char morale;               /* +0x16 */
+    char character;                     /* +0x0b twelve attributes, 0 to 4 */
+    char quickness;                     /* +0x0c */
+    char reliability;                   /* +0x0d */
+    char wet_weather;                   /* +0x0e */
+    char stamina;                       /* +0x0f */
+    char intelligence;                  /* +0x10 */
+    char ambition;                      /* +0x11 */
+    char luck;                          /* +0x12 */
+    char leadership;                    /* +0x13 */
+    char experience;                    /* +0x14 */
+    char overtaking;                    /* +0x15 */
+    char morale;                        /* +0x16 */
     char unknown_17;                    /* +0x17 */
     int race_bonus;                     /* +0x18 */
     int championship_bonus;             /* +0x1c */

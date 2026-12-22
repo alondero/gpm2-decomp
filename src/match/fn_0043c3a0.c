@@ -1,11 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043c3a0.
 
+#include "driver.h"
 #include "sponsor.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
 extern unsigned char mail_count;
-extern unsigned char DAT_006adb2b;
 extern unsigned char game_difficulty;
 extern unsigned char zone_class;
 int load_team_logo(void);
@@ -50,14 +52,14 @@ void set_up_new_game(void)
         if (the_result != 0) {
             the_result = the_result - 1;
             for (the_values[10] = 0; the_values[10] < 5; the_values[10] = the_values[10] + 1) {
-                (&DAT_006adb2b)[the_values[10] + the_result * 0xae] = 4;
+                (&drivers[(&the_result)[0]].character)[the_values[10]] = 4;
             }
         }
         the_result = find_driver(8, 1);
         if (the_result != 0) {
             the_result = the_result - 1;
             for (the_values[10] = 0; the_values[10] < 5; the_values[10] = the_values[10] + 1) {
-                (&DAT_006adb2b)[the_values[10] + the_result * 0xae] = 4;
+                (&drivers[(&the_result)[0]].character)[the_values[10]] = 4;
             }
         }
     }
@@ -94,9 +96,9 @@ void set_up_new_game(void)
                 (100 - (unsigned int)teams[the_row].difficulty * 10) *
                 teams[the_row].cash;
             teams[the_row].cash =
-                (unsigned int)teams[the_row].cash / 100;
+                teams[the_row].cash / 100;
         }
-        teams[the_row].quarter_opening_cash = (unsigned int)teams[the_row].cash >> 2;
+        teams[the_row].quarter_opening_cash = teams[the_row].cash >> 2;
         teams[the_row].cash_last_race =
             teams[the_row].cash;
         teams[the_row].cash_last_season =

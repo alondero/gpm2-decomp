@@ -1,9 +1,21 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00462050.
 
+#include "team.h"
+
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 extern int page_choice_1;
-extern char DAT_0069eb6d[];
-extern char DAT_0069ebcc[];
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
@@ -34,14 +46,14 @@ void draw_manufacturing_row(int row, int redraw)
             y = (row - 1) * 0x14 + 0x90;
         }
     }
-    the_value = ((unsigned char (*)[3704])(DAT_0069ebcc + row + page_choice_1))[player_team][0];
+    the_value = teams[player_team].part_allocation[row + page_choice_1];
     restore_area(i, y, 0x64, 0x10);
     restore_area(i + 0x96, y, 0x28, 0x10);
     draw_bar(i, y, 0x64, 0xf, the_value, 0x64, 4);
     text_colour = 0xb;
     sprintf((int)text_2, "%d %%", the_value);
     draw_text((int)text_2, i + 0x96, y, 0);
-    if (((unsigned char (*)[3704])(DAT_0069eb6d + row + page_choice_1))[player_team][0] >= 0xa) {
+    if (teams[player_team].part_stage[row + page_choice_1] >= 0xa) {
         text_colour = 0xb;
         LoadStringA(app_instance, 0x23a5, (int)text_buffer, 0xff);
         the_text = (int)text_buffer;

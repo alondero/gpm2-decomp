@@ -83,7 +83,7 @@ void work_out_car_score(int car)
     if (cars[car].driver == -1) {
     }
     else {
-        wet_weather_3 = (char)drivers[cars[car].driver].wet_weather;
+        wet_weather_3 = drivers[cars[car].driver].wet_weather;
         compound_9 = cars[car].tyres[cars[car].tyre_set].compound;
         if (weather_now >= 2) {
             local_10_f += weather_now * 0x7530 + 0xfa0;

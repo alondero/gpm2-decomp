@@ -35,7 +35,7 @@ struct track {
     unsigned char race_minutes;         /* +0x83 */
     unsigned char race_seconds;         /* +0x84 */
     char unknown_85;                    /* +0x85 */
-    short race_fraction;                /* +0x86 */
+    unsigned short race_fraction;       /* +0x86 */
     short field_88;                     /* +0x88 */
     unsigned short lap_length;          /* +0x8a FUN_00488930 divides it by the number of track points */
     unsigned char fastest_lap_minutes;  /* +0x8c fastest lap of the last race */

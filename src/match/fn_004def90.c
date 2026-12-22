@@ -97,10 +97,10 @@ void draw_achievement_page(void)
     LoadStringA(app_instance, 0x1039, &text_buffer, 0xff);
     text_6 = (int)&text_buffer;
     draw_text(text_6, 0x40, a, 0);
-    draw_number((int)(short)teams[player_team].history[page_choice_1].seats[0].wins, 0xf4, a, 0);
-    draw_number((int)(short)teams[player_team].history[page_choice_1].seats[1].wins, 0x165, a, 0);
+    draw_number((int)teams[player_team].history[page_choice_1].seats[0].wins, 0xf4, a, 0);
+    draw_number((int)teams[player_team].history[page_choice_1].seats[1].wins, 0x165, a, 0);
     if (this_present != 0) {
-        draw_number((int)(short)teams[player_team].history[page_choice_1].seats[2].wins, 0x1d5, a, 0);
+        draw_number((int)teams[player_team].history[page_choice_1].seats[2].wins, 0x1d5, a, 0);
     }
     a = a + 0x20;
     LoadStringA(app_instance, 0x103a, &text_buffer, 0xff);

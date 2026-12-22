@@ -11,9 +11,10 @@ extern int unused_4;
 extern int unused_5;
 extern int unused_6;
 extern int unused_7;
-extern char DAT_006ac4fc[];
-extern char DAT_006ad16c[];
-extern char DAT_006b3d4c[];
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 
 int promote_assistant(int role, int person)
 {
@@ -28,19 +29,19 @@ int promote_assistant(int role, int person)
     for (; local_c_g >= 0; local_c_g--) {
         switch (role) {
         case 4:
-            if (*(short *)(DAT_006b3d4c + person_index * 0x4c + local_c_g * 2) > 0) {
+            if (designers[person_index].assistants[(&local_c_g)[0]] > 0) {
                 assistant_8 = local_c_g;
                 local_c_g = -1;
             }
             break;
         case 5:
-            if (*(short *)(DAT_006ac4fc + person_index * 0x4c + local_c_g * 2) > 0) {
+            if (engineers[person_index].assistants[(&local_c_g)[0]] > 0) {
                 assistant_8 = local_c_g;
                 local_c_g = -1;
             }
             break;
         case 6:
-            if (*(short *)(DAT_006ad16c + person_index * 0x4c + local_c_g * 2) > 0) {
+            if (mechanics[person_index].assistants[(&local_c_g)[0]] > 0) {
                 assistant_8 = local_c_g;
                 local_c_g = -1;
             }

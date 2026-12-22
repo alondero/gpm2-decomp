@@ -13,7 +13,7 @@ void roll_new_driver_ratings(void)
 
     for (n = 0; n < 0x1e; n = n + 1) {
         if (drivers[n + 48].races == 0) {
-            the_experience = (int)(char)drivers[n + 48].experience;
+            the_experience = (int)drivers[n + 48].experience;
             for (j = 0; j < 0xc; j = j + 1) {
                 (&drivers[n + 0x30].character)[j] = (char)((rand() << 2) / 0x7fff);
             }

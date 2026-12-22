@@ -8,11 +8,6 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern char DAT_0069ee7a[];
-extern char DAT_0069ee92[];
-extern char DAT_0069f05a[];
-extern char DAT_0069f05e[];
-extern char DAT_0069f062[];
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
@@ -28,13 +23,13 @@ void stop_making_part(int team, int component)
     int the_text;
 
     if (component >= 0x13) {
-        if (*(short *)(DAT_0069ee7a + team * 0xe78 + component * 2) != 0 || *(short *)(DAT_0069ee92 + team * 0xe78 + component * 2) != 0 || teams[team].line_share[0].line[component + 5] != 0) {
-            *(short *)(DAT_0069ee7a + team * 0xe78 + component * 2) = 0;
-            *(short *)(DAT_0069ee92 + team * 0xe78 + component * 2) = 0;
-            teams[team].line_share[0].line[component + 5] = 0;
-            *(int *)(DAT_0069f05a + team * 0xe78 + (component - 0x13) * 0xc) = 0;
-            *(int *)(DAT_0069f05e + team * 0xe78 + (component - 0x13) * 0xc) = 0;
-            *(int *)(DAT_0069f062 + team * 0xe78 + (component - 0x13) * 0xc) = 0;
+        if (teams[team].line_share[0].line[component - 0x13] != 0 || teams[team].line_share[1].line[component - 0x13] != 0 || teams[team].line_share[2].line[component - 0x13] != 0) {
+            teams[team].line_share[0].line[component - 0x13] = 0;
+            teams[team].line_share[1].line[component - 0x13] = 0;
+            teams[team].line_share[2].line[component - 0x13] = 0;
+            teams[team].line_done[component - 0x13].design = 0;
+            teams[team].line_done[component - 0x13].engineering = 0;
+            teams[team].line_done[component - 0x13].mechanics = 0;
             LoadStringA(app_instance, 0x12d, (int)title_buffer, 0xff);
             title_2 = (int)title_buffer;
             LoadStringA(app_instance, 0x2412, (int)text_buffer, 0xff);

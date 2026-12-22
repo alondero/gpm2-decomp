@@ -5,22 +5,14 @@
 #include "car.h"
 
 extern int unused_0;
-extern int DAT_00638ba8;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern unsigned char roll_length;
-extern char DAT_00651250[];
-extern char DAT_00651252[];
-extern char DAT_00651254[];
-extern char DAT_00651256[];
-extern char DAT_00651258[];
 extern short first_finisher;
-extern char DAT_0065125a[];
-extern char DAT_0065125c[];
-extern char DAT_0066dc46[];
-extern char DAT_0066dc48[];
-extern char DAT_0066dc4a[];
-extern char DAT_0066dc4c[];
 extern int time_per_point;
-extern char DAT_0069cbb0[];
 extern int distance_ahead();
 extern int add_race_time();
 
@@ -57,7 +49,7 @@ void sort_cars_by_race_time(void)
         }
         else {
             count++;
-            *(int *)(local_154 + car * 4) = race_times[car].minutes * 0x1770 + race_times[car].seconds * 0x64 + *(short *)(DAT_00651256 + car * 0xe) * 0x57e40 + ((short (*)[7])DAT_0065125c)[car][0] / 0x64;
+            *(int *)(local_154 + car * 4) = (race_times[car].minutes + 0) * 0x1770 + (race_times[car].seconds + 0) * 0x64 + race_times[car].hours * 0x57e40 + race_times[car].fraction / 0x64;
             *(int *)(local_a0_h + car * 4) = race_times[car].laps;
         }
     }
@@ -89,7 +81,7 @@ void sort_cars_by_race_time(void)
             }
         }
     }
-    local_a8_h = race_times[first_finisher].minutes * 0x1770 + race_times[first_finisher].seconds * 0x64 + *(short *)(DAT_00651256 + first_finisher * 0xe) * 0x57e40 + ((short (*)[7])DAT_0065125c)[first_finisher][0] / 0x64;
+    local_a8_h = (race_times[first_finisher].minutes + 0) * 0x1770 + (race_times[first_finisher].seconds + 0) * 0x64 + race_times[first_finisher].hours * 0x57e40 + race_times[first_finisher].fraction / 0x64;
     roll_length = (char)count;
     for (the_car = 0; the_car < 0x27; the_car++) {
         cars[the_car].position = 0x1a;

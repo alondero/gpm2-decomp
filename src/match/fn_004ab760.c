@@ -1,11 +1,7 @@
 // MATCH: exact
-typedef struct {
-    char pad_0000[0x000b];
-    unsigned char control_000b;
-    char pad_000c[0x0e6c];
-} Team4ab760;
+// Oracle function at virtual address 0x004ab760.
 
-extern Team4ab760 DAT_0069eb30[];
+#include "team.h"
 
 int count_computer_teams()
 {
@@ -15,7 +11,7 @@ int count_computer_teams()
     i = 0;
     count = 0;
     for (; i < 13; i++) {
-        if (DAT_0069eb30[i].control_000b == 0) {
+        if (teams[i].control == 0) {
             count++;
         }
     }

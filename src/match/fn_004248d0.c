@@ -15,7 +15,6 @@
 
 extern short page_context;
 extern char team_names;
-extern char DAT_0069eb30;
 extern int panel_y;
 extern char text_buffer;
 extern short player_team;
@@ -66,7 +65,7 @@ void draw_letter_page(void)
     text_colour = 0xb;
     draw_text(this_text, panel_x + 0x1e, 0x32, 0);
     the_skill = teams[player_team].contracts[staff_kind - 4].person;
-    rowptr_2 = &DAT_0069eb30 + (staff_kind - 4) * 0x34 + player_team * 0xe78 + 0x3c6;
+    rowptr_2 = teams[player_team].contracts[staff_kind - 4].name;
     switchval_2 = teams[player_team].contracts[staff_kind - 4].ability;
     if (page_context == 10) {
         sign_staff_member((int)player_team, (int)staff_kind,

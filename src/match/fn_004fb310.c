@@ -9,7 +9,6 @@
 #undef strcpy
 #include "team.h"
 
-extern unsigned char DAT_0069eb30;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -29,7 +28,7 @@ void draw_test_results_summary(int redraw)
     int heading2_5;
     int heading1_5;
     int row_8;
-    int the_record;
+    struct test_run *the_record;
     int the_box_x;
     int time_x_2;
     char this_text[200];
@@ -60,17 +59,17 @@ void draw_test_results_summary(int redraw)
     c = c + 0x12;
     text_colour = 0xb;
     for (row_8 = 0; row_8 < teams[player_team].test_count; row_8 = row_8 + 1) {
-        the_record = (int)(&DAT_0069eb30 + (player_team * 0xe78) + row_8 * 0x34 + 0xbc6);
+        the_record = teams[player_team].tests + row_8;
         draw_number(row_8 + 1, left_x_2, c, 0);
-        draw_text(driver_name((int)*(short *)the_record), right_x_8, c, 0);
-        if ((*(unsigned short *)(the_record + 0x2a) == 0) || (*(short *)(the_record + 0x12) == 9999)) {
+        draw_text(driver_name(the_record->driver), right_x_8, c, 0);
+        if ((*(unsigned short *)&the_record->was_completed == 0) || (the_record->time.minutes == 9999)) {
             LoadStringA(app_instance, 0x272b, &text_buffer, 0xff);
             the_empty_format = (int)&text_buffer;
             strcpy(this_text, the_empty_format);
         }
         else {
-            sprintf(this_text, "%d:%.2d:%.3d", (int)*(short *)(the_record + 0x12),
-                (int)*(short *)(the_record + 0x14), (int)*(short *)(the_record + 0x16));
+            sprintf(this_text, "%d:%.2d:%.3d", the_record->time.minutes,
+                the_record->time.seconds, the_record->time.fraction);
         }
         draw_text(this_text, time_x_2, c, 0);
         c = c + 0xf;

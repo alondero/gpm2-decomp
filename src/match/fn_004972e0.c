@@ -262,7 +262,7 @@ char finish_lap(int car)
                 if (cars[this_car].state == 0x8e) {
                     continue;
                 }
-                this_other_car = (char)drivers[cars[this_car].driver].experience * 0x14 +
+                this_other_car = drivers[cars[this_car].driver].experience * 0x14 +
                     0xb;
                 if ((rand() * this_other_car) / 0x7fff == 0) {
                     cars[this_car].pit_request = 3;
@@ -647,15 +647,15 @@ lap_valid_done:
         (int)(unsigned int)cars[car].lap) &&
         ((teams[cars[car].team].test_benefits & 0x10) == 0)
         ) && ((int)(unsigned int)cars[car].pit_wish <
-        4 - (char)drivers[cars[car].driver].stamina)
+        4 - drivers[cars[car].driver].stamina)
         ) {
         cars[car].pit_wish =
-            4 - (char)drivers[cars[car].driver].stamina;
+            4 - drivers[cars[car].driver].stamina;
     }
     if ((((rand() * 100) / 0x7fff <
         ((int)(unsigned int)cars[car].pit_wish)) &&
         (cars[car].pit_wish < 100)) &&
-        ((int)(char)drivers[cars[car].driver].reliability <=
+        ((int)drivers[cars[car].driver].reliability <=
         (rand() * 6) / 0x7fff)) {
         cars[car].pit_wish = 100;
         cars[car].incident_point =
@@ -676,7 +676,7 @@ lap_valid_done:
     if ((((cars[car].state == 0x84) ||
         (cars[car].state == 0x85)) ||
         (cars[car].state == 0x86)) &&
-        (((char)cars[car].tyres[(unsigned int)cars[car].tyre_set].condition == 0 ||
+        ((cars[car].tyres[(unsigned int)cars[car].tyre_set].condition == 0 ||
         (cars[car].fuel_laps == 0)))) {
         cars[car].pit_wish = 0;
     }

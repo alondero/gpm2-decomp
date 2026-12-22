@@ -28,13 +28,13 @@ int race_strength(int car)
     if (driver_2 == -1) {
         return 0;
     }
-    the_result += (char)drivers[driver_2].quickness * 2;
-    the_result += (char)drivers[driver_2].experience;
-    the_result += (char)drivers[driver_2].stamina - 2;
-    the_result += (char)drivers[driver_2].intelligence / 2;
-    the_result += (char)drivers[driver_2].reliability / 2;
+    the_result += drivers[driver_2].quickness * 2;
+    the_result += drivers[driver_2].experience;
+    the_result += drivers[driver_2].stamina - 2;
+    the_result += drivers[driver_2].intelligence / 2;
+    the_result += drivers[driver_2].reliability / 2;
     if (target_weather >= 2) {
-        the_result += (char)drivers[driver_2].wet_weather * 2;
+        the_result += drivers[driver_2].wet_weather * 2;
     }
     *(double *)local_9 = (double)(9 - teams[other_team].quality);
     *(double *)local_9 = *(double *)local_9 * *(double *)local_9 * *(double *)local_9;

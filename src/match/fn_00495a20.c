@@ -117,7 +117,7 @@ LAB_00495e91:
         --cars[car].stop_counter;
         if (cars[car].stop_counter <= 0) {
             if ((rand() * 100) / 0x7fff <
-                4 - (int)(char)drivers[cars[car].driver].reliability) {
+                4 - (int)drivers[cars[car].driver].reliability) {
                 cars[car].stop_counter = 0x32;
                 return;
             }
@@ -309,7 +309,7 @@ LAB_00495e91:
             }
         LAB_00496fcd:
             (&car_incident)[car] = 0;
-            f.local_b8 = (char)drivers[cars[car].driver].reliability *
+            f.local_b8 = drivers[cars[car].driver].reliability *
                 0x14 + 0xb;
             if (((rand() * f.local_b8) / 0x7fff == 0) && (session_type == 5)) {
                 cars[car].pit_request = 3;

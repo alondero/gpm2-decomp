@@ -354,7 +354,7 @@ void write_setup_advice(int format)
             }
         }
         if (_f.component == 0x1a) {
-            if ((unsigned int)teams[player_team].cash < 0xf4240) {
+            if (teams[player_team].cash < 0xf4240) {
                 LoadStringA(app_instance, 0x22bf, (int)text_buffer, 0xff);
                 _f.text_4 = (int)text_buffer;
                 strcpy((int)text_file_buffer, _f.text_4);

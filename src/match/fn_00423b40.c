@@ -5,23 +5,6 @@
 #include "team.h"
 
 extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int unused_12;
-extern int unused_13;
-extern int unused_14;
-extern unsigned char DAT_006ac4fc;
-extern unsigned char DAT_006ad16c;
-extern unsigned char DAT_006b3d4c;
 int limit_unemployed_staff(unsigned int role, int person);
 int find_designer(int team);
 int find_engineer(int team);
@@ -54,9 +37,9 @@ void hire_department_head(int role, int person, int team, unsigned int param_4, 
         designers[person].race_bonus = param_6;
         designers[person].championship_bonus = param_7;
         for (frame.assistant = 0; frame.assistant < 5; frame.assistant = frame.assistant + 1) {
-            frame.assistants = *(short *)(&DAT_006b3d4c + (frame.iVar3 * 0x13) * 4 + frame.assistant * 2);
+            frame.assistants = designers[(&frame.iVar3)[0]].assistants[frame.assistant];
             frame.assistant_salary = designers[frame.iVar3].assistant_salary[frame.assistant];
-            *(short *)(&DAT_006b3d4c + (frame.iVar3 * 0x13) * 4 + frame.assistant * 2) =
+            designers[(&frame.iVar3)[0]].assistants[frame.assistant] =
                 designers[person].assistants[frame.assistant];
             designers[frame.iVar3].assistant_salary[frame.assistant] =
                 designers[person].assistant_salary[frame.assistant];
@@ -79,9 +62,9 @@ void hire_department_head(int role, int person, int team, unsigned int param_4, 
         engineers[person].race_bonus = param_6;
         engineers[person].championship_bonus = param_7;
         for (frame.assistant = 0; frame.assistant < 5; frame.assistant = frame.assistant + 1) {
-            frame.assistants = *(short *)(&DAT_006ac4fc + (frame.iVar3 * 0x13) * 4 + frame.assistant * 2);
+            frame.assistants = engineers[(&frame.iVar3)[0]].assistants[frame.assistant];
             frame.assistant_salary = engineers[frame.iVar3].assistant_salary[frame.assistant];
-            *(short *)(&DAT_006ac4fc + (frame.iVar3 * 0x13) * 4 + frame.assistant * 2) =
+            engineers[(&frame.iVar3)[0]].assistants[frame.assistant] =
                 engineers[person].assistants[frame.assistant];
             engineers[frame.iVar3].assistant_salary[frame.assistant] =
                 engineers[person].assistant_salary[frame.assistant];
@@ -104,9 +87,9 @@ void hire_department_head(int role, int person, int team, unsigned int param_4, 
         mechanics[person].race_bonus = param_6;
         mechanics[person].championship_bonus = param_7;
         for (frame.assistant = 0; frame.assistant < 5; frame.assistant = frame.assistant + 1) {
-            frame.assistants = *(short *)(&DAT_006ad16c + (frame.iVar3 * 0x13) * 4 + frame.assistant * 2);
+            frame.assistants = mechanics[(&frame.iVar3)[0]].assistants[frame.assistant];
             frame.assistant_salary = mechanics[frame.iVar3].assistant_salary[frame.assistant];
-            *(short *)(&DAT_006ad16c + (frame.iVar3 * 0x13) * 4 + frame.assistant * 2) =
+            mechanics[(&frame.iVar3)[0]].assistants[frame.assistant] =
                 mechanics[person].assistants[frame.assistant];
             mechanics[frame.iVar3].assistant_salary[frame.assistant] =
                 mechanics[person].assistant_salary[frame.assistant];

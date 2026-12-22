@@ -57,7 +57,7 @@ void draw_buy_parts_page(void)
     local_8 = 0;
     draw_page_background(0x51);
     for (seat_k = 0; seat_k < 4; seat_k++) {
-        if ((unsigned int)teams[player_team].cash > local_8) {
+        if (teams[player_team].cash > local_8) {
             local_8 += chassis_cost(player_team, seat_k);
         }
     }
@@ -71,7 +71,7 @@ void draw_buy_parts_page(void)
         local_1 = 0;
     }
     else {
-        local_1 = (unsigned int)teams[player_team].cash / local_8;
+        local_1 = teams[player_team].cash / local_8;
     }
     local_1 = count_o < local_1 ? count_o : local_1;
     text_colour = 0xb;

@@ -175,6 +175,8 @@ python tools/match_records.py 0x0069def0 0x20 16 --files   # the same for a tabl
 python tools/match_read.py padding car.h # the headers you edited; all of them take seven minutes
 python tools/match_read.py records       # members instead of byte offsets
 python tools/match_read.py members       # the same, trying padding, compound assignment and order marks at once
+python tools/match_read.py settle 004b82a0   # after a rewrite by hand: find what makes the file exact again
+python tools/match_read.py sign team.h:cash  # the files and casts that the other sign of a member would change
 python tools/match_read.py casts         # drivers[i].id instead of (char)drivers[i].id, where id is a char
 python tools/match_read.py literals      # strings instead of the variables Ghidra made of them
 python tools/match_read.py names         # names instead of addresses
@@ -199,8 +201,14 @@ The byte check proves offsets inside a record, never the number of records. `tes
 
 **When a member still will not settle, suspect its type.** Compile the closest attempt and read `match.py diff`:
 
-- A sign can be wrong in the header. `x = x & 0xfffffffe` compiled exactly once `flags` was unsigned, and `loan` was the same. To test a sign, change it in the header and run `check`: only the files that depend on it fail. A cast that nearly every use repeats is the other sign of a wrong type (`(char)drivers[i].id` in 77 of 94 places).
+- A sign can be wrong in the header. `x = x & 0xfffffffe` compiled exactly once `flags` was unsigned, and `loan` was the same. To test a sign, run `sign HEADER:MEMBER`; it leaves the header alone. All files exact in both signs proves nothing. Casts that go away, and files that break when the sign is turned back, do. A sum that breaks may only need its own local changed to match (`merchandise_income` adds unsigned values into an `unsigned int`). A cast that nearly every use repeats is the other sign of a wrong type (`(char)drivers[i].id` in 77 of 94 places).
 - A width can be wrong. If every instruction on a member moves four bytes, it is an `int`, not a `short` with padding behind it.
+
+**When the finder cannot spell a use, write it by hand and run `settle`.** Where you are not sure of the spelling, give alternatives in the file: `@{teams[t].cash||(&teams[t])[0].cash}@`. Choices with the same text are made alike. `settle` tries every combination with padding, other declaration orders and late headers, and writes the first exact one. If none is exact it prints the instructions that still differ in the nearest one. Read those before trying more: they name the operand to change, and it is often on another line than the one you suspect. A file with choices left in it does not compile, so finish it or restore it with `git checkout`. Spellings that turned out to matter:
+
+- Two operands load in the wrong order: mark the one that must load later or earlier, `(&seat)[0]` for an index, `(x + 0)` for a value in a sum or comparison.
+- A comparison is mirrored (`jle` for `jge`): mark one side.
+- A whole record is copied, or a pointer walks over records: give the local a pointer to the header's structure.
 
 **The byte check cannot see a misleading member.** `contracts[6].name[component + 15]` and `line_progress[component - 0x13]` are the same address. The finder therefore accepts an index that starts outside a member only when it is close, and refuses it otherwise. Read a sample after changing one of its rules.
 

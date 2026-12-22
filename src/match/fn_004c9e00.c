@@ -8,11 +8,9 @@ extern int network_mode;
 extern char mechanic_names[];
 extern short race_index;
 extern char engineer_names[];
-extern char DAT_006ad16c[];
 extern unsigned char season_number;
 extern char designer_names[];
 extern char commercial_manager_names[];
-extern char DAT_006b3d4c[];
 extern char text_buffer[];
 extern char staff_kind;
 extern int main_window;
@@ -301,7 +299,7 @@ void reassign_staff(void)
             the_other_engineer = find_engineer(packet_4.team);
             engineers[the_other_engineer].assistants[packet_4.assistant] = *(int *)(local_9 + packet_4.team * 0x50 + packet_4.assistant * 4);
             this_other_mechanic = find_mechanic(packet_4.team);
-            ((short (*)[38])(DAT_006ad16c + packet_4.assistant * 2))[this_other_mechanic][0] = ((int (*)[20])local_8)[packet_4.team][packet_4.assistant];
+            mechanics[this_other_mechanic].assistants[packet_4.assistant] = ((int (*)[20])local_8)[packet_4.team][packet_4.assistant];
             the_other_manager = find_commercial_manager(packet_4.team);
             commercial_managers[the_other_manager].assistants[packet_4.assistant] = *(int *)(local_12 + packet_4.team * 0x50 + packet_4.assistant * 4);
         }
@@ -332,7 +330,7 @@ void reassign_staff(void)
                 for (packet_4.assistant = 4; packet_4.assistant >= 0; packet_4.assistant--) {
                     if (designers[find_designer(packet_4.team)].assistants[packet_4.assistant] != 0) {
                         designer_6 = find_designer(packet_4.team);
-                        (*(short *)((int)((unsigned int)(int)DAT_006b3d4c + (packet_4.assistant * 2)) + designer_6 * 0x4c))--;
+                        (designers[designer_6].assistants[packet_4.assistant])--;
                         break;
                     }
                 }
@@ -350,7 +348,7 @@ void reassign_staff(void)
                 for (packet_4.assistant = 4; packet_4.assistant >= 0; packet_4.assistant--) {
                     if (mechanics[find_mechanic(packet_4.team)].assistants[packet_4.assistant] != 0) {
                         mechanic_7 = find_mechanic(packet_4.team);
-                        (*(short *)((int)((unsigned int)(int)DAT_006ad16c + (packet_4.assistant * 2)) + mechanic_7 * 0x4c))--;
+                        (mechanics[mechanic_7].assistants[packet_4.assistant])--;
                     }
                 }
             }

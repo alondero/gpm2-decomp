@@ -1,11 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041d550.
 
+#include "staff.h"
+
 extern char page_text;
-extern char DAT_0069d268;
-extern char DAT_006ac506;
-extern char DAT_006ad176;
-extern char DAT_006b3d56;
 extern int page_subject;
 extern char staff_kind;
 int order_assistant_salaries(void);
@@ -25,13 +23,13 @@ void set_salary_fields(int read_first)
     case 4:
         if (read_first != 0) {
             for (i = 1; i < 6; i = i + 1) {
-                *(long *)(&DAT_006b3d56 + (5 - i) * 4 + page_subject * 0x4c) = atol(&page_text + i * 0x32);
+                designers[page_subject].assistant_salary[5 - i] = atol(&page_text + i * 0x32);
             }
             order_assistant_salaries();
         }
         for (i = 1; i < 6; i = i + 1) {
             sprintf(&page_text + i * 0x32, "%ld",
-                *(unsigned int *)(&DAT_006b3d56 + (5 - i) * 4 + page_subject * 0x4c));
+                designers[page_subject].assistant_salary[5 - i]);
         }
         find_salary_ranges();
         draw_term_values();
@@ -41,13 +39,13 @@ void set_salary_fields(int read_first)
     case 5:
         if (read_first != 0) {
             for (; i < 6; i = i + 1) {
-                *(long *)(&DAT_006ac506 + (5 - i) * 4 + page_subject * 0x4c) = atol(&page_text + i * 0x32);
+                engineers[page_subject].assistant_salary[5 - i] = atol(&page_text + i * 0x32);
             }
             order_assistant_salaries();
         }
         for (i = 1; i < 6; i = i + 1) {
             sprintf(&page_text + i * 0x32, "%ld",
-                *(unsigned int *)(&DAT_006ac506 + (5 - i) * 4 + page_subject * 0x4c));
+                engineers[page_subject].assistant_salary[5 - i]);
         }
         find_salary_ranges();
         draw_term_values();
@@ -57,13 +55,13 @@ void set_salary_fields(int read_first)
     case 6:
         if (read_first != 0) {
             for (; i < 6; i = i + 1) {
-                *(long *)(&DAT_006ad176 + (5 - i) * 4 + page_subject * 0x4c) = atol(&page_text + i * 0x32);
+                mechanics[page_subject].assistant_salary[5 - i] = atol(&page_text + i * 0x32);
             }
             order_assistant_salaries();
         }
         for (i = 1; i < 6; i = i + 1) {
             sprintf(&page_text + i * 0x32, "%ld",
-                *(unsigned int *)(&DAT_006ad176 + (5 - i) * 4 + page_subject * 0x4c));
+                mechanics[page_subject].assistant_salary[5 - i]);
         }
         find_salary_ranges();
         draw_term_values();
@@ -73,13 +71,13 @@ void set_salary_fields(int read_first)
     case 7:
         if (read_first != 0) {
             for (; i < 6; i = i + 1) {
-                *(long *)(&DAT_0069d268 + (5 - i) * 4 + page_subject * 0x4e) = atol(&page_text + i * 0x32);
+                commercial_managers[page_subject].assistant_salary[5 - i] = atol(&page_text + i * 0x32);
             }
             order_assistant_salaries();
         }
         for (i = 1; i < 6; i = i + 1) {
             sprintf(&page_text + i * 0x32, "%ld",
-                *(unsigned int *)(&DAT_0069d268 + (5 - i) * 4 + page_subject * 0x4e));
+                commercial_managers[page_subject].assistant_salary[5 - i]);
         }
         find_salary_ranges();
         draw_term_values();

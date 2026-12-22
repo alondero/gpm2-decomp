@@ -44,7 +44,7 @@ void show_quality_ratings_panel(void)
         chosen_value = (int)commercial_managers[page_choice_3].ability;
         break;
     case 5:
-        chosen_value = (int)(char)engines[page_choice_3].quality;
+        chosen_value = (int)engines[page_choice_3].quality;
         break;
     }
     LoadStringA(app_instance, 0x1202, &text_buffer, 0xff);

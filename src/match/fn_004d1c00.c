@@ -29,7 +29,7 @@ void set_ideal_suspension(int team, int seat)
 
     the_index = find_driver(team, seat);
     if (the_index-- != 0) {
-        value_4 = (char)drivers[the_index].quickness;
+        value_4 = drivers[the_index].quickness;
         for (this_loop = 0; this_loop < 4; this_loop = this_loop + 1) {
             chassis[team][seat].suspension[this_loop] =
                 ideal_suspension(current_track.suspension, value_4, this_loop);

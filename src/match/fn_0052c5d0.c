@@ -1,19 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052c5d0.
 
+#include "lap.h"
 #include "control.h"
 #include "car.h"
 #include "driver.h"
 #include "team.h"
 
 extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
 extern char draw_two_cars_page[];
 extern short focus_car;
-extern char DAT_00662c80[];
 extern short cars_finished;
 extern unsigned char session_type;
 extern unsigned short race_flags;
@@ -28,7 +24,6 @@ extern char text_buffer[];
 extern char text_colour;
 extern char ui_mode;
 extern int app_instance;
-struct block_12 { char bytes[12]; };
 extern int draw_number();
 extern int draw_text();
 extern int text_width();
@@ -171,7 +166,7 @@ void draw_two_cars_panel(int mask, int now)
                     }
                     i += 0x3c;
                     if ((mask & 8) != 0) {
-                        local_1 = (char)cars[focus_car].tyres[cars[focus_car].tyre_set].condition;
+                        local_1 = cars[focus_car].tyres[cars[focus_car].tyre_set].condition;
                         local_1 = local_1 < 0x64 ? local_1 : 0x64;
                         sprintf((int)this_text, "%d%%", local_1);
                         restore_area(i, y, 0x35, 0x11);
@@ -244,7 +239,7 @@ void draw_two_cars_panel(int mask, int now)
                 y = 0x1d;
                 this_other_car = car_in_place(0);
                 if (cars[this_other_car].lap != 0) {
-                    *(struct block_12 *)record_a.local_70 = *(struct block_12 *)(DAT_00662c80 + this_other_car * 0x438 + (cars[this_other_car].lap - 1) * 0xc);
+                    *(struct lap_time *)record_a.local_70 = race_time_at_lap[this_other_car][cars[this_other_car].lap - 1];
                 }
                 else {
                     local_17 = 0;
@@ -285,7 +280,7 @@ void draw_two_cars_panel(int mask, int now)
                     else {
                         draw_number(local_1 + 1, x_c, y, 0);
                         if (cars[other_car].lap != 0) {
-                            *(struct block_12 *)record_l.local_5c = *(struct block_12 *)(DAT_00662c80 + other_car * 0x438 + (cars[other_car].lap - 1) * 0xc);
+                            *(struct lap_time *)record_l.local_5c = race_time_at_lap[other_car][cars[other_car].lap - 1];
                         }
                         else {
                             local_15 = 0;

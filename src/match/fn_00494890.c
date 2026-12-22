@@ -111,7 +111,7 @@ int car_speed_now(int car)
         speed_2 -= 400;
     }
     if (cars[car].braking == 1) {
-        switch((char)drivers[cars[car].driver].quickness) {
+        switch(drivers[cars[car].driver].quickness) {
         case 0:
             speed_2 -= 1000;
             break;
@@ -131,9 +131,9 @@ int car_speed_now(int car)
     if ((1 < cars[car].lap) &&
         ((cars[car].lane_marker == 0x71 ||
         (cars[car].lane_marker == 0x72)))) {
-        speed_2 += (char)drivers[cars[car].driver].overtaking * 100;
+        speed_2 += drivers[cars[car].driver].overtaking * 100;
     }
-    if (((char)drivers[cars[car].driver].morale == 0) &&
+    if ((drivers[cars[car].driver].morale == 0) &&
         (1 < cars[car].lap)) {
         speed_2 -= 500;
     }

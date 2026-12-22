@@ -18,7 +18,7 @@ extern char commercial_manager_names[];
 extern int asking_price;
 extern int offered_driver;
 extern int replaced_driver;
-extern char contract_role;
+extern char contract_age;
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
@@ -62,25 +62,25 @@ void agree_contract(void)
         contract_person_name = (int)(designer_names + designers[page_choice_1].id * 0x14);
         asking_price = designers[page_choice_1].salary;
         contract_left_m = designers[page_choice_1].contract_left;
-        contract_role = designers[page_choice_1].age;
+        contract_age = designers[page_choice_1].age;
         break;
     case 5:
         contract_person_name = (int)(engineer_names + engineers[page_choice_1].id * 0x14);
         asking_price = engineers[page_choice_1].salary;
         contract_left_m = engineers[page_choice_1].contract_left;
-        contract_role = engineers[page_choice_1].age;
+        contract_age = engineers[page_choice_1].age;
         break;
     case 6:
         contract_person_name = (int)(mechanic_names + mechanics[page_choice_1].id * 0x14);
         asking_price = mechanics[page_choice_1].salary;
         contract_left_m = mechanics[page_choice_1].contract_left;
-        contract_role = mechanics[page_choice_1].age;
+        contract_age = mechanics[page_choice_1].age;
         break;
     case 7:
         contract_person_name = (int)(commercial_manager_names + commercial_managers[page_choice_1].id * 0x14);
         asking_price = commercial_managers[page_choice_1].salary;
         contract_left_m = commercial_managers[page_choice_1].contract_left;
-        contract_role = commercial_managers[page_choice_1].age;
+        contract_age = commercial_managers[page_choice_1].age;
         break;
     }
     if (staff_kind == 8) {

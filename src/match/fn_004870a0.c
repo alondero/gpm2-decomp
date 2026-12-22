@@ -1,21 +1,14 @@
 // MATCH: exact
-typedef struct {
-    char pad_0000[0x0511];
-    unsigned char byte_0511;
-    char pad_0512[0x0005];
-    unsigned char byte_0517;
-    unsigned char byte_0518;
-    unsigned char byte_0519;
-    char pad_051a[0x00ec];
-} Car4870a0;
+// Oracle function at virtual address 0x004870a0.
 
-extern Car4870a0 *DAT_00638ba8;
+#include "car.h"
+
 int compound_for_weather();
 
 void fit_weather_tyres(int car)
 {
-    DAT_00638ba8[car].byte_0517 = compound_for_weather();
-    DAT_00638ba8[car].byte_0519 = 100;
-    DAT_00638ba8[car].byte_0518 = 0;
-    DAT_00638ba8[car].byte_0511 = 0;
+    cars[car].tyres[0].compound = compound_for_weather();
+    cars[car].tyres[0].condition = 100;
+    cars[car].tyres[0].laps = 0;
+    cars[car].tyre_set = 0;
 }

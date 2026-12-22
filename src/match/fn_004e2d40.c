@@ -8,10 +8,11 @@
 #undef sprintf
 #undef strcpy
 
+#include "team.h"
+
 extern short page_context;
 extern int page_choice_2;
 extern short race_index;
-extern char DAT_0069f3e2;
 extern unsigned char season_number;
 extern unsigned char text_buffer;
 extern short player_team;
@@ -129,7 +130,7 @@ void draw_achievement_graph_page(void)
     draw_line(the_xbase + 0x1e, the_ybase - the_widtharea, the_xbase + 0x1e, the_ybase + 1, 10);
     for (loop_k = 0; loop_k < this_drivers; loop_k = loop_k + 1) {
         if (page_choice_2 == 0) {
-            the_barheight = (0xf - *(short *)((unsigned char (*)[0x1c])(&DAT_0069f3e2 + player_team * 0xe78))[loop_k]) * 0x10;
+            the_barheight = (0xf - (short)teams[player_team].history[loop_k].position) * 0x10;
         }
         else {
             helper_2 = points_in_season((int)player_team, loop_k);

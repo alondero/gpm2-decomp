@@ -21,7 +21,7 @@ struct engine {
     char manufacturer;                  /* +0x0d "Manufacturer"; index in manufacturer_names */
     short country;                      /* +0x0e index in country_names */
     char team;                          /* +0x10 FUN_005032e0 swaps it when two teams change places */
-    unsigned char quality;              /* +0x11 0 to 9; FUN_00440850 shows it as a word such as Fair */
+    char quality;                       /* +0x11 0 to 9; FUN_00440850 shows it as a word such as Fair */
     char fuel_supplier;                 /* +0x12 FUN_004cbd90 gives it to teams the computer runs */
     char unknown_13;                    /* +0x13 */
     short contract_type;                /* +0x14 2 asks the most of a team, 0 the least (FUN_004523e0) */

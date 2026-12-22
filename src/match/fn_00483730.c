@@ -6,16 +6,6 @@
 #include "control.h"
 #include "car.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
 extern char next_session[];
 extern int prefers_two_cars_page;
 extern int network_player;
@@ -24,7 +14,6 @@ extern int current_music;
 extern char music_is_paused;
 extern int sound_is_playing;
 extern int restart_sound;
-extern int DAT_00638ba8;
 extern char grid_slots[];
 extern short race_team;
 extern int race_clock_stopped;
@@ -110,42 +99,40 @@ extern int sprintf();
 
 void race_page_action(void)
 {
-#pragma pack(push, 1)
+    int p;
+    int the_change;
     struct {
-        int control_value;
-        int text;
-        int title;
-        int text_2;
-        int title_2;
-        int text_3;
-        int title_3;
-        int control_value_2;
-        int text_4;
-        int title_4;
-        int text_5;
-        int title_5;
-        int local_98;
-        char name[100];
-        int lap_target;
-        int local_2c;
-        int value;
-        int change;
         int data;
         int local_1c;
         int local_18;
-        int local_14;
-        int local_10;
-        int car;
-        int i;
-        int control_value_3;
-    } _f;
-#pragma pack(pop)
+    } packet_2;
+    char name_n[100];
+    int text_5;
+    int title_8;
+    int title;
+    int text_a;
+    int local_14;
+    int local_9;
+    int value_5;
+    int title_9;
+    int lap_target_a;
+    int control_value;
+    int title_7;
+    int local_98;
+    int control_value_j;
+    int control_value_n;
+    int local_2c;
+    int car_3;
+    int text_3;
+    int title_5;
+    int the_text;
+    int text_4;
 
-    _f.local_10 = 0;
+    local_9 = 0;
     if (active_control >= 0) {
-        _f.control_value_3 = page_controls[active_control].value;
+        control_value = page_controls[active_control].value;
     }
-    switch (_f.control_value_3) {
+    switch (control_value) {
     case 0x46:
         race_button_set++;
         if (race_button_set == 3) {
@@ -159,19 +146,19 @@ void race_page_action(void)
         break;
     case 1:
         if ((race_flags & 8) != 0 && cars[0].laps_since_pit > 0 && (race_flags & 0x80) != 0) {
-            _f.local_14 = 0x82;
-            for (_f.car = 0; car_count > _f.car; _f.car++) {
-                cars[_f.car].track_position = *(short *)(grid_slots + _f.local_14 * 2);
-                _f.local_14++;
-                cars[_f.car].x = *(short *)(grid_slots + _f.local_14 * 2);
-                _f.local_14++;
-                cars[_f.car].y = *(short *)(grid_slots + _f.local_14 * 2);
-                _f.local_14++;
-                cars[_f.car].heading = *(short *)(grid_slots + _f.local_14 * 2);
-                _f.local_14++;
-                cars[_f.car].lane_target = *(short *)(grid_slots + _f.local_14 * 2);
-                _f.local_14++;
-                cars[_f.car].lane_offset = cars[_f.car].lane_target;
+            local_14 = 0x82;
+            for (car_3 = 0; car_count > car_3; car_3++) {
+                cars[car_3].track_position = *(short *)(grid_slots + local_14 * 2);
+                local_14++;
+                cars[car_3].x = *(short *)(grid_slots + local_14 * 2);
+                local_14++;
+                cars[car_3].y = *(short *)(grid_slots + local_14 * 2);
+                local_14++;
+                cars[car_3].heading = *(short *)(grid_slots + local_14 * 2);
+                local_14++;
+                cars[car_3].lane_target = *(short *)(grid_slots + local_14 * 2);
+                local_14++;
+                cars[car_3].lane_offset = cars[car_3].lane_target;
             }
             cars[2].laps_since_pit = 0;
             cars[1].laps_since_pit = cars[2].laps_since_pit;
@@ -196,7 +183,7 @@ void race_page_action(void)
         }
         watch_next_team();
     case 6:
-        if (_f.control_value_3 == 6) {
+        if (control_value == 6) {
             show_next_car();
             if (network_mode != 0) {
                 send_race_action(0, focus_car, 0xf, network_player, 0);
@@ -217,18 +204,18 @@ void race_page_action(void)
         race_speed = (mouse_x - page_controls[active_control].left) + 2;
         race_speed = race_speed > 8 ? race_speed : 8;
         update_race_panel(0x20, 1);
-        if (network_mode != 0 && !((_f.local_98 = ui_mode == 0xa ? panel_flags & 4 : page_flags & 4) != 0)) {
-            _f.data = 0;
-            _f.local_1c = 0x6d;
-            _f.local_18 = race_speed;
-            send_packet(0x33, 0, 0xfe, 0, (int)&_f.data, 0xc);
+        if (network_mode != 0 && !((local_98 = ui_mode == 0xa ? panel_flags & 4 : page_flags & 4) != 0)) {
+            packet_2.data = 0;
+            packet_2.local_1c = 0x6d;
+            packet_2.local_18 = race_speed;
+            send_packet(0x33, 0, 0xfe, 0, (int)&packet_2.data, 0xc);
         }
         break;
     case 0xa:
     case 0xb:
     case 0xc:
     case 0x10:
-        switch (_f.control_value_3) {
+        switch (control_value) {
         case 0xa:
             if (window_is_open(5) != 0) {
                 close_windows_of_kind(5);
@@ -296,10 +283,10 @@ void race_page_action(void)
     case 0x16:
         stop_race_clock();
         LoadStringA(app_instance, 0x1bf0, (int)title_buffer, 0xff);
-        _f.title_5 = (int)title_buffer;
+        title_5 = (int)title_buffer;
         LoadStringA(app_instance, 0x1bef, (int)text_buffer, 0xff);
-        _f.text_5 = (int)text_buffer;
-        if (show_message(main_window, _f.text_5, _f.title_5, 1) == 1) {
+        text_a = (int)text_buffer;
+        if (show_message(main_window, text_a, title_5, 1) == 1) {
             close_windows();
             if (session_type == 2) {
                 send_out_qualifiers();
@@ -359,18 +346,18 @@ void race_page_action(void)
     case 0x27:
     case 0x28:
         if (focus_car >= 0 && car_is_running(focus_car) != 0) {
-            _f.change = 0;
-            _f.local_2c = *(short *)(focus_car * 0x606 + (_f.control_value_3 - 0x26) * 2 + DAT_00638ba8 + 0x6e);
-            _f.value = (mouse_x - page_controls[active_control].left) - 2;
-            set_race_slider(_f.control_value_3 - 0x26, _f.value);
-            if (_f.local_2c != _f.value) {
-                if (_f.local_2c > _f.value) {
-                    _f.change = 1;
+            the_change = 0;
+            local_2c = (&cars[focus_car].pace)[control_value - 0x26];
+            value_5 = (mouse_x - page_controls[active_control].left) - 2;
+            set_race_slider(control_value - 0x26, value_5);
+            if (local_2c != value_5) {
+                if (local_2c > value_5) {
+                    the_change = 1;
                 }
-                report_slider_change(_f.control_value_3 - 0x26, _f.change);
+                report_slider_change(control_value - 0x26, the_change);
                 update_race_panel(1, 1);
                 if (network_mode != 0 && network_player != 0) {
-                    send_race_action(0, focus_car, _f.control_value_3 - 0x25, _f.value, 0);
+                    send_race_action(0, focus_car, control_value - 0x25, value_5, 0);
                 }
             }
         }
@@ -380,10 +367,10 @@ void race_page_action(void)
         if (leader_lap < 2) {
             stop_race_clock();
             LoadStringA(app_instance, 0x2303, (int)title_buffer, 0xff);
-            _f.title_4 = (int)title_buffer;
+            title = (int)title_buffer;
             LoadStringA(app_instance, 0x2302, (int)text_buffer, 0xff);
-            _f.text_4 = (int)text_buffer;
-            show_message(main_window, _f.text_4, _f.title_4, 0);
+            the_text = (int)text_buffer;
+            show_message(main_window, the_text, title, 0);
             if (session_type == 5 && session_started == 0) {
                 break;
             }
@@ -394,12 +381,12 @@ void race_page_action(void)
     case 0x2c:
         stop_race_clock();
         if (ui_mode == 0xa) {
-            _f.control_value_2 = panel_controls[panel_control].value;
+            control_value_j = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value_2 = page_controls[active_control].value;
+            control_value_j = page_controls[active_control].value;
         }
-        page_choice_1 = _f.control_value_2 - 0x29;
+        page_choice_1 = control_value_j - 0x29;
         page_context = 1;
         request_race_list_page();
         break;
@@ -416,8 +403,8 @@ void race_page_action(void)
     case 0x38:
     case 0x39:
     case 0x3a:
-        _f.local_10 = active_control - (_f.control_value_3 - 0x37);
-        *(char *)((int)((unsigned int)_f.control_value_3 - 0x37) + focus_car * 0x606 + DAT_00638ba8 + 0x5e) = atoi((int)(page_text + active_control * 0x32));
+        local_9 = active_control - (control_value - 0x37);
+        cars[focus_car].pit_lap[control_value - 0x37] = atoi((int)(page_text + active_control * 0x32));
         if (session_started != 0) {
             resume_race_clock();
         }
@@ -429,20 +416,20 @@ void race_page_action(void)
         if (cars[focus_car].state == 0x82 || cars[focus_car].status >= 8) {
             return;
         }
-        if (_f.control_value_3 >= 0x50) {
-            _f.car = _f.control_value_3 - 0x50;
-            _f.local_10 = active_control - _f.car;
-            if (cars[focus_car].pit_lap[_f.car] == 0xff && (_f.car == 0 || *(unsigned char *)(focus_car * 0x606 + (int)((unsigned int)_f.car - 1) + DAT_00638ba8 + 0x5e) != 0xff)) {
-                if (_f.car == 0) {
-                    _f.lap_target = cars[focus_car].lap + 0xa;
+        if (control_value >= 0x50) {
+            car_3 = control_value - 0x50;
+            local_9 = active_control - car_3;
+            if (cars[focus_car].pit_lap[car_3] == 0xff && (car_3 == 0 || cars[focus_car].pit_lap[car_3 - 1] != 0xff)) {
+                if (car_3 == 0) {
+                    lap_target_a = cars[focus_car].lap + 0xa;
                 }
                 else {
-                    _f.lap_target = *(unsigned char *)(focus_car * 0x606 + (int)((unsigned int)_f.car - 1) + DAT_00638ba8 + 0x5e) + 0xa;
+                    lap_target_a = cars[focus_car].pit_lap[car_3 - 1] + 0xa;
                 }
-                if (cars[focus_car].lap_target < _f.lap_target) {
-                    _f.lap_target = cars[focus_car].lap_target;
+                if (cars[focus_car].lap_target < lap_target_a) {
+                    lap_target_a = cars[focus_car].lap_target;
                 }
-                cars[focus_car].pit_lap[_f.car] = (char)_f.lap_target;
+                cars[focus_car].pit_lap[car_3] = (char)lap_target_a;
             }
         }
         push_window(0);
@@ -456,34 +443,34 @@ void race_page_action(void)
         }
         break;
     case 0x7d:
-        for (_f.i = 0; (course.pit_point_count + 0) > _f.i; _f.i++) {
-            course.pit_points[_f.i].heading >>= 1;
+        for (p = 0; course.pit_point_count > p; p++) {
+            course.pit_points[p].heading >>= 1;
         }
-        sprintf((int)_f.name, "tracks\\file%d.trd", track_number);
-        save_file((int)_f.name, (int)&course, 0xf63e);
+        sprintf((int)name_n, "tracks\\file%d.trd", track_number);
+        save_file((int)name_n, (int)&course, 0xf63e);
         break;
     case 0x7b:
         show_grid_editor_page();
         break;
     }
-    switch (_f.control_value_3) {
+    switch (control_value) {
     case 0x19:
     case 0x1c:
         if (cars[focus_car].status >= 8) {
             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            _f.title_3 = (int)title_buffer;
+            title_7 = (int)title_buffer;
             LoadStringA(app_instance, 0x2407, (int)text_buffer, 0xff);
-            _f.text_3 = (int)text_buffer;
-            show_message(main_window, _f.text_3, _f.title_3, 0);
+            text_3 = (int)text_buffer;
+            show_message(main_window, text_3, title_7, 0);
             return;
         }
     case 0x2d:
     case 0x2e:
     case 0x2f:
-        if (_f.control_value_3 == 0x2d && cars[focus_car].state == 0x87) {
+        if (control_value == 0x2d && cars[focus_car].state == 0x87) {
             break;
         }
-        switch (_f.control_value_3) {
+        switch (control_value) {
         case 0x1c:
             page_context = 1;
             show_driver_orders_panel();
@@ -518,17 +505,17 @@ void race_page_action(void)
                     if (cars[focus_car].lap == cars[focus_car].lap_target) {
                         if ((race_flags & 8) != 0) {
                             LoadStringA(app_instance, 0x1bf2, (int)title_buffer, 0xff);
-                            _f.title_2 = (int)title_buffer;
+                            title_8 = (int)title_buffer;
                             LoadStringA(app_instance, 0x1bf1, (int)text_buffer, 0xff);
-                            _f.text_2 = (int)text_buffer;
-                            show_message(main_window, _f.text_2, _f.title_2, 0x30);
+                            text_4 = (int)text_buffer;
+                            show_message(main_window, text_4, title_8, 0x30);
                         }
                         else {
                             LoadStringA(app_instance, 0x1bf4, (int)title_buffer, 0xff);
-                            _f.title = (int)title_buffer;
+                            title_9 = (int)title_buffer;
                             LoadStringA(app_instance, 0x1bf3, (int)text_buffer, 0xff);
-                            _f.text = (int)text_buffer;
-                            show_message(main_window, _f.text, _f.title, 0x30);
+                            text_5 = (int)text_buffer;
+                            show_message(main_window, text_5, title_9, 0x30);
                         }
                         break;
                     }
@@ -546,12 +533,12 @@ void race_page_action(void)
         case 0x2e:
             stop_race_clock();
             if (ui_mode == 0xa) {
-                _f.control_value = panel_controls[panel_control].value;
+                control_value_n = panel_controls[panel_control].value;
             }
             else {
-                _f.control_value = page_controls[active_control].value;
+                control_value_n = page_controls[active_control].value;
             }
-            page_choice_1 = _f.control_value - 0x29;
+            page_choice_1 = control_value_n - 0x29;
             page_context = 1;
             request_race_list_page();
             break;

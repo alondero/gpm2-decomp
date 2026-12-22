@@ -12,7 +12,6 @@ extern int page_draw;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern char DAT_0069f050[];
 extern int panel_y;
 extern char text_buffer[];
 extern short player_team;
@@ -62,7 +61,7 @@ void draw_acquire_part_panel(void)
     a = 0x56;
     this_count = 0;
     for (c = first_listed_component; listed_components + first_listed_component > c; c++) {
-        if (first_listed_component != 0x13 || *(unsigned char *)(DAT_0069f050 + (c - first_listed_component) + page_choice_1 * 0xe78) != 0) {
+        if (first_listed_component != 0x13 || teams[page_choice_1].line_progress[c - first_listed_component] != 0) {
             frame_controls(2, panel_control_count - 1, 1);
             break;
         }
@@ -147,7 +146,7 @@ void draw_acquire_part_panel(void)
         if (c == 0xf) {
             this_amount = parts[(*(unsigned char *)(part_count + c) + (c << 4)) - 2].cost >> 3;
         }
-        if ((first_listed_component != 0x13 || *(unsigned char *)(DAT_0069f050 + (c - first_listed_component) + page_choice_1 * 0xe78) != 0) && c != 0x12 && c != 0x10) {
+        if ((first_listed_component != 0x13 || teams[page_choice_1].line_progress[c - first_listed_component] != 0) && c != 0x12 && c != 0x10) {
             draw_panel_text(*(int *)(component_names + c * 4), x_a, other_part_m * 0x12 + 0x32, 0, the_colour);
             this_count++;
             if (acquire_kind == 1) {

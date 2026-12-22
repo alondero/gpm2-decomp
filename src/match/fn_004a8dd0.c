@@ -1,10 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a8dd0.
 
+#include "chassis.h"
+
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
 extern char newest_legal_part;
 extern short minimum_weight;
 extern unsigned short banned_driver_aids;
-extern unsigned char DAT_006b4794;
 extern unsigned char part_count;
 int chassis_parts_score(int team, int seat);
 unsigned char * part_name(int team, int seat, unsigned int component, int name_number, unsigned int *part);
@@ -17,7 +22,7 @@ int car_is_legal(int team, int seat, unsigned int *problems)
     int the_valid;
     int the_counter;
 
-    the_bits = (unsigned int)*(unsigned short *)(&DAT_006b4794 + (seat * 0x90 + sizeof(char) - 1) + team * 0x1b0) & banned_driver_aids;
+    the_bits = chassis[team][seat].driver_aids & banned_driver_aids;
     if (the_bits != 0) {
         the_valid = 0;
     }

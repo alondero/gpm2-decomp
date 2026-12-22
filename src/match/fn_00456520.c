@@ -7,17 +7,14 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "team.h"
 #include "part.h"
 #include "window.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern char newest_legal_part;
-extern char DAT_0069f16c;
 extern int panel_y;
 extern char text_buffer;
 extern short player_team;
@@ -52,7 +49,7 @@ void draw_internal_part_row(int part, int redraw)
     if (redraw != 0) {
         shade_area(panel_x + 0x14, ((part * 0x12 + 0x32) | 0) + panel_y, 0x118, 0x12, 0x700);
     }
-    name_number_l = (unsigned int)(unsigned char)(&DAT_0069f16c)[((player_team * 0xe78 + part) * 1) + page_choice_3 * 0x10];
+    name_number_l = teams[player_team].part_owned[page_choice_3][part];
     if (name_number_l != 0x10) {
         this_name = (char *)part_name(page_choice_1, page_choice_2, page_choice_3, name_number_l, &part_index);
         if (*this_name != '-') {
@@ -71,7 +68,7 @@ void draw_internal_part_row(int part, int redraw)
             else {
                 the_colour = 0xb;
             }
-            if (name_number_l == part_index) {
+            if ((name_number_l + 0) == part_index) {
                 the_colour = 0xdc;
             }
             draw_panel_text(this_name, 0x14, part * 0x12 + 0x32, 0, the_colour);

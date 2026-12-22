@@ -83,7 +83,7 @@ void draw_goods_details(int redraw)
     y_3 = 0x14c;
     for (; c < 0x14; c++) {
         if (teams[player_team].goods_state[c] < 0x1a && teams[player_team].goods_races_left[c] + race_index < races_in_season) {
-            amount += (int)((unsigned int)teams[player_team].goods_value[c] / teams[player_team].goods_races[c] * teams[player_team].goods_races_left[c]);
+            amount += (int)(teams[player_team].goods_value[c] / teams[player_team].goods_races[c] * teams[player_team].goods_races_left[c]);
         }
     }
     text_colour = 0x64;

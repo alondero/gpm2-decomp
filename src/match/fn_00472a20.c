@@ -6,14 +6,9 @@
 #include "team.h"
 #include "driver.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern char insurance_before;
 extern char insurance_before_2;
 extern char insurance_before_3;
-extern char DAT_0069ec20;
 extern char unsaved_changes;
 extern char text_buffer;
 extern short player_team;
@@ -82,8 +77,7 @@ void insurance_page_action(void)
         else {
             if ((result_2 != 0) ||
                 ((teams[player_team].insurance_policy[(active_control + 1) / 5] & 2) == 2)) {
-                *(unsigned int *)(&DAT_0069ec20 + (active_control + 1) / 5 * 4 + player_team * 0xe78) =
-                    *(unsigned int *)(&DAT_0069ec20 + (active_control + 1) / 5 * 4 + player_team * 0xe78) ^ 2;
+                teams[player_team].insurance_policy[(active_control + 1) / 5] ^= 2;
                 work_out_insurance((int)player_team);
                 toggle_control(active_control, 0);
                 show_page(0);
@@ -105,8 +99,7 @@ void insurance_page_action(void)
         else {
             if ((result_2 != 0) ||
                 ((teams[player_team].insurance_policy[active_control / 5] & 4) == 4)) {
-                *(unsigned int *)(&DAT_0069ec20 + active_control / 5 * 4 + player_team * 0xe78) =
-                    *(unsigned int *)(&DAT_0069ec20 + active_control / 5 * 4 + player_team * 0xe78) ^ 4;
+                teams[player_team].insurance_policy[active_control / 5] ^= 4;
                 work_out_insurance((int)player_team);
                 toggle_control(active_control, 0);
                 show_page(0);

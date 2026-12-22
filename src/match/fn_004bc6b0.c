@@ -424,23 +424,23 @@ void start_season(void)
         teams[(unsigned int)the_abStack_b0[team_7 * 6]].quality = (char)local_9[team_7];
     }
     for (other_driver_k = 0; other_driver_k < 0x4e; other_driver_k = other_driver_k + 1) {
-        if (((rand() << 2) / 0x7fff == 0) && ((char)drivers[other_driver_k].stamina < 4)) {
+        if (((rand() << 2) / 0x7fff == 0) && (drivers[other_driver_k].stamina < 4)) {
             ++drivers[other_driver_k].stamina;
         }
         if ((drivers[other_driver_k].season_points != 0) &&
-            ((char)drivers[other_driver_k].quickness < 4)) {
+            (drivers[other_driver_k].quickness < 4)) {
             ++drivers[other_driver_k].quickness;
         }
         if (drivers[other_driver_k].seat == 0) {
             local_58 = find_driver(drivers[other_driver_k].team, 1) - 1;
             if (((local_58 >= 0) &&
-                (((char)drivers[local_58].quickness) < (char)drivers[other_driver_k].quickness)) &&
-                ((char)drivers[local_58].quickness < 4)) {
+                ((drivers[local_58].quickness) < drivers[other_driver_k].quickness)) &&
+                (drivers[local_58].quickness < 4)) {
                 ++drivers[local_58].quickness;
             }
         }
         if (drivers[other_driver_k].season_races >= 0xd) {
-            if ((char)drivers[other_driver_k].experience < 4) {
+            if (drivers[other_driver_k].experience < 4) {
                 ++drivers[other_driver_k].experience;
             }
             else {
@@ -464,9 +464,9 @@ void start_season(void)
                 } while (local_168 == 0);
             }
         }
-        if ((char)drivers[other_driver_k].quickness * 2 + 0x1e <
+        if (drivers[other_driver_k].quickness * 2 + 0x1e <
             (int)(unsigned int)drivers[other_driver_k].age) {
-            if (0 < (char)drivers[other_driver_k].quickness) {
+            if (0 < drivers[other_driver_k].quickness) {
                 --drivers[other_driver_k].quickness;
             }
             else {
@@ -495,16 +495,16 @@ void start_season(void)
                     add_news(0x1f, other_driver_k, 0);
                 }
             }
-            if (0 < (char)drivers[other_driver_k].reliability) {
+            if (0 < drivers[other_driver_k].reliability) {
                 --drivers[other_driver_k].reliability;
             }
-            if (0 < (char)drivers[other_driver_k].wet_weather) {
+            if (0 < drivers[other_driver_k].wet_weather) {
                 --drivers[other_driver_k].wet_weather;
             }
-            if (0 < (char)drivers[other_driver_k].luck) {
+            if (0 < drivers[other_driver_k].luck) {
                 --drivers[other_driver_k].luck;
             }
-            if (0 < (char)drivers[other_driver_k].stamina) {
+            if (0 < drivers[other_driver_k].stamina) {
                 --drivers[other_driver_k].stamina;
             }
         }

@@ -103,7 +103,7 @@ void work_out_performance(int for_race)
             if (teams[team_4].control == 1) {
                 *(char *)(part_2 + 0x8d) = 0;
                 if (for_race != 0 && driver_a != -1) {
-                    the_part = (char)drivers[driver_a].quickness;
+                    the_part = drivers[driver_a].quickness;
                     for (component_7 = 0; component_7 < 4; component_7++) {
                         local_b0_h = ideal_suspension(current_track.suspension, the_part, component_7);
                         if (*(unsigned char *)(component_7 + part_2 + 0x89) > local_b0_h) {
@@ -149,7 +149,7 @@ void work_out_performance(int for_race)
             local_b4_h += ((part_count[7] - *(unsigned char *)(part_2 + 8)) + 1) * 0xf;
             local_b4_h += ((part_count[3] - *(unsigned char *)(part_2 + 3)) + 1) * 0x1e;
             local_b4_h += ((part_count[4] - *(unsigned char *)(part_2 + 4)) + 1) * 0x3c;
-            if (teams[team_4].control == 1 && for_race != 0 && driver_a >= 0 && (char)drivers[driver_a].experience < 2) {
+            if (teams[team_4].control == 1 && for_race != 0 && driver_a >= 0 && drivers[driver_a].experience < 2) {
                 local_b4_h += 0x1f4;
             }
             if ((*(unsigned short *)(part_2 + 0x14) & 8) != 0) {

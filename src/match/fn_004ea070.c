@@ -17,7 +17,6 @@ extern unsigned char races_in_season;
 extern char team_names;
 extern short race_index;
 extern int sponsor_order;
-extern unsigned int DAT_006b7434;
 extern unsigned char text_buffer;
 extern char text_colour;
 extern int app_instance;
@@ -106,7 +105,7 @@ void draw_drivers_points_page(void)
         else {
             strcpy(text_9, "==.");
         }
-        same_6 = (unsigned int)(unsigned short)((&DAT_006b7434)[the_row] >> 0x10) == the_position;
+        same_6 = (unsigned int)(unsigned short)((unsigned int)(&sponsor_order)[the_row + 1] >> 0x10) == the_position;
         if ((drivers[driver_a].team < 0xe) &&
             (teams[(unsigned int)drivers[driver_a].team].control == 1)) {
             text_colour = 0xdc;

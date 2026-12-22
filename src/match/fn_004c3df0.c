@@ -100,7 +100,7 @@ void next_event(void)
             }
             else {
                 for (other_team = 0; other_team < 0xd; other_team++) {
-                    if (teams[other_team].control == 1 && ((unsigned int)teams[other_team].cash <= 0 || season_number == 0xa || (season_number == 3 && teams[0].scenario != 0))) {
+                    if (teams[other_team].control == 1 && (teams[other_team].cash <= 0 || season_number == 0xa || (season_number == 3 && teams[0].scenario != 0))) {
                         teams[other_team].control = 5;
                     }
                 }

@@ -15,7 +15,7 @@ void show_own_career_end(void)
     if (season_number == '\n') {
         page_choice_3 = 0x19;
     }
-    else if ((unsigned int)teams[page_choice_2].cash <= 0) {
+    else if (teams[page_choice_2].cash <= 0) {
         page_choice_3 = 0x18;
     }
     else {

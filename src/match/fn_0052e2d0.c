@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052e2d0.
 
+#include "lap.h"
 #include "car.h"
 
 extern int network_player;
 extern int network_players;
 extern int network_mode;
 extern unsigned char lap_time_watchers;
-extern char DAT_00662c80;
 extern unsigned char session_type;
 int car_in_place(int place);
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
@@ -20,7 +20,7 @@ void send_lap_times(void)
         unsigned char local_16f [351];
         unsigned char *local_10;
         int car;
-        unsigned char *local_8;
+        struct lap_time *local_8;
     } f;
 
     f.local_10 = f.local_16f;
@@ -29,17 +29,15 @@ void send_lap_times(void)
         for (f.local_174 = 0; f.local_174 < 0x1a; f.local_174 = f.local_174 + 1) {
             f.car = car_in_place(f.local_174);
             if (cars[f.car].position == f.local_174) {
-                f.local_8 = &DAT_00662c80 +
-                    f.car * 0x438 +
-                    ((unsigned int)cars[f.car].lap - 1) * 3 * 4;
+                f.local_8 = &race_time_at_lap[f.car][cars[f.car].lap - 1];
                 *f.local_10 = (unsigned char)f.car;
                 f.local_10 = f.local_10 + 1;
                 *f.local_10 = cars[f.car].laps_since_pit;
                 f.local_10 = f.local_10 + 1;
                 *f.local_10 = cars[f.car].lap;
                 f.local_10 = f.local_10 + 1;
-                if ((*(short *)(f.local_8 + 4) == *(short *)(f.local_8 + 6)) &&
-                    ((*(short *)(f.local_8 + 4) == 0 && (1 < cars[f.car].lap))))
+                if ((f.local_8->minutes == f.local_8->seconds) &&
+                    ((f.local_8->minutes == 0 && (1 < cars[f.car].lap))))
                 {
                     *f.local_10 = 0x85;
                     f.local_10 = f.local_10 + 1;
@@ -48,15 +46,15 @@ void send_lap_times(void)
                     *f.local_10 = cars[f.car].state;
                     f.local_10 = f.local_10 + 1;
                 }
-                *f.local_10 = f.local_8[2];
+                *f.local_10 = f.local_8->hours;
                 f.local_10 = f.local_10 + 1;
-                *f.local_10 = f.local_8[4];
+                *f.local_10 = f.local_8->minutes;
                 f.local_10 = f.local_10 + 1;
-                *f.local_10 = f.local_8[6];
+                *f.local_10 = f.local_8->seconds;
                 f.local_10 = f.local_10 + 1;
-                *f.local_10 = f.local_8[8];
+                *f.local_10 = f.local_8->fraction;
                 f.local_10 = f.local_10 + 1;
-                *f.local_10 = (char)(*(short *)(f.local_8 + 8) >> 8);
+                *f.local_10 = (char)(f.local_8->fraction >> 8);
                 f.local_10 = f.local_10 + 1;
                 f.count++;
             }

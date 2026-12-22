@@ -684,7 +684,7 @@ LAB_0048b44c:
                 if (teams[cars[_f.other_car].team].control == 1) {
                     add_car_out(_f.other_car, *(char *)(car_incident + _f.other_car), 0);
                 }
-                if ((char)cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].condition < 1 || *(char *)(car_incident + _f.other_car) == 3 || *(char *)(car_incident + _f.other_car) == 6) {
+                if (cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].condition < 1 || *(char *)(car_incident + _f.other_car) == 3 || *(char *)(car_incident + _f.other_car) == 6) {
                     queue_tv_event(_f.other_car, -1, 5);
                 }
                 else {
@@ -770,7 +770,7 @@ LAB_0048b44c:
                         _f.y = _f.y - 6 > _f.y ? _f.y - 6 : _f.y;
                         show_area(_f.x, _f.y, 0x20, 0x20);
                     }
-                    if (0xa - (char)drivers[cars[_f.other_car].driver].luck * 2 > rand() * 0x12c / 0x7fff && driver_can_be_replaced(cars[_f.other_car].driver) == 1 && session_type == 5) {
+                    if (0xa - drivers[cars[_f.other_car].driver].luck * 2 > rand() * 0x12c / 0x7fff && driver_can_be_replaced(cars[_f.other_car].driver) == 1 && session_type == 5) {
                         _f.seat = rand() * 7 / 0x7fff + 1;
                         _f.roll_3 = rand() * _f.seat / 0x7fff + rand() * _f.seat / 0x7fff + 2;
                         if (rand() * 0x64 / 0x7fff == 1 && teams[cars[_f.other_car].team].control == 1) {
@@ -923,7 +923,7 @@ LAB_0048b44c:
                     else {
                         cars[_f.other_car].braking = 0;
                         if (cars[_f.other_car].laps_since_pit > 0) {
-                            cars[_f.other_car].field_02a = 4 - (char)drivers[cars[_f.other_car].driver].quickness << 2;
+                            cars[_f.other_car].field_02a = 4 - drivers[cars[_f.other_car].driver].quickness << 2;
                         }
                     }
                 }
@@ -941,8 +941,8 @@ LAB_0048b44c:
                         if (cars[_f.other_car].fuel_laps > 0) {
                             (cars[_f.other_car].fuel_laps)--;
                         }
-                        if ((char)cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].condition > 3) {
-                            cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].condition = (char)cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].condition - 3;
+                        if (cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].condition > 3) {
+                            cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].condition = cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].condition - 3;
                             (cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].laps)++;
                         }
                         if ((focus_car + 0) == _f.other_car) {
@@ -1020,7 +1020,7 @@ LAB_0048b44c:
                                     cars[_f.other_car].lane_marker = 0x3e8;
                                     cars_off_track++;
                                     cars[_f.other_car].speed_step = 0;
-                                    if (4 - (char)drivers[cars[_f.other_car].driver].intelligence > rand() * 0xfa / 0x7fff) {
+                                    if (4 - drivers[cars[_f.other_car].driver].intelligence > rand() * 0xfa / 0x7fff) {
                                         cars[_f.other_car].state = 0x80;
                                         cars[_f.other_car].spin_ticks = 0;
                                         cars[_f.other_car].lane_offset = cars[_f.other_car].heading;
@@ -1063,7 +1063,7 @@ LAB_0048b44c:
                                     cars[_f.other_car].lane_marker = 0x3e8;
                                     cars_off_track++;
                                     cars[_f.other_car].speed_step = 0;
-                                    if (4 - (char)drivers[cars[_f.other_car].driver].experience > rand() * 0xfa / 0x7fff) {
+                                    if (4 - drivers[cars[_f.other_car].driver].experience > rand() * 0xfa / 0x7fff) {
                                         cars[_f.other_car].state = 0x80;
                                         cars[_f.other_car].spin_ticks = 0;
                                         cars[_f.other_car].lane_offset = cars[_f.other_car].heading;
@@ -1261,7 +1261,7 @@ LAB_0048b44c:
                     else {
                         cars[_f.other_car].braking = 0;
                         if (cars[_f.other_car].laps_since_pit > 0) {
-                            cars[_f.other_car].field_02a = 4 - (char)drivers[cars[_f.other_car].driver].quickness << 2;
+                            cars[_f.other_car].field_02a = 4 - drivers[cars[_f.other_car].driver].quickness << 2;
                         }
                     }
                 }

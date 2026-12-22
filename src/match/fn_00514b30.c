@@ -81,9 +81,9 @@ void draw_tyre_sets(int redraw)
                 (unsigned int)cars[page_choice_3].tyres[this_loop].laps);
             this_temp = draw_centred_text(this_text, 0xfa, f, 0);
             draw_bar(0x11b, f, 0x32, 0x10,
-                (int)(char)cars[page_choice_3].tyres[this_loop].condition, 100, 0x1c);
+                (int)cars[page_choice_3].tyres[this_loop].condition, 100, 0x1c);
             sprintf(this_text, "%d %%",
-                (int)(char)cars[page_choice_3].tyres[this_loop].condition);
+                (int)cars[page_choice_3].tyres[this_loop].condition);
             text_colour = (unsigned char)this_color;
             this_temp = draw_centred_text(this_text, 0x139, f, 0);
         }

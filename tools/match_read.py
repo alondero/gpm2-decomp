@@ -17,8 +17,11 @@ costs nothing.
     python tools/match_read.py marks      # (x + 0) and (&x)[0], which only settle operand order, become x
     python tools/match_read.py unpad      # another order of the locals instead of unused_N declarations
     python tools/match_read.py variables  # parameters and locals named after what they hold (tools/match_variables.py)
+    python tools/match_read.py settle 0x4ab760   # after a rewrite by hand: find what makes it exact again
+    python tools/match_read.py sign team.h:cash  # which files and casts the other sign of a member would change
 """
 import argparse
+import itertools
 import random
 import re
 import shutil
@@ -53,6 +56,9 @@ def code_only(text):
 # Engine
 # --------------------------------------------------------------------------
 
+ROUND = 128  # compilations in one round of settle, when few files are left
+
+
 def settle(session, proposals, log=None):
     """Write the first EXACT proposal of each file. proposals: {path: [text, ...]}.
 
@@ -84,7 +90,8 @@ def settle(session, proposals, log=None):
                     (match.OUT / "obj").mkdir(exist_ok=True)
                     for suffix in (".obj", ".key"):
                         shutil.copyfile(match.OUT / CACHE / (copy.stem + suffix), match.OUT / "obj" / (path.stem + suffix))
-        start, size, turn = start + size, min(size * 2, 16), turn + 1
+        # A few stubborn files can fill a round with more texts each; compiling 16 or 100 takes about as long.
+        start, size, turn = start + size, min(size * 2, max(16, ROUND // max(len(waiting), 1))), turn + 1
         if log:
             log("round %d: tried %d, %d still waiting" % (turn, len(batch), len(waiting)))
     return accepted
@@ -712,10 +719,6 @@ def literal_pass():
 
 
 # --------------------------------------------------------------------------
-# Command line
-# --------------------------------------------------------------------------
-
-# --------------------------------------------------------------------------
 # Marks: x instead of the spellings that only move an operand
 # --------------------------------------------------------------------------
 
@@ -752,6 +755,154 @@ def mark_proposals(text):
     return [item for place, item in enumerate(proposals) if item != text and item not in proposals[:place]]
 
 
+# --------------------------------------------------------------------------
+# Settle: a file rewritten by hand made exact again
+# --------------------------------------------------------------------------
+
+CHOICE = re.compile(r"@\{(.*?)\}@", re.S)  # @ is in no C token, so shifts and initialisers stay clear of this
+
+
+def spellings(text, limit=256):
+    """Every text that @{one||another}@ choices allow. Equal choices are made alike, and the texts that take the same
+    place in every choice come first, because one style mostly suits a whole file."""
+    choices = [choice.split("||") for choice in dict.fromkeys(CHOICE.findall(text))]
+    alike = [[choice[min(place, len(choice) - 1)] for choice in choices] for place in range(max(map(len, choices), default=1))]
+    texts = {}
+    for picks in itertools.chain(alike, itertools.product(*choices)):
+        chosen = dict(zip(("||".join(choice) for choice in choices), picks))
+        texts[CHOICE.sub(lambda found: chosen[found[1]], text)] = None  # a repeat must not use up the limit
+        if len(texts) >= limit:
+            break
+    return list(texts)
+
+
+GLOBALS = re.compile(r"(?m)(?:^extern [^\n(]*;\n){2,}")
+
+
+def global_orders(text, count, seed=0):
+    """The text with its extern variables declared in other orders. Only the compiler's symbol table notices."""
+    block = GLOBALS.search(text)
+    if not block:
+        return []
+    lines, chooser = block[0].splitlines(True), random.Random(seed)
+    orders = [lines[::-1], sorted(lines)] + [chooser.sample(lines, len(lines)) for _ in range(count)]
+    texts = [text[:block.start()] + "".join(order) + text[block.end():] for order in orders]
+    return [item for item in dict.fromkeys(texts) if item != text][:count]
+
+
+def settle_proposals(text):
+    """Each spelling under each amount of padding, taking turns with late headers, other orders of the declarations and
+    the locals of an invented structure as plain locals."""
+    from tools import match_split  # it imports this module
+    versions = [PADDING.sub("", version) for version in spellings(text)]
+    late = []
+    for version in versions[:8]:
+        names = re.findall(r'(?m)^#include "([^"]+)"\n', version)
+        bare = re.sub(r'(?m)^#include "[^"]+"\n', "", version).replace(LATE_NOTE, "")
+        late += [with_late_headers(bare, names, count) for count in range(15)]
+    orders = [shifted(order, count) for version in versions[:4] for order in declaration_orders(version, ORDERS) for count in (0, 5, 10)]
+    outside = [order for places in zip(*(global_orders(version, 4 * ORDERS) for version in versions[:4])) for order in places]
+    split = [shifted(new, count) for count in (0, 4, 8, 12) for version in versions[:4] for new in match_split.proposals(version, ORDERS)]
+    ways = [[shifted(version, count) for count in EVERY_SHIFT for version in versions], late, orders, outside, split]
+    turns = [item for items in itertools.zip_longest(*ways) for item in items if item is not None]
+    return list(dict.fromkeys(ways[0][:14 * min(len(versions), 4)] + turns))
+
+
+def nearest(session, path, limit=24, counts=(0, 3, 6, 9, 12)):
+    """(differing instructions, text, diff lines) of the spelling that comes closest: it says which operand to change.
+
+    A search that fails says nothing; this takes seconds and points at the line. An EXACT text counts as -1.
+    """
+    work = match.OUT / ("read-nearest-" + path.stem)
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    texts = {}
+    for version in spellings(path.read_text(encoding="utf-8"), limit):
+        for count in counts:
+            copy = work / ("%s__%d.c" % (path.stem, len(texts)))
+            texts[copy] = shifted(PADDING.sub("", version), count)
+            copy.write_text(texts[copy], encoding="utf-8", newline="\n")
+    _, _, report = session.evaluate_sources(list(texts))
+    shutil.rmtree(work, ignore_errors=True)
+    best = None
+    for copy, text in texts.items():
+        entry = report[copy]
+        if entry["error"]:
+            found = (1 << 20, text, entry["error"].splitlines())
+        else:
+            function = entry["functions"][0]
+            differences = -1 if function["exact"] else function["masked_differences"] + len(function["problems"])
+            found = (differences, text, [line for line in function["diff"] if line[:1] in "+-"])
+        if best is None or found[0] < best[0]:
+            best = found
+    return best
+
+
+def settle_pass(paths, session, tries, log=print):
+    """Make files rewritten by hand exact again; for the ones that stay different, show what still differs."""
+    waiting = []
+    for path in paths:
+        differences, text, lines = nearest(session, path)
+        if differences == -1:
+            path.write_text(text, encoding="utf-8", newline="\n")
+            log("%s: exact" % path.name)
+        elif differences >= 1 << 20:
+            log("%s: does not compile: %s" % (path.name, " ".join(lines[:2])))
+        else:
+            waiting.append((path, differences, text, lines))
+    result = settle(session, {path: settle_proposals(path.read_text(encoding="utf-8"))[:tries] for path, *_ in waiting})
+    for path, differences, text, lines in waiting:
+        if result[path] is not None:
+            log("%s: exact" % path.name)
+            continue
+        log("%s: %d instructions differ in the nearest spelling" % (path.name, differences))
+        chosen = [line for line in text.splitlines() if line not in CHOICE.sub("", path.read_text(encoding="utf-8")).splitlines()]
+        log("\n".join(["    " + line.strip() for line in chosen if "unused_" not in line][:6] + lines[:16]))
+
+
+# --------------------------------------------------------------------------
+# Signs: what the other sign of a member would change
+# --------------------------------------------------------------------------
+
+def with_other_sign(header, member):
+    """(header text with the sign of a member turned round, its new type)."""
+    found = re.search(r"(?m)^    (unsigned )?(char|short|int) %s(?=[\[;])" % member, header)
+    if not found:
+        raise SystemExit("no char, short or int member %s" % member)
+    new = ("" if found[1] else "unsigned ") + found[2]
+    return header[:found.start()] + "    " + new + " " + member + header[found.end():], new
+
+
+def without_casts_to(text, kind, member):
+    """(the text without casts of this member to a type, how many there were)."""
+    cast = re.compile(r"\(%s\)(?=\w+(?:%s)*(?:(?:\.|->)\w+(?:%s)*)*(?:\.|->)%s(?:%s)*(?![\w.[(]))" % (re.escape(kind), INDEX, INDEX, member, INDEX))
+    return cast.subn("", text)
+
+
+def try_sign(session, header, member, log=print):
+    """Compile every user of a member with its sign turned round, with and without the casts that would become needless."""
+    line, content = '#include "%s"\n' % header, (match.SRC / header).read_text(encoding="utf-8")
+    turned, new = with_other_sign(content, member)
+    trials, casts = [], 0
+    for path in match.source_files():
+        text = path.read_text(encoding="utf-8")
+        if line in text and re.search(r"(?:\.|->)%s\b" % member, text):
+            bare, count = without_casts_to(text, new, member)
+            casts += count
+            trials += [(path.stem, version.replace(line, turned + "\n", 1)) for version in (text, bare)]
+    # A folder of its own for each member, so that several can be tried at the same time.
+    work = match.OUT / ("read-sign-%s-%s" % (header[:-2], member))
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    results = exact_texts(session, work, trials, "obj-" + work.name)
+    shutil.rmtree(work, ignore_errors=True)
+    shutil.rmtree(match.OUT / ("obj-" + work.name), ignore_errors=True)
+    broken = [trials[at][0] for at in range(0, len(trials), 2) if not any(results[at:at + 2])]
+    log("%s %s: %d of %d files stay exact as %s, %d without their casts; %d casts would go%s" % (
+        header, member, sum(results[::2]), len(trials) // 2, new, sum(results[1::2]), casts,
+        "; broken: " + " ".join(broken) if broken else ""))
+
+
 PASSES = {"casts": cast_pass, "literals": literal_pass, "marks": lambda: mark_proposals, "names": name_pass,
           "tidy": lambda: tidy_proposals, "unpad": lambda: unpadded_proposals, "variables": variable_pass}
 
@@ -770,16 +921,27 @@ def run_pass(name, paths, session, log=print):
     return result
 
 
+# --------------------------------------------------------------------------
+# Command line
+# --------------------------------------------------------------------------
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=sorted(PASSES) + ["members", "padding", "records"])
-    parser.add_argument("addresses", nargs="*", help="functions to rewrite, or headers to pad (default: all)")
+    parser.add_argument("action", choices=sorted(PASSES) + ["members", "padding", "records", "settle", "sign"])
+    parser.add_argument("addresses", nargs="*", help="functions to rewrite, headers to pad (default: all), or team.h:cash for sign")
     parser.add_argument("--show", action="store_true", help="print the boldest proposal instead of writing")
+    parser.add_argument("--tries", type=int, default=200, help="settle: the most texts to compile for one file")
     parser.add_argument("--sample", type=int, default=1, help="only every N-th file")
     arguments = parser.parse_args(argv)
     if arguments.action == "padding":
         for header in arguments.addresses or sorted(path.name for path in match.SRC.glob("*.h")):
             neutral_padding(match.Session(), header)
+        return 0
+    if arguments.action in ("settle", "sign") and not arguments.addresses:
+        parser.error("say which functions you rewrote" if arguments.action == "settle" else "say which member, as in team.h:cash")
+    if arguments.action == "sign":
+        for item in arguments.addresses:
+            try_sign(match.Session(), *item.split(":"))
         return 0
     if arguments.addresses:
         paths = [match.find_source(int(address, 16)) for address in arguments.addresses]
@@ -793,6 +955,8 @@ def main(argv=None):
         return 0
     if arguments.action == "records":
         records_pass(paths, match.Session())
+    elif arguments.action == "settle":
+        settle_pass(paths, match.Session(), arguments.tries)
     elif arguments.action == "members":
         members_pass(paths, match.Session())
     else:

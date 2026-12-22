@@ -3,7 +3,6 @@
 
 #include "team.h"
 
-extern char DAT_0069ee9c[];
 extern int rand();
 
 void set_line_shares(int team, int last_position)
@@ -41,7 +40,7 @@ void set_line_shares(int team, int last_position)
                 teams[team].line_share[0].overall = 0xa;
             }
             else {
-                ((short (*)[1852])DAT_0069ee9c)[team][0] = 0;
+                teams[team].line_share[0].overall = 0;
             }
         }
     }

@@ -10,12 +10,11 @@ extern char page_text;
 extern int page_choice_1;
 extern int page_choice_3;
 extern char mechanic_names;
-extern char DAT_0069eb30;
 extern char engineer_names;
 extern char designer_names;
 extern char commercial_manager_names;
 extern int letter_staff_kind;
-extern char contract_role;
+extern char contract_age;
 extern short player_team;
 extern int page_subject;
 extern char staff_kind;
@@ -74,35 +73,35 @@ void sign_contract(void)
         teams[player_team].contracts[staff_kind - 4].championship_bonus =
             atol(&page_text + 0xfa);
         teams[player_team].contracts[staff_kind - 4].person = (unsigned char)page_choice_1;
-        teams[player_team].contracts[staff_kind - 4].field_10 = contract_role;
+        teams[player_team].contracts[staff_kind - 4].age = contract_age;
         switch(staff_kind) {
         case 4:
             teams[player_team].contracts[staff_kind - 4].ability =
                 designers[page_choice_1].ability;
-            strcpy((char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
+            strcpy(teams[player_team].contracts[staff_kind - 4].name,
                 &designer_names + page_choice_1 * 0x14);
             break;
         case 5:
             teams[player_team].contracts[staff_kind - 4].ability =
                 engineers[page_choice_1].ability;
-            strcpy((char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
+            strcpy(teams[player_team].contracts[staff_kind - 4].name,
                 &engineer_names + page_choice_1 * 0x14);
             break;
         case 6:
             teams[player_team].contracts[staff_kind - 4].ability =
                 mechanics[page_choice_1].ability;
-            strcpy((char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
+            strcpy(teams[player_team].contracts[staff_kind - 4].name,
                 &mechanic_names + page_choice_1 * 0x14);
             break;
         case 7:
             teams[player_team].contracts[staff_kind - 4].ability =
                 commercial_managers[page_choice_1].ability;
-            strcpy((char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
+            strcpy(teams[player_team].contracts[staff_kind - 4].name,
                 &commercial_manager_names + page_choice_1 * 0x14);
             break;
         }
         if (network_mode != 0) {
-            memcpy(this_packet.buffer, (char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3b4), 0x34);
+            memcpy(this_packet.buffer, &teams[player_team].contracts[staff_kind - 4], 0x34);
             this_packet.team = (unsigned char)player_team;
             this_packet.local_eb = staff_kind - 4;
             send_packet(0x48, 0, 0xfb, 0, &this_packet.team, 0x36);

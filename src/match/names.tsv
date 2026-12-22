@@ -2897,7 +2897,7 @@ toolbar_old_style_choice	0x0071540c	draw_old_tick draws its tick
 driver_offer_was_made	0x006b7418	driver_offer_page_action
 marked_driver	0x006b7428	pick_spare_driver; formula_one_drivers_panel_action takes the marked row's driver
 page_subject_before	0x006b756c	show_pick_driver_to_view_panel keeps page_subject
-contract_role	0x006b7574	sign_contract stores it in the team's contract
+contract_age	0x006b7574	age of the chief on offer (FUN_004281c0); sign_contract stores it in contracts[].age
 marked_hire_seat	0x006b7575	draw_pick_driver_to_hire_panel marks this seat
 main_saved_screen	0x006b75ec	lock_buffers copies it to saved_screen
 menu_strip_file	0x006b7610	load_file of mtcstrip.pcx

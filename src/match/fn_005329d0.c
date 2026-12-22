@@ -48,7 +48,7 @@ void send_car_action(int to_one, int car, int action, int param_4, int param_5)
     case 0x69:
         the_packet.local_4 = cars[car].fuel_laps;
         the_packet.local_3 = cars[car].lap;
-        the_packet.local_2 = (char)cars[car].tyres[cars[car].tyre_set].condition;
+        the_packet.local_2 = cars[car].tyres[cars[car].tyre_set].condition;
         local_7 = 0x14;
         break;
     case 0xb:

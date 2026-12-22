@@ -14,7 +14,7 @@ extern int unused_3;
 extern int unused_4;
 extern int unused_5;
 extern int unused_6;
-extern unsigned char DAT_0065125a;
+extern int unused_7;
 int add_result(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap);
 
 void end_race_at_two_hours(void)
@@ -48,10 +48,7 @@ void end_race_at_two_hours(void)
         else {
             count_9 = count_9 + 1;
             gg[car_6] =
-                (0 + (*(short *)(&DAT_0065125a + car_6 * 0xe))) * 100 +
-                (0 + (race_times[car_6].hours)) * 360000 +
-                (int)(race_times[car_6].fraction * 1) / 100 +
-                race_times[car_6].minutes * 6000;
+                (0 + ((&race_times[car_6].seconds)[0])) * 100 + (0 + (race_times[car_6].hours)) * 360000 + (int)(race_times[car_6].fraction * 1) / 100 + race_times[car_6].minutes * 6000;
             gg[car_6] =
                 gg[car_6] + cars[car_6].position * 20000;
             pp[car_6] = (int)race_times[car_6].laps;
