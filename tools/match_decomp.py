@@ -162,7 +162,7 @@ def postponed(statements, cond, temps):
     if first.op != "cmp" or step.op != "step" or copy.op != "assign" or copy.v != "=" or copy.a[0].op != "laddr":
         return statements
     value, tested = copy.a[1], first.a[0]
-    if value.op in ("raw", "trunc"):
+    while value.op in ("raw", "trunc"):
         value = value.a[0]
     if value.op != "load" or not alike(value.a[0], step.a[0]):
         return statements
@@ -172,6 +172,23 @@ def postponed(statements, cond, temps):
         return statements
     first.a[0] = step
     temps[copy.a[0].v] = 4
+    return statements[:-2]
+
+
+def advanced(statements, cond):
+    """`(c = *p++) != 0`: folds the step into the value that was read through the pointer."""
+    if len(statements) < 2:
+        return statements
+    copy, step = statements[-2:]
+    first = cond
+    while first.op == "logic":
+        first = first.a[0]
+    if first.op != "cmp" or step.op != "step" or copy.op != "assign" or copy.v != "=" or first.a[0].op != "load" \
+            or not alike(first.a[0].a[0], copy.a[0]) or copy.a[1].op != "load" or copy.a[1].a[0].op != "load" \
+            or not alike(copy.a[1].a[0].a[0], step.a[0]):
+        return statements
+    copy.a[1].a[0] = step
+    first.a[0] = copy
     return statements[:-2]
 
 
@@ -364,13 +381,15 @@ class Decompiler:
     def merge_copy(self, statement, out):
         """Join piecewise moves between two pointers that were each evaluated once: a struct assignment."""
         value = statement.a[1]
-        if value.op == "raw":
+        while value.op in ("raw", "trunc"):
             value = value.a[0]
         if not out or value.op != "load" or value.size != statement.size:
             return False
         previous = out[-1]
         if previous.op == "assign" and previous.v == "=":
-            held = previous.a[1].a[0] if previous.a[1].op == "raw" else previous.a[1]
+            held = previous.a[1]
+            while held.op in ("raw", "trunc"):
+                held = held.a[0]
             if held.op != "load" or held.size != previous.size:
                 return False
             source, done = held.a[0], previous.size
@@ -449,6 +468,17 @@ class Decompiler:
             return node
         raise Unsupported("empty floating-point stack")
 
+    def short_fill(self, i, register):
+        """`lea reg, x; mov [reg], 0; mov [reg + 4], 0; ...` clears an object: (size, next index) or None."""
+        done, position = 0, i + 1
+        while position < len(self.ins) and self.ins[position].m == "mov":
+            to, value = self.ins[position].ops
+            if to[:4] != ("mem", register, None, 1) or to[4] != done or value[:2] != ("imm", 0) or value[2]:
+                break
+            done += to[6]
+            position += 1
+        return (done, position) if done else None
+
     def execute(self, i, out):
         """Run one straight-line instruction; returns the next index."""
         ins = self.ins[i]
@@ -471,7 +501,14 @@ class Decompiler:
                 inner = source.a[0] if source.op == "trunc" else source
                 self.regs[FULL[ops[0][1]]] = Node("sext" if m == "movsx" else "zext", inner, size=size)
         elif m == "lea":
-            self.write_reg(ops[0][1], self.address(ops[1]))
+            node = self.address(ops[1])
+            if node.op == "addr":
+                node = Node("addr", v=node.v, size=0)  # an address the compiler reached through an offset
+            size = self.short_fill(i, ops[0][1])
+            if size:
+                out.append(Node("fill", node, v=size[0]))
+                return size[1]
+            self.write_reg(ops[0][1], node)
         elif m in ("xor", "sub") and ops[0][0] == "reg" and ops[0] == ops[1]:
             zero = const(0)
             self.regs[FULL[ops[0][1]]] = zero if ops[0][2] == 4 else Node("raw", zero, size=ops[0][2])
@@ -727,12 +764,71 @@ class Decompiler:
     def is_jcc(self, i):
         return self.ins[i].m.startswith("j") and self.ins[i].m != "jmp"
 
-    def condition_chain(self, i, limit):
+    def arm(self, start, stop):
+        """One arm of a materialised ?: as (value, slot), or None."""
+        self.regs, out, position = {}, [], start
+        while position < stop and not self.ins[position].m.startswith("j"):
+            position = self.execute(position, out)
+        if position < stop:
+            found = self.materialised(position, stop) if not out and self.is_jcc(position) else None
+            return found[:2] if found is not None and found[2] == stop else None
+        if len(out) != 1 or out[0].op != "assign" or out[0].v != "=" or out[0].size != 4 or out[0].a[0].op != "laddr" or out[0].a[0].v > 0:
+            return None
+        return out[0].a[1], out[0].a[0].v
+
+    def materialised(self, i, limit):
+        """`c ? x : y` stored in a compiler temporary, starting at the jump i: (expression, slot, index of the join) or None."""
+        state = self.snapshot()
+        try:
+            condition, target, after = self.condition_chain(i, limit, plain=True)
+            middle = self.index.get(target)
+            if middle is None or not after < middle < limit or self.ins[middle - 1].m != "jmp":
+                return None
+            join = self.index.get(self.ins[middle - 1].target)
+            if join is None or not middle < join <= limit:
+                return None
+            left = self.arm(after, middle - 1)
+            right = self.arm(middle, join) if left is not None else None
+            if right is None or left[1] != right[1]:
+                return None
+        except Unsupported:
+            return None
+        finally:
+            self.restore(state)
+        pair = [value.v if value.op == "const" else None for value in (left[0], right[0])]
+        node = condition if pair == [1, 0] else negate(condition) if pair == [0, 1] else Node("ternary", condition, left[0], right[0])
+        return node, left[1], join
+
+    def tested(self, i, limit):
+        """A materialised ?: that is only compared with zero: (condition of the jump being taken, index of that jump) or None."""
+        if not self.ternaries:
+            return None
+        found = self.materialised(i, limit)
+        if found is None:
+            return None
+        node, slot, join = found
+        spot = ("mem", "ebp", None, 1, slot & 0xFFFFFFFF, False, 4)
+        if join + 1 >= limit or self.ins[join].m != "cmp" or self.ins[join].ops[0] != spot \
+                or self.ins[join].ops[1][:2] != ("imm", 0) or self.ins[join + 1].m not in ("je", "jne"):
+            return None
+        inside = sum(spot in ins.ops for ins in self.ins[i:join])
+        if inside + 1 != sum(spot in ins.ops for ins in self.ins):
+            return None
+        self.temps[slot] = 4
+        self.forget()
+        return node if self.ins[join + 1].m == "jne" else negate(node), join + 1
+
+    def condition_chain(self, i, limit, plain=False):
         """Longest run of conditions starting at the jump i that forms one C condition.
 
         Returns (condition that falls through, index of the jump target, next index).
         """
-        items = [(self.jump_condition(self.ins[i]), self.ins[i].target, i + 1)]
+        found = None if plain else self.tested(i, limit)
+        if found is not None:
+            taken, i = found
+        else:
+            taken = self.jump_condition(self.ins[i])
+        items = [(taken, self.ins[i].target, i + 1)]
         states = [self.snapshot()]
         position = i + 1
         while position < limit and len(items) < 24:
@@ -746,7 +842,11 @@ class Decompiler:
                         raise Unsupported("loop head")
                 if position >= limit or not self.is_jcc(position) or self.pushes != states[0][1]:
                     break
-                taken = self.jump_condition(self.ins[position])
+                found = None if plain or out else self.tested(position, limit)
+                if found is not None:
+                    taken, position = found
+                else:
+                    taken = self.jump_condition(self.ins[position])
                 if out:
                     if not self.commas or any(node.op not in ("assign", "step", "call") for node in out):
                         break
@@ -784,7 +884,7 @@ class Decompiler:
                     condition, target, after = self.condition_chain(position, stop)
                 finally:
                     self.commas = before
-                trial = postponed(trial, condition, self.temps) if trial else trial
+                trial = advanced(postponed(trial, condition, self.temps), condition) if trial else trial
                 return (comma(trial, condition) if trial else condition), target, after
         except Unsupported:
             pass
@@ -1422,6 +1522,8 @@ class Writer:
                 return name if spot.v == base else "(char *)%s + %d" % (name, spot.v - base)
             name, kind = self.variable(spot)
             return name if kind[0] == "array" else "&" + name
+        if spot.size == 0:
+            return "DAT_%08x + 4" % (spot.v - 4)
         return "&DAT_%08x" % spot.v if spot.v in self.scalar_globals else "DAT_%08x" % spot.v
 
     def terms(self, node):
@@ -1593,7 +1695,7 @@ class Writer:
         if op == "cast":
             return "(%s)%s" % (node.v, self.expr(node.a[0], 12)), 12
         if op in ("addr", "laddr"):
-            literal = self.string(node.v) if op == "addr" else None
+            literal = self.string(node.v) if op == "addr" and node.size else None
             if literal and node.v not in self.scalar_globals and not self.globals.get(node.v):
                 return "(int)" + literal, 12
             text = self.base(node)
@@ -1869,8 +1971,15 @@ def stdcall_arity():
     return arity
 
 
-def decompile(session, va, stdcall):
-    return Writer(Decompiler(session, va, stdcall).run())
+def decompile(session, va, stdcall, ternaries=True):
+    try:
+        writer = Writer(Decompiler(session, va, stdcall, ternaries).run())
+        writer.source()
+        return writer
+    except Unsupported:
+        if not ternaries:
+            raise
+        return decompile(session, va, stdcall, False)
 
 
 JUMP = re.compile(r"(j\w+|call) 0x[0-9a-f]+$")
