@@ -13,11 +13,11 @@ int draw_suspension_choices(int choice, int redraw);
 int setup_item_changed(int team, int seat, int item);
 unsigned int take_mechanics_work(int team, int work);
 
-void suspension_chosen(char param_1, unsigned char param_2)
+void suspension_chosen(char suspension, unsigned char param_2)
 {
-    if (param_1 != -1) {
+    if (suspension != -1) {
         if (take_mechanics_work((int)player_team, 10) != 0) {
-            chassis[page_choice_1][page_choice_2].suspension[param_2 - 0x10] = param_1;
+            chassis[page_choice_1][page_choice_2].suspension[param_2 - 0x10] = suspension;
             draw_suspension_choices(param_2 - 0x10, 1);
             draw_mechanics_bar(0x56, 0x3a, 1);
             setup_item_changed(page_choice_1, page_choice_2, 5);

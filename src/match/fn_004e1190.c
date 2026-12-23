@@ -83,9 +83,9 @@ void write_setup_advice(int format)
         char text_23;
         char pad_1[299];
         int name_number;
-        int local_173c;
+        int flag;
         int other_component;
-        int local_1734;
+        int flag_2;
         char text_24;
         char pad_2[299];
         int roll;
@@ -95,17 +95,17 @@ void write_setup_advice(int format)
         char pad_3[299];
         char text_25;
         char pad_4[299];
-        int local_13a0;
+        int found;
         int condition;
         int local_1398;
         char text_22[5000];
-        int local_c;
+        int line_progress;
         int local_8;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    _f.local_1734 = 0;
+    _f.flag_2 = 0;
     _f.local_1890[0] = 0x3e8;
     _f.local_1890[1] = 0x3e8;
     _f.local_1890[2] = 0x7d0;
@@ -125,7 +125,7 @@ void write_setup_advice(int format)
     _f.local_18b4[7] = 0xa;
     _f.local_18b4[8] = 0x19;
     _f.name = 0;
-    _f.local_173c = 0;
+    _f.flag = 0;
     switch (advice_number) {
     case 0x26:
     case 0x27:
@@ -228,14 +228,14 @@ void write_setup_advice(int format)
                 strcpy((int)&_f.text_25, _f.text_9);
                 strcat((int)text_file_buffer, (int)&_f.text_25);
                 advice_was_written = 1;
-                _f.local_173c = 1;
+                _f.flag = 1;
             }
             if (chassis[player_team][reported_car].rear_wing > _f.roll) {
                 LoadStringA(app_instance, 0x23bb, (int)text_buffer, 0xff);
                 _f.text_8 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_8);
                 strcat((int)text_file_buffer, (int)&_f.text_25);
-                _f.local_173c = 1;
+                _f.flag = 1;
                 advice_was_written = 1;
             }
             _f.roll = wing_angle_for_weather();
@@ -245,7 +245,7 @@ void write_setup_advice(int format)
                 strcpy((int)&_f.text_25, _f.text_7);
                 advice_was_written = 1;
                 strcat((int)text_file_buffer, (int)&_f.text_25);
-                _f.local_173c = 1;
+                _f.flag = 1;
             }
             if (chassis[player_team][reported_car].front_wing > _f.roll) {
                 LoadStringA(app_instance, 0x23ba, (int)text_buffer, 0xff);
@@ -253,7 +253,7 @@ void write_setup_advice(int format)
                 strcpy((int)&_f.text_25, _f.text_6);
                 strcat((int)text_file_buffer, (int)&_f.text_25);
                 advice_was_written = 1;
-                _f.local_173c = 1;
+                _f.flag = 1;
             }
         }
         _f.roll = rand() * 0x14 / 0x7fff;
@@ -380,38 +380,38 @@ void write_setup_advice(int format)
                 }
             }
         }
-        _f.local_13a0 = strrchr((int)&_f.text_25, 0x2c);
-        *(char *)(_f.local_13a0) = 0x2e;
-        _f.local_13a0++;
-        *(char *)(_f.local_13a0) = 0;
+        _f.found = strrchr((int)&_f.text_25, 0x2c);
+        *(char *)(_f.found) = 0x2e;
+        _f.found++;
+        *(char *)(_f.found) = 0;
         _f.text_23 = 0;
         for (_f.j = 0; _f.j < 9; _f.j++) {
-            _f.local_c = teams[player_team].line_progress[_f.j] / 0xa * _f.local_18b4[_f.j] + _f.local_1890[_f.j];
-            if ((unsigned int)teams[player_team].line_done[_f.j].design >= _f.local_c >> 1) {
+            _f.line_progress = teams[player_team].line_progress[_f.j] / 0xa * _f.local_18b4[_f.j] + _f.local_1890[_f.j];
+            if ((unsigned int)teams[player_team].line_done[_f.j].design >= _f.line_progress >> 1) {
                 strcat((int)&_f.text_23, *(int *)(research_line_names + _f.j * 4));
                 strcat((int)&_f.text_23, ",");
-                if ((unsigned int)teams[player_team].line_done[_f.j].engineering >= _f.local_c >> 1) {
+                if ((unsigned int)teams[player_team].line_done[_f.j].engineering >= _f.line_progress >> 1) {
                     strcat((int)&_f.text_24, *(int *)(research_line_names + _f.j * 4));
                     strcat((int)&_f.text_24, ",");
                 }
             }
             if (teams[player_team].line_progress[_f.j] != 0) {
-                _f.local_1734 = 1;
+                _f.flag_2 = 1;
             }
         }
         if (_f.text_23 != 0) {
-            _f.local_13a0 = strrchr((int)&_f.text_23, 0x2c);
-            *(char *)(_f.local_13a0) = 0x2e;
-            _f.local_13a0++;
-            *(char *)(_f.local_13a0) = 0;
+            _f.found = strrchr((int)&_f.text_23, 0x2c);
+            *(char *)(_f.found) = 0x2e;
+            _f.found++;
+            *(char *)(_f.found) = 0;
             LoadStringA(app_instance, 0x239a, (int)text_buffer, 0xff);
             _f.format_2 = (int)text_buffer;
             sprintf((int)&_f.trimmed, _f.format_2, (int)&_f.text_23);
             if (_f.text_24 != 0) {
-                _f.local_13a0 = strrchr((int)&_f.text_24, 0x2c);
-                *(char *)(_f.local_13a0) = 0x2e;
-                _f.local_13a0++;
-                *(char *)(_f.local_13a0) = 0;
+                _f.found = strrchr((int)&_f.text_24, 0x2c);
+                *(char *)(_f.found) = 0x2e;
+                _f.found++;
+                *(char *)(_f.found) = 0;
                 strcpy((int)&_f.text_23, (int)&_f.text_24);
                 LoadStringA(app_instance, 0x239b, (int)text_buffer, 0xff);
                 _f.format = (int)text_buffer;
@@ -427,7 +427,7 @@ void write_setup_advice(int format)
             strcpy((int)&_f.trimmed, _f.text_2);
             _f.text_24 = 0;
         }
-        if (_f.local_1734 == 0) {
+        if (_f.flag_2 == 0) {
         }
         LoadStringA(app_instance, 0x239e, (int)text_buffer, 0xff);
         _f.text = (int)text_buffer;

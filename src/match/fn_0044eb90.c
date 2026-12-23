@@ -28,10 +28,10 @@ void draw_control(int control, int flags)
 {
     int local_18;
     int h;
-    int local_8;
+    int flag_2;
     int the_tiles;
     int picture_6;
-    int local_12;
+    int flag_a;
     int top_9;
     int left_8;
     int local_1;
@@ -43,8 +43,8 @@ void draw_control(int control, int flags)
     h = page_controls[control].top;
     the_tiles = page_controls[control].tiles;
     x_2 = f;
-    local_12 = 0;
-    local_8 = 0;
+    flag_a = 0;
+    flag_2 = 0;
     if (control == -1 || control == 0x270f || ((page_controls[control].flags & 1) != 0 && (page_controls[control].flags & 2) == 0)) {
     }
     else {
@@ -55,8 +55,8 @@ void draw_control(int control, int flags)
             local_1 = page_controls[control].bottom - top_9;
             if ((flags & 0x40) != 0) {
                 picture_6 = page_controls[control].pressed_picture;
-                local_12 = 1;
-                local_8 = 1;
+                flag_a = 1;
+                flag_2 = 1;
             }
             else {
                 picture_6 = page_controls[control].picture;
@@ -172,12 +172,12 @@ void draw_control(int control, int flags)
                 draw_text((int)(page_text + control * 0x32), x_2, h + 8, 0xb);
             }
             else {
-                x_2 = page_controls[control].text_x + local_12;
-                draw_text((int)(page_text + control * 0x32), x_2, page_controls[control].top + local_8 + 8, 0xb);
+                x_2 = page_controls[control].text_x + flag_a;
+                draw_text((int)(page_text + control * 0x32), x_2, page_controls[control].top + flag_2 + 8, 0xb);
             }
             if (page_controls[control].underline_width != 0) {
-                draw_line(page_controls[control].underline_x + x_2 - 1, page_controls[control].top + local_8 + 0x13, page_controls[control].underline_width + page_controls[control].underline_x + x_2 - 1, page_controls[control].top + local_8 + 0x13, 0xa);
-                draw_line(page_controls[control].underline_x + x_2, page_controls[control].top + local_8 + 0x14, page_controls[control].underline_width + page_controls[control].underline_x + x_2, page_controls[control].top + local_8 + 0x14, 0xb);
+                draw_line(page_controls[control].underline_x + x_2 - 1, page_controls[control].top + flag_2 + 0x13, page_controls[control].underline_width + page_controls[control].underline_x + x_2 - 1, page_controls[control].top + flag_2 + 0x13, 0xa);
+                draw_line(page_controls[control].underline_x + x_2, page_controls[control].top + flag_2 + 0x14, page_controls[control].underline_width + page_controls[control].underline_x + x_2, page_controls[control].top + flag_2 + 0x14, 0xb);
             }
         }
         if ((flags & 4) != 0) {

@@ -46,31 +46,31 @@ void draw_page_background(char background)
     int local_2;
     int local_1;
     int x;
-    int local_530;
+    int this_flag;
     int engine_7;
     char pictures_2[1024];
     int local_15;
     int team_3;
     char this_name;
     char unused_15[256];
-    unsigned char local_14;
+    unsigned char flag_3;
     int x_2;
     int b;
-    int local_9;
-    int local_13;
+    int unread_i;
+    int unread_9;
     int x_a;
     int this_y;
 
-    local_14 = 1;
-    local_13 = 0;
+    flag_3 = 1;
+    unread_9 = 0;
     x_a = 0x1e;
     b = 0x186;
     x = 0;
     this_y = 0;
     team_3 = player_team;
-    local_9 = 0;
+    unread_i = 0;
     local_15 = 0xe0;
-    local_530 = 0;
+    this_flag = 0;
     engine_7 = -1;
     memcpy((int)pictures_2, (int)team_logo, 0x400);
     this_name = 0;
@@ -82,7 +82,7 @@ void draw_page_background(char background)
         x_a = 9;
         team_3 = page_choice_1;
         if (page_context == 5 || page_context == 7) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         break;
     case 0xb:
@@ -91,7 +91,7 @@ void draw_page_background(char background)
         x_a = 9;
         team_3 = page_choice_1;
         if (page_context == 5 || page_context == 7) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         break;
     case 0xa:
@@ -100,7 +100,7 @@ void draw_page_background(char background)
         strcat((int)&this_name, "bench2.pcx");
         team_3 = page_choice_1;
         if (page_context == 5 || page_context == 7) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         break;
     case 0x5c:
@@ -109,7 +109,7 @@ void draw_page_background(char background)
         x_a = 9;
         team_3 = page_choice_1;
         if (page_context == 5 || page_context == 7) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         break;
     case 0x5d:
@@ -117,26 +117,26 @@ void draw_page_background(char background)
         strcat((int)&this_name, "drsetup.pcx");
         break;
     case 0x41:
-        local_530 = 1;
+        this_flag = 1;
         strcat((int)&this_name, "blankbk.pcx");
         break;
     case 0x45:
         strcat((int)&this_name, "blankbk1.pcx");
-        local_530 = 1;
+        this_flag = 1;
         break;
     case 0x42:
         strcat((int)&this_name, "site.pcx");
-        local_530 = 0;
+        this_flag = 0;
         break;
     case 0x35:
         strcat((int)&this_name, "wind.pcx");
         break;
     case 0x5b:
         if (page_context != 0) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         if (page_context != 7) {
-            local_530 = 1;
+            this_flag = 1;
         }
         else {
             x_a = 0x16;
@@ -144,31 +144,31 @@ void draw_page_background(char background)
         strcat((int)&this_name, "mechrep.pcx");
         break;
     case 0x51:
-        local_530 = 1;
+        this_flag = 1;
         strcat((int)&this_name, "buyparts.pcx");
-        local_530 = 1;
+        this_flag = 1;
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         break;
     case 2:
         strcat((int)&this_name, "cd2.pcx");
-        local_530 = 1;
+        this_flag = 1;
         b += 2;
         break;
     case 3:
         strcat((int)&this_name, "ce2.pcx");
-        local_530 = 1;
+        this_flag = 1;
         b += 2;
         break;
     case 4:
         strcat((int)&this_name, "cm2.pcx");
-        local_530 = 1;
+        this_flag = 1;
         b += 2;
         break;
     case 5:
         strcat((int)&this_name, "cman2.pcx");
-        local_530 = 1;
+        this_flag = 1;
         b += 2;
         break;
     case 6:
@@ -177,13 +177,13 @@ void draw_page_background(char background)
         x = 5;
         this_y = 0x1ae;
         team_3 = page_subject;
-        local_530 = 1;
+        this_flag = 1;
         engine_7 = engine_for_page(team_3);
         break;
     case 0x2c:
         x_a = 0x1e;
         strcat((int)&this_name, "injured.pcx");
-        local_530 = 1;
+        this_flag = 1;
         break;
     case 8:
         strcat((int)&this_name, "approdrv.pcx");
@@ -199,106 +199,106 @@ void draw_page_background(char background)
         break;
     case 0x20:
         x_a = 0x75;
-        local_530 = 1;
+        this_flag = 1;
         strcat((int)&this_name, "peracc.pcx");
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x23:
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         x_a = 0;
         strcat((int)&this_name, "res_dr.pcx");
         break;
     case 0x24:
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         x_a = 0;
         strcat((int)&this_name, "res_tm.pcx");
         break;
     case 0x3c:
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
             x_a = 0;
         }
         else {
-            local_530 = 1;
+            this_flag = 1;
         }
         strcat((int)&this_name, "pastwins.pcx");
         break;
     case 0x21:
-        local_14 = 0;
+        flag_3 = 0;
     case 0x22:
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         x_a = 0;
         strcat((int)&this_name, "lastrace.pcx");
         break;
     case 0x66:
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         x_a = 0;
         strcat((int)&this_name, "lastpit.pcx");
         break;
     case 0x67:
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         x_a = 0;
         strcat((int)&this_name, "lastlap.pcx");
         break;
     case 0x68:
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         x_a = 0;
         strcat((int)&this_name, "lastpos.pcx");
         break;
     case 0x3b:
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         x_a = 0;
         strcat((int)&this_name, "dyearly.pcx");
         break;
     case 0x53:
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         x_a = 0;
         strcat((int)&this_name, "dyearly7.pcx");
         break;
     case 0x4b:
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         x_a = 0;
         strcat((int)&this_name, "res_dr2.pcx");
         break;
     case 0x4c:
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         x_a = 0;
         strcat((int)&this_name, "res_tm2.pcx");
         break;
     case 0x29:
-        local_14 = 0;
-        local_530 = 1;
+        flag_3 = 0;
+        this_flag = 1;
         strcat((int)&this_name, "lifetime.pcx");
         break;
     case 0x3e:
-        local_530 = 1;
+        this_flag = 1;
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         strcat((int)&this_name, "achieve.pcx");
         break;
     case 0x14:
-        local_530 = 1;
+        this_flag = 1;
         x_a = 0x24;
         b += 2;
         strcat((int)&this_name, "rad_des.pcx");
@@ -309,23 +309,23 @@ void draw_page_background(char background)
         b += 2;
         break;
     case 0x15:
-        local_530 = 1;
+        this_flag = 1;
         strcat((int)&this_name, "rad_mech.pcx");
         break;
     case 0x27:
-        local_530 = 1;
+        this_flag = 1;
         strcat((int)&this_name, "rad_spy.pcx");
         break;
     case 0x28:
-        local_530 = 1;
+        this_flag = 1;
         strcat((int)&this_name, "rad_spya.pcx");
         break;
     case 0x43:
-        local_530 = 1;
+        this_flag = 1;
         strcat((int)&this_name, "wind2.pcx");
         break;
     case 0xd:
-        local_530 = 1;
+        this_flag = 1;
         strcat((int)&this_name, "spnsrs.pcx");
         break;
     case 0xf:
@@ -338,7 +338,7 @@ void draw_page_background(char background)
         x_a = 0;
         break;
     case 0x46:
-        local_530 = 1;
+        this_flag = 1;
         strcat((int)&this_name, "sponcont.pcx");
         break;
     case 0x34:
@@ -346,86 +346,86 @@ void draw_page_background(char background)
         x_a = 0;
         break;
     case 0x36:
-        local_14 = 0;
+        flag_3 = 0;
         strcat((int)&this_name, "news.pcx");
         x_a = 0;
         break;
     case 0x37:
-        local_14 = 0;
+        flag_3 = 0;
         strcat((int)&this_name, "news2.pcx");
         x_a = 0;
         break;
     case 0x32:
-        local_14 = 0;
+        flag_3 = 0;
         strcat((int)&this_name, "transpor.pcx");
-        local_530 = 1;
+        this_flag = 1;
         team_3 = page_choice_1;
         engine_7 = engine_for_page(team_3);
         load_team_logo();
         break;
     case 0x31:
         strcat((int)&this_name, "announce.pcx");
-        local_14 = 0;
+        flag_3 = 0;
         x_a = 0;
         break;
     case 0x5e:
         strcat((int)&this_name, "failure.pcx");
-        local_14 = 0;
+        flag_3 = 0;
         x = -1;
         x_a = x;
         break;
     case 0x48:
         strcat((int)&this_name, "awinner2.pcx");
         x_a = -1;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x49:
         strcat((int)&this_name, "awinner.pcx");
         x_a = -1;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x2e:
-        local_14 = 0;
+        flag_3 = 0;
         x_a = 0x32;
         strcat((int)&this_name, "scrut.pcx");
         break;
     case 0x6a:
         strcat((int)&this_name, "scrut.pcx");
         x_a = 0x32;
-        local_530 = 1;
+        this_flag = 1;
         break;
     case 0x2f:
         x_a = 0;
-        local_14 = 0;
+        flag_3 = 0;
         strcat((int)&this_name, "scrut.pcx");
         break;
     case 0x60:
-        local_14 = 0;
+        flag_3 = 0;
         x_a = 0;
         strcat((int)&this_name, "carlaps.pcx");
         break;
     case 0x61:
-        local_14 = 0;
+        flag_3 = 0;
         x_a = 0x32;
         b += 2;
-        local_530 = 1;
+        this_flag = 1;
         strcat((int)&this_name, "cardata.pcx");
         break;
     case 0x11:
         strcat((int)&this_name, "profloss.pcx");
-        local_530 = 1;
+        this_flag = 1;
         x_a = 0x32;
         break;
     case 0x18:
         strcat((int)&this_name, "bank.pcx");
-        local_530 = 1;
+        this_flag = 1;
         break;
     case 0x19:
         strcat((int)&this_name, "insu.pcx");
-        local_530 = 1;
+        this_flag = 1;
         break;
     case 0x13:
-        local_14 = 0;
+        flag_3 = 0;
         x_a = 0;
         strcat((int)&this_name, "teamsite.pcx");
         break;
@@ -437,13 +437,13 @@ void draw_page_background(char background)
         team_3 = page_choice_1;
         x = 0x2b;
         x_a = -1;
-        local_530 = 1;
+        this_flag = 1;
         engine_7 = engine_for_page(team_3);
         break;
     case 0x30:
         strcat((int)&this_name, "rulebook.pcx");
         x_a = 0x32;
-        local_530 = 1;
+        this_flag = 1;
         break;
     case 0x2a:
         strcat((int)&this_name, "diary.pcx");
@@ -456,137 +456,137 @@ void draw_page_background(char background)
         break;
     case 0x1c:
         strcat((int)&this_name, "spare.pcx");
-        local_530 = 1;
+        this_flag = 1;
         break;
     case 0x26:
         strcat((int)&this_name, "fuel.pcx");
-        local_530 = 1;
+        this_flag = 1;
         break;
     case 0x1a:
         strcat((int)&this_name, "security.pcx");
-        local_530 = 1;
+        this_flag = 1;
         break;
     case 0x1b:
         strcat((int)&this_name, "tyre.pcx");
-        local_530 = 1;
+        this_flag = 1;
         break;
     case 0x2b:
-        local_530 = 1;
+        this_flag = 1;
         strcat((int)&this_name, "engine.pcx");
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
         break;
     case 0x4f:
         strcat((int)&this_name, "fialogo.pcx");
         x_a = -1;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x4a:
         strcat((int)&this_name, "fialogo.pcx");
         x_a = -1;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x3d:
         strcat((int)&this_name, "end.pcx");
         x_a = 0;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x55:
         strcat((int)&this_name, "im0012_2.pcx");
         x_a = 0;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x47:
         strcat((int)&this_name, "im0013_3.pcx");
         x_a = -1;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x56:
         strcat((int)&this_name, "im0013_3.pcx");
         x_a = 0;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x57:
         strcat((int)&this_name, "im0012_2.pcx");
         x_a = 0;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x58:
         strcat((int)&this_name, "im0012_2.pcx");
         x_a = 0;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x4e:
         strcat((int)&this_name, "im0019_2.pcx");
         x_a = -1;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x59:
         strcat((int)&this_name, "im0019_2.pcx");
         x_a = 0;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x5a:
         office_picture_name((int)&this_name);
         x_a = 0;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x50:
         strcat((int)&this_name, "im0012_2.pcx");
         x_a = 0;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x40:
         strcat((int)&this_name, "customd.pcx");
         x_a = 0;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x63:
         strcat((int)&this_name, "custom.pcx");
         x_a = 0;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x17:
     case 0x3f:
         strcat((int)&this_name, "title.pcx");
         x_a = 0;
-        local_14 = 0;
+        flag_3 = 0;
         break;
     case 0x38:
-        local_14 = 0;
+        flag_3 = 0;
         x_a = 0;
         strcat((int)&this_name, "hoticons.pcx");
         break;
     case 0x2d:
-        local_14 = 0;
+        flag_3 = 0;
     case 1:
         strcat((int)&this_name, (int)main_picture_file);
         local_15 = 0xe0;
-        local_530 = 1;
+        this_flag = 1;
         x_a = 0xa;
         break;
     case 0x1d:
         strcat((int)&this_name, "opt13.pcx");
         if (page_context == 0xa) {
-            local_14 = 0;
+            flag_3 = 0;
         }
-        local_530 = 1;
+        this_flag = 1;
         x_a = 0x50;
         break;
     case 0x54:
         strcat((int)&this_name, "testint.pcx");
-        local_14 = 0;
+        flag_3 = 0;
         x_a = 0;
         break;
     case 0x64:
         strcat((int)&this_name, "tvstudio.pcx");
-        local_14 = 0;
+        flag_3 = 0;
         x_a = 0;
         break;
     case 0x65:
         strcat((int)&this_name, "tvcover.pcx");
-        local_14 = 0;
+        flag_3 = 0;
         x_a = 0;
         break;
     case 0x69:
@@ -595,7 +595,7 @@ void draw_page_background(char background)
     }
     if (page_background != background) {
         load_backdrop((int)&this_name, 0x14);
-        if (local_14 != 0) {
+        if (flag_3 != 0) {
             draw_menu_titles();
         }
         switch (background) {
@@ -655,7 +655,7 @@ void draw_page_background(char background)
             else {
                 x_2 = draw_text((int)(team_names + teams[team_3].name * 0x14), x, this_y, 9);
             }
-            if (local_530 != 0) {
+            if (this_flag != 0) {
                 if (engine_7 == -1) {
                     engine_7 = teams[team_3].engine;
                 }
@@ -676,7 +676,7 @@ void draw_page_background(char background)
             draw_picture(0, x_a, b, 0x20, 0x20, (int)pictures_2);
         }
     }
-    if (local_14 == 1) {
+    if (flag_3 == 1) {
         team_bar_shown = 1;
         draw_next_race_bar(player_team, 4);
     }

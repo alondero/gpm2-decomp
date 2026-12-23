@@ -41,7 +41,7 @@ void draw_wing_angles(int page_kind, int redraw)
     int text_h;
     int x_l;
     char local_4[4];
-    char local_2[4];
+    char the_cosine[4];
     int m;
     int text_8;
     int local_13;
@@ -78,34 +78,34 @@ void draw_wing_angles(int page_kind, int redraw)
             restore_area(x_4 - 2, 0x1a, 0x89, height_2);
         }
     }
-    *(double *)local_2 = (double)*(short *)(&chassis[page_choice_1][page_choice_2].front_wing) * 6.28318509 / 360.0;
-    *(double *)local_2 = cos(*(int *)local_2, local_1);
-    *(double *)local_2 = *(double *)local_2 * 170.0;
+    *(double *)the_cosine = (double)*(short *)(&chassis[page_choice_1][page_choice_2].front_wing) * 6.28318509 / 360.0;
+    *(double *)the_cosine = cos(*(int *)the_cosine, local_1);
+    *(double *)the_cosine = *(double *)the_cosine * 170.0;
     *(double *)local_4 = (double)*(short *)(&chassis[page_choice_1][page_choice_2].front_wing) * 6.28318509 / 360.0;
     *(double *)local_4 = -sin(*(int *)local_4, local_3);
     if ((*(double *)local_4 = *(double *)local_4 * 170.0) == 0.0) {
         *(int *)local_4 = 0;
         local_3 = -0x40100000;
     }
-    if (*(double *)local_2 <= 2.0) {
-        *(int *)local_2 = 0;
+    if (*(double *)the_cosine <= 2.0) {
+        *(int *)the_cosine = 0;
         local_1 = -0x40100000;
     }
     if (chassis[page_choice_1][page_choice_2].front_wing != 0) {
-        Pie(memory_dc, x_4 - 0x3c, height_2 - 0x3c, x_4 + 0x3c, height_2 + 0x3c, x_4 + 0x3c, height_2, x_4 + (int)*(double *)local_2, height_2 + (int)*(double *)local_4);
+        Pie(memory_dc, x_4 - 0x3c, height_2 - 0x3c, x_4 + 0x3c, height_2 + 0x3c, x_4 + 0x3c, height_2, x_4 + (int)*(double *)the_cosine, height_2 + (int)*(double *)local_4);
     }
     else {
         MoveToEx(memory_dc, x_4, height_2, 0);
         LineTo(memory_dc, x_4 + 0x3c, height_2);
     }
-    *(double *)local_2 = (double)*(short *)(&chassis[page_choice_1][page_choice_2].rear_wing) * 6.28318509 / 360.0;
-    *(double *)local_2 = cos(*(int *)local_2, local_1);
-    *(double *)local_2 = *(double *)local_2 * 170.0;
+    *(double *)the_cosine = (double)*(short *)(&chassis[page_choice_1][page_choice_2].rear_wing) * 6.28318509 / 360.0;
+    *(double *)the_cosine = cos(*(int *)the_cosine, local_1);
+    *(double *)the_cosine = *(double *)the_cosine * 170.0;
     *(double *)local_4 = (double)*(short *)(&chassis[page_choice_1][page_choice_2].rear_wing) * 6.28318509 / 360.0;
     *(double *)local_4 = -sin(*(int *)local_4, local_3);
     *(double *)local_4 = *(double *)local_4 * 170.0;
-    if (*(double *)local_2 <= 2.0) {
-        *(int *)local_2 = 0;
+    if (*(double *)the_cosine <= 2.0) {
+        *(int *)the_cosine = 0;
         local_1 = -0x40100000;
     }
     if (*(double *)local_4 == 0.0) {
@@ -113,7 +113,7 @@ void draw_wing_angles(int page_kind, int redraw)
         local_3 = -0x40100000;
     }
     if (chassis[page_choice_1][page_choice_2].rear_wing != 0) {
-        Pie(memory_dc, x - 0x3c, height_2 - 0x3c, x + 0x3c, height_2 + 0x3c, x + 0x3c, height_2, x + (int)*(double *)local_2, height_2 + (int)*(double *)local_4);
+        Pie(memory_dc, x - 0x3c, height_2 - 0x3c, x + 0x3c, height_2 + 0x3c, x + 0x3c, height_2, x + (int)*(double *)the_cosine, height_2 + (int)*(double *)local_4);
     }
     else {
         MoveToEx(memory_dc, x, height_2, 0);

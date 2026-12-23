@@ -34,19 +34,19 @@ void draw_race_order(void)
     int text_6;
     int text_5;
     int text_4;
-    int local_28c;
+    int status_3;
     int car_m;
-    int local_3;
+    int split_record_9;
     int k;
     int j;
     int local_28;
     int this_position;
     int local_2;
-    char local_1[4];
-    char local_268[152];
+    int local_1[1];
+    int local_268[38];
     int other_car_m;
-    char local_1cc[4];
-    char local_16[152];
+    int local_1cc[1];
+    int local_16[38];
     int d;
     int local_12c;
     int split_j;
@@ -57,8 +57,8 @@ void draw_race_order(void)
     struct lap_time lap_time_2;
     char text_j;
     char unused_14[96];
-    char local_9[4];
-    char local_8[152];
+    int local_9[1];
+    int local_8[38];
     int car_2;
     int local_12;
 
@@ -81,7 +81,7 @@ void draw_race_order(void)
         car_2 = -1;
         car_m = 0;
         do {
-            if (cars[car_m].position == this_position && (local_28c = cars[car_m].status == 5 || cars[car_m].status == 0x19 ? 1 : 0) != 0) {
+            if (cars[car_m].position == this_position && (status_3 = cars[car_m].status == 5 || cars[car_m].status == 0x19 ? 1 : 0) != 0) {
                 car_2 = car_m;
                 goto LAB_0049fe1a;
             }
@@ -92,52 +92,52 @@ void draw_race_order(void)
     LAB_0049fe1a:
         ;
         if (car_2 != -1) {
-            *(int *)(local_1 + this_position * 4) = car_2;
-            *(int *)(local_1cc + this_position * 4) = (int)((unsigned int)race_times[car_2].minutes * 0x1770 + race_times[car_2].seconds * 0x64) + race_times[car_2].hours * 0x57e40 + race_times[car_2].fraction / 0x64;
-            *(int *)(local_9 + this_position * 4) = race_times[car_2].laps;
+            local_1[this_position] = car_2;
+            local_1cc[this_position] = (int)((unsigned int)race_times[car_2].minutes * 0x1770 + race_times[car_2].seconds * 0x64) + race_times[car_2].hours * 0x57e40 + race_times[car_2].fraction / 0x64;
+            local_9[this_position] = race_times[car_2].laps;
         }
         else {
-            *(int *)(local_1 + this_position * 4) = car_2;
-            *(int *)(local_1cc + this_position * 4) = -3;
-            *(int *)(local_9 + this_position * 4) = -3;
+            local_1[this_position] = car_2;
+            local_1cc[this_position] = -3;
+            local_9[this_position] = -3;
         }
     }
     for (this_position = 0; this_position < 0x26; this_position++) {
         for (k = 0; k < 0x26; k++) {
-            if ((*(int *)(local_8 + k * 4)) > *(int *)(local_9 + k * 4)) {
-                local_28 = *(int *)(local_16 + k * 4);
-                *(int *)(local_16 + k * 4) = *(int *)(local_1cc + k * 4);
-                *(int *)(local_1cc + k * 4) = local_28;
-                local_12c = *(int *)(local_8 + k * 4);
-                *(int *)(local_8 + k * 4) = *(int *)(local_9 + k * 4);
-                *(int *)(local_9 + k * 4) = local_12c;
-                local_12c = *(int *)(local_268 + k * 4);
-                *(int *)(local_268 + k * 4) = *(int *)(local_1 + k * 4);
-                *(int *)(local_1 + k * 4) = local_12c;
+            if ((local_8[k]) > local_9[k]) {
+                local_28 = local_16[k];
+                local_16[k] = local_1cc[k];
+                local_1cc[k] = local_28;
+                local_12c = local_8[k];
+                local_8[k] = local_9[k];
+                local_9[k] = local_12c;
+                local_12c = local_268[k];
+                local_268[k] = local_1[k];
+                local_1[k] = local_12c;
                 continue;
             }
-            if (*(int *)(local_8 + k * 4) == *(int *)(local_9 + k * 4) && *(int *)(local_16 + k * 4) < *(int *)(local_1cc + k * 4)) {
-                local_28 = *(int *)(local_16 + k * 4);
-                *(int *)(local_16 + k * 4) = *(int *)(local_1cc + k * 4);
-                *(int *)(local_1cc + k * 4) = local_28;
-                local_12c = *(int *)(local_8 + k * 4);
-                *(int *)(local_8 + k * 4) = *(int *)(local_9 + k * 4);
-                *(int *)(local_9 + k * 4) = local_12c;
-                local_12c = *(int *)(local_268 + k * 4);
-                *(int *)(local_268 + k * 4) = *(int *)(local_1 + k * 4);
-                *(int *)(local_1 + k * 4) = local_12c;
+            if (local_8[k] == local_9[k] && local_16[k] < local_1cc[k]) {
+                local_28 = local_16[k];
+                local_16[k] = local_1cc[k];
+                local_1cc[k] = local_28;
+                local_12c = local_8[k];
+                local_8[k] = local_9[k];
+                local_9[k] = local_12c;
+                local_12c = local_268[k];
+                local_268[k] = local_1[k];
+                local_1[k] = local_12c;
                 continue;
             }
         }
     }
     for (j = 0; j < 6; j++) {
         d += 0xf;
-        car_4 = *(int *)(local_1 + j * 4);
+        car_4 = local_1[j];
         driver_2 = cars[car_4].driver;
         if (j == 0) {
             other_car_m = car_4;
             split_j = last_split_passed(other_car_m);
-            local_3 = split_time(other_car_m, split_j);
+            split_record_9 = split_time(other_car_m, split_j);
         }
         draw_text(driver_name(driver_2), 0x2e, d, 0);
         sprintf((int)&text_j, "%d", cars[car_4].lap);
@@ -202,10 +202,10 @@ void draw_race_order(void)
         }
         else {
             if (session_type == 5) {
-                sprintf((int)&text_j, "%d.%.2d:%.2d.%.3d", *(short *)(local_3 + 2), *(short *)(local_3 + 4), *(short *)(local_3 + 6), *(short *)(local_3 + 8));
+                sprintf((int)&text_j, "%d.%.2d:%.2d.%.3d", *(short *)(split_record_9 + 2), *(short *)(split_record_9 + 4), *(short *)(split_record_9 + 6), *(short *)(split_record_9 + 8));
             }
             else {
-                sprintf((int)&text_j, "%.2d:%.2d.%.3d", *(short *)(local_3 + 4), *(short *)(local_3 + 6), *(short *)(local_3 + 8));
+                sprintf((int)&text_j, "%.2d:%.2d.%.3d", *(short *)(split_record_9 + 4), *(short *)(split_record_9 + 6), *(short *)(split_record_9 + 8));
             }
         }
     }

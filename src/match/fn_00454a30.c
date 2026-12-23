@@ -21,7 +21,7 @@ void draw_external_parts(int first, int last, int redraw)
     int local_30;
     int local_21;
     int i;
-    int local_5;
+    int unread_4;
     char name_a[20];
     int local_14;
     int k;
@@ -30,9 +30,9 @@ void draw_external_parts(int first, int last, int redraw)
     int local_23;
     int local_2;
     int part_k;
-    int local_78;
+    int unread_5;
     int local_15;
-    int local_4;
+    int unread;
     int the_y;
     int local_9;
     int local_22;
@@ -43,7 +43,7 @@ void draw_external_parts(int first, int last, int redraw)
     int local_8;
     int local_17;
     int the_width;
-    int local_7;
+    int this_unread;
     int local_13;
 
     the_x = 0x280;
@@ -59,10 +59,10 @@ void draw_external_parts(int first, int last, int redraw)
     local_2c = 0x12c;
     local_23 = 0x6d;
     local_17 = 0x96;
-    local_7 = 0x4d;
-    local_78 = 0x4e;
-    local_5 = 0x41;
-    local_4 = 0x41;
+    this_unread = 0x4d;
+    unread_5 = 0x4e;
+    unread_4 = 0x41;
+    unread = 0x41;
     local_14 = 0x49;
     local_9 = 0x2f;
     local_13 = 0x40;

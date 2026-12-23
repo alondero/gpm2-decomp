@@ -67,8 +67,8 @@ void update_positions(void)
         int text_6;
         int text_7;
         int car;
-        int local_49c;
-        int local_498;
+        int status;
+        int status_2;
         unsigned char count;
         char local_493[27];
         int local_478;
@@ -78,10 +78,10 @@ void update_positions(void)
         int local_468;
         int local_464;
         char local_460[40];
-        char local_438[4];
-        char local_434[152];
-        char local_39c[4];
-        char local_398[152];
+        int local_438[1];
+        int local_434[38];
+        int local_39c[1];
+        int local_398[38];
         int car_3;
         char local_2fc[156];
         int y;
@@ -90,7 +90,7 @@ void update_positions(void)
         int local_230;
         int car_5;
         int car_6;
-        int local_224;
+        int split_record;
         int local_220;
         int count_2;
         int car_7;
@@ -101,8 +101,8 @@ void update_positions(void)
         int local_164;
         char text_8;
         char pad_3[31];
-        char local_140[4];
-        char local_13c[152];
+        int local_140[1];
+        int local_13c[38];
         int car_8;
         int car_9;
         char pad_4[152];
@@ -132,58 +132,58 @@ void update_positions(void)
             cars[_f.other_car].previous_position = cars[_f.other_car].position;
             *(char *)(_f.local_460 + _f.other_car) = car_in_place(cars[_f.other_car].position - 1);
             *(char *)(_f.local_258 + _f.other_car) = car_in_place(cars[_f.other_car].position + 1);
-            *(int *)(_f.local_438 + _f.other_car * 4) = _f.other_car;
-            if (!((_f.local_498 = cars[_f.other_car].status == 5 || cars[_f.other_car].status == 0x19 ? 1 : 0) != 0)) {
-                *(int *)(_f.local_39c + _f.other_car * 4) = -3;
-                *(int *)(_f.local_140 + _f.other_car * 4) = -3;
+            _f.local_438[_f.other_car] = _f.other_car;
+            if (!((_f.status_2 = cars[_f.other_car].status == 5 || cars[_f.other_car].status == 0x19 ? 1 : 0) != 0)) {
+                _f.local_39c[_f.other_car] = -3;
+                _f.local_140[_f.other_car] = -3;
             }
             else {
                 if (cars[_f.other_car].lap <= 0) {
-                    *(int *)(_f.local_39c + _f.other_car * 4) = 0x32 - cars[_f.other_car].grid_slot;
+                    _f.local_39c[_f.other_car] = 0x32 - cars[_f.other_car].grid_slot;
                 }
                 else {
-                    *(int *)(_f.local_39c + _f.other_car * 4) = cars[_f.other_car].track_position * 0xbb8 + cars[_f.other_car].speed_step + 0x64;
+                    _f.local_39c[_f.other_car] = cars[_f.other_car].track_position * 0xbb8 + cars[_f.other_car].speed_step + 0x64;
                 }
                 if (cars[_f.other_car].state == 0x85 || cars[_f.other_car].state == 0x86) {
-                    *(int *)(_f.local_140 + _f.other_car * 4) = cars[_f.other_car].lap - 1;
+                    _f.local_140[_f.other_car] = cars[_f.other_car].lap - 1;
                 }
                 else {
-                    *(int *)(_f.local_140 + _f.other_car * 4) = cars[_f.other_car].lap;
+                    _f.local_140[_f.other_car] = cars[_f.other_car].lap;
                 }
             }
         }
         for (_f.other_car = 0; _f.other_car < 0x26; _f.other_car++) {
             for (_f.i = 0; _f.i < 0x26; _f.i++) {
-                if ((*(int *)(_f.local_13c + _f.i * 4) + 0) > *(int *)(_f.local_140 + _f.i * 4)) {
-                    _f.local_468 = *(int *)(_f.local_398 + _f.i * 4);
-                    *(int *)(_f.local_398 + _f.i * 4) = *(int *)(_f.local_39c + _f.i * 4);
-                    *(int *)(_f.local_39c + _f.i * 4) = _f.local_468;
-                    _f.local_230 = *(int *)(_f.local_13c + _f.i * 4);
-                    *(int *)(_f.local_13c + _f.i * 4) = *(int *)(_f.local_140 + _f.i * 4);
-                    *(int *)(_f.local_140 + _f.i * 4) = _f.local_230;
-                    _f.local_230 = *(int *)(_f.local_434 + _f.i * 4);
-                    *(int *)(_f.local_434 + _f.i * 4) = *(int *)(_f.local_438 + _f.i * 4);
-                    *(int *)(_f.local_438 + _f.i * 4) = _f.local_230;
+                if ((_f.local_13c[_f.i] + 0) > _f.local_140[_f.i]) {
+                    _f.local_468 = _f.local_398[_f.i];
+                    _f.local_398[_f.i] = _f.local_39c[_f.i];
+                    _f.local_39c[_f.i] = _f.local_468;
+                    _f.local_230 = _f.local_13c[_f.i];
+                    _f.local_13c[_f.i] = _f.local_140[_f.i];
+                    _f.local_140[_f.i] = _f.local_230;
+                    _f.local_230 = _f.local_434[_f.i];
+                    _f.local_434[_f.i] = _f.local_438[_f.i];
+                    _f.local_438[_f.i] = _f.local_230;
                     continue;
                 }
-                if (*(int *)(_f.local_13c + (_f.i + 0) * 4) == *(int *)(_f.local_140 + _f.i * 4) && *(int *)(_f.local_398 + (_f.i + 0) * 4) >= *(int *)(_f.local_39c + _f.i * 4)) {
-                    _f.local_468 = *(int *)(_f.local_398 + _f.i * 4);
-                    *(int *)(_f.local_398 + _f.i * 4) = *(int *)(_f.local_39c + _f.i * 4);
-                    *(int *)(_f.local_39c + _f.i * 4) = _f.local_468;
-                    _f.local_230 = *(int *)(_f.local_13c + _f.i * 4);
-                    *(int *)(_f.local_13c + _f.i * 4) = *(int *)(_f.local_140 + _f.i * 4);
-                    *(int *)(_f.local_140 + _f.i * 4) = _f.local_230;
-                    _f.local_230 = *(int *)(_f.local_434 + _f.i * 4);
-                    *(int *)(_f.local_434 + _f.i * 4) = *(int *)(_f.local_438 + _f.i * 4);
-                    *(int *)(_f.local_438 + _f.i * 4) = _f.local_230;
+                if (_f.local_13c[_f.i + 0] == _f.local_140[_f.i] && _f.local_398[_f.i + 0] >= _f.local_39c[_f.i]) {
+                    _f.local_468 = _f.local_398[_f.i];
+                    _f.local_398[_f.i] = _f.local_39c[_f.i];
+                    _f.local_39c[_f.i] = _f.local_468;
+                    _f.local_230 = _f.local_13c[_f.i];
+                    _f.local_13c[_f.i] = _f.local_140[_f.i];
+                    _f.local_140[_f.i] = _f.local_230;
+                    _f.local_230 = _f.local_434[_f.i];
+                    _f.local_434[_f.i] = _f.local_438[_f.i];
+                    _f.local_438[_f.i] = _f.local_230;
                     continue;
                 }
             }
         }
         for (_f.other_car = 0; _f.other_car < 0x1a; _f.other_car++) {
-            cars[*(int *)(_f.local_438 + _f.other_car * 4)].position = _f.other_car;
-            *(short *)(car_order + _f.other_car * 2) = *(int *)(_f.local_438 + _f.other_car * 4);
-            *(int *)((char *)&_f.car_9 + _f.other_car * 4) = *(int *)(_f.local_438 + _f.other_car * 4);
+            cars[_f.local_438[_f.other_car]].position = _f.other_car;
+            *(short *)(car_order + _f.other_car * 2) = _f.local_438[_f.other_car];
+            *(int *)((char *)&_f.car_9 + _f.other_car * 4) = _f.local_438[_f.other_car];
         }
         if (network_mode != 0 && network_player == 0 && race_view_on != 0) {
             _f.local_478 = (int)_f.local_493;
@@ -254,46 +254,46 @@ void update_positions(void)
         for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
             _f.car_8 = *(int *)((char *)&_f.car_9 + _f.other_car * 4);
             _f.car_8 = _f.other_car;
-            *(int *)(_f.local_438 + _f.other_car * 4) = _f.car_8;
-            if (!((_f.local_49c = cars[_f.car_8].status == 5 || cars[_f.car_8].status == 0x19 ? 1 : 0) != 0)) {
-                *(int *)(_f.local_39c + _f.other_car * 4) = -3;
-                *(int *)(_f.local_140 + _f.other_car * 4) = -3;
+            _f.local_438[_f.other_car] = _f.car_8;
+            if (!((_f.status = cars[_f.car_8].status == 5 || cars[_f.car_8].status == 0x19 ? 1 : 0) != 0)) {
+                _f.local_39c[_f.other_car] = -3;
+                _f.local_140[_f.other_car] = -3;
             }
             else {
-                *(int *)(_f.local_39c + _f.other_car * 4) = race_times[_f.car_8].fraction / 0x64 + race_times[_f.car_8].hours * 0x57e40 + race_times[_f.car_8].minutes * 0x1770 + ((&race_times[_f.car_8].seconds)[0]) * 0x64;
-                *(int *)(_f.local_140 + _f.other_car * 4) = race_times[_f.car_8].laps;
+                _f.local_39c[_f.other_car] = race_times[_f.car_8].fraction / 0x64 + race_times[_f.car_8].hours * 0x57e40 + race_times[_f.car_8].minutes * 0x1770 + ((&race_times[_f.car_8].seconds)[0]) * 0x64;
+                _f.local_140[_f.other_car] = race_times[_f.car_8].laps;
             }
         }
         for (_f.other_car = 0; _f.other_car < 0x26; _f.other_car++) {
             for (_f.i = 0; _f.i < 0x26; _f.i++) {
-                if ((*(int *)(_f.local_13c + _f.i * 4) + 0) > *(int *)(_f.local_140 + _f.i * 4)) {
-                    _f.local_468 = *(int *)(_f.local_398 + _f.i * 4);
-                    *(int *)(_f.local_398 + _f.i * 4) = *(int *)(_f.local_39c + _f.i * 4);
-                    *(int *)(_f.local_39c + _f.i * 4) = _f.local_468;
-                    _f.local_230 = *(int *)(_f.local_13c + _f.i * 4);
-                    *(int *)(_f.local_13c + _f.i * 4) = *(int *)(_f.local_140 + _f.i * 4);
-                    *(int *)(_f.local_140 + _f.i * 4) = _f.local_230;
-                    _f.local_230 = *(int *)(_f.local_434 + _f.i * 4);
-                    *(int *)(_f.local_434 + _f.i * 4) = *(int *)(_f.local_438 + _f.i * 4);
-                    *(int *)(_f.local_438 + _f.i * 4) = _f.local_230;
+                if ((_f.local_13c[_f.i] + 0) > _f.local_140[_f.i]) {
+                    _f.local_468 = _f.local_398[_f.i];
+                    _f.local_398[_f.i] = _f.local_39c[_f.i];
+                    _f.local_39c[_f.i] = _f.local_468;
+                    _f.local_230 = _f.local_13c[_f.i];
+                    _f.local_13c[_f.i] = _f.local_140[_f.i];
+                    _f.local_140[_f.i] = _f.local_230;
+                    _f.local_230 = _f.local_434[_f.i];
+                    _f.local_434[_f.i] = _f.local_438[_f.i];
+                    _f.local_438[_f.i] = _f.local_230;
                     continue;
                 }
-                if (*(int *)(_f.local_13c + ((&_f.i)[0] + 0) * 4) == *(int *)(_f.local_140 + _f.i * 4) && *(int *)(_f.local_398 + ((&_f.i)[0] + 0) * 4) < *(int *)(_f.local_39c + _f.i * 4)) {
-                    _f.local_468 = *(int *)(_f.local_398 + _f.i * 4);
-                    *(int *)(_f.local_398 + _f.i * 4) = *(int *)(_f.local_39c + _f.i * 4);
-                    *(int *)(_f.local_39c + _f.i * 4) = _f.local_468;
-                    _f.local_230 = *(int *)(_f.local_13c + _f.i * 4);
-                    *(int *)(_f.local_13c + _f.i * 4) = *(int *)(_f.local_140 + _f.i * 4);
-                    *(int *)(_f.local_140 + _f.i * 4) = _f.local_230;
-                    _f.local_230 = *(int *)(_f.local_434 + _f.i * 4);
-                    *(int *)(_f.local_434 + _f.i * 4) = *(int *)(_f.local_438 + _f.i * 4);
-                    *(int *)(_f.local_438 + _f.i * 4) = _f.local_230;
+                if (_f.local_13c[(&_f.i)[0] + 0] == _f.local_140[_f.i] && _f.local_398[(&_f.i)[0] + 0] < _f.local_39c[_f.i]) {
+                    _f.local_468 = _f.local_398[_f.i];
+                    _f.local_398[_f.i] = _f.local_39c[_f.i];
+                    _f.local_39c[_f.i] = _f.local_468;
+                    _f.local_230 = _f.local_13c[_f.i];
+                    _f.local_13c[_f.i] = _f.local_140[_f.i];
+                    _f.local_140[_f.i] = _f.local_230;
+                    _f.local_230 = _f.local_434[_f.i];
+                    _f.local_434[_f.i] = _f.local_438[_f.i];
+                    _f.local_438[_f.i] = _f.local_230;
                     continue;
                 }
             }
         }
         for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
-            *(int *)((char *)&_f.car_9 + _f.other_car * 4) = *(int *)(_f.local_438 + _f.other_car * 4);
+            *(int *)((char *)&_f.car_9 + _f.other_car * 4) = _f.local_438[_f.other_car];
         }
         _f.car_4 = _f.car_9;
         if (cars[focus_car].position < 6 || (unsigned char)team_transport[race_team].cars_sent_out == 0) {
@@ -410,8 +410,8 @@ void update_positions(void)
                         strcpy((int)&_f.text_8, _f.text);
                     }
                     else {
-                        _f.local_224 = split_time(_f.car_4, _f.j);
-                        sprintf((int)&_f.text_8, "%d:%.2d:%.2d.%.3d", *(short *)(_f.local_224 + 2), *(short *)(_f.local_224 + 4), *(short *)(_f.local_224 + 6), *(short *)(_f.local_224 + 8));
+                        _f.split_record = split_time(_f.car_4, _f.j);
+                        sprintf((int)&_f.text_8, "%d:%.2d:%.2d.%.3d", *(short *)(_f.split_record + 2), *(short *)(_f.split_record + 4), *(short *)(_f.split_record + 6), *(short *)(_f.split_record + 8));
                     }
                 }
             }

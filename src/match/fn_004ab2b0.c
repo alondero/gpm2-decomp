@@ -25,9 +25,9 @@ void send_qualifying_times(void)
         short local_15c;
         char pad_2[14];
         char data;
-        char local_14b;
+        char weather_now;
         char local_14a;
-        char local_149;
+        char lap_record_broken;
         char local_148;
         char local_147;
         short local_146;
@@ -37,31 +37,31 @@ void send_qualifying_times(void)
         char local_141[1];
         char local_140[1];
         char local_13f[1];
-        char local_13e[314];
-        int local_4;
+        short local_13e[157];
+        int time;
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = 0;
+    _f.time = 0;
     if (network_mode != 0 && network_player == 0) {
         for (_f.i = 0; *(short *)qualifying_count > _f.i; _f.i++) {
             *(char *)(_f.local_144 + _f.i * 8) = qualifying_times[_f.i].driver;
             *(char *)(_f.local_143 + _f.i * 8) = qualifying_times[_f.i].team;
             *(char *)(_f.local_140 + _f.i * 8) = qualifying_times[_f.i].minutes;
             *(char *)(_f.local_13f + _f.i * 8) = qualifying_times[_f.i].seconds;
-            *(short *)(_f.local_13e + _f.i * 8) = qualifying_times[_f.i].fraction;
+            _f.local_13e[_f.i * 4] = qualifying_times[_f.i].fraction;
             *(char *)(_f.local_142 + _f.i * 8) = qualifying_times[_f.i].car;
             *(char *)(_f.local_141 + _f.i * 8) = qualifying_times[_f.i].qualified;
         }
-        _f.local_4 = qualifying_times[0].fraction + (qualifying_times[0].minutes * 0x3c + qualifying_times[0].seconds) * 0x3e8;
-        _f.local_4 = _f.local_4 * 0x6b;
-        _f.local_4 = _f.local_4 / 0x64;
-        _f.local_160 = _f.local_4 / 0xea60;
-        _f.local_15e = _f.local_4 / 0x3e8 - _f.local_160 * 0x3c;
-        _f.local_15c = _f.local_4 % 0x3e8;
+        _f.time = qualifying_times[0].fraction + (qualifying_times[0].minutes * 0x3c + qualifying_times[0].seconds) * 0x3e8;
+        _f.time = _f.time * 0x6b;
+        _f.time = _f.time / 0x64;
+        _f.local_160 = _f.time / 0xea60;
+        _f.local_15e = _f.time / 0x3e8 - _f.local_160 * 0x3c;
+        _f.local_15c = _f.time % 0x3e8;
         _f.data = *(char *)qualifying_count;
-        _f.local_14b = weather_now;
-        _f.local_149 = lap_record_broken;
+        _f.weather_now = weather_now;
+        _f.lap_record_broken = lap_record_broken;
         _f.local_14a = 1;
         _f.local_148 = (char)_f.local_160;
         _f.local_147 = (char)_f.local_15e;

@@ -29,7 +29,7 @@ void direct_play_system_message(int other_message)
     int the_message;
     struct {
         char data;
-        char local_e7;
+        char counter;
         char buffer[14];
     } this_packet;
     int other_message_4;
@@ -75,7 +75,7 @@ void direct_play_system_message(int other_message)
                         if (link_players[n].connection == *(int *)(other_message_4 + 8)) {
                             *(char *)(link_team_player + link_players[n].team) = 0x64;
                             this_packet.data = 7;
-                            this_packet.local_e7 = (char)n;
+                            this_packet.counter = (char)n;
                             memcpy((int)this_packet.buffer, (int)link_team_player, 0xe);
                             send_link_packet(0xfb, (int)&this_packet.data, 0x10);
                             network_players--;

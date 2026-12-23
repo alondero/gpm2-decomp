@@ -31,10 +31,10 @@ void show_received_failures(int name)
     int i;
     int y;
     int name_2;
-    int local_1;
+    int unread_a;
     int other_name_a;
     int local_19;
-    int local_18;
+    int unread_n;
     int f;
     char text[200];
     int x_4;
@@ -43,7 +43,7 @@ void show_received_failures(int name)
 
     name_2 = name;
     other_name_a = name_2;
-    local_18 = 0;
+    unread_n = 0;
     x_2 = 0x32;
     x_3 = 0x9b;
     x_4 = 0xdc;
@@ -74,7 +74,7 @@ void show_received_failures(int name)
     LoadStringA(app_instance, 0x26d3, (int)text_buffer, 0xff);
     text_6 = (int)text_buffer;
     draw_text(text_6, f, 0x78, 0);
-    local_1 = 0;
+    unread_a = 0;
     local_19 = *(unsigned char *)(name_2);
     qualifying_count = qualifying_count - local_19;
     name_2 += 8;

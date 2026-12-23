@@ -5,34 +5,34 @@ extern int strrchr();
 
 void add_gps_extension(int text)
 {
-    int local_1;
+    int found_6;
     int j;
-    int local_2;
+    int found;
 
-    local_1 = strrchr(text, 0x5c);
+    found_6 = strrchr(text, 0x5c);
     j = 0;
-    local_2 = local_1;
-    if (local_2 == 0) {
+    found = found_6;
+    if (found == 0) {
     }
     else {
-        local_2++;
+        found++;
         for (j = 0; j < 8; j++) {
-            if (*(char *)(local_2) == 0) {
+            if (*(char *)(found) == 0) {
                 break;
             }
-            if (*(char *)(local_2) == 0x2e) {
+            if (*(char *)(found) == 0x2e) {
                 break;
             }
-            local_2++;
+            found++;
         }
-        *(char *)(local_2) = 0x2e;
-        local_2++;
-        *(char *)(local_2) = 0x47;
-        local_2++;
-        *(char *)(local_2) = 0x50;
-        local_2++;
-        *(char *)(local_2) = 0x53;
-        local_2++;
-        *(char *)(local_2) = 0;
+        *(char *)(found) = 0x2e;
+        found++;
+        *(char *)(found) = 0x47;
+        found++;
+        *(char *)(found) = 0x50;
+        found++;
+        *(char *)(found) = 0x53;
+        found++;
+        *(char *)(found) = 0;
     }
 }

@@ -45,7 +45,7 @@ void draw_part_shelf_message(unsigned int line)
     int score_a;
     unsigned char other_part_5[4];
     char *name_2;
-    unsigned char local_1;
+    unsigned char unread_a;
     char unused_3[36];
     char text_2[40];
 
@@ -59,7 +59,7 @@ void draw_part_shelf_message(unsigned int line)
         LoadStringA(app_instance, 0x1a4d, &text_buffer, 0xff);
         text2_2 = &text_buffer;
         strcpy(text_2, text2_2);
-        local_1 = 0;
+        unread_a = 0;
         break;
     default:
         name_2 = (char *)part_name(page_choice_1, page_choice_2, page_choice_3, line - 2, other_part_5);

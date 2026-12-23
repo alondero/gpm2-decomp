@@ -12,13 +12,13 @@ extern int strlen();
 void draw_wrapped_text(int text, int x, int y, char colour, int font, int right)
 {
     int this_text;
-    int local_2;
+    int flag_j;
     int the_width;
     int k;
     char local_1;
     char local_3[200];
 
-    local_2 = 0;
+    flag_j = 0;
     this_text = (int)local_3;
     strcpy(this_text, text);
     do {
@@ -26,7 +26,7 @@ void draw_wrapped_text(int text, int x, int y, char colour, int font, int right)
         if (the_width <= right) {
             text_colour = colour;
             draw_centred_text(this_text, x, y, font);
-            local_2 = 1;
+            flag_j = 1;
         }
         else {
             for (k = strlen(this_text) - 1; k >= 0; k--) {
@@ -44,7 +44,7 @@ void draw_wrapped_text(int text, int x, int y, char colour, int font, int right)
                         }
                         this_text += k + 1;
                         if (*(char *)(this_text) == 0) {
-                            local_2 = 1;
+                            flag_j = 1;
                         }
                         break;
                     }
@@ -54,5 +54,5 @@ void draw_wrapped_text(int text, int x, int y, char colour, int font, int right)
                 }
             }
         }
-    } while (local_2 == 0);
+    } while (flag_j == 0);
 }

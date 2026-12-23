@@ -64,7 +64,7 @@ int __stdcall message_window_proc(int handle, int message, int wparam, int lpara
     int local_4c;
     int local_2;
     int dc_2;
-    int local_40;
+    int text_size_8;
     int local_3c;
     int local_1;
     char text_2[52];
@@ -102,8 +102,8 @@ int __stdcall message_window_proc(int handle, int message, int wparam, int lpara
         message_window_dc = BeginPaint(handle, (int)message_window_paint);
         message_window_font = CreateFontA(message_font_height, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, message_font_name);
         message_window_old_font = SelectObject(message_window_dc, message_window_font);
-        GetTextExtentPoint32A(message_window_dc, "O", 1, (int)&local_40);
-        message_letter_width = local_40;
+        GetTextExtentPoint32A(message_window_dc, "O", 1, (int)&text_size_8);
+        message_letter_width = text_size_8;
         message_letter_height = local_3c;
         message_first_rectangle[0] = 0;
         message_first_rectangle[1] = 0;
@@ -117,8 +117,8 @@ int __stdcall message_window_proc(int handle, int message, int wparam, int lpara
         message_text_bottom += message_letter_height * 3;
         message_text_bottom += message_button_bottom - message_button_top;
         if (message_letter_height == message_text_height) {
-            GetTextExtentPoint32A(message_window_dc, (int)(message_window + 4), strlen((int)(message_window + 4)), (int)&local_40);
-            message_text_width = local_40;
+            GetTextExtentPoint32A(message_window_dc, (int)(message_window + 4), strlen((int)(message_window + 4)), (int)&text_size_8);
+            message_text_width = text_size_8;
             *(int *)message_text_left = 0;
             message_text_top = 0;
             message_text_right = (message_letter_width << 3) + message_text_width < 0x190 ? (message_letter_width << 3) + message_text_width : 0x190;
@@ -168,8 +168,8 @@ int __stdcall message_window_proc(int handle, int message, int wparam, int lpara
             LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
             format_2 = (int)text_buffer;
             sprintf((int)text_2, format_2);
-            GetTextExtentPoint32A(dc_2, (int)text_2, strlen((int)text_2), (int)&local_40);
-            local_50 = local_40 * 2 + 0x14;
+            GetTextExtentPoint32A(dc_2, (int)text_2, strlen((int)text_2), (int)&text_size_8);
+            local_50 = text_size_8 * 2 + 0x14;
             SetWindowPos(message_window_button, 0, (local_2 - message_button_width) / 2, local_4c - (*(int *)message_window_metrics + 0xf), local_50 + 0xa, *(int *)message_window_metrics + 0xa, 4);
             ReleaseDC(handle, dc_2);
             return 0;

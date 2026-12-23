@@ -5,9 +5,9 @@
 
 int team_has_engine(int team, unsigned int engine)
 {
-    int local_4;
+    int unread;
 
-    local_4 = 0;
+    unread = 0;
     if (teams[team].engine == engine) {
         return 1;
     }

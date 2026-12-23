@@ -17,8 +17,8 @@ void give_champion_numbers(void)
     int unused_3;
     int b;
     unsigned int this_team;
-    int local_1;
-    int local_17;
+    int counter_2;
+    int counter_a;
     int driver_2;
     int team_3;
     int the_other_team;
@@ -52,20 +52,20 @@ void give_champion_numbers(void)
             for (b = 0; b < 3; b = b + 1) {
                 if (teams[other_team].car_number[b] == 1) {
                     the_other_team = other_team;
-                    local_1 = b;
+                    counter_2 = b;
                 }
                 else if (teams[other_team].car_number[b] == 2) {
                     team_3 = other_team;
-                    local_17 = b;
+                    counter_a = b;
                 }
             }
         }
         this_team = (unsigned int)drivers[driver_2].team;
         if (the_other_team != -1) {
-            teams[the_other_team].car_number[local_1] = teams[this_team].car_number[local_1];
+            teams[the_other_team].car_number[counter_2] = teams[this_team].car_number[counter_2];
         }
         if (team_3 != -1) {
-            teams[team_3].car_number[local_17] = teams[this_team].car_number[local_17];
+            teams[team_3].car_number[counter_a] = teams[this_team].car_number[counter_a];
         }
         teams[this_team].car_number[0] = 1;
         teams[this_team].car_number[1] = 2;

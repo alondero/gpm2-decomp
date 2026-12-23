@@ -13,9 +13,9 @@ int next_running_seat_after();
 int pit_choice_is_fixed(int player, int slot)
 {
     int other_seat;
-    int mm;
+    int unread;
 
-    mm = player * 3 + slot;
+    unread = player * 3 + slot;
     other_seat = next_running_seat_after(player, slot);
     if (network_mode != 0 && network_player != 0) {
         return pit_choices_fixed[slot];

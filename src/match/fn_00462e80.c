@@ -36,7 +36,7 @@ void show_acquire_part_panel(void)
     int title_2;
     int the_label;
     int the_title;
-    unsigned int local_8[16] = {
+    unsigned int the_key[16] = {
         0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
     };
 
@@ -75,7 +75,7 @@ void show_acquire_part_panel(void)
             ((unsigned int)first_listed_component + p != 0x12)) && ((unsigned int)first_listed_component + p != 0x10)) {
             add_panel_hotspot((unsigned int)first_listed_component + p, 0x10, this_count * 0x12 + 0x32, panel_width - 0x20,
                 0x12);
-            panel_controls[panel_control_count - 1].key = local_8[this_count];
+            panel_controls[panel_control_count - 1].key = the_key[this_count];
             this_count = this_count + 1;
         }
     }

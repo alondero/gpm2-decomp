@@ -29,10 +29,10 @@ extern int strrchr();
 
 void send_file(int target, int name, int kind)
 {
-    int local_9;
-    int local_2;
+    int unread_8;
+    int bytes_read;
     int this_data;
-    int local_8;
+    int file_block_size_6;
     int name_9;
     int the_file;
     int count_9;
@@ -73,8 +73,8 @@ LAB_00506937:
 LAB_005069e7:
     ;
     the_file = _lopen(name, 0x10);
-    local_9 = _llseek(the_file, 0, 2);
-    local_8 = file_block_size;
+    unread_8 = _llseek(the_file, 0, 2);
+    file_block_size_6 = file_block_size;
     this_data = malloc(file_block_size + 3);
     if (this_data != 0) {
         send_packet(0x63, 0, target, 0, (int)&count_9, 1);
@@ -85,16 +85,16 @@ LAB_005069e7:
         _llseek(the_file, 0, 0);
         do {
             *(char *)(this_data + 2) = (char)count_9;
-            local_2 = _hread(the_file, this_data + 3, local_8);
-            if (local_8 != local_2) {
+            bytes_read = _hread(the_file, this_data + 3, file_block_size_6);
+            if (file_block_size_6 != bytes_read) {
                 *(char *)(this_data + 2) = *(unsigned char *)(this_data + 2) | 0x80;
             }
-            send_packet(0x17, 0, target, 0, this_data, local_2 + 3);
+            send_packet(0x17, 0, target, 0, this_data, bytes_read + 3);
             count_9++;
             if (link_service_kind == 2) {
                 Sleep(0x14);
             }
-        } while (local_8 == local_2);
+        } while (file_block_size_6 == bytes_read);
     }
     free(this_data);
     _lclose(the_file);

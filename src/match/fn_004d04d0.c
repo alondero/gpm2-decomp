@@ -43,7 +43,7 @@ void draw_buy_parts_page(void)
     int format_p;
     int text_6;
     int local_1;
-    int local_1cc;
+    int unread_9;
     int format_2;
     int format_m;
     int x;
@@ -52,7 +52,7 @@ void draw_buy_parts_page(void)
 
     x = 0x26;
     y = 0x50;
-    local_1cc = current_year;
+    unread_9 = current_year;
     season_3 = season_number;
     local_8 = 0;
     draw_page_background(0x51);

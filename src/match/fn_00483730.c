@@ -104,7 +104,7 @@ void race_page_action(void)
     struct {
         int data;
         int local_1c;
-        int local_18;
+        int race_speed;
     } packet_2;
     char name_n[100];
     int text_5;
@@ -112,7 +112,7 @@ void race_page_action(void)
     int title;
     int text_a;
     int local_14;
-    int local_9;
+    int unread_9;
     int value_5;
     int title_9;
     int lap_target_a;
@@ -121,14 +121,14 @@ void race_page_action(void)
     int local_98;
     int control_value_j;
     int control_value_n;
-    int local_2c;
+    int the_pace;
     int car_3;
     int text_3;
     int title_5;
     int the_text;
     int text_4;
 
-    local_9 = 0;
+    unread_9 = 0;
     if (active_control >= 0) {
         control_value = page_controls[active_control].value;
     }
@@ -207,7 +207,7 @@ void race_page_action(void)
         if (network_mode != 0 && !((local_98 = ui_mode == 0xa ? panel_flags & 4 : page_flags & 4) != 0)) {
             packet_2.data = 0;
             packet_2.local_1c = 0x6d;
-            packet_2.local_18 = race_speed;
+            packet_2.race_speed = race_speed;
             send_packet(0x33, 0, 0xfe, 0, (int)&packet_2.data, 0xc);
         }
         break;
@@ -347,11 +347,11 @@ void race_page_action(void)
     case 0x28:
         if (focus_car >= 0 && car_is_running(focus_car) != 0) {
             the_change = 0;
-            local_2c = (&cars[focus_car].pace)[control_value - 0x26];
+            the_pace = (&cars[focus_car].pace)[control_value - 0x26];
             value_5 = (mouse_x - page_controls[active_control].left) - 2;
             set_race_slider(control_value - 0x26, value_5);
-            if (local_2c != value_5) {
-                if (local_2c > value_5) {
+            if (the_pace != value_5) {
+                if (the_pace > value_5) {
                     the_change = 1;
                 }
                 report_slider_change(control_value - 0x26, the_change);
@@ -403,7 +403,7 @@ void race_page_action(void)
     case 0x38:
     case 0x39:
     case 0x3a:
-        local_9 = active_control - (control_value - 0x37);
+        unread_9 = active_control - (control_value - 0x37);
         cars[focus_car].pit_lap[control_value - 0x37] = atoi((int)(page_text + active_control * 0x32));
         if (session_started != 0) {
             resume_race_clock();
@@ -418,7 +418,7 @@ void race_page_action(void)
         }
         if (control_value >= 0x50) {
             car_3 = control_value - 0x50;
-            local_9 = active_control - car_3;
+            unread_9 = active_control - car_3;
             if (cars[focus_car].pit_lap[car_3] == 0xff && (car_3 == 0 || cars[focus_car].pit_lap[car_3 - 1] != 0xff)) {
                 if (car_3 == 0) {
                     lap_target_a = cars[focus_car].lap + 0xa;

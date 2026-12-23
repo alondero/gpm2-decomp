@@ -7,12 +7,12 @@ void wait_to_enter_race();
 
 void enter_race_answered(int *param_1, int *param_2, char *param_3)
 {
-    int pp;
-    int mm;
-    int jj;
-    jj = *(int *)((char *)param_1 + 0xa);
-    pp = *(int *)((char *)param_1 + 6);
-    mm = *param_2;
+    int the_unread;
+    int unread;
+    int this_unread;
+    this_unread = *(int *)((char *)param_1 + 0xa);
+    the_unread = *(int *)((char *)param_1 + 6);
+    unread = *param_2;
     switch (*(int *)((char *)param_2 + 0x10)) {
     case 0:
         break;

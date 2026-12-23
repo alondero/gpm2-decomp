@@ -57,10 +57,10 @@ void buy_parts_page_action(void)
     int c;
     int this_amount;
     int season_j;
-    int local_8;
+    int chassis_year_l;
     char text_9[200];
 
-    local_8 = current_year;
+    chassis_year_l = current_year;
     season_j = season_number;
     switch (active_control) {
     case 0:
@@ -75,10 +75,10 @@ void buy_parts_page_action(void)
                 control_value_4++;
             }
         }
-        if (teams[player_team].chassis_percent >= 0x64 && control_value_4 == 0 && teams[player_team].chassis_year < local_8) {
+        if (teams[player_team].chassis_percent >= 0x64 && control_value_4 == 0 && teams[player_team].chassis_year < chassis_year_l) {
             teams[player_team].chassis_percent = 0;
             teams[player_team].chassis_work = 0;
-            teams[player_team].chassis_year = local_8;
+            teams[player_team].chassis_year = chassis_year_l;
             reset_chassis_test_laps(player_team);
             LoadStringA(app_instance, 0x26ef, (int)title_buffer, 0xff);
             title_a = (int)title_buffer;

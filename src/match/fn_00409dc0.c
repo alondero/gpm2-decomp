@@ -53,7 +53,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void advance_game(char key)
 {
-    int local_8;
+    int flag_a;
     int the_text;
     char the_menu;
     int title_3;
@@ -64,24 +64,24 @@ void advance_game(char key)
     int local_12;
 
     local_12 = 0x270f;
-    local_8 = 0;
+    flag_a = 0;
     the_menu = 0;
     if (team_bar_shown == 0) {
     }
     else {
         if (key == 0 && menu_title_at_mouse() != 0) {
-            local_8 = 1;
+            flag_a = 1;
         }
         switch (key) {
         case 0x25:
             if (open_menu_number == 2) {
                 the_menu = 1;
-                local_8 = 1;
+                flag_a = 1;
             }
             else {
                 if (open_menu_number == 3) {
                     the_menu = 2;
-                    local_8 = 1;
+                    flag_a = 1;
                 }
                 else {
                     return;
@@ -91,12 +91,12 @@ void advance_game(char key)
         case 0x27:
             if (open_menu_number == 1) {
                 the_menu = 2;
-                local_8 = 1;
+                flag_a = 1;
             }
             else {
                 if (open_menu_number == 2) {
                     the_menu = 3;
-                    local_8 = 1;
+                    flag_a = 1;
                 }
                 else {
                     return;
@@ -128,7 +128,7 @@ void advance_game(char key)
             key = highlighted_line + 1;
             break;
         }
-        if (local_8 == 1) {
+        if (flag_a == 1) {
             restore_menu_area();
             refresh_area(0, 0x14, 0x280, 0x10e);
             open_menu(the_menu);

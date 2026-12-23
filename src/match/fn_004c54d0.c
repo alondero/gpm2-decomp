@@ -40,7 +40,7 @@ void fia_notice_page_action(void)
     int amount;
     int roll_2;
     int format_2;
-    int local_140;
+    int unread_o;
     int title_8;
 
     this_amount = events[event_index].values[3];
@@ -66,7 +66,7 @@ void fia_notice_page_action(void)
             the_text = (int)text_buffer;
             if (show_message(main_window, the_text, title, 4) == 6) {
                 roll_2 = rand() * 6 / 0x7fff;
-                local_140 = events[event_index].values[2];
+                unread_o = events[event_index].values[2];
                 switch (roll_2) {
                 case 0:
                     LoadStringA(app_instance, 0x2199, (int)title_buffer, 0xff);

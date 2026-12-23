@@ -10,14 +10,14 @@ void draw_aligned_text(int text, int x, int y, char colour, int width, int flags
 {
     int the_old_colour;
     int i;
-    char local_c;
+    char unread;
 
     the_old_colour = text_colour;
     i = x;
     if (width == 0) {
         width = 0x280;
     }
-    local_c = 4;
+    unread = 4;
     text_colour = colour;
     if ((flags & 2) != 0) {
         draw_text(text, x - text_width(text, 9), y, 9);

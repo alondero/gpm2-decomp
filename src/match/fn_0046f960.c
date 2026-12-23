@@ -37,22 +37,22 @@ void text_field_key(void)
     char text[52];
     char new_text_2[50];
     char text_9[52];
-    int local_c_g;
+    int flag_a;
     int result_a;
     char letter_2;
 
-    local_c_g = 0;
+    flag_a = 0;
     letter_2 = *(char *)pressed_key;
     result_a = 0;
     if (((short)GetKeyState(0x14) & 1) != 0) {
-        local_c_g = 1;
+        flag_a = 1;
     }
     if (((short)GetKeyState(0x10) & 0x8000) != 0) {
-        if (local_c_g == 1) {
-            local_c_g = 0;
+        if (flag_a == 1) {
+            flag_a = 0;
         }
         else {
-            local_c_g = 1;
+            flag_a = 1;
         }
     }
     switch (*(int *)pressed_key) {
@@ -163,7 +163,7 @@ void text_field_key(void)
     }
     letter_2 = 0;
     if ((unsigned int)*(int *)pressed_key >= 0x41 && (unsigned int)*(int *)pressed_key <= 0x5a && (text_field_flags & 8) != 0) {
-        if (local_c_g == 0) {
+        if (flag_a == 0) {
             letter_2 = tolower(*(int *)pressed_key);
         }
         else {

@@ -7,15 +7,15 @@
 
 void FUN_00504420(int *param_1, int *param_2)
 {
-    int jj;
-    int mm;
-    int pp;
-    int ww;
+    int unread;
+    int the_unread;
+    int unread_2;
+    int this_unread;
 
-    jj = *(int *)((int)param_1 + 0xa);
-    pp = *(int *)((int)param_1 + 6);
-    mm = *param_2;
-    ww = *(int *)((int)param_2 + 0x10);
+    unread = *(int *)((int)param_1 + 0xa);
+    unread_2 = *(int *)((int)param_1 + 6);
+    the_unread = *param_2;
+    this_unread = *(int *)((int)param_2 + 0x10);
     goto aa;
 l1:
     goto end;

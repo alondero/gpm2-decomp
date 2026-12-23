@@ -10,16 +10,16 @@ int choose_race_drivers(void);
 
 void leave_qualifying_times(void)
 {
-    int bVar1;
+    int this_flag;
     int i;
 
-    bVar1 = 0;
+    this_flag = 0;
     for (i = 0; i < qualifying_count; i++) {
         if (qualifying_times[i].qualified == 2) {
-            bVar1 = 1;
+            this_flag = 1;
         }
     }
-    if (bVar1) {
+    if (this_flag) {
         show_failed_to_qualify_page();
     }
     else {

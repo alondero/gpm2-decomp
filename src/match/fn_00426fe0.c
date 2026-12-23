@@ -36,7 +36,7 @@ void draw_driver_letter(int letter_number, unsigned int amount, unsigned int rac
     char *slot0_2;
     char *slot1_2;
     int i;
-    unsigned int local_1;
+    unsigned int this_races;
     int this_name;
     char this_text[200];
 
@@ -62,10 +62,10 @@ void draw_driver_letter(int letter_number, unsigned int amount, unsigned int rac
         this_name = driver_name(page_choice_1);
         i = draw_text(last_name(this_name), 0x1e, letter_y + 0xf, 0);
         if (letter_number == 0x4b) {
-            local_1 = contract_races_to_come((int)player_team, page_choice_2);
+            this_races = contract_races_to_come((int)player_team, page_choice_2);
             LoadStringA(app_instance, 0x3af5, &text_buffer, 0xff);
             slot2_2 = &text_buffer;
-            sprintf(this_text, slot2_2, local_1);
+            sprintf(this_text, slot2_2, this_races);
             letter_y = letter_y + 0xf;
             draw_text(this_text, i + 10, letter_y, 0);
         }

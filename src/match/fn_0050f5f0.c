@@ -30,9 +30,9 @@ void play_out_last_laps(int car)
 {
     int local_200_o;
     int lap_j;
-    int local_1fc;
+    int time_l;
     int car_e;
-    char local_148_m[4];
+    int local_148_m[1];
     int c;
     int local_1ec_b;
     char local_1e8_c[4];
@@ -41,7 +41,7 @@ void play_out_last_laps(int car)
     int car_5;
     char local_144_m[152];
     int local_a8_h;
-    int local_a4_h;
+    int time_9;
     int local_a0_h;
     char local_9c_p[4];
     char local_98_a[152];
@@ -54,24 +54,24 @@ void play_out_last_laps(int car)
         local_200_o = 1;
     }
     lap_j = cars[car].lap_target - cars[car].lap;
-    local_a4_h = current_track.fastest_lap_fraction + (current_track.fastest_lap_minutes * 0x3c + current_track.fastest_lap_seconds) * 0x3e8;
+    time_9 = current_track.fastest_lap_fraction + (current_track.fastest_lap_minutes * 0x3c + current_track.fastest_lap_seconds) * 0x3e8;
     local_a0_h = local_200_o * time_per_point;
-    local_a0_h += lap_j * local_a4_h;
+    local_a0_h += lap_j * time_9;
     for (car_e = 0; car_count > car_e; car_e++) {
         if (cars[car_e].status < 8) {
-            local_1fc = race_times[car_e].fraction + ((race_times[car_e].hours * 0x3c + race_times[car_e].minutes) * 0x3c + race_times[car_e].seconds) * 0x3e8;
-            local_1fc += cars[car_e].lap_fraction + (cars[car_e].lap_minutes * 0x3c + cars[car_e].lap_seconds) * 0x3e8;
-            local_1fc += (course.point_count - (cars[car_e].track_position >> 1)) * time_per_point;
-            local_1fc += lap_j * local_a4_h;
-            local_1fc += rand() * 0xa / 0x7fff;
+            time_l = race_times[car_e].fraction + ((race_times[car_e].hours * 0x3c + race_times[car_e].minutes) * 0x3c + race_times[car_e].seconds) * 0x3e8;
+            time_l += cars[car_e].lap_fraction + (cars[car_e].lap_minutes * 0x3c + cars[car_e].lap_seconds) * 0x3e8;
+            time_l += (course.point_count - (cars[car_e].track_position >> 1)) * time_per_point;
+            time_l += lap_j * time_9;
+            time_l += rand() * 0xa / 0x7fff;
             cars[car_e].lap = cars[car_e].lap + lap_j;
             if (cars[car_e].state == 0x87 && (cars[car_e].previous_state == 0x86 || cars[car_e].previous_state == 0x85)) {
                 cars[car_e].lap--;
             }
-            cars[car_e].race_fraction = (unsigned int)local_1fc % 0x3e8;
-            cars[car_e].race_seconds = (unsigned int)((unsigned int)local_1fc / 0x3e8) % 0x3c;
-            cars[car_e].race_minutes = (unsigned int)((unsigned int)local_1fc / 0xea60) % 0x3c;
-            cars[car_e].race_hours = (unsigned int)((unsigned int)local_1fc / 0x36ee80) % 0x3c;
+            cars[car_e].race_fraction = (unsigned int)time_l % 0x3e8;
+            cars[car_e].race_seconds = (unsigned int)((unsigned int)time_l / 0x3e8) % 0x3c;
+            cars[car_e].race_minutes = (unsigned int)((unsigned int)time_l / 0xea60) % 0x3c;
+            cars[car_e].race_hours = (unsigned int)((unsigned int)time_l / 0x36ee80) % 0x3c;
         }
         else {
             if (cars[car_e].status == 5 || cars[car_e].status == 0x19 ? 1 : 0) {
@@ -81,12 +81,12 @@ void play_out_last_laps(int car)
     for (car_5 = 0; car_5 < 0x27; car_5++) {
         *(int *)(local_1e8_c + car_5 * 4) = car_5;
         if (!(cars[car_5].status == 5 || cars[car_5].status == 0x19 ? 1 : 0)) {
-            *(int *)(local_148_m + car_5 * 4) = -3;
+            local_148_m[car_5] = -3;
             *(int *)(local_9c_p + car_5 * 4) = -3;
         }
         else {
             count_8++;
-            *(int *)(local_148_m + car_5 * 4) = race_times[(&car_5)[0]].seconds * 0x64 + race_times[car_5].hours * 0x57e40 + race_times[car_5].fraction / 0x64 + race_times[car_5].minutes * 0x1770;
+            local_148_m[car_5] = race_times[(&car_5)[0]].seconds * 0x64 + race_times[car_5].hours * 0x57e40 + race_times[car_5].fraction / 0x64 + race_times[car_5].minutes * 0x1770;
             *(int *)(local_9c_p + car_5 * 4) = race_times[car_5].laps;
         }
     }
@@ -94,8 +94,8 @@ void play_out_last_laps(int car)
         for (c = 0; c < 0x26; c++) {
             if (*(int *)(local_98_a + c * 4) > *(int *)(local_9c_p + c * 4)) {
                 local_1ec_b = *(int *)(local_144_m + c * 4);
-                *(int *)(local_144_m + c * 4) = *(int *)(local_148_m + c * 4);
-                *(int *)(local_148_m + c * 4) = local_1ec_b;
+                *(int *)(local_144_m + c * 4) = local_148_m[c];
+                local_148_m[c] = local_1ec_b;
                 local_a8_h = *(int *)(local_98_a + c * 4);
                 *(int *)(local_98_a + c * 4) = *(int *)(local_9c_p + c * 4);
                 *(int *)(local_9c_p + c * 4) = local_a8_h;
@@ -104,10 +104,10 @@ void play_out_last_laps(int car)
                 *(int *)(local_1e8_c + c * 4) = local_a8_h;
                 continue;
             }
-            if (*(int *)(local_98_a + c * 4) == *(int *)(local_9c_p + c * 4) && *(int *)(local_144_m + c * 4) < *(int *)(local_148_m + c * 4)) {
+            if (*(int *)(local_98_a + c * 4) == *(int *)(local_9c_p + c * 4) && *(int *)(local_144_m + c * 4) < local_148_m[c]) {
                 local_1ec_b = *(int *)(local_144_m + c * 4);
-                *(int *)(local_144_m + c * 4) = *(int *)(local_148_m + c * 4);
-                *(int *)(local_148_m + c * 4) = local_1ec_b;
+                *(int *)(local_144_m + c * 4) = local_148_m[c];
+                local_148_m[c] = local_1ec_b;
                 local_a8_h = *(int *)(local_98_a + c * 4);
                 *(int *)(local_98_a + c * 4) = *(int *)(local_9c_p + c * 4);
                 *(int *)(local_9c_p + c * 4) = local_a8_h;

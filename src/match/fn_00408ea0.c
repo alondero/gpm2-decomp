@@ -17,21 +17,21 @@ void draw_letter_pixels(int picture, char colour, int width, int height)
 {
     int screen;
     int j;
-    int local_2;
-    int local_1;
+    int glyph_x_p;
+    int unread_a;
     int k;
     char colour_5;
     int screen_2;
 
     screen_2 = framebuffer;
-    local_1 = glyph_x;
+    unread_a = glyph_x;
     colour_5 = colour;
     picture += (int)((unsigned int)glyph_index * width) * height;
     screen_2 += glyph_y * 0x280 + glyph_x;
     screen = screen_2;
     for (k = 0; k < height; k++) {
-        local_2 = glyph_x;
-        for (j = 0; j < width && local_2 < 0x280; j++) {
+        glyph_x_p = glyph_x;
+        for (j = 0; j < width && glyph_x_p < 0x280; j++) {
             if (*(unsigned char *)(picture) == 0xf) {
                 *(char *)(screen_2) = colour_5;
             }

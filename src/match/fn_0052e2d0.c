@@ -20,7 +20,7 @@ void send_lap_times(void)
         unsigned char local_16f [351];
         unsigned char *local_10;
         int car;
-        struct lap_time *local_8;
+        struct lap_time *lap;
     } f;
 
     f.local_10 = f.local_16f;
@@ -29,15 +29,15 @@ void send_lap_times(void)
         for (f.local_174 = 0; f.local_174 < 0x1a; f.local_174 = f.local_174 + 1) {
             f.car = car_in_place(f.local_174);
             if (cars[f.car].position == f.local_174) {
-                f.local_8 = &race_time_at_lap[f.car][cars[f.car].lap - 1];
+                f.lap = &race_time_at_lap[f.car][cars[f.car].lap - 1];
                 *f.local_10 = (unsigned char)f.car;
                 f.local_10 = f.local_10 + 1;
                 *f.local_10 = cars[f.car].laps_since_pit;
                 f.local_10 = f.local_10 + 1;
                 *f.local_10 = cars[f.car].lap;
                 f.local_10 = f.local_10 + 1;
-                if ((f.local_8->minutes == f.local_8->seconds) &&
-                    ((f.local_8->minutes == 0 && (1 < cars[f.car].lap))))
+                if ((f.lap->minutes == f.lap->seconds) &&
+                    ((f.lap->minutes == 0 && (1 < cars[f.car].lap))))
                 {
                     *f.local_10 = 0x85;
                     f.local_10 = f.local_10 + 1;
@@ -46,15 +46,15 @@ void send_lap_times(void)
                     *f.local_10 = cars[f.car].state;
                     f.local_10 = f.local_10 + 1;
                 }
-                *f.local_10 = f.local_8->hours;
+                *f.local_10 = f.lap->hours;
                 f.local_10 = f.local_10 + 1;
-                *f.local_10 = f.local_8->minutes;
+                *f.local_10 = f.lap->minutes;
                 f.local_10 = f.local_10 + 1;
-                *f.local_10 = f.local_8->seconds;
+                *f.local_10 = f.lap->seconds;
                 f.local_10 = f.local_10 + 1;
-                *f.local_10 = f.local_8->fraction;
+                *f.local_10 = f.lap->fraction;
                 f.local_10 = f.local_10 + 1;
-                *f.local_10 = (char)(f.local_8->fraction >> 8);
+                *f.local_10 = (char)(f.lap->fraction >> 8);
                 f.local_10 = f.local_10 + 1;
                 f.count++;
             }

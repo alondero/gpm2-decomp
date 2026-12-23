@@ -10,11 +10,11 @@ extern int add_panel_control();
 
 void add_customise_buttons(int buttons)
 {
-    int local_1;
-    int local_2;
+    int the_panel_x;
+    int the_panel_y;
 
-    local_1 = panel_x;
-    local_2 = panel_y;
+    the_panel_x = panel_x;
+    the_panel_y = panel_y;
     panel_x = 0;
     panel_y = 0;
     control_pictures = common_button_pictures;
@@ -43,6 +43,6 @@ void add_customise_buttons(int buttons)
             }
         }
     }
-    panel_x = local_1;
-    panel_y = local_2;
+    panel_x = the_panel_x;
+    panel_y = the_panel_y;
 }

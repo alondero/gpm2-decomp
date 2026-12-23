@@ -10,38 +10,38 @@ int laps_to_next_stop();
 
 void set_start_fuel(int restored)
 {
-    int aa;
+    int the_fuel_laps;
     int car;
 
     for (car = 0; car < 0x27; car++) {
         if (teams[cars[car].team].control == 1) {
-            aa = 0;
+            the_fuel_laps = 0;
             switch (session_type) {
             case 5:
                 if (restored != 0) {
-                    aa = 0;
+                    the_fuel_laps = 0;
                 } else {
                     if (cars[car].fuel_laps <= 5) {
-                        aa = fuel_tank_laps(car);
+                        the_fuel_laps = fuel_tank_laps(car);
                     }
                 }
-                aa = laps_to_next_stop(car);
+                the_fuel_laps = laps_to_next_stop(car);
                 break;
             case 4:
                 if (cars[car].fuel_laps <= 5) {
-                    aa = laps_to_next_stop(car);
+                    the_fuel_laps = laps_to_next_stop(car);
                 }
                 break;
             case 1:
             case 3:
-                aa = 5;
+                the_fuel_laps = 5;
                 break;
             case 2:
-                aa = 5;
+                the_fuel_laps = 5;
                 break;
             }
-            if (aa != 0) {
-                cars[car].fuel_laps = (unsigned char)aa;
+            if (the_fuel_laps != 0) {
+                cars[car].fuel_laps = (unsigned char)the_fuel_laps;
             }
         }
     }

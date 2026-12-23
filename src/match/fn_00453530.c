@@ -23,7 +23,7 @@ void draw_engine_terms_panel(void)
 {
     int text_4;
     int x;
-    unsigned int uVar1;
+    unsigned int unread_2;
     int text_5;
     int text_8;
     int format_2;
@@ -31,7 +31,7 @@ void draw_engine_terms_panel(void)
     char text [132];
     unsigned char trimmed_2 [92];
 
-    uVar1 = 0;
+    unread_2 = 0;
     LoadStringA(app_instance, 0x2222, &text_buffer, 0xff);
     cccc = (int)&text_buffer;
     sprintf(text, cccc, trim_name(&manufacturer_names + engines[page_subject].manufacturer * 0x14, trimmed_2));

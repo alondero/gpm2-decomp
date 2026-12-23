@@ -9,16 +9,16 @@ int pop_window(void);
 
 void redraw_window(int window)
 {
-    int iVar1;
+    int flag;
 
-    iVar1 = 1;
+    flag = 1;
     if (((0 <= window) && (windows[window].handle != 0)) &&
         (windows[window].in_use != 0)) {
         if (push_window(window) == -1) {
-            iVar1 = 0;
+            flag = 0;
         }
         redraw_current_window();
-        if (iVar1 != 0) {
+        if (flag != 0) {
             pop_window();
         }
     }

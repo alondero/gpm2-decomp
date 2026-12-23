@@ -49,7 +49,7 @@ int send_packet(int type, int send_options, int target, int flags, int data)
         char pad_1[1];
         int local_6a;
         char pad_2[4];
-        int local_62;
+        int flag;
         int local_5e;
         char pad_3[2];
     } record_6;
@@ -71,8 +71,8 @@ int send_packet(int type, int send_options, int target, int flags, int data)
     } this_packet;
 #pragma pack(pop)
     int local_3;
-    int local_28;
-    int local_2;
+    int link_app_3;
+    int the_unread;
     int local_1;
     char unused_1[4];
     int this_lparam;
@@ -82,7 +82,7 @@ int send_packet(int type, int send_options, int target, int flags, int data)
     int p;
     int the_player;
 
-    local_2 = link_window;
+    the_unread = link_window;
     if (link_is_blocked == 0 && network_mode == 1) {
         return 0;
     }
@@ -93,12 +93,12 @@ int send_packet(int type, int send_options, int target, int flags, int data)
 LAB_00506c8e:
     ;
     if (network_mode == 0x63 || network_mode == 1) {
-        local_28 = link_app;
-        if (local_28 == 0) {
+        link_app_3 = link_app;
+        if (link_app_3 == 0) {
             return 0;
         }
         else {
-            if (*(int *)(local_28 + 0x866) == 0) {
+            if (*(int *)(link_app_3 + 0x866) == 0) {
                 return 0;
             }
         }
@@ -113,7 +113,7 @@ LAB_00506c8e:
     local_10 = (int)&data;
     clear_shown_transfer();
     if (network_mode == 0x63 || network_mode == 1) {
-        (*(int (__fastcall *)(int))*(int *)(*(int *)(local_28 + 0x866) + 0x54))(*(int *)(local_28 + 0x866));
+        (*(int (__fastcall *)(int))*(int *)(*(int *)(link_app_3 + 0x866) + 0x54))(*(int *)(link_app_3 + 0x866));
     }
     transfer_was_cancelled = 0;
     switch (target) {
@@ -250,10 +250,10 @@ LAB_00506c8e:
                 record_6.local_6a = 0xc;
                 record_6.local_6c = 1;
                 if (network_player == 0) {
-                    record_6.local_62 = 1;
+                    record_6.flag = 1;
                 }
                 else {
-                    record_6.local_62 = 0;
+                    record_6.flag = 0;
                 }
                 (*(int (*)())link_packet_handler)((int)&record_6.local_6c, 0);
             }

@@ -58,10 +58,10 @@ extern int strcpy();
 
 void record_race_result(void)
 {
-    char local_84_d[4];
+    char table[4];
     char local_80_d[16];
     int seat_index;
-    int local_6c_c;
+    int quickness_a;
     int count_9;
     int race;
     int best_seconds_p;
@@ -75,22 +75,22 @@ void record_race_result(void)
     int seat_4;
     int team_2;
     int count_7;
-    int local_38_c;
-    int local_34_c;
+    int finisher_count_2;
+    int time_j;
     int local_30_c;
     int local_2c_a;
     char the_buffer[16];
-    char local_18_c;
+    char unread_9;
     int race_j;
-    int local_c_g;
+    int time_i;
     int local_8;
-    int local_4_l;
+    int time_9;
 
     team_2 = 0;
     race_j = race_index;
     count_7 = 0;
     race_index = finished_race;
-    local_18_c = (char)raced_track;
+    unread_9 = (char)raced_track;
     current_track = *(struct track *)finished_track;
     memset((int)the_buffer, 0, 0xe);
     for (driver_a = 0; driver_a < 0x4e; driver_a++) {
@@ -101,8 +101,8 @@ void record_race_result(void)
     for (driver_2 = 0; driver_2 < 0x27; driver_2++) {
         race_results[driver_2].team = 0xffff;
     }
-    local_38_c = finisher_count;
-    for (driver_2 = 0; driver_2 < local_38_c; driver_2++) {
+    finisher_count_2 = finisher_count;
+    for (driver_2 = 0; driver_2 < finisher_count_2; driver_2++) {
         count_7++;
         local_50_e = race_finishers[driver_2].car;
         driver_a = cars[local_50_e].driver;
@@ -124,13 +124,13 @@ void record_race_result(void)
         }
         *(char *)(the_buffer + cars[driver_2].team) = 1;
     }
-    local_4_l = race_results[0].fraction + ((race_results[0].hours * 0x3c + race_results[0].minutes) * 0x3c + race_results[0].seconds) * 0x3e8;
-    local_c_g = current_track.pole_fraction + (current_track.pole_minutes * 0x3c + current_track.pole_seconds) * 0x3e8;
+    time_9 = race_results[0].fraction + ((race_results[0].hours * 0x3c + race_results[0].minutes) * 0x3c + race_results[0].seconds) * 0x3e8;
+    time_i = current_track.pole_fraction + (current_track.pole_minutes * 0x3c + current_track.pole_seconds) * 0x3e8;
     for (local_50_e = 1; count_7 > local_50_e; local_50_e++) {
         if (race_results[local_50_e].laps == current_track.laps) {
-            local_34_c = race_results[local_50_e].fraction + ((race_results[local_50_e].hours * 0x3c + race_results[local_50_e].minutes) * 0x3c + race_results[local_50_e].seconds) * 0x3e8;
-            if (local_34_c - local_4_l > local_c_g) {
-                local_30_c = (local_34_c - local_4_l) / local_c_g;
+            time_j = race_results[local_50_e].fraction + ((race_results[local_50_e].hours * 0x3c + race_results[local_50_e].minutes) * 0x3c + race_results[local_50_e].seconds) * 0x3e8;
+            if (time_j - time_9 > time_i) {
+                local_30_c = (time_j - time_9) / time_i;
                 race_results[local_50_e].laps = race_results[local_50_e].laps - local_30_c;
             }
         }
@@ -384,17 +384,17 @@ void record_race_result(void)
                     for (seat_index = 0; seat_index < 3; seat_index++) {
                         driver_a = find_driver(team_2, seat_index);
                         if (driver_a != 0) {
-                            local_6c_c = 0xa - drivers[driver_a - 1].quickness;
+                            quickness_a = 0xa - drivers[driver_a - 1].quickness;
                         }
                         else {
-                            local_6c_c = 0;
+                            quickness_a = 0;
                         }
                         *(char *)(local_80_d + seat_index * 6) = (char)driver_a;
-                        *(int *)(local_84_d + seat_index * 6) = local_6c_c;
+                        *(int *)(table + seat_index * 6) = quickness_a;
                     }
-                    qsort((int)local_84_d, 3, 6, (int)compare_unsigned);
+                    qsort((int)table, 3, 6, (int)compare_unsigned);
                     for (seat_index = 0; seat_index < 3; seat_index++) {
-                        if (*(int *)(local_84_d + seat_index * 6) != 0) {
+                        if (*(int *)(table + seat_index * 6) != 0) {
                             drivers[*(unsigned char *)(local_80_d + seat_index * 6) - 1].seat = (char)seat_index;
                         }
                     }

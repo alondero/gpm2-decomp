@@ -32,9 +32,9 @@ void wind_tunnel_step(void)
 {
     int front_wing_9;
     int left_2;
-    int local_2;
+    int tunnel_point_7;
     int top_6;
-    unsigned char local_8;
+    unsigned char flag_a;
     int rear_wing_2;
     int i;
     int j;
@@ -43,7 +43,7 @@ void wind_tunnel_step(void)
     int this_right;
     int local_1;
 
-    local_8 = 0;
+    flag_a = 0;
     if (wind_tunnel_state == 3) {
         if (wind_tunnel_straight_speed > 8) {
             wind_tunnel_straight_speed -= 8;
@@ -66,13 +66,13 @@ void wind_tunnel_step(void)
                 wind_tunnel_straight_speed += 8;
             }
             else {
-                local_8 = 1;
+                flag_a = 1;
             }
             if (corner_speeds[player_team][page_choice_2].speed[0] - wind_tunnel_target_drop > wind_tunnel_corner_speed) {
                 wind_tunnel_corner_speed += 7;
             }
             else {
-                if (local_8 == 1) {
+                if (flag_a == 1) {
                     wind_tunnel_state = 2;
                 }
             }
@@ -109,11 +109,11 @@ void wind_tunnel_step(void)
     local_1 = 0;
     local_3 = 0;
     glyph_index = 0xb;
-    for (local_2 = tunnel_point; tunnel_last_point - 0x18 > local_2; local_2 += 0x18) {
-        left_2 = *(unsigned short *)(tunnel_points + local_2 * 4);
-        top_6 = *(unsigned short *)(tunnel_points_y + local_2 * 4);
-        this_right = *(unsigned short *)(tunnel_points + (local_2 + 8) * 4);
-        this_bottom = *(unsigned short *)(tunnel_points_y + (local_2 + 8) * 4);
+    for (tunnel_point_7 = tunnel_point; tunnel_last_point - 0x18 > tunnel_point_7; tunnel_point_7 += 0x18) {
+        left_2 = *(unsigned short *)(tunnel_points + tunnel_point_7 * 4);
+        top_6 = *(unsigned short *)(tunnel_points_y + tunnel_point_7 * 4);
+        this_right = *(unsigned short *)(tunnel_points + (tunnel_point_7 + 8) * 4);
+        this_bottom = *(unsigned short *)(tunnel_points_y + (tunnel_point_7 + 8) * 4);
         i = (left_2 < this_right ? left_2 : this_right) < i ? (left_2 < this_right ? left_2 : this_right) : i;
         j = ((&top_6)[0] < this_bottom ? (&top_6)[0] : this_bottom) < j ? ((&top_6)[0] < this_bottom ? (&top_6)[0] : this_bottom) : j;
         local_1 = (local_1 > this_right ? local_1 : this_right) > left_2 ? (local_1 > this_right ? local_1 : this_right) : left_2;
@@ -123,11 +123,11 @@ void wind_tunnel_step(void)
         draw_line(left_2 + 3, top_6 - 5, this_right + 3, this_bottom - 5, 0xa);
     }
     show_area(0x1e, 0x8c, 0x258, 0xc8);
-    for (local_2 = tunnel_point; tunnel_last_point - 0x18 > local_2; local_2 += 0x18) {
-        left_2 = *(unsigned short *)(tunnel_points + local_2 * 4);
-        top_6 = *(unsigned short *)(tunnel_points_y + local_2 * 4);
-        this_right = *(unsigned short *)(tunnel_points + (local_2 + 8) * 4);
-        this_bottom = *(unsigned short *)(tunnel_points_y + (local_2 + 8) * 4);
+    for (tunnel_point_7 = tunnel_point; tunnel_last_point - 0x18 > tunnel_point_7; tunnel_point_7 += 0x18) {
+        left_2 = *(unsigned short *)(tunnel_points + tunnel_point_7 * 4);
+        top_6 = *(unsigned short *)(tunnel_points_y + tunnel_point_7 * 4);
+        this_right = *(unsigned short *)(tunnel_points + (tunnel_point_7 + 8) * 4);
+        this_bottom = *(unsigned short *)(tunnel_points_y + (tunnel_point_7 + 8) * 4);
         i = left_2 < this_right ? left_2 : this_right;
         j = ((&top_6)[0] < this_bottom ? (&top_6)[0] : this_bottom) - 0xa;
         local_1 = (left_2 > this_right ? left_2 : this_right) + 5;

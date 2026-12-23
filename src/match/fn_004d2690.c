@@ -49,10 +49,10 @@ void developer_page_action(void)
 {
     char this_name[16];
     int control_value_n;
-    int local_8;
+    int unread_9;
     int entered_3;
     int k;
-    int local_12;
+    int flag_2;
     int control_value_m;
     int local_1;
     int i;
@@ -60,8 +60,8 @@ void developer_page_action(void)
     int local_2;
     int the_count;
 
-    local_12 = 0;
-    local_8 = 0;
+    flag_2 = 0;
+    unread_9 = 0;
     switch (active_control) {
     case 0:
         return;
@@ -169,7 +169,7 @@ void developer_page_action(void)
         return;
     case 2:
         if (active_control == 0xa) {
-            local_12 = 1;
+            flag_2 = 1;
             goto LAB_004d2a28;
         }
     LAB_004d2a28:
@@ -177,7 +177,7 @@ void developer_page_action(void)
         break;
     case 3:
         if (active_control == 0xc) {
-            local_12 = 1;
+            flag_2 = 1;
         }
         else {
             if (active_control == 0xb) {
@@ -189,7 +189,7 @@ void developer_page_action(void)
         break;
     case 4:
         if (active_control == 7) {
-            local_12 = 1;
+            flag_2 = 1;
             goto LAB_004d2a76;
         }
     LAB_004d2a76:
@@ -255,7 +255,7 @@ void developer_page_action(void)
         }
         return;
     }
-    if (local_12 != 0) {
+    if (flag_2 != 0) {
         page_choice_1 = 1;
         show_developer_page();
     }

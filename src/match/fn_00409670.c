@@ -16,17 +16,17 @@ extern int palette_is_black();
 
 void draw_see_through_picture(int picture, int x, int y, int width, int height, int pictures, int shade)
 {
-    int local_11;
+    int this_unread;
     int local_7[13];
     int a;
     int p;
-    int local_8;
+    int mixed_picture_n;
     int saved_n;
     int this_pictures;
 
     saved_n = saved_screen;
     this_pictures = pictures;
-    local_8 = (int)mixed_picture;
+    mixed_picture_n = (int)mixed_picture;
     local_7[0] = 0;
     local_7[1] = 0;
     local_7[2] = 0x100;
@@ -40,23 +40,23 @@ void draw_see_through_picture(int picture, int x, int y, int width, int height, 
     local_7[10] = 0xd00;
     local_7[11] = 0xe00;
     local_7[12] = 0xf00;
-    local_11 = (int)&local_7[0];
+    this_unread = (int)&local_7[0];
     saved_n += y * 0x280 + x;
     this_pictures += height * width * picture;
     if (palette_is_black() != 0) {
-        local_11 = (int)&local_7[6];
+        this_unread = (int)&local_7[6];
     }
     for (a = 0; a < height; a++) {
         for (p = 0; p < width; p++) {
             if (*(unsigned char *)(this_pictures) <= 6 && *(unsigned char *)(this_pictures) != 0) {
-                *(char *)(local_8) = *(char *)(shading + *(unsigned char *)(saved_n) + shade);
+                *(char *)(mixed_picture_n) = *(char *)(shading + *(unsigned char *)(saved_n) + shade);
             }
             else {
-                *(char *)(local_8) = *(char *)(this_pictures);
+                *(char *)(mixed_picture_n) = *(char *)(this_pictures);
             }
             saved_n++;
             this_pictures++;
-            local_8++;
+            mixed_picture_n++;
         }
         saved_n += 0x280;
         saved_n -= width;

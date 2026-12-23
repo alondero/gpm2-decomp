@@ -19,7 +19,7 @@ int add_result(int times, int car, int race_hours, int race_minutes, int race_se
 
 void end_race_at_two_hours(void)
 {
-    int kk;
+    int flag;
     int other_car;
     int e;
     int car_6;
@@ -36,12 +36,12 @@ void end_race_at_two_hours(void)
         ww[car_6] = car_6;
         if ((cars[car_6].status == 5) ||
             (cars[car_6].status == 25)) {
-            kk = 1;
+            flag = 1;
         }
         else {
-            kk = 0;
+            flag = 0;
         }
-        if (!kk) {
+        if (!flag) {
             gg[car_6] = -3;
             pp[car_6] = -3;
         }

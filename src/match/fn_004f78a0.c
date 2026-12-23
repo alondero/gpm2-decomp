@@ -31,8 +31,8 @@ unsigned int
 open_window(int kind, unsigned int place, char *title, unsigned int flags, unsigned int draw,
     unsigned int handler, unsigned int key_handler)
 {
-    int local_1;
-    int local_4;
+    int flag_9;
+    int handle_k;
     int other_window;
     HGDIOBJ old_object_2;
     int window_3;
@@ -41,16 +41,16 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
     HDC dc_2;
 
     other_window = 0;
-    local_1 = 1;
+    flag_9 = 1;
     window_3 = current_window;
     for (; other_window < 7; other_window = other_window + 1) {
         if (windows[other_window].in_use == 0) {
             current_window = other_window;
-            local_1 = 0;
+            flag_9 = 0;
             break;
         }
     }
-    if (local_1 != 0) {
+    if (flag_9 != 0) {
         return 0;
     }
     this_other_window = current_window;
@@ -80,15 +80,15 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
         title = "GPM 2";
     }
     if ((flags & 4) != 0) {
-        local_4 = create_window(current_window, kind, place, flags, title, (void *)show_whole_window,
+        handle_k = create_window(current_window, kind, place, flags, title, (void *)show_whole_window,
             (void *)FUN_004f8620);
     }
     else if ((flags & 2) != 0) {
-        local_4 = create_window(current_window, kind, place, flags, title, draw, handler);
+        handle_k = create_window(current_window, kind, place, flags, title, draw, handler);
     }
     windows[current_window].kind = kind;
     *(HDC *)((int)&windows[current_window].memory_dc) = dc_2;
-    windows[current_window].handle = local_4;
+    windows[current_window].handle = handle_k;
     windows[current_window].framebuffer = framebuffer;
     windows[current_window].flags = flags;
     windows[current_window].previous = window_3;
@@ -102,7 +102,7 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
     *(LPVOID *)(&windows[current_window].saved_screen) =
         GlobalLock(*(HGLOBAL *)(&windows[current_window].saved_screen_memory));
     set_dib_colours();
-    if ((local_4 != 0) && (windows[current_window].memory_dc != 0) &&
+    if ((handle_k != 0) && (windows[current_window].memory_dc != 0) &&
         (windows[current_window].framebuffer != 0) &&
         (windows[current_window].saved_screen != 0)) {
         restore_window(current_window);

@@ -15,13 +15,13 @@ int pop_window(void);
 void draw_telemetry_window(void)
 {
     int window_2;
-    int mm;
+    int flag;
 
     window_2 = find_window(3);
-    mm = 1;
+    flag = 1;
     if (window_2 != -1) {
         if (push_window(window_2) == -1) {
-            mm = 0;
+            flag = 0;
         }
         if ((windows[current_window].in_use != 0) &&
             (windows[current_window].handle != 0)) {
@@ -29,7 +29,7 @@ void draw_telemetry_window(void)
             fill_area(0x1a, 0x22, 0x108, 0x8a, 10);
             draw_speed_graph((int)focus_car);
         }
-        if (mm != 0) {
+        if (flag != 0) {
             pop_window();
         }
     }

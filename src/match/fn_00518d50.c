@@ -22,9 +22,9 @@ void show_car_report_page();
 
 void start_test_session(int is_new, int kind)
 {
-    int pp;
+    int unread;
 
-    pp = 0;
+    unread = 0;
     if (is_new != 0) {
         unsaved_changes = 1;
         test_track = kind;

@@ -24,9 +24,9 @@ __declspec(dllimport) int __stdcall ShowWindow(int, int);
 int create_window(int window, int kind, int place, int flags, int title, int draw)
 {
     int local_8;
-    int local_12;
+    int window_place_9;
     int local_1;
-    int local_5;
+    int windows_version_5;
     int local_9;
     int local_2;
     int local_3;
@@ -35,7 +35,7 @@ int create_window(int window, int kind, int place, int flags, int title, int dra
     int local_14;
     int local_4;
 
-    local_12 = 0xf0;
+    window_place_9 = 0xf0;
     local_13 = 0xf0;
     local_8 = -0x80000000;
     local_9 = -0x80000000;
@@ -44,11 +44,11 @@ int create_window(int window, int kind, int place, int flags, int title, int dra
     local_2 = 0xf0;
     local_1 = 0xf0;
     if (windows[window].handle == 0) {
-        local_12 = find_window_place(kind);
-        if (local_12 != -1) {
-            local_18 = (int)(window_places + local_12 * 0x14 + 4);
-            local_5 = GetVersion();
-            if ((unsigned char)local_5 >= 4 || (unsigned char)(((unsigned short)local_5 >> 8) & 0xff) == 0x5f) {
+        window_place_9 = find_window_place(kind);
+        if (window_place_9 != -1) {
+            local_18 = (int)(window_places + window_place_9 * 0x14 + 4);
+            windows_version_5 = GetVersion();
+            if ((unsigned char)windows_version_5 >= 4 || (unsigned char)(((unsigned short)windows_version_5 >> 8) & 0xff) == 0x5f) {
                 *(int *)(local_18 + 8) += GetSystemMetrics(7) * 2;
                 *(int *)(local_18 + 0xc) += GetSystemMetrics(8) * 2;
             }
@@ -56,7 +56,7 @@ int create_window(int window, int kind, int place, int flags, int title, int dra
                 *(int *)(local_18 + 8) -= GetSystemMetrics(7);
                 *(int *)(local_18 + 0xc) -= GetSystemMetrics(8);
             }
-            local_5 = (unsigned int)(local_5 & 0xffff) >> 8 & 0xff;
+            windows_version_5 = (unsigned int)(windows_version_5 & 0xffff) >> 8 & 0xff;
         }
         else {
             local_18 = (int)&local_4;
@@ -73,18 +73,18 @@ int create_window(int window, int kind, int place, int flags, int title, int dra
         }
         local_8 = *(int *)(local_18);
         local_9 = *(int *)(local_18 + 4);
-        local_12 = *(int *)(local_18 + 8);
+        window_place_9 = *(int *)(local_18 + 8);
         local_13 = *(int *)(local_18 + 0xc);
         main_window_x = local_8;
         main_window_y = local_9;
-        main_window_width = local_12;
+        main_window_width = window_place_9;
         main_window_height = local_13;
         if ((flags & 0x10) != 0) {
-            local_12 += GetSystemMetrics(5) * 2;
+            window_place_9 += GetSystemMetrics(5) * 2;
             local_13 += GetSystemMetrics(6);
         }
         else {
-            local_12 += GetSystemMetrics(7) * 2;
+            window_place_9 += GetSystemMetrics(7) * 2;
             local_13 += GetSystemMetrics(8) * 2;
             local_13 -= GetSystemMetrics(6);
         }
@@ -117,7 +117,7 @@ int create_window(int window, int kind, int place, int flags, int title, int dra
         if ((flags & 0x80) != 0) {
             local_14 &= -0x20001;
         }
-        windows[window].handle = CreateWindowExA(0, child_class_name, title, local_14, local_8, local_9, local_12, local_13, main_window, 0, class_instance, 0);
+        windows[window].handle = CreateWindowExA(0, child_class_name, title, local_14, local_8, local_9, window_place_9, local_13, main_window, 0, class_instance, 0);
         windows[window].previous = current_window;
         *(int *)(window_draw_calls + window * 4) = draw;
     }

@@ -40,7 +40,7 @@ void draw_car_out_panel(void)
     int car_2;
     int format_k;
     int format_9;
-    int local_9;
+    int unread_9;
     int team_2;
     int format;
     int seat_3;
@@ -55,7 +55,7 @@ void draw_car_out_panel(void)
 
     car_2 = cars_out[car_out_shown].car;
     the_kind = cars_out[car_out_shown].kind;
-    local_9 = cars_out[car_out_shown].value;
+    unread_9 = cars_out[car_out_shown].value;
     if (car_2 >= 0) {
         driver_a = cars[car_2].driver;
         team_2 = cars[car_2].team;

@@ -47,7 +47,7 @@ extern int sprintf();
 
 void answer_player_question(int param_1, int param_2)
 {
-    int local_19;
+    int unread_o;
     int text_3;
     struct {
         int this_data;
@@ -115,7 +115,7 @@ void answer_player_question(int param_1, int param_2)
                     }
                 }
                 set_up_new_game();
-                local_19 = 4;
+                unread_o = 4;
                 start_network_transfer(0xfe, 0, (int)the_header, 0);
                 sprintf((int)this_name, "%s\\%s", (int)game_folder, "GpGame.mod");
                 save_or_load(1, (int)this_name);

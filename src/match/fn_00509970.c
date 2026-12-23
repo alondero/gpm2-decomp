@@ -16,8 +16,8 @@ void watch_serial_link();
 void poll_serial_link(void)
 {
     int oo;
-    int ff;
-    int rr;
+    int the_flag;
+    int the_unread;
 
     oo = *(int *)(link_app + 0x866);
     if (packet_is_being_sent != 0 || oo == 0) {
@@ -30,15 +30,15 @@ void poll_serial_link(void)
     } else {
     }
     if (network_mode == 0x63 || network_mode == 1) {
-        ff = 1;
+        the_flag = 1;
     } else {
-        ff = 0;
+        the_flag = 0;
     }
-    if (ff == 0 || serial_link_is_busy == 1) {
+    if (the_flag == 0 || serial_link_is_busy == 1) {
         return;
     }
     serial_poll_is_running = 1;
-    rr = (*(int (__fastcall **)(int, int, int))(oo + 0x5c))(oo, (int)packet_buffer, 0x7f);
+    the_unread = (*(int (__fastcall **)(int, int, int))(oo + 0x5c))(oo, (int)packet_buffer, 0x7f);
     if (*(unsigned int *)(oo + 0x18) > 0) {
         packet_buffer[*(int *)(oo + 0x18)] = 0;
         if (packet_buffer[0] == 0xab) {

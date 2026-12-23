@@ -54,7 +54,7 @@ void link_play_panel_action(void)
     int the_text;
     int text;
     int control_value;
-    int local_d8_h;
+    int packet_limit_6;
     int p;
     char text_9[200];
     int service_6;
@@ -116,11 +116,11 @@ void link_play_panel_action(void)
             set_cursor(0x7f02);
             hold_input();
             if (start_direct_play() != 0) {
-                local_d8_h = direct_play_packet_limit();
-                local_d8_h -= 0x12;
-                local_d8_h -= 0xa;
-                if ((unsigned int)file_block_size > local_d8_h) {
-                    file_block_size = local_d8_h;
+                packet_limit_6 = direct_play_packet_limit();
+                packet_limit_6 -= 0x12;
+                packet_limit_6 -= 0xa;
+                if ((unsigned int)file_block_size > packet_limit_6) {
+                    file_block_size = packet_limit_6;
                 }
                 set_cursor(0x7f02);
                 if (open_direct_play("", 0) != 0) {
@@ -151,11 +151,11 @@ void link_play_panel_action(void)
             local_4_l = 0xc8 - strlen((int)text_9);
             GetComputerNameA(strchr((int)text_9, 0), (int)&local_4_l);
             if (start_direct_play() != 0) {
-                local_d8_h = direct_play_packet_limit();
-                local_d8_h -= 0x12;
-                local_d8_h -= 0xa;
-                if ((unsigned int)file_block_size > local_d8_h) {
-                    file_block_size = local_d8_h;
+                packet_limit_6 = direct_play_packet_limit();
+                packet_limit_6 -= 0x12;
+                packet_limit_6 -= 0xa;
+                if ((unsigned int)file_block_size > packet_limit_6) {
+                    file_block_size = packet_limit_6;
                 }
                 if (open_direct_play((int)text_9, 1) != 0) {
                     use_game_link_handlers();

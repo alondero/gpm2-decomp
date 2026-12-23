@@ -33,7 +33,7 @@ void plan_computer_contracts(void)
     unsigned int team_n;
     int n;
     unsigned int person_6;
-    unsigned int local_6;
+    unsigned int table_m;
     unsigned char abStack_59c_2[464];
     int count_3;
     int local_3c8;
@@ -58,50 +58,50 @@ void plan_computer_contracts(void)
     count_3 = 0;
     for (local_3c8 = 0; local_3c8 < 0xe; local_3c8 = local_3c8 + 1) {
         abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(unsigned int *)((int)&local_6 + local_3c8 * 6) = (unsigned int)teams[local_3c8].quality;
+        *(unsigned int *)((int)&table_m + local_3c8 * 6) = (unsigned int)teams[local_3c8].quality;
     }
-    qsort(&local_6, 0xd, 6, (void *)compare_unsigned);
+    qsort(&table_m, 0xd, 6, (void *)compare_unsigned);
     for (local_3c8 = 0; local_3c8 < 0xe; local_3c8 = local_3c8 + 1) {
         auStack_2[local_3c8] = (unsigned int)abStack_59c_2[local_3c8 * 6];
     }
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
         abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(int *)((int)&local_6 + local_3c8 * 6) = 9 - designers[local_3c8].ability;
+        *(int *)((int)&table_m + local_3c8 * 6) = 9 - designers[local_3c8].ability;
     }
-    qsort(&local_6, 0xd, 6, (void *)compare_unsigned);
+    qsort(&table_m, 0xd, 6, (void *)compare_unsigned);
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
         this_auStack_1f4[local_3c8] = (unsigned int)abStack_59c_2[local_3c8 * 6];
     }
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
         abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(int *)((int)&local_6 + local_3c8 * 6) = 9 - engineers[local_3c8].ability;
+        *(int *)((int)&table_m + local_3c8 * 6) = 9 - engineers[local_3c8].ability;
     }
-    qsort(&local_6, 0x20, 6, (void *)compare_unsigned);
+    qsort(&table_m, 0x20, 6, (void *)compare_unsigned);
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
         auStack_3b0_9[local_3c8] = (unsigned int)abStack_59c_2[local_3c8 * 6];
     }
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
         abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(int *)((int)&local_6 + local_3c8 * 6) = 9 - mechanics[local_3c8].ability;
+        *(int *)((int)&table_m + local_3c8 * 6) = 9 - mechanics[local_3c8].ability;
     }
-    qsort(&local_6, 0x20, 6, (void *)compare_unsigned);
+    qsort(&table_m, 0x20, 6, (void *)compare_unsigned);
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
         auStack_8[local_3c8] = (unsigned int)abStack_59c_2[local_3c8 * 6];
     }
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
         abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(int *)((int)&local_6 + local_3c8 * 6) = 9 - commercial_managers[local_3c8].ability;
+        *(int *)((int)&table_m + local_3c8 * 6) = 9 - commercial_managers[local_3c8].ability;
     }
-    qsort(&local_6, 0x20, 6, (void *)compare_unsigned);
+    qsort(&table_m, 0x20, 6, (void *)compare_unsigned);
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
         auStack_6b4_7[local_3c8] = (unsigned int)abStack_59c_2[local_3c8 * 6];
     }
     for (local_3c8 = 0; local_3c8 < 0x4e; local_3c8 = local_3c8 + 1) {
         abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(unsigned int *)((int)&local_6 + local_3c8 * 6) =
+        *(unsigned int *)((int)&table_m + local_3c8 * 6) =
             0x7fff - (unsigned int)drivers[local_3c8].season_points;
     }
-    qsort(&local_6, 0x4e, 6, (void *)compare_unsigned);
+    qsort(&table_m, 0x4e, 6, (void *)compare_unsigned);
     for (local_3c8 = 0; local_3c8 < 0x4e; local_3c8 = local_3c8 + 1) {
         auStack[local_3c8] = (unsigned int)abStack_59c_2[local_3c8 * 6];
     }

@@ -35,7 +35,7 @@ void draw_pit_board_panel(void)
     int q;
     int car_3;
     int a;
-    int local_9;
+    int unread_9;
     int fraction_6;
     int position_6;
     char text_j[200];
@@ -43,7 +43,7 @@ void draw_pit_board_panel(void)
 
     a = 0x80;
     q = 0x15a;
-    local_9 = 0x15a;
+    unread_9 = 0x15a;
     other_car_7 = 0;
     car_4 = -1;
     car_3 = -1;

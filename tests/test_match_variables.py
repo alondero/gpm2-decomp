@@ -68,6 +68,58 @@ def test_a_variable_reused_for_several_kinds_of_staff_is_a_person():
     assert found.roles["FUN_00401000"]["iVar1"] == "person"
 
 
+def roles_of(body, locals_="int local_8;"):
+    return meanings("void FUN_00401000(int team)\n{\n    %s\n\n%s}\n" % (locals_, body)).roles["FUN_00401000"]
+
+
+def test_a_value_stored_in_a_member_is_what_the_member_is():
+    assert roles_of("    teams[team].quality = local_8;\n")["local_8"] == "quality"
+    assert roles_of("    teams[team].quality = local_8[team];\n", "char local_8[13];")["local_8"] == "quality"
+
+
+@pytest.mark.parametrize("body,role", [
+    ("    local_8 = raced_track;\n    use(local_8);\n", "raced_track"),
+    ("    local_8 = 0;\n    if (use()) {\n        local_8 = 1;\n    }\n    if (local_8 != 0) {\n        use();\n    }\n", "flag"),
+    ("    local_8 = cars[1].race_fraction + (cars[1].race_minutes * 0x3c + cars[1].race_seconds) * 0x3e8;\n    use(local_8);\n", "time"),
+    ("    local_8 = teams[team].line_progress[2] / 0xa * 3 + 5;\n    use(local_8);\n", "line_progress"),
+    ("    local_8 = mouse_y - 0x66;\n    use(local_8);\n", "y"),
+    ("    local_8 = 7;\n", "unread"),
+])
+def test_weak_evidence_names_what_nothing_else_explains(body, role):
+    assert roles_of(body)["local_8"] == role
+
+
+def test_weak_evidence_gives_way_and_does_not_spread():
+    assert roles_of("    local_8 = raced_track;\n    cars[local_8].lap = 0;\n")["local_8"] == "car"
+    callee = "void FUN_00402000(int param_1)\n{\n    DAT_00700000 = param_1;\n}\n"
+    caller = "void FUN_00401000(void)\n{\n    int local_8;\n\n    local_8 = raced_track;\n    FUN_00402000(local_8);\n}\n"
+    assert meanings(callee, caller).roles["FUN_00402000"] == {}
+
+
+@pytest.mark.parametrize("use", ["send_packet(1, (int)&the_packet.kind, 8);", "send_packet(1, the_packet.name, 8);", "use(&the_packet);", "*(struct block_8 *)&the_packet.kind = other;"])
+def test_a_member_that_is_sent_with_its_structure_is_not_unread(use):
+    packet = "struct {\n        int kind;\n        int local_4;\n        char name[8];\n    } the_packet;"
+    body = "    the_packet.local_4 = 7;\n    %s\n"
+    assert "the_packet.local_4" not in roles_of(body % use, packet)
+    assert roles_of(body % "use(the_packet.kind);", packet)["the_packet.local_4"] == "unread"
+
+
+def test_a_value_above_a_local_that_is_passed_by_address_may_be_part_of_it():
+    """connect_to_player hands over a record that the source once had in pieces. player lies right below local_8."""
+    body = "    local_8 = 0x4b00;\n    join(&player);\n"
+    assert "local_8" not in roles_of(body, "int local_8;\n    int player;")
+    assert roles_of(body + "    use(n9);\n", "int local_8;\n    int n9;\n    int player;")["local_8"] == "unread"
+
+
+def test_a_sum_of_thousandths_is_a_time_whatever_else_the_variable_holds():
+    body = "    local_8 = cars[1].race_fraction;\n    local_8 = cars[1].race_fraction + (cars[1].race_minutes * 0x3c + cars[1].race_seconds) * 0x3e8;\n    use(local_8);\n"
+    assert roles_of(body)["local_8"] == "time"
+
+
+def test_a_value_whose_address_is_taken_may_be_read():
+    assert "local_8" not in roles_of("    local_8 = 7;\n    use(&local_8);\n")
+
+
 def test_a_test_in_front_of_show_area_asks_whether_to_redraw():
     found = meanings("void FUN_00401000(int param_1, int param_2)\n{\n    if (param_2 != 0) {\n        show_area(1, 2, 3, 4);\n    }\n    if (param_1 != 0) {\n        stop();\n    }\n}\n")
     assert found.roles["FUN_00401000"] == {"param_2": "redraw"}

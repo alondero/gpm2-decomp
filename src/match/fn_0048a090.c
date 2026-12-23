@@ -18,12 +18,12 @@ void put_car_in_garage(unsigned char car)
     int driver;
     int team;
     unsigned int seat_index;
-    int jj;
-    int mm;
+    int unread_9;
+    int unread_8;
     int pp;
 
-    mm = 0;
-    jj = 0;
+    unread_8 = 0;
+    unread_9 = 0;
     team = (int)cars[(unsigned int)car].team;
     driver = (int)cars[(unsigned int)car].driver;
     seat_index = (unsigned int)cars[(unsigned int)car].seat;

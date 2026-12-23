@@ -21,14 +21,14 @@ int sprintf();
 
 void draw_best_team_vote_page(void)
 {
-    unsigned int local_120;
+    unsigned int unread_8;
     char text_9[280];
     int this_format;
     int format_2;
     int format;
     unsigned char this_text[12];
 
-    local_120 = 0;
+    unread_8 = 0;
     draw_page_background(0x5a);
     text_colour = 10;
     LoadStringA(app_instance, 0x241b, &text_buffer, 0xff);

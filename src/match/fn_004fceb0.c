@@ -271,16 +271,16 @@ void receive_game_packet(int packet, int name)
         int value_2;
         int value_3;
         int value_4;
-        int local_3c4;
-        int local_3c0;
-        int local_3bc;
-        int local_3b8;
+        int lap;
+        int flag;
+        int other_team;
+        int page_choice_1;
         int local_3b4;
         int other_car;
         int buffer;
         int file;
         int buffer_5;
-        int local_3a0;
+        int flag_2;
         int text_18;
         char buffer_2[200];
         int local_2d0;
@@ -304,7 +304,7 @@ void receive_game_packet(int packet, int name)
         int car;
         int buffer_3;
         int local_ec;
-        int local_e8;
+        int flag_3;
         int buffer_4;
         int team;
         int size;
@@ -313,7 +313,7 @@ void receive_game_packet(int packet, int name)
         int data_5;
         char local_8;
         char pad_4[3];
-        int local_4;
+        int flag_4;
     } _f;
 #pragma pack(pop)
 
@@ -322,16 +322,16 @@ void receive_game_packet(int packet, int name)
     _f.buffer_3 = name;
     _f.data_5 = *(int *)(packet + 2);
     _f.size = *(int *)(packet + 6);
-    _f.local_e8 = 0;
-    _f.local_4 = 0;
+    _f.flag_3 = 0;
+    _f.flag_4 = 0;
     if ((int)file_being_sent != 0) {
         sprintf((int)_f.name, "%s\\%s", (int)game_folder, (int)file_being_sent);
     }
     refresh_race_pages();
     if (ui_mode == 0xb && (page_draw == (int)draw_race_page || windows[0].page_draw == (int)draw_race_page)) {
-        _f.local_e8 = 1;
+        _f.flag_3 = 1;
         if (page_draw == (int)draw_race_page) {
-            _f.local_4 = 1;
+            _f.flag_4 = 1;
         }
     }
     switch (_f.data_5) {
@@ -744,13 +744,13 @@ void receive_game_packet(int packet, int name)
         return;
     case 0x4c:
     case 0x8a:
-        if (_f.local_e8 != 0 && network_load_is_expected == 0) {
-            _f.local_3a0 = 0;
-            if (_f.local_4 == 0 && push_window(0) != -1) {
-                _f.local_3a0 = 1;
+        if (_f.flag_3 != 0 && network_load_is_expected == 0) {
+            _f.flag_2 = 0;
+            if (_f.flag_4 == 0 && push_window(0) != -1) {
+                _f.flag_2 = 1;
             }
             receive_car_places(_f.data_2);
-            if (_f.local_3a0 != 0) {
+            if (_f.flag_2 != 0) {
                 pop_window();
             }
         }
@@ -985,7 +985,7 @@ void receive_game_packet(int packet, int name)
         }
         switch (*(int *)(_f.buffer_4)) {
         case 0:
-            if (_f.local_e8 == 0 && two_cars_view_on == 0 && (int)&cars[0] != 0) {
+            if (_f.flag_3 == 0 && two_cars_view_on == 0 && (int)&cars[0] != 0) {
                 _f.team = network_player * 3;
                 _f.buffer_4 += 4;
                 cars[_f.team].position = *(int *)(_f.buffer_4);
@@ -1089,7 +1089,7 @@ void receive_game_packet(int packet, int name)
                 _f.text_4 = (int)text_buffer;
                 show_notice(_f.text_4, 1, 0);
             }
-            if (network_player == 0 && _f.local_e8 != 0) {
+            if (network_player == 0 && _f.flag_3 != 0) {
                 stop_race_clock();
             }
             break;
@@ -1107,12 +1107,12 @@ void receive_game_packet(int packet, int name)
                     show_notice(_f.text_2, 1, 0);
                 }
             }
-            if (network_player == 0 && _f.local_e8 != 0) {
+            if (network_player == 0 && _f.flag_3 != 0) {
                 stop_race_clock();
             }
             break;
         case 6:
-            if (network_player == 0 && (_f.local_e8 != 0 || page_draw == (int)draw_two_cars_page || windows[0].page_draw == (int)draw_two_cars_page)) {
+            if (network_player == 0 && (_f.flag_3 != 0 || page_draw == (int)draw_two_cars_page || windows[0].page_draw == (int)draw_two_cars_page)) {
                 resume_race_clock();
             }
             break;
@@ -1368,11 +1368,11 @@ void receive_game_packet(int packet, int name)
             _f.data_2++;
             memcpy((int)(lap_times[*(short *)focus_car]), _f.data_2, _f.size - 3);
             if (_f.data_5 == 0x2d) {
-                _f.local_3b8 = page_choice_1;
+                _f.page_choice_1 = page_choice_1;
                 page_choice_1 = *(short *)focus_car;
                 show_page(0);
                 set_cursor(0x7f00);
-                page_choice_1 = _f.local_3b8;
+                page_choice_1 = _f.page_choice_1;
                 return;
             }
             break;
@@ -1469,11 +1469,11 @@ void receive_game_packet(int packet, int name)
         return;
     case 0x3e:
         if ((int)&cars[0] != 0 && network_load_is_expected == 0) {
-            _f.local_3bc = *(unsigned char *)(_f.data_2);
+            _f.other_team = *(unsigned char *)(_f.data_2);
             _f.data_2++;
-            _f.data_2 = read_car_setup_bytes((int)&cars[_f.local_3bc * 3], _f.data_2);
-            _f.data_2 = read_car_setup_bytes((int)&cars[_f.local_3bc * 3 + 1], _f.data_2);
-            _f.data_2 = read_car_setup_bytes((int)&cars[_f.local_3bc * 3 + 2], _f.data_2);
+            _f.data_2 = read_car_setup_bytes((int)&cars[_f.other_team * 3], _f.data_2);
+            _f.data_2 = read_car_setup_bytes((int)&cars[_f.other_team * 3 + 1], _f.data_2);
+            _f.data_2 = read_car_setup_bytes((int)&cars[_f.other_team * 3 + 2], _f.data_2);
         }
         return;
     case 0x3f:
@@ -1570,7 +1570,7 @@ void receive_game_packet(int packet, int name)
         race_seat = _f.team;
         return;
     case 0x42:
-        if (_f.local_e8 != 0) {
+        if (_f.flag_3 != 0) {
             coverage_queue_length = *(int *)(_f.buffer_4);
             _f.buffer_4 += 4;
             for (_f.car = 0; _f.car < coverage_queue_length; _f.car++) {
@@ -1585,8 +1585,8 @@ void receive_game_packet(int packet, int name)
         }
         return;
     case 0x3c:
-        if (_f.local_e8 != 0) {
-            _f.local_3c0 = 0;
+        if (_f.flag_3 != 0) {
+            _f.flag = 0;
             _f.team = 0xc;
             car_out_count = *(unsigned char *)(_f.data_2);
             _f.data_2++;
@@ -1594,11 +1594,11 @@ void receive_game_packet(int packet, int name)
                 memcpy((int)(&cars_out[_f.car]), _f.data_2, _f.team);
                 _f.data_2 += _f.team;
             }
-            if (_f.local_4 == 0 && push_window(0) != -1) {
-                _f.local_3c0 = 1;
+            if (_f.flag_4 == 0 && push_window(0) != -1) {
+                _f.flag = 1;
             }
             share_waiting_cars();
-            if (_f.local_3c0 != 0) {
+            if (_f.flag != 0) {
                 pop_window();
             }
         }
@@ -1622,16 +1622,16 @@ void receive_game_packet(int packet, int name)
                 _f.data_2++;
                 cars[_f.local_d8].status = 5;
                 cars[_f.local_d8].position = _f.car;
-                _f.local_3c4 = (int)&race_time_at_lap[_f.local_d8][cars[_f.local_d8].lap - 1];
-                *(short *)(_f.local_3c4 + 2) = *(unsigned char *)(_f.data_2);
+                _f.lap = (int)&race_time_at_lap[_f.local_d8][cars[_f.local_d8].lap - 1];
+                *(short *)(_f.lap + 2) = *(unsigned char *)(_f.data_2);
                 _f.data_2++;
-                *(short *)(_f.local_3c4 + 4) = *(unsigned char *)(_f.data_2);
+                *(short *)(_f.lap + 4) = *(unsigned char *)(_f.data_2);
                 _f.data_2++;
-                *(short *)(_f.local_3c4 + 6) = *(unsigned char *)(_f.data_2);
+                *(short *)(_f.lap + 6) = *(unsigned char *)(_f.data_2);
                 _f.data_2++;
-                *(short *)(_f.local_3c4 + 8) = *(unsigned char *)(_f.data_2);
+                *(short *)(_f.lap + 8) = *(unsigned char *)(_f.data_2);
                 _f.data_2++;
-                *(short *)(_f.local_3c4 + 8) = *(unsigned char *)(_f.data_2) << 8 | *(short *)(_f.local_3c4 + 8);
+                *(short *)(_f.lap + 8) = *(unsigned char *)(_f.data_2) << 8 | *(short *)(_f.lap + 8);
                 _f.data_2++;
             }
         }

@@ -33,24 +33,24 @@ void improve_engines(void)
     char the_text[200];
     char text_2[20];
     struct {
-        unsigned short local_64;
-        unsigned short local_62;
+        unsigned short unread;
+        unsigned short unread_2;
     } record_a;
     struct {
         unsigned char gap_5c[6];
-        unsigned short local_5a;
+        unsigned short unread;
     } the_record;
     unsigned char gap[4];
-    unsigned int local_54;
+    unsigned int unread_8;
     int other_engine;
     unsigned char trimmed_2[72];
 
     memset(buffer_j, 0, 0x10);
     strcpy(text_2, "img63.pcx");
-    record_a.local_64 = 0x139;
-    record_a.local_62 = 0x96;
-    the_record.local_5a = 0x29;
-    local_54 = 0;
+    record_a.unread = 0x139;
+    record_a.unread_2 = 0x96;
+    the_record.unread = 0x29;
+    unread_8 = 0;
     for (other_engine = 0; other_engine < 0x10; other_engine = other_engine + 1) {
         if (((rand() * 3) / 0x7fff == 0) && (buffer_j[engines[other_engine].manufacturer] == 0))
         {

@@ -20,9 +20,9 @@ int sponsor_deal_page_action(void);
 
 void show_sponsor_deal_page(int block, unsigned int position, unsigned int amount, unsigned char races)
 {
-    int local_4;
+    int unread;
 
-    local_4 = 0;
+    unread = 0;
     offered_sponsor = (unsigned char)block;
     offered_zone = (unsigned char)position;
     deal_races = races;

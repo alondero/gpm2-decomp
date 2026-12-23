@@ -52,7 +52,7 @@ void acquire_part_panel_action(void)
     int this_text;
     int this_format;
     int this_title;
-    int local_9;
+    int cost_4;
     int format;
 
     switch (panel_control) {
@@ -74,15 +74,15 @@ void acquire_part_panel_action(void)
         if (team_will_sell_part(player_team, page_choice_1, page_choice_3) == 1) {
             show_panel(4);
             if (page_draw == (int)draw_driver_aids_page) {
-                local_9 = technology_cost(page_choice_1, page_choice_3 - 0x13);
+                cost_4 = technology_cost(page_choice_1, page_choice_3 - 0x13);
             }
             else {
-                local_9 = parts[(*(unsigned char *)(part_count + page_choice_3) + (page_choice_3 << 4)) - 1].cost >> 3;
+                cost_4 = parts[(*(unsigned char *)(part_count + page_choice_3) + (page_choice_3 << 4)) - 1].cost >> 3;
                 if (page_choice_3 == 0xf) {
-                    local_9 = parts[(*(unsigned char *)(part_count + page_choice_3) + (page_choice_3 << 4)) - 2].cost >> 3;
+                    cost_4 = parts[(*(unsigned char *)(part_count + page_choice_3) + (page_choice_3 << 4)) - 2].cost >> 3;
                 }
             }
-            asking_price = local_9;
+            asking_price = cost_4;
             LoadStringA(app_instance, 0x1f38, (int)text_buffer, 0xff);
             format = (int)text_buffer;
             sprintf((int)text_9, format, prefixed_money_text("", asking_price));

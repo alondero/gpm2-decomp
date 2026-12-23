@@ -105,10 +105,10 @@ void draw_drivers_report_page(void)
         char local_244[40];
         char local_21c[40];
         char local_1f4[40];
-        char local_1cc[16];
+        int local_1cc[4];
         int count;
         int count_2;
-        char local_1b4[16];
+        int local_1b4[4];
         char local_1a4[40];
         char local_17c[40];
         char local_154[40];
@@ -120,12 +120,12 @@ void draw_drivers_report_page(void)
         int i;
         int text_41;
         int local_ec;
-        int local_e8;
+        int wing_angle;
         int count_3;
         int x;
         int local_dc;
         int y;
-        int local_d4;
+        int suspension;
         int local_d0;
         char text_42;
         char pad_1[199];
@@ -169,16 +169,16 @@ void draw_drivers_report_page(void)
         switch (_f.i) {
         case 0:
             _f.local_fc = 0;
-            _f.local_e8 = wing_angle_for_weather();
+            _f.wing_angle = wing_angle_for_weather();
             if (driver_can_report(page_choice_1, page_choice_2) != 0) {
-                if (*(short *)(_f.part + 0x16) < _f.local_e8) {
+                if (*(short *)(_f.part + 0x16) < _f.wing_angle) {
                     LoadStringA(app_instance, 0x2427, (int)text_buffer, 0xff);
                     _f.text_36 = (int)text_buffer;
                     strcpy((int)&_f.text_42, _f.text_36);
                     _f.local_fc = 1;
                 }
                 else {
-                    if (*(short *)(_f.part + 0x16) > _f.local_e8) {
+                    if (*(short *)(_f.part + 0x16) > _f.wing_angle) {
                         LoadStringA(app_instance, 0x23ba, (int)text_buffer, 0xff);
                         _f.text_35 = (int)text_buffer;
                         strcpy((int)&_f.text_42, _f.text_35);
@@ -187,24 +187,24 @@ void draw_drivers_report_page(void)
                 }
             }
             else {
-                if (*(short *)(_f.part + 0x16) == _f.local_e8) {
+                if (*(short *)(_f.part + 0x16) == _f.wing_angle) {
                 }
                 else {
-                    if (*(short *)(_f.part + 0x16) >= _f.local_e8 - 5 && *(short *)(_f.part + 0x16) <= _f.local_e8 + 5) {
+                    if (*(short *)(_f.part + 0x16) >= _f.wing_angle - 5 && *(short *)(_f.part + 0x16) <= _f.wing_angle + 5) {
                         LoadStringA(app_instance, 0x3b94, (int)text_buffer, 0xff);
                         _f.text_34 = (int)text_buffer;
                         strcpy((int)&_f.text_42, _f.text_34);
                         _f.local_fc = 2;
                     }
                     else {
-                        if (*(short *)(_f.part + 0x16) < _f.local_e8 - 5) {
+                        if (*(short *)(_f.part + 0x16) < _f.wing_angle - 5) {
                             LoadStringA(app_instance, 0x2427, (int)text_buffer, 0xff);
                             _f.text_33 = (int)text_buffer;
                             strcpy((int)&_f.text_42, _f.text_33);
                             _f.local_fc = 1;
                         }
                         else {
-                            if (*(short *)(_f.part + 0x16) > _f.local_e8 + 5) {
+                            if (*(short *)(_f.part + 0x16) > _f.wing_angle + 5) {
                                 LoadStringA(app_instance, 0x23ba, (int)text_buffer, 0xff);
                                 _f.text_32 = (int)text_buffer;
                                 strcpy((int)&_f.text_42, _f.text_32);
@@ -214,16 +214,16 @@ void draw_drivers_report_page(void)
                     }
                 }
             }
-            _f.local_e8 = wing_reference_angle();
+            _f.wing_angle = wing_reference_angle();
             if (driver_can_report(page_choice_1, page_choice_2) != 0) {
-                if (*(short *)(_f.part + 0x18) < _f.local_e8) {
+                if (*(short *)(_f.part + 0x18) < _f.wing_angle) {
                     LoadStringA(app_instance, 0x2426, (int)text_buffer, 0xff);
                     _f.text_31 = (int)text_buffer;
                     strcpy((int)&_f.text_42, _f.text_31);
                     _f.local_fc = 1;
                 }
                 else {
-                    if (*(short *)(_f.part + 0x18) > _f.local_e8) {
+                    if (*(short *)(_f.part + 0x18) > _f.wing_angle) {
                         LoadStringA(app_instance, 0x23bb, (int)text_buffer, 0xff);
                         _f.text_30 = (int)text_buffer;
                         strcpy((int)&_f.text_42, _f.text_30);
@@ -232,24 +232,24 @@ void draw_drivers_report_page(void)
                 }
             }
             else {
-                if (*(short *)(_f.part + 0x18) == _f.local_e8) {
+                if (*(short *)(_f.part + 0x18) == _f.wing_angle) {
                 }
                 else {
-                    if (*(short *)(_f.part + 0x18) >= _f.local_e8 - 5 && *(short *)(_f.part + 0x18) <= _f.local_e8 + 5 && _f.local_fc != 1) {
+                    if (*(short *)(_f.part + 0x18) >= _f.wing_angle - 5 && *(short *)(_f.part + 0x18) <= _f.wing_angle + 5 && _f.local_fc != 1) {
                         LoadStringA(app_instance, 0x3b94, (int)text_buffer, 0xff);
                         _f.text_29 = (int)text_buffer;
                         strcpy((int)&_f.text_42, _f.text_29);
                         _f.local_fc = 2;
                     }
                     else {
-                        if (*(short *)(_f.part + 0x18) < _f.local_e8 - 5) {
+                        if (*(short *)(_f.part + 0x18) < _f.wing_angle - 5) {
                             LoadStringA(app_instance, 0x2426, (int)text_buffer, 0xff);
                             _f.text_28 = (int)text_buffer;
                             strcpy((int)&_f.text_42, _f.text_28);
                             _f.local_fc = 1;
                         }
                         else {
-                            if (*(short *)(_f.part + 0x18) > _f.local_e8 + 5) {
+                            if (*(short *)(_f.part + 0x18) > _f.wing_angle + 5) {
                                 LoadStringA(app_instance, 0x23bb, (int)text_buffer, 0xff);
                                 _f.text_27 = (int)text_buffer;
                                 strcpy((int)&_f.text_42, _f.text_27);
@@ -418,22 +418,22 @@ void draw_drivers_report_page(void)
                     LoadStringA(app_instance, 0x3ac1, (int)text_buffer, 0xff);
                     _f.format_3 = (int)text_buffer;
                     sprintf((int)&_f.text_42, _f.format_3);
-                    _f.local_e8 = 0;
+                    _f.wing_angle = 0;
                     for (_f.driver = 0; _f.driver < 4; _f.driver++) {
-                        _f.local_d4 = ideal_suspension(current_track.suspension, _f.quickness, _f.driver);
-                        if (*(unsigned char *)(_f.driver + _f.part + 0x89) > _f.local_d4) {
+                        _f.suspension = ideal_suspension(current_track.suspension, _f.quickness, _f.driver);
+                        if (*(unsigned char *)(_f.driver + _f.part + 0x89) > _f.suspension) {
                             LoadStringA(app_instance, _f.driver + 0x3ac4, (int)text_buffer, 0xff);
                             _f.text_5 = (int)text_buffer;
                             strcpy((int)(&((char *)&_f)[_f.count * 0x28 + 0xac]), _f.text_5);
-                            *(int *)(_f.local_1b4 + _f.count * 4) = _f.driver;
+                            _f.local_1b4[_f.count] = _f.driver;
                             _f.count++;
                         }
                         else {
-                            if (*(unsigned char *)(_f.driver + _f.part + 0x89) < _f.local_d4) {
+                            if (*(unsigned char *)(_f.driver + _f.part + 0x89) < _f.suspension) {
                                 LoadStringA(app_instance, _f.driver + 0x3ac4, (int)text_buffer, 0xff);
                                 _f.text_4 = (int)text_buffer;
                                 strcpy((int)(&((char *)&_f)[_f.count_2 * 0x28 + 0x174]), _f.text_4);
-                                *(int *)(_f.local_1cc + _f.count_2 * 4) = _f.driver;
+                                _f.local_1cc[_f.count_2] = _f.driver;
                                 _f.count_2++;
                             }
                         }

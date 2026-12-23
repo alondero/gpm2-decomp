@@ -36,14 +36,14 @@ void research_project_page_action(void)
     int title;
     int text;
     int the_title;
-    int local_24_b;
-    int local_20_b;
-    int local_1c_a;
+    int this_page_choice_2;
+    int page_choice_2_9;
+    int the_line;
     int local_18_b;
-    int local_14_b;
+    int percent_left_n;
     int line_9;
-    int local_c_g;
-    int local_8;
+    int unread_h;
+    int unread_8;
     int role_j;
 
     switch (active_control) {
@@ -54,17 +54,17 @@ void research_project_page_action(void)
         show_research_projects_page();
         return;
     case 2:
-        local_20_b = page_choice_2;
+        page_choice_2_9 = page_choice_2;
         page_choice_2--;
-        if (local_20_b == 0) {
+        if (page_choice_2_9 == 0) {
             page_choice_2 = 8;
         }
         show_page(0);
         return;
     case 3:
-        local_24_b = page_choice_2;
+        this_page_choice_2 = page_choice_2;
         page_choice_2++;
-        if (local_24_b == 8) {
+        if (this_page_choice_2 == 8) {
             page_choice_2 = 0;
         }
         show_page(0);
@@ -124,17 +124,17 @@ void research_project_page_action(void)
             return;
         }
         role_j = (active_control - 6) / 3;
-        local_1c_a = mouse_x - (page_controls[active_control].left + 4);
-        local_14_b = unshared_line_percent(player_team, role_j);
+        the_line = mouse_x - (page_controls[active_control].left + 4);
+        percent_left_n = unshared_line_percent(player_team, role_j);
         line_9 = teams[player_team].line_share[role_j].line[page_choice_2];
         local_18_b = (active_control - 6) / 3;
-        local_c_g = 0x82;
-        local_8 = local_18_b * 0x14 + 0x82;
-        local_1c_a = local_1c_a > 0 ? local_1c_a : 0;
-        if (local_1c_a - line_9 > local_14_b) {
-            local_1c_a = line_9 + local_14_b;
+        unread_h = 0x82;
+        unread_8 = local_18_b * 0x14 + 0x82;
+        the_line = the_line > 0 ? the_line : 0;
+        if (the_line - line_9 > percent_left_n) {
+            the_line = line_9 + percent_left_n;
         }
-        teams[player_team].line_share[role_j].line[page_choice_2] = local_1c_a;
+        teams[player_team].line_share[role_j].line[page_choice_2] = the_line;
         draw_research_bar(page_choice_2, role_j, 2);
         draw_unallocated_research(role_j, 1);
         unsaved_changes = 1;

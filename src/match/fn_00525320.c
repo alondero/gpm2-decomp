@@ -41,7 +41,7 @@ void track_edit_page_key(void)
     char name_9[100];
     int local_c_g;
     int local_8;
-    int local_4_l;
+    int counter_9;
 
     if (active_control == -1) {
         next_page_text_field(1, 2);
@@ -61,9 +61,9 @@ void track_edit_page_key(void)
             entered_9 = course.points[editor_right_position].speed;
             local_74_a = entered_9 - course.points[editor_left_position].speed;
             local_c_g = editor_right_position + 1;
-            local_4_l = local_c_g;
+            counter_9 = local_c_g;
             if (local_74_a >= 0 || entered_9 >= 0x35b60) {
-                while (course.points[local_c_g].speed >= entered_9 && local_4_l != local_c_g) {
+                while (course.points[local_c_g].speed >= entered_9 && counter_9 != local_c_g) {
                     local_c_g++;
                     if (course.point_count <= local_c_g) {
                         local_c_g = 0;
@@ -71,7 +71,7 @@ void track_edit_page_key(void)
                 }
             }
             else {
-                while (course.points[local_c_g].speed <= entered_9 && local_4_l != local_c_g) {
+                while (course.points[local_c_g].speed <= entered_9 && counter_9 != local_c_g) {
                     local_c_g++;
                     if (course.point_count <= local_c_g) {
                         local_c_g = 0;

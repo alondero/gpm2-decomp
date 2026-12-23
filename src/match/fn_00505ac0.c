@@ -35,24 +35,24 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
 {
     int format_b;
     int format_2;
-    int local_6;
+    int text_size;
     char unused_7[4];
     int local_5;
     int local_4;
-    int local_1a0;
+    int text_size_k;
     char unused_6[4];
     int the_metrics;
     char unused_5[52];
-    int local_3;
+    int text_size_9;
     int local_2;
     char rect_2[16];
     int lparam_l;
     int dc_2;
-    char local_140;
+    char unread_2;
     char the_paint[64];
     char this_text[252];
 
-    local_140 = 0x41;
+    unread_2 = 0x41;
     switch ((unsigned int)message) {
     case 0x112:
         switch (wparam) {
@@ -77,8 +77,8 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
         LoadStringA(app_instance, 0x3e80, (int)text_buffer, 0xff);
         format_2 = (int)text_buffer;
         sprintf((int)this_text, format_2);
-        GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)&local_1a0);
-        local_3 = local_1a0;
+        GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)&text_size_k);
+        text_size_9 = text_size_k;
         new_chat_send_button = CreateWindowExA(0, "button", (int)this_text, 0x50000001, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
         chat_send_button = new_chat_send_button;
         ReleaseDC(handle, dc_2);
@@ -95,9 +95,9 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
             LoadStringA(app_instance, 0x3e80, (int)text_buffer, 0xff);
             format_b = (int)text_buffer;
             sprintf((int)this_text, format_b);
-            GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)&local_6);
-            local_3 = local_6 + 0x14;
-            SetWindowPos(new_chat_send_button, 0, local_4 - (local_3 + 0xf), local_5 - (the_metrics + 0xa), local_3 + 0xa, the_metrics + 5, 4);
+            GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)&text_size);
+            text_size_9 = text_size + 0x14;
+            SetWindowPos(new_chat_send_button, 0, local_4 - (text_size_9 + 0xf), local_5 - (the_metrics + 0xa), text_size_9 + 0xa, the_metrics + 5, 4);
             ReleaseDC(handle, dc_2);
             return 0;
         }

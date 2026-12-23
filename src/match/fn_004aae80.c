@@ -19,7 +19,7 @@ void remove_failed_qualifiers(void)
         short s24;
         short s22;
     } this_record;
-    int local_1;
+    int qualifying_count_a;
     int this_count;
     int the_arr[39];
     short the_s20;
@@ -31,7 +31,7 @@ void remove_failed_qualifiers(void)
     char unused_4[10];
 
     *(_copy_26 *)(the_a2c) = *(_copy_26 *)((unsigned int *)slowest_allowed_time(ec_7));
-    local_1 = (int)qualifying_count;
+    qualifying_count_a = (int)qualifying_count;
     this_count = 0;
     for (d0_9 = 0; 0 + (int)qualifying_count > d0_9; d0_9++) {
         if (time_is_longer(0, (int)qualifying_times[d0_9].minutes,
@@ -43,15 +43,15 @@ void remove_failed_qualifiers(void)
     }
     if (3 < this_count) {
         for (d0_9 = 0; d0_9 < this_count; d0_9++) {
-            the_arr[d0_9 + 3] = local_1 - (this_count - d0_9);
+            the_arr[d0_9 + 3] = qualifying_count_a - (this_count - d0_9);
         }
-        the_arr[0] = local_1 - 3;
-        the_arr[1] = local_1 - 2;
-        the_arr[2] = local_1 - 1;
+        the_arr[0] = qualifying_count_a - 3;
+        the_arr[1] = qualifying_count_a - 2;
+        the_arr[2] = qualifying_count_a - 1;
     }
     else {
         for (d0_9 = 0; d0_9 < this_count; d0_9++) {
-            the_arr[d0_9] = local_1 - (this_count - d0_9);
+            the_arr[d0_9] = qualifying_count_a - (this_count - d0_9);
         }
     }
     for (n = 0; n < this_count; n++) {

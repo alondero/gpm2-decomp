@@ -10,12 +10,12 @@ int draw_control(int control, unsigned int flags);
 int draw_training_area(int redraw);
 int sprintf();
 
-void training_area_chosen(char param_1)
+void training_area_chosen(char training_area)
 {
-    if (param_1 != -1) {
-        teams[player_team].training_area = param_1;
+    if (training_area != -1) {
+        teams[player_team].training_area = training_area;
         draw_training_area(1);
-        if (param_1 == 4) {
+        if (training_area == 4) {
             sprintf((char *)&page_text + 0x1c2, "%d", (unsigned int)session_track.laps);
             draw_control(9, 0);
         }

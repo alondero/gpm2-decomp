@@ -19,23 +19,23 @@ extern int enable_control();
 
 void swap_drivers_panel_action(void)
 {
-    int local_15;
+    int scratch_buffer_2;
     int other_driver_number_2;
     int driver_number_index;
     unsigned char the_driver;
     int other_team;
 
     other_team = mouse_y - 0x7f >> 4;
-    local_15 = scratch_buffer;
+    scratch_buffer_2 = scratch_buffer;
     the_driver = 0;
     other_team = other_team > 0 ? other_team : 0;
     switch (panel_control) {
     case 1:
         for (; the_driver < 0x4e; the_driver++) {
-            drivers[the_driver].team = *(char *)(local_15);
-            local_15++;
-            drivers[the_driver].seat = *(char *)(local_15);
-            local_15++;
+            drivers[the_driver].team = *(char *)(scratch_buffer_2);
+            scratch_buffer_2++;
+            drivers[the_driver].seat = *(char *)(scratch_buffer_2);
+            scratch_buffer_2++;
         }
     case 0:
         page_choice_1 = 0;

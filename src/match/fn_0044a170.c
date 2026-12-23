@@ -39,12 +39,12 @@ void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int chose
 {
     char *the_text;
     int i;
-    int dd;
+    int unread_a;
     int tt;
     int left_2;
     int ww;
     int jj;
-    int mm;
+    int unread_8;
     int right_9;
 
     i = 0;
@@ -83,12 +83,12 @@ void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int chose
     if (tt < 0x15) {
         tt = 0x15;
     }
-    mm = toolbar_menu_width;
+    unread_8 = toolbar_menu_width;
     drop_down_is_from_icon = 0;
     toolbar_menu_was_pressed = 0;
     drop_down_menu = menu;
     menu_row = 0xff;
-    dd = *(int *)(&toolbar_menu_strings + (unsigned int)menu * 4);
+    unread_a = *(int *)(&toolbar_menu_strings + (unsigned int)menu * 4);
     toolbar_menu_was_entered = 0;
     menu_chosen_call = chosen_call;
     open_panel("", 0, 0, 1, (void *)draw_toolbar_menu_panel, (void *)toolbar_menu_panel_action);

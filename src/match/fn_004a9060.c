@@ -28,11 +28,11 @@ void mark_qualifiers(void)
         short other_fraction;
         unsigned char _pad1[14];
     } record_8;
-    unsigned int local_8;
+    unsigned int unread_8;
     int car_2;
 
     grid_slot_4 = 0;
-    local_8 = 0;
+    unread_8 = 0;
     if (qualifying_count != 0) {
         *(_copy_26 *)(local_1) = *(_copy_26 *)((unsigned int *)slowest_allowed_time(this_result));
     }

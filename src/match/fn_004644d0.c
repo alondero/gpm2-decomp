@@ -40,7 +40,7 @@ int strcpy();
 
 void ask_for_technology(void)
 {
-    int local_8;
+    int the_component;
     int the_text;
     int local_1;
     char text_2[200];
@@ -55,8 +55,8 @@ void ask_for_technology(void)
     enable_control(0, 0);
     enable_control(1, 0);
     panel_handler = buy_technology_panel_action;
-    local_8 = part_worth_swapping(page_choice_1, (int)player_team, page_choice_3);
-    if (local_8 == -1) {
+    the_component = part_worth_swapping(page_choice_1, (int)player_team, page_choice_3);
+    if (the_component == -1) {
         if (page_draw == draw_driver_aids_page) {
             local_1 = technology_cost(page_choice_1, page_choice_3 - 0x13);
         }
@@ -78,11 +78,11 @@ void ask_for_technology(void)
         format_b = (int)&text_buffer;
         sprintf(text_2, format_b,
             &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
-            (&component_names)[local_8]);
+            (&component_names)[the_component]);
         text_colour = 0xb;
         draw_text(text_2, 0xaf, 0x140, 0);
         panel_handler = swap_technology_panel_action;
-        asking_price = local_8;
+        asking_price = the_component;
     }
     refresh_panel();
 }

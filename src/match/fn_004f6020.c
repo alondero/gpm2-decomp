@@ -12,20 +12,20 @@ int pop_window(void);
 
 void paint_window_with_handle(int handle)
 {
-    int iVar1;
+    int flag;
     RECT rect;
     int window_2;
 
     window_2 = window_with_handle(handle);
-    iVar1 = 1;
+    flag = 1;
     if (window_2 != -1) {
         GetClientRect(window_handle, &rect);
         if (push_window(0) == -1) {
-            iVar1 = 0;
+            flag = 0;
         }
         paint_window(window_2, rect.left, rect.top, rect.right - rect.left,
             rect.bottom - rect.top, 2);
-        if (iVar1 != 0) {
+        if (flag != 0) {
             pop_window();
         }
     }

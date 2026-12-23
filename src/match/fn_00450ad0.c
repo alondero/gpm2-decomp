@@ -29,23 +29,23 @@ __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
 void icon_bar_action(void)
 {
-    int local_1;
+    int this_flag;
     int local_2;
 
     if (page_controls[*(int *)active_control].value > 0xc8) {
         if (ui_mode == 0xa ? panel_event == 4 : page_event == 4) {
             if (icon_at_mouse == icon_label && icon_at_mouse != -1) {
-                local_1 = 1;
+                this_flag = 1;
             }
             else {
-                local_1 = 0;
+                this_flag = 0;
             }
             hide_control_label();
             if (icon_at_mouse != -1) {
                 draw_picture(page_controls[*(int *)last_icon].pressed_picture, page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14, icon_bar_pictures);
                 show_area(page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14);
             }
-            if (local_1 != 0) {
+            if (this_flag != 0) {
                 *(int *)last_icon = icon_at_mouse + 1;
                 if (*(int *)last_icon >= 0 && *(int *)last_icon <= 0x30) {
                     if (*(int *)last_icon == 0x2a) {

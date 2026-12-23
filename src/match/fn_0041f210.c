@@ -28,12 +28,12 @@ void draw_recruitment_panel(void)
     int bound_7;
     int dead_39;
     char text_9[200];
-    unsigned int local_8;
+    unsigned int unread_8;
     char *this_slot3;
 
     the_base_index = 0;
     dead_39 = 0x39;
-    local_8 = 0x99;
+    unread_8 = 0x99;
     this_dead_e6 = 0xe6;
     frame_controls(3, 0x12, 1);
     switch(staff_kind) {

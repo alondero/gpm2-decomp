@@ -10,11 +10,11 @@ extern int sponsor_offer();
 int sponsor_is_available(int team, int sponsor)
 {
     int this_count;
-    int local_8;
+    int unread_8;
     int other_team;
     int local_1;
 
-    local_8 = 0;
+    unread_8 = 0;
     other_team = 0;
     if (sponsors[sponsor].team < 0xe && teams[sponsors[sponsor].team].control == 1 && sponsors[sponsor].team != team) {
         return 0;

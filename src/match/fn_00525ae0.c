@@ -33,7 +33,7 @@ void show_tv_coverage_page(void)
 {
     int other_team;
     int race_driver_9;
-    int local_1;
+    int flag_j;
     int count_2;
     int local_6;
     int i;
@@ -82,18 +82,18 @@ void show_tv_coverage_page(void)
         if (teams[other_team >> 1].control != 2) {
             race_driver_9 = teams[other_team >> 1].race_driver[other_team & 1];
             if (race_driver_9 >= 0) {
-                local_1 = 0;
+                flag_j = 0;
                 for (h = 0; h < 4; h++) {
                     i = (count_3 < count_2 ? 0x14 : 0x14a) + h * 0x14 + 0x82;
                     if (h == 3) {
                         i += 0xa;
-                        the_picture = 0x63 - (local_1 == 0 ? 2 : 0);
+                        the_picture = 0x63 - (flag_j == 0 ? 2 : 0);
                     }
                     else {
                         the_picture = 0xb;
                         if ((1 << h & *(unsigned char *)(coverage_flags + race_driver_9)) != 0) {
                             the_picture += 2;
-                            local_1 = 1;
+                            flag_j = 1;
                         }
                     }
                     if (count_3 >= count_2) {

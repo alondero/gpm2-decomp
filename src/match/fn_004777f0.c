@@ -31,13 +31,13 @@ int spying_succeeds(int team, int other_team)
     int m;
     int n;
     int p;
-    char local_7[4];
+    char table_n[4];
 
     for (n = 0; n < 5; n++) {
         *(char *)(local_6 + n * 6) = (char)n;
-        *(int *)(local_7 + n * 6) = 0xa - security_firms[n].quality;
+        *(int *)(table_n + n * 6) = 0xa - security_firms[n].quality;
     }
-    qsort((int)local_7, 5, 6, (int)compare_unsigned);
+    qsort((int)table_n, 5, 6, (int)compare_unsigned);
     for (p = 0; p < 5 && *(unsigned char *)(local_6 + p * 6) != teams[team].security_adviser; p++) {
     }
     for (m = 0; m < 5 && *(unsigned char *)(local_6 + m * 6) != teams[other_team].security_adviser; m++) {

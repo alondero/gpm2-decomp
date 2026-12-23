@@ -14,9 +14,9 @@ int __stdcall add_link_service(int param_1, int text, int param_3, int param_4, 
 {
     int buffer_9;
     int x;
-    int local_c;
+    int unread;
 
-    local_c = param_5;
+    unread = param_5;
     if (link_service_count >= 0xa) {
         return 0;
     }

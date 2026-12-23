@@ -30,16 +30,16 @@ void place_text_cursor(void)
 {
     int local_1;
     int the_length;
-    int local_2;
+    int text_field_text_x_k;
 
     if (text_field_left <= mouse_x && text_field_right >= mouse_x && text_field_top <= mouse_y && text_field_bottom >= mouse_y) {
         the_length = strlen((int)text_field_text);
-        local_2 = text_field_text_x;
+        text_field_text_x_k = text_field_text_x;
         local_1 = 0;
         text_field_cursor = 0;
-        while (the_length-- >= 0 && local_2 <= mouse_x) {
+        while (the_length-- >= 0 && text_field_text_x_k <= mouse_x) {
             text_field_cursor = local_1;
-            local_2 += label_letter_width(*(char *)(text_field_text + local_1++));
+            text_field_text_x_k += label_letter_width(*(char *)(text_field_text + local_1++));
         }
         draw_text_field((int)text_field_text, text_field_flags | 7);
         text_field_is_fresh = 0;

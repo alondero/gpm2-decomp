@@ -23,25 +23,25 @@ void show_engine_suppliers_panel(void)
     int title;
 
     int value_2;
-    unsigned int pp [16];
+    unsigned int key [16];
 
     value_2 = 0;
-    pp[0] = 0x31;
-    pp[1] = 0x32;
-    pp[2] = 0x33;
-    pp[3] = 0x34;
-    pp[4] = 0x35;
-    pp[5] = 0x36;
-    pp[6] = 0x37;
-    pp[7] = 0x38;
-    pp[8] = 0x71;
-    pp[9] = 0x77;
-    pp[10] = 0x65;
-    pp[0xb] = 0x72;
-    pp[0xc] = 0x74;
-    pp[0xd] = 0x79;
-    pp[0xe] = 0x75;
-    pp[0xf] = 0x69;
+    key[0] = 0x31;
+    key[1] = 0x32;
+    key[2] = 0x33;
+    key[3] = 0x34;
+    key[4] = 0x35;
+    key[5] = 0x36;
+    key[6] = 0x37;
+    key[7] = 0x38;
+    key[8] = 0x71;
+    key[9] = 0x77;
+    key[10] = 0x65;
+    key[0xb] = 0x72;
+    key[0xc] = 0x74;
+    key[0xd] = 0x79;
+    key[0xe] = 0x75;
+    key[0xf] = 0x69;
     kept_choice = page_subject;
     LoadStringA(app_instance, 0x17a2, &text_buffer, 0xff);
     title = (int)&text_buffer;
@@ -53,7 +53,7 @@ void show_engine_suppliers_panel(void)
     panel_controls[0].bottom = panel_controls[0].bottom + 2;
     for (value_2 = 0; value_2 < 0x10; value_2 = value_2 + 1) {
         add_panel_hotspot(value_2, 0x12, value_2 * 0x12 + 0x32, panel_width - 0x24, 0x10);
-        panel_controls[panel_control_count - 1].key = pp[value_2];
+        panel_controls[panel_control_count - 1].key = key[value_2];
     }
     show_panel(0);
 }

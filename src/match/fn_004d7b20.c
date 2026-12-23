@@ -29,7 +29,7 @@ extern int abs();
 void mail_message_page_action(void)
 {
     int the_control_value;
-    int local_8;
+    int other_message;
     int this_team;
 
     this_team = player_team;
@@ -55,8 +55,8 @@ void mail_message_page_action(void)
             mail[player_team][page_choice_3].kind = -(mail[player_team][page_choice_3].kind);
             unsaved_changes = 1;
         case 3:
-            local_8 = next_mail_of_kind(player_team, page_choice_1, page_choice_3, 1);
-            if (local_8 == -1) {
+            other_message = next_mail_of_kind(player_team, page_choice_1, page_choice_3, 1);
+            if (other_message == -1) {
                 if (active_control == 1) {
                     remove_deleted_mail(player_team);
                     show_mail_list_page();
@@ -64,27 +64,27 @@ void mail_message_page_action(void)
             }
             else {
                 page_choice_2 += 0x100;
-                page_choice_3 = local_8;
+                page_choice_3 = other_message;
                 draw_mail_message(player_team, page_choice_3);
                 show_area(0x64, 0x32, 0x1c2, 0x12c);
-                local_8 = next_mail_of_kind(player_team, page_choice_1, page_choice_3, 1);
-                if (local_8 == -1) {
+                other_message = next_mail_of_kind(player_team, page_choice_1, page_choice_3, 1);
+                if (other_message == -1) {
                     dim_control(3, 1);
                 }
                 undim_control(4, 1);
             }
             return;
         case 4:
-            local_8 = next_mail_of_kind(player_team, page_choice_1, page_choice_3, -1);
-            if (local_8 == -1) {
+            other_message = next_mail_of_kind(player_team, page_choice_1, page_choice_3, -1);
+            if (other_message == -1) {
             }
             else {
                 page_choice_2 -= 0x100;
-                page_choice_3 = local_8;
+                page_choice_3 = other_message;
                 draw_mail_message(player_team, page_choice_3);
                 show_area(0x64, 0x32, 0x1c2, 0x12c);
-                local_8 = next_mail_of_kind(player_team, page_choice_1, page_choice_3, -1);
-                if (local_8 == -1) {
+                other_message = next_mail_of_kind(player_team, page_choice_1, page_choice_3, -1);
+                if (other_message == -1) {
                     dim_control(4, 1);
                 }
                 undim_control(3, 1);

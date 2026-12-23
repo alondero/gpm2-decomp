@@ -12,15 +12,15 @@ extern int set_up_control();
 
 void add_control(int value, int label, int x, int y, int tiles, int key, int key_position, int picture, int flags)
 {
-    int local_1;
-    int local_c;
+    int this_flag;
+    int unread;
     int local_6;
     int this_label;
     int local_10;
 
-    local_1 = 0;
+    this_flag = 0;
     local_10 = 0x1a;
-    local_c = 0;
+    unread = 0;
     this_label = label;
     page_controls[control_count].tiles = tiles - 2;
     page_controls[control_count].value = value;
@@ -28,7 +28,7 @@ void add_control(int value, int label, int x, int y, int tiles, int key, int key
     local_6 = tiles - 2 << 5;
     tiles <<= 5;
     if (flags == 0x81) {
-        local_1 = 1;
+        this_flag = 1;
         flags = 0;
     }
     if ((flags & 0x80) != 0) {
@@ -149,7 +149,7 @@ void add_control(int value, int label, int x, int y, int tiles, int key, int key
         break;
     }
     set_up_control(control_count, label, key, key_position, picture, flags, 0);
-    if (local_1 != 0) {
+    if (this_flag != 0) {
         page_controls[control_count].value = 0x81;
     }
     control_count++;

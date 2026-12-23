@@ -31,7 +31,7 @@ int connect_to_player(int as_guest)
     struct {
         char player;
         char pad_3[1];
-        short local_22;
+        short flag;
     } record_2;
     struct {
         char text_2;
@@ -45,7 +45,7 @@ int connect_to_player(int as_guest)
 
     link_choice_j = *(struct link_choice *)link_choice;
     record_2.player = 1;
-    record_2.local_22 = 0;
+    record_2.flag = 0;
     the_packet.text_2 = *"";
     memset(the_packet.buffer, 0, 0x13);
     the_record.local_c = 0x4b00;
@@ -58,7 +58,7 @@ int connect_to_player(int as_guest)
     strcpy((int)&the_packet.text_2, (int)team_names);
     if (as_guest == 0) {
         record_2.player = 0;
-        record_2.local_22 = 1;
+        record_2.flag = 1;
         strcpy((int)&the_packet.text_2, (int)(team_names + 0x14));
     }
     else {

@@ -72,22 +72,22 @@ void draw_driver_offer_page(void)
     char *slot0_2;
     int k;
     int dead_c994_6;
-    unsigned int local_3;
-    int local_2;
-    int local_1;
-    int local_25;
+    unsigned int the_unread;
+    int x_9;
+    int x_8;
+    int x;
     int the_x;
     int x24_3;
-    int local_19;
-    int local_18;
+    int x_7;
+    int x_6;
     char text_o[80];
-    int local_24;
+    int x_4;
     char this_text[20];
     int x_3;
     unsigned int x_2;
 
     dead_c994_6 = page_choice_1;
-    local_3 = find_driver((int)(short)player_team, page_choice_3) - 1;
+    the_unread = find_driver((int)(short)player_team, page_choice_3) - 1;
     the_x = 0x153;
     x24_3 = 0x24;
     x_2 = 0x1d0;
@@ -139,37 +139,37 @@ void draw_driver_offer_page(void)
     x_3 = draw_panel_text(slot9_2, the_x, 0x73, 0, 0xc1);
     LoadStringA(app_instance, 0x268d, &text_buffer, 0xff);
     slot10_2 = &text_buffer;
-    local_24 = draw_panel_text(slot10_2, the_x, 0x82, 0, 0xc1);
+    x_4 = draw_panel_text(slot10_2, the_x, 0x82, 0, 0xc1);
     LoadStringA(app_instance, 0x26a4, &text_buffer, 0xff);
     slot11_2 = &text_buffer;
-    local_2 = draw_panel_text(slot11_2, the_x + 0x48, 0x82, 0, 0xc1);
+    x_9 = draw_panel_text(slot11_2, the_x + 0x48, 0x82, 0, 0xc1);
     LoadStringA(app_instance, 0x268f, &text_buffer, 0xff);
     slot12_2 = &text_buffer;
-    local_18 = draw_panel_text(slot12_2, the_x, 0xa1, 0, 0xc1);
+    x_6 = draw_panel_text(slot12_2, the_x, 0xa1, 0, 0xc1);
     LoadStringA(app_instance, 0x26a5, &text_buffer, 0xff);
     slot13_2 = &text_buffer;
-    local_25 = draw_panel_text(slot13_2, the_x + 0x7e, 0xa1, 0, 0xc1);
+    x = draw_panel_text(slot13_2, the_x + 0x7e, 0xa1, 0, 0xc1);
     LoadStringA(app_instance, 0x2679, &text_buffer, 0xff);
     slot14_2 = &text_buffer;
-    local_19 = draw_panel_text(slot14_2, the_x, 0x91, 0, 0xc1);
+    x_7 = draw_panel_text(slot14_2, the_x, 0x91, 0, 0xc1);
     if (drivers[page_choice_1].pays_to_drive == 0) {
         LoadStringA(app_instance, 0x2691, &text_buffer, 0xff);
         slot15_2 = &text_buffer;
-        local_1 = draw_panel_text(slot15_2, the_x, 0xb4, 0, 0xc1);
+        x_8 = draw_panel_text(slot15_2, the_x, 0xb4, 0, 0xc1);
         LoadStringA(app_instance, 0x2692, &text_buffer, 0xff);
         slot16_2 = &text_buffer;
-        draw_panel_text(slot16_2, local_1 + 5, 0xb4, 0, 100);
+        draw_panel_text(slot16_2, x_8 + 5, 0xb4, 0, 100);
         LoadStringA(app_instance, 0x2693, &text_buffer, 0xff);
         slot17_2 = &text_buffer;
-        local_1 = draw_panel_text(slot17_2, local_1 + 5, 0xc4, 0, 100);
+        x_8 = draw_panel_text(slot17_2, x_8 + 5, 0xc4, 0, 100);
     }
     else {
         restore_area(0x216, 0x134, 0x4f, 0x2a);
     }
     text_colour = 0xb;
-    draw_number(drivers[page_choice_1].age, local_24 + 5, 0x82, 0);
+    draw_number(drivers[page_choice_1].age, x_4 + 5, 0x82, 0);
     draw_text(driver_name(page_choice_1), x_3 + 5, 0x73, 0);
-    draw_text((&country_names)[drivers[page_choice_1].country], local_19 + 5, 0x91, 0
+    draw_text((&country_names)[drivers[page_choice_1].country], x_7 + 5, 0x91, 0
         );
     if (drivers[page_choice_1].team == player_team) {
         LoadStringA(app_instance, 0x1920, &text_buffer, 0xff);
@@ -186,30 +186,30 @@ void draw_driver_offer_page(void)
     }
     load_helmet(page_choice_1);
     draw_picture(0, the_x + 0xc9, 0x38, 0x40, 0x40, scratch_buffer);
-    draw_driver_salary(page_choice_1, local_18 + 5, 0xa1, 1);
+    draw_driver_salary(page_choice_1, x_6 + 5, 0xa1, 1);
     sprintf(text_o, "%d/%d", (unsigned int)drivers[page_choice_1].contract_races_left,
         (unsigned int)drivers[page_choice_1].contract_races);
-    draw_text(text_o, local_25 + 5, 0xa1, 0);
+    draw_text(text_o, x + 5, 0xa1, 0);
     if (drivers[page_choice_1].pays_to_drive == 0) {
-        draw_money("", drivers[page_choice_1].race_bonus, local_1 + 5,
+        draw_money("", drivers[page_choice_1].race_bonus, x_8 + 5,
             0xb4, 0);
-        draw_money("", drivers[page_choice_1].championship_bonus, local_1 + 5,
+        draw_money("", drivers[page_choice_1].championship_bonus, x_8 + 5,
             0xc4, 0);
     }
     if (driver_has_no_team(page_choice_1) != 0) {
         if (drivers[page_choice_1].age >= 0x15) {
-            draw_text(&team_names + 0x104, local_2 + 5, 0x82, 0);
+            draw_text(&team_names + 0x104, x_9 + 5, 0x82, 0);
         }
         else {
             LoadStringA(app_instance, 0x2737, &text_buffer, 0xff);
             slot21_2 = &text_buffer;
-            draw_text(slot21_2, local_2 + 5, 0x82, 0);
+            draw_text(slot21_2, x_9 + 5, 0x82, 0);
         }
     }
     else {
         draw_text(&team_names +
             (unsigned int)teams[(unsigned int)drivers[page_choice_1].team].name * 0x14,
-            local_2 + 5, 0x82, 0);
+            x_9 + 5, 0x82, 0);
     }
     switch (page_choice_3) {
     case 0:

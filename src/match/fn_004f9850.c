@@ -23,7 +23,7 @@ void write_debug_line(int kind, int param_2, int text, int param_4, int text_2, 
     int text_8;
     int local_7;
     char the_lparam[200];
-    int local_1;
+    int found;
     int the_wparam;
     int local_dc;
 
@@ -75,10 +75,10 @@ void write_debug_line(int kind, int param_2, int text, int param_4, int text_2, 
                                 local_dc += 4;
                                 local_c = *(int *)(local_dc - 4);
                                 while (*(char *)(local_c) != 0) {
-                                    local_1 = strchr(text_8, 0);
-                                    *(char *)(local_1) = *(char *)(local_c);
-                                    local_1++;
-                                    *(char *)(local_1) = 0;
+                                    found = strchr(text_8, 0);
+                                    *(char *)(found) = *(char *)(local_c);
+                                    found++;
+                                    *(char *)(found) = 0;
                                     local_c++;
                                 }
                             }

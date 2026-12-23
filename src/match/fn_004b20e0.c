@@ -26,15 +26,15 @@ int read_car_setup(int file)
     int the_title;
     int this_title;
     struct chassis *the_part;
-    int local_9;
+    int unread_9;
     struct chassis *this_buffer;
     int the_text;
-    int local_8;
+    int unread_8;
     int d;
     int work_3;
 
-    local_9 = 0;
-    local_8 = 0;
+    unread_9 = 0;
+    unread_8 = 0;
     this_buffer = &chassis[14][0];
     _lread(file, this_buffer, 0x90);
     chassis[14][2] = chassis[page_choice_1][page_choice_2];

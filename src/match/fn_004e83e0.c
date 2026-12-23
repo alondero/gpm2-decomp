@@ -3,9 +3,9 @@
 
 void FUN_004e83e0()
 {
-    int aa;
-    int nn;
+    int the_unread;
+    int unread;
 
-    aa = 0x3b;
-    nn = 0x38;
+    the_unread = 0x3b;
+    unread = 0x38;
 }

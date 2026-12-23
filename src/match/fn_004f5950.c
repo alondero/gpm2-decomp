@@ -30,10 +30,10 @@ int __stdcall child_window_message(int handle, int message, int wparam, int lpar
 {
     int the_other_window;
     char rect_3[8];
-    int local_5;
+    int unread_5;
     char the_paint[64];
     int local_2;
-    int local_6;
+    int unread_6;
     int this_window;
     int the_lparam;
     int dc_2;
@@ -108,8 +108,8 @@ int __stdcall child_window_message(int handle, int message, int wparam, int lpar
             the_other_window = window_with_handle(handle);
             GetWindowRect(windows[the_other_window].handle, (int)this_rect);
             GetClientRect(windows[the_other_window].handle, (int)rect_3);
-            local_6 = local_3;
-            local_5 = local_2;
+            unread_6 = local_3;
+            unread_5 = local_2;
             remember_window_place(windows[the_other_window].kind, (int)this_rect);
         }
         break;

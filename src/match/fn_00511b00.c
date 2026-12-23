@@ -11,9 +11,9 @@ void show_race_message();
 
 void add_driver_message(int message)
 {
-    int pp;
+    int unread;
 
-    pp = 0;
+    unread = 0;
     if (last_driver_message[focus_car] != message || message == 7 || message == 8) {
         show_race_message(1, message + 0x3e8);
         driver_messages[focus_car * 10 + driver_message_next[focus_car]] = message;

@@ -20,7 +20,7 @@ int strlen();
 void draw_text_field(char *text, unsigned int flags)
 {
     int left_8;
-    unsigned int local_1;
+    unsigned int text_field_cursor_4;
     int the_width;
     int i;
     int offset_2;
@@ -66,9 +66,9 @@ void draw_text_field(char *text, unsigned int flags)
     }
     if ((flags & 4) != 0) {
         left_8 = text_field_text_x;
-        local_1 = text_field_cursor;
+        text_field_cursor_4 = text_field_cursor;
         the_width = 0;
-        while (0 < (int)local_1--) {
+        while (0 < (int)text_field_cursor_4--) {
             left_8 = left_8 + label_letter_width(text[the_width++]);
         }
         if (strlen(text) <= text_field_cursor) {

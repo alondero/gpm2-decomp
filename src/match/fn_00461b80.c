@@ -22,7 +22,7 @@ int draw_manufacturing_row(int row, int redraw);
 
 void draw_manufacturing_page(void)
 {
-    int local_8;
+    int this_page_choice_1;
     int local_1;
     int i;
     char *slot4_3;
@@ -30,11 +30,11 @@ void draw_manufacturing_page(void)
     char *slot2_3;
     char *slot1_3;
     char *slot0_3;
-    int iVar1;
+    int page_choice_2_4;
     int the_count;
 
-    local_8 = page_choice_1;
-    iVar1 = page_choice_2;
+    this_page_choice_1 = page_choice_1;
+    page_choice_2_4 = page_choice_2;
     the_count = 0;
     if (page_choice_1 == 0) {
         draw_page_background(0x45);
@@ -49,12 +49,12 @@ void draw_manufacturing_page(void)
     LoadStringA(app_instance, 0x1d66, &text_buffer, 0xff);
     slot1_3 = &text_buffer;
     draw_text(slot1_3, i + 8, 0x41, 6);
-    for (local_1 = 0; local_1 < iVar1; local_1 = local_1 + 1, local_8 = local_8 + 1) {
-        if ((((local_8 != 8) && (local_8 != 9)) && (local_8 != 10)) && (local_8 != 0x10)) {
+    for (local_1 = 0; local_1 < page_choice_2_4; local_1 = local_1 + 1, this_page_choice_1 = this_page_choice_1 + 1) {
+        if ((((this_page_choice_1 != 8) && (this_page_choice_1 != 9)) && (this_page_choice_1 != 10)) && (this_page_choice_1 != 0x10)) {
             draw_manufacturing_row(the_count, 0);
             text_colour = 100;
-            draw_text((&component_names)[local_8], 0x32, the_count * 0x14 + 0x91, 0);
-            draw_picture(min(teams[player_team].part_stage[local_8], 9), 0x1e, the_count * 0x14 + 0x8f, 0x10, 0x10, graphics_buffer);
+            draw_text((&component_names)[this_page_choice_1], 0x32, the_count * 0x14 + 0x91, 0);
+            draw_picture(min(teams[player_team].part_stage[this_page_choice_1], 9), 0x1e, the_count * 0x14 + 0x8f, 0x10, 0x10, graphics_buffer);
             the_count = the_count + 1;
         }
     }

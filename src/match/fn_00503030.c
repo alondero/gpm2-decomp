@@ -7,12 +7,12 @@ void close_timed_notice();
 
 void keep_question_data(int *param_1, int *param_2, int *param_3)
 {
-    int pp;
-    int mm;
-    int jj;
-    pp = *(int *)((char *)param_1 + 2);
-    mm = *(int *)((char *)param_1 + 6);
-    jj = *param_2;
+    int the_unread;
+    int unread;
+    int this_unread;
+    the_unread = *(int *)((char *)param_1 + 2);
+    unread = *(int *)((char *)param_1 + 6);
+    this_unread = *param_2;
     switch (*(int *)((char *)param_2 + 0x10)) {
     case 0:
         break;

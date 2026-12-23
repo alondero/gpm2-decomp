@@ -11,8 +11,8 @@ int find_engineer(int team);
 int find_mechanic(int team);
 int find_commercial_manager(int team);
 
-void hire_department_head(int role, int person, int team, unsigned int param_4, unsigned int param_5,
-    unsigned int param_6, unsigned int param_7)
+void hire_department_head(int role, int person, int team, unsigned int salary, unsigned int contract_length,
+    unsigned int race_bonus, unsigned int championship_bonus)
 {
     struct {
         int assistant;
@@ -31,11 +31,11 @@ void hire_department_head(int role, int person, int team, unsigned int param_4, 
         designers[frame.iVar3].contract_length = 1;
         designers[frame.iVar3].team = designers[person].team;
         designers[person].team = (unsigned char)team;
-        designers[person].salary = param_4;
-        designers[person].contract_length = param_5;
-        designers[person].contract_left = (unsigned char)param_5;
-        designers[person].race_bonus = param_6;
-        designers[person].championship_bonus = param_7;
+        designers[person].salary = salary;
+        designers[person].contract_length = contract_length;
+        designers[person].contract_left = (unsigned char)contract_length;
+        designers[person].race_bonus = race_bonus;
+        designers[person].championship_bonus = championship_bonus;
         for (frame.assistant = 0; frame.assistant < 5; frame.assistant = frame.assistant + 1) {
             frame.assistants = designers[(&frame.iVar3)[0]].assistants[frame.assistant];
             frame.assistant_salary = designers[frame.iVar3].assistant_salary[frame.assistant];
@@ -57,10 +57,10 @@ void hire_department_head(int role, int person, int team, unsigned int param_4, 
         engineers[frame.iVar3].contract_length = 1;
         engineers[frame.iVar3].team = engineers[person].team;
         engineers[person].team = (unsigned char)team;
-        engineers[person].salary = param_4;
-        engineers[person].contract_length = param_5;
-        engineers[person].race_bonus = param_6;
-        engineers[person].championship_bonus = param_7;
+        engineers[person].salary = salary;
+        engineers[person].contract_length = contract_length;
+        engineers[person].race_bonus = race_bonus;
+        engineers[person].championship_bonus = championship_bonus;
         for (frame.assistant = 0; frame.assistant < 5; frame.assistant = frame.assistant + 1) {
             frame.assistants = engineers[(&frame.iVar3)[0]].assistants[frame.assistant];
             frame.assistant_salary = engineers[frame.iVar3].assistant_salary[frame.assistant];
@@ -82,10 +82,10 @@ void hire_department_head(int role, int person, int team, unsigned int param_4, 
         mechanics[frame.iVar3].contract_length = 1;
         mechanics[frame.iVar3].team = mechanics[person].team;
         mechanics[person].team = (unsigned char)team;
-        mechanics[person].salary = param_4;
-        mechanics[person].contract_length = param_5;
-        mechanics[person].race_bonus = param_6;
-        mechanics[person].championship_bonus = param_7;
+        mechanics[person].salary = salary;
+        mechanics[person].contract_length = contract_length;
+        mechanics[person].race_bonus = race_bonus;
+        mechanics[person].championship_bonus = championship_bonus;
         for (frame.assistant = 0; frame.assistant < 5; frame.assistant = frame.assistant + 1) {
             frame.assistants = mechanics[(&frame.iVar3)[0]].assistants[frame.assistant];
             frame.assistant_salary = mechanics[frame.iVar3].assistant_salary[frame.assistant];
@@ -107,9 +107,9 @@ void hire_department_head(int role, int person, int team, unsigned int param_4, 
         commercial_managers[frame.iVar3].contract_length = 1;
         commercial_managers[frame.iVar3].team = commercial_managers[person].team;
         commercial_managers[person].team = (unsigned char)team;
-        commercial_managers[person].salary = param_4;
-        commercial_managers[person].contract_length = param_5;
-        commercial_managers[person].commission = (unsigned char)param_6;
+        commercial_managers[person].salary = salary;
+        commercial_managers[person].contract_length = contract_length;
+        commercial_managers[person].commission = (unsigned char)race_bonus;
         for (frame.assistant = 0; frame.assistant < 5; frame.assistant = frame.assistant + 1) {
             frame.assistants = commercial_managers[frame.iVar3].assistants[frame.assistant];
             frame.assistant_salary = commercial_managers[frame.iVar3].assistant_salary[frame.assistant];

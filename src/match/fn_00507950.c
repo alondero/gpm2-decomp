@@ -7,9 +7,9 @@ int _stricmp();
 
 void __fastcall file_transfer_message(char *param_1)
 {
-    int pp;
+    int unread;
 
-    pp = 0;
+    unread = 0;
     if (_stricmp(param_1, "GetPad: timeout on ZPAD") == 0) {
         file_send_failures++;
         if (file_send_failures >= 3) {

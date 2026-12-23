@@ -24,15 +24,15 @@ __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 int write_game(int file)
 {
     short the_buffer;
-    short local_4;
+    short the_flag;
     int the_count;
 
     the_count = 0;
     if (_lwrite(file, "GPM: v2.00-XX", 0xe) == -1) {
         return 0;
     }
-    local_4 = 1;
-    _lwrite(file, (int)&local_4, 2);
+    the_flag = 1;
+    _lwrite(file, (int)&the_flag, 2);
     the_buffer = 3;
     _lwrite(file, (int)&the_buffer, 2);
     the_count = 0x12;
@@ -81,170 +81,170 @@ int write_game(int file)
     }
     the_count += 0x140;
     write_names(file, (int)manager_names, 0x10);
-    for (local_4 = 0; local_4 < 0xe; local_4++) {
-        if (_lwrite(file, (int)(&teams[local_4]), 1) == -1) {
+    for (the_flag = 0; the_flag < 0xe; the_flag++) {
+        if (_lwrite(file, (int)(&teams[the_flag]), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&teams[local_4].manager), 1) == -1) {
+        if (_lwrite(file, (int)(&teams[the_flag].manager), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&teams[local_4].engine), 1) == -1) {
+        if (_lwrite(file, (int)(&teams[the_flag].engine), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&teams[local_4].logo), 1) == -1) {
+        if (_lwrite(file, (int)(&teams[the_flag].logo), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&teams[local_4].livery), 1) == -1) {
+        if (_lwrite(file, (int)(&teams[the_flag].livery), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&teams[local_4].own_number), 1) == -1) {
+        if (_lwrite(file, (int)(&teams[the_flag].own_number), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&teams[local_4].home_circuit), 1) == -1) {
+        if (_lwrite(file, (int)(&teams[the_flag].home_circuit), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&teams[local_4].home_country), 1) == -1) {
+        if (_lwrite(file, (int)(&teams[the_flag].home_country), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&teams[local_4].control), 1) == -1) {
+        if (_lwrite(file, (int)(&teams[the_flag].control), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(teams[local_4].car_number), 3) == -1) {
+        if (_lwrite(file, (int)(teams[the_flag].car_number), 3) == -1) {
             return 0;
         }
         the_count += 3;
     }
-    for (local_4 = 0; local_4 < 0x4e; local_4++) {
-        if (_lwrite(file, (int)(&drivers[local_4].character), 0xc) == -1) {
+    for (the_flag = 0; the_flag < 0x4e; the_flag++) {
+        if (_lwrite(file, (int)(&drivers[the_flag].character), 0xc) == -1) {
             return 0;
         }
         the_count += 0xc;
-        if (_lwrite(file, (int)(&drivers[local_4]), 1) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag]), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&drivers[local_4].team), 1) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].team), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&drivers[local_4].seat), 1) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].seat), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&drivers[local_4].age), 1) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].age), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&drivers[local_4].pays_to_drive), 1) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].pays_to_drive), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&drivers[local_4].asking_price), 4) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].asking_price), 4) == -1) {
             return 0;
         }
         the_count += 4;
-        if (_lwrite(file, (int)(&drivers[local_4].salary), 4) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].salary), 4) == -1) {
             return 0;
         }
         the_count += 4;
-        if (_lwrite(file, (int)(&drivers[local_4].race_bonus), 4) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].race_bonus), 4) == -1) {
             return 0;
         }
         the_count += 4;
-        if (_lwrite(file, (int)(&drivers[local_4].championship_bonus), 4) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].championship_bonus), 4) == -1) {
             return 0;
         }
         the_count += 4;
-        if (_lwrite(file, (int)(&drivers[local_4].races), 2) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].races), 2) == -1) {
             return 0;
         }
         the_count += 2;
-        if (_lwrite(file, (int)(&drivers[local_4].wins), 2) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].wins), 2) == -1) {
             return 0;
         }
         the_count += 2;
-        if (_lwrite(file, (int)(&drivers[local_4].points), 2) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].points), 2) == -1) {
             return 0;
         }
         the_count += 2;
-        if (_lwrite(file, (int)(&drivers[local_4].poles), 2) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].poles), 2) == -1) {
             return 0;
         }
         the_count += 2;
-        if (_lwrite(file, (int)(&drivers[local_4].fastest_laps), 2) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].fastest_laps), 2) == -1) {
             return 0;
         }
         the_count += 2;
-        if (_lwrite(file, (int)(&drivers[local_4].points_finishes), 2) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].points_finishes), 2) == -1) {
             return 0;
         }
         the_count += 2;
-        if (_lwrite(file, (int)(&drivers[local_4].championships), 1) == -1) {
+        if (_lwrite(file, (int)(&drivers[the_flag].championships), 1) == -1) {
             return 0;
         }
         the_count++;
     }
-    for (local_4 = 0; local_4 < 0x10; local_4++) {
-        if (_lwrite(file, (int)(&engines[local_4].quality), 1) == -1) {
+    for (the_flag = 0; the_flag < 0x10; the_flag++) {
+        if (_lwrite(file, (int)(&engines[the_flag].quality), 1) == -1) {
             return 0;
         }
         the_count++;
     }
-    for (local_4 = 0; local_4 < 0x20; local_4++) {
-        if (_lwrite(file, (int)(&designers[local_4].ability), 1) == -1) {
+    for (the_flag = 0; the_flag < 0x20; the_flag++) {
+        if (_lwrite(file, (int)(&designers[the_flag].ability), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&designers[local_4].team), 1) == -1) {
+        if (_lwrite(file, (int)(&designers[the_flag].team), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&designers[local_4]), 1) == -1) {
+        if (_lwrite(file, (int)(&designers[the_flag]), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&engineers[local_4].ability), 1) == -1) {
+        if (_lwrite(file, (int)(&engineers[the_flag].ability), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&engineers[local_4].team), 1) == -1) {
+        if (_lwrite(file, (int)(&engineers[the_flag].team), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&engineers[local_4]), 1) == -1) {
+        if (_lwrite(file, (int)(&engineers[the_flag]), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&mechanics[local_4].ability), 1) == -1) {
+        if (_lwrite(file, (int)(&mechanics[the_flag].ability), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&mechanics[local_4].team), 1) == -1) {
+        if (_lwrite(file, (int)(&mechanics[the_flag].team), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&mechanics[local_4]), 1) == -1) {
+        if (_lwrite(file, (int)(&mechanics[the_flag]), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&commercial_managers[local_4].ability), 1) == -1) {
+        if (_lwrite(file, (int)(&commercial_managers[the_flag].ability), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&commercial_managers[local_4].team), 1) == -1) {
+        if (_lwrite(file, (int)(&commercial_managers[the_flag].team), 1) == -1) {
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&commercial_managers[local_4]), 1) == -1) {
+        if (_lwrite(file, (int)(&commercial_managers[the_flag]), 1) == -1) {
             return 0;
         }
         the_count++;

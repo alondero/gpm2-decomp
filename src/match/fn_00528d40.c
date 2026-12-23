@@ -65,25 +65,25 @@ void draw_car_data_page(void)
         int text_18;
         int text_19;
         int text_20;
-        int local_14c;
+        int flag;
         int text_21;
         int text_22;
-        int local_140;
+        int flag_2;
         int format_5;
         int text_23;
         int text_24;
-        int local_130;
+        int flag_3;
         int text_25;
         int text_26;
         int text_27;
         int format_6;
-        int local_11c;
+        int flag_4;
         int text_28;
         int text_29;
-        int local_110;
+        int flag_5;
         int text_30;
         int text_31;
-        int local_104;
+        int flag_6;
         int text_32;
         int format_7;
         int tyres;
@@ -123,12 +123,12 @@ void draw_car_data_page(void)
     _f.x_3 = draw_text(_f.text_32, _f.x_2, _f.y, 0);
     text_colour = 0xb;
     if (cars[focus_car].status == session_type || cars[focus_car].status == session_type + 0x14) {
-        _f.local_104 = 1;
+        _f.flag_6 = 1;
     }
     else {
-        _f.local_104 = 0;
+        _f.flag_6 = 0;
     }
-    if (_f.local_104 != 0) {
+    if (_f.flag_6 != 0) {
         _f.x_3 = draw_number(cars[focus_car].lap, _f.x_3 + 3, _f.y, 0);
     }
     else {
@@ -142,12 +142,12 @@ void draw_car_data_page(void)
     _f.x_3 = draw_text(_f.text_30, _f.x_3 + 3, _f.y, 0);
     text_colour = 0xb;
     if (cars[focus_car].status == session_type || cars[focus_car].status == session_type + 0x14) {
-        _f.local_110 = 1;
+        _f.flag_5 = 1;
     }
     else {
-        _f.local_110 = 0;
+        _f.flag_5 = 0;
     }
-    if (_f.local_110 != 0) {
+    if (_f.flag_5 != 0) {
         _f.x_3 = draw_number(cars[focus_car].lap_target, _f.x_3 + 3, _f.y, 0);
     }
     else {
@@ -161,12 +161,12 @@ void draw_car_data_page(void)
     _f.x_3 = draw_text(_f.text_28, _f.x_5, _f.y, 0);
     text_colour = 0xb;
     if (cars[focus_car].status == session_type || cars[focus_car].status == session_type + 0x14) {
-        _f.local_11c = 1;
+        _f.flag_4 = 1;
     }
     else {
-        _f.local_11c = 0;
+        _f.flag_4 = 0;
     }
-    if (_f.local_11c != 0) {
+    if (_f.flag_4 != 0) {
         LoadStringA(app_instance, 0x2783, (int)text_buffer, 0xff);
         _f.format_6 = (int)text_buffer;
         sprintf((int)&_f.text_33, _f.format_6, cars[focus_car].fuel_laps);
@@ -191,12 +191,12 @@ void draw_car_data_page(void)
     }
     text_colour = 0xb;
     if (cars[focus_car].status == session_type || cars[focus_car].status == session_type + 0x14) {
-        _f.local_130 = 1;
+        _f.flag_3 = 1;
     }
     else {
-        _f.local_130 = 0;
+        _f.flag_3 = 0;
     }
-    if (_f.local_130 != 0) {
+    if (_f.flag_3 != 0) {
         if (_f.number != -1) {
             draw_number(_f.number, _f.x_3 + 3, _f.y, 0);
         }
@@ -216,12 +216,12 @@ void draw_car_data_page(void)
     sprintf((int)&_f.text_33, _f.format_5, cars[focus_car].race_hours, cars[focus_car].race_minutes, cars[focus_car].race_seconds, cars[focus_car].race_fraction);
     text_colour = 0xb;
     if (cars[focus_car].status == session_type || cars[focus_car].status == session_type + 0x14) {
-        _f.local_140 = 1;
+        _f.flag_2 = 1;
     }
     else {
-        _f.local_140 = 0;
+        _f.flag_2 = 0;
     }
-    if (_f.local_140 == 0) {
+    if (_f.flag_2 == 0) {
         LoadStringA(app_instance, 0x3b28, (int)text_buffer, 0xff);
         _f.text_22 = (int)text_buffer;
         strcpy((int)&_f.text_33, _f.text_22);
@@ -233,12 +233,12 @@ void draw_car_data_page(void)
     _f.x_3 = draw_text(_f.text_21, _f.x_5, _f.y, 0);
     text_colour = 0xb;
     if (cars[focus_car].status == session_type || cars[focus_car].status == session_type + 0x14) {
-        _f.local_14c = 1;
+        _f.flag = 1;
     }
     else {
-        _f.local_14c = 0;
+        _f.flag = 0;
     }
-    if (_f.local_14c != 0 && session_type == 5) {
+    if (_f.flag != 0 && session_type == 5) {
         draw_number(cars[focus_car].position + 1, _f.x_3 + 3, _f.y, 0);
     }
     else {

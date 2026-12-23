@@ -21,13 +21,13 @@ extern int rand();
 
 void plan_rule_changes(void)
 {
-    int local_10_f;
+    int unread;
     int p;
     int this_team;
     int roll_j;
 
     p = 0;
-    local_10_f = 0;
+    unread = 0;
     for (; p < 0x13; p++) {
         *(char *)(next_legal_part + p) = *(char *)(newest_legal_part + p);
     }

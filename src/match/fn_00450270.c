@@ -11,19 +11,19 @@ int draw_control(int control, unsigned int flags);
 void enable_control(int control, int redraw)
 {
     int local_14;
-    int local_10;
-    int local_c;
+    int the_top;
+    int left;
     int width_9;
 
-    local_c = page_controls[control].left;
-    local_10 = page_controls[control].top;
-    width_9 = page_controls[control].right - local_c;
-    local_14 = page_controls[control].bottom - local_10;
+    left = page_controls[control].left;
+    the_top = page_controls[control].top;
+    width_9 = page_controls[control].right - left;
+    local_14 = page_controls[control].bottom - the_top;
     if (ui_mode == '\n') {
-        local_c = panel_controls[control].left;
-        local_10 = panel_controls[control].top;
-        width_9 = panel_controls[control].right - local_c;
-        local_14 = panel_controls[control].bottom - local_10;
+        left = panel_controls[control].left;
+        the_top = panel_controls[control].top;
+        width_9 = panel_controls[control].right - left;
+        local_14 = panel_controls[control].bottom - the_top;
         panel_controls[control].flags =
             panel_controls[control].flags & 0xfffffffe;
         draw_panel_control(control, 4);
@@ -34,6 +34,6 @@ void enable_control(int control, int redraw)
         draw_control(control, 4);
     }
     if (redraw != 0) {
-        show_area(local_c, local_10, width_9, local_14 + 2);
+        show_area(left, the_top, width_9, local_14 + 2);
     }
 }

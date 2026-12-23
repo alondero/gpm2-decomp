@@ -29,7 +29,7 @@ void show_qualifying_news(void)
 {
     int this_team;
     int p;
-    int local_8;
+    int flag_a;
     int car_2;
     char text_9[200];
     int format_5;
@@ -40,13 +40,13 @@ void show_qualifying_news(void)
     int this_format;
     int format_2;
 
-    local_8 = 0;
+    flag_a = 0;
     text_9[0] = 0;
     this_team = 0;
-    for (; (this_team < 0xe && (!local_8)); this_team = this_team + 1) {
+    for (; (this_team < 0xe && (!flag_a)); this_team = this_team + 1) {
         if (teams[this_team].control == 1) {
             b = 0;
-            for (; (b < 3 && (!local_8)); b = b + 1) {
+            for (; (b < 3 && (!flag_a)); b = b + 1) {
                 car_2 = (int)teams[this_team].race_driver[b];
                 if (0 <= car_2) {
                     if (((cars[car_2].told_not_qualifying == 0) &&
@@ -56,7 +56,7 @@ void show_qualifying_news(void)
                         the_format = (int)&text_buffer;
                         sprintf(text_9, the_format, driver_name((int)cars[car_2].driver));
                         cars[car_2].told_not_qualifying = 1;
-                        local_8 = 1;
+                        flag_a = 1;
                     }
                     else if ((cars[car_2].provisional_grid_slot <
                         cars[car_2].grid_slot) &&
@@ -64,7 +64,7 @@ void show_qualifying_news(void)
                         LoadStringA(app_instance, 0x2706, &text_buffer, 0xff);
                         format_5 = (int)&text_buffer;
                         sprintf(text_9, format_5, driver_name((int)cars[car_2].driver));
-                        local_8 = 1;
+                        flag_a = 1;
                     }
                     else if ((cars[car_2].grid_slot <
                         cars[car_2].provisional_grid_slot) &&
@@ -72,7 +72,7 @@ void show_qualifying_news(void)
                         LoadStringA(app_instance, 0x2705, &text_buffer, 0xff);
                         format = (int)&text_buffer;
                         sprintf(text_9, format, driver_name((int)cars[car_2].driver));
-                        local_8 = 1;
+                        flag_a = 1;
                     }
                     else {
                         if ((time_is_faster(0, (int)last_lap_times[car_2].minutes,
@@ -87,7 +87,7 @@ void show_qualifying_news(void)
                             LoadStringA(app_instance, 0x2704, &text_buffer, 0xff);
                             format_6 = (int)&text_buffer;
                             sprintf(text_9, format_6, driver_name((int)cars[car_2].driver));
-                            local_8 = 1;
+                            flag_a = 1;
                         }
                     }
                     if ((cars[car_2].grid_slot < 0x1e) &&
@@ -110,13 +110,13 @@ void show_qualifying_news(void)
         this_format = (int)&text_buffer;
         sprintf(text_9, this_format, driver_name((int)qualifying_times[0].driver));
         announced_fastest_car = qualifying_times[0].car;
-        local_8 = 1;
+        flag_a = 1;
         play_commentary(0x49, 0, 9, (int)drivers[qualifying_times[0].driver].id, 0, 0, 0);
     }
-    for (this_team = 0; (this_team < 0xe && (!local_8)); this_team = this_team + 1) {
+    for (this_team = 0; (this_team < 0xe && (!flag_a)); this_team = this_team + 1) {
         if (teams[this_team].control == 1) {
             b = 0;
-            for (; (b < 3 && (!local_8)); b = b + 1) {
+            for (; (b < 3 && (!flag_a)); b = b + 1) {
                 car_2 = (int)teams[this_team].race_driver[b];
                 if ((0 <= car_2) &&
                     ((cars[car_2].grid_slot < 0x1e &&
@@ -130,7 +130,7 @@ void show_qualifying_news(void)
                             format_2 = (int)&text_buffer;
                             sprintf(text_9, format_2, driver_name((int)qualifying_times[p].driver),
                                 driver_name((int)cars[car_2].driver));
-                            local_8 = 1;
+                            flag_a = 1;
                         }
                     }
                 }
@@ -140,7 +140,7 @@ void show_qualifying_news(void)
             break;
         }
     }
-    if ((local_8) && (text_9[0] != 0)) {
+    if ((flag_a) && (text_9[0] != 0)) {
         strcpy(&car_out_text, text_9);
         add_car_out(car_2, 0x1b, 0);
     }

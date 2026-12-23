@@ -16,24 +16,24 @@ void show_message_to_team(int team, unsigned int handle, unsigned int text, char
     )
 {
     char title [200];
-    int local_8;
+    int this_flag;
 
-    local_8 = 0;
+    this_flag = 0;
     if (teams[team].control == 1) {
         strcpy(title, text_2);
         strcat(title, " - ");
         strcat(title, &team_names + (unsigned int)teams[team].name * 0x14);
         if (network_mode != 0) {
             if (network_player == team) {
-                local_8 = 1;
+                this_flag = 1;
             }
             else {
             }
         }
         else {
-            local_8 = 1;
+            this_flag = 1;
         }
-        if (local_8 != 0) {
+        if (this_flag != 0) {
             show_message(handle, text, title, flags);
         }
     }

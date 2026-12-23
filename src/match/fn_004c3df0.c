@@ -76,25 +76,25 @@ extern int sprintf();
 void next_event(void)
 {
     int the_kind;
-    int local_8;
+    int flag_a;
     int other_team;
     char the_name[240];
-    int local_1;
-    int local_9;
+    int this_flag;
+    int next_2;
 
-    local_8 = 0;
+    flag_a = 0;
     event_index++;
     if (event_index >= event_count) {
         player_team = 0;
         load_team_logo();
         if (event_index == 0) {
-            local_9 = 1;
+            next_2 = 1;
         }
         else {
-            local_9 = events[event_index - 1].next;
+            next_2 = events[event_index - 1].next;
         }
         page_context = 0;
-        switch (local_9) {
+        switch (next_2) {
         case 1:
             if (network_mode != 0 && network_player != 0) {
             }
@@ -146,9 +146,9 @@ void next_event(void)
         page_context = 0xa;
         control_pictures = page_button_pictures;
         load_file("continue.edy", control_pictures, 0x14a0);
-        local_1 = 0;
+        this_flag = 0;
         if (network_mode != 0 && (network_player + 0) != player_team) {
-            local_1 = 1;
+            this_flag = 1;
         }
         the_kind = events[event_index].kind;
         switch (the_kind) {
@@ -162,19 +162,19 @@ void next_event(void)
                 else {
                     record_race_result();
                 }
-                local_8 = 1;
+                flag_a = 1;
                 if (network_mode != 0 && network_player == 0) {
                     sprintf((int)the_name, "%s\\SaveGame.GPS", (int)game_folder);
                     save_or_load(1, (int)the_name);
                     send_file(0xfb, (int)the_name, 0x41);
-                    local_8 = 0;
+                    flag_a = 0;
                     players_before_race = 0;
                     players_after_race = 0;
                 }
             }
             else {
-                if (local_1 != 0 && the_kind == 2) {
-                    local_8 = 1;
+                if (this_flag != 0 && the_kind == 2) {
+                    flag_a = 1;
                 }
                 else {
                     show_fia_notice_page();
@@ -182,8 +182,8 @@ void next_event(void)
             }
             break;
         case 0xa:
-            if (local_1 != 0) {
-                local_8 = 1;
+            if (this_flag != 0) {
+                flag_a = 1;
             }
             else {
                 show_illegal_car_letter_page(0xa);
@@ -194,7 +194,7 @@ void next_event(void)
                 show_drivers_championship_page();
             }
             else {
-                local_8 = 1;
+                flag_a = 1;
             }
             break;
         case 7:
@@ -202,7 +202,7 @@ void next_event(void)
                 show_constructors_championship_page();
             }
             else {
-                local_8 = 1;
+                flag_a = 1;
             }
             break;
         case 8:
@@ -217,7 +217,7 @@ void next_event(void)
                     show_all_news(0);
                 }
                 else {
-                    local_8 = 1;
+                    flag_a = 1;
                 }
             }
             else {
@@ -226,24 +226,24 @@ void next_event(void)
             break;
         case 0x14:
             if ((game_options & 0x20) != 0) {
-                if (local_1 != 0) {
-                    local_8 = 1;
+                if (this_flag != 0) {
+                    flag_a = 1;
                 }
                 else {
                     load_new_mail_page();
                 }
             }
             else {
-                local_8 = 1;
+                flag_a = 1;
             }
             break;
         case 0x11:
             if (network_mode != 0 && network_player != 0) {
-                local_8 = 1;
+                flag_a = 1;
             }
             else {
                 count_down_driver_contracts();
-                local_8 = 1;
+                flag_a = 1;
                 if (*(short *)race_index == 0) {
                     give_champion_numbers();
                 }
@@ -257,48 +257,48 @@ void next_event(void)
             break;
         case 0x13:
             page_subject = teams[player_team].engine;
-            if (local_1 != 0) {
-                local_8 = 1;
+            if (this_flag != 0) {
+                flag_a = 1;
             }
             else {
                 show_engine_contract_page();
             }
             break;
         case 0x12:
-            if (local_1 != 0) {
-                local_8 = 1;
+            if (this_flag != 0) {
+                flag_a = 1;
             }
             else {
                 show_fuel_contract_page();
             }
             break;
         case 0x15:
-            if (local_1 != 0) {
-                local_8 = 1;
+            if (this_flag != 0) {
+                flag_a = 1;
             }
             else {
                 open_buy_parts_page();
             }
             break;
         case 0x16:
-            if (local_1 != 0) {
-                local_8 = 1;
+            if (this_flag != 0) {
+                flag_a = 1;
             }
             else {
                 show_tyre_contract_page();
             }
             break;
         case 0x23:
-            if (local_1 != 0) {
-                local_8 = 1;
+            if (this_flag != 0) {
+                flag_a = 1;
             }
             else {
                 show_spares_contract_page();
             }
             break;
         case 0x24:
-            if (local_1 != 0) {
-                local_8 = 1;
+            if (this_flag != 0) {
+                flag_a = 1;
             }
             else {
                 show_security_contract_page();
@@ -324,14 +324,14 @@ void next_event(void)
             break;
         case 0x21:
             if (events[event_index].values[0] == 0x64) {
-                for (local_9 = 0; local_9 < 0xd; local_9++) {
-                    add_to_ledger(local_9, 1, 0);
+                for (next_2 = 0; next_2 < 0xd; next_2++) {
+                    add_to_ledger(next_2, 1, 0);
                 }
-                local_8 = 1;
+                flag_a = 1;
             }
             else {
-                if (local_1 != 0) {
-                    local_8 = 1;
+                if (this_flag != 0) {
+                    flag_a = 1;
                 }
                 else {
                     show_finance_page();
@@ -343,8 +343,8 @@ void next_event(void)
             break;
         case 0x1f:
             play_music(0x22, 0);
-            if (local_1 != 0) {
-                local_8 = 1;
+            if (this_flag != 0) {
+                flag_a = 1;
             }
             else {
                 show_achievement_page();
@@ -365,12 +365,12 @@ void next_event(void)
                 send_packet(0x57, 0, 0xfc, 0, (int)race_index, 1);
             }
             else {
-                local_8 = 1;
+                flag_a = 1;
             }
             break;
         case 0x22:
-            if (local_1 != 0) {
-                local_8 = 1;
+            if (this_flag != 0) {
+                flag_a = 1;
             }
             else {
                 buy_missing_chassis();
@@ -378,7 +378,7 @@ void next_event(void)
             break;
         }
         events_to_run++;
-        if (local_8 == 1) {
+        if (flag_a == 1) {
             next_event();
         }
     }

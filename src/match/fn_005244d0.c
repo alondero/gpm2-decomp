@@ -18,7 +18,7 @@ void pit_course_from_picture(void)
     int local_2;
     int this_count;
     int the_y;
-    int local_1;
+    int flag_j;
     int b;
     int a;
     int count;
@@ -27,7 +27,7 @@ void pit_course_from_picture(void)
     int uVar2;
 
     local_2 = 0;
-    local_1 = 0;
+    flag_j = 0;
     count_8 = 0;
     count = 0;
     g = (int)course.points[course.pit_entry].x;
@@ -36,7 +36,7 @@ void pit_course_from_picture(void)
     this_count = 0;
     glyph_index = 0xdc;
     do {
-        local_1 = 1;
+        flag_j = 1;
         for (a = g - 1; a < g + 2; a = a + 1) {
             for (b = j - 1; b < j + 2; b = b + 1) {
                 if ((a == g) && (j == b)) {
@@ -47,7 +47,7 @@ void pit_course_from_picture(void)
                 }
                 uVar2 = (unsigned short)*(unsigned char *)(b * 0x280 + a + track_picture);
                 if (((uVar2 == 0x6e) || (uVar2 == 0x69)) || ((uVar2 >= 0x61 && (uVar2 <= 0x68)))) {
-                    local_1 = 0;
+                    flag_j = 0;
                     if ((uVar2 >= 0x61) && (uVar2 <= 0x68)) {
                         local_2 = uVar2 - 0x61;
                     }
@@ -78,5 +78,5 @@ void pit_course_from_picture(void)
                 }
             }
         }
-    } while (local_1 == 0);
+    } while (flag_j == 0);
 }

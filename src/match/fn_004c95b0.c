@@ -22,13 +22,13 @@ void give_teams_parts(void)
     int teams_p;
     int the_component;
     int the_team;
-    int local_8;
+    int team_total_4;
     char local_9[16];
 
     teams_p = (int)local_9;
     i = 0;
-    local_8 = order_computer_teams(teams_p);
-    for (i = 0; local_8 >= i; i++) {
+    team_total_4 = order_computer_teams(teams_p);
+    for (i = 0; team_total_4 >= i; i++) {
         the_team = *(unsigned char *)(teams_p);
         teams_p++;
         for (the_component = 0; the_component < 0x13; the_component++) {

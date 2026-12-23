@@ -48,13 +48,13 @@ void staff_page_action(void)
     int title_7;
     int the_text;
     int text;
-    int local_8;
+    int flag_2;
     int the_title;
     char this_text[200];
     int format_2;
     int title_8;
 
-    local_8 = 1;
+    flag_2 = 1;
     switch (active_control) {
     case -1:
         draw_term_values();
@@ -245,11 +245,11 @@ void staff_page_action(void)
         leave_staff_pages();
         return;
     case 0x12:
-        local_8 = 1;
+        flag_2 = 1;
         if (teams[player_team].contracts[staff_kind - 4].person == 0x21) {
-            local_8 = 0;
+            flag_2 = 0;
         }
-        if (local_8 == 1) {
+        if (flag_2 == 1) {
             LoadStringA(app_instance, 0x2008, (int)text_buffer, 0xff);
             format_2 = (int)text_buffer;
             sprintf((int)this_text, format_2, current_year + 1);

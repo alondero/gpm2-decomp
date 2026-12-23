@@ -8,20 +8,20 @@ extern int show_area();
 
 void draw_chosen_circuit(int redraw)
 {
-    int local_8;
+    int chosen_circuit_j;
     int n;
     int local_3;
     int local_1;
     int the_screen;
-    int local_4;
+    int unread;
     int local_12;
     int i;
     int local_2;
 
-    local_8 = chosen_circuit;
-    local_1 = local_8 % 5 * 0x51 + 0x21;
-    local_2 = (local_8 / 5 & 3) * 0x64 + 0x32;
-    local_4 = 0;
+    chosen_circuit_j = chosen_circuit;
+    local_1 = chosen_circuit_j % 5 * 0x51 + 0x21;
+    local_2 = (chosen_circuit_j / 5 & 3) * 0x64 + 0x32;
+    unread = 0;
     the_screen = framebuffer;
     local_3 = local_2 * 0x280 + local_1;
     draw_outline(local_1 - 4, local_2 - 4, 0x48, 0x48, 0xb);

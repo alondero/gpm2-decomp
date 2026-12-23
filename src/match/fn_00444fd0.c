@@ -18,9 +18,9 @@ extern int restore_area();
 
 void drag_main_button(void)
 {
-    int local_30_d;
+    int unread;
     int r;
-    int local_28_d;
+    int counter_k;
     int b;
     int y_a;
     int local_18_c;
@@ -32,17 +32,17 @@ void drag_main_button(void)
     int local_14_c;
 
     if (ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) {
-        local_30_d = 0x270f;
-        local_28_d = -1;
+        unread = 0x270f;
+        counter_k = -1;
         for (r = 0; r < 0xb; r++) {
             if ((char)mouse_is_inside(*(short *)(main_button_x + r * 2), *(short *)(main_button_y + r * 2), *(short *)(main_button_x + r * 2) + 0x3c, *(short *)(main_button_y + r * 2) + 0x2c) != 0) {
-                local_28_d = r;
+                counter_k = r;
                 break;
             }
         }
-        page_choice_1 = local_28_d;
-        page_choice_2 = mouse_x - *(short *)(main_button_x + local_28_d * 2);
-        page_choice_3 = mouse_y - *(short *)(main_button_y + local_28_d * 2);
+        page_choice_1 = counter_k;
+        page_choice_2 = mouse_x - *(short *)(main_button_x + counter_k * 2);
+        page_choice_3 = mouse_y - *(short *)(main_button_y + counter_k * 2);
     }
     if (page_choice_1 != -1) {
         this_y = *(short *)(main_button_y + page_choice_1 * 2);

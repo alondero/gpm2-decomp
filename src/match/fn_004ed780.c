@@ -12,17 +12,17 @@ void draw_movie_runs(int pixels)
 {
     char the_count;
     int x;
-    int local_1;
+    int this_movie_height;
     int local_8;
     int pixels_2;
     int the_pixels;
     int y;
 
-    local_1 = movie_height;
+    this_movie_height = movie_height;
     pixels_2 = pixels;
     y = movie_y;
     local_8 = movie_width + movie_x;
-    while (--local_1 >= 0) {
+    while (--this_movie_height >= 0) {
         x = movie_x;
         pixels_2++;
         the_count = 0;

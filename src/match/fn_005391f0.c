@@ -46,7 +46,7 @@ void receive_link_packet(int packet)
     struct {
         char data;
         char local_d7;
-        char local_d6;
+        char difficulty_choice;
         char pad_3[5];
     } packet_3;
     struct {
@@ -130,7 +130,7 @@ void receive_link_packet(int packet)
         set_cursor(0x7f00);
         packet_3.data = 6;
         packet_3.local_d7 = *(char *)network_player;
-        packet_3.local_d6 = difficulty_choice;
+        packet_3.difficulty_choice = difficulty_choice;
         send_link_packet(0xfc, (int)&packet_3.data, 3);
         show_link_teams_dialog();
         return;

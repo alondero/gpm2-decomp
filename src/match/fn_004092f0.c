@@ -12,18 +12,18 @@ extern int framebuffer;
 
 void draw_see_through_picture_checked(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
 {
-    char local_1;
+    char unread_8;
     int k;
-    int local_2;
-    int local_c;
+    int unread_2;
+    int the_unread;
     int n;
 
-    local_c = param_6;
+    the_unread = param_6;
     if (param_1 < 0) {
     }
     else {
         picture_target = framebuffer;
-        local_1 = *(char *)(picture_target);
+        unread_8 = *(char *)(picture_target);
         picture_target_start = framebuffer;
         if (param_2 < 0) {
         }
@@ -39,7 +39,7 @@ void draw_see_through_picture_checked(int param_1, int param_2, int param_3, int
                     else {
                         param_6 += (int)((unsigned int)param_4 * param_1) * param_5;
                         picture_target += param_3 * 0x280 + param_2;
-                        local_2 = picture_target;
+                        unread_2 = picture_target;
                         for (n = 0; n < param_5; n++) {
                             for (k = 0; param_4 > k; k++) {
                                 if (*(unsigned char *)(param_6) != 0) {

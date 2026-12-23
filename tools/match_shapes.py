@@ -9,6 +9,7 @@ them. The byte check cannot see the difference, but a port would drop the "unrea
 groups from the places the original compiler gives the locals (its own debug records):
 
 - arrays        neighbouring locals set to constants in address order, and read by an index from the first one
+- types         a buffer of bytes that every use reads as words
 - initialisers  stores to a whole array at the top of a function
 - records       locals that are copied together through a pointer to a structure of the headers
 - steps         a copy that only serves "test the old value, then add one"
@@ -363,6 +364,75 @@ def with_arrays(text, offsets):
     return versions
 
 
+def word_uses(body, name):
+    """[(start, end, type, index)] of every *(T *)(name + sum), or None when the buffer has any other use."""
+    out, rest = [], body
+    for found in re.finditer(r"\*\(((?:unsigned )?(?:short|int)) \*\)", body):
+        end = found.end()
+        if body[end:end + 1] == "(":
+            stop = match_variables.closing(body, end)
+            inside = body[end:stop]
+            while inside.startswith("(") and match_variables.closing(inside, 0) == len(inside):
+                inside = inside[1:-1]
+        else:
+            place = re.match(r"[\w.]+", body[end:])
+            if not place:
+                continue
+            inside, stop = place[0], end + place.end()
+        if not re.match(re.escape(name) + r"(?: \+ |$)", inside):
+            continue
+        one, index, shift = SIZES[found[1].split()[-1]], [], 0
+        for term in terms(inside)[1:] if terms(inside) else [None]:
+            number = term and match_records.number(term)
+            text, size = stride(term) if term else (None, 0)
+            if number is not None and number % one == 0:
+                shift += number // one
+            elif text and size and size % one == 0:
+                index.append(text if size == one else "%s * %d" % (text if re.fullmatch(r"[\w.]+", text) else "(%s)" % text, size // one))
+            else:
+                return None
+        if shift or not index:
+            index.append(str(shift))
+        out.append((found.start(), stop, found[1], " + ".join(index)))
+        rest = rest[:found.start()] + " " * (stop - found.start()) + rest[stop:]
+    rest = re.sub(r"memset\(&?%s," % re.escape(name), "", rest)
+    rest = re.sub(r"(?m)^[ \t]+char %s\[\w+\];$" % re.escape(name), "", rest)
+    return out if out and not re.search(used(name), rest) else None
+
+
+def with_types(text):
+    """Versions of the text whose char buffers have the type that every use reads: all together, then one at a time."""
+    if not match_variables.Function(text).name:
+        return []
+
+    def retyped(text, name):
+        function = match_variables.Function(text)
+        head, body = text[:function.start], text[function.start:]
+        uses = word_uses(body, name)
+        member = name.split(".")[-1]
+        line = re.search(r"(?m)^([ \t]+)char %s\[(\w+)\];$" % re.escape(member), body)
+        kinds = {use[2] for use in uses or ()}
+        if not line or len(kinds) != 1:
+            return None
+        kind = kinds.pop()
+        count = int(line[2], 0)
+        if count % SIZES[kind.split()[-1]]:
+            return None
+        for start, stop, _, index in reversed(uses):
+            body = body[:start] + "%s[%s]" % (name, index) + body[stop:]
+        return head + body.replace(line[0], "%s%s %s[%d];" % (line[1], kind, member, count // SIZES[kind.split()[-1]]), 1)
+    function = match_variables.Function(text)
+    names = [name for name, shape in function.locals if re.match(r"char\s*\[\w+\]$", shape)]
+    names += ["%s.%s" % (variable, name) for variable, items in function.fields.items() for name, shape in items if re.match(r"char\s*\[\w+\]$", shape)]
+    singles, new = [], text
+    for name in names:
+        single = retyped(text, name)
+        if single:
+            singles.append(single)
+            new = retyped(new, name) or new
+    return list(dict.fromkeys(([new] if singles else []) + singles))
+
+
 # --------------------------------------------------------------------------
 # Initialisers
 # --------------------------------------------------------------------------
@@ -671,7 +741,7 @@ def with_steps(text):
 # Command line
 # --------------------------------------------------------------------------
 
-PASSES = ("records", "arrays", "initialisers", "steps")
+PASSES = ("records", "arrays", "types", "initialisers", "steps")
 
 
 def promising(name, text):
@@ -694,6 +764,8 @@ def proposals(name, paths):
             texts = with_arrays(text, offsets.get(path, {}))
         elif name == "records":
             texts = with_records(text, offsets.get(path, {}), shapes)
+        elif name == "types":
+            texts = with_types(text)
         elif name == "initialisers":
             texts = with_initialisers(text)
         else:

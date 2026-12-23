@@ -53,9 +53,9 @@ void driver_aids_page_action(void)
     char *caption_4;
     int row_4;
     int the_driver_aids;
-    int local_8;
+    int seat_index;
 
-    local_8 = 0;
+    seat_index = 0;
     the_driver_aids = 0;
     switch(active_control) {
     case 0:
@@ -110,7 +110,7 @@ void driver_aids_page_action(void)
         }
         break;
     case 4:
-        local_8 = choose_next_seat(page_choice_2);
+        seat_index = choose_next_seat(page_choice_2);
         break;
     default:
         if (ui_mode == '\n') {
@@ -172,7 +172,7 @@ void driver_aids_page_action(void)
         }
         break;
     }
-    if (local_8 == 1) {
+    if (seat_index == 1) {
         show_page(0);
     }
 }

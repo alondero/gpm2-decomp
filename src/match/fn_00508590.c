@@ -29,15 +29,15 @@ char send_serial_packet(char kind)
         char pad_1[1];
         int local_22;
         char pad_2[4];
-        int local_1a;
+        int flag;
         int local_16;
         char pad_3[2];
     } record_4;
 #pragma pack(pop)
-    int local_c;
+    int this_port;
     int the_count;
 
-    local_c = *(int *)(link_app + 0x866);
+    this_port = *(int *)(link_app + 0x866);
     the_count = 0;
     if (serial_send_is_running != 0) {
         return 0;
@@ -50,10 +50,10 @@ char send_serial_packet(char kind)
 LAB_00508617:
     ;
     local_2 = 0xab;
-    (*(int (__fastcall *)(int, int))*(int *)(local_c + 0x24))(local_c, local_2);
-    read_serial_buffer(local_c, (int)packet_buffer, 1, 0xc8);
-    if ((unsigned int)*(int *)(local_c + 0x18) > 0) {
-        *(char *)(packet_buffer + *(int *)(local_c + 0x18)) = 0;
+    (*(int (__fastcall *)(int, int))*(int *)(this_port + 0x24))(this_port, local_2);
+    read_serial_buffer(this_port, (int)packet_buffer, 1, 0xc8);
+    if ((unsigned int)*(int *)(this_port + 0x18) > 0) {
+        *(char *)(packet_buffer + *(int *)(this_port + 0x18)) = 0;
     }
     if (*(unsigned char *)packet_buffer != 0x83) {
         if (*(unsigned char *)packet_buffer == 0xab) {
@@ -75,10 +75,10 @@ LAB_00508617:
             goto LAB_00508617;
         }
     }
-    (*(int (__fastcall *)(int, int, int))*(int *)(local_c + 0x58))(local_c, (int)outgoing_packet, packet_length);
-    read_serial_buffer(local_c, (int)packet_buffer, 2, 0xc8);
-    if ((unsigned int)*(int *)(local_c + 0x18) > 0) {
-        *(char *)(packet_buffer + *(int *)(local_c + 0x18)) = 0;
+    (*(int (__fastcall *)(int, int, int))*(int *)(this_port + 0x58))(this_port, (int)outgoing_packet, packet_length);
+    read_serial_buffer(this_port, (int)packet_buffer, 2, 0xc8);
+    if ((unsigned int)*(int *)(this_port + 0x18) > 0) {
+        *(char *)(packet_buffer + *(int *)(this_port + 0x18)) = 0;
     }
     if (*(unsigned char *)packet_buffer != 0x97) {
     LAB_0050873d:
@@ -120,10 +120,10 @@ LAB_00508617:
             record_4.local_22 = 0xc;
             record_4.local_24 = 1;
             if (network_player == 0) {
-                record_4.local_1a = 1;
+                record_4.flag = 1;
             }
             else {
-                record_4.local_1a = 0;
+                record_4.flag = 0;
             }
             (*(int (*)())link_packet_handler)((int)&record_4.local_24, (int)(outgoing_packet + 5));
         }

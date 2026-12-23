@@ -9,17 +9,17 @@ int send_direct_play();
 int send_link_packet(int target, int data, int size)
 {
     int result_a;
-    int mm;
+    int connection;
 
     switch (target) {
     case 0xfc:
-        mm = link_players[0].connection;
+        connection = link_players[0].connection;
         break;
     case 0xfb:
-        mm = 0;
+        connection = 0;
         break;
     }
-    result_a = send_direct_play(own_direct_play_player, mm, 1, data, size);
+    result_a = send_direct_play(own_direct_play_player, connection, 1, data, size);
     if (result_a < 0) {
         return 0;
     }

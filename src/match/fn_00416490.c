@@ -43,9 +43,9 @@ void pick_driver_to_hire_panel_action(void)
     int text_2;
     int local_9;
     int local_14;
-    int local_8;
+    int unread_8;
 
-    local_8 = chosen_seat;
+    unread_8 = chosen_seat;
     switch (panel_control) {
     case 0:
         close_panel(0);

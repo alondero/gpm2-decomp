@@ -46,7 +46,7 @@ void show_sponsor_offers_panel(void)
     int local_8;
     int title_9;
     int this_count = 0;
-    unsigned int local_1[16] = {
+    unsigned int key[16] = {
         0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
     };
 
@@ -107,7 +107,7 @@ void show_sponsor_offers_panel(void)
         add_panel_buttons(2);
         for (i = 0; i < 10; i = i + 1) {
             add_panel_hotspot((&offer_sponsors)[i], 0x12, i * 0x12 + 0x32, panel_width - 0x24, 0x12);
-            panel_controls[panel_control_count - 1].key = local_1[i];
+            panel_controls[panel_control_count - 1].key = key[i];
         }
         show_panel(0);
     }

@@ -23,7 +23,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 void show_formula_one_drivers_panel(void)
 {
     int count_7;
-    int local_8;
+    int unread_8;
     int driver_2;
     int label_4;
     int title_2;
@@ -43,7 +43,7 @@ void show_formula_one_drivers_panel(void)
     count_7 = 0;
     marked_driver_row = 2;
     for (driver_2 = 0; driver_2 < 0x4e; driver_2++) {
-        local_8 = (int)(&drivers[driver_2]);
+        unread_8 = (int)(&drivers[driver_2]);
         if (driver_is_known(driver_2) == 0) {
             add_panel_area(driver_2, count_7 % 4 * 0x96 + 0x2d, count_7 / 4 * 0x11 + 0x46, count_7 % 4 * 0x96 + 0xb9, count_7 / 4 * 0x11 + 0x56);
             count_7++;

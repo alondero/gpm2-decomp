@@ -78,7 +78,7 @@ void driver_options_panel_action(void)
     int this_amount;
     int control_2;
     int driver_2;
-    int local_9c;
+    int the_races;
     char text_9[152];
 
     control_2 = panel_control;
@@ -114,11 +114,11 @@ void driver_options_panel_action(void)
             }
             else {
                 if (contract_is_signed(*(short *)player_team, page_choice_2) != 0) {
-                    local_9c = contract_races_to_come(*(short *)player_team, page_choice_2);
+                    the_races = contract_races_to_come(*(short *)player_team, page_choice_2);
                     driver_2 = signed_person(*(short *)player_team, page_choice_2);
                     LoadStringA(app_instance, 0x3af4, (int)text_buffer, 0xff);
                     format_7 = (int)text_buffer;
-                    sprintf((int)text_9, format_7, driver_name(driver_2), local_9c);
+                    sprintf((int)text_9, format_7, driver_name(driver_2), the_races);
                     LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
                     the_title = (int)text_buffer;
                     if (show_message(main_window, (int)text_9, the_title, 4) == 7) {
@@ -161,12 +161,12 @@ void driver_options_panel_action(void)
         }
         else {
             if (contract_is_signed(*(short *)player_team, page_choice_2) != 0) {
-                local_9c = contract_races_to_come(*(short *)player_team, page_choice_2);
+                the_races = contract_races_to_come(*(short *)player_team, page_choice_2);
                 driver_2 = signed_person(*(short *)player_team, page_choice_2);
-                if (local_9c != 0) {
+                if (the_races != 0) {
                     LoadStringA(app_instance, 0x3af4, (int)text_buffer, 0xff);
                     format_i = (int)text_buffer;
-                    sprintf((int)text_9, format_i, driver_name(driver_2), local_9c);
+                    sprintf((int)text_9, format_i, driver_name(driver_2), the_races);
                     LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
                     title_5 = (int)text_buffer;
                     if (show_message(main_window, (int)text_9, title_5, 4) == 7) {

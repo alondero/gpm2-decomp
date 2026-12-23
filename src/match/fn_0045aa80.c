@@ -29,7 +29,7 @@ void draw_shelf_part(unsigned int place)
     int j;
     int the_cache;
     unsigned int local_4;
-    unsigned int local_2;
+    unsigned int part_owned_2;
     unsigned char local_1[216];
     int k;
     unsigned char local_f8[16];
@@ -69,11 +69,11 @@ void draw_shelf_part(unsigned int place)
     local_f8[0xf] = 6;
     the_cache = marked_part;
     sprintf((char *)(local_1 + 0x10), "part\\part%d.edy", page_choice_3);
-    local_2 = (unsigned int)teams[0].part_owned[page_choice_3][(player_team * 0xe78 + place)];
+    part_owned_2 = (unsigned int)teams[0].part_owned[page_choice_3][(player_team * 0xe78 + place)];
     if ((int)place >= 0x10) {
     }
     else {
-        load_file_block(local_1 + 0x10, graphics_buffer, 0x14a0, local_2);
+        load_file_block(local_1 + 0x10, graphics_buffer, 0x14a0, part_owned_2);
         if (marked_part == place) {
             local_4 = 0xb;
             shade_2 = 0;

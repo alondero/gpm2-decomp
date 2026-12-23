@@ -13,9 +13,9 @@ int write_link_packet(unsigned char kind, int size);
 
 void race_timer(void)
 {
-    unsigned char local_4;
+    unsigned char unread;
 
-    local_4 = window_stack_depth;
+    unread = window_stack_depth;
     if (race_timer_is_running != 0) {
     }
     else {

@@ -29,20 +29,20 @@ void show_pick_driver_to_hire_panel(void)
     char *text1_2;
     char *text0_2;
     int other_team;
-    int local_1;
+    int flag_j;
     int i;
     int local_8;
 
     other_team = 0;
-    local_1 = 0;
+    flag_j = 0;
     chosen_seat = player_team == 0;
     marked_hire_seat = (char)page_choice_2;
     do {
         local_8 = find_driver(chosen_seat, marked_hire_seat);
         if ((local_8 != 0) && (driver_has_next_contract(local_8) == 0)) {
-            local_1 = 1;
+            flag_j = 1;
         }
-        if (!local_1) {
+        if (!flag_j) {
             marked_hire_seat++;
             if (marked_hire_seat == 3) {
                 marked_hire_seat = 0;
@@ -52,7 +52,7 @@ void show_pick_driver_to_hire_panel(void)
                 }
             }
         }
-    } while (!local_1);
+    } while (!flag_j);
     LoadStringA(app_instance, 0x1914, &text_buffer, 0xff);
     text0_2 = &text_buffer;
     open_panel(text0_2, 0, 0, 1, (void *)draw_pick_driver_to_hire_panel, (void *)pick_driver_to_hire_panel_action);

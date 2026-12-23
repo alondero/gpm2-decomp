@@ -24,19 +24,19 @@ void car_colours_panel_action(void)
 {
     int this_team;
     int this_livery;
-    int local_8;
+    int scratch_buffer_k;
     int control_value_7;
     int local_14;
     int local_18;
     int control_value_2;
 
     this_team = 0;
-    local_8 = scratch_buffer;
+    scratch_buffer_k = scratch_buffer;
     switch (panel_control) {
     case 1:
         for (; this_team < 0xd; this_team++) {
-            teams[this_team].livery = *(char *)(local_8);
-            local_8 += 4;
+            teams[this_team].livery = *(char *)(scratch_buffer_k);
+            scratch_buffer_k += 4;
         }
     case 0:
         close_panel(4);

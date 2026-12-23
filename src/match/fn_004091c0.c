@@ -7,7 +7,7 @@ extern int framebuffer;
 
 void draw_picture(int picture, int x, int y, int width, int height, int pictures)
 {
-    int local_8;
+    int unread_8;
     int the_pictures;
     int i;
     int j;
@@ -32,7 +32,7 @@ void draw_picture(int picture, int x, int y, int width, int height, int pictures
                     else {
                         pictures += height * width * picture;
                         picture_target += y * 0x280 + x;
-                        local_8 = picture_target;
+                        unread_8 = picture_target;
                         for (j = 0; height > j; j++) {
                             for (i = 0; width > i; i++) {
                                 if (*(unsigned char *)(pictures) != 0) {

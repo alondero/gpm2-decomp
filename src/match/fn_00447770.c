@@ -12,14 +12,14 @@ extern int unused_5;
 extern int unused_6;
 extern unsigned int page_choice_2;
 
-void move_clashing_livery(unsigned char param_1)
+void move_clashing_livery(unsigned char livery)
 {
     int team;
 
     for (team = 0; team < 0xd; team = team + 1) {
         if ((page_choice_2 != team) &&
             (teams[team].livery == teams[page_choice_2].livery)) {
-            teams[team].livery = param_1;
+            teams[team].livery = livery;
             team = 0xe;
         }
     }

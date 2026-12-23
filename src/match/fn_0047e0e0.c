@@ -11,7 +11,7 @@ extern int restore_area();
 
 void walking_figure_step(void)
 {
-    char local_18_m[24] = {0, 1, 2, 3, 4, 7, 5, 6, 7, 8, 9, 7, 7, 9, 8, 7, 6, 7, 4, 3, 2, 1, 0, 0xff};
+    char unread[24] = {0, 1, 2, 3, 4, 7, 5, 6, 7, 8, 9, 7, 7, 9, 8, 7, 6, 7, 4, 3, 2, 1, 0, 0xff};
 
     restore_area(walking_figure_x - 4, 0x1a0, 0x20, 0x18);
     draw_picture((unsigned char)walking_figure_picture, walking_figure_x, 0x1a0, 0x18, 0x18, page_button_pictures + 0x6720);

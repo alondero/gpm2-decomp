@@ -13,7 +13,7 @@ int car_cannot_start();
 
 void set_up_session_cars()
 {
-    int pp;
+    int this_flag;
     int i;
 
     i = 0;
@@ -33,17 +33,17 @@ void set_up_session_cars()
         cars[i].pit_lap[2] = 0xff;
         cars[i].pit_lap[3] = 0xff;
         cars[i].laps_left = 0x5a;
-        pp = 0;
+        this_flag = 0;
         if (cars[i].team == test_results[0].team) {
-            pp = 1;
+            this_flag = 1;
         } else if (cars[i].team == test_results[1].team) {
-            pp = 1;
+            this_flag = 1;
         } else if (cars[i].team == test_results[2].team) {
-            pp = 1;
+            this_flag = 1;
         } else if (cars[i].team == test_results[3].team) {
-            pp = 1;
+            this_flag = 1;
         }
-        if (pp == 0 || car_cannot_start(i) == 0) {
+        if (this_flag == 0 || car_cannot_start(i) == 0) {
             cars[i].state = 0x8e;
         } else {
             cars[i].state = 0x8d;

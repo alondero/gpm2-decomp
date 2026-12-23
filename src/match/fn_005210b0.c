@@ -41,9 +41,9 @@ void draw_retirements_page(void)
     int i;
     int g;
     char this_text[152];
-    unsigned int local_8;
+    unsigned int unread_8;
     j = 0;
-    local_8 = 0;
+    unread_8 = 0;
     draw_page_background(0x68);
     text_colour = 10;
     LoadStringA(app_instance, 0x23ae, &text_buffer, 0xff);

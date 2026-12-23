@@ -30,7 +30,7 @@ extern int pop_window();
 void receive_car_places(int data)
 {
     int local_4;
-    int local_1;
+    int the_heading;
     int the_data;
     int car_a;
     int local_2;
@@ -82,7 +82,7 @@ void receive_car_places(int data)
     for (car_a = 0; local_2 > car_a; car_a++) {
         the_other_car = *(unsigned char *)(data);
         data++;
-        local_1 = the_other_car & 0xf;
+        the_heading = the_other_car & 0xf;
         the_other_car >>= 4;
         if (car_3 >= the_other_car) {
             local_3 += 0x10;
@@ -95,7 +95,7 @@ void receive_car_places(int data)
             data++;
             cars[the_other_car].y = *(unsigned char *)(data) * 2;
             data++;
-            cars[the_other_car].heading = local_1;
+            cars[the_other_car].heading = the_heading;
             cars[the_other_car].state = *(unsigned char *)(data);
             data++;
             *(char *)(car_was_in_packet + the_other_car * 4) = 1;

@@ -33,10 +33,10 @@ int __stdcall debug_window_message(int handle, int param_2, int wparam, int lpar
     int local_3;
     int local_2;
     int dc_2;
-    char local_1;
+    char unread_2;
     char the_paint[64];
 
-    local_1 = 0x41;
+    unread_2 = 0x41;
     switch (param_2 & 0xffff) {
     case 0xf:
         dc_2 = BeginPaint(handle, (int)the_paint);

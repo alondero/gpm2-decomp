@@ -21,7 +21,7 @@ int gap_between_cars(int gap, int car, int other_car)
         int split_2;
     } packet_2;
     struct lap_time lap_time_j;
-    int local_1;
+    int the_split_record;
     int this_split;
 
     this_split = last_split_passed(car);
@@ -38,24 +38,24 @@ int gap_between_cars(int gap, int car, int other_car)
         }
         else {
             packet_2.buffer = split_time(car, this_split);
-            local_1 = split_time(other_car, this_split);
-            if (*(short *)(local_1) == -1 || (*(short *)(local_1) + 0) != *(short *)(packet_2.buffer)) {
+            the_split_record = split_time(other_car, this_split);
+            if (*(short *)(the_split_record) == -1 || (*(short *)(the_split_record) + 0) != *(short *)(packet_2.buffer)) {
                 lap_time_j.unknown_00 = 0xffff;
             }
             else {
-                if (time_is_faster(*(short *)(packet_2.buffer + 2), *(short *)(packet_2.buffer + 4), *(short *)(packet_2.buffer + 6), *(short *)(packet_2.buffer + 8), *(short *)(local_1 + 2), *(short *)(local_1 + 4), *(short *)(local_1 + 6), *(short *)(local_1 + 8)) != 0) {
+                if (time_is_faster(*(short *)(packet_2.buffer + 2), *(short *)(packet_2.buffer + 4), *(short *)(packet_2.buffer + 6), *(short *)(packet_2.buffer + 8), *(short *)(the_split_record + 2), *(short *)(the_split_record + 4), *(short *)(the_split_record + 6), *(short *)(the_split_record + 8)) != 0) {
                     lap_time_j.is_clean = 1;
-                    lap_time_j.hours = *(short *)(local_1 + 2) - *(short *)(packet_2.buffer + 2);
-                    lap_time_j.minutes = *(short *)(local_1 + 4) - *(short *)(packet_2.buffer + 4);
-                    lap_time_j.seconds = *(short *)(local_1 + 6) - *(short *)(packet_2.buffer + 6);
-                    lap_time_j.fraction = *(short *)(local_1 + 8) - *(short *)(packet_2.buffer + 8);
+                    lap_time_j.hours = *(short *)(the_split_record + 2) - *(short *)(packet_2.buffer + 2);
+                    lap_time_j.minutes = *(short *)(the_split_record + 4) - *(short *)(packet_2.buffer + 4);
+                    lap_time_j.seconds = *(short *)(the_split_record + 6) - *(short *)(packet_2.buffer + 6);
+                    lap_time_j.fraction = *(short *)(the_split_record + 8) - *(short *)(packet_2.buffer + 8);
                 }
                 else {
                     lap_time_j.is_clean = 0;
-                    lap_time_j.hours = *(short *)(packet_2.buffer + 2) - *(short *)(local_1 + 2);
-                    lap_time_j.minutes = *(short *)(packet_2.buffer + 4) - *(short *)(local_1 + 4);
-                    lap_time_j.seconds = *(short *)(packet_2.buffer + 6) - *(short *)(local_1 + 6);
-                    lap_time_j.fraction = *(short *)(packet_2.buffer + 8) - *(short *)(local_1 + 8);
+                    lap_time_j.hours = *(short *)(packet_2.buffer + 2) - *(short *)(the_split_record + 2);
+                    lap_time_j.minutes = *(short *)(packet_2.buffer + 4) - *(short *)(the_split_record + 4);
+                    lap_time_j.seconds = *(short *)(packet_2.buffer + 6) - *(short *)(the_split_record + 6);
+                    lap_time_j.fraction = *(short *)(packet_2.buffer + 8) - *(short *)(the_split_record + 8);
                 }
                 while (lap_time_j.fraction < 0) {
                     lap_time_j.fraction = lap_time_j.fraction + 0x3e8;

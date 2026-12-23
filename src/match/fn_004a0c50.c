@@ -17,7 +17,7 @@ void draw_speed_graph(int car)
     int best_speed_5;
     int lap_speed_k;
     int left_2;
-    int local_8;
+    int flag_a;
     int top_4;
     int i;
     int local_12;
@@ -30,12 +30,12 @@ void draw_speed_graph(int car)
     }
     else {
         if (session_type == 5) {
-            local_8 = 1;
+            flag_a = 1;
         }
         else {
-            local_8 = 0;
+            flag_a = 0;
         }
-        if (cars[car].laps_since_pit > local_8) {
+        if (cars[car].laps_since_pit > flag_a) {
             left_2 = 0x17;
             the_right = left_2;
             top_3 = 0x94;
@@ -72,7 +72,7 @@ void draw_speed_graph(int car)
         }
         lap_speed_k = (int)cars[car].lap_speed;
         best_speed_5 = (int)cars[car].best_speed;
-        if (cars[car].laps_since_pit > local_8) {
+        if (cars[car].laps_since_pit > flag_a) {
             left_2 = 0x17;
             the_right = left_2;
             for (i = 0; cars[car].sample_count > i; i++) {

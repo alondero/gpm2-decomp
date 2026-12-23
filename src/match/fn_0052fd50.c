@@ -11,7 +11,7 @@ int pit_stop_time(int driver, int change_tyres, int fuel_to_add)
 {
     int local_2;
     int roll_3;
-    int local_1;
+    int experience;
     int the_roll;
     struct {
         char local_18[2];
@@ -33,8 +33,8 @@ int pit_stop_time(int driver, int change_tyres, int fuel_to_add)
     if (teams[drivers[driver].team].control == 1 && teams[player_team].training_result[3] != 0 && local_2 > 0x258) {
         local_2 -= 0x1f4;
     }
-    local_1 = drivers[driver].experience + 0x3f;
-    if (rand() * local_1 / 0x7fff == 0) {
+    experience = drivers[driver].experience + 0x3f;
+    if (rand() * experience / 0x7fff == 0) {
         roll_3 = rand() * 3 / 0x7fff + 1;
         switch (roll_3) {
         case 1:

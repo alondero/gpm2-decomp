@@ -26,7 +26,7 @@ MCIERROR play_with_mci(int flags, unsigned int handle, unsigned int file_name)
         unsigned int file_name;
         unsigned int gap_dc;
         unsigned int handle;
-        unsigned int local_d8;
+        unsigned int sound_result;
         unsigned int gap_d0;
         CHAR local_d0 [199];
         unsigned char pad_5;
@@ -49,10 +49,10 @@ MCIERROR play_with_mci(int flags, unsigned int handle, unsigned int file_name)
     }
     f.handle = handle;
     if ((flags & 1) != 0) {
-        f.local_d8 = sound_result;
+        f.sound_result = sound_result;
     }
     else {
-        f.local_d8 = 0;
+        f.sound_result = 0;
     }
     Sleep(3);
     f.result = mciSendCommandA((unsigned int)music_device, 0x806, 1, (DWORD_PTR)&f.handle);

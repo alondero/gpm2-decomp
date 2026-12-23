@@ -12,9 +12,9 @@ extern int rand();
 void pick_spare_driver(void)
 {
     int the_driver;
-    int local_1;
+    int unread;
 
-    local_1 = 0;
+    unread = 0;
     the_driver = 0x4e;
     do {
         marked_driver = rand() * 0x1e / 0x7fff + 0x1e;

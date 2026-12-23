@@ -33,7 +33,7 @@ void draw_achievement_graph_page(void)
     char *slot6_4;
     int unused_41;
     char *slot3_3;
-    unsigned int local_12;
+    unsigned int unread_h;
     unsigned int the_barheight;
     unsigned int scaledmax_4;
     int loop_k;
@@ -48,7 +48,7 @@ void draw_achievement_graph_page(void)
     unsigned int the_widtharea;
     int the_xbase;
     unsigned int maxval_6;
-    unsigned int local_8;
+    unsigned int unread_8;
     unsigned int this_step;
     char *slot1_3;
     int the_ybase;
@@ -56,7 +56,7 @@ void draw_achievement_graph_page(void)
 
     the_xbase = 0x1e;
     loop_k = 0;
-    local_12 = 0;
+    unread_h = 0;
     the_widtharea = 0x10e;
     the_ybase = 0x163;
     unused_41 = 0x41;
@@ -72,7 +72,7 @@ void draw_achievement_graph_page(void)
         this_drivers = this_drivers + 1;
     }
     if (page_choice_2 == 0) {
-        local_8 = 0x10;
+        unread_8 = 0x10;
         rowy_a = the_ybase;
         text_colour = 0xb;
         for (loop_k = 0x10; 0 < loop_k; loop_k = loop_k - 1) {
@@ -108,7 +108,7 @@ void draw_achievement_graph_page(void)
                 maxval_6 = points_in_season((int)player_team, loop_k);
             }
         }
-        local_8 = maxval_6;
+        unread_8 = maxval_6;
         if ((maxval_6 / 10) * 10 != maxval_6) {
             maxval_6 = ((maxval_6 / 10) + 1) * 10;
         }

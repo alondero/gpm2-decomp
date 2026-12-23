@@ -22,7 +22,7 @@ void choose_engine_panel_action(void)
 {
     int text_4;
     int title_9;
-    int local_c;
+    int the_unread;
     int engine_index;
     int other_engine_2;
 
@@ -41,7 +41,7 @@ void choose_engine_panel_action(void)
             }
         }
         else {
-            local_c = -1;
+            the_unread = -1;
             if (other_engine_2 != *(int *)chosen_engine) {
                 teams[page_choice_1].engine = *(char *)chosen_engine;
             }

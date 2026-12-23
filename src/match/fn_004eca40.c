@@ -14,9 +14,9 @@ void sort_teams_by_points(void)
     unsigned char table_7[80];
     int unused_2;
     int the_team;
-    int local_8;
+    int unread_8;
 
-    local_8 = 0;
+    unread_8 = 0;
     page_choice_1 = 0;
     for (the_team = 0; the_team < 0xd; the_team = the_team + 1) {
         if (teams[the_team].control != 2) {

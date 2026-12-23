@@ -34,8 +34,8 @@ int strcpy();
 
 void show_main_picture_page(void)
 {
-    int local_8;
-    int local_1;
+    int unread_8;
+    int unread_9;
     int local_2;
     int k;
     int the_place;
@@ -63,8 +63,8 @@ void show_main_picture_page(void)
         local_2 = 0;
         the_place = local_2;
     }
-    local_1 = 0x232;
-    local_8 = 0x35;
+    unread_9 = 0x232;
+    unread_8 = 0x35;
     if (open_window(10, &the_place, 0, 0xd4, load_main_picture_page, main_picture_page_choice, no_key_action) != 0) {
         disable_control(0);
         add_control(0, "", 5, 5, 0, 0x20, 0, 0xd, 0x81);

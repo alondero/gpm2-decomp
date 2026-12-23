@@ -3,7 +3,7 @@
 function	result	parameters	evidence
 draw_centred_text	-	text x y font	moves x left by half of text_width
 draw_aligned_text	-	text x y colour width flags	flags 2 right-aligned, 4 centred
-draw_panel_text	-	text x y font colour	adds panel_x and panel_y, then draw_text
+draw_panel_text	x	text x y font colour	adds panel_x and panel_y, then draw_text
 draw_coloured_panel_text	-	text x y colour	sets text_colour around the call
 draw_money	-	prefix amount x y font	format_money, then draw_text
 redraw_text	-	text x y width font	restores the area, then draw_text
@@ -149,10 +149,10 @@ send_packet	-	type send_options target flags data	2 leaves the packet out while 
 start_page	-	draw handler key_handler stop_timer	stores the first three; the last calls stop_page_timer
 advance_game	-	key	0x25 and 0x27 are the arrow keys
 save_or_load	-	mode name	bits of the mode choose what is done with the file
-hire_assistant	-	role person	switch over the four staff tables, 4 designers to 7 commercial managers
+hire_assistant	hired	role person	switch over the four staff tables, 4 designers to 7 commercial managers
 FUN_004244a0	-	role person	the same switch
 FUN_004cce10	-	team role person	the same switch
-unshared_line_percent	-	team role	
+unshared_line_percent	percent_left	team role	
 draw_team_bar	-	redraw	
 show_advice_panel	-	advice	switch on what to advise
 FUN_004d1c00	-	team seat	find_driver(team, seat)
@@ -207,7 +207,7 @@ add_customise_buttons	-	buttons	bits like those of add_panel_buttons
 open_window	-	kind place title flags draw handler key_handler	
 draw_race_buttons	-	unused_button redraw	never read
 report_car_incident	-	car other_car incident	switch over the incident
-point_beside_car	-	car offset	moves the map position sideways by offset
+point_beside_car	place	car offset	moves the map position sideways by offset
 draw_chassis_weight	-	team seat x y redraw	stores chassis_parts_score in chassis[team][seat].weight and draws it
 show_illegal_car_letter_page	-	letter_number	
 show_pit_stops	-	team seat	
@@ -281,15 +281,15 @@ GetFocus	handle	-	Windows
 GetParent	handle	handle	Windows
 fopen	stream	name -	C library
 fclose	-	stream	C library
-fgets	-	text size stream	C library
+fgets	line_read	text size stream	C library
 fprintf	-	stream format	C library
 sprintf	-	text format	C library
 strcpy	-	text text	C library
 strcat	-	text text	C library
 strncpy	-	text text length	C library
 strcmp	-	text text	C library
-strchr	-	text letter	C library
-strrchr	-	text letter	C library
+strchr	found	text letter	C library
+strrchr	found	text letter	C library
 memset	-	buffer - size	C library
 memcpy	-	buffer buffer size	C library
 _itoa	-	number text -	C library
@@ -297,8 +297,8 @@ atoi	entered	text	C library
 toupper	letter	letter	C library
 tolower	letter	letter	C library
 atan2	angle	-	C library
-sin	-	angle	C library
-cos	-	angle	C library
+sin	sine	angle	C library
+cos	cosine	angle	C library
 sponsor_is_available	available	team sponsor unused_flags	never read
 sponsor_offer	money	team sponsor zone	zone_class[zone], sponsors[sponsor].budget
 offer_to_sponsor	signed	sponsor team zone amount races	calls sponsor_offer and sign_sponsor
@@ -346,7 +346,7 @@ move_tag_player	-	player key	tag_players[player]
 tag_player_touches	touched	player	tag_players[player]
 record_split_time	-	car split	cars[car].time_at_line
 last_split_passed	split	car	cars[car].last_split
-split_time	-	car split	switch over the three records
+split_time	split_record	car split	switch over the three records
 setup_becomes_known	-	team seat	teams[team].setup_is_known
 setup_item_changed	-	team seat item	teams[team].setup_is_known
 is_setup_known	-	team seat item	teams[team].setup_is_known
@@ -375,7 +375,7 @@ swap_teams	-	team other_team	exchanges the two records with their staff, drivers
 call_after	-	callback milliseconds	runs a function once, by timer 3
 call_after_in_slot	-	callback milliseconds slot	slot 1 is for an open panel
 next_running_seat_after	-	team seat	next_running_seat from the following seat
-ideal_suspension	-	suspension quickness corner	from the track, the driver and the rain
+ideal_suspension	suspension	suspension quickness corner	from the track, the driver and the rain
 set_ideal_suspension	-	team seat	all four corners
 ideal_tyre_pressure	-	pressure	one step more in the rain
 tyre_pressure_step	-	pressure	dial angle to a step from -3 to 2
@@ -383,7 +383,7 @@ draw_shaded_text	-	text x y width shade	(text, x, y, width, shade)
 plan_incident	-	car incident	picks a random point of the track for it
 laps_to_next_stop	-	car	nearest planned stop or the finish, no more than the fuel allows
 send_car_setup	-	target team seat	packet 0x33
-part_rating	-	team component part	1 to 100, by how new the part is
+part_rating	rating	team component part	1 to 100, by how new the part is
 draw_editor_positions	-	redraw	"L pos", "R pos" and "Total" of the track editor
 refresh_editor_positions	-	redraw	draw_editor_positions between push_window and pop_window
 focus_on_team	-	team	focus_car becomes the next running car of the team
@@ -402,7 +402,7 @@ control_is_disabled	-	control	flag 1
 control_is_dimmed	-	control	flag 2
 draw_toolbar_button	-	control flags	one of the main page buttons
 draw_component	-	component	name, condition and rating on the car pages
-choose_next_seat	-	seat	page_choice_2 becomes the next car; 0 if there is no other
+choose_next_seat	seat	seat	page_choice_2 becomes the next car; 0 if there is no other
 draw_wing_angles	-	page_kind redraw	1 on the wind tunnel page, 4 on the car setup page
 draw_team_car	-	team seat place flags	carovr pictures by livery, with the sponsors
 draw_car_sponsor	-	team place position sponsor redraw	sponsor -1 is the one the team has
@@ -457,12 +457,12 @@ draw_half_size_picture	-	picture x y width height pictures	every second point
 recolour_screen	-	name redraw	passes the screen through a table of 256 colours
 replace_removed_part	-	team component	first part number that has a value
 play_position_tune	-	team	by the position in the championship
-contract_races_to_come	-	team role	longest of this contract and the next
+contract_races_to_come	races	team role	longest of this contract and the next
 next_contract_salary	-	team role	0 when no next contract is signed
 driver_will_not_talk	-	team driver	five meetings already
 team_with_next_staff	-	kind person	team that has signed them for next season, 14 for none
 find_department_head	-	kind team	find_designer, find_engineer, find_mechanic or find_commercial_manager
-ideal_brake_balance	-	team seat	by the weight of the car
+ideal_brake_balance	brake_balance	team seat	by the weight of the car
 draw_outline	-	x y width height colour	(x, y, width, height, colour)
 count_engine_teams	-	engine	teams that use it
 draw_chosen_circuit	-	redraw	frame and picture of chosen_circuit
@@ -479,7 +479,7 @@ offer_new_chassis	-	team seat	"You cannot fit parts to a wrecked chassis"
 draw_gear_ratios	-	redraw	"GEAR RATIOS"
 percentage_of_race	-	percent	in laps of the next race
 top_gear_is_wrong	-	team seat	for the wing angle of the track
-technology_cost	-	team line	(team, line)
+technology_cost	cost	team line	(team, line)
 send_news	-	story subject other_subject	add_news, and packet 0x51
 stop_making_part	-	team component	"you've just acquired a part that we are currently man..."
 send_acquired_part	-	team other_team component is_bought	0 for the half of a swap that goes back
@@ -539,7 +539,7 @@ show_pick_internal_part_panel	-	component	how the function uses them
 send_wing_angles	-	team seat	how the function uses them
 draw_other_car_designs_row	-	row redraw	how the function uses them
 draw_manufacturing_row	-	row redraw	how the function uses them
-part_worth_swapping	-	team other_team component_to_skip	how the function uses them
+part_worth_swapping	component	team other_team component_to_skip	how the function uses them
 draw_range_bar	-	x y width height colour colour_2 first value last flags	how the function uses them
 draw_goods_row	-	row highlighted redraw	how the function uses them
 draw_track_map	-	show	how the function uses them
@@ -550,7 +550,7 @@ write_names	-	file names count	how the function uses them
 play_sound_file	-	name flags	how the function uses them
 sponsor_group_for_team	-	team first count	how the function uses them
 send_event	-	type team value - -	how the function uses them
-next_mail_of_kind	-	team kind start step	how the function uses them
+next_mail_of_kind	message	team kind start step	how the function uses them
 repeat_movie_pixel	-	x y colour count	how the function uses them
 send_team_file	-	target team kind	how the function uses them
 packet_must_be_kept	-	message	how the function uses them
@@ -595,7 +595,7 @@ draw_customise_seat	-	team seat x y colour redraw	how the function uses them
 control_under_mouse_from	-	first	how the function uses them
 draw_car_name_strip	-	control count	how the function uses them
 copy_to_saved_screen	-	x row width height	how the function uses them
-wing_error	-	unused_car x y	never read
+wing_error	wing_error	unused_car x y	never read
 send_tyre_pressure	-	team seat	how the function uses them
 pack_car_setup	-	buffer team seat	how the function uses them
 fit_lowest_rated_parts	-	team seat first_component end_component	how the function uses them
@@ -671,10 +671,10 @@ create_network_game	-	provider	how the function uses them
 destroy_direct_play_player	-	player	how the function uses them
 receive_link_packet	-	packet	how the function uses them
 direct_play_system_message	-	message	how the function uses them
-order_computer_teams	-	teams	how the function uses them
+order_computer_teams	team_total	teams	how the function uses them
 update_course_window	-	car redraw	how the function uses them
 draw_car_on_course	-	car show	how the function uses them
-pit_stop_time	-	driver change_tyres fuel_to_add	0 leaves out the 4 to 5 seconds for tyres
+pit_stop_time	stop_time	driver change_tyres fuel_to_add	0 leaves out the 4 to 5 seconds for tyres
 draw_panel_title	-	as_heading	0 draws the title as plain text without its colon
 show_notice	-	text kind answer	how the function uses them
 show_staff_time_panel	-	line	how the function uses them
@@ -755,3 +755,28 @@ join_direct_play_session	-	session	how the function uses them
 list_direct_play_sessions	-	timeout call context flags	IDirectPlay EnumSessions
 receive_direct_play	-	sender receiver flags message size	IDirectPlay Receive
 draw_assistant_salary	-	control flags	bit 2 shows the changed area
+read_serial_buffer	received	port buffer count milliseconds	its note in names.tsv, or the C or Windows library
+wing_reference_angle	wing_angle	-	its note in names.tsv, or the C or Windows library
+_open	file	name mode permission	its note in names.tsv, or the C or Windows library
+pit_choice_is_fixed	is_fixed	-	its note in names.tsv, or the C or Windows library
+atol	entered	-	its note in names.tsv, or the C or Windows library
+direct_play_packet_limit	packet_limit	-	its note in names.tsv, or the C or Windows library
+wing_angle_for_weather	wing_angle	-	its note in names.tsv, or the C or Windows library
+block_checksum	checksum	count start data	its note in names.tsv, or the C or Windows library
+engineers_free_time	percent_left	-	its note in names.tsv, or the C or Windows library
+sponsors_free_time	percent_left	-	its note in names.tsv, or the C or Windows library
+distance_ahead	distance	-	its note in names.tsv, or the C or Windows library
+GetVersion	windows_version	-	its note in names.tsv, or the C or Windows library
+_hread	bytes_read	-	its note in names.tsv, or the C or Windows library
+SetCursor	old_cursor	-	its note in names.tsv, or the C or Windows library
+abs	size_of_difference	-	its note in names.tsv, or the C or Windows library
+count_absent_teams	absent_teams	-	its note in names.tsv, or the C or Windows library
+find_window_place	window_place	-	its note in names.tsv, or the C or Windows library
+sqrt	root	-	its note in names.tsv, or the C or Windows library
+asin	angle	-	its note in names.tsv, or the C or Windows library
+CreatePalette	palette	-	its note in names.tsv, or the C or Windows library
+SelectPalette	old_palette	-	its note in names.tsv, or the C or Windows library
+qsort	-	table count size compare	its note in names.tsv, or the C or Windows library
+_filelength	-	file	its note in names.tsv, or the C or Windows library
+_close	-	file	its note in names.tsv, or the C or Windows library
+GetTextExtentPoint32A	-	screen text length text_size	its note in names.tsv, or the C or Windows library

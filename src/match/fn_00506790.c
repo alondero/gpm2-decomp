@@ -14,9 +14,9 @@ extern struct player_record link_players[];
 
 int join_link_players(struct player_record *player)
 {
-    int pp;
+    int unread;
 
-    pp = 0;
+    unread = 0;
     if (network_players >= 4) {
         return -1;
     }

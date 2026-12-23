@@ -34,14 +34,14 @@ void draw_circuit_details(int redraw)
     int k;
     int j;
     int amount_5;
-    int local_2;
-    int local_1;
+    int unread_2;
+    int unread_a;
     int the_track;
     char text[132];
 
     the_track = chosen_circuit;
-    local_1 = the_track % 5 * 0x51 + 0x21;
-    local_2 = (the_track / 5 & 3) * 0x64 + 0x32;
+    unread_a = the_track % 5 * 0x51 + 0x21;
+    unread_2 = (the_track / 5 & 3) * 0x64 + 0x32;
     amount_5 = 0;
     k = 0x66;
     text_colour = 0xb;

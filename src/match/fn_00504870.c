@@ -6,8 +6,8 @@ extern int network_player;
 void FUN_00504870()
 {
     int player;
-    char pp;
+    char unread_8;
 
     player = network_player;
-    pp = 3;
+    unread_8 = 3;
 }

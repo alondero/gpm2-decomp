@@ -32,7 +32,7 @@ void show_pick_focus_car_panel(void)
     int local_1;
     int string_ptr_2;
     int the_car;
-    unsigned int local_f4;
+    unsigned int table;
     unsigned char the_abStack_f0[232];
     size_t this_count;
 
@@ -40,12 +40,12 @@ void show_pick_focus_car_panel(void)
     this_count = 0;
     for (; the_car < car_count; the_car = the_car + 1) {
         if ((cars[the_car].status < 8) && (the_car >= 0)) {
-            *(unsigned int *)((int)&local_f4 + this_count * 6) = car_number(the_car);
+            *(unsigned int *)((int)&table + this_count * 6) = car_number(the_car);
             the_abStack_f0[this_count * 6] = (unsigned char)the_car;
             this_count = this_count + 1;
         }
     }
-    qsort(&local_f4, this_count, 6, (void *)compare_unsigned);
+    qsort(&table, this_count, 6, (void *)compare_unsigned);
     for (the_car = 0; the_car < (int)this_count; the_car = the_car + 1) {
         *(unsigned short *)(&focus_choices + the_car * 2) = (unsigned short)the_abStack_f0[the_car * 6];
         if (the_abStack_f0[the_car * 6] == view_car) {

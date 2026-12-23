@@ -32,9 +32,9 @@ void copy_plans_panel_action(void)
     int count_9;
     int control_a;
     int text_5;
-    int local_9;
+    int count_7;
     int title_9;
-    int local_14;
+    int flag_3;
     int text_3;
     int title_7;
     int local_13;
@@ -48,7 +48,7 @@ void copy_plans_panel_action(void)
 
     control_a = panel_control;
     local_13 = page_choice_2;
-    local_14 = 0;
+    flag_3 = 0;
     close_panel(0);
     if (page_context == 6) {
         this_team = player_team;
@@ -66,10 +66,10 @@ void copy_plans_panel_action(void)
         break;
     case 1:
         count_9 = 0;
-        local_9 = count_9;
+        count_7 = count_9;
         if (page_context == 6) {
             for (c = 0; c < 3; c++) {
-                local_9++;
+                count_7++;
                 if (copy_car_plans(page_choice_1, page_choice_2, this_team, c) != 0) {
                     count_9++;
                 }
@@ -78,14 +78,14 @@ void copy_plans_panel_action(void)
         else {
             for (c = 0; c < 3; c++) {
                 if (c != page_choice_2) {
-                    local_9++;
+                    count_7++;
                     if (copy_car_plans(page_choice_1, page_choice_2, this_team, c) != 0) {
                         count_9++;
                     }
                 }
             }
         }
-        if (count_9 == local_9) {
+        if (count_9 == count_7) {
             LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
             the_title = (int)title_buffer;
             LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
@@ -146,7 +146,7 @@ void copy_plans_panel_action(void)
             text_4 = (int)text_buffer;
             show_message(main_window, text_4, title_8, 0);
         }
-        local_14 = 1;
+        flag_3 = 1;
         break;
     case 4:
         if (page_context == 6) {
@@ -171,11 +171,11 @@ void copy_plans_panel_action(void)
             if (network_mode != 0) {
                 send_car_setup(0xfe, page_choice_1, page_choice_2);
             }
-            local_14 = 1;
+            flag_3 = 1;
         }
         break;
     }
-    if (local_14 != 0) {
+    if (flag_3 != 0) {
         reload_part_pictures();
     }
     else {

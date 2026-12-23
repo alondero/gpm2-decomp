@@ -42,12 +42,12 @@ __declspec(dllimport) int __stdcall ReleaseCapture(void);
 void merchandise_page_action(void)
 {
     char races_2;
-    int local_1;
+    int this_flag;
     int text_4;
     int this_control_value;
     int row_2;
     int title_9;
-    int local_2;
+    int flag_6;
     int local_3;
     int this_amount;
 
@@ -78,40 +78,40 @@ void merchandise_page_action(void)
         text_colour = 0xb;
         if (ui_mode == 0xa) {
             if (panel_event == 3) {
-                local_1 = 1;
+                this_flag = 1;
             }
             else {
-                local_1 = 0;
+                this_flag = 0;
             }
         }
         else {
             if (page_event == 3) {
-                local_1 = 1;
+                this_flag = 1;
             }
             else {
-                local_1 = 0;
+                this_flag = 0;
             }
         }
-        if (local_1 != 0) {
+        if (this_flag != 0) {
         }
         else {
             if (ui_mode == 0xa) {
                 if (panel_event == 1) {
-                    local_2 = 1;
+                    flag_6 = 1;
                 }
                 else {
-                    local_2 = 0;
+                    flag_6 = 0;
                 }
             }
             else {
                 if (page_event == 1) {
-                    local_2 = 1;
+                    flag_6 = 1;
                 }
                 else {
-                    local_2 = 0;
+                    flag_6 = 0;
                 }
             }
-            if (local_2 != 0) {
+            if (flag_6 != 0) {
                 row_2 = page_choice_3;
                 if (ui_mode == 0xa) {
                     page_choice_3 = panel_controls[panel_control].value;

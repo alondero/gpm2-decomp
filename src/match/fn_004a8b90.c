@@ -15,16 +15,16 @@ int fit_legal_driver_aids(int team, int seat);
 
 void start_race(void)
 {
-    int local_8;
+    int this_flag;
     int other_team;
-    unsigned int local_1;
+    unsigned int unread_a;
     unsigned int this_problems;
     int the_seat;
 
     other_team = 0;
     the_seat = 0;
-    local_1 = 0;
-    local_8 = 1;
+    unread_a = 0;
+    this_flag = 1;
     this_problems = 0;
     clear_events();
     for (; other_team < 0xd; other_team = other_team + 1) {
@@ -34,7 +34,7 @@ void start_race(void)
                     if (find_driver(other_team, the_seat) != 0) {
                         add_event(10, other_team, 2, 10, the_seat, this_problems, 0xffffffff);
                         if (teams[other_team].control == 1) {
-                            local_8 = 0;
+                            this_flag = 0;
                         }
                         else {
                             fit_legal_driver_aids(other_team, the_seat);
@@ -44,7 +44,7 @@ void start_race(void)
             }
         }
     }
-    if (local_8 != 0) {
+    if (this_flag != 0) {
         stop_time_limit();
         page_choice_1 = 0;
         go_to_race();

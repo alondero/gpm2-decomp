@@ -18,13 +18,13 @@ void set_grid_from_qualifying(void)
     int other_car;
     int other_seconds_4;
     int the_other_minutes;
-    int local_13;
-    char local_9[4];
-    char local_8[4];
-    char local_12[460];
+    int unread_9;
+    int local_9[1];
+    int local_8[1];
+    int local_12[115];
 
     other_car = 0;
-    local_13 = 0;
+    unread_9 = 0;
     local_1 = 0x27;
     this_car = 0;
     for (; other_car < 0x27; other_car++) {
@@ -58,25 +58,25 @@ void set_grid_from_qualifying(void)
         cars[other_car].grid_slot = local_1 - 1;
     }
     for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
-        *(int *)(local_9 + this_other_car * 0xc) = cars[this_other_car].qualifying_minutes;
-        *(int *)(local_8 + this_other_car * 0xc) = cars[this_other_car].qualifying_seconds;
-        *(int *)(local_12 + this_other_car * 0xc) = cars[this_other_car].qualifying_fraction;
+        local_9[this_other_car * 3] = cars[this_other_car].qualifying_minutes;
+        local_8[this_other_car * 3] = cars[this_other_car].qualifying_seconds;
+        local_12[this_other_car * 3] = cars[this_other_car].qualifying_fraction;
     }
     for (other_car = 0; other_car < 0x27; other_car++) {
         other_fraction_8 = 0x2710;
         other_seconds_4 = other_fraction_8;
         the_other_minutes = other_seconds_4;
         for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
-            if (time_is_faster(0, *(int *)(local_9 + this_other_car * 0xc), *(int *)(local_8 + this_other_car * 0xc), *(int *)(local_12 + this_other_car * 0xc), 0, the_other_minutes, other_seconds_4, other_fraction_8) != 0) {
+            if (time_is_faster(0, local_9[this_other_car * 3], local_8[this_other_car * 3], local_12[this_other_car * 3], 0, the_other_minutes, other_seconds_4, other_fraction_8) != 0) {
                 this_car = this_other_car;
-                the_other_minutes = *(int *)(local_9 + this_other_car * 0xc);
-                other_seconds_4 = *(int *)(local_8 + this_other_car * 0xc);
-                other_fraction_8 = *(int *)(local_12 + this_other_car * 0xc);
+                the_other_minutes = local_9[this_other_car * 3];
+                other_seconds_4 = local_8[this_other_car * 3];
+                other_fraction_8 = local_12[this_other_car * 3];
             }
         }
         cars[this_car].grid_slot = other_car;
-        *(int *)(local_9 + this_car * 0xc) = 0x2710;
-        *(int *)(local_8 + this_car * 0xc) = 0x2710;
-        *(int *)(local_12 + this_car * 0xc) = 0x2710;
+        local_9[this_car * 3] = 0x2710;
+        local_8[this_car * 3] = 0x2710;
+        local_12[this_car * 3] = 0x2710;
     }
 }

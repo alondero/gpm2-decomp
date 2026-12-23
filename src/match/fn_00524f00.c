@@ -12,7 +12,7 @@ void show_editor_speeds();
 void mark_editor_point(int right_side)
 {
     int pp;
-    int mm;
+    int the_editor_left_position;
 
     pp = find_course_point(mouse_x, mouse_y);
     if (pp != -1) {
@@ -22,9 +22,9 @@ void mark_editor_point(int right_side)
             editor_right_position = pp;
         }
         if (editor_right_position < editor_left_position) {
-            mm = editor_left_position;
+            the_editor_left_position = editor_left_position;
             editor_left_position = editor_right_position;
-            editor_right_position = mm;
+            editor_right_position = the_editor_left_position;
         }
         draw_editor_course(1);
         show_editor_speeds();

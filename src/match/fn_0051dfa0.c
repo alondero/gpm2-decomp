@@ -8,9 +8,9 @@ void open_live_results();
 
 void leave_race_page()
 {
-    int pp;
+    int unread;
 
-    pp = 0;
+    unread = 0;
     control_pictures = page_button_pictures;
     race_page_open = 0;
     load_file("compicon.edy", graphics_buffer, 0xa000);

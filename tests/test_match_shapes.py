@@ -206,6 +206,30 @@ def test_an_array_can_keep_its_address_sums():
     assert any("*(int *)((char *)&_f.local_c[0] + _f.i * 4)" in version and "int local_c[3];" in version for version in versions)
 
 
+WORDS = """void FUN_00401000(int i)
+{
+    char local_10[16];
+
+    memset(local_10, 0, 0x10);
+    *(int *)local_10 = 1;
+    *(int *)((local_10 + 8)) = 2;
+    use(*(int *)(local_10 + i * 4), *(int *)(local_10 + i * 4 + 4));
+}
+"""
+
+
+def test_a_buffer_that_is_only_read_as_words_is_an_array_of_words():
+    text = match_shapes.with_types(WORDS)[0]
+    assert "int local_10[4];" in text and "memset(local_10, 0, 0x10);" in text
+    assert "    local_10[0] = 1;" in text and "    local_10[2] = 2;" in text
+    assert "use(local_10[i], local_10[i + 1]);" in text
+
+
+@pytest.mark.parametrize("other", ["*(short *)local_10 = 1;", "strcpy((int)(local_10 + 4), 1);", "local_10[3] = 0;", "*(int *)(local_10 + i) = 1;"])
+def test_a_buffer_with_other_uses_stays_a_buffer(other):
+    assert match_shapes.with_types(WORDS.replace("*(int *)local_10 = 1;", other)) == []
+
+
 def test_a_copy_made_only_for_a_step_and_a_test_goes():
     text = "void FUN_00401000(void)\n{\n    unsigned char local_4;\n\n    local_4 = picture;\n    picture++;\n    if (local_4 == 5) {\n        picture = 0;\n    }\n}\n"
     text = match_shapes.with_steps(text)[0]

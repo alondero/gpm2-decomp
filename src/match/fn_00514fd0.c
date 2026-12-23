@@ -72,7 +72,7 @@ extern int strcpy();
 void pit_stops_page_action(void)
 {
     struct {
-        char local_8[2];
+        char stop_time[2];
         short local_6;
     } record_8;
     int local_8;
@@ -82,14 +82,14 @@ void pit_stops_page_action(void)
     int title_a;
     struct {
         int control;
-        int local_f0;
+        int page_choice_3;
         int local_ec;
         int lap;
         int stop_counter;
         int stop_time;
     } packet_3;
     int car_5;
-    int local_d8;
+    int pit_lap_7;
     int the_title;
     int this_format;
     int text;
@@ -136,8 +136,8 @@ void pit_stops_page_action(void)
             show_message(main_window, text, the_title, 0);
             return;
         }
-        *(int *)record_8.local_8 = pit_stop_time(cars[page_choice_3].driver, cars[page_choice_3].tyre_set - tyre_set_before_stop == 0 ? 0 : 1, cars[page_choice_3].fuel_to_add);
-        cars[page_choice_3].stop_time = *(short *)record_8.local_8;
+        *(int *)record_8.stop_time = pit_stop_time(cars[page_choice_3].driver, cars[page_choice_3].tyre_set - tyre_set_before_stop == 0 ? 0 : 1, cars[page_choice_3].fuel_to_add);
+        cars[page_choice_3].stop_time = *(short *)record_8.stop_time;
         if (pit_repair_changed != 0) {
             cars[page_choice_3].stop_time = cars[page_choice_3].stop_time + (pit_repair_time * 0x64 & 0xffff);
         }
@@ -159,7 +159,7 @@ void pit_stops_page_action(void)
                 strcat((int)text_12, text_a);
             }
             if (active_control == 1) {
-                record_pit_time(page_choice_3, *(short *)record_8.local_8);
+                record_pit_time(page_choice_3, *(short *)record_8.stop_time);
             }
             LoadStringA(app_instance, 0x1cb8, (int)text_buffer, 0xff);
             this_title = (int)text_buffer;
@@ -173,8 +173,8 @@ void pit_stops_page_action(void)
         raise_stop_counter(page_choice_3);
         if (network_mode != 0 && session_type == 5 && network_player != 0) {
             packet_3.control = active_control;
-            packet_3.local_f0 = page_choice_3;
-            packet_3.local_ec = *(short *)record_8.local_8;
+            packet_3.page_choice_3 = page_choice_3;
+            packet_3.local_ec = *(short *)record_8.stop_time;
             packet_3.lap = cars[page_choice_3].lap;
             packet_3.stop_counter = cars[page_choice_3].stop_counter;
             packet_3.stop_time = cars[page_choice_3].stop_time;
@@ -350,14 +350,14 @@ void pit_stops_page_action(void)
                     cars[page_choice_3].pit_lap[active_control - 0xf >> 1] = atoi((int)(page_text + active_control * 0x32));
                 }
                 else {
-                    local_d8 = (int)&cars[page_choice_3].pit_lap[active_control - 0xe >> 1];
-                    if (*(unsigned char *)(local_d8) == 0xff) {
+                    pit_lap_7 = (int)&cars[page_choice_3].pit_lap[active_control - 0xe >> 1];
+                    if (*(unsigned char *)(pit_lap_7) == 0xff) {
                         if (active_control < 0x10 || cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] != 0xff) {
-                            *(char *)(local_d8) = (active_control - 0xe >> 1) * 0xa + 0xa;
-                            if (cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] > *(unsigned char *)(local_d8)) {
-                                *(char *)(local_d8) = cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] + 1;
+                            *(char *)(pit_lap_7) = (active_control - 0xe >> 1) * 0xa + 0xa;
+                            if (cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] > *(unsigned char *)(pit_lap_7)) {
+                                *(char *)(pit_lap_7) = cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] + 1;
                             }
-                            sprintf((int)(page_text + (active_control + 1) * 0x32), "%d", *(unsigned char *)(local_d8));
+                            sprintf((int)(page_text + (active_control + 1) * 0x32), "%d", *(unsigned char *)(pit_lap_7));
                             page_controls[active_control].pressed_picture = 0xc;
                             page_controls[active_control].picture = 0xd;
                             draw_control(active_control, 0);
@@ -372,7 +372,7 @@ void pit_stops_page_action(void)
                     }
                     else {
                         if (active_control > 0x12 || cars[page_choice_3].pit_lap[active_control - 0xc >> 1] == 0xff) {
-                            *(char *)(local_d8) = 0xff;
+                            *(char *)(pit_lap_7) = 0xff;
                             page_controls[active_control].pressed_picture = 0xa;
                             page_controls[active_control].picture = 0xb;
                             draw_control(active_control, 0);

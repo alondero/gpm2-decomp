@@ -139,7 +139,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         int lparam_2;
         int dc_2;
         int result;
-        int local_48;
+        int found;
         char paint[64];
         int lparam_3;
     } _f;
@@ -214,10 +214,10 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
                 else {
                     if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".wav") == 0) {
                         strcpy((int)commentary_text, (int)_f.name);
-                        _f.local_48 = strchr((int)commentary_text, 0);
-                        *(char *)(_f.local_48) = 0x21;
-                        _f.local_48++;
-                        *(char *)(_f.local_48) = 0;
+                        _f.found = strchr((int)commentary_text, 0);
+                        *(char *)(_f.found) = 0x21;
+                        _f.found++;
+                        *(char *)(_f.found) = 0;
                         for (_f.i = 0; _f.i < 0x14; _f.i++) {
                             *(char *)(commentary_text + _f.i) = *(char *)((commentary_text + 16) + _f.i);
                         }

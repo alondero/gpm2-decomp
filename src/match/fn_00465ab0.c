@@ -126,7 +126,7 @@ void draw_mechanics_report_page(void)
         int component;
         int team;
         int local_7f4;
-        int local_7f0;
+        int table;
         unsigned char local_7ec;
         char pad_1[1];
         int local_7ea;
@@ -136,7 +136,7 @@ void draw_mechanics_report_page(void)
         unsigned char local_7e0;
         char pad_3[151];
         char buffer[4];
-        char local_744[32];
+        int local_744[8];
         int local_724;
         char pad_4[8];
         int local_718;
@@ -230,7 +230,7 @@ void draw_mechanics_report_page(void)
     work_out_performance(0);
     memset((int)_f.buffer, 0, 0x1e0);
     for (_f.local_7f4 = 0; _f.local_7f4 < 0x28; _f.local_7f4++) {
-        *(int *)(_f.local_744 + _f.local_7f4 * 0xc) = 0x7fff;
+        _f.local_744[_f.local_7f4 * 3] = 0x7fff;
     }
     _f.other_part = (int)(chassis[page_choice_1][page_choice_2].part);
     for (_f.team = 0; _f.team < 0xd; _f.team++) {
@@ -242,8 +242,8 @@ void draw_mechanics_report_page(void)
                     if (*(int *)(_f.buffer + _f.component * 0xc) < _f.line_progress_10) {
                         *(int *)(_f.buffer + _f.component * 0xc) = _f.line_progress_10;
                     }
-                    if (*(int *)(_f.local_744 + _f.component * 0xc) > _f.line_progress_10) {
-                        *(int *)(_f.local_744 + _f.component * 0xc) = _f.line_progress_10;
+                    if (_f.local_744[_f.component * 3] > _f.line_progress_10) {
+                        _f.local_744[_f.component * 3] = _f.line_progress_10;
                     }
                 }
                 for (_f.component = 0; _f.component < 9; _f.component++) {
@@ -251,8 +251,8 @@ void draw_mechanics_report_page(void)
                     if (*(int *)(_f.buffer + (_f.component + 0x13) * 0xc) < _f.line_progress_10) {
                         *(int *)(_f.buffer + (_f.component + 0x13) * 0xc) = _f.line_progress_10;
                     }
-                    if (*(int *)(_f.local_744 + (_f.component + 0x13) * 0xc) > _f.line_progress_10) {
-                        *(int *)(_f.local_744 + (_f.component + 0x13) * 0xc) = _f.line_progress_10;
+                    if (_f.local_744[(_f.component + 0x13) * 3] > _f.line_progress_10) {
+                        _f.local_744[(_f.component + 0x13) * 3] = _f.line_progress_10;
                     }
                 }
                 if (*(short *)(_f.part + 0x80) > _f.local_5d4) {
@@ -635,25 +635,25 @@ void draw_mechanics_report_page(void)
                 if (part_can_be_changed(page_choice_1, page_choice_2, _f.local_7f4) != 0) {
                     _f.last += 0x64;
                     _f.value += *(short *)(_f.other_part + _f.local_7f4 * 2 + 0x2e);
-                    *(int *)((char *)&_f.local_7f0 + _f.component * 6) = *(short *)(_f.other_part + _f.local_7f4 * 2 + 0x2e);
+                    *(int *)((char *)&_f.table + _f.component * 6) = *(short *)(_f.other_part + _f.local_7f4 * 2 + 0x2e);
                     *(char *)((char *)&_f.local_7ec + _f.component * 6) = (char)_f.local_7f4;
                     _f.component++;
                 }
             }
-            qsort((int)&_f.local_7f0, _f.component, 6, (int)compare_unsigned);
-            if (_f.local_7f0 == 0x64) {
+            qsort((int)&_f.table, _f.component, 6, (int)compare_unsigned);
+            if (_f.table == 0x64) {
                 LoadStringA(app_instance, 0x264b, (int)text_buffer, 0xff);
                 _f.text_3 = (int)text_buffer;
                 strcpy((int)&_f.text_18, _f.text_3);
             }
             else {
-                if ((unsigned int)_f.local_7f0 >= 0x5a) {
+                if ((unsigned int)_f.table >= 0x5a) {
                     LoadStringA(app_instance, 0x3b88, (int)text_buffer, 0xff);
                     _f.text_2 = (int)text_buffer;
                     strcpy((int)&_f.text_18, _f.text_2);
                 }
                 else {
-                    if (_f.local_7f0 == 0) {
+                    if (_f.table == 0) {
                         LoadStringA(app_instance, 0x264c, (int)text_buffer, 0xff);
                         _f.format_4 = (int)text_buffer;
                         sprintf((int)&_f.text_18, _f.format_4, *(int *)(component_names + _f.local_7ec * 4));

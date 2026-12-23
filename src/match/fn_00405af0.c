@@ -6,10 +6,10 @@ void show_page();
 
 void show_page_under_panel(int flags)
 {
-    int aa;
+    int the_ui_mode;
 
-    aa = ui_mode;
+    the_ui_mode = ui_mode;
     ui_mode = 0xb;
     show_page(flags);
-    ui_mode = aa;
+    ui_mode = the_ui_mode;
 }

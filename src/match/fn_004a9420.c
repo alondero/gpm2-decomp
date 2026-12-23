@@ -35,7 +35,7 @@ void draw_session_times_page(void)
     int format_b;
     int format_2;
     int local_3;
-    int local_2;
+    int flag;
     int local_1;
     char this_result[28];
     int grid_slot_4;
@@ -82,12 +82,12 @@ void draw_session_times_page(void)
         for (car_2 = 0; car_2 < 0x27; car_2++) {
             if (cars[car_2].grid_slot == grid_slot_4 && *(int *)(shown_grid_slots + car_2 * 4) == 0) {
                 if (cars[car_2].status == 2 || cars[car_2].status == 0x16) {
-                    local_2 = 1;
+                    flag = 1;
                 }
                 else {
-                    local_2 = 0;
+                    flag = 0;
                 }
-                if (local_2 != 0) {
+                if (flag != 0) {
                     *(int *)(shown_grid_slots + car_2 * 4) = 1;
                     break;
                 }

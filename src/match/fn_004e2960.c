@@ -6,10 +6,10 @@
 
 int gear_ratio_error(int team, int seat)
 {
-    int local_8;
+    int unread;
     int the_gear_ratio;
 
-    local_8 = 0;
+    unread = 0;
     the_gear_ratio = chassis[team][seat].gear_ratio[chassis[team][seat].gears - 2];
     if (current_track.wing_angle < 0x20) {
         if (the_gear_ratio < 0x65) {

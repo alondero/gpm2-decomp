@@ -38,7 +38,7 @@ void draw_worn_parts_mail(int team)
     int this_text;
     int y_2;
     int c;
-    int local_e4;
+    int flag_4;
     int the_text;
     int seat_4;
     int format_9;
@@ -48,7 +48,7 @@ void draw_worn_parts_mail(int team)
 
     y_2 = 0x69;
     c = 0;
-    local_e4 = 0;
+    flag_4 = 0;
     LoadStringA(app_instance, 0xfd2, (int)text_buffer, 0xff);
     this_text = (int)text_buffer;
     draw_text(this_text, 0x78, 0x64, 0);
@@ -87,7 +87,7 @@ void draw_worn_parts_mail(int team)
                 }
             }
             if (count_8 >= 3) {
-                local_e4 = 1;
+                flag_4 = 1;
             }
             if (mail[team][page_choice_3].values[seat_4] == 0) {
                 y_2 += 0x10;
@@ -101,7 +101,7 @@ void draw_worn_parts_mail(int team)
         }
     }
     y_2 = c;
-    if (local_e4 != 0) {
+    if (flag_4 != 0) {
         y_2 += 0x10;
         LoadStringA(app_instance, 0x2295, (int)text_buffer, 0xff);
         text_2 = (int)text_buffer;

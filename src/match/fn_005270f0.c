@@ -14,11 +14,11 @@ void load_car_setup_page();
 
 void return_from_testing()
 {
-    int pp;
+    int unread;
 
     current_track = tracks[season_tracks[race_index]];
     load_icon_bar();
-    pp = 1;
+    unread = 1;
     goto dispatch;
 body:
     if (circuit_choice_from_setup == 0) {

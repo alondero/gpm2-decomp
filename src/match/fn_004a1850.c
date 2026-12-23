@@ -7,9 +7,9 @@ void restore_window();
 
 void refresh_windows()
 {
-    int aa;
+    int unread;
 
-    aa = 0;
+    unread = 0;
     refresh_helicopter_title();
     redraw_small_windows();
     restore_window(0);

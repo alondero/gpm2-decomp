@@ -29,12 +29,12 @@ void draw_sponsor_zones_page(void)
     int text_4;
     int text_2;
     int the_text;
-    int local_1;
+    int unread_a;
     int y;
     int x;
     char this_name[32];
 
-    local_1 = 0;
+    unread_a = 0;
     y = 0x154;
     x = 0xfa;
     load_backdrop("spondeal.pcx", 0x34);

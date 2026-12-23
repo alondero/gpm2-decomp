@@ -69,7 +69,7 @@ void draw_personnel_summary_page(void)
     char *slot0_2;
     char *slot20_2;
     int local_2;
-    unsigned int local_1;
+    unsigned int unread_2;
     int this_loopj;
     int switchi_2;
     int the_ypos;
@@ -135,7 +135,7 @@ void draw_personnel_summary_page(void)
     text_colour = 0xdc;
     for (switchi_2 = 0; switchi_2 < 0xf; switchi_2 = switchi_2 + 1) {
         engine_seasons_8 = -1;
-        local_1 = -1;
+        unread_2 = -1;
         trimmed_2[0] = 0;
         switch(switchi_2) {
         case 0:

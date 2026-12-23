@@ -26,13 +26,13 @@ void choose_next_calendar(void)
     int this_roll;
     int local_2;
     int roll_a;
-    int local_1;
+    int unread_a;
     int roll_5;
     char buffer_k[80];
 
     roll_a = -2;
     roll_3 = (rand() << 4) / 0x7fff;
-    local_1 = 2;
+    unread_a = 2;
     local_8 = -2;
     this_roll = 0;
     roll_5 = -1;

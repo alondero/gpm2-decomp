@@ -36,11 +36,11 @@ void draw_research_project_page(void)
     char *slot5_2;
     char *slot4_2;
     int g;
-    unsigned int local_8;
+    unsigned int line_needed;
     char *slot3_2;
     char *slot2_2;
     char *slot1_2;
-    int local_15;
+    int the_line_done;
     char *slot0_2;
     char this_text[200];
     char *this_slot9;
@@ -95,13 +95,13 @@ void draw_research_project_page(void)
         LoadStringA(app_instance, k + 0x26bf, &text_buffer, 0xff);
         slot7_2 = &text_buffer;
         draw_text(slot7_2, 0x28, i + 2, 0);
-        local_8 = ((unsigned int *)(&teams[player_team].line_needed[page_choice_2]))[k];
-        local_15 = ((int *)(&teams[player_team].line_done[page_choice_2]))[k];
-        if (local_8 == 0) {
+        line_needed = ((unsigned int *)(&teams[player_team].line_needed[page_choice_2]))[k];
+        the_line_done = ((int *)(&teams[player_team].line_done[page_choice_2]))[k];
+        if (line_needed == 0) {
             local_2 = 0;
         }
         else {
-            local_2 = (unsigned int)(local_15 * 100) / local_8;
+            local_2 = (unsigned int)(the_line_done * 100) / line_needed;
         }
         local_2 = local_2 >= 100 ? 100 : local_2;
         if (local_2 == 0) {

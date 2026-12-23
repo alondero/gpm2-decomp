@@ -32,7 +32,7 @@ void advance_lines(int team)
     int local_14;
     int line_progress_n_9;
     int local_3[11] = {0xa, 0xa, 0xa, 0xa, 0xa, 0xa, 0xa, 0xa, 0xa, 0xa, 0xa};
-    char local_4c_a[40];
+    int local_4c_a[10];
     int count_7;
     int local_20_c;
     int local_1c;
@@ -40,12 +40,12 @@ void advance_lines(int team)
     int local_14_c;
     int local_10_g;
     int local_8;
-    int local_4_l;
+    int unread_8;
 
-    local_4_l = 0;
+    unread_8 = 0;
     count_7 = 0;
     for (k = 0; k < 9; k++) {
-        *(int *)(local_4c_a + k * 4) = teams[team].line_progress[k] / 0xa;
+        local_4c_a[k] = teams[team].line_progress[k] / 0xa;
         if (teams[team].line_progress[k] < 0x64) {
             week_work_l = work_on_line(team, k);
             local_15 = week_work_l.design;
@@ -122,7 +122,7 @@ void advance_lines(int team)
             }
             if ((unsigned int)teams[team].line_done[k].design >= local_14_c && (unsigned int)teams[team].line_done[k].engineering >= local_14_c && (unsigned int)teams[team].line_done[k].mechanics >= (unsigned int)local_14_c >> 2) {
                 teams[team].line_progress[k] = (unsigned char)local_3[teams[team].line_progress[k] / 0xa] + teams[team].line_progress[k];
-                if (teams[team].line_progress[k] / 0xa != *(int *)(local_4c_a + k * 4)) {
+                if (teams[team].line_progress[k] / 0xa != local_4c_a[k]) {
                     local_c_g |= 0x20;
                     teams[team].line_done[k].mechanics = 0;
                     teams[team].line_done[k].engineering = teams[team].line_done[k].mechanics;

@@ -44,7 +44,7 @@ void draw_acquire_part_panel(void)
     int format_7;
     int format_6;
     int format;
-    int local_b0;
+    int rating_m;
     int c;
     int this_amount;
     char part_index[4];
@@ -80,23 +80,23 @@ void draw_acquire_part_panel(void)
             draw_panel_text((int)text_9, a, 0xe6, 0, 0x64);
             other_part_m = newest_part(page_choice_1, page_choice_3);
             draw_shadowed_picture((page_choice_3 - first_listed_component) * 2 + 1, x_a + panel_x, panel_y + 0xe8, 0x3c, 0x2c, page_button_pictures);
-            local_b0 = part_rating(page_choice_1, page_choice_3, other_part_m);
+            rating_m = part_rating(page_choice_1, page_choice_3, other_part_m);
             if (teams[page_choice_1].part_owned[page_choice_3][other_part_m] == *(unsigned char *)(part_count + page_choice_3) - 1) {
                 other_part_m = *(unsigned char *)(part_count + page_choice_3) - 1;
             }
             LoadStringA(app_instance, 0x222a, (int)text_buffer, 0xff);
             format_7 = (int)text_buffer;
-            sprintf((int)text_9, format_7, part_name(page_choice_1, page_choice_2, page_choice_3, other_part_m, (int)part_index), local_b0);
+            sprintf((int)text_9, format_7, part_name(page_choice_1, page_choice_2, page_choice_3, other_part_m, (int)part_index), rating_m);
             draw_panel_text((int)text_9, a, 0xf6, 0, 0xdc);
             other_part_m = newest_part(player_team, page_choice_3);
             draw_shadowed_picture((page_choice_3 - first_listed_component) * 2 + 1, x_a + panel_x, panel_y + 0xe6, 0x3c, 0x2c, page_button_pictures);
-            local_b0 = part_rating(player_team, page_choice_3, other_part_m);
+            rating_m = part_rating(player_team, page_choice_3, other_part_m);
             if (teams[player_team].part_owned[page_choice_3][other_part_m] == *(unsigned char *)(part_count + page_choice_3) - 1) {
                 other_part_m = *(unsigned char *)(part_count + page_choice_3) - 1;
             }
             LoadStringA(app_instance, 0x222b, (int)text_buffer, 0xff);
             this_format = (int)text_buffer;
-            sprintf((int)text_9, this_format, part_name(page_choice_1, page_choice_2, page_choice_3, other_part_m, (int)part_index), local_b0);
+            sprintf((int)text_9, this_format, part_name(page_choice_1, page_choice_2, page_choice_3, other_part_m, (int)part_index), rating_m);
             draw_panel_text((int)text_9, a, 0x106, 0, 0xdc);
         }
     }

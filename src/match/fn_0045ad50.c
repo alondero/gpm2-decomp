@@ -47,10 +47,10 @@ void part_shelf_panel_action(void)
     int local_4;
     int the_car;
     int this_place;
-    int local_3;
+    int flag;
     int local_1;
     int i;
-    int local_2;
+    int flag_k;
 
     if (ui_mode == 0xa) {
         local_1 = panel_controls[panel_control].value;
@@ -106,41 +106,41 @@ void part_shelf_panel_action(void)
         }
         if (ui_mode == 0xa) {
             if (panel_event == 3) {
-                local_2 = 1;
+                flag_k = 1;
             }
             else {
-                local_2 = 0;
+                flag_k = 0;
             }
         }
         else {
             if (page_event == 3) {
-                local_2 = 1;
+                flag_k = 1;
             }
             else {
-                local_2 = 0;
+                flag_k = 0;
             }
         }
-        if (local_2 != 0) {
+        if (flag_k != 0) {
             draw_part_shelf_message(0, 1);
         }
         else {
             if (ui_mode == 0xa) {
                 if (panel_event == 1) {
-                    local_3 = 1;
+                    flag = 1;
                 }
                 else {
-                    local_3 = 0;
+                    flag = 0;
                 }
             }
             else {
                 if (page_event == 1) {
-                    local_3 = 1;
+                    flag = 1;
                 }
                 else {
-                    local_3 = 0;
+                    flag = 0;
                 }
             }
-            if (local_3 != 0) {
+            if (flag != 0) {
                 draw_part_shelf_message(panel_control - 1, 1);
             }
             else {

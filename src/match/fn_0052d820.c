@@ -57,7 +57,7 @@ void two_cars_page_action(void)
     int title_9;
     int the_control;
     int the_value;
-    int local_1;
+    int unread_a;
     int text_5;
     int control_value_2;
     int title_h;
@@ -65,7 +65,7 @@ void two_cars_page_action(void)
     int title_8;
     int control_3;
     int text_4;
-    int local_28;
+    int pace_l;
     int the_car;
     int local_15;
     int other_control_5;
@@ -209,15 +209,15 @@ void two_cars_page_action(void)
         case 0x40:
         case 0x41:
         case 0x50:
-            local_1 = 0;
+            unread_a = 0;
             other_control_5 = (control_value_2 - 0x3c) / 2;
-            local_28 = (&cars[focus_car].pace)[other_control_5];
+            pace_l = (&cars[focus_car].pace)[other_control_5];
             the_value = (mouse_x - page_controls[active_control].left) - 2;
             if (network_mode != 0 && network_player != 0) {
                 send_race_action(0, focus_car, other_control_5 + 1, the_value, 0);
             }
             set_race_slider(other_control_5, the_value);
-            if (local_28 != the_value) {
+            if (pace_l != the_value) {
                 draw_two_cars_panel(1, 1);
             }
             break;

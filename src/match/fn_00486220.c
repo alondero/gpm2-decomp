@@ -41,11 +41,11 @@ extern int clear_driver_messages();
 void prepare_session(void)
 {
     int this_car;
-    int local_1;
-    int local_4;
+    int ability;
+    int position_2;
     int count_p;
     int count;
-    char local_2[56];
+    int unread_2[14];
     int k;
     int the_count;
     int the_mechanic;
@@ -54,7 +54,7 @@ void prepare_session(void)
     clear_session();
     clear_split_times();
     for (this_car = 0; this_car < 0xd; this_car++) {
-        *(int *)(local_2 + this_car * 4) = teams[this_car].position;
+        unread_2[this_car] = teams[this_car].position;
     }
     if ((race_flags & 8) != 0) {
         for (this_car = 0; this_car < 3; this_car++) {
@@ -137,7 +137,7 @@ void prepare_session(void)
         }
     }
     else {
-        local_4 = 0x27;
+        position_2 = 0x27;
         the_count = 0;
         for (this_car = 0; this_car < 0x27; this_car++) {
             if (cars[this_car].status < 8 && cars[this_car].grid_slot < 0x1a) {
@@ -161,7 +161,7 @@ void prepare_session(void)
             }
             else {
                 cars[this_car].state = 0x8e;
-                cars[this_car].position = local_4;
+                cars[this_car].position = position_2;
             }
         }
     }
@@ -196,11 +196,11 @@ void prepare_session(void)
             if (the_mechanic < 0 || the_mechanic >= 0x20) {
                 the_mechanic = 0;
             }
-            local_1 = mechanics[the_mechanic].ability * 0x32;
+            ability = mechanics[the_mechanic].ability * 0x32;
             for (k = 1; k < 6; k++) {
-                local_1 += team_transport[this_car].staff[2][k] * (k + 1) * 0x14;
+                ability += team_transport[this_car].staff[2][k] * (k + 1) * 0x14;
             }
-            teams[this_car].mechanics.available = local_1 >> 2;
+            teams[this_car].mechanics.available = ability >> 2;
         }
         else {
             teams[this_car].mechanics.available = mechanics_capacity(find_mechanic(this_car)) >> 2;

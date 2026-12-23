@@ -40,11 +40,11 @@ void draw_race_order_list(void)
     int local_24c_l;
     int local_248_m;
     int local_244_m;
-    int local_240_m;
+    int status_j;
     int b;
     int local_238_m;
     int local_230_l;
-    char local_22c_k[4];
+    int local_22c_k[1];
     char local_228_l[152];
     int count_7;
     int car_4;
@@ -64,8 +64,8 @@ void draw_race_order_list(void)
 
     count_7 = 0;
     for (car_4 = 0; car_4 < 0x27; car_4++) {
-        *(int *)(local_22c_k + car_4 * 4) = car_4;
-        if (!((local_240_m = cars[car_4].status == 5 || cars[car_4].status == 0x19 ? 1 : 0) != 0)) {
+        local_22c_k[car_4] = car_4;
+        if (!((status_j = cars[car_4].status == 5 || cars[car_4].status == 0x19 ? 1 : 0) != 0)) {
             *(int *)(local_188_l + car_4 * 4) = -3;
             *(int *)((char *)&local_a0_i + car_4 * 4) = -3;
         }
@@ -85,8 +85,8 @@ void draw_race_order_list(void)
                 *(int *)(local_9c_p + b * 4) = *(int *)((char *)&local_a0_i + b * 4);
                 *(int *)((char *)&local_a0_i + b * 4) = laps_a;
                 laps_a = *(int *)(local_228_l + b * 4);
-                *(int *)(local_228_l + b * 4) = *(int *)(local_22c_k + b * 4);
-                *(int *)(local_22c_k + b * 4) = laps_a;
+                *(int *)(local_228_l + b * 4) = local_22c_k[b];
+                local_22c_k[b] = laps_a;
                 continue;
             }
             if ((*(int *)(local_9c_p + b * 4) + 0) == *(int *)((char *)&local_a0_i + b * 4) && *(int *)(local_184_l + b * 4) < *(int *)(local_188_l + b * 4)) {
@@ -97,8 +97,8 @@ void draw_race_order_list(void)
                 *(int *)(local_9c_p + b * 4) = *(int *)((char *)&local_a0_i + b * 4);
                 *(int *)((char *)&local_a0_i + b * 4) = laps_a;
                 laps_a = *(int *)(local_228_l + b * 4);
-                *(int *)(local_228_l + b * 4) = *(int *)(local_22c_k + b * 4);
-                *(int *)(local_22c_k + b * 4) = laps_a;
+                *(int *)(local_228_l + b * 4) = local_22c_k[b];
+                local_22c_k[b] = laps_a;
                 continue;
             }
         }
@@ -139,7 +139,7 @@ void draw_race_order_list(void)
     if (session_started == 0) {
         count_7 = qualifying_count;
         for (car_4 = 0; car_4 < count_7; car_4++) {
-            *(int *)(local_22c_k + car_4 * 4) = qualifying_times[car_4].car;
+            local_22c_k[car_4] = qualifying_times[car_4].car;
         }
     }
     text_colour = 0xb;
@@ -157,7 +157,7 @@ void draw_race_order_list(void)
             local_26c_l = car_4 << 4;
         }
         y_a = local_26c_l + 0x98;
-        local_238_m = *(int *)(local_22c_k + car_4 * 4);
+        local_238_m = local_22c_k[car_4];
         text_colour = 0xb;
         if (teams[race_times[local_238_m].team].control == 1) {
             text_colour = 0xdc;

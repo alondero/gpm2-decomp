@@ -26,11 +26,11 @@ int sprintf();
 void show_winning_points_panel(void)
 {
     int i;
-    int *local_1;
+    int *scratch_buffer_4;
     char the_text[12];
     int this_address;
 
-    local_1 = scratch_buffer;
+    scratch_buffer_4 = scratch_buffer;
     LoadStringA(app_instance, 0x1194, &text_buffer, 0xff);
     this_address = (int)&text_buffer;
     open_panel(this_address, 0x158, 0x184, 0, draw_winning_points_panel, winning_points_panel_action);
@@ -39,8 +39,8 @@ void show_winning_points_panel(void)
     panel_y = 0x22;
     add_customise_buttons(2);
     for (i = 0; i < 0x16; i = i + 1) {
-        *local_1 = (int)*(short *)(&points_for_place + i * 2);
-        local_1 = local_1 + 1;
+        *scratch_buffer_4 = (int)*(short *)(&points_for_place + i * 2);
+        scratch_buffer_4 = scratch_buffer_4 + 1;
     }
     for (i = 0; i < 10; i = i + 1) {
         sprintf(the_text, "%d", (int)*(short *)(&points_for_place + i * 2));

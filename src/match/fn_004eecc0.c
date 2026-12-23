@@ -19,20 +19,20 @@ void credits_roll_step(void)
 {
     int text;
 
-    int jj;
+    int credits_line_8;
     int this_y;
     char text_9 [100];
 
     this_y = (unsigned int)roll_y;
-    jj = (unsigned int)credits_line;
-    while ((this_y < 0x168) && (jj < 0x6a)) {
-        LoadStringA(app_instance, jj + 5000, &text_buffer, 0xff);
+    credits_line_8 = (unsigned int)credits_line;
+    while ((this_y < 0x168) && (credits_line_8 < 0x6a)) {
+        LoadStringA(app_instance, credits_line_8 + 5000, &text_buffer, 0xff);
         text = (int)&text_buffer;
         strcpy(text_9, text);
         upper_case(text_9);
         draw_aligned_text(text_9, 0x14, this_y, 0xdc, 0, 0);
         this_y = this_y + 0x23;
-        jj = jj + 1;
+        credits_line_8 = credits_line_8 + 1;
     }
     roll_y = roll_y - 4;
     if (roll_y < 0x28) {

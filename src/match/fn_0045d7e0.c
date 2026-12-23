@@ -55,13 +55,13 @@ extern double atan2();
 
 void wind_tunnel_page_action(void)
 {
-    int local_5;
+    int unread;
     char local_4[4];
-    int local_18;
+    int unread_n;
     int local_50;
     char local_34[4];
     char local_10[4];
-    int local_3;
+    int the_unread;
     int text_8;
     int local_6;
     char local_24[4];
@@ -69,13 +69,13 @@ void wind_tunnel_page_action(void)
     int the_control_value;
     struct {
         int file;
-        int local_14;
-        int local_10;
+        int top_speed;
+        int wing_angle;
         char local_c;
         char pad_1[3];
         short front_wing;
         short rear_wing;
-        int local_4;
+        int wing_angle_2;
     } packet_2;
     int local_2;
     int title_m;
@@ -102,8 +102,8 @@ void wind_tunnel_page_action(void)
             wind_tunnel_was_used = 1;
             packet_2.local_c = current_track.wing_angle;
             current_track.wing_angle = 1;
-            packet_2.local_4 = wing_angle_for_weather();
-            packet_2.local_10 = wing_reference_angle();
+            packet_2.wing_angle_2 = wing_angle_for_weather();
+            packet_2.wing_angle = wing_reference_angle();
             packet_2.front_wing = chassis[player_team][page_choice_2].front_wing;
             packet_2.rear_wing = chassis[player_team][page_choice_2].rear_wing;
             chassis[player_team][page_choice_2].front_wing = 0;
@@ -112,31 +112,31 @@ void wind_tunnel_page_action(void)
             chassis[player_team][page_choice_2].front_wing = packet_2.front_wing;
             chassis[player_team][page_choice_2].rear_wing = packet_2.rear_wing;
             current_track.wing_angle = packet_2.local_c;
-            packet_2.local_14 = (chassis[player_team][page_choice_2].top_speed / 0x64 + 0x32) * 0x64;
-            if (packet_2.front_wing != packet_2.local_4) {
-                if (packet_2.front_wing > packet_2.local_4) {
-                    packet_2.front_wing = packet_2.front_wing - packet_2.local_4 >> 1;
+            packet_2.top_speed = (chassis[player_team][page_choice_2].top_speed / 0x64 + 0x32) * 0x64;
+            if (packet_2.front_wing != packet_2.wing_angle_2) {
+                if (packet_2.front_wing > packet_2.wing_angle_2) {
+                    packet_2.front_wing = packet_2.front_wing - packet_2.wing_angle_2 >> 1;
                 }
                 else {
-                    packet_2.front_wing = packet_2.local_4 - packet_2.front_wing >> 1;
+                    packet_2.front_wing = packet_2.wing_angle_2 - packet_2.front_wing >> 1;
                 }
             }
-            if (packet_2.rear_wing != packet_2.local_10) {
-                if (packet_2.rear_wing > packet_2.local_10) {
-                    packet_2.rear_wing = packet_2.rear_wing - packet_2.local_10 >> 1;
+            if (packet_2.rear_wing != packet_2.wing_angle) {
+                if (packet_2.rear_wing > packet_2.wing_angle) {
+                    packet_2.rear_wing = packet_2.rear_wing - packet_2.wing_angle >> 1;
                 }
                 else {
-                    packet_2.rear_wing = packet_2.local_10 - packet_2.rear_wing >> 1;
+                    packet_2.rear_wing = packet_2.wing_angle - packet_2.rear_wing >> 1;
                 }
                 packet_2.front_wing = ((&packet_2.rear_wing)[0]) + packet_2.front_wing;
             }
             if (packet_2.front_wing < 0xa) {
-                packet_2.local_14 -= packet_2.front_wing * 0x50;
+                packet_2.top_speed -= packet_2.front_wing * 0x50;
             }
             else {
-                packet_2.local_14 -= packet_2.front_wing * 0x3c;
+                packet_2.top_speed -= packet_2.front_wing * 0x3c;
             }
-            straight_speeds[player_team][page_choice_2].speed[0] = packet_2.local_14 / 0x64;
+            straight_speeds[player_team][page_choice_2].speed[0] = packet_2.top_speed / 0x64;
             corner_speeds[player_team][page_choice_2].speed[0] = ((0xb4 - chassis[player_team][page_choice_2].front_wing) + chassis[player_team][page_choice_2].rear_wing >> 1) + chassis[player_team][page_choice_2].corner_penalty / 0x64 + 0x28;
             if (straight_speeds[player_team][page_choice_2].speed[0] - 0xa <= corner_speeds[player_team][page_choice_2].speed[0]) {
                 corner_speeds[player_team][page_choice_2].speed[0] = straight_speeds[player_team][page_choice_2].speed[0] - 0xa;
@@ -182,7 +182,7 @@ void wind_tunnel_page_action(void)
         case 4:
             if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * -57.0 >= 90.0) {
                 *(int *)local_1 = 0;
-                local_18 = 0x40568000;
+                unread_n = 0x40568000;
             }
             else {
                 *(double *)local_1 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * -57.0;
@@ -208,7 +208,7 @@ void wind_tunnel_page_action(void)
         case 5:
             if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0 >= 90.0) {
                 *(int *)local_44 = 0;
-                local_5 = 0x40568000;
+                unread = 0x40568000;
             }
             else {
                 *(double *)local_44 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0;
@@ -221,12 +221,12 @@ void wind_tunnel_page_action(void)
                 else {
                     *(double *)local_10 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0;
                 }
-                local_3 = local_6;
+                the_unread = local_6;
                 *(int *)local_4 = *(int *)local_10;
             }
             else {
                 *(int *)local_4 = 0;
-                local_3 = 0;
+                the_unread = 0;
             }
             chassis[page_choice_1][page_choice_2].rear_wing = (int)*(double *)local_4;
             draw_wing_angles(1, 1);

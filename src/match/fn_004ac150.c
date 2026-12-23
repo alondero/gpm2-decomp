@@ -63,24 +63,24 @@ int save_or_load(int mode, int name)
     int title;
     int text_a;
     int title_5;
-    int local_18;
+    int found_l;
     char text[200];
     int the_result;
     char this_text[200];
     int show_errors;
     int local_8;
-    int local_12;
+    int flag_a;
 
     the_result = 4;
     show_errors = 0;
     local_8 = *(unsigned char *)session_type;
-    local_12 = 1;
+    flag_a = 1;
     stop_game_timer();
     if (*(unsigned char *)session_type != 0 && mode == 1) {
         mode = 0x80;
     }
     if (mode == 9 || mode == 0x400) {
-        local_12 = 0;
+        flag_a = 0;
         mode = 8;
     }
     add_gps_extension(last_file_name);
@@ -90,8 +90,8 @@ int save_or_load(int mode, int name)
     else {
         strcpy((int)text, last_file_name);
         if (strrchr((int)text, 0x5c) != 0) {
-            local_18 = strrchr((int)text, 0x5c);
-            *(char *)(local_18) = 0;
+            found_l = strrchr((int)text, 0x5c);
+            *(char *)(found_l) = 0;
         }
     }
     _chdir((int)text);
@@ -263,7 +263,7 @@ int save_or_load(int mode, int name)
     if (mode == 8) {
         load_team_logo();
     }
-    if (the_result == 0 && mode == 8 && local_12 != 0) {
+    if (the_result == 0 && mode == 8 && flag_a != 0) {
         close_windows();
         set_cursor(0x7f00);
         if (*(unsigned char *)session_type != 0) {

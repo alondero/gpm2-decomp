@@ -45,11 +45,11 @@ void prepare_game_data(void)
     int j;
     int i;
     int local_120;
-    int local_11c_k[30] = {0xa, 5, 5, 5, 0xa, 0xa, 5, 5, 5, 0xa, 0xa, 0xa, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
+    int unread_h[30] = {0xa, 5, 5, 5, 0xa, 0xa, 5, 5, 5, 0xa, 0xa, 0xa, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
     int local_a4_h;
-    int local_a0_h;
+    int cost_3;
     int local_9c_p;
-    int local_98_a[20] = {1, 2, 2, 2, 1, 4, 2, 3, 4, 3, 2, 3};
+    int unread_8[20] = {1, 2, 2, 2, 1, 4, 2, 3, 4, 3, 2, 3};
     char text_9[4];
     char local_44_b[4];
     int local_40_b;
@@ -155,108 +155,108 @@ void prepare_game_data(void)
         local_a4_h = 2;
         switch (j) {
         case 0:
-            local_a0_h = 0x1f4;
+            cost_3 = 0x1f4;
             local_9c_p = 0xc8;
             local_120 = 0x3e8;
             local_40_b = 4;
             break;
         case 1:
-            local_a0_h = 0xfa;
+            cost_3 = 0xfa;
             local_9c_p = 0x32;
             local_120 = 0x32;
             local_40_b = 2;
             break;
         case 2:
-            local_a0_h = 0x1388;
+            cost_3 = 0x1388;
             local_9c_p = 0x3e8;
             local_120 = 0x3e8;
             break;
         case 3:
-            local_a0_h = 0x3e8;
+            cost_3 = 0x3e8;
             local_9c_p = 0x1f4;
             local_120 = 0xfa;
             break;
         case 4:
-            local_a0_h = 0x1f4;
+            cost_3 = 0x1f4;
             local_9c_p = 0x96;
             local_120 = 0x64;
             break;
         case 5:
-            local_a0_h = 0x3e8;
+            cost_3 = 0x3e8;
             local_9c_p = 0x9c4;
             local_120 = 0x7d0;
             local_40_b = 4;
             break;
         case 6:
-            local_a0_h = 0x2ee;
+            cost_3 = 0x2ee;
             local_9c_p = 0x64;
             local_120 = 0x64;
             local_40_b = 4;
             break;
         case 8:
-            local_a0_h = 0xfa;
+            cost_3 = 0xfa;
             local_9c_p = 0x64;
             local_120 = 0xfa;
             local_40_b = 4;
             break;
         case 7:
-            local_a0_h = 0x1f4;
+            cost_3 = 0x1f4;
             local_9c_p = 0x64;
             local_120 = 0x3e8;
             break;
         case 9:
-            local_a0_h = 0x1f4;
+            cost_3 = 0x1f4;
             local_9c_p = 0xfa;
             local_120 = 0xc8;
             break;
         case 0xa:
-            local_a0_h = 0xbb8;
+            cost_3 = 0xbb8;
             local_9c_p = -0x64;
             local_120 = 0;
             break;
         case 0xb:
-            local_a0_h = 0x1f4;
+            cost_3 = 0x1f4;
             local_9c_p = 0xa0;
             local_120 = 0;
             break;
         case 0xc:
-            local_a0_h = 0xfa;
+            cost_3 = 0xfa;
             local_9c_p = 0x32;
             local_120 = 0x64;
             break;
         case 0xd:
         case 0xe:
-            local_a0_h = 0x157c;
+            cost_3 = 0x157c;
             local_9c_p = 0x7d0;
             local_120 = 0;
             local_a4_h = 1;
             break;
         case 0xf:
-            local_a0_h = 0xfa;
+            cost_3 = 0xfa;
             local_9c_p = 0xfa;
             local_120 = 0;
             local_a4_h = 1;
             break;
         case 0x10:
-            local_a0_h = 0;
+            cost_3 = 0;
             local_9c_p = 0x4e20;
             local_120 = 0;
             local_a4_h = 1;
             break;
         case 0x11:
-            local_a0_h = 0;
+            cost_3 = 0;
             local_9c_p = 0x5dc;
             local_120 = 0;
             local_a4_h = 1;
             break;
         case 0x12:
-            local_a0_h = 0x1388;
+            cost_3 = 0x1388;
             local_9c_p = 0x1f4;
             local_120 = 0;
             local_a4_h = 1;
             break;
         }
-        parts[j * 16].cost = local_a0_h;
+        parts[j * 16].cost = cost_3;
         for (i = 1; i < 0xf; i++) {
             parts[(j << 4) + i].cost = parts[((j << 4) + i) - 1].cost + local_9c_p;
             if (i % local_40_b == 0) {

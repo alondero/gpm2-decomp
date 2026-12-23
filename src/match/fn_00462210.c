@@ -53,7 +53,7 @@ void manufacturing_page_action(void)
     int local_13;
     int local_8;
     int line_share_2;
-    int local_12;
+    int component_4;
     int control_a;
     char text_9[300];
 
@@ -65,8 +65,8 @@ void manufacturing_page_action(void)
     else {
         this_control_value = page_controls[active_control].value;
     }
-    local_12 = this_control_value + page_choice_1;
-    part_allocation_6 = (int)(&teams[player_team].part_allocation[local_12]);
+    component_4 = this_control_value + page_choice_1;
+    part_allocation_6 = (int)(&teams[player_team].part_allocation[component_4]);
     line_share_2 = (int)(&teams[player_team].line_share[1]);
     local_13 = 0;
     this_amount = 0;
@@ -112,7 +112,7 @@ void manufacturing_page_action(void)
             icon_bar_action();
         }
         else {
-            if (teams[player_team].part_owned[local_12][*(unsigned char *)(part_count + local_12) - 1] == *(unsigned char *)(part_count + local_12) - 1) {
+            if (teams[player_team].part_owned[component_4][*(unsigned char *)(part_count + component_4) - 1] == *(unsigned char *)(part_count + component_4) - 1) {
                 release_control();
                 active_control = 0x270f;
                 LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
@@ -123,7 +123,7 @@ void manufacturing_page_action(void)
                 return;
             }
             else {
-                if (teams[player_team].part_stage[local_12] >= 0xa) {
+                if (teams[player_team].part_stage[component_4] >= 0xa) {
                     release_control();
                     active_control = 0x270f;
                     LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
@@ -134,11 +134,11 @@ void manufacturing_page_action(void)
                     return;
                 }
             }
-            if (teams[player_team].part_facility_hired[local_12] == 1) {
+            if (teams[player_team].part_facility_hired[component_4] == 1) {
                 local_13 = 1;
             }
             else {
-                if (local_12 <= 7) {
+                if (component_4 <= 7) {
                     if (teams[player_team].facility_state[4] != 2) {
                         local_13 = 2;
                     }
@@ -156,7 +156,7 @@ void manufacturing_page_action(void)
                 }
             }
             if (local_13 == 2) {
-                this_amount = parts[(*(unsigned char *)(part_count + local_12) + (local_12 << 4)) - 1].cost * 2;
+                this_amount = parts[(*(unsigned char *)(part_count + component_4) + (component_4 << 4)) - 1].cost * 2;
                 if ((unsigned int)this_amount < 0x3e8) {
                     this_amount = 0x3e8;
                 }
@@ -170,7 +170,7 @@ void manufacturing_page_action(void)
                 title_m = (int)text_buffer;
                 if (show_message(main_window, (int)text_9, title_m, 4) == 6) {
                     book_payment(player_team, 0xf, this_amount);
-                    teams[player_team].part_facility_hired[local_12] = 1;
+                    teams[player_team].part_facility_hired[component_4] = 1;
                     draw_team_bar(1);
                     active_control = control_a;
                     speed_up_control_repeat();

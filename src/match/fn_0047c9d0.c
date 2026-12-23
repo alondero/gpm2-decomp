@@ -21,10 +21,10 @@ void draw_merchandise_page(void)
     int title;
     int text_3;
     int label;
-    int dd;
+    int unread_8;
 
     g = 0;
-    dd = 0;
+    unread_8 = 0;
     draw_page_background(0x33);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b29, &title_buffer, 0xff);

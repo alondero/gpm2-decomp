@@ -35,18 +35,18 @@ void paint_window(int window, int x, int y, int width, int height, unsigned char
 {
     RECT the_rc;
     RECT rect_2;
-    unsigned int local_2;
+    unsigned int flag_k;
     int local_3;
     HDC dc_2;
 
     local_3 = 0;
-    local_2 = 1;
+    flag_k = 1;
     if (((0 <= window) && (windows[window].handle != 0)) &&
         (windows[window].in_use != 0)) {
         if (window == current_window) {
-            local_2 = 0;
+            flag_k = 0;
         }
-        if (local_2 != 0) {
+        if (flag_k != 0) {
             push_window(window);
         }
         GetClientRect(*(HWND *)((int)&windows[window].handle), &rect_2);
@@ -78,7 +78,7 @@ void paint_window(int window, int x, int y, int width, int height, unsigned char
                 x, local_3 + y);
         }
         ReleaseDC(*(HWND *)((int)&windows[window].handle), dc_2);
-        if (local_2 != 0) {
+        if (flag_k != 0) {
             pop_window();
         }
     }

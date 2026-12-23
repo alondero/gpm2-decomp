@@ -11,23 +11,23 @@ void restore_control_area(int control, int redraw)
 {
     int the_width;
     int this_height;
-    int local_6;
-    int local_10;
+    int the_top;
+    int left;
 
     if (ui_mode == '\n') {
-        local_10 = panel_controls[control].left;
-        local_6 = panel_controls[control].top;
-        the_width = panel_controls[control].refresh_right - local_10;
-        this_height = panel_controls[control].bottom - local_6;
+        left = panel_controls[control].left;
+        the_top = panel_controls[control].top;
+        the_width = panel_controls[control].refresh_right - left;
+        this_height = panel_controls[control].bottom - the_top;
     }
     else {
-        local_10 = page_controls[control].left;
-        local_6 = page_controls[control].top;
-        the_width = page_controls[control].refresh_right - local_10;
-        this_height = page_controls[control].bottom - local_6;
+        left = page_controls[control].left;
+        the_top = page_controls[control].top;
+        the_width = page_controls[control].refresh_right - left;
+        this_height = page_controls[control].bottom - the_top;
     }
-    restore_area(local_10, local_6, the_width, this_height);
+    restore_area(left, the_top, the_width, this_height);
     if (redraw != 0) {
-        show_area(local_10, local_6, the_width, this_height);
+        show_area(left, the_top, the_width, this_height);
     }
 }

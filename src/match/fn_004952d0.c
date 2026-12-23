@@ -12,14 +12,14 @@ void work_out_car_score(int car)
 {
     char condition;
     int local_8c_p[6][5];
-    int local_14_b;
+    int score_8;
     int local_10_f;
     int compound_9;
     int local_8;
     int wet_weather_3;
 
     condition = cars[car].tyres[cars[car].tyre_set].condition;
-    local_14_b = 0;
+    score_8 = 0;
     local_8c_p[0][0] = 0x32;
     local_8c_p[0][1] = 0x19;
     local_8c_p[0][2] = 1;
@@ -59,9 +59,9 @@ void work_out_car_score(int car)
         if (weather_now >= 2) {
             local_10_f += weather_now * 0x7530 + 0xfa0;
             if (weather_now > wet_weather_3) {
-                local_14_b -= (weather_now - wet_weather_3) * 0x19;
+                score_8 -= (weather_now - wet_weather_3) * 0x19;
                 if (compound_9 != 6) {
-                    local_14_b -= (weather_now - wet_weather_3) * 0xc8;
+                    score_8 -= (weather_now - wet_weather_3) * 0xc8;
                 }
             }
             local_10_f += local_8c_p[compound_9 - 6][weather_now] * 0x2710;
@@ -78,36 +78,36 @@ void work_out_car_score(int car)
             local_10_f += (5 - cars[car].laps_since_pit) * 0x1770;
         }
         local_10_f += local_8 * 0x16;
-        local_14_b -= local_10_f / 0x64;
+        score_8 -= local_10_f / 0x64;
         if (weather_now >= 2) {
         }
         else {
             if (condition < 0xb) {
-                local_14_b -= 0x7d0;
+                score_8 -= 0x7d0;
             }
             else {
                 if (condition < 0x1b) {
-                    local_14_b -= 0x3e8;
+                    score_8 -= 0x3e8;
                 }
                 else {
                     if (condition < 0x25) {
-                        local_14_b -= 0x1f4;
+                        score_8 -= 0x1f4;
                     }
                     else {
                         if (condition < 0x38) {
-                            local_14_b -= 0x12c;
+                            score_8 -= 0x12c;
                         }
                         else {
                             if (condition < 0x62) {
                             }
                             else {
-                                local_14_b -= 0x1f4;
+                                score_8 -= 0x1f4;
                             }
                         }
                     }
                 }
             }
         }
-        cars[car].score = local_14_b;
+        cars[car].score = score_8;
     }
 }

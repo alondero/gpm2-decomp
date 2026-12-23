@@ -18,8 +18,8 @@ int draw_panel_text_field(int control, unsigned int length, unsigned int text, u
 void draw_panel_control(int control, int flags)
 {
     int x_2;
-    unsigned int local_9;
-    unsigned int local_8;
+    unsigned int flag_3;
+    unsigned int flag_2;
     int j;
     int i;
     int this_tiles;
@@ -30,16 +30,16 @@ void draw_panel_control(int control, int flags)
     j = panel_controls[control].top;
     this_tiles = panel_controls[control].tiles;
     x_2 = i;
-    local_8 = 0;
-    local_9 = 0;
+    flag_2 = 0;
+    flag_3 = 0;
     if ((control == -1) || ((panel_controls[control].flags & 1) == 1)) return;
     if (((panel_controls[control].type != 4) &&
         (panel_controls[control].type != 9)) &&
         (panel_controls[control].type != 10)) {
         if ((flags & 0x40) != 0) {
             the_picture = panel_controls[control].pressed_picture;
-            local_8 = 1;
-            local_9 = 1;
+            flag_2 = 1;
+            flag_3 = 1;
         }
         else {
             the_picture = panel_controls[control].picture;
@@ -100,21 +100,21 @@ void draw_panel_control(int control, int flags)
             draw_text(&panel_text + control * 0x32, x_2, j + 8, 0xb);
         }
         else {
-            x_2 = panel_controls[control].text_x + local_8;
+            x_2 = panel_controls[control].text_x + flag_2;
             draw_text(&panel_text + control * 0x32, x_2,
-                panel_controls[control].top + local_9 + 8, 0xb);
+                panel_controls[control].top + flag_3 + 8, 0xb);
         }
         if (panel_controls[control].underline_width != 0) {
             draw_line(panel_controls[control].underline_x + x_2 - 1,
-                panel_controls[control].top + local_9 + 0x13,
+                panel_controls[control].top + flag_3 + 0x13,
                 panel_controls[control].underline_width +
                 panel_controls[control].underline_x + x_2 - 1,
-                panel_controls[control].top + local_9 + 0x13, 10);
+                panel_controls[control].top + flag_3 + 0x13, 10);
             draw_line(panel_controls[control].underline_x + x_2,
-                panel_controls[control].top + local_9 + 0x14,
+                panel_controls[control].top + flag_3 + 0x14,
                 panel_controls[control].underline_width +
                 panel_controls[control].underline_x + x_2,
-                panel_controls[control].top + local_9 + 0x14, 0xb);
+                panel_controls[control].top + flag_3 + 0x14, 0xb);
         }
     }
     if ((flags & 4) != 0) goto function_end;

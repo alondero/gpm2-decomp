@@ -35,7 +35,7 @@ void draw_tyre_pressure(int page_kind, int redraw)
     int local_1;
     int local_18;
     int local_14;
-    char local_9[4];
+    char cosine_9[4];
     int local_8;
     int the_old_object;
     int tyre_pressure_p;
@@ -67,14 +67,14 @@ void draw_tyre_pressure(int page_kind, int redraw)
             show_area(k, m, 0x55, 0x14);
         }
     }
-    *(double *)local_9 = (double)tyre_pressure_p * 6.28318509 / 360.0;
-    *(double *)local_9 = cos(*(int *)local_9, local_8);
-    *(double *)local_9 = *(double *)local_9 * 37.0;
+    *(double *)cosine_9 = (double)tyre_pressure_p * 6.28318509 / 360.0;
+    *(double *)cosine_9 = cos(*(int *)cosine_9, local_8);
+    *(double *)cosine_9 = *(double *)cosine_9 * 37.0;
     *(double *)local_2 = (double)tyre_pressure_p * 6.28318509 / 360.0;
     *(double *)local_2 = -sin(*(int *)local_2, local_1);
     *(double *)local_2 = *(double *)local_2 * 37.0;
     MoveToEx(memory_dc, local_18, local_3, 0);
-    LineTo(memory_dc, local_18 + (int)*(double *)local_9, local_3 + (int)*(double *)local_2);
+    LineTo(memory_dc, local_18 + (int)*(double *)cosine_9, local_3 + (int)*(double *)local_2);
     DeleteObject(SelectObject(memory_dc, the_old_object));
     if (redraw != 0) {
         show_area(local_18 - 0x2e, local_3 - 0x2e, 0x5e, 0x5e);

@@ -132,7 +132,7 @@ void draw_finance_page(void)
         int amount_4;
         int amount_5;
         int amount_6;
-        int local_14;
+        int unread;
         int amount_7;
         int amount_8;
         int amount_9;
@@ -144,7 +144,7 @@ void draw_finance_page(void)
     _f.amount_4 = 0;
     _f.amount_5 = 0;
     _f.amount_6 = 0;
-    _f.local_14 = 0;
+    _f.unread = 0;
     _f.amount_7 = 0;
     _f.amount_8 = 0;
     _f.amount_9 = 0;

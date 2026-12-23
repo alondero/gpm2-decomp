@@ -51,7 +51,7 @@ void reassign_staff(void)
     int format_h;
     int the_title;
     int format_8;
-    char local_17[56];
+    int local_17[14];
     int local_22;
     struct {
         int team;
@@ -87,7 +87,7 @@ void reassign_staff(void)
         *(int *)(local_14 + packet_4.team * 4) = -1;
         *(int *)(local_15 + packet_4.team * 4) = -1;
         *(int *)(packet_4.local_7bc + packet_4.team * 4) = -1;
-        *(int *)(local_17 + packet_4.team * 4) = -1;
+        local_17[packet_4.team] = -1;
         *(int *)(local_6a8 + packet_4.team * 4) = -1;
         *(int *)(local_16 + packet_4.team * 4) = -1;
         *(int *)(local_5fc + packet_4.team * 4) = -1;
@@ -97,12 +97,12 @@ void reassign_staff(void)
             if (designers[local_22].contract_left == 0) {
                 *(int *)(local_670 + packet_4.team * 4) = local_22;
                 if (teams[packet_4.team].contracts[0].person <= 0x20) {
-                    *(int *)(local_17 + packet_4.team * 4) = teams[packet_4.team].contracts[0].person;
+                    local_17[packet_4.team] = teams[packet_4.team].contracts[0].person;
                 }
                 designers[local_22].team = 0xd;
             }
             else {
-                *(int *)(local_17 + packet_4.team * 4) = local_22;
+                local_17[packet_4.team] = local_22;
             }
             local_22 = find_engineer(packet_4.team);
             engineers[local_22].contract_left--;
@@ -157,7 +157,7 @@ void reassign_staff(void)
             continue;
         }
         if (season_number != 9 || race_index != 0) {
-            if (*(int *)(local_670 + packet_4.team * 4) != -1 && *(int *)(local_17 + packet_4.team * 4) == -1) {
+            if (*(int *)(local_670 + packet_4.team * 4) != -1 && local_17[packet_4.team] == -1) {
                 trim_name((int)(designer_names + designers[*(int *)(local_670 + packet_4.team * 4)].id * 0x14), (int)trimmed_6);
                 LoadStringA(app_instance, 0x23fd, (int)text_buffer, 0xff);
                 format_8 = (int)text_buffer;
@@ -227,8 +227,8 @@ void reassign_staff(void)
         }
     }
     for (packet_4.assistant = 0; packet_4.assistant < 0xd; packet_4.assistant++) {
-        if (*(int *)(local_670 + packet_4.assistant * 4) != -1 && *(int *)(local_17 + packet_4.assistant * 4) >= 0 && *(int *)(local_17 + packet_4.assistant * 4) < 0x20) {
-            start_staff_contract(packet_4.assistant, 4, *(int *)(local_17 + packet_4.assistant * 4));
+        if (*(int *)(local_670 + packet_4.assistant * 4) != -1 && local_17[packet_4.assistant] >= 0 && local_17[packet_4.assistant] < 0x20) {
+            start_staff_contract(packet_4.assistant, 4, local_17[packet_4.assistant]);
         }
         if (*(int *)(local_14 + packet_4.assistant * 4) != -1 && *(int *)(local_6a8 + packet_4.assistant * 4) >= 0 && *(int *)(local_6a8 + packet_4.assistant * 4) < 0x20) {
             start_staff_contract(packet_4.assistant, 5, *(int *)(local_6a8 + packet_4.assistant * 4));
@@ -243,13 +243,13 @@ void reassign_staff(void)
     for (packet_4.team = 0; packet_4.team < 0xd; packet_4.team++) {
         if (teams[packet_4.team].control != 2) {
             if (*(int *)(local_670 + packet_4.team * 4) != -1) {
-                if (*(int *)(local_17 + packet_4.team * 4) == -1) {
+                if (local_17[packet_4.team] == -1) {
                     staff_kind = 4;
                     invent_replacement();
                     local_22 = hire_assistant(4, 0);
                     appoint_assistant(packet_4.team, 4, local_22);
                 }
-                if (*(int *)(local_17 + packet_4.team * 4) == 0x20) {
+                if (local_17[packet_4.team] == 0x20) {
                     local_22 = hire_assistant(4, 0);
                     start_staff_contract(packet_4.team, 4, local_22);
                 }
@@ -326,7 +326,7 @@ void reassign_staff(void)
     }
     for (packet_4.team = 0; packet_4.team < 0xd; packet_4.team++) {
         if (teams[packet_4.team].control != 2) {
-            if ((*(int *)(local_17 + packet_4.team * 4) == -1 || *(int *)(local_17 + packet_4.team * 4) == 0x20) && count_assistants(packet_4.team, 4) > 1) {
+            if ((local_17[packet_4.team] == -1 || local_17[packet_4.team] == 0x20) && count_assistants(packet_4.team, 4) > 1) {
                 for (packet_4.assistant = 4; packet_4.assistant >= 0; packet_4.assistant--) {
                     if (designers[find_designer(packet_4.team)].assistants[packet_4.assistant] != 0) {
                         designer_6 = find_designer(packet_4.team);

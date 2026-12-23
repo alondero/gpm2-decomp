@@ -25,15 +25,15 @@ void draw_signed_driver(unsigned int team, int seat, int redraw)
 {
     int title_8;
     int first_8;
-    int local_2;
+    int right_3;
     int iVar1c_2;
     char buf_7[200];
     int the_old_colour;
     int driver_2;
 
     first_8 = find_driver(team, seat) - 1;
-    local_2 = page_controls[seat + 4].right + 3;
-    iVar1c_2 = local_2;
+    right_3 = page_controls[seat + 4].right + 3;
+    iVar1c_2 = right_3;
     the_old_colour = (int)text_colour;
     driver_2 = first_8;
     if (redraw != 0) {

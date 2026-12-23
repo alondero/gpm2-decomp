@@ -33,7 +33,7 @@ int fit_part(int team, int seat, int component, int other_part, int show_picture
 {
     int result_2;
     int this_format;
-    int local_14;
+    int cost_5;
     int format;
     int the_component;
     int this_title;
@@ -75,10 +75,10 @@ int fit_part(int team, int seat, int component, int other_part, int show_picture
         show_message_box(main_window, (int)other_name, title, 0);
         return 0;
     }
-    local_14 = parts[(component << 4) + other_part].cost;
-    if (teams[team].cash >= local_14 && take_mechanics_work(team, 0xa) == 1) {
+    cost_5 = parts[(component << 4) + other_part].cost;
+    if (teams[team].cash >= cost_5 && take_mechanics_work(team, 0xa) == 1) {
         result_2 = 1;
-        book_payment(team, 0xf, local_14);
+        book_payment(team, 0xf, cost_5);
         chassis[team][seat].condition[component] = 0x64;
         if (teams[team].best_part[component] < part_index && component != 0xa) {
             chassis[team][seat].laps_used[component] = 0;
@@ -99,8 +99,8 @@ int fit_part(int team, int seat, int component, int other_part, int show_picture
     }
     else {
         if (teams[team].control == 1) {
-            local_14 = parts[(component << 4) + other_part].cost;
-            if (teams[team].cash < local_14) {
+            cost_5 = parts[(component << 4) + other_part].cost;
+            if (teams[team].cash < cost_5) {
                 LoadStringA(app_instance, 0x1a53, (int)title_buffer, 0xff);
                 this_title = (int)title_buffer;
                 LoadStringA(app_instance, 0x1a52, (int)text_buffer, 0xff);

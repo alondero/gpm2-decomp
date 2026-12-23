@@ -30,11 +30,11 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
     int local_14;
     int label_2;
     int this_label;
-    int local_1;
+    int this_underline_x;
     int local_2;
 
     local_2 = 0x1a;
-    local_1 = 0;
+    this_underline_x = 0;
     label_2 = label;
     panel_controls[panel_control_count].tiles = tiles - 2;
     panel_controls[panel_control_count].value = value;
@@ -136,19 +136,19 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
     panel_controls[panel_control_count].key = key;
     panel_controls[panel_control_count].underline_width = 0;
     panel_controls[panel_control_count].underline_x = 0;
-    local_1 = 0;
+    this_underline_x = 0;
     if (label_2 != 0) {
         while (*(char *)(label_2) != 0) {
             if (--key_position == 0) {
                 panel_controls[panel_control_count].underline_width = label_letter_width(*(char *)(label_2)) - 1;
-                panel_controls[panel_control_count].underline_x = local_1;
+                panel_controls[panel_control_count].underline_x = this_underline_x;
             }
             this_label = label_2;
             label_2++;
-            local_1 += label_letter_width(*(char *)(this_label));
+            this_underline_x += label_letter_width(*(char *)(this_label));
         }
     }
-    panel_controls[panel_control_count].text_x = panel_controls[panel_control_count].left + (tiles - local_1 >> 1);
+    panel_controls[panel_control_count].text_x = panel_controls[panel_control_count].left + (tiles - this_underline_x >> 1);
     switch (panel_controls[panel_control_count].type) {
     case 1:
         panel_controls[panel_control_count].pressed_picture = 0xc;

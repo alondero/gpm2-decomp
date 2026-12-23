@@ -29,18 +29,18 @@ int sprintf();
 
 void engine_contract_page_action(void)
 {
-    int local_8;
+    int flag_2;
     char *the_format1;
     char *the_caption;
     char this_text[200];
     char *the_format2;
     char *the_text;
 
-    local_8 = 1;
+    flag_2 = 1;
     switch(active_control) {
     case 0xffffffff:
         next_page_text_field(5, 6);
-        local_8 = 0;
+        flag_2 = 0;
         break;
     case 0:
         if (page_context == 10) {
@@ -48,11 +48,11 @@ void engine_contract_page_action(void)
         else {
             advance_game(0);
         }
-        local_8 = 0;
+        flag_2 = 0;
         break;
     case 1:
         show_engine_suppliers_panel();
-        local_8 = 0;
+        flag_2 = 0;
         break;
     case 2:
         if (teams[player_team].engine_races_left < 0x10) {
@@ -65,10 +65,10 @@ void engine_contract_page_action(void)
             return;
         }
         show_next_engine_panel();
-        local_8 = 0;
+        flag_2 = 0;
         break;
     case 3:
-        local_8 = 0;
+        flag_2 = 0;
         if (teams[player_team].engine_seasons == 0) {
             LoadStringA(app_instance, 0x1784, &title_buffer, 0xff);
             the_caption = &title_buffer;
@@ -88,10 +88,10 @@ void engine_contract_page_action(void)
         break;
     default:
         icon_bar_action();
-        local_8 = 0;
+        flag_2 = 0;
         break;
     }
-    if (local_8 == 1) {
+    if (flag_2 == 1) {
         show_page(0);
     }
 }

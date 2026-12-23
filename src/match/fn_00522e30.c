@@ -13,10 +13,10 @@ int insert_result(int times, int buffer)
     int k;
     int local_c;
     int j;
-    int local_1;
+    int this_flag;
 
     k = 0;
-    local_1 = 0;
+    this_flag = 0;
     if (*(short *)(times + 0x30c) == 0) {
         append_result(times, buffer);
     }
@@ -53,8 +53,8 @@ int insert_result(int times, int buffer)
     }
     for (k = 0; *(short *)(times + 0x30c) > k; k++) {
         if (*(short *)(k * 0x1a + times + 2) == *(short *)(buffer + 2)) {
-            if (local_1 == 0) {
-                local_1 = 1;
+            if (this_flag == 0) {
+                this_flag = 1;
             }
             else {
                 for (j = k; *(short *)(times + 0x30c) > j; j++) {

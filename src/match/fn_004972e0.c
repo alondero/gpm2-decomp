@@ -97,12 +97,12 @@ char finish_lap(int car)
     int j;
     int this_car;
     int this_other_car;
-    unsigned char *local_70;
-    unsigned char *local_6c;
+    unsigned char *lap;
+    unsigned char *the_lap;
     char this_text[100];
 
-    local_6c = &lap_times[car][(unsigned int)cars[car].lap];
-    local_70 = &race_time_at_lap[car][(unsigned int)cars[car].lap];
+    the_lap = &lap_times[car][(unsigned int)cars[car].lap];
+    lap = &race_time_at_lap[car][(unsigned int)cars[car].lap];
     if (((cars[car].lap_minutes < 1) &&
         (0 < cars[car].lap)) &&
         (cars[car].lap_seconds < 0x1e)) {
@@ -346,19 +346,19 @@ char finish_lap(int car)
             cars[car].position;
     }
     record_split_time(car, 0);
-    *(unsigned short *)(local_70 + 2) = cars[car].race_hours;
-    *(unsigned short *)(local_70 + 4) = cars[car].race_minutes;
-    *(unsigned short *)(local_70 + 6) = cars[car].race_seconds;
-    *(unsigned short *)(local_70 + 8) = cars[car].race_fraction;
-    *(unsigned short *)(local_6c + 4) = cars[car].lap_minutes;
-    *(unsigned short *)(local_6c + 6) = cars[car].lap_seconds;
-    *(unsigned short *)(local_6c + 8) = cars[car].lap_fraction;
+    *(unsigned short *)(lap + 2) = cars[car].race_hours;
+    *(unsigned short *)(lap + 4) = cars[car].race_minutes;
+    *(unsigned short *)(lap + 6) = cars[car].race_seconds;
+    *(unsigned short *)(lap + 8) = cars[car].race_fraction;
+    *(unsigned short *)(the_lap + 4) = cars[car].lap_minutes;
+    *(unsigned short *)(the_lap + 6) = cars[car].lap_seconds;
+    *(unsigned short *)(the_lap + 8) = cars[car].lap_fraction;
     if ((cars[car].laps_since_pit <= 0) ||
         (cars[car].lap <= 1)) {
-        local_6c[0xb] = 0;
+        the_lap[0xb] = 0;
         goto lap_valid_done;
     }
-    local_6c[0xb] = 1;
+    the_lap[0xb] = 1;
 lap_valid_done:
     if (((teams[cars[car].team].control == 1) &&
         (3 < cars[car].lap)) &&

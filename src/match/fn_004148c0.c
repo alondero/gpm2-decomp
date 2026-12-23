@@ -18,12 +18,12 @@ int show_contract_expired_panel(void);
 
 void team_drivers_page_action(void)
 {
-    int bVar1;
+    int flag;
 
-    bVar1 = 1;
+    flag = 1;
     switch(active_control) {
     case 0:
-        bVar1 = 0;
+        flag = 0;
         if (page_context == 10) {
         }
         else {
@@ -42,7 +42,7 @@ void team_drivers_page_action(void)
         set_team_drivers_buttons();
         break;
     case 2:
-        bVar1 = 0;
+        flag = 0;
         show_pick_driver_to_view_panel();
         break;
     case 3:
@@ -52,17 +52,17 @@ void team_drivers_page_action(void)
         else {
             leave_staff_pages();
         }
-        bVar1 = 0;
+        flag = 0;
         break;
     case 4:
     case 5:
     case 6:
         page_choice_2 = active_control - 4;
         show_driver_options_panel();
-        bVar1 = 0;
+        flag = 0;
         break;
     }
-    if (bVar1 == 1) {
+    if (flag == 1) {
         show_page(0);
     }
 }

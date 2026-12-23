@@ -20,7 +20,7 @@ int draw_designers_split(int redraw);
 void car_design_page_action(void)
 {
     short *this_line_share;
-    int pp;
+    int x_a;
     int the_control_value;
 
     this_line_share = (short *)(teams[player_team].line_share);
@@ -46,8 +46,8 @@ void car_design_page_action(void)
         draw_designers_split(1);
         break;
     case 4:
-        pp = mouse_x - 0x14;
-        *this_line_share = 100 - max(0, min(pp, 100));
+        x_a = mouse_x - 0x14;
+        *this_line_share = 100 - max(0, min(x_a, 100));
         unsaved_changes = 1;
         draw_designers_split(1);
         break;

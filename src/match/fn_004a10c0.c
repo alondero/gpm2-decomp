@@ -19,7 +19,7 @@ void record_lap_speed(int car, int speed)
     int best_speed_2;
     int top_6;
     int lap_speed_k;
-    int local_8;
+    int flag_a;
     int this_left;
     int the_sample_count;
     int the_bottom;
@@ -31,10 +31,10 @@ void record_lap_speed(int car, int speed)
     }
     else {
         if (session_type == 5) {
-            local_8 = 1;
+            flag_a = 1;
         }
         else {
-            local_8 = 0;
+            flag_a = 0;
         }
         speed -= rand() * 0x258 / 0x7fff;
         speed = speed / 0x64;
@@ -66,7 +66,7 @@ void record_lap_speed(int car, int speed)
                     the_bottom = the_bottom < 0xaa ? the_bottom : 0xaa;
                     draw_line(this_left, top_6, this_left + 1, the_bottom, 0x19);
                     draw_line(this_left + 1, top_6, this_left + 2, the_bottom, 0x19);
-                    if (cars[car].laps_since_pit > local_8) {
+                    if (cars[car].laps_since_pit > flag_a) {
                         if (*(short *)(the_sample_count) != 0) {
                             top_6 = (*(unsigned char *)(best_speed_2 - 1) - *(unsigned char *)(lap_speed_k - 1) >> 3) + 0x94;
                         }

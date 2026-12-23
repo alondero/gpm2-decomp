@@ -5,8 +5,8 @@ void draw_page_background();
 
 void draw_main_page()
 {
-    int aa;
+    int unread;
 
-    aa = 1;
+    unread = 1;
     draw_page_background(1);
 }

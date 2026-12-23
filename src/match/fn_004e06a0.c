@@ -18,7 +18,7 @@ extern int strcpy();
 
 void show_advice_panel(int advice)
 {
-    int local_9;
+    int unread_9;
     int this_text;
     int text_4;
     int text_3;
@@ -27,7 +27,7 @@ void show_advice_panel(int advice)
     int height_2;
     int text_2;
     int text_6;
-    int local_8;
+    int unread_8;
     int text_7;
     char text_10[92];
     int width_9;
@@ -36,8 +36,8 @@ void show_advice_panel(int advice)
 
     height_2 = 0xe4;
     width_9 = 0x1a0;
-    local_8 = 0x32;
-    local_9 = 0x32;
+    unread_8 = 0x32;
+    unread_9 = 0x32;
     switch (advice) {
         break;
     default:
@@ -112,24 +112,24 @@ void show_advice_panel(int advice)
     }
     switch (advice) {
     case 0x15:
-        local_8 = 0x17;
-        local_9 = 0x30;
+        unread_8 = 0x17;
+        unread_9 = 0x30;
         break;
     case 0x21:
-        local_8 = 0x16;
-        local_9 = 0x33;
+        unread_8 = 0x16;
+        unread_9 = 0x33;
         break;
     case 0x1b:
-        local_8 = 0x17;
-        local_9 = 0x30;
+        unread_8 = 0x17;
+        unread_9 = 0x30;
         break;
     case 0x24:
-        local_8 = 0xf;
-        local_9 = 0x30;
+        unread_8 = 0xf;
+        unread_9 = 0x30;
         break;
     case 0x1d:
-        local_8 = 0x16;
-        local_9 = 0x2b;
+        unread_8 = 0x16;
+        unread_9 = 0x2b;
         break;
     }
     LoadStringA(app_instance, 0x3b01, (int)text_buffer, 0xff);

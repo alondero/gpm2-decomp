@@ -10,21 +10,21 @@ int last_split_passed(int car)
     int local_9;
     int local_14;
     int local_12;
-    int local_18;
+    int unread_k;
     int i;
-    int local_2;
+    int result_k;
     int local_1;
 
     result_2 = -1;
-    local_2 = -1;
+    result_k = -1;
     local_8 = -1;
     local_14 = -1;
     local_1 = -1;
     local_12 = -1;
     return cars[car].last_split;
     for (i = 0; i < 3; i++) {
-        local_18 = 1;
-        local_2 = result_2;
+        unread_k = 1;
+        result_k = result_2;
         switch (i) {
         case 0:
             local_9 = (int)cars[car].time_at_line;
@@ -59,7 +59,7 @@ int last_split_passed(int car)
                     }
                 }
             }
-            if (local_2 != result_2) {
+            if (result_k != result_2) {
                 local_8 = *(short *)(local_9 + 2);
                 local_14 = *(short *)(local_9 + 4);
                 local_1 = *(short *)(local_9 + 6);

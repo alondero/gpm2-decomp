@@ -12,17 +12,17 @@ unsigned int clear_result_table(int results);
 void clear_race_results(void)
 {
     int car;
-    int local_8;
+    int flags;
 
     car = 0;
     if (network_mode != 0) {
-        local_8 = 0x200;
+        flags = 0x200;
     }
     else {
-        local_8 = 0;
+        flags = 0;
     }
     for (car = 0; car < 0x1a; car = car + 1) {
-        cars[car].flags = local_8;
+        cars[car].flags = flags;
     }
     if (network_mode != 0) {
         coverage_follows_focus = 0;

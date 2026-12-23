@@ -14,7 +14,7 @@ void draw_course_points(void)
     int local_1;
     int k;
     struct {
-        char local_14[2];
+        char place[2];
         short local_12;
     } this_record;
     int local_2;
@@ -40,13 +40,13 @@ void draw_course_points(void)
         cars[0].heading = *(short *)(local_1 + 4);
         switch (local_4) {
         case 0x71:
-            *(int *)this_record.local_14 = point_beside_car(0, 9);
-            local_2 = *(short *)this_record.local_14;
+            *(int *)this_record.place = point_beside_car(0, 9);
+            local_2 = *(short *)this_record.place;
             local_c = this_record.local_12;
             break;
         case 0x72:
-            *(int *)this_record.local_14 = point_beside_car(0, -9);
-            local_2 = *(short *)this_record.local_14;
+            *(int *)this_record.place = point_beside_car(0, -9);
+            local_2 = *(short *)this_record.place;
             local_c = this_record.local_12;
             break;
         }

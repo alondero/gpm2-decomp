@@ -43,28 +43,28 @@ int choose_tv_event(void)
     int b;
     int this_other_team;
     char text_9[200];
-    int local_8;
+    int flag_a;
 
     team_2 = -1;
     this_other_team = -1;
-    local_8 = 0;
+    flag_a = 0;
     do {
-        local_8 = 0;
+        flag_a = 0;
         tv_report = tv_events[shown_tv_event].kind;
         car_4 = tv_events[shown_tv_event].car;
         other_car_8 = tv_events[shown_tv_event].other_car;
         for (b = 0; shown_tv_event > b; b++) {
             if (tv_events[b].kind == tv_report && tv_events[b].car == car_4 && tv_events[b].other_car == other_car_8) {
-                local_8 = 1;
+                flag_a = 1;
             }
         }
-        if (local_8 != 0) {
+        if (flag_a != 0) {
             shown_tv_event++;
             if (tv_events_waiting() <= shown_tv_event) {
                 return 0;
             }
         }
-    } while (local_8 == 1);
+    } while (flag_a == 1);
     if (other_car_8 != -1) {
         this_other_team = cars[other_car_8].team;
     }

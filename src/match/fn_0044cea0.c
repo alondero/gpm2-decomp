@@ -20,7 +20,7 @@ void list_link_players(void)
     char *the_text;
     HWND handle;
     int h;
-    int mm;
+    int unread_8;
     char lparam_2[200];
 
     handle = link_dialog;
@@ -32,6 +32,6 @@ void list_link_players(void)
             &team_names +
             (unsigned int)teams[(unsigned int)link_players[h].team].name * 0x14
             );
-        mm = SendDlgItemMessageA(handle, 0x3f4, 0x180, 0, (LPARAM)lparam_2);
+        unread_8 = SendDlgItemMessageA(handle, 0x3f4, 0x180, 0, (LPARAM)lparam_2);
     }
 }

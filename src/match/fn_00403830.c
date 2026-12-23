@@ -8,16 +8,16 @@ int _ltoa();
 void draw_grouped_number(int number, int x, int y, int font)
 {
     char pp;
-    char *mm;
+    char *the_grouped_text;
     int i;
 
     _ltoa(number, grouped_text, 0xa);
-    mm = grouped_text;
+    the_grouped_text = grouped_text;
     for (i = 0; i < 0x11; i++) {
-        if (*mm == 0) {
+        if (*the_grouped_text == 0) {
             break;
         }
-        mm++;
+        the_grouped_text++;
     }
     pp = (char)((i - 1) / 3);
     if (pp > 0) {

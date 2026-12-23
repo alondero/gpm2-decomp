@@ -68,9 +68,9 @@ void transport_page_action(void)
         short data;
         char buffer[14];
     } packet_2;
-    int local_9;
+    int sponsor_interest_5;
     int driver_2;
-    int local_8;
+    int the_taken;
 
     switch (active_control) {
     case 1:
@@ -104,9 +104,9 @@ void transport_page_action(void)
     case 0xf:
     case 0x12:
         driver_2 = (active_control - 3) / 3;
-        local_8 = team_transport[page_choice_1].available[driver_2] * (mouse_x - 0x78) / 0x64;
-        local_8 = (team_transport[page_choice_1].available[driver_2] < local_8 + 1 ? team_transport[page_choice_1].available[driver_2] : local_8 + 1) > 0 ? (team_transport[page_choice_1].available[driver_2] < local_8 + 1 ? team_transport[page_choice_1].available[driver_2] : local_8 + 1) : 0;
-        team_transport[page_choice_1].taken[driver_2] = local_8;
+        the_taken = team_transport[page_choice_1].available[driver_2] * (mouse_x - 0x78) / 0x64;
+        the_taken = (team_transport[page_choice_1].available[driver_2] < the_taken + 1 ? team_transport[page_choice_1].available[driver_2] : the_taken + 1) > 0 ? (team_transport[page_choice_1].available[driver_2] < the_taken + 1 ? team_transport[page_choice_1].available[driver_2] : the_taken + 1) : 0;
+        team_transport[page_choice_1].taken[driver_2] = the_taken;
         draw_transport_row(driver_2, 1);
         return;
     case 0x13:
@@ -125,8 +125,8 @@ void transport_page_action(void)
         draw_transport_row(6, 1);
         return;
     case 0x15:
-        local_8 = ((mouse_x - 0x78) * 5) / 0x64;
-        team_transport[page_choice_1].hospitality = (local_8 < 4 ? local_8 : 4) > 0 ? (local_8 < 4 ? local_8 : 4) : 0;
+        the_taken = ((mouse_x - 0x78) * 5) / 0x64;
+        team_transport[page_choice_1].hospitality = (the_taken < 4 ? the_taken : 4) > 0 ? (the_taken < 4 ? the_taken : 4) : 0;
         draw_transport_row(6, 1);
         return;
     case 0x17:
@@ -178,20 +178,20 @@ void transport_page_action(void)
         teams[page_choice_1].transport_cost = cost_of_transport(page_choice_1);
         for (driver_2 = 0; driver_2 < 0x1a; driver_2++) {
             if (sponsors[driver_2].team == page_choice_1) {
-                local_9 = teams[page_choice_1].sponsor_interest[driver_2];
+                sponsor_interest_5 = teams[page_choice_1].sponsor_interest[driver_2];
                 if (team_transport[page_choice_1].hospitality >= sponsors[driver_2].wealth) {
-                    local_9 = local_9 * 0x69;
+                    sponsor_interest_5 = sponsor_interest_5 * 0x69;
                 }
                 else {
                     if (team_transport[page_choice_1].hospitality < sponsors[driver_2].wealth) {
-                        local_9 = local_9 * 0x5a;
+                        sponsor_interest_5 = sponsor_interest_5 * 0x5a;
                     }
                     else {
-                        local_9 = local_9 * 0x64;
+                        sponsor_interest_5 = sponsor_interest_5 * 0x64;
                     }
                 }
-                local_9 = (unsigned int)local_9 / 0x64;
-                teams[page_choice_1].sponsor_interest[driver_2] = local_9;
+                sponsor_interest_5 = (unsigned int)sponsor_interest_5 / 0x64;
+                teams[page_choice_1].sponsor_interest[driver_2] = sponsor_interest_5;
             }
         }
         for (driver_2 = 0; driver_2 < 6; driver_2++) {

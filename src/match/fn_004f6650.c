@@ -20,7 +20,7 @@ int car_is_running(int car);
 
 void draw_helicopter_view(void)
 {
-    int dd;
+    int this_flag;
     int car;
     RECT the_rect;
     int y_3;
@@ -29,7 +29,7 @@ void draw_helicopter_view(void)
     int width_9;
     int window_2;
 
-    dd = 1;
+    this_flag = 1;
     window_2 = find_window(1);
     if ((0 < window_2) && (windows[window_2].in_use != 0)) {
         GetClientRect(*(HWND *)((int)&windows[window_2].handle), &the_rect);
@@ -59,10 +59,10 @@ void draw_helicopter_view(void)
         }
         if (*(unsigned char *)windows[0].framebuffer == 0) {
             if (push_window(0) == -1) {
-                dd = 0;
+                this_flag = 0;
             }
             show_page(0);
-            if (dd != 0) {
+            if (this_flag != 0) {
                 pop_window();
             }
         }

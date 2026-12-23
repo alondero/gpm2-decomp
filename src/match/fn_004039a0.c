@@ -11,14 +11,14 @@ extern int draw_glyph(char, int);
 
 int draw_text(int text, int x, int y, int font)
 {
-    int local_8;
+    int this_flag;
     int the_left;
     int i;
 
     i = x;
     while (*(unsigned char *)(text) != 0) {
         the_left = x;
-        local_8 = 0;
+        this_flag = 0;
         if (*(unsigned char *)(text) == 0x7e) {
             y += 0xf;
             text++;
@@ -29,7 +29,7 @@ int draw_text(int text, int x, int y, int font)
         }
         else {
             if (*(unsigned char *)(text) == 0x5c && *(unsigned char *)(text + 1) == 0x26) {
-                local_8 = 1;
+                this_flag = 1;
                 text += 2;
             }
         }
@@ -103,7 +103,7 @@ int draw_text(int text, int x, int y, int font)
             break;
         }
         x += letter_width(*(char *)(text), font);
-        if (local_8 != 0) {
+        if (this_flag != 0) {
             draw_line(the_left, y + 0xc, x, y + 0xc, text_colour);
         }
         text++;

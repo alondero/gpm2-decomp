@@ -89,10 +89,10 @@ void start_season(void)
     int team_7;
     int local_54;
     int roll_2;
-    unsigned int local_b4;
+    unsigned int table;
     unsigned char the_abStack_b0[80];
     unsigned int this_part;
-    int local_168;
+    int flag_9;
     int other_driver_k;
     int local_58;
     unsigned int local_9[17];
@@ -417,9 +417,9 @@ void start_season(void)
     reassign_staff();
     for (team_7 = 0; team_7 < 0xd; team_7 = team_7 + 1) {
         the_abStack_b0[team_7 * 6] = (unsigned char)team_7;
-        *(unsigned int *)((int)&local_b4 + team_7 * 6) = (unsigned int)teams[team_7].quality;
+        *(unsigned int *)((int)&table + team_7 * 6) = (unsigned int)teams[team_7].quality;
     }
-    qsort(&local_b4, 0xd, 6, (void *)compare_unsigned);
+    qsort(&table, 0xd, 6, (void *)compare_unsigned);
     for (team_7 = 0; team_7 < 0xd; team_7 = team_7 + 1) {
         teams[(unsigned int)the_abStack_b0[team_7 * 6]].quality = (char)local_9[team_7];
     }
@@ -445,23 +445,23 @@ void start_season(void)
             }
             else {
                 roll_2 = 0;
-                local_168 = 0;
+                flag_9 = 0;
                 local_58 = 0;
                 do {
                     roll_2 = (rand() * 0xc) / 0x7fff;
                     if ((char)(&drivers[other_driver_k].character)[roll_2] < 4) {
                         ++(&drivers[other_driver_k].character)[roll_2];
 
-                        local_168 = 1;
+                        flag_9 = 1;
                     }
                     else {
                         this_temp_1e8 = local_58;
                         ++local_58;
                         if (this_temp_1e8 >= 0x14) {
-                            local_168 = 1;
+                            flag_9 = 1;
                         }
                     }
-                } while (local_168 == 0);
+                } while (flag_9 == 0);
             }
         }
         if (drivers[other_driver_k].quickness * 2 + 0x1e <

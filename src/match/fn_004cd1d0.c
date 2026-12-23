@@ -12,54 +12,54 @@ int strcpy();
 
 void start_staff_contract(int team, int role, int person)
 {
-    struct contract *iVar1;
+    struct contract *contract;
 
-    iVar1 = &teams[team].contracts[role - 4];
+    contract = &teams[team].contracts[role - 4];
     switch(role) {
     case 4:
         designers[person].last_team = designers[person].team;
-        designers[person].salary = iVar1->salary;
-        designers[person].race_bonus = iVar1->race_bonus;
-        designers[person].championship_bonus = iVar1->championship_bonus;
-        designers[person].contract_left = iVar1->races;
+        designers[person].salary = contract->salary;
+        designers[person].race_bonus = contract->race_bonus;
+        designers[person].championship_bonus = contract->championship_bonus;
+        designers[person].contract_left = contract->races;
         designers[person].contract_length = (unsigned int)designers[person].contract_left;
         designers[person].team = (unsigned char)team;
         designers[person].seasons_without_team = 0;
-        strcpy(&designer_names + designers[person].id * 0x14, iVar1->name);
+        strcpy(&designer_names + designers[person].id * 0x14, contract->name);
         break;
     case 5:
         engineers[person].last_team = engineers[person].team;
-        engineers[person].salary = iVar1->salary;
-        engineers[person].race_bonus = iVar1->race_bonus;
-        engineers[person].championship_bonus = iVar1->championship_bonus;
-        engineers[person].contract_left = iVar1->races;
+        engineers[person].salary = contract->salary;
+        engineers[person].race_bonus = contract->race_bonus;
+        engineers[person].championship_bonus = contract->championship_bonus;
+        engineers[person].contract_left = contract->races;
         engineers[person].contract_length = (unsigned int)engineers[person].contract_left;
         engineers[person].team = (unsigned char)team;
         engineers[person].seasons_without_team = 0;
-        strcpy(&engineer_names + engineers[person].id * 0x14, iVar1->name);
+        strcpy(&engineer_names + engineers[person].id * 0x14, contract->name);
         break;
     case 6:
         mechanics[person].last_team = mechanics[person].team;
-        mechanics[person].salary = iVar1->salary;
-        mechanics[person].race_bonus = iVar1->race_bonus;
-        mechanics[person].championship_bonus = iVar1->championship_bonus;
-        mechanics[person].contract_left = iVar1->races;
+        mechanics[person].salary = contract->salary;
+        mechanics[person].race_bonus = contract->race_bonus;
+        mechanics[person].championship_bonus = contract->championship_bonus;
+        mechanics[person].contract_left = contract->races;
         mechanics[person].contract_length = (unsigned int)mechanics[person].contract_left;
         mechanics[person].team = (unsigned char)team;
         mechanics[person].seasons_without_team = 0;
-        strcpy(&mechanic_names + mechanics[person].id * 0x14, iVar1->name);
+        strcpy(&mechanic_names + mechanics[person].id * 0x14, contract->name);
         break;
     case 7:
         commercial_managers[person].last_team = commercial_managers[person].team;
-        commercial_managers[person].salary = iVar1->salary;
-        commercial_managers[person].commission = iVar1->race_bonus;
-        commercial_managers[person].race_bonus = iVar1->race_bonus;
-        commercial_managers[person].championship_bonus = iVar1->championship_bonus;
-        commercial_managers[person].contract_left = iVar1->races;
+        commercial_managers[person].salary = contract->salary;
+        commercial_managers[person].commission = contract->race_bonus;
+        commercial_managers[person].race_bonus = contract->race_bonus;
+        commercial_managers[person].championship_bonus = contract->championship_bonus;
+        commercial_managers[person].contract_left = contract->races;
         commercial_managers[person].contract_length = (unsigned int)commercial_managers[person].contract_left;
         commercial_managers[person].team = (unsigned char)team;
         commercial_managers[person].seasons_without_team = 0;
-        strcpy(&commercial_manager_names + commercial_managers[person].id * 0x14, iVar1->name);
+        strcpy(&commercial_manager_names + commercial_managers[person].id * 0x14, contract->name);
         break;
     }
 }

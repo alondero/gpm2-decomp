@@ -36,7 +36,7 @@ void draw_driver_aids_page(void)
     int font_9 = 0;
     char text[12];
     int local_9[9] = {0x87, 0x12c, 0x1d1, 0x87, 0x12c, 0x1d1, 0x87, 0x12c, 0x1d1};
-    int local_25;
+    int line_progress_d;
     int line_progress_4;
     struct {
         char text_3;
@@ -46,7 +46,7 @@ void draw_driver_aids_page(void)
     int value_n;
     int control_n;
     int i;
-    int local_90;
+    int line_progress_k;
     int line_progress;
     char picture_2;
     int local_1[10] = {0x78, 0x78, 0x78, 0xd7, 0xd7, 0xd7, 0x136, 0x136, 0x136, 0};
@@ -74,17 +74,17 @@ void draw_driver_aids_page(void)
             strcpy((int)text, "???");
             value_n = 0x64;
             i = local_1[m] + 0x2f;
-            local_25 = teams[page_choice_1].line_progress[m];
+            line_progress_d = teams[page_choice_1].line_progress[m];
             line_progress_4 = teams[player_team].line_progress[m];
-            if (line_progress_4 == local_25) {
+            if (line_progress_4 == line_progress_d) {
                 the_record.text_3 = 0x3d;
             }
             else {
-                if (line_progress_4 < local_25) {
+                if (line_progress_4 < line_progress_d) {
                     the_record.text_3 = 0x2b;
                 }
                 else {
-                    if (line_progress_4 > local_25) {
+                    if (line_progress_4 > line_progress_d) {
                         the_record.text_3 = 0x2d;
                     }
                 }
@@ -103,13 +103,13 @@ void draw_driver_aids_page(void)
         draw_text((int)text, local_8 - (text_width((int)text, 0) >> 1), local_1[m] + 0x2e, 0);
         draw_driver_aid(m, 0);
         if (page_context == 6) {
-            local_90 = teams[page_choice_1].line_progress[m];
+            line_progress_k = teams[page_choice_1].line_progress[m];
             line_progress = teams[player_team].line_progress[m];
-            if (line_progress < local_90) {
+            if (line_progress < line_progress_k) {
                 picture_2 = 0;
             }
             else {
-                if (line_progress > local_90) {
+                if (line_progress > line_progress_k) {
                     picture_2 = 1;
                 }
                 else {

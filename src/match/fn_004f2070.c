@@ -30,7 +30,7 @@ int qsort();
 void show_security_contract_page(void)
 {
     int i;
-    int local_2c;
+    int table;
     unsigned char abStack_24 [28];
     int this_y;
 
@@ -38,9 +38,9 @@ void show_security_contract_page(void)
     this_y = 0x2f;
     for (i = 0; i < 5; i = i + 1) {
         abStack_24[i * 6] = (unsigned char)i;
-        *(int *)((int)&local_2c + i * 6) = 10 - security_firms[i].quality;
+        *(int *)((int)&table + i * 6) = 10 - security_firms[i].quality;
     }
-    qsort(&local_2c, 5, 6, compare_unsigned);
+    qsort(&table, 5, 6, compare_unsigned);
     page_choice_1 = (int)player_team;
     if (5 < teams[page_choice_1].security_adviser) {
         teams[page_choice_1].security_adviser = 5;

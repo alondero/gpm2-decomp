@@ -32,13 +32,13 @@ int sprintf();
 
 void sell_facility_panel_action(void)
 {
-    int local_15;
+    int unread_k;
     char this_text[200];
     int this_title;
     int title_2;
     int this_format;
 
-    local_15 = 0;
+    unread_k = 0;
     switch (panel_control) {
     case 0:
         close_panel(0);

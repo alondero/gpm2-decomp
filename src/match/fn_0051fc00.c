@@ -22,7 +22,7 @@ void show_post_test_report_page(void)
     int the_loop;
     unsigned int this_count;
     unsigned int other_seat;
-    unsigned int local_8;
+    unsigned int fraction_5;
     int driver_a;
     unsigned int count;
 
@@ -31,12 +31,12 @@ void show_post_test_report_page(void)
     test_is_under_way = 0;
     this_count = (unsigned int)session_track.fastest_lap_minutes;
     count = (unsigned int)session_track.fastest_lap_seconds;
-    local_8 = (unsigned int)session_track.fastest_lap_fraction;
+    fraction_5 = (unsigned int)session_track.fastest_lap_fraction;
     for (; the_loop < 4; the_loop = the_loop + 1) {
         if (test_results[the_loop].minutes == 9999) {
-            local_8 = local_8 + (rand() * 2000) / 0x7fff;
-            while ((int)local_8 >= 1000) {
-                local_8 = local_8 - 1000;
+            fraction_5 = fraction_5 + (rand() * 2000) / 0x7fff;
+            while ((int)fraction_5 >= 1000) {
+                fraction_5 = fraction_5 - 1000;
                 count = count + 1;
                 if (count == 0x3c) {
                     count = 0;
@@ -52,7 +52,7 @@ void show_post_test_report_page(void)
             }
             test_results[the_loop].minutes = (short)this_count;
             test_results[the_loop].seconds = (short)count;
-            test_results[the_loop].fraction = (short)local_8;
+            test_results[the_loop].fraction = (short)fraction_5;
             other_seat = (unsigned int)((rand() << 2) / 0x7fff == 0);
             driver_a = find_driver(test_results[the_loop].team, other_seat) - 1;
             if (drivers[driver_a].absence_races != 0) {

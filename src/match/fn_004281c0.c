@@ -55,7 +55,7 @@ void agree_contract(void)
     char this_text[352];
     int contract_left_m;
     int title_3;
-    int local_164;
+    int unread_l;
 
     switch (staff_kind) {
     case 4:
@@ -125,7 +125,7 @@ void agree_contract(void)
                     LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
                     the_title = (int)text_buffer;
                     open_panel(the_title, 0x140, 0xe0, 0, (int)draw_signing_panel, (int)signing_panel_action);
-                    local_164 = contract_length_is_allowed(replaced_driver);
+                    unread_l = contract_length_is_allowed(replaced_driver);
                     if (page_subject != 0xe && driver_can_be_approached(offered_driver) == 1) {
                         LoadStringA(app_instance, 0x12f4, (int)text_buffer, 0xff);
                         label_5 = (int)text_buffer;

@@ -17,13 +17,13 @@ int pop_window(void);
 void draw_course_window(void)
 {
     int window_2;
-    int mm;
+    int flag;
 
     window_2 = find_window(7);
-    mm = 1;
+    flag = 1;
     if (window_2 != -1) {
         if (push_window(window_2) == -1) {
-            mm = 0;
+            flag = 0;
         }
         if ((windows[current_window].in_use != 0) &&
             (windows[current_window].handle != 0)) {
@@ -33,7 +33,7 @@ void draw_course_window(void)
             draw_course();
             draw_car_on_course((int)focus_car, 0xe0, 0);
         }
-        if (mm != 0) {
+        if (flag != 0) {
             pop_window();
         }
     }

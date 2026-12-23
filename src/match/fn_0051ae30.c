@@ -20,7 +20,7 @@ extern int strcpy();
 
 void draw_qualifying_list(void)
 {
-    int local_11;
+    int flag_p;
     int local_7;
     int text_h;
     int text_8;
@@ -32,49 +32,49 @@ void draw_qualifying_list(void)
     int text_5;
     int text_d;
     int text_4;
-    int local_18c;
+    int flag;
     int j;
     int this_car;
     int this_other_car;
     int local_2;
-    char local_1[4];
-    char local_174[152];
+    int local_1[1];
+    int local_174[38];
     int h;
-    char local_d8[4];
-    char local_9[152];
+    int local_d8[1];
+    int local_9[38];
     int a;
     int local_13;
     char text_11[52];
 
     for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
-        *(int *)(local_1 + this_other_car * 4) = this_other_car;
+        local_1[this_other_car] = this_other_car;
         if (cars[this_other_car].status == session_type || cars[this_other_car].status == session_type + 0x14) {
-            local_18c = 1;
+            flag = 1;
         }
         else {
-            local_18c = 0;
+            flag = 0;
         }
-        if (local_18c == 0) {
-            *(int *)(local_d8 + this_other_car * 4) = 0x7fffffff;
+        if (flag == 0) {
+            local_d8[this_other_car] = 0x7fffffff;
         }
         else {
             if (cars[this_other_car].lap < 2 || cars[this_other_car].best_minutes > 5) {
-                *(int *)(local_d8 + this_other_car * 4) = 0xffffff;
+                local_d8[this_other_car] = 0xffffff;
             }
             else {
-                *(int *)(local_d8 + this_other_car * 4) = cars[this_other_car].best_minutes * 0xea60 + cars[this_other_car].best_seconds * 0x3e8 + cars[this_other_car].best_fraction;
+                local_d8[this_other_car] = cars[this_other_car].best_minutes * 0xea60 + cars[this_other_car].best_seconds * 0x3e8 + cars[this_other_car].best_fraction;
             }
         }
     }
     for (this_other_car = 0; this_other_car < 0x26; this_other_car++) {
         for (j = 0; j < 0x26; j++) {
-            if (*(int *)(local_9 + j * 4) < *(int *)(local_d8 + j * 4)) {
-                local_2 = *(int *)(local_9 + j * 4);
-                *(int *)(local_9 + j * 4) = *(int *)(local_d8 + j * 4);
-                *(int *)(local_d8 + j * 4) = local_2;
-                local_13 = *(int *)(local_174 + j * 4);
-                *(int *)(local_174 + j * 4) = *(int *)(local_1 + j * 4);
-                *(int *)(local_1 + j * 4) = local_13;
+            if (local_9[j] < local_d8[j]) {
+                local_2 = local_9[j];
+                local_9[j] = local_d8[j];
+                local_d8[j] = local_2;
+                local_13 = local_174[j];
+                local_174[j] = local_1[j];
+                local_1[j] = local_13;
                 continue;
             }
         }
@@ -131,17 +131,17 @@ void draw_qualifying_list(void)
             local_7 = this_other_car << 4;
         }
         h = local_7 + 0x98;
-        this_car = *(int *)(local_1 + this_other_car * 4);
+        this_car = local_1[this_other_car];
         if ((race_flags & 8) != 0 && (this_car < 0 || this_car > 0xb)) {
             continue;
         }
         if (cars[this_car].status == session_type || cars[this_car].status == session_type + 0x14) {
-            local_11 = 1;
+            flag_p = 1;
         }
         else {
-            local_11 = 0;
+            flag_p = 0;
         }
-        if (local_11 == 0) {
+        if (flag_p == 0) {
             continue;
         }
         text_colour = 0xb;

@@ -10,7 +10,7 @@ void end_careers(void)
     int team;
     int count_7;
     int local_1c [5];
-    int local_8;
+    int unread_8;
 
     for (team = 0; team < 4; team = team + 1) {
         local_1c[team] = 0;
@@ -22,6 +22,6 @@ void end_careers(void)
             count_7 = count_7 + 1;
         }
     }
-    local_8 = count_7;
+    unread_8 = count_7;
     show_own_career_end(local_1c);
 }

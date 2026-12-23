@@ -126,7 +126,7 @@ void finish_race(void)
     int facility_l;
     int team_2;
     int roll_l;
-    char local_28_d;
+    char unread_j;
     int the_designer;
     int amount;
     int component_5;
@@ -139,7 +139,7 @@ void finish_race(void)
     int local_c_h;
     int local_8_m;
 
-    local_28_d = 0;
+    unread_j = 0;
     amount = 0;
     set_cursor(0x7f02);
     finished_race = (char)race_index;

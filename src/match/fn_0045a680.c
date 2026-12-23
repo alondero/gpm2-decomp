@@ -33,32 +33,32 @@ void draw_part_shelf_panel(void)
     unsigned char local_58_k[16];
     int top_k;
     int left_j;
-    char local_70_m[16];
+    char unread[16];
     int local_10;
     int part_n;
     int local_6;
     int shade_6;
-    int local_7;
+    int flag_p;
 
     part_n = 0;
-    local_7 = 0;
+    flag_p = 0;
     this_part_owned = (int)(teams[player_team].part_owned[page_choice_3]);
-    local_70_m[0] = 0;
-    local_70_m[1] = 0;
-    local_70_m[2] = 0;
-    local_70_m[3] = 0;
-    local_70_m[4] = 1;
-    local_70_m[5] = 1;
-    local_70_m[6] = 1;
-    local_70_m[7] = 1;
-    local_70_m[8] = 2;
-    local_70_m[9] = 2;
-    local_70_m[10] = 2;
-    local_70_m[11] = 2;
-    local_70_m[12] = 2;
-    local_70_m[13] = 2;
-    local_70_m[14] = 2;
-    local_70_m[15] = 2;
+    unread[0] = 0;
+    unread[1] = 0;
+    unread[2] = 0;
+    unread[3] = 0;
+    unread[4] = 1;
+    unread[5] = 1;
+    unread[6] = 1;
+    unread[7] = 1;
+    unread[8] = 2;
+    unread[9] = 2;
+    unread[10] = 2;
+    unread[11] = 2;
+    unread[12] = 2;
+    unread[13] = 2;
+    unread[14] = 2;
+    unread[15] = 2;
     local_48_3[0] = 3;
     local_48_3[1] = 3;
     local_48_3[2] = 3;
@@ -119,9 +119,9 @@ void draw_part_shelf_panel(void)
             draw_bevel(left_j, top_k, left_j + 0x3c, top_k + 0x2c, local_6, local_6, 0);
         }
         this_part_owned++;
-        if (*(unsigned char *)(this_part_owned) >= 8 && local_7 == 0) {
+        if (*(unsigned char *)(this_part_owned) >= 8 && flag_p == 0) {
             load_file_block((int)other_name, graphics_buffer, 0xa500, 1);
-            local_7 = 1;
+            flag_p = 1;
         }
     }
     for (part_n = 0; part_n < 0x10; part_n++) {

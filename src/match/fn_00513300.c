@@ -18,15 +18,15 @@ void send_pit_stops(int target, unsigned int seat, unsigned int param_3)
 {
     struct {
         unsigned int data_o;
-        int local_7;
-        unsigned int local_6;
-        unsigned int local_38;
-        unsigned int local_10;
-        unsigned int local_5;
+        int session_started;
+        unsigned int session_type;
+        unsigned int is_fixed;
+        unsigned int is_fixed_2;
+        unsigned int is_fixed_3;
         unsigned int the_seat;
         unsigned int local_4;
-        unsigned int local_3;
-        int local_2;
+        unsigned int race_flags;
+        int sending_all_pit_stops;
         int state;
         int state_2;
         int state_3;
@@ -36,15 +36,15 @@ void send_pit_stops(int target, unsigned int seat, unsigned int param_3)
     } the_packet;
 
     the_packet.data_o = 2;
-    the_packet.local_7 = (int)session_started;
-    the_packet.local_6 = (unsigned int)session_type;
-    the_packet.local_38 = 0;
-    the_packet.local_10 = 0;
-    the_packet.local_5 = 0;
+    the_packet.session_started = (int)session_started;
+    the_packet.session_type = (unsigned int)session_type;
+    the_packet.is_fixed = 0;
+    the_packet.is_fixed_2 = 0;
+    the_packet.is_fixed_3 = 0;
     the_packet.the_seat = seat;
     the_packet.local_4 = param_3;
-    the_packet.local_3 = (unsigned int)race_flags;
-    the_packet.local_2 = sending_all_pit_stops;
+    the_packet.race_flags = (unsigned int)race_flags;
+    the_packet.sending_all_pit_stops = sending_all_pit_stops;
     the_packet.state = 0;
     the_packet.state_2 = 0;
     the_packet.state_3 = 0;
@@ -53,9 +53,9 @@ void send_pit_stops(int target, unsigned int seat, unsigned int param_3)
     the_packet.lap_3 = 0;
     if (network_mode != 0) {
         send_team_cars(target);
-        the_packet.local_38 = pit_choice_is_fixed(target, 0);
-        the_packet.local_10 = pit_choice_is_fixed(target, 1);
-        the_packet.local_5 = pit_choice_is_fixed(target, 2);
+        the_packet.is_fixed = pit_choice_is_fixed(target, 0);
+        the_packet.is_fixed_2 = pit_choice_is_fixed(target, 1);
+        the_packet.is_fixed_3 = pit_choice_is_fixed(target, 2);
         the_packet.state = (int)cars[target * 3].state;
         the_packet.state_2 = (int)cars[target * 3 + 1].state;
         the_packet.state_3 = (int)cars[target * 3 + 2].state;

@@ -45,12 +45,12 @@ void choose_circuit_page_action(void)
     int local_9;
     int this_amount;
     int title_3;
-    int local_12;
+    int chosen_circuit_j;
     char text_9[200];
 
-    local_12 = chosen_circuit;
-    local_8 = local_12 % 5 * 0x51 + 0x21;
-    local_9 = (local_12 / 5 & 3) * 0x64 + 0x32;
+    chosen_circuit_j = chosen_circuit;
+    local_8 = chosen_circuit_j % 5 * 0x51 + 0x21;
+    local_9 = (chosen_circuit_j / 5 & 3) * 0x64 + 0x32;
     switch (active_control) {
         return;
     case 1:

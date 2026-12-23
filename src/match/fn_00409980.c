@@ -18,11 +18,11 @@ void draw_tinted_picture(int picture, int x, int y, int width, int height, int p
     int local_44[13];
     int a;
     int p;
-    int local_8;
+    int mixed_picture_n;
     int picture_data_p;
 
     picture_data_p = picture_data;
-    local_8 = (int)mixed_picture;
+    mixed_picture_n = (int)mixed_picture;
     local_44[0] = 0;
     local_44[1] = 0;
     local_44[2] = 0x100;
@@ -41,13 +41,13 @@ void draw_tinted_picture(int picture, int x, int y, int width, int height, int p
     for (a = 0; a < height; a++) {
         for (p = 0; p < width; p++) {
             if (*(unsigned char *)(picture_data_p) <= 6 && *(unsigned char *)(picture_data_p) != 0) {
-                *(char *)(local_8) = *(char *)(shading + *(int *)(local_7 + *(unsigned char *)(picture_data_p) * 4) + shade);
+                *(char *)(mixed_picture_n) = *(char *)(shading + *(int *)(local_7 + *(unsigned char *)(picture_data_p) * 4) + shade);
             }
             else {
-                *(char *)(local_8) = *(char *)(picture_data_p);
+                *(char *)(mixed_picture_n) = *(char *)(picture_data_p);
             }
             picture_data_p++;
-            local_8++;
+            mixed_picture_n++;
         }
     }
     draw_picture(0, x, y, width, height, (int)mixed_picture);

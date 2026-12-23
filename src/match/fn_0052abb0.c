@@ -39,9 +39,9 @@ void draw_lap_times_page(void)
     int count_l;
     char text[8];
     struct lap_time lap_time_6;
-    int local_54;
+    int counter_k;
     struct {
-        short local_50;
+        short unread;
         short count_3;
     } record_j;
     struct {
@@ -50,23 +50,23 @@ void draw_lap_times_page(void)
     } record_i;
     struct {
         short local_48;
-        char local_46;
-        char local_45;
+        char unread;
+        char unread_2;
     } record_9;
     char text_j[52];
     int local_9[4] = {0x32, 0xc8, 0x15e, 0x1f4};
     int local_7c[4] = {0x17, 0x17, 0x14, 0x14};
 
     car_n = page_choice_1;
-    local_54 = -1;
+    counter_k = -1;
     local_80 = (int)(lap_times[car_n]);
-    record_j.local_50 = 0;
+    record_j.unread = 0;
     record_j.count_3 = 0;
     record_i.count_4 = 0;
     record_i.count_5 = 0;
     record_9.local_48 = 0;
-    record_9.local_46 = 0;
-    record_9.local_45 = 0;
+    record_9.unread = 0;
+    record_9.unread_2 = 0;
     lap_time_6.unknown_00 = 0;
     lap_time_6.hours = 0x270f;
     lap_time_6.minutes = 0x270f;
@@ -98,7 +98,7 @@ void draw_lap_times_page(void)
     }
     for (k = 0; cars[car_n].lap > k; k++) {
         if (*(unsigned char *)(local_80 + 0xb) == 1 && time_is_faster(0, *(short *)(local_80 + 4), *(short *)(local_80 + 6), *(short *)(local_80 + 8), 0, lap_time_6.minutes, lap_time_6.seconds, lap_time_6.fraction) != 0) {
-            local_54 = k;
+            counter_k = k;
             lap_time_6 = *(struct lap_time *)(local_80);
         }
         local_80 += 0xc;
@@ -110,7 +110,7 @@ void draw_lap_times_page(void)
     j = 0x39;
     for (k = 1; cars[car_n].lap > k; k++) {
         if (k != 0) {
-            if (local_54 == k) {
+            if (counter_k == k) {
                 text_colour = 0xdc;
             }
             else {

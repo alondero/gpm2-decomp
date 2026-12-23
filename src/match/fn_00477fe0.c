@@ -28,7 +28,7 @@ void draw_research_projects_page(void)
     int text;
     int the_text;
     int p;
-    int local_13;
+    int line_progress_n;
     int f;
     int d;
     int text_3;
@@ -60,14 +60,14 @@ void draw_research_projects_page(void)
     text_3 = (int)text_buffer;
     draw_text(text_3, 0x28, 0x46, 0);
     for (f = 0; f < 9; f++) {
-        local_13 = teams[player_team].line_progress[f] / 0xa;
-        if (local_13 != 0) {
-            if (local_13 > 5) {
+        line_progress_n = teams[player_team].line_progress[f] / 0xa;
+        if (line_progress_n != 0) {
+            if (line_progress_n > 5) {
                 draw_text((&short_rating_bars)[4], 0xae, d, 0);
-                draw_text((&short_rating_bars)[local_13 - 6], 0xae, d + 0xe, 0);
+                draw_text((&short_rating_bars)[line_progress_n - 6], 0xae, d + 0xe, 0);
             }
             else {
-                draw_text((&short_rating_bars)[local_13 - 1], 0xae, d, 0);
+                draw_text((&short_rating_bars)[line_progress_n - 1], 0xae, d, 0);
             }
         }
         else {

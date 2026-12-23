@@ -5,10 +5,10 @@ __declspec(dllimport) int __stdcall GetVersion();
 
 int windows_has_new_shell()
 {
-    int pp;
+    int windows_version;
 
-    pp = GetVersion();
-    if ((unsigned char)pp >= 4 || (((unsigned short)pp) & 0xff00) == 0x5f00) {
+    windows_version = GetVersion();
+    if ((unsigned char)windows_version >= 4 || (((unsigned short)windows_version) & 0xff00) == 0x5f00) {
         return 1;
     }
     return 0;

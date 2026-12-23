@@ -18,10 +18,10 @@ int top_gear_is_wrong(int first, int second)
     int gear_ratio;
     int i;
     int result_2;
-    int jj;
+    int gears_2;
 
     i = 0;
-    jj = 0x64 / ((int)chassis[first][second].gears - 1);
+    gears_2 = 0x64 / ((int)chassis[first][second].gears - 1);
     result_2 = 0;
     gear_ratio = (int)chassis[first][second].gear_ratio[(int)chassis[first][second].gears - 2];
     if ((int)current_track.wing_angle < 0x20)
@@ -54,12 +54,12 @@ int top_gear_is_wrong(int first, int second)
     {
         result_2 = 7;
     }
-    jj = jj * 130 / 100;
+    gears_2 = gears_2 * 130 / 100;
     for (; (int)chassis[first][second].gears - 2 > i; i = i + 1)
     {
         gear_ratio = (int)chassis[first][second].gear_ratio[i + 1] -
             (int)chassis[first][second].gear_ratio[i];
-        if (gear_ratio > jj)
+        if (gear_ratio > gears_2)
         {
             result_2 += 2;
         }

@@ -274,6 +274,9 @@ class Evidence:
         for found in re.finditer(r"((?:[\w.]|->|\[[^][]*\])+)\s*(?:==|!=)\s*((?:[\w.]|->|\[[^][]*\])+)", body):
             for one, other in ((found[1], found[2]), (found[2], found[1])):
                 self.vote(one, self.member(other), 3)
+        for found in re.finditer(r"(?m)^\s*((?:[\w.]|->|\[[^][]*\])+\.\w+(?:\[[^][]*\])*) = ([^;=]+);", body):
+            name = re.sub(r"\[[^][]*\]$", "", core(found[2]))
+            self.vote(name, self.member(found[1]), 3)
         for found in re.finditer(r"\breturn ([^;]+);", body):
             self.returns.append(found[1])
         for found in re.finditer(r"\bfor \(\s*([\w.]+)\s*=[^;]*;[^;]*;[^;{]*?\b([\w.]+)(?:\+\+|--|\s*=\s*\2 [+-] 1)\)", body):
@@ -304,6 +307,8 @@ class Evidence:
         text = core(expression)
         if stored and text in COPIES:
             return COPIES[text]
+        if stored and TIME.search(text):
+            return "time"
         if re.match(r"\(?rand\(\)", text):
             return "roll"
         if re.match(r"\*\(int \*\)\(DAT_(?:00692f9c|006e574c) \+ \((?:active|panel)_control << 6\)\)$|\w+_controls\[\w+\]\.value$", text):
@@ -320,6 +325,83 @@ class Evidence:
         return self.member(text)
 
 
+TIME = re.compile(r"(?:_|\.)?fraction\b.*\* (?:0x3e8|1000)|\* (?:0x3e8|1000).*fraction\b", re.S)
+AXES = {"x": "x", "y": "y", "mouse_x": "x", "mouse_y": "y", "left": "x", "top": "y"}
+
+
+def used_whole(name, function):
+    """Whether a member may be read together with the rest of its structure: by address, as an array, or by name."""
+    variable, _, member = name.partition(".")
+    if not member:
+        return False
+    whole = r"&\s*%s\b|(?<![\w.])%s\b(?!\s*[.;])" % (variable, variable)
+    arrays = [other for other, shape in function.fields.get(variable, ()) if "[" in shape]
+    if arrays:
+        whole += r"|\b%s\s*\.\s*(?:%s)\b(?!\s*\[)" % (variable, "|".join(arrays))
+    return re.search(whole, function.body) is not None
+
+
+def follows_an_address(name, function):
+    """Whether a local lies right above one whose address is used, with only other unread locals between them.
+
+    The two may be pieces of one record, and then whoever gets the address reads this one too.
+    """
+    order = [item for item, _ in function.locals]
+    slots = sorted(order, key=lambda item: (bucket(item), -order.index(item)))
+    for lower in slots[slots.index(name.split(".")[0]) + 1:]:
+        spelled = r"(?<![\w.])(?<!->)%s\b" % re.escape(lower)
+        if re.search(r"&\s*" + spelled, function.body):
+            return True
+        rest = re.sub(r"\n[ \t]*%s(?:\.\w+)?(?:\[\w+\])* = [^;\n]*;(?=\n)" % spelled, "\n", function.body)
+        rest = re.sub(r"\n[ \t]+[\w *]+\b%s(?:\[\w+\])*;|\} %s;" % (re.escape(lower), re.escape(lower)), "", rest)
+        if re.search(spelled, rest):
+            return False
+    return False
+
+
+def weak_meaning(name, item, roles, named):
+    """What a variable is when no table, call or member says so. Such a meaning stays inside its function."""
+    if name in item.function.parameters:
+        return None
+    body = item.function.body
+    values = [core(value) for variable, value in item.sets if variable == name]
+    pattern = r"(?<![\w.])(?<!->)%s\b" % re.escape(name)
+    declared = name.split(".")[-1]
+    uses = len(re.findall(pattern, body)) - ("." not in name)
+    stores = len(re.findall(r"\n[ \t]*%s(?:\[\w+\])* = [^;\n]*;(?=\n)" % pattern, body))
+    own = sum(len(re.findall(pattern, value)) for value in values)
+    filled = "] = {" in body and re.search(r"\b%s(?:\[\w+\])+ = \{" % re.escape(declared), body)
+    if (stores or filled) and uses == stores and not own and not used_whole(name, item.function) and not follows_an_address(name, item.function):
+        return "unread"
+    if not values:
+        return None
+    if set(values) == {"0", "1"}:
+        return "flag"
+    first = [value for value in values if value not in ("0", "1", "-1") and not re.search(pattern, value)]
+    if not first:
+        return None
+    if any(TIME.search(value) for value in first):
+        return "time"
+    found = set()
+    for value in first:
+        if re.fullmatch(r"\w+", value):
+            found.add(roles.get(value, "").lstrip("#") or (value if value in named else None))
+            continue
+        inner = value
+        while re.search(r"\[[^][]*\]", inner):
+            members = re.findall(r"\b\w+(?:\[[^][]*\])+\.(\w+)", inner)
+            found.update(MEMBERS.get(member, member) or None for member in members if not re.match(r"(?:field|unknown)_", member))
+            inner = re.sub(r"\b\w+(?:\[[^][]*\])+(?:\.\w+)?", "0", inner, count=1) if members else re.sub(r"\[[^][]*\]", "", inner)
+        if re.search(r"\w\s*\(", inner):
+            return None
+        axis = {AXES.get(roles.get(word, word)) for word in re.findall(r"\b[A-Za-z_]\w*\b", inner) if word not in TYPE_NAMES}
+        if axis and not re.search(r"[*/%&|]", inner):
+            found.update(axis if len(axis) == 1 else {None})
+        elif axis:
+            found.add(None)
+    return found.pop() if len(found) == 1 else None
+
+
 def settled(votes):
     """The meaning most votes agree on, or None. Meanings that start with # only help when there is nothing else."""
     real = collections.Counter({role: count for role, count in votes.items() if not role.startswith("#")})
@@ -333,10 +415,20 @@ def settled(votes):
     return role if count * 3 >= sum(real.values()) * 2 else None
 
 
+NAMED_GLOBALS = set()
+
+
+def global_names():
+    """The names in names.tsv that stand for data and not for functions."""
+    if not NAMED_GLOBALS:
+        NAMED_GLOBALS.update(name for name, va in match.ledger_names().items() if va >= match.GAME_CODE_END)
+    return NAMED_GLOBALS
+
+
 class Meanings:
     """The meaning of every variable of a set of functions, found by letting evidence spread through calls."""
 
-    def __init__(self, texts, known=None, rounds=8):
+    def __init__(self, texts, known=None, rounds=8, named=None):
         self.known = dict(signatures() if known is None else known)
         self.curated = set(self.known)
         self.evidence = {}
@@ -354,6 +446,14 @@ class Meanings:
         for _ in range(rounds):
             if not self.settle():
                 break
+        named = NAMED_GLOBALS if named is None else named
+        weak = [(name, variable, weak_meaning(variable, item, self.roles[name], named or global_names()))
+                for name, item in self.evidence.items() for variable in item.function.variables()
+                if PLACEHOLDER.match(variable.split(".")[-1]) and self.roles[name].get(variable, "#").startswith("#")
+                and not self.roles[name].get(variable, "").startswith("#count")]
+        for name, variable, role in weak:
+            if role:
+                self.roles[name][variable] = role
 
     def settle(self, direct=False):
         """One round. Variables that already have a meaning keep it."""
@@ -379,7 +479,7 @@ class Meanings:
             for variable, value in item.sets:
                 role = item.meaning(value, {} if direct else self.roles[name], self.known, stored=True)
                 if role:
-                    votes[variable][role] += 5
+                    votes[variable][role] += 15 if role == "time" else 5       # it beats a value that only starts the sum
             for variable, counts in votes.items():
                 if variable not in self.roles[name]:
                     role = settled(counts)

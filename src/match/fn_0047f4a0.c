@@ -35,7 +35,7 @@ void sponsors_time_page_action(void)
     int local_18_b;
     int row_a;
     unsigned char local_10_f;
-    char local_c_g;
+    char unread_8;
     int local_8;
     int local_4_l;
 
@@ -99,7 +99,7 @@ void sponsors_time_page_action(void)
             row_a = (active_control - 0xa) / 3;
             local_18_b = *(int *)(sponsor_order + (page_choice_1 + row_a) * 4);
             local_8 = (int)(teams[player_team].sponsor_time[local_18_b]);
-            local_c_g = *(char *)(local_8);
+            unread_8 = *(char *)(local_8);
             switch (active_control % 3) {
             case 1:
                 if (*(unsigned char *)(local_8) < 0x64) {

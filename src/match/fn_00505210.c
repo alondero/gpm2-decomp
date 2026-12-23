@@ -20,7 +20,7 @@ int __stdcall chat_edit_proc(int handle, int message, int wparam, int lparam)
 {
 #pragma pack(push, 1)
     struct {
-        int local_1a0;
+        int line_read;
         int stream;
         char text[200];
         int wparam;
@@ -48,12 +48,12 @@ int __stdcall chat_edit_proc(int handle, int message, int wparam, int lparam)
         if (_stricmp((int)(&((char *)&_f)[_f.local_cc + 0xd8]), ".txt") == 0 || _stricmp((int)(&((char *)&_f)[_f.local_cc + 0xda]), ".c") == 0) {
             _f.stream = fopen((int)_f.name, "r");
             do {
-                _f.local_1a0 = fgets((int)_f.text, 0xc7, _f.stream);
-                if (_f.local_1a0 != 0) {
+                _f.line_read = fgets((int)_f.text, 0xc7, _f.stream);
+                if (_f.line_read != 0) {
                     SetWindowTextA(chat_edit_box, (int)_f.text);
                     send_chat_line();
                 }
-            } while (_f.local_1a0 != 0);
+            } while (_f.line_read != 0);
             fclose(_f.stream);
         }
         return DragFinish(_f.wparam);

@@ -11,15 +11,15 @@ int load_race_pictures(void);
 
 void start_session(int session)
 {
-    int pp;
-    int mm;
-    int jj;
-    int ww;
+    int unread_2;
+    int the_unread;
+    int unread;
+    int this_unread;
 
-    pp = 0;
-    ww = 0;
-    mm = 0;
-    jj = 0;
+    unread_2 = 0;
+    this_unread = 0;
+    the_unread = 0;
+    unread = 0;
     if ((session == 4) || (session == 8)) {
         race_flags = 0;
     }

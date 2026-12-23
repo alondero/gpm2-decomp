@@ -20,13 +20,13 @@ extern int sprintf();
 
 void draw_bank_mail(int team)
 {
-    int local_7;
+    int this_title_buffer;
     int text_8;
     int format_b;
     int format_2;
     int format_a;
     int text_2;
-    int local_1;
+    int title_buffer_a;
     int this_format;
     int format;
     int format_6;
@@ -70,8 +70,8 @@ void draw_bank_mail(int team)
         LoadStringA(app_instance, 0xa18, (int)text_buffer, 0xff);
         text_i = (int)text_buffer;
         LoadStringA(app_instance, 0x22a2, (int)title_buffer, 0xff);
-        local_1 = (int)title_buffer;
-        sprintf((int)text_9, local_1, text_i);
+        title_buffer_a = (int)title_buffer;
+        sprintf((int)text_9, title_buffer_a, text_i);
         draw_text((int)text_9, 0x78, 0x57, 0);
         break;
     case 0x15:
@@ -104,8 +104,8 @@ void draw_bank_mail(int team)
         LoadStringA(app_instance, 0xa18, (int)text_buffer, 0xff);
         text_i = (int)text_buffer;
         LoadStringA(app_instance, 0x22a2, (int)title_buffer, 0xff);
-        local_7 = (int)title_buffer;
-        sprintf((int)text_9, local_7, text_i);
+        this_title_buffer = (int)title_buffer;
+        sprintf((int)text_9, this_title_buffer, text_i);
         draw_text((int)text_9, 0x78, 0x57, 0);
         break;
     }

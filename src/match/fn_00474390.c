@@ -45,7 +45,7 @@ void loan_amount_panel_action(void)
     int c124_7;
     char this_text[200];
     int this_c120;
-    int local_9;
+    int loan_remaining_9;
     int ce4_a;
     int avail_6;
     int cfc_n;
@@ -96,7 +96,7 @@ void loan_amount_panel_action(void)
                 if (teams[player_team].loan_remaining < (int)local_8) {
                     local_8 = teams[player_team].loan;
                 }
-                local_9 = teams[player_team].loan_remaining;
+                loan_remaining_9 = teams[player_team].loan_remaining;
                 teams[player_team].loan_repay = local_8;
                 teams[player_team].loan =
                     teams[player_team].loan - local_8;
@@ -111,7 +111,7 @@ void loan_amount_panel_action(void)
                 else {
                     LoadStringA(app_instance, 0x2265, &text_buffer, 0xff);
                     the_cf0 = (int)&text_buffer;
-                    sprintf(this_text, (char *)the_cf0, money_text(local_9));
+                    sprintf(this_text, (char *)the_cf0, money_text(loan_remaining_9));
                 }
                 LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
                 cf4_3 = (int)&title_buffer;

@@ -13,7 +13,7 @@ extern int show_message();
 extern int remove_deleted_mail();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-int send_mail(int team, int param_2, int param_3, int param_4)
+int send_mail(int team, int param_2, int kind, int param_4)
 {
     int this_count;
     int the_title;
@@ -39,7 +39,7 @@ int send_mail(int team, int param_2, int param_3, int param_4)
 LAB_004de3c6:
     ;
     local_8 = 0;
-    mail[team][*(short *)(mail_count + team * 2)].kind = param_3;
+    mail[team][*(short *)(mail_count + team * 2)].kind = kind;
     (*(short *)(mail_count + team * 2))++;
     if (*(short *)(mail_count + team * 2) == 0x46) {
         LoadStringA(app_instance, 0x101e, (int)title_buffer, 0xff);

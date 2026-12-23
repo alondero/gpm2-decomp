@@ -23,24 +23,24 @@ char ready_to_race(int team, int session)
     int text_b;
     int text_2;
     int the_text;
-    int local_1;
+    int unread_a;
     char this_format[100];
-    int local_17;
+    int unread_m;
     int the_title;
     char format[100];
-    int local_14;
+    int unread_j;
     char the_format[100];
-    int local_9;
+    int unread_9;
     char text_9;
     char unused_13[196];
     char format_3[100];
-    int local_8;
+    int unread_8;
 
-    local_9 = 0;
-    local_17 = 0;
-    local_14 = 0;
-    local_1 = 0;
-    local_8 = 0;
+    unread_9 = 0;
+    unread_m = 0;
+    unread_j = 0;
+    unread_a = 0;
+    unread_8 = 0;
     if (session == 1) {
         LoadStringA(app_instance, 0x21f1, (int)text_buffer, 0xff);
         the_text = (int)text_buffer;

@@ -15,12 +15,12 @@ extern int framebuffer;
 void shade_area(int x, int y, int width, int height, int shade)
 {
     int i;
-    int local_1;
+    int unread_a;
     int the_saved;
     int screen_2;
     int j;
 
-    local_1 = 0;
+    unread_a = 0;
     the_saved = saved_screen;
     screen_2 = framebuffer;
     the_saved += y * 0x280 + x;
