@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b00d0.
 
+#include "rules.h"
 #include "chassis.h"
 #include "lap.h"
 #include "mail.h"
@@ -20,7 +21,6 @@ extern char driver_incidents[];
 extern char tv_coverage_teams[];
 extern char session_type[];
 extern char shown_cars[];
-extern char engine_capacity[];
 extern char race_index[];
 extern char season_number[];
 extern char numbered_part_names[];
@@ -44,7 +44,7 @@ int write_game_data(int file)
     if (_lwrite(file, (int)game_settings, 0x132) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)engine_capacity, 0x60) == -1) {
+    if (_lwrite(file, (int)&rules, 0x60) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)player_team, 2) == -1) {

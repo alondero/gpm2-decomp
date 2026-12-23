@@ -46,6 +46,15 @@ def first(headers, expression, declarations="extern char DAT_00600000[];\n"):
     return (text[:start] + new + text[end:]).split("{\n    ")[1].split(";\n}")[0]
 
 
+def test_a_header_without_pack_is_aligned_like_the_compiler_does_it(tmp_path):
+    body = "struct shape { char kind; short size; char name[3]; int value; char last; };\n"
+    (tmp_path / "one.h").write_text(body, encoding="utf-8")
+    (tmp_path / "two.h").write_text("#pragma pack(push, 1)\n" + body.replace("shape", "tight") + "#pragma pack(pop)\n", encoding="utf-8")
+    found = match_records.Headers(tmp_path).structures
+    assert [offset for offset, _, _ in found["shape"].members] == [0, 2, 4, 8, 12] and found["shape"].size == 16
+    assert [offset for offset, _, _ in found["tight"].members] == [0, 1, 3, 6, 10] and found["tight"].size == 11
+
+
 def test_layout_is_read_from_the_header(headers):
     squad = headers.structures["squad"]
     assert squad.size == 0x24

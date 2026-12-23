@@ -3,10 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "rules.h"
 #include "track.h"
 
-extern unsigned char races_in_season;
-extern unsigned short season_tracks;
 extern short race_index;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -27,7 +26,7 @@ void draw_diary_page(void)
     int the_text;
 
     e = -1;
-    if (races_in_season == 0x10) {
+    if (rules.races_in_season == 0x10) {
         draw_page_background(0x2a);
     }
     else {
@@ -50,12 +49,12 @@ void draw_diary_page(void)
     text_3 = (int)&text_buffer;
     draw_text(text_3, 0x15e, e * 0x14 + 0x6e, 0);
     text_colour = 0xb;
-    for (e = 0; e < (int)(unsigned int)races_in_season; e = e + 1) {
-        draw_text(tracks[(short)(&season_tracks)[e]].name, 0x46, e * 0x14 + 0x6e, 0
+    for (e = 0; e < (int)(unsigned int)rules.races_in_season; e = e + 1) {
+        draw_text(tracks[rules.season_tracks[e]].name, 0x46, e * 0x14 + 0x6e, 0
             );
         if (race_index > e) {
-            draw_text(tracks[(short)(&season_tracks)[e]].last_winner, 0xd7, e * 0x14 + 0x6e, 0);
-            draw_text(tracks[(short)(&season_tracks)[e]].last_winning_team, 0x15e, e * 0x14 + 0x6e, 0);
+            draw_text(tracks[rules.season_tracks[e]].last_winner, 0xd7, e * 0x14 + 0x6e, 0);
+            draw_text(tracks[rules.season_tracks[e]].last_winning_team, 0x15e, e * 0x14 + 0x6e, 0);
         }
         else {
             LoadStringA(app_instance, 0x1030, &text_buffer, 0xff);

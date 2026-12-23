@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045bae0.
 
+#include "rules.h"
 #include "part.h"
 #include "chassis.h"
 #include "team.h"
@@ -8,7 +9,6 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
-extern char newest_legal_part[];
 extern char text_buffer[];
 extern int control_pictures;
 extern char title_buffer[];
@@ -56,7 +56,7 @@ int fit_part(int team, int seat, int component, int other_part, int show_picture
     if (part_index >= 0x10) {
         return 0;
     }
-    if (*(char *)(newest_legal_part + component) < part_index && teams[team].control == 1) {
+    if (rules.newest_legal_part[component] < part_index && teams[team].control == 1) {
         LoadStringA(app_instance, 0x1a50, (int)text_buffer, 0xff);
         format = (int)text_buffer;
         sprintf((int)other_name, format, *(int *)(component_names + component * 4));

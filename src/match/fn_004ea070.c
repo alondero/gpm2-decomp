@@ -7,13 +7,13 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "rules.h"
 #include "driver.h"
 #include "team.h"
 
 extern int page_choice_1;
 extern int page_choice_2[];
 extern int page_choice_3[];
-extern unsigned char races_in_season;
 extern char team_names;
 extern short race_index;
 extern int sponsor_order;
@@ -52,7 +52,7 @@ void draw_drivers_points_page(void)
 
     rowcount_2 = 0;
     same_6 = 0;
-    if (races_in_season == 0x10) {
+    if (rules.races_in_season == 0x10) {
         draw_page_background(0x3b);
     }
     else {
@@ -90,7 +90,7 @@ void draw_drivers_points_page(void)
         draw_centred_text(slot5_3, 0x1b6, 0x5e, 0);
     }
     text_colour = 0xb;
-    for (the_row = 1; the_row < (int)(races_in_season + 1); the_row = the_row + 1) {
+    for (the_row = 1; the_row < (int)(rules.races_in_season + 1); the_row = the_row + 1) {
         sprintf(text_9, "%d", the_row);
         draw_text(text_9, (the_row * 0x10 + 0x137) - text_width(text_9, 0), 0x6a, 0);
     }
@@ -118,7 +118,7 @@ void draw_drivers_points_page(void)
         draw_text(&team_names +
             (unsigned int)teams[(unsigned int)drivers[driver_a].team].name *
             0x14, 0xc9, f, 0);
-        for (this_dead = 0, local_8 = 0; local_8 < (int)(unsigned int)races_in_season; local_8 = local_8 + 1) {
+        for (this_dead = 0, local_8 = 0; local_8 < (int)(unsigned int)rules.races_in_season; local_8 = local_8 + 1) {
             if ((int)race_index <= local_8) {
                 strcpy(text_9, "--");
             }

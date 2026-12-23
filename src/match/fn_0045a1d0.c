@@ -5,10 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "rules.h"
 #include "chassis.h"
 
 extern short page_context;
-extern short minimum_weight;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
@@ -49,7 +49,7 @@ void draw_chassis_weight(unsigned int team, int seat, int x, int y, int redraw)
     text_colour = 0xb;
     LoadStringA(app_instance, 0x385, &text_buffer, 0xff);
     format_2 = &text_buffer;
-    sprintf(this_text, format_2, (int)minimum_weight);
+    sprintf(this_text, format_2, (int)rules.minimum_weight);
     draw_text(this_text, x + 100, y + 0x19, 0);
     if (redraw != 0) {
         show_area(x - 1, y - 1, 0x90, 0x2e);

@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004bf170.
 
+#include "rules.h"
 #include "sponsor.h"
 #include "team.h"
 
-extern unsigned char races_in_season;
 extern short player_team;
 int find_wealth_groups(void);
 int sponsor_group_for_team(int team, int *first, int *count);
@@ -34,8 +34,8 @@ void give_computer_teams_sponsors(void)
                         (char)(wealth_groups[local_20[5]].first +
                         ((rand() * count) / 0x7fff));
                     teams[player_team].sponsor_value[iVar1] = 0;
-                    teams[player_team].sponsor_races_left[iVar1] = races_in_season + 1;
-                    teams[player_team].sponsor_races[iVar1] = races_in_season + 1;
+                    teams[player_team].sponsor_races_left[iVar1] = rules.races_in_season + 1;
+                    teams[player_team].sponsor_races[iVar1] = rules.races_in_season + 1;
                     teams[player_team].sponsor_is_one_off[iVar1] = 0;
                 }
             }

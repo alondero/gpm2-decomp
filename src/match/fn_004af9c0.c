@@ -9,6 +9,7 @@
 #undef memcpy
 #undef memset
 #undef strcpy
+#include "rules.h"
 #include "lap.h"
 #include "supplier.h"
 #include "transport.h"
@@ -38,8 +39,6 @@ extern char tv_coverage_teams;
 extern char session_type;
 extern char shown_cars;
 extern short two_cars_view_on;
-extern char engine_capacity;
-extern short season_tracks;
 extern char team_names;
 extern short race_index;
 extern char season_number;
@@ -60,7 +59,7 @@ unsigned int read_game_data(HFILE file)
     _lread(file, this_buffer, 2);
     _lread(file, buffer, 2);
     _lread(file, &game_settings, 0x132);
-    _lread(file, &engine_capacity, 0x60);
+    _lread(file, &rules, 0x60);
     _lread(file, &player_team, 2);
     _lread(file, &last_grand_prix, 0x14);
     _lread(file, &sponsors[0], 0x2a4);
@@ -97,7 +96,7 @@ unsigned int read_game_data(HFILE file)
         memset(&driver_incidents, 0, 0x27);
     }
     _lread(file, &session_type, 1);
-    current_track = tracks[(short)(&season_tracks)[race_index]];
+    current_track = tracks[rules.season_tracks[race_index]];
     prefers_two_cars_page = (int)two_cars_view_on;
     set_engine_acceleration();
     if (network_mode != 0) {

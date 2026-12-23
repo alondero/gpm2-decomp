@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ae600.
 
+#include "rules.h"
 #include "engine.h"
 #include "staff.h"
 #include "driver.h"
 #include "team.h"
 
-extern char engine_capacity[];
 extern char mechanic_names[];
 extern char team_names[];
 extern char engine_names[];
@@ -36,7 +36,7 @@ int write_game(int file)
     the_buffer = 3;
     _lwrite(file, (int)&the_buffer, 2);
     the_count = 0x12;
-    if (_lwrite(file, (int)engine_capacity, 0x60) == -1) {
+    if (_lwrite(file, (int)&rules, 0x60) == -1) {
         return 0;
     }
     the_count += 0x60;

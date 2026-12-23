@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004bbd30.
 
+#include "rules.h"
 #include "sponsor.h"
 #include "team.h"
 
-extern unsigned char races_in_season;
 extern short race_index;
 extern short player_team;
 extern short current_year;
@@ -38,9 +38,9 @@ void renew_computer_sponsors(void)
                         ((rand() * this_vals[6]) / 0x7fff));
                     teams[player_team].sponsor_value[the_choice] = 0;
                     teams[player_team].sponsor_races_left[the_choice] =
-                        (unsigned char)(races_in_season - race_index) + 1;
+                        (unsigned char)(rules.races_in_season - race_index) + 1;
                     teams[player_team].sponsor_races[the_choice] =
-                        (unsigned char)(races_in_season - race_index) + 1;
+                        (unsigned char)(rules.races_in_season - race_index) + 1;
                     teams[player_team].sponsor_is_one_off[the_choice] = 0;
                 }
             }

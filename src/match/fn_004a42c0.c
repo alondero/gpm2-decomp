@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a42c0.
 
+#include "rules.h"
 #include "track.h"
 
 extern int network_player;
@@ -10,7 +11,6 @@ extern char advice_number;
 extern char flag_picture[];
 extern int page_choice_1;
 extern int page_choice_2;
-extern char season_tracks[];
 extern short race_index;
 extern char text_buffer[];
 extern char text_colour;
@@ -76,7 +76,7 @@ void draw_race_announcement_page(void)
             LoadStringA(app_instance, 0x1c11, (int)text_buffer, 0xff);
             text_17 = (int)text_buffer;
             draw_text(text_17, 0x24, 0xcb, 6);
-            sprintf((int)text_9, "cirkit%d.txt", *(short *)(season_tracks + race_index * 2));
+            sprintf((int)text_9, "cirkit%d.txt", rules.season_tracks[race_index]);
             advice_number = 0;
             draw_text_file((int)text_9, 0x24, 0xe3, 0, 0xdc);
         }

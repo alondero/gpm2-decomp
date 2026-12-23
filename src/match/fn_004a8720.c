@@ -5,13 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "rules.h"
 #include "track.h"
 
 extern void *test_track_dialog_proc;
 extern short test_track;
 extern short grid_from_file;
 extern unsigned short race_flags;
-extern short season_tracks;
 extern short race_index;
 extern char file_name_buffer;
 extern int main_window;
@@ -31,7 +31,7 @@ void choose_track(void)
         track_number = test_track + 1;
     }
     else {
-        track_number = (&season_tracks)[race_index] + 1;
+        track_number = rules.season_tracks[race_index] + 1;
     }
     sprintf(&file_name_buffer, "tracks\\track%d.ttd", (int)track_number);
     if (load_file(&file_name_buffer, scratch_buffer, 0) == 0) {

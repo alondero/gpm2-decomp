@@ -1,10 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e1190.
 
+#include "rules.h"
 #include "sponsor.h"
 #include "chassis.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern int unused_0;
 extern unsigned char advice_number;
 extern char text_file_buffer[];
@@ -13,8 +20,8 @@ extern char advice_was_written;
 extern int reported_car;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char newest_legal_part[];
-extern unsigned short banned_driver_aids;
+extern char DAT_0069ced4[];
+extern unsigned short DAT_0069cefc;
 extern unsigned short game_options;
 extern char text_buffer[];
 extern short player_team;
@@ -285,9 +292,9 @@ void write_setup_advice(int format)
             if (_f.roll > 5 && _f.roll < 0xc) {
                 for (_f.component = _f.local_1398; _f.component < _f.local_4; _f.component++) {
                     part_name(player_team, reported_car, _f.component, 0, (int)&_f.other_part);
-                    for (_f.part = *(char *)(newest_legal_part + _f.component) - 1; _f.part >= 0; _f.part--) {
+                    for (_f.part = rules.newest_legal_part[_f.component] - 1; _f.part >= 0; _f.part--) {
                         _f.name_number = ((unsigned char (*)[16])(&teams[player_team].part_owned[0][_f.part]))[_f.component][0];
-                        if (_f.name_number != 0x10 && (_f.name_number + 0) > _f.other_part && *(char *)(newest_legal_part + _f.component) >= _f.name_number) {
+                        if (_f.name_number != 0x10 && (_f.name_number + 0) > _f.other_part && rules.newest_legal_part[_f.component] >= _f.name_number) {
                             _f.name = part_name(player_team, reported_car, _f.component, _f.name_number, (int)&_f.other_part);
                             _f.local_8 = *(int *)(component_names + _f.component * 4);
                             _f.part = 0;
@@ -371,7 +378,7 @@ void write_setup_advice(int format)
         _f.text_24 = 0;
         _f.roll = 0;
         for (_f.component = 0; _f.component < 9; _f.component++) {
-            if ((1 << _f.component & ((&banned_driver_aids)[0] + 0)) != 0) {
+            if ((1 << _f.component & (rules.banned_driver_aids + 0)) != 0) {
                 _f.roll++;
                 strcat((int)&_f.text_25, *(int *)(research_line_names + _f.component * 4));
                 strcat((int)&_f.text_25, ", ");

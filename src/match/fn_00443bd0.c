@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00443bd0.
 
+#include "rules.h"
 #include "track.h"
 
 extern int unused_0;
@@ -13,7 +14,6 @@ extern int unused_6;
 extern int unused_7;
 extern int unused_8;
 extern unsigned int calendar_race;
-extern unsigned short season_tracks;
 extern unsigned char text_colour;
 int draw_text(unsigned char *text, int x, int y, int font);
 int shade_area(int x, int y, int width, int height, int shade);
@@ -38,7 +38,7 @@ void draw_calendar_row(int row, int redraw)
         text_colour = 0xb;
     }
     sprintf(the_text, "%d. %s", row + 1,
-        tracks[(short)(&season_tracks)[row]].name);
+        tracks[rules.season_tracks[row]].name);
     draw_text(the_text, the_width + 2, i, 0);
     if (redraw != 0) {
         show_area(the_width, i, 0x82, 0x10);

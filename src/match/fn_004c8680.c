@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c8680.
 
+#include "rules.h"
 #include "chassis.h"
 #include "car.h"
 #include "driver.h"
@@ -11,10 +12,13 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
+extern int unused_5;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern short car_count;
-extern unsigned char newest_legal_part;
-extern short minimum_weight;
-extern unsigned short banned_driver_aids;
 extern short race_index;
 extern unsigned char part_count;
 unsigned char * part_name(int team, int seat, unsigned int component, int name_number, unsigned int *part);
@@ -42,7 +46,7 @@ void punish_illegal_cars(int teams_done)
             flagged_2 = 0;
             driver_2 = (int)cars[row_2].team;
             the_session = (unsigned int)drivers[cars[row_2].driver].seat;
-            if ((banned_driver_aids & chassis[driver_2][the_session].driver_aids) != 0) {
+            if ((rules.banned_driver_aids & chassis[driver_2][the_session].driver_aids) != 0) {
                 flagged_2 = 1;
             }
             for (inner_2 = 0; inner_2 < 0x10; inner_2 = inner_2 + 1) {
@@ -56,7 +60,7 @@ void punish_illegal_cars(int teams_done)
                 if ((unsigned char)(&part_count)[candidate_4] - 1 == value_2) {
                     value_2 = newest_part(driver_2, candidate_4);
                 }
-                if ((int)*(char *)((int)&newest_legal_part + candidate_4) < (int)value_2) {
+                if ((int)rules.newest_legal_part[candidate_4] < (int)value_2) {
                     flagged_2 = 1;
                 }
             }
@@ -64,8 +68,8 @@ void punish_illegal_cars(int teams_done)
                 teams[driver_2].times_cheated++;
                 value_2 = (unsigned int)teams[driver_2].times_cheated;
                 if (((((int)((0x13 - (unsigned int)teams[driver_2].position) * rand()) / 0x7fff < (int)value_2) ||
-                    ((banned_driver_aids & (chassis[driver_2][the_session].driver_aids & 4 | 0x40)) != 0)) ||
-                    (chassis[driver_2][the_session].weight < minimum_weight)) &&
+                    ((rules.banned_driver_aids & (chassis[driver_2][the_session].driver_aids & 4 | 0x40)) != 0)) ||
+                    (chassis[driver_2][the_session].weight < rules.minimum_weight)) &&
                     (*(unsigned char *)(driver_2 + teams_done) == 0)) {
                     amount_5 = 0;
                     this_small_level = 0;

@@ -3,10 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "rules.h"
 #include "team.h"
 #include "window.h"
 
-extern unsigned char races_in_season;
 extern short race_index;
 extern char text_buffer;
 extern short player_team;
@@ -29,7 +29,7 @@ void draw_merchandise_income(int redraw)
     this_amount = 0;
     for (i = 0; i < 0x14; i = i + 1) {
         if (teams[player_team].goods_state[i] < 0x1a) {
-            mm_6 = (unsigned int)races_in_season - (int)race_index;
+            mm_6 = (unsigned int)rules.races_in_season - (int)race_index;
             if ((int)(unsigned int)teams[player_team].goods_races_left[i] > (int)mm_6) {
             }
             else {

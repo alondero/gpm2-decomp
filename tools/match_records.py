@@ -69,16 +69,27 @@ class Headers:
             kind = Type("array", "", kind.size * count, of=kind, count=count)
         return kind
 
+    def alignment(self, kind):
+        """The multiple at which the compiler puts a member when nothing packs the structure."""
+        if kind.kind == "array":
+            return self.alignment(kind.of)
+        if kind.kind == "struct":
+            return max([self.alignment(member) for _, _, member in kind.members] or [1])
+        return max(kind.size, 1)
+
     def read(self, path):
         text = re.sub(r"/\*.*?\*/|//[^\n]*", "", path.read_text(encoding="utf-8"), flags=re.S)
+        packed = "#pragma pack(push, 1)" in text
         text = re.sub(r"\s+", " ", text)  # aligned columns make the patterns below backtrack
         for found in re.finditer(r"struct (\w+) \{(.*?)\};|extern ([^;]*?)(\*?)\s*(\w+)((?:\[\w*\])*);", text, re.S):
             if found[1]:
                 members, offset = [], 0
                 for words, stars, name, dimensions in re.findall(r"([\w ]+?)\s*(\*?)\s*(\w+)((?:\[\w+\])*);", found[2]):
                     kind = self.declarator(words, stars, dimensions)
+                    offset += 0 if packed else -offset % self.alignment(kind)
                     members.append((offset, name, kind))
                     offset += kind.size
+                offset += 0 if packed else -offset % max([self.alignment(kind) for _, _, kind in members] or [1])
                 self.structures[found[1]] = Type("struct", "struct " + found[1], offset, members=members)
             elif "_padding_" not in found[0]:
                 va = match.symbol_va(found[5])

@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005270f0.
 
+#include "rules.h"
 #include "track.h"
 
 extern int setup_is_for_testing;
 extern short page_context;
 extern int circuit_choice_from_setup;
-extern short season_tracks[];
 extern short race_index;
 void show_main_page();
 void load_icon_bar();
@@ -16,7 +16,7 @@ void return_from_testing()
 {
     int unread;
 
-    current_track = tracks[season_tracks[race_index]];
+    current_track = tracks[rules.season_tracks[race_index]];
     load_icon_bar();
     unread = 1;
     goto dispatch;

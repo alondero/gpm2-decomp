@@ -7,12 +7,11 @@
 #include <windows.h>
 #undef sprintf
 #undef strchr
+#include "rules.h"
 #include "track.h"
 
 extern unsigned char roll_row;
 extern int roll_y;
-extern unsigned char races_in_season;
-extern unsigned short season_tracks;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
 extern short current_year;
@@ -41,9 +40,9 @@ void scroll_calendar_roll(void)
     this_row = (unsigned int)roll_row;
     zero_2 = 0;
     restore_screen();
-    while ((f < 0x168) && (this_row < (int)(unsigned int)races_in_season)) {
-        draw_aligned_text(tracks[((short *)&season_tracks)[this_row]].name, 100, f, 0x19, 0, 0);
-        draw_aligned_text((&country_names)[tracks[((short *)&season_tracks)[this_row]].country], 0x15e,
+    while ((f < 0x168) && (this_row < (int)(unsigned int)rules.races_in_season)) {
+        draw_aligned_text(tracks[rules.season_tracks[this_row]].name, 100, f, 0x19, 0, 0);
+        draw_aligned_text((&country_names)[tracks[rules.season_tracks[this_row]].country], 0x15e,
             f, 0xe0, 0, 0);
         f = f + 0x23;
         this_row = this_row + 1;
@@ -52,7 +51,7 @@ void scroll_calendar_roll(void)
     if (roll_y < 0x32) {
         roll_y = roll_y + 0x23;
         roll_row++;
-        if (races_in_season == roll_row) {
+        if (rules.races_in_season == roll_row) {
             roll_y = 0x168;
             roll_row = 0;
         }

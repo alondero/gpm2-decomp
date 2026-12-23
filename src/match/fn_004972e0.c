@@ -9,6 +9,7 @@
 #undef rand
 #undef sprintf
 #undef strcpy
+#include "rules.h"
 #include "coverage.h"
 #include "lap.h"
 #include "testing.h"
@@ -40,7 +41,7 @@ extern unsigned short race_flags;
 extern int coverage_queue_length;
 extern short cars_on_track;
 extern short two_cars_view_on;
-extern short season_tracks;
+extern short DAT_0069cf0e;
 extern short race_index;
 extern char text_buffer;
 extern short player_team;
@@ -503,13 +504,13 @@ lap_valid_done:
             session_track.lap_record_seconds = cars[car].best_seconds;
             session_track.lap_record_fraction = cars[car].best_fraction;
             strcpy(session_track.lap_record_driver, (char *)driver_name((int)cars[car].driver));
-            tracks[(short)(&season_tracks)[race_index]].lap_record_minutes =
+            tracks[rules.season_tracks[race_index]].lap_record_minutes =
                 cars[car].best_minutes;
-            tracks[(short)(&season_tracks)[race_index]].lap_record_seconds =
+            tracks[rules.season_tracks[race_index]].lap_record_seconds =
                 cars[car].best_seconds;
-            tracks[(short)(&season_tracks)[race_index]].lap_record_fraction =
+            tracks[rules.season_tracks[race_index]].lap_record_fraction =
                 cars[car].best_fraction;
-            strcpy(tracks[(short)(&season_tracks)[race_index]].lap_record_driver, (char *)driver_name((int)cars[car].driver));
+            strcpy(tracks[rules.season_tracks[race_index]].lap_record_driver, (char *)driver_name((int)cars[car].driver));
         }
         else if (((session_type == 2) &&
             (((cars[car].laps_since_pit >= 1 && (race_view_on != 0)) ||
@@ -560,13 +561,13 @@ lap_valid_done:
             session_track.qualifying_record_seconds = cars[car].best_seconds;
             session_track.qualifying_record_fraction = cars[car].best_fraction;
             strcpy(session_track.qualifying_record_driver, (char *)driver_name((int)cars[car].driver));
-            tracks[(short)(&season_tracks)[race_index]].qualifying_record_minutes =
+            tracks[rules.season_tracks[race_index]].qualifying_record_minutes =
                 cars[car].best_minutes;
-            tracks[(short)(&season_tracks)[race_index]].qualifying_record_seconds =
+            tracks[rules.season_tracks[race_index]].qualifying_record_seconds =
                 cars[car].best_seconds;
-            tracks[(short)(&season_tracks)[race_index]].qualifying_record_fraction =
+            tracks[rules.season_tracks[race_index]].qualifying_record_fraction =
                 cars[car].best_fraction;
-            strcpy(tracks[(short)(&season_tracks)[race_index]].qualifying_record_driver, (char *)driver_name((int)cars[car].driver));
+            strcpy(tracks[rules.season_tracks[race_index]].qualifying_record_driver, (char *)driver_name((int)cars[car].driver));
         }
     }
     if ((session_type != 5) ||

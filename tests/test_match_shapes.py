@@ -109,6 +109,39 @@ def test_stores_at_the_top_become_an_initialiser():
     assert "memset" not in match_shapes.with_initialisers(text)[0]
 
 
+def test_a_record_filled_at_the_top_gets_an_initialiser():
+    text = """void FUN_00401000(int team)
+{
+    int i;
+    struct parts parts;
+
+    parts.newest[0] = 1;
+    parts.newest[1] = 2;
+    *(short *)&parts.newest[2] = 0;
+    parts.weight = 3;
+    use(parts.weight);
+}
+"""
+    shapes = match_shapes.Shapes({"parts": [("newest", "char", 1, (4,)), ("weight", "short", 2, ())]})
+    text = match_shapes.with_initialisers(text, shapes)[0]
+    assert "struct parts parts = {\n        {1, 2},\n        3,\n    };\n" in text and "use(parts.weight);" in text and "newest" not in text
+
+
+FOUR = "void FUN_00401000(void)\n{\n    int local_10;\n    int local_c;\n    int local_8;\n    int local_4;\n\n    local_10 = 1;\n    local_c = 2;\n    local_8 = 3;\n    local_4 = 4;\n    work();\n}\n"
+FOUR_PLACES = {"local_10": -16, "local_c": -12, "local_8": -8, "local_4": -4}
+
+
+def test_four_values_nobody_reads_are_a_table_unless_their_address_is_passed():
+    assert "int local_10[4];" in match_shapes.with_arrays(FOUR, FOUR_PLACES)[0]
+    assert match_shapes.with_arrays(FOUR.replace("work()", "work(&local_10)"), FOUR_PLACES) == []
+
+
+def test_an_initialiser_that_is_there_already_stays_in_front():
+    text = "void FUN_00401000(void)\n{\n    char second[2];\n    int i;\n    char first[2] = {1, 2};\n    int j;\n\n    second[0] = 3;\n    second[1] = 4;\n    work();\n}\n"
+    for version in match_shapes.with_initialisers(text, match_shapes.Shapes({})):
+        assert version.index("{1, 2}") < version.index("{3, 4}")
+
+
 def test_stores_after_other_work_are_no_initialiser():
     text = "void FUN_00401000(int team)\n{\n    char quality[2];\n\n    work();\n    quality[0] = 7;\n    quality[1] = 8;\n}\n"
     assert match_shapes.with_initialisers(text) == []
@@ -194,6 +227,26 @@ int FUN_00401000(int team)
     name = re.search(r"    struct work (\w+);", text)[1]
     assert "%s = work_on_line(team);" % name in text
     assert "return {0}.design + {0}.mechanics + {0}.engineering;".format(name) in text
+
+
+def test_a_store_that_clears_two_bytes_of_a_record_keeps_its_width():
+    text = """void FUN_00401000(int i)
+{
+    struct {
+        char local_8[2];
+        short local_6;
+        short local_4;
+    } record_a;
+
+    record_a.local_6 = 0;
+    record_a.local_4 = 3;
+    *(struct parts *)&record_a.local_8 = tracks[i];
+}
+"""
+    shapes = match_shapes.Shapes({"parts": [("newest", "char", 1, (4,)), ("weight", "short", 2, ())]})
+    text = match_shapes.with_records(text, {"record_a": -8}, shapes)[0]
+    name = re.search(r"struct parts (\w+);", text)[1]
+    assert "*(short *)&%s.newest[2] = 0;" % name in text and "%s.weight = 3;" % name in text
 
 
 def test_an_unsigned_copy_says_that_the_stepped_variable_is_unsigned():

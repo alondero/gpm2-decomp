@@ -19,7 +19,6 @@ extern unsigned char player_at_announcement;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern int page_choice_1;
-extern unsigned short season_tracks;
 extern short race_index;
 extern unsigned char stages_to_play;
 extern unsigned short player_team;
@@ -33,6 +32,9 @@ int show_banned_teams_page(void);
 int show_diary_page(void);
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int send_race_action(int must_be_kept, int car, int action, int param_4, int param_5);
+
+// Below the declarations, because above them it would change the operand order.
+#include "rules.h"
 
 void race_announcement_page_action(void)
 {
@@ -54,7 +56,7 @@ void race_announcement_page_action(void)
             show_main_page();
         }
         else if (page_choice_1 == 2) {
-            current_track = tracks[(short)(&season_tracks)[race_index]];
+            current_track = tracks[rules.season_tracks[race_index]];
             show_diary_page();
         }
         else {

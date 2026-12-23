@@ -1,15 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00426a70.
 
+#include "rules.h"
 #include "event.h"
 #include "chassis.h"
 #include "team.h"
 
 extern unsigned char event_index;
 extern short page_context;
-extern char newest_legal_part;
-extern short minimum_weight;
-extern unsigned short banned_driver_aids;
 extern int letter_staff_kind;
 extern int illegal_letter_number;
 extern short player_team;
@@ -38,17 +36,17 @@ void illegal_car_letter_page_action(void)
         if (active_control == 2) {
             chassis[player_team][events[(unsigned int)event_index].values[1]].driver_aids =
                 chassis[player_team][events[(unsigned int)event_index].values[1]].driver_aids &
-                ~banned_driver_aids;
+                ~rules.banned_driver_aids;
             for (component = 0; component < 0x13; component = component + 1) {
                 part_name((int)player_team, events[(unsigned int)event_index].values[1],
                     component, 0, &the_part);
                 if ((unsigned char)(&part_count)[component] - 1 == the_part) {
                     the_part = newest_part((int)player_team, component);
                 }
-                if (*(char *)((int)&newest_legal_part + component) < the_part) {
+                if (rules.newest_legal_part[component] < the_part) {
                     this_part = newest_part((int)player_team, component);
-                    if (*(char *)((int)&newest_legal_part + component) < this_part) {
-                        this_part = (int)*(char *)((int)&newest_legal_part + component);
+                    if (rules.newest_legal_part[component] < this_part) {
+                        this_part = (int)rules.newest_legal_part[component];
                     }
                     teams[player_team].mechanics.available =
                         teams[player_team].mechanics.available + 10;
@@ -57,9 +55,9 @@ void illegal_car_letter_page_action(void)
                         , 0);
                 }
             }
-            if (chassis[player_team][events[(unsigned int)event_index].values[1]].weight < minimum_weight) {
+            if (chassis[player_team][events[(unsigned int)event_index].values[1]].weight < rules.minimum_weight) {
                 chassis[player_team][events[(unsigned int)event_index].values[1]].ballast =
-                    (minimum_weight -
+                    (rules.minimum_weight -
                     chassis[player_team][events[(unsigned int)event_index].values[1]].weight) +
                     chassis[player_team][events[(unsigned int)event_index].values[1]].ballast;
             }

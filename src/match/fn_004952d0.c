@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004952d0.
 
+#include "rules.h"
 #include "car.h"
 #include "driver.h"
 
 extern char weather_now;
 extern unsigned char session_type;
-extern short minimum_weight;
 
 void work_out_car_score(int car)
 {
@@ -69,7 +69,7 @@ void work_out_car_score(int car)
         else {
             local_10_f += local_8c_p[compound_9 - 6][weather_now] * 0x1f4;
         }
-        local_8 = cars[car].weight - minimum_weight;
+        local_8 = cars[car].weight - rules.minimum_weight;
         local_8 += cars[car].fuel_laps * 2;
         if (cars[car].fuel_laps > 7) {
             local_8 += (cars[car].fuel_laps - 7) * 0x64;

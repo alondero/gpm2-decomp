@@ -1,11 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00442b50.
 
+#include "rules.h"
 #include "track.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern short page_context;
 extern unsigned char chosen_circuit;
-extern char season_tracks[];
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
@@ -93,7 +98,7 @@ void draw_circuit_details(int redraw)
     }
     if (page_context == 0) {
         for (j = 0; j < 0x10; j++) {
-            amount_5 = (int)((unsigned int)(*(int *)(testing_costs + (((short *)season_tracks)[j] << 2) + tracks[the_track].country * 0x54)) + amount_5);
+            amount_5 = (int)((unsigned int)(*(int *)(testing_costs + (rules.season_tracks[j] << 2) + tracks[the_track].country * 0x54)) + amount_5);
         }
         k += 0x30;
         draw_shaded_money("", amount_5, 0x1f4, k, 0x6a, 0x700);

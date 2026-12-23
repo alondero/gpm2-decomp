@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "rules.h"
 #include "engine.h"
 #include "team.h"
 
+extern int unused_0;
 extern int page_choice_2;
-extern unsigned char races_in_season;
 extern char team_names;
 extern char engine_names;
 extern short race_index;
@@ -89,7 +90,7 @@ void draw_engine_details(int redraw)
     }
     restore_area(0x1e, 0x148, 200, 0x3c);
     if (teams[player_team].engine == page_subject) {
-        value_4 = (unsigned int)races_in_season - (int)race_index;
+        value_4 = (unsigned int)rules.races_in_season - (int)race_index;
         if ((unsigned int)teams[player_team].engine ==
             (unsigned int)teams[player_team].engine_races_left) {
             if (teams[player_team].engine_races_left != 16) {

@@ -7,13 +7,13 @@
 #include <windows.h>
 #undef strcpy
 #undef strncmp
+#include "rules.h"
 #include "engine.h"
 #include "staff.h"
 #include "driver.h"
 #include "team.h"
 
 extern unsigned char loaded_file_header;
-extern unsigned char engine_capacity;
 extern unsigned char mechanic_names;
 extern unsigned char team_names;
 extern unsigned char engine_names;
@@ -59,7 +59,7 @@ unsigned int read_game(HFILE file)
         _lread(file, this_loop, 2);
         _lread(file, tail_2, 2);
         the_total = the_total + 4;
-        _lread(file, &engine_capacity, 0x60);
+        _lread(file, &rules, 0x60);
         the_total = the_total + 0x60;
         _lread(file, &currency_choice, 0xc);
         the_total = the_total + 0xc;

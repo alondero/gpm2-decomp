@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046e410.
 
+#include "rules.h"
 #include "part.h"
 #include "team.h"
 
@@ -13,7 +14,7 @@ extern int unused_5;
 extern int unused_6;
 extern int unused_7;
 extern int unused_8;
-extern unsigned char newest_legal_part;
+extern unsigned char DAT_0069ced4;
 
 int cheapest_part(int team, int component)
 {
@@ -25,7 +26,7 @@ int cheapest_part(int team, int component)
 
     this_result = 0;
     this_best = 0x7fff;
-    for (f = 0; f < *(char *)((int)&newest_legal_part + component); f = f + 1) {
+    for (f = 0; f < rules.newest_legal_part[component]; f = f + 1) {
         this_part = (unsigned int)teams[team].part_owned[component][f];
         the_cost = parts[(component * 0x10) + this_part].cost;
         if (the_cost < this_best) {

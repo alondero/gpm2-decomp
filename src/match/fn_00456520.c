@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "rules.h"
 #include "team.h"
 #include "part.h"
 #include "window.h"
@@ -14,7 +15,6 @@
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern char newest_legal_part;
 extern int panel_y;
 extern char text_buffer;
 extern short player_team;
@@ -62,7 +62,7 @@ void draw_internal_part_row(int part, int redraw)
             else {
                 strcpy(this_text, (char *)prefixed_money_text("", table_value_2));
             }
-            if (*(char *)((int)&newest_legal_part + page_choice_3) < part) {
+            if (rules.newest_legal_part[page_choice_3] < part) {
                 the_colour = 100;
             }
             else {

@@ -75,7 +75,7 @@ void pit_stops_page_action(void)
         char stop_time[2];
         short local_6;
     } record_8;
-    int local_8;
+    int unread_8;
     int local_9;
     char text_12[200];
     int this_text;
@@ -112,7 +112,7 @@ void pit_stops_page_action(void)
     int text_6;
     int text_7;
 
-    local_8 = 0;
+    unread_8 = 0;
     switch (active_control) {
     case 0:
         return;

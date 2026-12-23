@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050cd80.
 
+#include "rules.h"
 #include "course.h"
 #include "result.h"
 #include "track.h"
@@ -19,7 +20,6 @@ extern char car_incident[];
 extern short car_order;
 extern char laps_to_run[];
 extern short car_count;
-extern char season_tracks[];
 extern short race_index;
 extern int FUN_0049d630();
 extern int car_in_place();
@@ -146,7 +146,7 @@ void play_out_race(void)
                 count_7++;
             }
         }
-        session_track = tracks[*(short *)(season_tracks + race_index * 2)];
+        session_track = tracks[rules.season_tracks[race_index]];
         race_hours_2 = session_track.race_hours;
         count_n = session_track.race_minutes;
         car_4 = session_track.race_seconds;

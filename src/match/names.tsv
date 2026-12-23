@@ -19,7 +19,7 @@ focus_car	0x00645d00	index in cars of the car on show
 session_type	0x0066dc37	docs/RACE-CAR-STATE.md
 race_index	0x0069eb24	race of the season, from 0
 season_number	0x006adb1e	season of the career, from 0
-races_in_season	0x0069cf0c	last race is this minus one (FUN_004c5be0)
+rules	0x0069ced0	rules.h; the technical rules and the calendar, saved as one block of 0x60 bytes
 current_year	0x00716120	year printed on the driver profile screen
 weather_now	0x00645fca	FUN_0048b350 moves it one step towards the target at 0x0066d3b6
 network_mode	0x0057b2ee	not zero in a network game (docs/BOOTABLE-SHELL.md)
@@ -78,7 +78,6 @@ manufacturer_names	0x006b60d0	20 bytes each, drawn beside "Manufacturer" (FUN_00
 tracks	0x006b65f0	20 records of 0x94 bytes, saved as 0xb90 bytes (FUN_004b00d0); layout in track.h
 current_track	0x006ac440	copy of the tracks record on show (FUN_004a42c0)
 session_track	0x0066d110	copy of the tracks record being raced or tested on (FUN_004a8720)
-season_tracks	0x0069cf0e	index in tracks for each race of the season (FUN_004deaa0)
 windows	0x0058abc0	7 records of 0x555a bytes; layout in window.h (docs/CONTROL-SYSTEM.md)
 current_window	0x0071b33c	index in windows (FUN_004f81f0)
 window_handle	0x00713d40	Windows handle of the window in front; loaded from windows (FUN_004f81f0)
@@ -806,11 +805,6 @@ race_page_open	0x0067db2a	1 when the clock may go on after a message (FUN_0044d6
 session_started	0x0067db2b	set when the race clock first starts (FUN_0050b040, FUN_004875c0)
 race_seat	0x0067db2c	seat of the car the race page shows (FUN_00480420)
 part_count	0x00715f80	parts that exist for each component (FUN_0042cc20, FUN_00454f30)
-newest_legal_part	0x0069ced4	newest part the rules allow for each component (FUN_004df870); signed bytes
-next_legal_part	0x0069cee7	newest_legal_part after the rules change (FUN_004c3a60)
-minimum_weight	0x0069cefa	kg; "The car is too light for current rules" (FUN_004259c0, FUN_00426a70)
-banned_driver_aids	0x0069cefc	one bit for each driver aid (FUN_00426a70, FUN_004c3a60)
-next_banned_driver_aids	0x0069cefe	banned_driver_aids after the rules change (FUN_004c3a60)
 component_names	0x0071d330	"Electrical System" and 18 more
 nationality_names	0x0071e958	"Brazilian" and others, indexed by country
 qualifying_times	0x006b1ca0	result.h (docs/RACE-CAR-STATE.md)
@@ -1178,7 +1172,6 @@ link_timer_procedure	0x007153f4	function given to SetTimer while an answer is aw
 link_timer	0x007153f8	SetTimer handle that FUN_004119f0 stops
 message_box_state	0x0071755c	1 while show_message_box is open
 waiting_notice	0x0071b9ec	result of show_notice for "Awaiting data from other players..." (FUN_00509f00)
-engine_capacity	0x0069ced0	tenths of a litre: "%d.%d litres. (was %d.%d)" (draw_rules_page)
 difficulty_choice	0x0069c94c	difficulty this machine gives its own team
 movie	0x0071b1cc	header of the animation that is playing, 0 for none (play_movie)
 movie_picture	0x005b03d8	320 x 200 picture the animation is drawn in
@@ -1188,8 +1181,6 @@ track_write_point	0x0066d1b0	next point of the track the editor writes
 events_to_run	0x005ca098	counts the events added, then the ones run
 editor_left_position	0x0054dfac	the track editor prints it as "L pos"
 editor_right_position	0x0054dfc8	the track editor prints it as "R pos"
-last_engine_capacity	0x0069ced2	engine_capacity before the last change of the rules (draw_rules_page)
-next_engine_capacity	0x0069cf00	copied to engine_capacity by FUN_004c3a60
 teams_to_run	0x00651b10	computer teams, in the order they take their turn in a session (FUN_00486220)
 running_team	0x006510d2	team whose turn it is in the session
 running_seat	0x0064745a	seat whose turn it is in the session
@@ -1945,8 +1936,6 @@ going_to_race	0x0066d108	cleared by stop_go_to_race_timer
 go_to_race_timer_number	0x0067d824	KillTimer in stop_go_to_race_timer
 finished_race	0x005caf40	race_index when finish_race began
 finished_track	0x005ca0b0	current_track when finish_race began
-next_minimum_weight	0x0069cf02	taken over by apply_new_rules
-changed_rules	0x0069cf08	bits of the rules that changed (apply_new_rules)
 wealth_groups	0x005ca150	first and last place in sponsor_order, 8 bytes each
 sponsorship_income	0x0047e000	sponsor_value of the 30 zones
 draw_speed_graph	0x004a0c50	lap_speed and best_speed of the watched car (telemetry window)

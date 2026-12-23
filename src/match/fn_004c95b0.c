@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c95b0.
 
+#include "rules.h"
 #include "chassis.h"
 
-extern char newest_legal_part[];
 extern char part_count[];
 extern int fitted_part();
 extern int car_parts_cost();
@@ -54,8 +54,8 @@ void give_teams_parts(void)
                     }
                 }
             }
-            if (*(char *)(newest_legal_part + the_component) < the_part) {
-                the_part = *(char *)(newest_legal_part + the_component);
+            if (rules.newest_legal_part[the_component] < the_part) {
+                the_part = rules.newest_legal_part[the_component];
             }
             else {
                 if (the_part < 0) {

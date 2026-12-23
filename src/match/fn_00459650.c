@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00459650.
 
+#include "rules.h"
 #include "chassis.h"
 #include "team.h"
 
 extern int page_choice_1;
 extern int page_choice_2;
-extern unsigned short banned_driver_aids;
 extern unsigned char tick_cross_pictures;
 extern int graphics_buffer;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -46,7 +46,7 @@ void draw_driver_aid(unsigned int line, int redraw)
             draw_picture(0, local_4c[line + 9] - 0x29, local_4c[line] + 2, 0x28, 0x24, &tick_cross_pictures);
         }
     }
-    if (banned_driver_aids & 1 << line) {
+    if (rules.banned_driver_aids & 1 << line) {
         draw_picture(3, local_4c[line + 9] + 0x41, local_4c[line] + 2, 0x28, 0x2c, graphics_buffer + 15000
             );
     }

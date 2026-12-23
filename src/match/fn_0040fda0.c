@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "rules.h"
 #include "window.h"
 #include "team.h"
 
@@ -13,14 +14,13 @@ extern int unused_3;
 extern int unused_4;
 extern int unused_5;
 extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 extern int current_music;
 extern char commentary_text;
-extern char newest_legal_part;
-extern char next_legal_part;
-extern short minimum_weight;
-extern short banned_driver_aids;
-extern short next_banned_driver_aids;
-extern int changed_rules;
 extern char cheats_on;
 extern short player_team;
 extern int panel_control;
@@ -80,13 +80,13 @@ void cheat_panel_action(void)
         break;
     case 4:
         for (; the_row < 0x13; the_row = the_row + 1) {
-            *(char *)((int)&newest_legal_part + the_row) = (unsigned char)(&part_count)[the_row] - 1;
-            (&next_legal_part)[the_row] = *(unsigned char *)((int)&newest_legal_part + the_row);
+            rules.newest_legal_part[the_row] = (unsigned char)(&part_count)[the_row] - 1;
+            rules.next_legal_part[the_row] = rules.newest_legal_part[the_row];
         }
-        minimum_weight = 0;
-        banned_driver_aids = 0;
-        next_banned_driver_aids = banned_driver_aids;
-        changed_rules = 0;
+        rules.minimum_weight = 0;
+        rules.banned_driver_aids = 0;
+        rules.next_banned_driver_aids = rules.banned_driver_aids;
+        rules.changed_rules = 0;
         break;
     case 6:
         change_cash((int)player_team, 5000000);

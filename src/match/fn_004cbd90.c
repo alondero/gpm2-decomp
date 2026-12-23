@@ -8,7 +8,6 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
-extern unsigned char races_in_season;
 extern short race_index;
 extern unsigned char season_number;
 int add_event(unsigned char kind, unsigned char team, unsigned char next);
@@ -17,13 +16,16 @@ int computer_tyre_contract_length(unsigned char tyre_supplier);
 int computer_fuel_contract_length(unsigned char tyre_supplier);
 int computer_spares_contract_length(int parts_supplier);
 
+// Below the declarations, because above them it would change the operand order.
+#include "rules.h"
+
 void count_down_supply_contracts(int team)
 {
     --teams[team].fuel_races_left;
     if (teams[team].fuel_races_left == 0) {
         if (teams[team].control == 1) {
             send_mail(team, 0, 0xe, 4, teams[team].fuel_supplier, 0xffffffff);
-            if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)races_in_season)) {
+            if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)rules.races_in_season)) {
                 add_event(0x12, team, 1, 0xffffffff);
             }
             teams[team].fuel_supplier = 5;
@@ -39,7 +41,7 @@ void count_down_supply_contracts(int team)
     if (teams[team].tyre_races_left == 0) {
         if (teams[team].control == 1) {
             send_mail(team, 0, 0xe, 1, teams[team].tyre_supplier, 0xffffffff);
-            if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)races_in_season)) {
+            if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)rules.races_in_season)) {
                 add_event(0x16, team, 1, 0xffffffff);
             }
             teams[team].tyre_supplier = 5;
@@ -55,7 +57,7 @@ void count_down_supply_contracts(int team)
     if (teams[team].parts_races_left == 0) {
         if (teams[team].control == 1) {
             send_mail(team, 0, 0xe, 0, teams[team].parts_supplier, 0xffffffff);
-            if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)races_in_season)) {
+            if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)rules.races_in_season)) {
                 add_event(0x23, team, 1, 0xffffffff);
             }
             teams[team].parts_supplier = 5;
@@ -71,7 +73,7 @@ void count_down_supply_contracts(int team)
     if (teams[team].security_races_left == 0) {
         if (teams[team].control == 1) {
             send_mail(team, 0, 8, 0, teams[team].security_adviser, 0xffffffff);
-            if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)races_in_season)) {
+            if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)rules.races_in_season)) {
                 add_event(0x24, team, 1, 0xffffffff);
             }
             teams[team].security_adviser = 5;

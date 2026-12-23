@@ -9,6 +9,7 @@
 #undef memset
 #undef qsort
 #undef rand
+#include "rules.h"
 #include "sponsor.h"
 #include "engine.h"
 #include "driver.h"
@@ -17,7 +18,6 @@
 
 extern unsigned int network_player;
 extern unsigned int network_mode;
-extern unsigned char races_in_season;
 extern short race_index;
 extern unsigned char season_number;
 extern unsigned int marked_driver;
@@ -489,7 +489,7 @@ void start_season(void)
                         marked_driver = marked_driver + 0x4e;
                         put_driver_in_seat(0x4e, local_9[0x10], 2,
                             55000 - (unsigned int)teams[local_9[0x10]].quality * 2000,
-                            (unsigned int)races_in_season, 500, 5000);
+                            (unsigned int)rules.races_in_season, 500, 5000);
                     }
                     drivers[other_driver_k].retired = 1;
                     add_news(0x1f, other_driver_k, 0);
@@ -526,7 +526,7 @@ void start_season(void)
         ++commercial_managers[team_7].age;
     }
     other_team_2 = ((int)current_year & 3U) * 0xc;
-    for (team_7 = 0; team_7 < (int)(unsigned int)races_in_season; team_7 = team_7 + 1) {
+    for (team_7 = 0; team_7 < (int)(unsigned int)rules.races_in_season; team_7 = team_7 + 1) {
         (&race_days)[team_7] = (&race_days)[team_7] + *(char *)(other_team_2 + (int)&season_day_shifts);
         other_team_2 = other_team_2 + 1;
     }

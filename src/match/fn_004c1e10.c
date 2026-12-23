@@ -1,13 +1,22 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c1e10.
 
+#include "rules.h"
 #include "staff.h"
 #include "team.h"
 
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
-extern unsigned char races_in_season;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern unsigned char DAT_0069cf0c;
 extern short race_index;
 struct week_work { short design; short mechanics; short engineering; short unknown_06; };
 extern int find_designer();
@@ -54,7 +63,7 @@ void advance_lines(int team)
             local_14 = local_18_c;
             local_20_c = week_work_l.mechanics;
             local_8 = local_20_c;
-            if (races_in_season - 1 == race_index) {
+            if (rules.races_in_season - 1 == race_index) {
                 local_18_c <<= 2;
                 local_15 <<= 2;
                 local_20_c <<= 2;

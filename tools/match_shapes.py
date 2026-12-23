@@ -35,7 +35,8 @@ CONSTANT = r"-?(?:0x[0-9a-f]+|\d+)|'(?:\\.|[^'\\])'"
 STORE = re.compile(r"^[ \t]*([A-Za-z_][\w.]*) = (%s);[ \t]*$" % CONSTANT)
 CLEAR = re.compile(r"^[ \t]*memset\((&?)([A-Za-z_][\w.]*)((?:\[\w+\])*), 0, (0x[0-9a-f]+|\d+)\);[ \t]*$")
 INDEXED = re.compile(r"\*\(((?:unsigned )?(?:char|short|int)) \*\)(?=\(\(char \*\)&([A-Za-z_][\w.]*)\b)")
-LONG_RUN = 8        # a run nobody reads is a table when it is at least this long
+LONG_RUN = 8        # a run nobody reads by name is a table when it is at least this long
+UNREAD_RUN = 4      # ... or this long, when nothing takes an address that could reach it
 
 Place = collections.namedtuple("Place", "name offset size one words dims owner")
 Group = collections.namedtuple("Group", "places words dims size")
@@ -239,7 +240,8 @@ SIZES = {"char": 1, "short": 2, "int": 4}
 
 def array_groups(text, found):
     """The Groups of a function whose places are one array each."""
-    body = match_variables.Function(text).body
+    function = match_variables.Function(text)
+    body = function.body
     lines = body.split("\n")
     others = "\n".join(line for line in lines if not STORE.match(line) and not CLEAR.match(line))
     others = re.sub(r"(?m)^[ \t]+(?:(?:unsigned|signed|struct)\s+)?\w+\s*\**\s*\w+\s*(?:\[\w+\])*;$", "", others)
@@ -262,6 +264,9 @@ def array_groups(text, found):
             starts = bases
         elif len(cells) >= LONG_RUN and len(touched) == len(pointers):
             starts = [0]            # pointers may lead into the middle of one table
+        elif len(cells) >= UNREAD_RUN and not touched and not any(
+                match_variables.used_whole(place.name, function) or match_variables.follows_an_address(place.name, function) for place in cells):
+            starts = [0]
         else:
             continue
         for number, start in enumerate(starts):
@@ -456,8 +461,33 @@ def declarations(text):
     return start, place, items
 
 
-def with_initialisers(text):
-    """Versions of the text whose arrays get their values where they are declared."""
+def record_values(name, kind, lines, at, shapes):
+    """(initialiser, next line) of the lines that fill a whole structure in the order of its members, or None."""
+    rows, first = [], at
+    for _, path, _, one, dims in shapes.leaves.get(kind, ()):
+        if len(dims) > 1 or "[" in path:
+            return None
+        count, values = dims[0] if dims else 1, []
+        while at < len(lines) and len(values) < count:
+            spot = re.escape("%s.%s" % (name, path)) + (r"\[(?:%d|0x%x)\]" % (len(values), len(values)) if dims else "")
+            found = re.match(r"\s*%s = (%s);\n$" % (spot, CONSTANT), lines[at])
+            if found:
+                values.append(found[1])
+                at += 1
+                continue
+            clear = re.match(r"\s*(?:\*\((short|int) \*\)&%s = 0|memset\(&%s, 0, (\w+)\));\n$" % (spot, spot), lines[at])
+            if clear and dims and values and (SIZES[clear[1]] if clear[1] else int(clear[2], 0)) == (count - len(values)) * one:
+                at += 1
+                break
+            return None
+        rows.append("{%s}" % ", ".join(values) if dims else values[0] if values else None)
+        if rows[-1] is None:
+            return None
+    return ("{\n%s    }" % "".join("        %s,\n" % row for row in rows), at) if at > first else None
+
+
+def with_initialisers(text, records=None):
+    """Versions of the text whose arrays and records get their values where they are declared."""
     if not match_variables.Function(text).name:
         return []
     start, end, items = declarations(text)
@@ -468,11 +498,22 @@ def with_initialisers(text):
         if found:
             shapes[name] = (found[1], [int(count, 0) for count in re.findall(r"\[(\w+)\]", found[3])])
     lines = text[end:].splitlines(True)
+    records = records or Shapes.of_headers()
+    held = {name: found[1] for name, line in items for found in [re.match(r"\s*struct (\w+) \w+;\n$", line)] if found}
     at, done, order, cut = 0, {}, [], 0
     while at < len(lines) and not lines[at].strip():
         at += 1
     body = at
     while at < len(lines):
+        owner = re.match(r"\s*(\w+)\.", lines[at])
+        if owner and owner[1] in held and owner[1] not in done:
+            filled = record_values(owner[1], held[owner[1]], lines, at, records)
+            if not filled:
+                break
+            done[owner[1]], at = filled
+            order.append(owner[1])
+            cut = at
+            continue
         found = re.match(r"\s*(\w+)((?:\[\w+\])*) = (%s);\n$" % CONSTANT, lines[at])
         if not found or found[1] not in shapes or found[1] in done:
             break
@@ -512,15 +553,16 @@ def with_initialisers(text):
         cut = at
     if not cut:
         return []
-    while order and not shapes[order[-1]][1]:
+    while order and order[-1] in shapes and not shapes[order[-1]][1]:
         done.pop(order.pop())
     fresh = {name: wrapped(declared[name].rstrip(";\n") + " = " + done[name] + ";\n") for name in order}
-    others = [name for name, _ in items if name not in fresh]
+    ready = [name for name, line in items if " = " in line]
+    others = [name for name, _ in items if name not in fresh and name not in ready]
     slots = sorted(declared, key=lambda name: (bucket(name), -[item for item, _ in items].index(name)))
     function = match_variables.Function(text)
-    texts, waiting = [], iter(order)
-    kept = [next(waiting) if name in fresh else name for name, _ in items]
-    for wanted in (kept, order + others, others + order):
+    texts, waiting = [], iter(ready + order)
+    kept = [next(waiting) if name in fresh or name in ready else name for name, _ in items]
+    for wanted in (kept, ready + order + others, others + ready + order):
         parts = [match_split.Part(name, None, True) for name in slots]
         frame = match_split.Frame(text, {3: None}, parts, match_variables.outside_names(function) | set(function.parameters))
         names = match_split.choose_names(frame, tuple(slots.index(name) for name in wanted))
@@ -665,6 +707,10 @@ def record_groups(text, found, shapes):
             if path is not None:
                 names[used(place.name)] = path
                 continue
+            narrow = shapes.member(kind, place._replace(size=1, one=1, dims=""), place.offset - base.offset)
+            if narrow and not place.dims and place.one == 2 and place.size == 2:
+                names[used(place.name)] = "*(%s *)&%s" % (place.words, narrow)      # two bytes of an array at once
+                continue
             parts = cells(body, place, place.offset - base.offset, kind, shapes)
             if parts is None:
                 names[place.name] = None
@@ -691,7 +737,8 @@ def with_records(text, offsets, shapes):
             base = re.escape(group.places[0].name)
             body = re.sub(r"\*\(struct %s \*\)(?:\(&?%s\)|&?%s\b)" % (kind, base, base), lambda _: name, body)
             for old, member in sorted(names.items(), key=lambda pair: -len(pair[0])):
-                body = re.sub(old, lambda _, member=member: "\1" + name + "." + member, body)
+                cast, star, member = member.rpartition("&")
+                body = re.sub(old, lambda _, new=cast + star + "\1" + name + "." + member: new, body)
             return body.replace("\1", "")
         changed = regroup(new, group, kind, "struct %s %%s" % kind, uses)
         if changed:
@@ -748,7 +795,7 @@ def promising(name, text):
     """Whether a pass can find anything in this text, so that only few files need a build with debug records."""
     if name == "records":
         return "*(struct " in text
-    return "((char *)&" in text or len(re.findall(r"(?m)^[ \t]*[\w.]+ = (?:%s);$" % CONSTANT, text)) >= LONG_RUN
+    return "((char *)&" in text or len(re.findall(r"(?m)^[ \t]*[\w.]+ = (?:%s);$" % CONSTANT, text)) >= UNREAD_RUN
 
 
 def proposals(name, paths):
@@ -756,7 +803,7 @@ def proposals(name, paths):
     if name in ("arrays", "records"):
         paths = [path for path in paths if promising(name, path.read_text(encoding="utf-8"))]
     offsets = frames(paths) if name in ("arrays", "records") else {}
-    shapes = Shapes.of_headers() if name == "records" else None
+    shapes = Shapes.of_headers() if name in ("records", "initialisers") else None
     out = {}
     for path in paths:
         text = path.read_text(encoding="utf-8")
@@ -767,7 +814,7 @@ def proposals(name, paths):
         elif name == "types":
             texts = with_types(text)
         elif name == "initialisers":
-            texts = with_initialisers(text)
+            texts = with_initialisers(text, shapes)
         else:
             texts = with_steps(text)
         if texts:

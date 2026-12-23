@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c5be0.
 
+#include "rules.h"
 #include "result.h"
 
 extern int unused_0;
@@ -22,8 +23,6 @@ extern unsigned char pole_driver;
 extern char car_incident[];
 extern char driver_incidents[];
 extern short finisher_count;
-extern unsigned char races_in_season;
-extern char season_tracks[];
 extern char team_names[];
 extern short race_index;
 extern char points_for_place[];
@@ -347,7 +346,7 @@ void record_race_result(void)
             }
             add_news(6, driver_2, count_9);
         }
-        if (races_in_season - 1 == race_index && drivers[driver_2].position == 0 && teams[drivers[driver_2].team].control != 2 && drivers[driver_2].seat < 2) {
+        if (rules.races_in_season - 1 == race_index && drivers[driver_2].position == 0 && teams[drivers[driver_2].team].control != 2 && drivers[driver_2].seat < 2) {
             drivers[driver_2].championships++;
             (teams[drivers[driver_2].team].driver_championships)++;
             if (drivers[driver_2].championships == 1) {
@@ -452,7 +451,7 @@ void record_race_result(void)
     }
     for (driver_2 = 0; driver_2 < 0x4e; driver_2++) {
         if (drivers[driver_2].pays_to_drive != 0 && drivers[driver_2].team < 0xe && drivers[driver_2].result[race_index] != 0xff) {
-            book_payment(drivers[driver_2].team, 0x1e, (unsigned int)drivers[driver_2].salary / races_in_season);
+            book_payment(drivers[driver_2].team, 0x1e, (unsigned int)drivers[driver_2].salary / rules.races_in_season);
         }
     }
     for (driver_2 = 0; driver_2 < 0xd; driver_2++) {
@@ -470,7 +469,7 @@ void record_race_result(void)
         }
     }
     race_index = race_j;
-    current_track = tracks[*(short *)(season_tracks + race_index * 2)];
+    current_track = tracks[rules.season_tracks[race_index]];
     for (team_2 = 0; team_2 < 0xe; team_2++) {
         if (teams[team_2].control != 2 && (local_2c_a = find_driver(team_2, 2)) > 0 && drivers[local_2c_a].absence_races == 0) {
             local_2c_a--;

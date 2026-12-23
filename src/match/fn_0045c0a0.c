@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045c0a0.
 
+#include "rules.h"
 #include "speed.h"
 #include "engine.h"
 #include "track.h"
@@ -9,7 +10,6 @@
 #include "driver.h"
 #include "team.h"
 
-extern short minimum_weight;
 extern unsigned char season_number;
 extern unsigned char part_count[];
 extern int find_driver();
@@ -90,7 +90,7 @@ void work_out_performance(int for_race)
             if (teams[team_4].control == 1 && teams[team_4].training_result[1] == 0) {
                 local_c0_h -= 0xfa;
             }
-            if ((minimum_weight + 0x64 + 0) < *(short *)(part_2 + 0x74) && (local_c0_h -= (*(short *)(part_2 + 0x74) - (minimum_weight + 0x64)) * 0xc) < 0) {
+            if ((rules.minimum_weight + 0x64 + 0) < *(short *)(part_2 + 0x74) && (local_c0_h -= (*(short *)(part_2 + 0x74) - (rules.minimum_weight + 0x64)) * 0xc) < 0) {
                 local_c0_h = 0x2328;
             }
             local_c0_h -= (part_count[6] - *(unsigned char *)(part_2 + 6)) * 0x1e;

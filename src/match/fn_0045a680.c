@@ -1,16 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045a680.
 
+#include "rules.h"
 #include "part.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern short page_context;
 extern int marked_part;
 extern int page_choice_3;
-extern char newest_legal_part[];
 extern char tick_cross_pictures[];
 extern short player_team;
 extern int graphics_buffer;
@@ -125,7 +122,7 @@ void draw_part_shelf_panel(void)
         }
     }
     for (part_n = 0; part_n < 0x10; part_n++) {
-        if (parts[(page_choice_3 << 4) + part_n].cost >= 0 && teams[player_team].part_owned[page_choice_3][part_n] != 0x10 && *(char *)(newest_legal_part + page_choice_3) < part_n) {
+        if (parts[(page_choice_3 << 4) + part_n].cost >= 0 && teams[player_team].part_owned[page_choice_3][part_n] != 0x10 && rules.newest_legal_part[page_choice_3] < part_n) {
             left_j = local_48_3[part_n] + (part_n & 3) * 0x45 + 0xb6;
             top_k = local_58_k[part_n] + ((int *)part_shelf_y)[part_n >> 2];
             draw_picture(2, left_j + 0xf, top_k + 9, 0x28, 0x24, (int)tick_cross_pictures);

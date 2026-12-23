@@ -3,12 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "rules.h"
 
 extern unsigned char chosen_circuit;
 extern unsigned char chosen_country;
 extern unsigned char edited_calendar;
 extern unsigned int calendar_race;
-extern unsigned short season_tracks;
 extern unsigned int control_pictures;
 extern int page_button_pictures;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
@@ -29,7 +29,7 @@ void show_race_calendar_page(void)
     load_file("contcanc.edy", control_pictures, 0x2940);
     calendar_race = 0;
     for (i = 0; i < 0x10; i = i + 1) {
-        *(int *)(&edited_calendar + i * 4) = (int)(short)(&season_tracks)[i];
+        *(int *)(&edited_calendar + i * 4) = (int)rules.season_tracks[i];
     }
     chosen_country = (&edited_calendar)[calendar_race * 4];
     chosen_circuit = chosen_country;

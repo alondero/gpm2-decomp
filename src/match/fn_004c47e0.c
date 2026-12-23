@@ -1,15 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c47e0.
 
+#include "rules.h"
 #include "event.h"
 #include "track.h"
 
 extern unsigned char event_index;
-extern short engine_capacity;
-extern short last_engine_capacity;
-extern char newest_legal_part[];
-extern short minimum_weight;
-extern unsigned short banned_driver_aids;
+extern char DAT_0069ced4[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -204,7 +201,7 @@ void draw_fia_notice_page(void)
         _f.y += 6;
         text_colour = 0xb;
         if ((*(int *)_f.local_ed & 0x20) != 0) {
-            if (last_engine_capacity > engine_capacity) {
+            if (rules.last_engine_capacity > rules.engine_capacity) {
                 _f.y += 0x10;
                 LoadStringA(app_instance, 0x1b32, (int)text_buffer, 0xff);
                 _f.text_2 = (int)text_buffer;
@@ -220,14 +217,14 @@ void draw_fia_notice_page(void)
         if ((*(int *)_f.local_ed & 0x10) != 0) {
             LoadStringA(app_instance, 0x1b34, (int)text_buffer, 0xff);
             _f.format_6 = (int)text_buffer;
-            sprintf((int)_f.trimmed, _f.format_6, minimum_weight);
+            sprintf((int)_f.trimmed, _f.format_6, rules.minimum_weight);
             _f.y += 0x10;
             draw_text((int)_f.trimmed, _f.x_2, _f.y, 0);
         }
         for (_f.i = 0; _f.i < 0x1c; _f.i++) {
             if ((*(int *)_f.local_f0 & 1 << (char)_f.i) != 0) {
                 if (_f.i < 9) {
-                    if ((banned_driver_aids & 1 << (char)_f.i) != 0) {
+                    if ((rules.banned_driver_aids & 1 << (char)_f.i) != 0) {
                         LoadStringA(app_instance, 0x1b35, (int)text_buffer, 0xff);
                         _f.format_5 = (int)text_buffer;
                         sprintf((int)_f.trimmed, _f.format_5, *(int *)(research_line_names + _f.i * 4));
@@ -242,13 +239,13 @@ void draw_fia_notice_page(void)
                 }
                 else {
                     if (_f.i != 0x14 && _f.i != 0x19) {
-                        if (*(char *)((newest_legal_part + 10) + _f.i) == 0) {
+                        if (*(char *)((DAT_0069ced4 + 10) + _f.i) == 0) {
                             LoadStringA(app_instance, 0x1b37, (int)text_buffer, 0xff);
                             _f.format_3 = (int)text_buffer;
                             sprintf((int)_f.trimmed, _f.format_3, ((int *)component_names)[_f.i - 9]);
                         }
                         else {
-                            if (*(char *)((newest_legal_part + 10) + _f.i) == 0xf) {
+                            if (*(char *)((DAT_0069ced4 + 10) + _f.i) == 0xf) {
                                 LoadStringA(app_instance, 0x1b38, (int)text_buffer, 0xff);
                                 _f.format_2 = (int)text_buffer;
                                 sprintf((int)_f.trimmed, _f.format_2, ((int *)component_names)[_f.i - 9]);
@@ -256,7 +253,7 @@ void draw_fia_notice_page(void)
                             else {
                                 LoadStringA(app_instance, 0x1b39, (int)text_buffer, 0xff);
                                 _f.format = (int)text_buffer;
-                                sprintf((int)_f.trimmed, _f.format, ((int *)component_names)[_f.i - 9], part_name(0, 0, _f.i - 9, *(char *)((newest_legal_part + 10) + _f.i), (int)_f.part));
+                                sprintf((int)_f.trimmed, _f.format, ((int *)component_names)[_f.i - 9], part_name(0, 0, _f.i - 9, *(char *)((DAT_0069ced4 + 10) + _f.i), (int)_f.part));
                             }
                         }
                         _f.y += 0x10;

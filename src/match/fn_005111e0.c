@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005111e0.
 
+#include "rules.h"
 #include "car.h"
 #include "chassis.h"
 #include "team.h"
 
-extern short minimum_weight;
 char setup_is_extreme();
 
 int setup_penalty(int car)
@@ -26,7 +26,7 @@ int setup_penalty(int car)
     if (setup_is_extreme(car) == 1) {
         return 0x1f4;
     }
-    diff_2 = *(short *)(this_row + 0x74) - minimum_weight;
+    diff_2 = *(short *)(this_row + 0x74) - rules.minimum_weight;
     if (diff_2 > 0xc8) {
         return diff_2 / 10 + 0x96;
     }

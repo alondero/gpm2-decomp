@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "rules.h"
 #include "part.h"
 #include "chassis.h"
 #include "team.h"
@@ -14,7 +15,24 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern unsigned char newest_legal_part;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_12;
+extern int unused_13;
+extern int unused_14;
+extern int unused_15;
+extern int unused_16;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern unsigned char DAT_0069ced4;
 extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
@@ -64,7 +82,7 @@ void replace_worn_parts(int team, int seat, int first_component, int end_compone
                     this_part = fitted_part(team, seat, component_index, 0, 2);
                     if (fit_part(team, seat, component_index, this_part, 0) == 0) {
                         if (take_spare_parts(team, teams[team].part_owned[component_index][this_part]) != 0) {
-                            fit_part(team, seat, component_index, teams[team].part_owned[component_index][(char)(&newest_legal_part)[component_index]], 0);
+                            fit_part(team, seat, component_index, teams[team].part_owned[component_index][rules.newest_legal_part[component_index]], 0);
                         }
                     }
                 }

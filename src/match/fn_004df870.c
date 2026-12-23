@@ -7,16 +7,12 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "window.h"
+#include "rules.h"
 #include "team.h"
 #include "chassis.h"
 
 extern int page_choice_1;
-extern short engine_capacity;
-extern short last_engine_capacity;
-extern char newest_legal_part;
-extern short minimum_weight;
-extern unsigned short banned_driver_aids;
-extern int changed_rules;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -120,25 +116,25 @@ void draw_rules_page(void)
                 dd = 1 << (jjj + 9);
                 text_colour = 0xb;
                 draw_text((&component_names)[jjj], x_a, y_4, 0);
-                if ((*(char *)((int)&newest_legal_part + jjj) == 0) &&
+                if ((rules.newest_legal_part[jjj] == 0) &&
                     ((jjj == 0x11 || (jjj == 0xf)))) {
                     LoadStringA(app_instance, 0x104d, &text_buffer, 0xff);
                     the_text = &text_buffer;
                     draw_text(the_text, iii, y_4, 0);
                 }
                 else if ((unsigned char)(&part_count)[jjj] - 1 ==
-                    (int)*(char *)((int)&newest_legal_part + jjj)) {
+                    (int)rules.newest_legal_part[jjj]) {
                     LoadStringA(app_instance, 0x104e, &text_buffer, 0xff);
                     text_b = &text_buffer;
                     draw_text(text_b, iii, y_4, 0);
                 }
                 else {
                     sprintf(ccc, "%s",
-                        part_name(0, 0, jjj, (int)*(char *)((int)&newest_legal_part + jjj), &this_string_id));
+                        part_name(0, 0, jjj, (int)rules.newest_legal_part[jjj], &this_string_id));
                     draw_text(ccc, iii, y_4, 0);
                 }
                 text_colour = 0xdc;
-                if ((changed_rules & dd) != 0) {
+                if ((rules.changed_rules & dd) != 0) {
                     LoadStringA(app_instance, 0x104f, &text_buffer, 0xff);
                     text_3 = &text_buffer;
                     draw_text(text_3, fff, y_4, 0);
@@ -148,7 +144,7 @@ void draw_rules_page(void)
                 if ((unsigned char)(&part_count)[jjj] - 1 == part_index) {
                     part_index = newest_part((int)player_team, jjj);
                 }
-                if (*(char *)((int)&newest_legal_part + jjj) < part_index) {
+                if (rules.newest_legal_part[jjj] < part_index) {
                     draw_picture(2, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
                 }
                 else {
@@ -164,30 +160,30 @@ void draw_rules_page(void)
         draw_text(text_4, x_a, 0x5f, 0);
         LoadStringA(app_instance, 0x1051, &text_buffer, 0xff);
         format_n = &text_buffer;
-        sprintf(ccc, format_n, (int)engine_capacity / 10, (int)engine_capacity % 10,
-            (int)last_engine_capacity / 10, (int)last_engine_capacity % 10);
+        sprintf(ccc, format_n, (int)rules.engine_capacity / 10, (int)rules.engine_capacity % 10,
+            (int)rules.last_engine_capacity / 10, (int)rules.last_engine_capacity % 10);
         draw_text(ccc, iii, 0x5f, 0);
         LoadStringA(app_instance, 0x1052, &text_buffer, 0xff);
         kkk = &text_buffer;
         draw_text(kkk, x_a, 0x6e, 0);
         LoadStringA(app_instance, 0x1053, &text_buffer, 0xff);
         format_o = &text_buffer;
-        sprintf(ccc, format_o, (int)minimum_weight);
+        sprintf(ccc, format_o, (int)rules.minimum_weight);
         draw_text(ccc, iii, 0x6e, 0);
         text_colour = 0xdc;
-        if ((changed_rules & 0x10000000) != 0) {
+        if ((rules.changed_rules & 0x10000000) != 0) {
             LoadStringA(app_instance, 0x104f, &text_buffer, 0xff);
             hhh = &text_buffer;
             draw_text(hhh, fff, 0x6f, 0);
         }
-        if ((changed_rules & 0x20000000) != 0) {
+        if ((rules.changed_rules & 0x20000000) != 0) {
             LoadStringA(app_instance, 0x104f, &text_buffer, 0xff);
             eee = &text_buffer;
             draw_text(eee, fff, 0x5f, 0);
         }
-        if (((chassis[player_team][0].weight < minimum_weight) ||
-            (chassis[player_team][1].weight < minimum_weight)) ||
-            (chassis[player_team][2].weight < minimum_weight)) {
+        if (((chassis[player_team][0].weight < rules.minimum_weight) ||
+            (chassis[player_team][1].weight < rules.minimum_weight)) ||
+            (chassis[player_team][2].weight < rules.minimum_weight)) {
             draw_picture(2, x_2, 0x6d, 0x14, 0x14, &small_pictures);
         }
         else {
@@ -197,8 +193,8 @@ void draw_rules_page(void)
         y_4 = 0x7f;
         for (jjj = 0; jjj < 9; jjj = jjj + 1) {
             text_colour = 0xb;
-            mm = (unsigned int)banned_driver_aids & (1 << jjj);
-            gg = (unsigned int)((changed_rules & 1 << jjj) != 0);
+            mm = (unsigned int)rules.banned_driver_aids & (1 << jjj);
+            gg = (unsigned int)((rules.changed_rules & 1 << jjj) != 0);
             draw_text((&research_line_names)[jjj], x_a, y_4, 0);
             if (mm != 0) {
                 LoadStringA(app_instance, 0x1054, &text_buffer, 0xff);
@@ -233,26 +229,26 @@ void draw_rules_page(void)
                 dd = 1 << (jjj + 9);
                 text_colour = 0xb;
                 draw_text((&component_names)[jjj], x_a, y_4, 0);
-                if ((*(char *)((int)&newest_legal_part + jjj) == 0) &&
+                if ((rules.newest_legal_part[jjj] == 0) &&
                     ((jjj == 0x11 || (jjj == 0xf)))) {
                     LoadStringA(app_instance, 0x1054, &text_buffer, 0xff);
                     text_f = &text_buffer;
                     draw_text(text_f, iii, y_4, 0);
                 }
                 else if ((unsigned char)(&part_count)[jjj] - 1 ==
-                    (int)*(char *)((int)&newest_legal_part + jjj)) {
+                    (int)rules.newest_legal_part[jjj]) {
                     LoadStringA(app_instance, 0x1056, &text_buffer, 0xff);
                     text_7 = &text_buffer;
                     draw_text(text_7, iii, y_4, 0);
                 }
                 else {
                     sprintf(ccc, "%s",
-                        part_name(0, 0, jjj, (int)*(char *)((int)&newest_legal_part + jjj), &this_string_id));
+                        part_name(0, 0, jjj, (int)rules.newest_legal_part[jjj], &this_string_id));
                     upper_case(ccc);
                     draw_text(ccc, iii, y_4, 0);
                 }
                 text_colour = 0xdc;
-                if ((changed_rules & dd) != 0) {
+                if ((rules.changed_rules & dd) != 0) {
                     LoadStringA(app_instance, 0x104f, &text_buffer, 0xff);
                     text_g = &text_buffer;
                     draw_text(text_g, fff, y_4, 0);
@@ -262,7 +258,7 @@ void draw_rules_page(void)
                 if ((unsigned char)(&part_count)[jjj] - 1 == part_index) {
                     part_index = newest_part((int)player_team, jjj);
                 }
-                if (*(char *)((int)&newest_legal_part + jjj) < part_index) {
+                if (rules.newest_legal_part[jjj] < part_index) {
                     draw_picture(2, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
                 }
                 else {

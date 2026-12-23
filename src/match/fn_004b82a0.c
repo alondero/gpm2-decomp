@@ -30,15 +30,15 @@ extern unsigned char pole_driver;
 extern char weather_now;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char newest_legal_part[];
-extern char next_legal_part[];
-extern unsigned short banned_driver_aids;
-extern unsigned short next_banned_driver_aids;
-extern int changed_rules;
-extern char season_tracks[];
+extern char DAT_0069ced4[];
+extern char DAT_0069cee7[];
+extern unsigned short DAT_0069cefc;
+extern unsigned short DAT_0069cefe;
+extern int DAT_0069cf08;
+extern char DAT_0069cf0e[];
 extern short race_index;
 extern unsigned char season_number;
-extern unsigned char races_in_season;
+extern unsigned char DAT_0069cf0c;
 extern short player_team;
 extern char part_count[];
 extern short current_year;
@@ -105,6 +105,9 @@ extern int rand();
 // Below the declarations, because above them it would change the operand order.
 #include "engine.h"
 
+// Below the declarations, because above them it would change the operand order.
+#include "rules.h"
+
 void finish_race(void)
 {
     int this_designer;
@@ -113,9 +116,7 @@ void finish_race(void)
     int roll_m;
     int local_6c_c;
     int local_68_d;
-    int local_64_d;
-    int local_60_e;
-    int local_5c_c;
+    int local_64_d[3];
     int local_58_d;
     int loan_f;
     int loan_6;
@@ -144,7 +145,7 @@ void finish_race(void)
     set_cursor(0x7f02);
     finished_race = (char)race_index;
     *(struct track *)finished_track = current_track;
-    raced_track = *(char *)(season_tracks + race_index * 2);
+    raced_track = rules.season_tracks[race_index];
     for (local_38_e = 0; local_38_e < 0xd; local_38_e++) {
         add_to_ledger(local_38_e, 2, 0);
         *(short *)(mail_count + player_team * 2) = 0;
@@ -156,7 +157,7 @@ void finish_race(void)
         add_news(0x37, 0, 0);
     }
     punish_illegal_cars((int)car_was_punished);
-    if (season_number != 9 || races_in_season > race_index + 1 || network_mode != 0) {
+    if (season_number != 9 || rules.races_in_season > race_index + 1 || network_mode != 0) {
         add_event(1, 0, 1, 0x64, -1);
     }
     (drivers[pole_driver].poles)++;
@@ -166,22 +167,22 @@ void finish_race(void)
     add_event(0x17, 0, 1, -1);
     add_event(0x18, 0, 1, -1);
     add_event(8, 0, 1, -1);
-    if (races_in_season - 1 == race_index) {
+    if (rules.races_in_season - 1 == race_index) {
         add_event(0x1b, 0, 1, -1);
         add_event(0x19, 0, 1, -1);
     }
     add_event(6, 0, 1, -1);
     add_event(7, 0, 1, -1);
-    if (races_in_season - 1 == race_index) {
+    if (rules.races_in_season - 1 == race_index) {
         add_event(0x1d, 0, 1, -1);
     }
-    if (races_in_season - 1 == race_index) {
+    if (rules.races_in_season - 1 == race_index) {
         for (local_38_e = 0; local_38_e < 0xd; local_38_e++) {
             if (teams[local_38_e].control == 1) {
                 add_event(0x1f, local_38_e, 1, -1);
             }
         }
-        if (season_number != 9 || races_in_season > race_index + 1) {
+        if (season_number != 9 || rules.races_in_season > race_index + 1) {
             add_event(0x1e, 0, 1, -1);
         }
         raise_supplier_prices();
@@ -298,11 +299,11 @@ void finish_race(void)
         book_payment(player_team, 0x11, teams[player_team].fuel_cost);
         book_payment(player_team, 0x17, teams[player_team].security_cost);
         book_payment(player_team, 0x12, teams[player_team].tyre_cost);
-        book_payment(player_team, 0xb, (unsigned int)department_salaries(player_team, 4) / races_in_season);
-        book_payment(player_team, 0xc, (unsigned int)department_salaries(player_team, 5) / races_in_season);
-        book_payment(player_team, 0xd, (unsigned int)department_salaries(player_team, 6) / races_in_season);
-        book_payment(player_team, 0xa, (unsigned int)department_salaries(player_team, 7) / races_in_season);
-        book_payment(player_team, 0xe, (unsigned int)driver_salaries(player_team) / races_in_season);
+        book_payment(player_team, 0xb, (unsigned int)department_salaries(player_team, 4) / rules.races_in_season);
+        book_payment(player_team, 0xc, (unsigned int)department_salaries(player_team, 5) / rules.races_in_season);
+        book_payment(player_team, 0xd, (unsigned int)department_salaries(player_team, 6) / rules.races_in_season);
+        book_payment(player_team, 0xa, (unsigned int)department_salaries(player_team, 7) / rules.races_in_season);
+        book_payment(player_team, 0xe, (unsigned int)driver_salaries(player_team) / rules.races_in_season);
         book_payment(player_team, 0x14, teams[player_team].transport_cost);
         if (teams[player_team].last_position < 0xa || teams[player_team].points != 0) {
             book_payment(player_team, 9, (unsigned int)teams[player_team].transport_cost / 0xa);
@@ -374,18 +375,18 @@ void finish_race(void)
         }
         amount += local_8_m;
         book_payment(player_team, 0x1b, amount);
-        local_64_d = 0;
-        local_60_e = 0;
-        local_5c_c = 0;
+        local_64_d[0] = 0;
+        local_64_d[1] = 0;
+        local_64_d[2] = 0;
         for (local_20 = 0; local_20 < 3; local_20++) {
             for (local_38_e = 0; local_38_e < 0x13; local_38_e++) {
                 if (component_has_choice(local_38_e) != 0 && ((short (*)[72])(&chassis[player_team][0].condition[local_38_e]))[local_20][0] < 5 && part_can_be_changed(player_team, local_20, local_38_e) != 0) {
-                    *(int *)((char *)&local_64_d + local_20 * 4) |= 1 << local_38_e;
+                    local_64_d[local_20] |= 1 << local_38_e;
                 }
             }
         }
-        if (local_64_d != 0 || local_60_e != 0 || local_5c_c != 0) {
-            send_mail(player_team, 0, 0xc, local_64_d, local_60_e, local_5c_c, -1);
+        if (local_64_d[0] != 0 || local_64_d[1] != 0 || local_64_d[2] != 0) {
+            send_mail(player_team, 0, 0xc, local_64_d[0], local_64_d[1], local_64_d[2], -1);
         }
         local_20 = teams[player_team].chassis_percent;
         if (local_20 < 0x64) {
@@ -409,8 +410,8 @@ void finish_race(void)
                 }
             }
             else {
-                if (races_in_season - 1 != race_index) {
-                    if ((teams[player_team].chassis_percent - local_20) * (races_in_season - race_index) + teams[player_team].chassis_percent < 0x64) {
+                if (rules.races_in_season - 1 != race_index) {
+                    if ((teams[player_team].chassis_percent - local_20) * (rules.races_in_season - race_index) + teams[player_team].chassis_percent < 0x64) {
                         send_mail(player_team, 0, 1, 1, -1);
                         if ((rand() << 2) / 0x7fff == 0 && designers[find_designer(player_team)].morale > 0) {
                             this_designer = find_designer(player_team);
@@ -423,10 +424,10 @@ void finish_race(void)
                 }
             }
         }
-        if (teams[player_team].chassis_percent >= 0x64 && races_in_season - 1 != race_index && teams[player_team].chassis_year != current_year) {
+        if (teams[player_team].chassis_percent >= 0x64 && rules.races_in_season - 1 != race_index && teams[player_team].chassis_year != current_year) {
         }
         if (teams[player_team].control == 1) {
-            if (races_in_season - 1 != race_index) {
+            if (rules.races_in_season - 1 != race_index) {
                 add_event(0x22, player_team, 1, -1);
             }
         }
@@ -515,7 +516,7 @@ void finish_race(void)
             teams[player_team].cash = teams[player_team].cash_last_race;
         }
         teams[player_team].cash_last_race = teams[player_team].cash;
-        if (races_in_season - 1 <= race_index) {
+        if (rules.races_in_season - 1 <= race_index) {
             teams[player_team].cash_last_season = teams[player_team].cash;
         }
         add_event(0x14, player_team, 1, -1);
@@ -619,14 +620,14 @@ void finish_race(void)
                     }
                 }
             }
-            local_6c_c = *(char *)(newest_legal_part + roll_m) - (rand() * 3 / 0x7fff + 1);
+            local_6c_c = rules.newest_legal_part[roll_m] - (rand() * 3 / 0x7fff + 1);
             if (local_6c_c > 1) {
-                *(char *)(newest_legal_part + roll_m) = (char)local_6c_c;
-                *(char *)(next_legal_part + roll_m) = *(char *)(newest_legal_part + roll_m);
+                rules.newest_legal_part[roll_m] = (char)local_6c_c;
+                rules.next_legal_part[roll_m] = rules.newest_legal_part[roll_m];
                 local_74_d |= 1 << (char)(roll_m + 9);
             }
         }
-        changed_rules |= local_74_d;
+        rules.changed_rules |= local_74_d;
         give_teams_parts();
         if (local_74_d != 0) {
             add_event(3, 0, 1, 3, local_74_d, -1);
@@ -661,12 +662,12 @@ void finish_race(void)
         }
     }
     (race_index)++;
-    if (races_in_season == race_index) {
+    if (rules.races_in_season == race_index) {
         if (rand() * 0x64 / 0x7fff > 0x14) {
             choose_next_calendar();
             add_news(0x2f, 0, 0);
         }
-        if ((banned_driver_aids + 0) != next_banned_driver_aids && (season_number != 9 || races_in_season > race_index + 1)) {
+        if ((rules.banned_driver_aids + 0) != rules.next_banned_driver_aids && (season_number != 9 || rules.races_in_season > race_index + 1)) {
             add_news(0x2e, 0, 0);
         }
         apply_new_rules();
@@ -756,7 +757,7 @@ void finish_race(void)
             set_ideal_suspension(local_38_e, 2);
         }
     }
-    current_track = tracks[*(short *)(season_tracks + race_index * 2)];
+    current_track = tracks[rules.season_tracks[race_index]];
     offer_home_sponsors();
     add_event(9, 0, 1, 0, -1);
     if (race_index == 0) {

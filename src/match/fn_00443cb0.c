@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00443cb0.
 
+#include "rules.h"
 #include "control.h"
 #include "track.h"
 
@@ -8,7 +9,6 @@ extern unsigned char chosen_circuit;
 extern char chosen_country;
 extern char edited_calendar[];
 extern int calendar_race;
-extern char season_tracks[];
 extern char ui_mode;
 extern char page_background;
 extern int panel_control;
@@ -34,10 +34,10 @@ void race_calendar_page_action(void)
         return;
     case 2:
         for (i = 0; i < 0x10; i++) {
-            *(short *)(season_tracks + i * 2) = *(int *)(edited_calendar + i * 4);
+            rules.season_tracks[i] = *(int *)(edited_calendar + i * 4);
         }
     case 1:
-        current_track = tracks[*(short *)season_tracks];
+        current_track = tracks[rules.season_tracks[0]];
         page_background = 0xff;
         show_customise_game_panel();
         return;
@@ -56,7 +56,7 @@ void race_calendar_page_action(void)
                 draw_calendar_row(calendar_race, 1);
                 restore_area(local_c - 4, local_10 - 4, 0x48, 0x48);
                 show_area(local_c - 4, local_10 - 4, 0x48, 0x48);
-                chosen_circuit = *(char *)(season_tracks + calendar_race * 2);
+                chosen_circuit = rules.season_tracks[calendar_race];
                 chosen_country = tracks[chosen_circuit].country;
                 draw_chosen_circuit(1);
             }
@@ -65,7 +65,7 @@ void race_calendar_page_action(void)
             restore_area(local_c - 4, local_10 - 4, 0x48, 0x48);
             chosen_circuit = active_control - 3;
             chosen_country = tracks[chosen_circuit].country;
-            *(short *)(season_tracks + calendar_race * 2) = chosen_circuit;
+            rules.season_tracks[calendar_race] = chosen_circuit;
             draw_chosen_circuit(1);
             draw_calendar_row(calendar_race, 1);
             show_area(local_c - 4, local_10 - 4, 0x48, 0x48);

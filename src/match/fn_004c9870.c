@@ -1,10 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c9870.
 
+#include "rules.h"
 #include "chassis.h"
 #include "team.h"
 
-extern unsigned short banned_driver_aids;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 
 void fit_legal_driver_aids(int team, int seat)
 {
@@ -12,7 +19,7 @@ void fit_legal_driver_aids(int team, int seat)
 
     chassis[team][seat].driver_aids = 0;
     for (i = 0; i < 9; i = i + 1) {
-        if (((1 << i) & banned_driver_aids) == 0) {
+        if (((1 << i) & rules.banned_driver_aids) == 0) {
             if (teams[team].line_progress[i] > 0) {
                 chassis[team][seat].driver_aids =
                     chassis[team][seat].driver_aids |

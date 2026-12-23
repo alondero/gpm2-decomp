@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047bbc0.
 
+#include "rules.h"
 #include "team.h"
 
 extern int unused_0;
 extern int unused_1;
-extern unsigned char races_in_season;
 extern short race_index;
 extern char text_buffer[];
 extern short player_team;
@@ -113,7 +113,7 @@ void draw_sponsorship_revenue_panel(void)
             }
         }
         draw_3d_bar(i * 0x17 + 0xa0, this_y - local_24_b, 0x12, -((unsigned int)(local_1c_a * local_34_b) / local_30_b), 8, 0xa, 0x64, 0xe0, 0x19);
-        if (((&races_in_season)[0] + 0) <= race_index + i) {
+        if ((rules.races_in_season + 0) <= race_index + i) {
             draw_number(race_index + i - 0xf, i * 0x17 + 0xaa, this_y + 3, 0);
         }
         else {

@@ -7,13 +7,21 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "rules.h"
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 extern int network_player;
 extern int network_players;
 extern int network_mode;
-extern unsigned char races_in_season;
+extern unsigned char DAT_0069cf0c;
 extern short race_index;
 extern unsigned char text_buffer;
 extern unsigned char title_buffer;
@@ -65,7 +73,7 @@ void fill_empty_seats(int team, int other_team)
                     else {
                         record_8 = &drivers[slot_9];
                     }
-                    durability_2 = ((rand() * 2) / 0x7fff) * 0x10 + ((unsigned int)races_in_season - (int)race_index);
+                    durability_2 = ((rand() * 2) / 0x7fff) * 0x10 + ((unsigned int)rules.races_in_season - (int)race_index);
                     if (teams[row_2].control == 1) {
                         durability_2 = 1;
                     }

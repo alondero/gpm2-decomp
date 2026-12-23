@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "rules.h"
 #include "team.h"
 
 extern int unused_0;
@@ -12,7 +13,6 @@ extern int unused_1;
 extern int unused_2;
 extern int marked_part;
 extern int page_choice_3;
-extern char newest_legal_part;
 extern char tick_cross_pictures;
 extern short player_team;
 extern int graphics_buffer;
@@ -86,7 +86,7 @@ void draw_shelf_part(unsigned int place)
         j = (unsigned int)local_1[place] + (place & 3) * 0x45 + 0xb6;
         draw_see_through_picture(0, j, k, 0x3c, 0x2c, graphics_buffer, shade_2);
         draw_bevel(j, k, j + 0x3c, k + 0x2c, local_4, local_4, 0);
-        if ((int)*(char *)((int)&newest_legal_part + page_choice_3) < (int)place) {
+        if ((int)rules.newest_legal_part[page_choice_3] < (int)place) {
             draw_picture(2, j + 0xf, k + 9, 0x28, 0x24, &tick_cross_pictures);
         }
         show_area(j, k, 0x3d, 0x2d);
