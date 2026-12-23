@@ -17,20 +17,6 @@
 #include "team.h"
 
 extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int unused_12;
-extern int unused_13;
-extern int unused_14;
 extern char app_title[];
 extern char no_key_action[];
 extern char draw_team_drivers_page[];
@@ -78,7 +64,7 @@ extern int players_after_race;
 extern int players_before_race;
 extern int events_to_run;
 extern short race_team;
-extern char focus_car[];
+extern short focus_car;
 extern short page_context;
 extern unsigned char teams_received;
 extern unsigned char players_on_results;
@@ -106,7 +92,7 @@ extern char season_number;
 extern char stages_to_play;
 extern int panel_draw;
 extern char text_buffer[];
-extern char player_team[];
+extern short player_team;
 extern char game_folder[];
 extern char ui_mode;
 extern int main_window;
@@ -248,71 +234,67 @@ extern int strcpy();
 #include "coverage.h"
 #include "lap.h"
 
-void receive_game_packet(struct packet_header *packet, int name)
+// The data of a packet is read in one of two ways: message_bytes takes bytes, message_words takes integers.
+// first, second_word and index hold its first three values; index also counts the loops.
+void receive_game_packet(struct packet_header *packet, char *data)
 {
-    int kind_8;
-    struct lap_time *lap_5;
-    struct packet_header header_5;
-    int the_action;
-    int value_m;
-    int data_2;
-    int flag;
-    int the_data;
-    int the_file;
-    char other_name[200];
-    int other_team_7;
-    int car_4;
-    int data_a;
-    int this_value;
-    int file_4;
-    int data_4;
-    int buffer_3;
-    int buffer_i;
-    int redraw_4;
-    int page_choice_b;
-    int this_other_car;
-    int flag_9;
-    int flag_3;
+    int *message_words;
+    int bytes_sent;
+    int setup_team;
+    int event_file_handle;
+    int event_count;
+    int restore;
+    char warning_text[200];
+    char full_path[200];
+    int unread_other;
+    int unread_result;
+    int car;
+    int index;
+    int type_of_packet;
+    char unread_info;
+    int *event_source;
+    int race_page_on_main;
+    int page_choice_before;
+    int next_choice;
+    int commentary[7];
+    int computer_names;
+    int no_change;
+    int sending_player;
+    char line_of_dashes[200];
+    int message_number;
+    struct lap_time *lap_total;
+    int first;
     int kept_focus_car;
-    int buffer;
-    int player_l;
-    int text_18;
-    int team_2;
-    struct packet_header copied_header_3;
-    unsigned char the_player_byte;
-    char byte_a;
-    char buffer_9[200];
-    int buffer_j;
-    char this_name[200];
-    int speech_flags_2;
-    int value;
-    int the_size;
-    int action;
-    int phrase_6;
-    int value_n;
-    int the_car_index;
-    int flag_2;
-    char text[200];
-    int this_action;
+    int silent;
+    short *unread_numbers;
+    int window_stored;
+    int race_page_open;
+    struct packet_header packet_copy;
+    unsigned char part_received;
+    struct packet_header packet_for_file;
+    int growing_file;
+    char arrived_file[200];
+    int second_word;
+    unsigned char *message_bytes;
 
-    data_2 = name;
-    buffer = name;
-    buffer_3 = name;
-    data_a = packet->type;
-    the_size = packet->size;
-    flag_3 = 0;
-    flag_2 = 0;
+    message_bytes = (unsigned char *)data;
+    message_words = (int *)data;
+    unread_numbers = (short *)data;
+    type_of_packet = packet->type;
+    bytes_sent = packet->size;
+    race_page_open = 0;
+    race_page_on_main = 0;
     if ((int)file_being_sent != 0) {
-        sprintf((int)this_name, "%s\\%s", (int)game_folder, (int)file_being_sent);
+        sprintf((int)arrived_file, "%s\\%s", (int)game_folder, (int)file_being_sent);
     }
     refresh_race_pages();
     if (ui_mode == 0xb && (page_draw == (int)draw_race_page || windows[0].page_draw == (int)draw_race_page)) {
-        flag_3 = 1;
+        race_page_open = 1;
         if (page_draw == (int)draw_race_page) {
-            flag_2 = 1;
+            race_page_on_main = 1;
         }
     }
-    switch (data_a) {
+    switch (type_of_packet) {
     case 0:
         return;
     case 0x63:
@@ -322,61 +304,61 @@ void receive_game_packet(struct packet_header *packet, int name)
         }
         return;
     case 0x17:
-        switch (*(unsigned char *)(data_2)) {
+        switch (*message_bytes) {
         case 0:
         case 1:
         case 2:
             no_action("SM_MSG_LOAD_NET_FILE->NET_LOAD_AS_GIVEN");
         case 3:
             no_action("SM_MSG_LOAD_NET_FILE->NET_LOAD_FILE_FROM_MSG");
-            header_5 = *packet;
+            packet_for_file = *packet;
             if (network_load_is_possible != 0) {
-                copied_header_3 = *packet;
-                copied_header_3.type = *(unsigned char *)(data_2 + 1);
-                sprintf((int)other_name, "%s%s", (int)(link_choice + 0x34), data_2 + 2);
-                the_player_byte = 0x80;
-                receive_game_packet(&copied_header_3, (int)other_name);
+                packet_copy = *packet;
+                packet_copy.type = message_bytes[1];
+                sprintf((int)full_path, "%s%s", (int)(link_choice + 0x34), message_bytes + 2);
+                part_received = 0x80;
+                receive_game_packet(&packet_copy, (int)full_path);
                 if (page_draw != (int)draw_transport_page) {
                     close_notice();
                 }
                 return;
             }
             else {
-                the_player_byte = *(char *)(data_2 + 2);
-                sprintf((int)other_name, "%s\\TempFile.Net", (int)game_folder, data_2 + 2);
-                if ((the_player_byte & 0x7f) == 0) {
-                    file_4 = _lcreat((int)other_name, 0);
+                part_received = message_bytes[2];
+                sprintf((int)full_path, "%s\\TempFile.Net", (int)game_folder, message_bytes + 2);
+                if ((part_received & 0x7f) == 0) {
+                    growing_file = _lcreat((int)full_path, 0);
                 }
                 else {
-                    file_4 = _lopen((int)other_name, 1);
-                    _llseek(file_4, 0, 2);
+                    growing_file = _lopen((int)full_path, 1);
+                    _llseek(growing_file, 0, 2);
                 }
-                _hwrite(file_4, data_2 + 3, packet->size - 3);
-                _lclose(file_4);
+                _hwrite(growing_file, message_bytes + 3, packet->size - 3);
+                _lclose(growing_file);
                 Sleep(0x14);
             }
-            if ((char)(the_player_byte & 0x7f) == 3) {
-                team_2 = 2;
+            if ((char)(part_received & 0x7f) == 3) {
+                first = 2;
             }
-            team_2 = 3;
-            if ((the_player_byte & 0x80) != 0) {
+            first = 3;
+            if ((part_received & 0x80) != 0) {
                 no_action("LAST PART OF FILE");
                 close_waiting_notice();
-                switch (*(unsigned char *)(data_2)) {
+                switch (*message_bytes) {
                 case 0:
                     no_action("SM_MSG_LOAD_NET_FILE->NET_LOAD_START:get file");
-                    save_or_load(0x400, (int)other_name);
-                    *(short *)player_team = network.player;
-                    strcpy((int)(link_players[*(short *)player_team].name), (int)(team_names + teams[*(short *)player_team].name * 0x14));
+                    save_or_load(0x400, (int)full_path);
+                    player_team = network.player;
+                    strcpy((int)(link_players[player_team].name), (int)(team_names + teams[player_team].name * 0x14));
                     load_team_logo();
                     resume_saved_session();
                     if (network.mode == 2) {
-                        send_packet(0x82, 0, 0xfc, 0, (int)player_team, 2);
+                        send_packet(0x82, 0, 0xfc, 0, (int)&player_team, 2);
                     }
                     break;
                 default:
-                    header_5.type = *(unsigned char *)(data_2 + 1);
-                    receive_game_packet(&header_5, (int)other_name);
+                    packet_for_file.type = message_bytes[1];
+                    receive_game_packet(&packet_for_file, (int)full_path);
                     if ((network.mode == 0x63 || network.mode == 1) && page_draw != (int)draw_transport_page) {
                         close_notice();
                     }
@@ -387,22 +369,22 @@ void receive_game_packet(struct packet_header *packet, int name)
         return;
     case 0x62:
         no_action("SM_MSG_LOAD_START_FILE");
-        save_or_load(0x400, data_2);
-        *(short *)player_team = network.player;
-        strcpy((int)(link_players[*(short *)player_team].name), (int)(team_names + teams[*(short *)player_team].name * 0x14));
+        save_or_load(0x400, message_bytes);
+        player_team = network.player;
+        strcpy((int)(link_players[player_team].name), (int)(team_names + teams[player_team].name * 0x14));
         waiting_for_link_players = 0;
         load_team_logo();
         resume_saved_session();
         clear_icon_bar();
         log_players();
-        send_packet(0x82, 0, 0xfc, 0, (int)player_team, 2);
+        send_packet(0x82, 0, 0xfc, 0, (int)&player_team, 2);
         return;
     case 0x79:
     case 0x7a:
     case 0x7b:
     case 0x7c:
     case 0x82:
-        switch (data_a) {
+        switch (type_of_packet) {
         case 0x79:
             no_action("SM_MSG_LOADED_GAME");
             break;
@@ -423,7 +405,7 @@ void receive_game_packet(struct packet_header *packet, int name)
         if (players_ready == network.players) {
             send_packet_250();
             close_notice();
-            switch (data_a) {
+            switch (type_of_packet) {
             case 0x79:
                 send_save_choice(0xfe, 2, 0, 0);
                 break;
@@ -432,14 +414,14 @@ void receive_game_packet(struct packet_header *packet, int name)
                 send_link_lobby_packet();
                 break;
             case 0x7b:
-                send_packet(0x7e, 0, 0xfe, 0, (int)player_team, 2);
+                send_packet(0x7e, 0, 0xfe, 0, (int)&player_team, 2);
                 close_notice();
-                *(short *)player_team = network.player;
+                player_team = network.player;
                 load_team_logo();
                 next_event();
                 break;
             case 0x7c:
-                send_packet(0x7d, 0, 0xfb, 0, data_2, 1);
+                send_packet(0x7d, 0, 0xfb, 0, message_bytes, 1);
                 close_notice();
                 break;
             }
@@ -450,18 +432,18 @@ void receive_game_packet(struct packet_header *packet, int name)
         return;
     case 0x83:
         players_leaving = 1;
-        send_packet(0x84, 0, 0xfd, 0, data_2, 2);
+        send_packet(0x84, 0, 0xfd, 0, message_bytes, 2);
         return;
     case 0x84:
         if (network.player != 0) {
-            if (*(unsigned char *)(data_2) == network.player && *(unsigned char *)(data_2 + 1) == 1) {
-                send_packet(0x86, 0, 0xfc, 0, data_2, 2);
+            if (*message_bytes == network.player && message_bytes[1] == 1) {
+                send_packet(0x86, 0, 0xfc, 0, message_bytes, 2);
             }
             else {
-                send_packet(0x85, 0, 0xfc, 0, data_2, 2);
+                send_packet(0x85, 0, 0xfc, 0, message_bytes, 2);
             }
-            if (*(unsigned char *)(data_2) != network.player) {
-                if (*(unsigned char *)(data_2) != 0) {
+            if (*message_bytes != network.player) {
+                if (*message_bytes != 0) {
                     show_message(main_window, load_text(0x3b50), app_title, 0);
                 }
                 else {
@@ -475,15 +457,15 @@ void receive_game_packet(struct packet_header *packet, int name)
         players_leaving++;
         if (players_leaving == network.players) {
             leave_network_game();
-            if (*(unsigned char *)(data_2) != network.player) {
-                if (*(unsigned char *)(data_2) != 0) {
+            if (*message_bytes != network.player) {
+                if (*message_bytes != 0) {
                     show_message(main_window, load_text(0x3b50), app_title, 0);
                 }
                 else {
                     show_message(main_window, load_text(0x3b52), app_title, 0);
                 }
             }
-            if (*(unsigned char *)(data_2) == network.player && *(unsigned char *)(data_2 + 1) != 0) {
+            if (*message_bytes == network.player && message_bytes[1] != 0) {
                 DestroyWindow(main_window);
             }
             else {
@@ -495,35 +477,35 @@ void receive_game_packet(struct packet_header *packet, int name)
         }
         return;
     case 0x7d:
-        finish_link_wait(*(unsigned char *)(data_2));
+        finish_link_wait(*message_bytes);
         return;
     case 0x5e:
         if (panel_draw == (int)draw_link_team_selection_panel) {
-            player_l = *(int *)(buffer);
-            buffer += 4;
-            if (network.player != player_l) {
-                chosen_link_team = *(char *)(buffer);
+            sending_player = *message_words;
+            message_words++;
+            if (network.player != sending_player) {
+                chosen_link_team = *message_words;
                 show_panel(0);
             }
         }
         return;
     case 0x5f:
-        if (*(int *)(buffer) == 0x64) {
+        if (*message_words == 0x64) {
             close_notice();
             unread_team_panel_flag = 0;
             show_link_team_selection_panel();
         }
         else {
-            if (*(int *)(buffer) == 0xc8) {
+            if (*message_words == 0xc8) {
             }
             else {
-                if (network.player == *(int *)(buffer)) {
-                    data_4 = 0xc8;
-                    send_packet(0x5f, 0, 0xfe, 0, (int)&data_4, 4);
+                if (network.player == *message_words) {
+                    no_change = 0xc8;
+                    send_packet(0x5f, 0, 0xfe, 0, (int)&no_change, 4);
                 }
                 else {
-                    the_data = 0x64;
-                    send_packet(0x5f, 0, 0xfe, 0, (int)&the_data, 4);
+                    next_choice = 0x64;
+                    send_packet(0x5f, 0, 0xfe, 0, (int)&next_choice, 4);
                     close_notice();
                     unread_team_panel_flag = 0;
                     show_link_team_selection_panel();
@@ -532,15 +514,15 @@ void receive_game_packet(struct packet_header *packet, int name)
         }
         return;
     case 0x61:
-        team_2 = *(unsigned char *)(data_2);
-        data_2++;
-        for (car_4 = 0; car_4 < team_2; car_4++) {
-            the_car_index = *(unsigned char *)(data_2);
-            data_2++;
-            cars[the_car_index].qualifying_minutes = 0x270f;
-            cars[the_car_index].best_lap_is_new = 0;
-            cars[the_car_index].grid_slot = car_4;
-            cars[the_car_index].status = 2;
+        first = *message_bytes;
+        message_bytes++;
+        for (index = 0; index < first; index++) {
+            second_word = *message_bytes;
+            message_bytes++;
+            cars[second_word].qualifying_minutes = 0x270f;
+            cars[second_word].best_lap_is_new = 0;
+            cars[second_word].grid_slot = index;
+            cars[second_word].status = 2;
         }
         if (page_draw == (int)draw_qualifying_times_page) {
             draw_session_times_page();
@@ -548,19 +530,19 @@ void receive_game_packet(struct packet_header *packet, int name)
         }
         return;
     case 0x60:
-        this_action = *(int *)(buffer);
-        buffer += 4;
-        the_action = *(int *)(buffer);
-        buffer += 4;
-        action = *(int *)(buffer);
-        buffer += 4;
+        message_number = *message_words;
+        message_words++;
+        unread_result = *message_words;
+        message_words++;
+        unread_other = *message_words;
+        message_words++;
         close_notice();
-        switch (this_action) {
+        switch (message_number) {
         case 1:
-            strcpy((int)text, load_text(0x3b5d));
+            strcpy((int)warning_text, load_text(0x3b5d));
             break;
         case 2:
-            strcpy((int)text, load_text(0x3b5e));
+            strcpy((int)warning_text, load_text(0x3b5e));
             break;
         case 0xa:
             break;
@@ -571,7 +553,7 @@ void receive_game_packet(struct packet_header *packet, int name)
         case 0xd:
             break;
         }
-        show_message(main_window, (int)text, app_title, 0);
+        show_message(main_window, (int)warning_text, app_title, 0);
         return;
     case 0x7e:
         set_cursor(0x7f00);
@@ -586,14 +568,14 @@ void receive_game_packet(struct packet_header *packet, int name)
         link_players[network.player].number = (unsigned char)packet->value;
         return;
     case 0x67:
-        text_18 = data_2;
+        computer_names = (int)message_bytes;
         log_link_text(load_text(0x3b93));
-        for (car_4 = 0; network.players > car_4; car_4++) {
-            log_link_text(text_18);
-            text_18 = strchr(text_18, 0) + 1;
+        for (index = 0; network.players > index; index++) {
+            log_link_text(computer_names);
+            computer_names = strchr(computer_names, 0) + 1;
         }
-        memset((int)buffer_9, 0x2d, 0xc6);
-        log_link_text((int)buffer_9);
+        memset((int)line_of_dashes, 0x2d, 0xc6);
+        log_link_text((int)line_of_dashes);
         return;
     case 0xc:
         if (packet->mark != 0) {
@@ -668,13 +650,13 @@ void receive_game_packet(struct packet_header *packet, int name)
         return;
     case 0x46:
         close_notice();
-        save_or_load(0x400, (int)this_name);
-        *(short *)player_team = network.player;
+        save_or_load(0x400, (int)arrived_file);
+        player_team = network.player;
         load_team_logo();
         show_main_page();
         return;
     case 0x48:
-        memcpy((int)(&teams[*(unsigned char *)(data_2)].contracts[*(unsigned char *)(data_2 + 1)]), data_2 + 2, 4);
+        memcpy((int)(&teams[*message_bytes].contracts[message_bytes[1]]), message_bytes + 2, 4);
         if (ui_mode == 0xb) {
             if (page_draw == (int)draw_personnel_summary_page) {
                 show_page(0);
@@ -687,10 +669,10 @@ void receive_game_packet(struct packet_header *packet, int name)
         }
         return;
     case 0x4a:
-        memcpy((int)(&teams[*(unsigned char *)(data_2)].contracts[*(unsigned char *)(data_2 + 1)]), data_2 + 2, 0x34);
+        memcpy((int)(&teams[*message_bytes].contracts[message_bytes[1]]), message_bytes + 2, 0x34);
     case 0x4b:
-        if (data_a == 0x4b) {
-            memcpy((int)(&drivers[*(unsigned char *)(data_2)]), data_2 + 2, 0x34);
+        if (type_of_packet == 0x4b) {
+            memcpy((int)(&drivers[*message_bytes]), message_bytes + 2, 0x34);
         }
         if (ui_mode == 0xb) {
             if (page_draw == (int)draw_personnel_summary_page || page_draw == (int)draw_team_drivers_page) {
@@ -704,17 +686,17 @@ void receive_game_packet(struct packet_header *packet, int name)
         }
         return;
     case 0x4e:
-        memcpy((int)(&sponsors[*(unsigned char *)(data_2)]), data_2 + 2, 0x1a);
+        memcpy((int)(&sponsors[*message_bytes]), message_bytes + 2, 0x1a);
         return;
     case 0x4c:
     case 0x8a:
-        if (flag_3 != 0 && network_load_is_expected == 0) {
-            flag_9 = 0;
-            if (flag_2 == 0 && push_window(0) != -1) {
-                flag_9 = 1;
+        if (race_page_open != 0 && network_load_is_expected == 0) {
+            restore = 0;
+            if (race_page_on_main == 0 && push_window(0) != -1) {
+                restore = 1;
             }
-            receive_car_places(data_2);
-            if (flag_9 != 0) {
+            receive_car_places(message_bytes);
+            if (restore != 0) {
                 pop_window();
             }
         }
@@ -739,7 +721,7 @@ void receive_game_packet(struct packet_header *packet, int name)
         return;
     case 0x12:
     case 0x13:
-        team_2 = packet->player;
+        first = packet->player;
         { goto LAB_004fe386; }
         goto LAB_004fe386;
     LAB_004fe386:
@@ -758,10 +740,10 @@ void receive_game_packet(struct packet_header *packet, int name)
         return;
     case 0x10:
         if (network.mode == 0x63 || network.mode == 1) {
-            load_team_file((int)this_name);
+            load_team_file((int)arrived_file);
         }
         else {
-            load_team_file(data_2);
+            load_team_file(message_bytes);
         }
         shared_saves_received++;
         if (network.players <= shared_saves_received) {
@@ -777,18 +759,18 @@ void receive_game_packet(struct packet_header *packet, int name)
     case 0x40:
         if (network.player != 0) {
             if (network.mode == 0x63 || network.mode == 1) {
-                the_file = _lopen((int)this_name, 0);
-                _lread(the_file, (int)&buffer_i, 4);
-                _lread(the_file, (int)events, 0xdc0);
-                _lclose(the_file);
+                event_file_handle = _lopen((int)arrived_file, 0);
+                _lread(event_file_handle, (int)&event_count, 4);
+                _lread(event_file_handle, (int)events, 0xdc0);
+                _lclose(event_file_handle);
             }
             else {
-                buffer_j = name;
-                buffer_i = *(int *)(buffer_j);
-                buffer_j += 4;
-                memcpy((int)events, buffer_j, 0xdc0);
+                event_source = (int *)data;
+                event_count = *event_source;
+                event_source++;
+                memcpy((int)events, event_source, 0xdc0);
             }
-            events_to_run = buffer_i;
+            events_to_run = event_count;
         }
         else {
             start_events();
@@ -798,18 +780,18 @@ void receive_game_packet(struct packet_header *packet, int name)
     case 0x41:
         if (network.player != 0) {
             if (network.mode == 0x63 || network.mode == 1) {
-                strcpy((int)other_name, (int)this_name);
+                strcpy((int)full_path, (int)arrived_file);
             }
             else {
-                strcpy((int)other_name, data_2);
+                strcpy((int)full_path, message_bytes);
             }
-            save_or_load(0x400, (int)other_name);
-            *(short *)player_team = network.player;
+            save_or_load(0x400, (int)full_path);
+            player_team = network.player;
             load_team_logo();
             players_ready = 0;
             release_input();
             if (network.mode == 2) {
-                send_packet(0x7b, 0, 0xfc, 0, (int)player_team, 2);
+                send_packet(0x7b, 0, 0xfc, 0, (int)&player_team, 2);
             }
             else {
                 set_cursor(0x7f00);
@@ -823,33 +805,33 @@ void receive_game_packet(struct packet_header *packet, int name)
                 players_ready = 1;
             }
             else {
-                *(short *)player_team = network.player;
+                player_team = network.player;
                 load_team_logo();
                 next_event();
             }
         }
         return;
     case 0x65:
-        data_2++;
-        team_2 = *(unsigned char *)(data_2);
-        data_2++;
-        car_4 = *(unsigned char *)(data_2);
-        data_2++;
-        teams[team_2].line_progress[car_4] = *(char *)(data_2);
-        data_2++;
+        message_bytes++;
+        first = *message_bytes;
+        message_bytes++;
+        index = *message_bytes;
+        message_bytes++;
+        teams[first].line_progress[index] = *message_bytes;
+        message_bytes++;
         return;
     case 0x66:
-        redraw_4 = *(unsigned char *)(data_2);
-        data_2++;
-        team_2 = *(unsigned char *)(data_2);
-        data_2++;
-        the_car_index = *(unsigned char *)(data_2);
-        data_2++;
-        for (car_4 = 0; car_4 < 0x10; car_4++) {
-            teams[team_2].part_owned[the_car_index][car_4] = *(char *)(data_2);
-            data_2++;
+        silent = *message_bytes;
+        message_bytes++;
+        first = *message_bytes;
+        message_bytes++;
+        second_word = *message_bytes;
+        message_bytes++;
+        for (index = 0; index < 0x10; index++) {
+            teams[first].part_owned[second_word][index] = *message_bytes;
+            message_bytes++;
         }
-        if (redraw_4 == 0 && ui_mode == 0xa && page_choice_3 == the_car_index) {
+        if (silent == 0 && ui_mode == 0xa && page_choice_3 == second_word) {
             if (panel_draw == (int)draw_pick_internal_part_panel) {
                 close_panel(4);
                 show_pick_internal_part_panel(page_choice_3);
@@ -861,7 +843,7 @@ void receive_game_packet(struct packet_header *packet, int name)
                 }
             }
         }
-        if (redraw_4 == 0 && (*(short *)player_team) == team_2) {
+        if (silent == 0 && player_team == first) {
             show_message(main_window, load_text(0x3b85), app_title, 0);
         }
         return;
@@ -872,49 +854,49 @@ void receive_game_packet(struct packet_header *packet, int name)
     case 0x6f:
     case 0x70:
         if (network.mode == 0x63 || network.mode == 1) {
-            strcpy((int)other_name, (int)this_name);
+            strcpy((int)full_path, (int)arrived_file);
         }
         else {
-            strcpy((int)other_name, data_2);
+            strcpy((int)full_path, message_bytes);
         }
-        save_or_load(0x400, (int)other_name);
+        save_or_load(0x400, (int)full_path);
         if (network.mode == 2) {
             players_ready = 0;
             open_notice(load_text(0x3b24), 1, 0);
-            send_packet(0x7c, 0, 0xfc, 0, (int)&data_a, 4);
+            send_packet(0x7c, 0, 0xfc, 0, (int)&type_of_packet, 4);
         }
         else {
-            finish_link_wait(data_a);
+            finish_link_wait(type_of_packet);
         }
         return;
     case 0x21:
         if (network.mode == 0x63 || network.mode == 1) {
-            load_team_file((int)this_name);
+            load_team_file((int)arrived_file);
         }
         else {
-            load_team_file(data_2);
+            load_team_file(message_bytes);
         }
         return;
     case 0x4f:
         if (packet->player != 0) {
             if (network.mode == 0x63 || network.mode == 1) {
-                load_team_file((int)this_name);
+                load_team_file((int)arrived_file);
             }
             else {
-                load_team_file(data_2);
+                load_team_file(message_bytes);
             }
         }
         teams_received++;
         if (teams_received >= network.players) {
-            for (car_4 = 0; network.players > car_4; car_4++) {
-                focus_on_team(car_4);
-                *(char *)(player_focus_cars + car_4) = *(char *)focus_car;
+            for (index = 0; network.players > index; index++) {
+                focus_on_team(index);
+                *(char *)(player_focus_cars + index) = *(char *)&focus_car;
             }
-            send_packet(0x18, 0, 0xfb, 0, (int)player_team, 2);
+            send_packet(0x18, 0, 0xfb, 0, (int)&player_team, 2);
         }
         return;
     case 0x1b:
-        stages_to_play = *(char *)(name);
+        stages_to_play = *data;
         return;
     case 0x18:
         set_baton_times(0x5a, 0xa);
@@ -925,28 +907,28 @@ void receive_game_packet(struct packet_header *packet, int name)
         if (network_load_is_expected != 0) {
             return;
         }
-        if (*(int *)(buffer) != 7) {
+        if (*message_words != 7) {
             close_notice();
         }
-        if (pit_stops_expected != 0 && *(int *)(buffer) != 6) {
+        if (pit_stops_expected != 0 && *message_words != 6) {
             return;
         }
         pit_stops_expected = 0;
         if (network.player == 0) {
             stop_race_clock();
         }
-        switch (*(int *)(buffer)) {
+        switch (*message_words) {
         case 0:
-            if (flag_3 == 0 && two_cars_view_on == 0 && (int)&cars[0] != 0) {
-                team_2 = network.player * 3;
-                buffer += 4;
-                cars[team_2].position = *(int *)(buffer);
-                buffer += 4;
-                cars[team_2 + 1].position = *(int *)(buffer);
-                buffer += 4;
-                cars[team_2 + 2].position = *(int *)(buffer);
-                buffer += 4;
-                session_type = *(char *)(buffer);
+            if (race_page_open == 0 && two_cars_view_on == 0 && (int)&cars[0] != 0) {
+                first = network.player * 3;
+                message_words++;
+                cars[first].position = *message_words;
+                message_words++;
+                cars[first + 1].position = *message_words;
+                message_words++;
+                cars[first + 2].position = *message_words;
+                message_words++;
+                session_type = *message_words;
                 open_race_page();
             }
             break;
@@ -964,59 +946,59 @@ void receive_game_packet(struct packet_header *packet, int name)
             break;
         case 4:
             close_windows();
-            buffer += 4;
-            team_2 = *(int *)(buffer);
-            if (session_type <= team_2) {
-                session_type = (char)team_2;
+            message_words++;
+            first = *message_words;
+            if (session_type <= first) {
+                session_type = (char)first;
                 show_start_lights_page();
             }
             break;
         case 2:
-            buffer += 4;
-            session_started = *(char *)(buffer);
-            buffer += 4;
-            team_2 = *(int *)(buffer);
-            if (session_type <= team_2) {
+            message_words++;
+            session_started = *message_words;
+            message_words++;
+            first = *message_words;
+            if (session_type <= first) {
                 pit_stops_expected = 1;
-                session_type = (char)team_2;
-                buffer += 4;
-                pit_choices_fixed = *(char *)(buffer);
-                buffer += 4;
-                (&pit_choices_fixed)[1] = *(char *)(buffer);
-                buffer += 4;
-                (&pit_choices_fixed)[2] = *(char *)(buffer);
-                buffer += 4;
-                team_2 = *(int *)(buffer);
-                buffer += 4;
-                the_car_index = *(int *)(buffer);
+                session_type = (char)first;
+                message_words++;
+                pit_choices_fixed = *message_words;
+                message_words++;
+                (&pit_choices_fixed)[1] = *message_words;
+                message_words++;
+                (&pit_choices_fixed)[2] = *message_words;
+                message_words++;
+                first = *message_words;
+                message_words++;
+                second_word = *message_words;
                 if ((race_flags & 0x10) != 0) {
-                    buffer += 4;
-                    race_flags = *(int *)(buffer) | 0x10;
+                    message_words++;
+                    race_flags = *message_words | 0x10;
                 }
                 else {
-                    buffer += 4;
-                    race_flags = *(int *)(buffer);
+                    message_words++;
+                    race_flags = *message_words;
                     race_flags = race_flags & 0xffef;
                 }
-                buffer += 4;
-                session_was_resumed = *(int *)(buffer);
-                buffer += 4;
-                cars[network.player * 3].state = *(int *)(buffer);
-                buffer += 4;
-                cars[network.player * 3 + 1].state = *(int *)(buffer);
-                buffer += 4;
-                cars[network.player * 3 + 2].state = *(int *)(buffer);
-                buffer += 4;
-                cars[network.player * 3].lap = *(char *)(buffer);
-                buffer += 4;
-                cars[network.player * 3 + 1].lap = *(char *)(buffer);
-                buffer += 4;
-                cars[network.player * 3 + 2].lap = *(char *)(buffer);
+                message_words++;
+                session_was_resumed = *message_words;
+                message_words++;
+                cars[network.player * 3].state = *message_words;
+                message_words++;
+                cars[network.player * 3 + 1].state = *message_words;
+                message_words++;
+                cars[network.player * 3 + 2].state = *message_words;
+                message_words++;
+                cars[network.player * 3].lap = *message_words;
+                message_words++;
+                cars[network.player * 3 + 1].lap = *message_words;
+                message_words++;
+                cars[network.player * 3 + 2].lap = *message_words;
                 hide_windows();
                 if (ui_mode == 0xa) {
                     close_panel(4);
                 }
-                show_pit_stops(network.player, team_2, the_car_index);
+                show_pit_stops(network.player, first, second_word);
             }
             break;
         case 3:
@@ -1024,28 +1006,28 @@ void receive_game_packet(struct packet_header *packet, int name)
                 break;
             }
             close_windows();
-            buffer += 4;
-            race_finishers.rows[0].car = *(int *)(buffer);
-            buffer += 4;
-            race_finishers.rows[1].car = *(int *)(buffer);
-            buffer += 4;
-            race_finishers.rows[2].car = *(int *)(buffer);
-            buffer += 4;
+            message_words++;
+            race_finishers.rows[0].car = *message_words;
+            message_words++;
+            race_finishers.rows[1].car = *message_words;
+            message_words++;
+            race_finishers.rows[2].car = *message_words;
+            message_words++;
             fade_to_black((int)no_key_action);
             show_after_session();
             break;
         case 0xa:
-            buffer += 4;
-            if (network.player != *(int *)(buffer)) {
+            message_words++;
+            if (network.player != *message_words) {
                 show_notice(load_text(0x3b24), 1, 0);
             }
-            if (network.player == 0 && flag_3 != 0) {
+            if (network.player == 0 && race_page_open != 0) {
                 stop_race_clock();
             }
             break;
         case 5:
-            buffer += 4;
-            if (network.player != *(int *)(buffer)) {
+            message_words++;
+            if (network.player != *message_words) {
                 show_notice(load_text(0x3b24), 1, 0);
             }
             else {
@@ -1053,22 +1035,22 @@ void receive_game_packet(struct packet_header *packet, int name)
                     show_notice(load_text(0x3b25), 1, 0);
                 }
             }
-            if (network.player == 0 && flag_3 != 0) {
+            if (network.player == 0 && race_page_open != 0) {
                 stop_race_clock();
             }
             break;
         case 6:
-            if (network.player == 0 && (flag_3 != 0 || page_draw == (int)draw_two_cars_page || windows[0].page_draw == (int)draw_two_cars_page)) {
+            if (network.player == 0 && (race_page_open != 0 || page_draw == (int)draw_two_cars_page || windows[0].page_draw == (int)draw_two_cars_page)) {
                 resume_race_clock();
             }
             break;
         case 7:
-            buffer += 4;
-            team_2 = *(int *)(buffer);
-            buffer += 4;
-            the_car_index = *(int *)(buffer);
-            buffer += 4;
-            send_race_panel(packet->player, team_2, the_car_index);
+            message_words++;
+            first = *message_words;
+            message_words++;
+            second_word = *message_words;
+            message_words++;
+            send_race_panel(packet->player, first, second_word);
             break;
         case 9:
             if (network.player == 0) {
@@ -1088,74 +1070,74 @@ void receive_game_packet(struct packet_header *packet, int name)
         }
         return;
     case 0x1e:
-        this_other_car = (int)&cars[*(unsigned char *)(data_2)];
-        data_2++;
-        read_car_setup_bytes(this_other_car, data_2);
+        car = (int)&cars[*message_bytes];
+        message_bytes++;
+        read_car_setup_bytes(car, message_bytes);
         return;
     case 0x50:
-        team_2 = *(unsigned char *)(data_2);
-        data_2++;
-        the_car_index = *(unsigned char *)(data_2);
-        data_2++;
-        car_4 = *(unsigned char *)(data_2);
-        data_2++;
-        switch (the_car_index) {
+        first = *message_bytes;
+        message_bytes++;
+        second_word = *message_bytes;
+        message_bytes++;
+        index = *message_bytes;
+        message_bytes++;
+        switch (second_word) {
         case 1:
-            teams[team_2].tyre_supplier = (char)car_4;
-            teams[team_2].tyre_races_left = *(char *)(data_2);
-            teams[team_2].tyre_races = teams[team_2].tyre_races_left;
+            teams[first].tyre_supplier = (char)index;
+            teams[first].tyre_races_left = *message_bytes;
+            teams[first].tyre_races = teams[first].tyre_races_left;
             if (ui_mode == 0xb && page_draw == (int)draw_tyre_contract_page) {
                 show_page(0);
             }
             break;
         case 2:
-            teams[team_2].fuel_supplier = (char)car_4;
-            teams[team_2].fuel_races_left = *(char *)(data_2);
-            teams[team_2].fuel_races = teams[team_2].fuel_races_left;
+            teams[first].fuel_supplier = (char)index;
+            teams[first].fuel_races_left = *message_bytes;
+            teams[first].fuel_races = teams[first].fuel_races_left;
             if (ui_mode == 0xb && page_draw == (int)draw_fuel_contract_page) {
                 show_page(0);
             }
             break;
         case 3:
-            teams[team_2].parts_supplier = (char)car_4;
-            teams[team_2].parts_races_left = *(char *)(data_2);
-            teams[team_2].parts_races = teams[team_2].parts_races_left;
+            teams[first].parts_supplier = (char)index;
+            teams[first].parts_races_left = *message_bytes;
+            teams[first].parts_races = teams[first].parts_races_left;
             if (ui_mode == 0xb && page_draw == (int)draw_spares_contract_page) {
                 show_page(0);
             }
             break;
         case 4:
-            teams[team_2].security_adviser = (char)car_4;
-            if (car_4 != 5 && *(unsigned char *)(data_2) != 0) {
-                teams[team_2].security_races_left = *(char *)(data_2);
-                teams[team_2].security_races = teams[team_2].security_races_left;
+            teams[first].security_adviser = (char)index;
+            if (index != 5 && *message_bytes != 0) {
+                teams[first].security_races_left = *message_bytes;
+                teams[first].security_races = teams[first].security_races_left;
             }
             if (ui_mode == 0xb && page_draw == (int)draw_security_contract_page) {
                 show_page(0);
             }
             break;
         case 5:
-            change_engine(team_2, car_4);
+            change_engine(first, index);
             break;
         case 9:
-            teams[team_2].engine_races_left = (char)car_4;
+            teams[first].engine_races_left = (char)index;
             if (ui_mode == 0xb && (page_draw == (int)draw_personnel_summary_page || page_draw == (int)draw_engine_contract_page)) {
                 show_page(0);
             }
             break;
         case 8:
-            teams[team_2].engine_seasons = 1;
-            teams[team_2].engine = (char)car_4;
+            teams[first].engine_seasons = 1;
+            teams[first].engine = (char)index;
             if (ui_mode == 0xb && (page_draw == (int)draw_personnel_summary_page || page_draw == (int)draw_engine_contract_page)) {
                 show_page(0);
             }
             break;
         case 6:
-            for (car_4 = 0; car_4 < 0x4e; car_4++) {
-                team_2 = *(unsigned char *)(data_2);
-                data_2++;
-                drivers[car_4].seat = team_2 & 3;
-                drivers[car_4].team = team_2 >> 2;
+            for (index = 0; index < 0x4e; index++) {
+                first = *message_bytes;
+                message_bytes++;
+                drivers[index].seat = first & 3;
+                drivers[index].team = first >> 2;
             }
             if (ui_mode == 0xb && (page_draw == (int)draw_team_drivers_page || page_draw == (int)draw_personnel_summary_page)) {
                 show_page(0);
@@ -1169,47 +1151,47 @@ void receive_game_packet(struct packet_header *packet, int name)
             }
             break;
         }
-        if (ui_mode == 0xa && panel_draw == (int)draw_supplier_offer_panel && team_2 != 5) {
+        if (ui_mode == 0xa && panel_draw == (int)draw_supplier_offer_panel && first != 5) {
             show_panel(0);
         }
         return;
     case 0x74:
-        car_4 = *(int *)(buffer);
-        buffer += 4;
-        team_2 = *(int *)(buffer);
-        buffer += 4;
-        the_car_index = *(int *)(buffer);
-        buffer += 4;
-        if (car_4 == 1) {
-            record_pit_time(team_2, the_car_index);
+        index = *message_words;
+        message_words++;
+        first = *message_words;
+        message_words++;
+        second_word = *message_words;
+        message_words++;
+        if (index == 1) {
+            record_pit_time(first, second_word);
         }
-        cars[team_2].lap = *(char *)(buffer);
-        buffer += 4;
-        cars[team_2].stop_counter = *(int *)(buffer);
-        buffer += 4;
-        cars[team_2].stop_time = *(int *)(buffer);
-        buffer += 4;
+        cars[first].lap = *message_words;
+        message_words++;
+        cars[first].stop_counter = *message_words;
+        message_words++;
+        cars[first].stop_time = *message_words;
+        message_words++;
         return;
     case 0x1a:
         if (palette_is_black() != 0) {
-            team_2 = 1;
+            first = 1;
             fade_to_black((int)no_key_action);
         }
         else {
-            team_2 = 0;
+            first = 0;
         }
         if (page_draw != (int)draw_qualifying_times_page) {
             page_draw = (int)draw_qualifying_times_page;
             control_count = 0;
         }
-        show_received_qualifying_times(name);
+        show_received_qualifying_times(data);
         add_system_menu();
-        if (team_2 != 0) {
+        if (first != 0) {
             load_backdrop("dumgame.pcx", 0x104);
         }
         return;
     case 0x1c:
-        show_received_failures(name);
+        show_received_failures(data);
         return;
     case 0x22:
     case 0x23:
@@ -1223,158 +1205,158 @@ void receive_game_packet(struct packet_header *packet, int name)
     case 0x2b:
     case 0x2c:
     case 0x2d:
-        kept_focus_car = *(short *)focus_car;
+        kept_focus_car = focus_car;
         stop_race_list_timer();
         close_notice();
-        race_list_owner = *(char *)(data_2);
-        data_2++;
-        if (data_a == 0x2d) {
-            data_2++;
+        race_list_owner = (char)*message_bytes;
+        message_bytes++;
+        if (type_of_packet == 0x2d) {
+            message_bytes++;
         }
         else {
-            *(short *)focus_car = *(unsigned char *)(data_2);
-            data_2++;
+            focus_car = *message_bytes;
+            message_bytes++;
         }
-        switch (data_a) {
+        switch (type_of_packet) {
         case 0x22:
-            laps_to_run = *(unsigned char *)(data_2);
-            data_2++;
-            data_2++;
-            for (car_4 = 0; car_4 < 0x27; car_4++) {
-                cars[car_4].status = *(char *)(data_2);
-                data_2++;
-                race_times[car_4].laps = *(unsigned char *)(data_2);
-                data_2++;
-                race_times[car_4].time[MINUTES] = *(unsigned char *)(data_2);
-                data_2++;
-                race_times[car_4].time[SECONDS] = *(unsigned char *)(data_2);
-                data_2++;
-                race_times[car_4].time[FRACTION] = *(unsigned char *)(data_2) << 8;
-                data_2++;
-                race_times[car_4].time[FRACTION] = race_times[car_4].time[FRACTION] + *(unsigned char *)(data_2);
-                data_2++;
+            laps_to_run = *message_bytes;
+            message_bytes++;
+            message_bytes++;
+            for (index = 0; index < 0x27; index++) {
+                cars[index].status = *message_bytes;
+                message_bytes++;
+                race_times[index].laps = *message_bytes;
+                message_bytes++;
+                race_times[index].time[MINUTES] = *message_bytes;
+                message_bytes++;
+                race_times[index].time[SECONDS] = *message_bytes;
+                message_bytes++;
+                race_times[index].time[FRACTION] = *message_bytes << 8;
+                message_bytes++;
+                race_times[index].time[FRACTION] = race_times[index].time[FRACTION] + *message_bytes;
+                message_bytes++;
             }
             break;
         case 0x23:
-            laps_to_run = *(unsigned char *)(data_2);
-            data_2++;
-            data_2++;
-            for (car_4 = 0; car_4 < 0x27; car_4++) {
-                cars[car_4].status = *(char *)(data_2);
-                data_2++;
-                cars[car_4].state = *(unsigned char *)(data_2);
-                data_2++;
-                cars[car_4].lap = *(char *)(data_2);
-                data_2++;
-                race_times[car_4].laps = cars[car_4].lap;
-                *(char *)(car_incident + car_4) = *(char *)(data_2);
-                data_2++;
-                race_times[car_4].time[MINUTES] = *(unsigned char *)(data_2);
-                data_2++;
-                race_times[car_4].time[SECONDS] = *(unsigned char *)(data_2);
-                data_2++;
-                race_times[car_4].time[FRACTION] = *(unsigned char *)(data_2) << 8;
-                data_2++;
-                race_times[car_4].time[FRACTION] = race_times[car_4].time[FRACTION] + *(unsigned char *)(data_2);
-                data_2++;
-                race_times[car_4].team = cars[car_4].team;
-                race_times[car_4].driver = cars[car_4].driver;
+            laps_to_run = *message_bytes;
+            message_bytes++;
+            message_bytes++;
+            for (index = 0; index < 0x27; index++) {
+                cars[index].status = *message_bytes;
+                message_bytes++;
+                cars[index].state = *message_bytes;
+                message_bytes++;
+                cars[index].lap = *message_bytes;
+                message_bytes++;
+                race_times[index].laps = cars[index].lap;
+                *(char *)(car_incident + index) = *message_bytes;
+                message_bytes++;
+                race_times[index].time[MINUTES] = *message_bytes;
+                message_bytes++;
+                race_times[index].time[SECONDS] = *message_bytes;
+                message_bytes++;
+                race_times[index].time[FRACTION] = *message_bytes << 8;
+                message_bytes++;
+                race_times[index].time[FRACTION] = race_times[index].time[FRACTION] + *message_bytes;
+                message_bytes++;
+                race_times[index].team = cars[index].team;
+                race_times[index].driver = cars[index].driver;
             }
             break;
         case 0x24:
-            byte_a = *(char *)(data_2);
+            unread_info = *message_bytes;
             break;
         case 0x25:
-            for (car_4 = 0; car_4 < 0x27; car_4++) {
-                cars[car_4].status = *(char *)(data_2);
-                data_2++;
-                cars[car_4].best_lap_number = *(char *)(data_2);
-                data_2++;
-                cars[car_4].lap = *(char *)(data_2);
-                data_2++;
-                cars[car_4].best_minutes = *(unsigned char *)(data_2);
-                data_2++;
-                cars[car_4].best_seconds = *(unsigned char *)(data_2);
-                data_2++;
-                cars[car_4].best_fraction = *(unsigned char *)(data_2) << 8;
-                data_2++;
-                cars[car_4].best_fraction = cars[car_4].best_fraction + *(unsigned char *)(data_2);
-                data_2++;
-                if (cars[car_4].best_fraction == 0x270f) {
-                    cars[car_4].best_seconds = 0x270f;
-                    cars[car_4].best_minutes = cars[car_4].best_seconds;
+            for (index = 0; index < 0x27; index++) {
+                cars[index].status = *message_bytes;
+                message_bytes++;
+                cars[index].best_lap_number = *message_bytes;
+                message_bytes++;
+                cars[index].lap = *message_bytes;
+                message_bytes++;
+                cars[index].best_minutes = *message_bytes;
+                message_bytes++;
+                cars[index].best_seconds = *message_bytes;
+                message_bytes++;
+                cars[index].best_fraction = *message_bytes << 8;
+                message_bytes++;
+                cars[index].best_fraction = cars[index].best_fraction + *message_bytes;
+                message_bytes++;
+                if (cars[index].best_fraction == 0x270f) {
+                    cars[index].best_seconds = 0x270f;
+                    cars[index].best_minutes = cars[index].best_seconds;
                 }
             }
             break;
         case 0x26:
         case 0x2d:
-            cars[*(short *)focus_car].lap = *(char *)(data_2);
-            data_2++;
-            memcpy((int)(lap_times[*(short *)focus_car]), data_2, the_size - 3);
-            if (data_a == 0x2d) {
-                page_choice_b = page_choice_1;
-                page_choice_1 = *(short *)focus_car;
+            cars[focus_car].lap = *message_bytes;
+            message_bytes++;
+            memcpy((int)(lap_times[focus_car]), message_bytes, bytes_sent - 3);
+            if (type_of_packet == 0x2d) {
+                page_choice_before = page_choice_1;
+                page_choice_1 = focus_car;
                 show_page(0);
                 set_cursor(0x7f00);
-                page_choice_1 = page_choice_b;
+                page_choice_1 = page_choice_before;
                 return;
             }
             break;
         case 0x27:
-            cars[*(short *)focus_car].lap = *(char *)(data_2);
-            data_2++;
-            memcpy((int)(lap_positions + *(short *)focus_car * 0x5a), data_2, the_size - 3);
+            cars[focus_car].lap = *message_bytes;
+            message_bytes++;
+            memcpy((int)(lap_positions + focus_car * 0x5a), message_bytes, bytes_sent - 3);
             break;
         case 0x28:
-            *(short *)focus_car = *(unsigned char *)(data_2);
-            data_2++;
-            cars[*(short *)focus_car].status = *(char *)(data_2);
-            data_2++;
-            cars[*(short *)focus_car].fuel_laps = *(char *)(data_2);
-            data_2++;
-            cars[*(short *)focus_car].lap_target = *(unsigned char *)(data_2);
-            data_2++;
-            cars[*(short *)focus_car].lap = *(char *)(data_2);
-            data_2++;
-            cars[*(short *)focus_car].race_hours = *(unsigned char *)(data_2);
-            data_2++;
-            cars[*(short *)focus_car].race_minutes = *(unsigned char *)(data_2);
-            data_2++;
-            cars[*(short *)focus_car].race_fraction = *(unsigned char *)(data_2) << 8;
-            data_2++;
-            cars[*(short *)focus_car].race_fraction = cars[*(short *)focus_car].race_fraction + *(unsigned char *)(data_2);
-            data_2++;
-            cars[*(short *)focus_car].pit_lap[0] = *(char *)(data_2);
-            data_2++;
-            cars[*(short *)focus_car].pit_lap[1] = *(char *)(data_2);
-            data_2++;
-            cars[*(short *)focus_car].pit_lap[2] = *(char *)(data_2);
-            data_2++;
-            cars[*(short *)focus_car].pit_lap[3] = *(char *)(data_2);
-            data_2++;
-            *(char *)(car_incident + *(short *)focus_car) = *(char *)(data_2);
-            data_2++;
-            cars[*(short *)focus_car].team = *(short *)focus_car / 3;
-            cars[*(short *)focus_car].seat = *(short *)focus_car % 3;
-            memcpy((int)(chassis[cars[*(short *)focus_car].team][cars[*(short *)focus_car].seat].condition), data_2, 0x28);
+            focus_car = *message_bytes;
+            message_bytes++;
+            cars[focus_car].status = *message_bytes;
+            message_bytes++;
+            cars[focus_car].fuel_laps = *message_bytes;
+            message_bytes++;
+            cars[focus_car].lap_target = *message_bytes;
+            message_bytes++;
+            cars[focus_car].lap = *message_bytes;
+            message_bytes++;
+            cars[focus_car].race_hours = *message_bytes;
+            message_bytes++;
+            cars[focus_car].race_minutes = *message_bytes;
+            message_bytes++;
+            cars[focus_car].race_fraction = *message_bytes << 8;
+            message_bytes++;
+            cars[focus_car].race_fraction = cars[focus_car].race_fraction + *message_bytes;
+            message_bytes++;
+            cars[focus_car].pit_lap[0] = *message_bytes;
+            message_bytes++;
+            cars[focus_car].pit_lap[1] = *message_bytes;
+            message_bytes++;
+            cars[focus_car].pit_lap[2] = *message_bytes;
+            message_bytes++;
+            cars[focus_car].pit_lap[3] = *message_bytes;
+            message_bytes++;
+            *(char *)(car_incident + focus_car) = *message_bytes;
+            message_bytes++;
+            cars[focus_car].team = focus_car / 3;
+            cars[focus_car].seat = focus_car % 3;
+            memcpy((int)(chassis[cars[focus_car].team][cars[focus_car].seat].condition), message_bytes, 0x28);
             break;
         case 0x2a:
-            for (car_4 = 0; car_4 < 0x27; car_4++) {
-                cars[car_4].state = *(unsigned char *)(data_2);
-                data_2++;
-                cars[car_4].position = *(unsigned char *)(data_2);
-                data_2++;
+            for (index = 0; index < 0x27; index++) {
+                cars[index].state = *message_bytes;
+                message_bytes++;
+                cars[index].position = *message_bytes;
+                message_bytes++;
             }
             update_race_panel(0x40, 1);
             return;
         case 0x29:
-            for (car_4 = 0; car_4 < 0x27; car_4++) {
-                cars[car_4].state = *(unsigned char *)(data_2);
-                data_2++;
-                cars[car_4].position = *(unsigned char *)(data_2);
-                data_2++;
-                cars[car_4].status = *(char *)(data_2);
-                data_2++;
+            for (index = 0; index < 0x27; index++) {
+                cars[index].state = *message_bytes;
+                message_bytes++;
+                cars[index].position = *message_bytes;
+                message_bytes++;
+                cars[index].status = *message_bytes;
+                message_bytes++;
             }
             if (network.player != race_list_owner) {
                 set_window_title(1);
@@ -1387,60 +1369,60 @@ void receive_game_packet(struct packet_header *packet, int name)
             }
             return;
         case 0x2b:
-            memcpy((int)&fastest_pit_times, data_2, 0x30e);
+            memcpy((int)&fastest_pit_times, message_bytes, 0x30e);
             break;
         case 0x2c:
-            memcpy((int)coverage_flags, data_2 - 2, 0x27);
+            memcpy((int)coverage_flags, message_bytes - 2, 0x27);
             break;
         }
         if (network.player != race_list_owner && race_list_owner != -1) {
             set_window_title(1);
         }
-        cars[*(short *)focus_car].team = *(short *)focus_car / 3;
-        cars[*(short *)focus_car].seat = *(short *)focus_car % 3;
-        page_choice_1 = data_a - 0x22;
+        cars[focus_car].team = focus_car / 3;
+        cars[focus_car].seat = focus_car % 3;
+        page_choice_1 = type_of_packet - 0x22;
         show_race_list_page();
-        *(short *)focus_car = kept_focus_car;
+        focus_car = kept_focus_car;
         return;
     case 0x33:
     case 0x89:
         if (network_load_is_expected == 0) {
-            run_race_action(buffer);
+            run_race_action(message_words);
         }
         return;
     case 0x3d:
-        memcpy((int)coverage_flags, data_2, 0x27);
+        memcpy((int)coverage_flags, message_bytes, 0x27);
         return;
     case 0x3e:
         if ((int)&cars[0] != 0 && network_load_is_expected == 0) {
-            other_team_7 = *(unsigned char *)(data_2);
-            data_2++;
-            data_2 = read_car_setup_bytes((int)&cars[other_team_7 * 3], data_2);
-            data_2 = read_car_setup_bytes((int)&cars[other_team_7 * 3 + 1], data_2);
-            data_2 = read_car_setup_bytes((int)&cars[other_team_7 * 3 + 2], data_2);
+            setup_team = *message_bytes;
+            message_bytes++;
+            message_bytes = (unsigned char *)read_car_setup_bytes((int)&cars[setup_team * 3], message_bytes);
+            message_bytes = (unsigned char *)read_car_setup_bytes((int)&cars[setup_team * 3 + 1], message_bytes);
+            message_bytes = (unsigned char *)read_car_setup_bytes((int)&cars[setup_team * 3 + 2], message_bytes);
         }
         return;
     case 0x3f:
-        for (car_4 = 0; car_4 < 0x1a; car_4++) {
-            cars[*(unsigned char *)(data_2)].position = car_4;
-            data_2++;
+        for (index = 0; index < 0x1a; index++) {
+            cars[*message_bytes].position = index;
+            message_bytes++;
         }
         update_race_panel(0x40, 1);
         return;
     case 0x5b:
-        team_2 = *(unsigned char *)(data_2);
-        data_2++;
-        for (car_4 = 0; car_4 < team_2; car_4++) {
-            the_car_index = *(unsigned char *)(data_2);
-            data_2++;
-            cars[the_car_index].position = *(unsigned char *)(data_2);
-            data_2++;
+        first = *message_bytes;
+        message_bytes++;
+        for (index = 0; index < first; index++) {
+            second_word = *message_bytes;
+            message_bytes++;
+            cars[second_word].position = *message_bytes;
+            message_bytes++;
         }
         update_race_panel(0x40, 1);
         return;
     case 0x34:
-        team_2 = *(unsigned char *)(data_2);
-        switch (team_2) {
+        first = *message_bytes;
+        switch (first) {
         case 0:
             break;
         case 1:
@@ -1449,50 +1431,50 @@ void receive_game_packet(struct packet_header *packet, int name)
             }
             break;
         }
-        show_message(main_window, data_2 + 2, strchr(data_2 + 2, 0) + 1, *(unsigned char *)(data_2 + 1));
+        show_message(main_window, message_bytes + 2, strchr(message_bytes + 2, 0) + 1, message_bytes[1]);
         return;
     case 0x35:
-        team_2 = *(int *)(buffer);
-        buffer += 4;
-        the_car_index = *(int *)(buffer);
-        buffer += 4;
-        car_4 = *(int *)(buffer);
-        buffer += 4;
-        if ((car_4 < 0 && (&drivers[team_2].character)[the_car_index] < car_4) || car_4 > 0x64) {
-            car_4 = 0;
+        first = *message_words;
+        message_words++;
+        second_word = *message_words;
+        message_words++;
+        index = *message_words;
+        message_words++;
+        if ((index < 0 && (&drivers[first].character)[second_word] < index) || index > 0x64) {
+            index = 0;
         }
         else {
-            if (car_4 > 0 && (&drivers[team_2].character)[the_car_index] > 4 - car_4) {
-                car_4 = 4 - (&drivers[team_2].character)[the_car_index];
+            if (index > 0 && (&drivers[first].character)[second_word] > 4 - index) {
+                index = 4 - (&drivers[first].character)[second_word];
             }
         }
-        (&drivers[team_2].character)[the_car_index] = (&drivers[team_2].character)[the_car_index] + car_4;
-        if ((&drivers[team_2].character)[the_car_index] < 0 || (&drivers[team_2].character)[the_car_index] > 0xa) {
-            (&drivers[team_2].character)[the_car_index] = 0;
+        (&drivers[first].character)[second_word] = (&drivers[first].character)[second_word] + index;
+        if ((&drivers[first].character)[second_word] < 0 || (&drivers[first].character)[second_word] > 0xa) {
+            (&drivers[first].character)[second_word] = 0;
         }
         else {
-            if ((&drivers[team_2].character)[the_car_index] > 4) {
-                (&drivers[team_2].character)[the_car_index] = 4;
+            if ((&drivers[first].character)[second_word] > 4) {
+                (&drivers[first].character)[second_word] = 4;
             }
         }
         return;
     case 0x36:
-        add_race_message(data_2);
+        add_race_message(message_bytes);
         return;
     case 0x3b:
-        for (car_4 = 0; car_4 < 0xe; car_4++) {
-            teams[car_4].race_driver[0] = *(char *)(data_2);
-            data_2++;
-            teams[car_4].race_driver[1] = *(char *)(data_2);
-            data_2++;
-            teams[car_4].race_driver[2] = *(char *)(data_2);
-            data_2++;
+        for (index = 0; index < 0xe; index++) {
+            teams[index].race_driver[0] = *message_bytes;
+            message_bytes++;
+            teams[index].race_driver[1] = *message_bytes;
+            message_bytes++;
+            teams[index].race_driver[2] = *message_bytes;
+            message_bytes++;
         }
         return;
     case 0x37:
         players_on_results++;
         if (players_on_results >= network.players) {
-            send_packet(0x38, 0, 0xfb, 0, (int)player_team, 2);
+            send_packet(0x38, 0, 0xfb, 0, (int)&player_team, 2);
         }
         return;
     case 0x38:
@@ -1500,83 +1482,83 @@ void receive_game_packet(struct packet_header *packet, int name)
         begin_session(0);
         return;
     case 0x39:
-        team_2 = race_seat;
-        the_car_index = race_team;
-        car_4 = *(short *)focus_car;
-        race_seat = *(unsigned char *)(data_2);
-        data_2++;
-        race_team = *(unsigned char *)(data_2);
-        data_2++;
-        *(short *)focus_car = race_team * 3 + race_seat;
+        first = race_seat;
+        second_word = race_team;
+        index = focus_car;
+        race_seat = *message_bytes;
+        message_bytes++;
+        race_team = *message_bytes;
+        message_bytes++;
+        focus_car = race_team * 3 + race_seat;
         send_watched_car_out();
-        *(short *)focus_car = car_4;
-        race_team = the_car_index;
-        race_seat = team_2;
+        focus_car = index;
+        race_team = second_word;
+        race_seat = first;
         return;
     case 0x42:
-        if (flag_3 != 0) {
-            coverage_queue_length = *(int *)(buffer);
-            buffer += 4;
-            for (car_4 = 0; car_4 < coverage_queue_length; car_4++) {
-                tv_events[car_4].kind = *(int *)(buffer);
-                buffer += 4;
-                tv_events[car_4].car = *(int *)(buffer);
-                buffer += 4;
-                tv_events[car_4].other_car = *(int *)(buffer);
-                buffer += 4;
+        if (race_page_open != 0) {
+            coverage_queue_length = *message_words;
+            message_words++;
+            for (index = 0; index < coverage_queue_length; index++) {
+                tv_events[index].kind = *message_words;
+                message_words++;
+                tv_events[index].car = *message_words;
+                message_words++;
+                tv_events[index].other_car = *message_words;
+                message_words++;
             }
             show_tv_report_panel();
         }
         return;
     case 0x3c:
-        if (flag_3 != 0) {
-            flag = 0;
-            team_2 = 0xc;
-            car_out_count = *(unsigned char *)(data_2);
-            data_2++;
-            for (car_4 = 0; car_out_count > car_4; car_4++) {
-                memcpy((int)(&cars_out[car_4]), data_2, team_2);
-                data_2 += team_2;
+        if (race_page_open != 0) {
+            window_stored = 0;
+            first = 0xc;
+            car_out_count = *message_bytes;
+            message_bytes++;
+            for (index = 0; car_out_count > index; index++) {
+                memcpy((int)(&cars_out[index]), message_bytes, first);
+                message_bytes += first;
             }
-            if (flag_2 == 0 && push_window(0) != -1) {
-                flag = 1;
+            if (race_page_on_main == 0 && push_window(0) != -1) {
+                window_stored = 1;
             }
             share_waiting_cars();
-            if (flag != 0) {
+            if (window_stored != 0) {
                 pop_window();
             }
         }
         return;
     case 0x43:
         if (network_load_is_expected == 0) {
-            for (car_4 = 0; car_4 < 0x27; car_4++) {
-                cars[car_4].position = 0x27;
-                cars[car_4].status = 8;
+            for (index = 0; index < 0x27; index++) {
+                cars[index].position = 0x27;
+                cars[index].status = 8;
             }
-            team_2 = *(unsigned char *)(data_2);
-            data_2++;
-            for (car_4 = 0; car_4 < team_2; car_4++) {
-                the_car_index = *(unsigned char *)(data_2);
-                data_2++;
-                cars[the_car_index].laps_since_pit = *(unsigned char *)(data_2);
-                data_2++;
-                cars[the_car_index].lap = *(char *)(data_2);
-                data_2++;
-                cars[the_car_index].state = *(unsigned char *)(data_2);
-                data_2++;
-                cars[the_car_index].status = 5;
-                cars[the_car_index].position = car_4;
-                lap_5 = &race_time_at_lap[the_car_index][cars[the_car_index].lap - 1];
-                lap_5->hours = *(unsigned char *)(data_2);
-                data_2++;
-                lap_5->minutes = *(unsigned char *)(data_2);
-                data_2++;
-                lap_5->seconds = *(unsigned char *)(data_2);
-                data_2++;
-                lap_5->fraction = *(unsigned char *)(data_2);
-                data_2++;
-                lap_5->fraction = *(unsigned char *)(data_2) << 8 | lap_5->fraction;
-                data_2++;
+            first = *message_bytes;
+            message_bytes++;
+            for (index = 0; index < first; index++) {
+                second_word = *message_bytes;
+                message_bytes++;
+                cars[second_word].laps_since_pit = *message_bytes;
+                message_bytes++;
+                cars[second_word].lap = *message_bytes;
+                message_bytes++;
+                cars[second_word].state = *message_bytes;
+                message_bytes++;
+                cars[second_word].status = 5;
+                cars[second_word].position = index;
+                lap_total = &race_time_at_lap[second_word][cars[second_word].lap - 1];
+                lap_total->hours = *message_bytes;
+                message_bytes++;
+                lap_total->minutes = *message_bytes;
+                message_bytes++;
+                lap_total->seconds = *message_bytes;
+                message_bytes++;
+                lap_total->fraction = *message_bytes;
+                message_bytes++;
+                lap_total->fraction = *message_bytes << 8 | lap_total->fraction;
+                message_bytes++;
             }
         }
         if (two_cars_view_on != 0) {
@@ -1587,100 +1569,100 @@ void receive_game_packet(struct packet_header *packet, int name)
         }
         return;
     case 0x51:
-        team_2 = *(int *)(buffer);
-        buffer += 4;
-        the_car_index = *(int *)(buffer);
-        buffer += 4;
-        car_4 = *(int *)(buffer);
-        buffer += 4;
-        add_news(team_2, the_car_index, car_4);
+        first = *message_words;
+        message_words++;
+        second_word = *message_words;
+        message_words++;
+        index = *message_words;
+        message_words++;
+        add_news(first, second_word, index);
         if (ui_mode == 0xb && page_draw == (int)draw_news_page) {
             page_context = 0;
             show_all_news(page_choice_1);
         }
         return;
     case 0x52:
-        for (team_2 = 0; team_2 < 7; team_2++) {
-            *(int *)((char *)&kind_8 + team_2 * 4) = *(int *)(buffer);
-            buffer += 4;
+        for (first = 0; first < 7; first++) {
+            commentary[first] = *message_words;
+            message_words++;
         }
-        play_commentary(kind_8, speech_flags_2 | 6, phrase_6, value_n, value_m, this_value, value);
+        play_commentary(commentary[0], commentary[1] | 6, commentary[2], commentary[3], commentary[4], commentary[5], commentary[6]);
         return;
     case 0x53:
-        receive_event(buffer);
+        receive_event(message_words);
         return;
     case 0x54:
-        keep_ended_contracts(buffer, the_size);
+        keep_ended_contracts(message_words, bytes_sent);
         return;
     case 0x55:
-        keep_stand_in_drivers(buffer, the_size);
+        keep_stand_in_drivers(message_words, bytes_sent);
         show_contract_changes();
         return;
     case 0x56:
-        team_2 = *(int *)(buffer);
-        buffer += 4;
-        current_year = *(int *)(buffer);
-        buffer += 4;
-        season_number = *(char *)(buffer);
-        buffer += 4;
-        teams[team_2].engine = *(char *)(buffer);
-        buffer += 4;
-        teams[team_2].cash = *(int *)(buffer);
-        buffer += 4;
-        teams[team_2].chassis_percent = *(char *)(buffer);
-        buffer += 4;
-        teams[team_2].chassis_work_needed = *(int *)(buffer);
-        buffer += 4;
-        teams[team_2].chassis_work = *(int *)(buffer);
-        buffer += 4;
-        teams[team_2].chassis_year = *(int *)(buffer);
-        buffer += 4;
-        for (car_4 = 0; car_4 < 3; car_4++) {
-            chassis[team_2][car_4].engine_fitted = *(char *)(buffer);
-            buffer += 4;
-            chassis[team_2][car_4].season_built = *(int *)(buffer);
-            buffer += 4;
+        first = *message_words;
+        message_words++;
+        current_year = *message_words;
+        message_words++;
+        season_number = *message_words;
+        message_words++;
+        teams[first].engine = *message_words;
+        message_words++;
+        teams[first].cash = *message_words;
+        message_words++;
+        teams[first].chassis_percent = *message_words;
+        message_words++;
+        teams[first].chassis_work_needed = *message_words;
+        message_words++;
+        teams[first].chassis_work = *message_words;
+        message_words++;
+        teams[first].chassis_year = *message_words;
+        message_words++;
+        for (index = 0; index < 3; index++) {
+            chassis[first][index].engine_fitted = *message_words;
+            message_words++;
+            chassis[first][index].season_built = *message_words;
+            message_words++;
         }
         return;
     case 0x57:
         players_before_race++;
         if (network.players == players_before_race) {
             close_notice();
-            sprintf((int)other_name, "%s\\SaveGame.GPS", (int)game_folder);
-            save_or_load(1, (int)other_name);
-            send_file(0xfb, (int)other_name, 0x58);
+            sprintf((int)full_path, "%s\\SaveGame.GPS", (int)game_folder);
+            save_or_load(1, (int)full_path);
+            send_file(0xfb, (int)full_path, 0x58);
         }
         return;
     case 0x5a:
         players_after_race++;
         if (network.players == players_after_race) {
             close_notice();
-            sprintf((int)other_name, "%s\\SaveGame.GPS", (int)game_folder);
-            save_or_load(1, (int)other_name);
-            send_file(0xfb, (int)other_name, 0x59);
+            sprintf((int)full_path, "%s\\SaveGame.GPS", (int)game_folder);
+            save_or_load(1, (int)full_path);
+            send_file(0xfb, (int)full_path, 0x59);
         }
         return;
     case 0x71:
         players_after_race++;
         if (network.players == players_after_race) {
             close_notice();
-            sprintf((int)other_name, "%s\\SaveGame.GPS", (int)game_folder);
-            save_or_load(1, (int)other_name);
-            send_file(0xfb, (int)other_name, 0x70);
+            sprintf((int)full_path, "%s\\SaveGame.GPS", (int)game_folder);
+            save_or_load(1, (int)full_path);
+            send_file(0xfb, (int)full_path, 0x70);
         }
         return;
     case 0x68:
-        team_2 = *(unsigned char *)(data_2);
-        data_2++;
-        the_car_index = *(unsigned char *)(data_2);
-        data_2++;
-        for (car_4 = 0; car_4 < 0x13; car_4++) {
-            fitted_part(team_2, the_car_index, car_4, *(unsigned char *)(data_2++), 1);
-            chassis[team_2][the_car_index].condition[car_4] = *(unsigned char *)(data_2);
-            data_2++;
+        first = *message_bytes;
+        message_bytes++;
+        second_word = *message_bytes;
+        message_bytes++;
+        for (index = 0; index < 0x13; index++) {
+            fitted_part(first, second_word, index, *(unsigned char *)(message_bytes++), 1);
+            chassis[first][second_word].condition[index] = *message_bytes;
+            message_bytes++;
         }
-        teams[team_2].cash = *(int *)(data_2);
-        if (page_choice_1 == team_2 && page_choice_2 == the_car_index) {
+        teams[first].cash = *(int *)message_bytes;
+        if (page_choice_1 == first && page_choice_2 == second_word) {
             if (page_draw == (int)draw_internals_page) {
                 load_internal_part_pictures();
             }
@@ -1714,80 +1696,80 @@ void receive_game_packet(struct packet_header *packet, int name)
         return;
     case 0x69:
         load_high_scores();
-        insert_high_score(data_2);
+        insert_high_score(message_bytes);
         if (page_draw == (int)draw_high_scores_page) {
             show_page(0);
         }
         return;
     case 0x6a:
-        team_2 = *(unsigned char *)(data_2);
-        data_2++;
-        the_car_index = *(unsigned char *)(data_2);
-        data_2++;
-        chassis[team_2][the_car_index].front_wing = *(unsigned char *)(data_2);
-        data_2++;
-        chassis[team_2][the_car_index].rear_wing = *(unsigned char *)(data_2);
-        data_2++;
-        if (ui_mode == 0xb && page_draw == (int)draw_car_setup_page && page_choice_1 == team_2 && page_choice_2 == the_car_index) {
+        first = *message_bytes;
+        message_bytes++;
+        second_word = *message_bytes;
+        message_bytes++;
+        chassis[first][second_word].front_wing = *message_bytes;
+        message_bytes++;
+        chassis[first][second_word].rear_wing = *message_bytes;
+        message_bytes++;
+        if (ui_mode == 0xb && page_draw == (int)draw_car_setup_page && page_choice_1 == first && page_choice_2 == second_word) {
             fill_setup_fields();
             show_page(0);
         }
         return;
     case 0x6b:
-        team_2 = *(unsigned char *)(data_2);
-        data_2++;
-        the_car_index = *(unsigned char *)(data_2);
-        data_2++;
-        cars[team_2].state = the_car_index;
+        first = *message_bytes;
+        message_bytes++;
+        second_word = *message_bytes;
+        message_bytes++;
+        cars[first].state = second_word;
         return;
     case 0x6c:
-        team_2 = *(int *)(buffer);
-        buffer += 4;
-        the_car_index = *(int *)(buffer);
-        buffer += 4;
-        chassis[team_2][the_car_index].tyre_pressure = *(int *)(buffer);
-        buffer += 4;
-        if (ui_mode == 0xb && page_draw == (int)draw_car_setup_page && page_choice_1 == team_2 && page_choice_2 == the_car_index) {
+        first = *message_words;
+        message_words++;
+        second_word = *message_words;
+        message_words++;
+        chassis[first][second_word].tyre_pressure = *message_words;
+        message_words++;
+        if (ui_mode == 0xb && page_draw == (int)draw_car_setup_page && page_choice_1 == first && page_choice_2 == second_word) {
             fill_setup_fields();
             show_page(0);
         }
         return;
     case 0x6d:
-        team_2 = *(unsigned char *)(data_2);
-        data_2++;
-        the_car_index = *(unsigned char *)(data_2);
-        data_2++;
-        chassis[team_2][the_car_index].gears = *(unsigned char *)(data_2);
-        data_2++;
-        for (car_4 = 0; car_4 < 7; car_4++) {
-            chassis[team_2][the_car_index].gear_ratio[car_4] = *(unsigned char *)(data_2);
-            data_2++;
+        first = *message_bytes;
+        message_bytes++;
+        second_word = *message_bytes;
+        message_bytes++;
+        chassis[first][second_word].gears = *message_bytes;
+        message_bytes++;
+        for (index = 0; index < 7; index++) {
+            chassis[first][second_word].gear_ratio[index] = *message_bytes;
+            message_bytes++;
         }
-        if (ui_mode == 0xb && page_draw == (int)draw_car_setup_page && page_choice_1 == team_2 && page_choice_2 == the_car_index) {
+        if (ui_mode == 0xb && page_draw == (int)draw_car_setup_page && page_choice_1 == first && page_choice_2 == second_word) {
             fill_setup_fields();
             show_page(0);
         }
         return;
     case 0x6e:
-        show_own_career_end(buffer);
+        show_own_career_end(message_words);
         return;
     case 0x72:
-        team_2 = *(unsigned char *)(data_2);
-        data_2++;
-        teams[team_2].difficulty = *(char *)(data_2);
-        data_2++;
+        first = *message_bytes;
+        message_bytes++;
+        teams[first].difficulty = *message_bytes;
+        message_bytes++;
         return;
     case 0x76:
         network_load_is_expected = 1;
         return;
     case 0x77:
-        team_2 = *(unsigned char *)(data_2);
-        data_2++;
-        the_car_index = *(unsigned char *)(data_2);
-        data_2++;
-        for (car_4 = 0; car_4 < 6; car_4++) {
-            teams[team_2].setup_is_known[car_4][the_car_index] = *(char *)(data_2);
-            data_2++;
+        first = *message_bytes;
+        message_bytes++;
+        second_word = *message_bytes;
+        message_bytes++;
+        for (index = 0; index < 6; index++) {
+            teams[first].setup_is_known[index][second_word] = *message_bytes;
+            message_bytes++;
         }
         return;
     case 0x78:
@@ -1815,26 +1797,26 @@ void receive_game_packet(struct packet_header *packet, int name)
         show_career_end_page();
         return;
     case 0x88:
-        session_started = *(char *)(buffer);
+        session_started = *message_words;
         if (session_started != 0 && page_draw == (int)draw_start_lights_page) {
             open_race_page();
         }
         return;
     case 0x8b:
-        team_2 = *(short *)(buffer_3);
-        buffer_3 += 2;
-        memcpy((int)(transport_plans[team_2].wanted), buffer_3, 0xe);
+        first = *unread_numbers;
+        unread_numbers++;
+        memcpy((int)(transport_plans[first].wanted), unread_numbers, 0xe);
         return;
     case 0xfc:
     case 0xfe:
-        receive_tag_packet(buffer);
+        receive_tag_packet(message_words);
         return;
     case 0xfd:
         if (network.mode == 0x63 || network.mode == 1) {
-            load_backdrop((int)this_name, 0);
+            load_backdrop((int)arrived_file, 0);
         }
         else {
-            load_backdrop(data_2, 0);
+            load_backdrop(message_bytes, 0);
         }
         save_screen();
         show_page(0);

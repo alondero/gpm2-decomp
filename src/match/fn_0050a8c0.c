@@ -8,21 +8,21 @@ extern int notice_stack_count;
 
 void mark_notice_answered(int answer, int player)
 {
-    int notice;
+    int *notice;
 
     if (0) {
         if (notice_stack_count != 0) {
             if (notice_stack_count >= 0x32) {
                 notice_stack_count = 0;
             }
-            notice = (int)&notice_stack[(notice_stack_count - 1) * 7];
-            *(int *)notice = answer;
-            *(int *)(notice + 4) = *(int *)(notice + 4) + 1;
-            *(int *)(notice + 8) = *(int *)(notice + 8) + 1;
+            notice = (int *)&notice_stack[(notice_stack_count - 1) * 7];
+            *notice = (int *)answer;
+            notice[1] = notice[1] + 1;
+            notice[2] = notice[2] + 1;
             if (network.player == player) {
-                *(int *)(notice + player * 4 + 0xc) = 2;
+                notice[player + 3] = 2;
             } else {
-                *(int *)(notice + player * 4 + 0xc) = 1;
+                notice[player + 3] = 1;
             }
         }
     }

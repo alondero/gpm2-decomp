@@ -40,7 +40,7 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
     int text_size_9;
     int dialog_handler;
     char rect_2[16];
-    int lparam_l;
+    int *lparam_l;
     int dc_2;
     char unread_2;
     char the_paint[64];
@@ -100,9 +100,9 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
         }
         break;
     case 0x24:
-        lparam_l = lparam;
-        *(int *)(lparam_l + 0x18) = 0xaa;
-        *(int *)(lparam_l + 0x1c) = 0xc8;
+        lparam_l = (int *)lparam;
+        lparam_l[6] = 0xaa;
+        lparam_l[7] = 0xc8;
         break;
     case 6:
         break;

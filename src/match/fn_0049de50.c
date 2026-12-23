@@ -79,7 +79,7 @@ void update_positions(void)
     int j;
     int distances_5[39];
     int car_index;
-    int packet_end_2;
+    char *packet_end_2;
     char unread_text_m[156];
     char cars_behind[40];
     int swap;
@@ -176,13 +176,13 @@ void update_positions(void)
             *(int *)((char *)car_2 + this_other_car * 4) = sorted_cars_n[this_other_car];
         }
         if (network.mode != 0 && network.player == 0 && race_view_on != 0) {
-            packet_end_2 = (int)this_packet.places;
+            packet_end_2 = (char *)this_packet.places;
             this_packet.count = 0;
             for (this_other_car = 3; this_other_car < 0x1a; this_other_car++) {
                 if (teams[cars[this_other_car].team].control == 1 && cars[this_other_car].previous_position != cars[this_other_car].position) {
-                    *(char *)(packet_end_2) = (char)this_other_car;
+                    *packet_end_2 = (char)this_other_car;
                     packet_end_2++;
-                    *(char *)(packet_end_2) = cars[this_other_car].position;
+                    *packet_end_2 = cars[this_other_car].position;
                     packet_end_2++;
                     this_packet.count++;
                 }

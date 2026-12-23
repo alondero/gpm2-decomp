@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x0050a690.
 
 #include "network_state.h"
+#include "question.h"
 
 extern unsigned char session_type;
 int answer_arrived_packets();
@@ -11,12 +12,12 @@ int close_notice();
 
 void __stdcall notice_timer(int window, int message, int timer, int time)
 {
-    int header[6];
+    struct network_question header;
 
     if (network.mode != 0) {
         if (session_type != 0) {
-            header[4] = 0x75;
-            start_network_transfer(0xfe, 0, header, finish_network_transfer);
+            header.kind = 0x75;
+            start_network_transfer(0xfe, 0, &header, finish_network_transfer);
         } else {
             close_notice();
             answer_arrived_packets();

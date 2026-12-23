@@ -3,7 +3,7 @@
 
 int letter_width(unsigned char letter, int font);
 
-int text_width(int text, unsigned int font)
+int text_width(char *text, unsigned int font)
 {
     int index_3;
     char ch_2;
@@ -11,7 +11,7 @@ int text_width(int text, unsigned int font)
 
     acc_2 = 0;
     index_3 = 0;
-    while ((ch_2 = *(char *)(index_3++ + text)) != 0) {
+    while ((ch_2 = text[index_3++]) != 0) {
         acc_2 += letter_width(ch_2, font);
     }
     return acc_2;

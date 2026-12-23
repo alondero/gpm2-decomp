@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "network.h"
+#include "direct_play.h"
 
 extern int direct_play_host_left;
 extern unsigned char enough_players;
@@ -21,33 +22,33 @@ __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall PostMessageA(int, int, int, int);
 extern int memcpy();
 
-void direct_play_system_message(int other_message)
+void direct_play_system_message(struct direct_play_message *message)
 {
-    char unused_1[4];
-    int the_message;
+    char unused[4];
+    struct direct_play_message *joined;
     struct {
         char kind;
         char player;
         char teams[14];
     } this_packet;
-    int other_message_4;
-    char data[204];
+    struct direct_play_message *left;
+    char refusal[204];
     int n;
 
-    switch ((unsigned int)*(int *)(other_message)) {
+    switch ((unsigned int)message->type) {
     case 0x103:
         break;
     case 3:
-        the_message = other_message;
+        joined = message;
         if (network.player == 0) {
             if (network.players < 4 && enough_players == 0) {
                 direct_play_host_left = 0;
-                add_link_player(the_message);
+                add_link_player(joined);
             }
             else {
-                data[0] = 9;
+                refusal[0] = 9;
                 direct_play_host_left = 1;
-                send_direct_play(own_direct_play_player, *(int *)(the_message + 8), 1, (int)data, 3);
+                send_direct_play(own_direct_play_player, joined->player, 1, (int)refusal, 3);
             }
         }
         return;
@@ -58,8 +59,8 @@ void direct_play_system_message(int other_message)
             direct_play_host_left = 0;
         }
         else {
-            if (enough_players != 0 || *(int *)(other_message) != 5) {
-                if (network.player != 0 && *(int *)(other_message) == 5) {
+            if (enough_players != 0 || message->type != 5) {
+                if (network.player != 0 && message->type == 5) {
                 }
                 else {
                     stop_link_play();
@@ -68,9 +69,9 @@ void direct_play_system_message(int other_message)
             }
             else {
                 if (network.player == 0) {
-                    other_message_4 = other_message;
+                    left = message;
                     for (n = 0; network.players > n; n++) {
-                        if (link_players[n].connection == *(int *)(other_message_4 + 8)) {
+                        if (link_players[n].connection == left->player) {
                             *(char *)(link_team_player + link_players[n].team) = 0x64;
                             this_packet.kind = 7;
                             this_packet.player = (char)n;

@@ -7,14 +7,14 @@ extern int glyph_index;
 extern int glyph_x;
 extern int glyph_y;
 
-void draw_small_tile(int pixels)
+void draw_small_tile(unsigned char *pixels)
 {
     int screen;
-    int this_screen;
+    char *this_screen;
     int i;
     int j;
 
-    this_screen = framebuffer;
+    this_screen = (char *)framebuffer;
     if (glyph_x < 0) {
     }
     else {
@@ -29,22 +29,22 @@ void draw_small_tile(int pixels)
                 else {
                     pixels += glyph_index << 6;
                     this_screen += glyph_y * 0x280 + glyph_x;
-                    screen = this_screen;
+                    screen = (int)this_screen;
                     for (j = 0; j < 8; j++) {
                         for (i = 0; i < 8; i++) {
-                            if (*(unsigned char *)(pixels) == 0xf) {
-                                *(char *)(this_screen) = text_colour;
+                            if (*pixels == 0xf) {
+                                *this_screen = text_colour;
                             }
                             else {
-                                if (*(unsigned char *)(pixels) != 0) {
-                                    *(char *)(this_screen) = *(char *)(pixels);
+                                if (*pixels != 0) {
+                                    *this_screen = *pixels;
                                 }
                             }
                             pixels++;
                             this_screen++;
                         }
                         this_screen -= 8;
-                        this_screen += 0x280;
+                        this_screen += 640;
                     }
                 }
             }

@@ -7,21 +7,21 @@ void fill_bitmap_row();
 
 void draw_test_pattern(void)
 {
-    int screen;
+    char *screen;
     int i;
     int j;
 
-    screen = framebuffer;
+    screen = (char *)framebuffer;
     for (j = 0xa; j < 0xf6; j++) {
         for (i = 0; i < 0x27e; i++) {
-            *(char *)screen = (char)j;
+            *screen = (char *)(char)j;
             screen++;
         }
         screen += 2;
     }
     for (j = 0xa; j < 0xe8; j++) {
         for (i = 0; i < 0x27e; i++) {
-            *(char *)screen = (char)j;
+            *screen = (char *)(char)j;
             screen++;
         }
         screen += 2;

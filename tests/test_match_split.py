@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-from tools import match, match_split
+from tools import match, match_split, match_variables
 from tools.match_decomp import bucket
 
 FRAME = """void f(int team)
@@ -212,6 +212,24 @@ def test_a_file_read_past_the_end_of_an_array_overruns_it():
     text = "void f(int name)\n{\n    char text[20];\n    char spare[32];\n\n    load_file(name, (int)text, %s);\n}\n"
     assert match_split.overruns(text % "0x18") == {"text": 24}
     assert match_split.overruns(text % "20") == {}
+
+
+def test_a_question_to_the_other_players_is_six_words():
+    """Six functions kept its kind in a local of its own, where it looked like a value that nothing reads."""
+    text = "void f()\n{\n    int kind;\n    char header[16];\n\n    kind = 0x4d;\n    start_network_transfer(0xfe, 0, (int)header, answered);\n}\n"
+    assert match_split.overruns(text) == {"header": 24}
+    assert match_split.overruns(text.replace("header[16]", "header[24]")) == {}
+
+
+def test_no_function_indexes_past_a_local_that_is_no_array():
+    """play_commentary took seven numbers from locals that a loop filled through the address of the first."""
+    past = re.compile(r"\(\((?:unsigned )?(?:char|short|int) \*\)&(\w+) \+ [a-z]|\(&(\w+)\)\[[a-z]")
+    found = []
+    for path in match.source_files():
+        function = match_variables.Function(path.read_text(encoding="utf-8"))
+        plain = {name for name, declaration in function.locals if "[" not in declaration and "struct" not in declaration}
+        found += [(path.name, name[1] or name[2]) for name in past.finditer(function.body) if (name[1] or name[2]) in plain]
+    assert found == []
 
 
 def test_no_function_sends_more_than_the_local_it_names():

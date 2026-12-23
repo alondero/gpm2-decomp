@@ -6,6 +6,7 @@
 #include "network.h"
 #include "window.h"
 #include "team.h"
+#include "question.h"
 
 extern char app_title[];
 extern char draw_driver_offer_page[];
@@ -44,21 +45,19 @@ extern int close_timed_notice();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void answer_player_question(int question, int answer)
+void answer_player_question(struct network_question *question, struct network_answer *answer)
 {
-    int unread_o;
     struct {
         int player;
         int team;
     } packet;
-    char unused_1[4];
-    char this_name[200];
+    char the_file_name[200];
     int i;
-    char the_header[16];
+    struct network_question next_question;
 
-    switch (*(int *)(question + 0x10)) {
+    switch (question->kind) {
     case 0:
-        *(int *)(answer) = 1;
+        answer->value = 1;
         return;
     case 0x1f:
         wait_for_network(0x3e8);
@@ -70,38 +69,38 @@ void answer_player_question(int question, int answer)
         wait_for_network(0x3e8);
         return;
     case 2:
-        if (teams[*(int *)(question)].control == 1) {
-            *(int *)(answer) = 1;
+        if (teams[question->value].control == 1) {
+            answer->value = 1;
         }
         else {
-            *(int *)(answer) = 0;
+            answer->value = 0;
         }
-        teams[*(int *)(question)].control = 1;
+        teams[question->value].control = 1;
         return;
     case 0x75:
         if (session_type == 0) {
-            *(int *)(answer) = 0;
+            answer->value = 0;
         }
         else {
             if (notice_is_open() != 0 || control_is_disabled(1) != 0 || control_is_dimmed(1) != 0) {
                 if (windows[0].page_draw == (int)draw_race_page && control_is_disabled(1) != 0) {
-                    *(int *)(answer) = 0;
+                    answer->value = 0;
                 }
                 else {
-                    *(int *)(answer) = 1;
+                    answer->value = 1;
                 }
             }
             else {
-                *(int *)(answer) = 0;
+                answer->value = 0;
             }
         }
         return;
     case 3:
         if (link_players[network.player].is_host == 1) {
-            teams[*(int *)(question)].control = 1;
-            *(int *)(player_random_seeds + *(int *)(question + 4) * 4) = *(int *)(question);
-            packet.team = *(int *)(question);
-            packet.player = *(int *)(question + 4);
+            teams[question->value].control = 1;
+            *(int *)(player_random_seeds + question->player * 4) = question->value;
+            packet.team = question->value;
+            packet.player = question->player;
             send_packet(0x5e, 0, 0xfb, 0, (int)&packet.player, 8);
             players_connected++;
             if (network.players == players_connected) {
@@ -113,10 +112,10 @@ void answer_player_question(int question, int answer)
                     }
                 }
                 set_up_new_game();
-                unread_o = 4;
-                start_network_transfer(0xfe, 0, (int)the_header, 0);
-                sprintf((int)this_name, "%s\\%s", (int)game_folder, "GpGame.mod");
-                save_or_load(1, (int)this_name);
+                next_question.kind = 4;
+                start_network_transfer(0xfe, 0, (int)&next_question, 0);
+                sprintf((int)the_file_name, "%s\\%s", (int)game_folder, "GpGame.mod");
+                save_or_load(1, (int)the_file_name);
                 send_file(0xfb, "GpGame.mod", 0x46);
             }
         }
@@ -125,39 +124,39 @@ void answer_player_question(int question, int answer)
         close_notice();
         return;
     case 1:
-        *(int *)(answer) = 1;
-        *(int *)(answer + 0xc) = (int)question_data;
+        answer->value = 1;
+        answer->data = (int)question_data;
         close_timed_notice();
         return;
     case 0x47:
-        *(int *)(answer) = 0;
-        *(int *)(answer + 8) = player_team;
-        if (*(int *)(question) == 8) {
-            if (page_draw == (int)draw_driver_offer_page && *(int *)(question + 8) == page_choice_1) {
-                *(int *)(answer) = 1;
+        answer->value = 0;
+        answer->detail = player_team;
+        if (question->value == 8) {
+            if (page_draw == (int)draw_driver_offer_page && question->person == page_choice_1) {
+                answer->value = 1;
             }
         }
         else {
-            if (page_draw == (int)draw_staff_offer_page && *(int *)(question + 8) == page_choice_1) {
-                *(int *)(answer) = 1;
+            if (page_draw == (int)draw_staff_offer_page && question->person == page_choice_1) {
+                answer->value = 1;
             }
         }
         return;
     case 0x4d:
         if (page_draw == (int)draw_sponsor_zones_page) {
-            *(int *)(answer) = 1;
+            answer->value = 1;
         }
         else {
-            *(int *)(answer) = 0;
+            answer->value = 0;
         }
         return;
     case 0x32:
         if ((page_draw == (int)draw_race_announcement_page && page_choice_1 == 0) || page_draw == (int)draw_transport_page) {
-            *(int *)(answer) = 1;
-            *(int *)(answer + 8) = stages_to_play;
+            answer->value = 1;
+            answer->detail = stages_to_play;
         }
         else {
-            *(int *)(answer) = 0;
+            answer->value = 0;
             show_message(main_window, load_text(0x3b27), app_title, 0);
         }
         return;

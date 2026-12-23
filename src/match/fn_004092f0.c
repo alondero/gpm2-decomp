@@ -10,7 +10,7 @@ extern int picture_target;
 extern int picture_target_start;
 extern int framebuffer;
 
-void draw_see_through_picture_checked(int picture, int x, int y, int width, int height, int pictures)
+void draw_see_through_picture_checked(int picture, int x, int y, int width, int height, unsigned char *pictures)
 {
     char unread_8;
     int k;
@@ -18,7 +18,7 @@ void draw_see_through_picture_checked(int picture, int x, int y, int width, int 
     int the_unread;
     int n;
 
-    the_unread = pictures;
+    the_unread = (int)pictures;
     if (picture < 0) {
     }
     else {
@@ -42,8 +42,8 @@ void draw_see_through_picture_checked(int picture, int x, int y, int width, int 
                         unread_2 = picture_target;
                         for (n = 0; n < height; n++) {
                             for (k = 0; width > k; k++) {
-                                if (*(unsigned char *)(pictures) != 0) {
-                                    *(char *)(picture_target) = *(char *)(pictures);
+                                if (*pictures != 0) {
+                                    *(char *)(picture_target) = *pictures;
                                 }
                                 pictures++;
                                 picture_target++;

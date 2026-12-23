@@ -3,11 +3,10 @@
 
 #include "network_state.h"
 #include "text.h"
+#include "question.h"
 
 extern char app_title[];
 extern char draw_illegal_car_letter_page[];
-extern int arriving_sent;
-extern int arriving_done;
 extern int packet_count;
 extern int page_draw;
 extern char stages_to_play;
@@ -28,52 +27,52 @@ extern int stop_notice_timer();
 extern int send_link_lobby_packet();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void finish_network_transfer(int transfer)
+void finish_network_transfer(struct network_transfer *transfer)
 {
     int file_kind;
     int k;
     int transfer_came;
-    int the_file_header;
+    struct network_answer *answer;
 
     k = 0;
     transfer_came = 1;
-    file_kind = *(int *)(transfer + 0x10);
-    the_file_header = transfer + 0x20;
+    file_kind = transfer->question.kind;
+    answer = transfer->answers;
     for (; k < 4; k++) {
-        if (*(int *)(the_file_header + 0x14) != 0) {
+        if (answer->came != 0) {
             switch (file_kind) {
             case 0:
                 break;
             case 0x47:
-                if (*(int *)(the_file_header) == 1) {
+                if (answer->value == 1) {
                     transfer_came = 0;
                 }
                 break;
             case 0x4d:
-                if (*(int *)(the_file_header) == 1) {
+                if (answer->value == 1) {
                     transfer_came = 0;
                 }
                 break;
             case 0x32:
-                if (*(int *)(the_file_header) == 1) {
+                if (answer->value == 1) {
                     transfer_came = 0;
                 }
                 break;
             case 0x75:
-                if (*(int *)(the_file_header) == 0) {
+                if (answer->value == 0) {
                     transfer_came = 0;
                 }
                 break;
             }
         }
-        the_file_header += 0x18;
+        answer++;
     }
-    if (*(int *)(transfer + 0x18) < *(int *)(transfer + 0x1c)) {
+    if (transfer->sent < transfer->done) {
         packet_count = 0;
     }
-    if (*(int *)(transfer + 0x18) == *(int *)(transfer + 0x1c)) {
-        arriving_sent = 0;
-        arriving_done = 0;
+    if (transfer->sent == transfer->done) {
+        arriving_transfer.sent = 0;
+        arriving_transfer.done = 0;
         switch (file_kind) {
         case 0:
             switch (transfer_came) {
@@ -99,7 +98,7 @@ void finish_network_transfer(int transfer)
                 }
             }
             else {
-                stages_to_play = *(char *)(transfer + 0x28);
+                stages_to_play = transfer->answers[0].detail;
                 show_race_announcement_page();
             }
             return;

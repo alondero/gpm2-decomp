@@ -335,7 +335,7 @@ next_human_team	team	team	teams[].control
 draw_split	-	x width	shade_area
 draw_cash	-	team	teams[team].cash
 draw_title_text	-	text	draw_centred_text
-start_network_transfer	-	target flags header mode	send_packet
+start_network_transfer	-	target flags question mode	send_packet
 send_staff_change	-	team department value_1 value_2	first byte of the packet
 raised_price	price	price percent step	like discounted_price
 cost_of_transport	cost	team	team_transport[team]
@@ -442,7 +442,7 @@ time_is_longer	-	hours minutes seconds fraction other_hours other_minutes other_
 team_has_test_car	-	team	seat 2 has a driver, a chassis of this season and an engine
 read_movie	-	buffer size	next bytes of the movie file
 change_price	-	price percent step	raised_price or discounted_price
-link_event	-	event lparam	shows and passes on what the link reports
+link_event	-	packet data	shows and passes on what the link reports
 draw_driver_comments	-	redraw	"Driver Comments:" on the pit stops page
 draw_tyre_sets	-	redraw	the eight sets of tyres on the pit stops page
 free_memory_dc	-	dc	puts old_bitmap back, then DeleteDC
@@ -739,7 +739,7 @@ appoint_assistant	-	team role person	how the function uses them
 track_developer_button	-	is_over	how the function uses them
 read_movie_palette	-	chunk	how the function uses them
 control_is_on	-	control kind	how the function uses them
-receive_game_packet	-	packet name	how the function uses them
+receive_game_packet	-	packet data	how the function uses them
 open_offer_after_transfer	-	worked	how the function uses them
 release_kept_packet	-	place	how the function uses them
 pit_tyres_chosen	-	line	how the function uses them

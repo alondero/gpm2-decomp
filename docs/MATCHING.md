@@ -187,6 +187,8 @@ python tools/match_order.py --why 0x4fceb0   # what the code asks of the declara
 python tools/match_excerpt.py --functions 0x51c460   # the same for files with a long search: only the statements that care
 python tools/match_rows.py               # a local with the address of a table row becomes a pointer to the structure
 python tools/match_rows.py 0x4c33b0 --as finisher=finisher other=finisher   # the same where a reader knows what a parameter or the result of a call points at
+python tools/match_pointers.py           # an int that holds an address becomes a pointer: *data instead of *(char *)(data)
+python tools/match_pointers.py --structures   # the ones whose reads lie at fixed distances; they need a structure
 python tools/match_read.py variables     # parameters and locals named after what they hold
 python tools/match_split.py              # frame structures become ordinary locals
 python tools/match_split.py --join       # one structure for locals that one call sends together
@@ -234,6 +236,12 @@ The byte check proves offsets inside a record, never the number of records. `tes
 **The sum of a race time is an array.** `hours * 360000 + minutes * 6000 + seconds * 100 + fraction / 100` needed marks in eight files. The written order of the terms changes nothing, and with four separate members the original load orders never appeared under any of 16 placings. With `short time[4]` in `struct race_result`, indexed by `HOURS`, `MINUTES`, `SECONDS` and `FRACTION`, one plain spelling gives every order the program uses; only the sum in `fn_0050ffe0.c` still has marks. So when a group of members needs marks in many files, test it as an array before testing more spellings. `struct finisher` holds the same four values, but its functions are exact both ways, so nothing proves an array there.
 
 **A pointer to a table row.** `row = (int)(chassis[team][seat].part)` followed by `*(short *)(row + 0x7c)` takes the same instructions as `row = &chassis[team][seat]` and `row->corner_penalty`. `tools/match_rows.py` rewrites a local when every value it takes is an address in a table and every read through it lands on a member. It leaves a local alone when code does other arithmetic on it. Name the pointer afterwards with `match_read.py rename`. The tool cannot know what a parameter or the result of a call points at. Tell it with `--as NAME=STRUCTURE`: every read through the name becomes a member, the file gets the header, and a distance that lands on no member is refused.
+
+**An address in an int.** `tools/match_pointers.py` declares such a local or parameter as a pointer to the type that most reads use, turns `buffer += 4` into `buffer++`, and keeps a cast only where the exact code needs it. Try `--as "data=unsigned char"` when a reader knows better. It leaves two kinds alone: an index that is added to a table (`*(char *)(pixel + framebuffer)`), and an address read at three or more fixed distances, which is a structure.
+
+**A record split into locals.** When a callee takes the address of a record, the caller must hold all of it in one local. `start_network_transfer` copies 24 bytes, yet five callers kept the kind of the question in a local of its own; `create_window` had a rectangle in four integers. The bytes agree, but the kind looks like a value that nothing reads. `SIZED` in `tools/match_split.py` lists what such functions take. **After giving a parameter a structure, add the function there** and run `tests/test_match_split.py`: it names every caller with a local that is too small.
+
+**Clean names in a crowded frame.** `rename` keeps the order of the declarations. In `receive_game_packet` (38 locals) that left names such as `data_a`. There all 240 orders tried were exact while `first`, `second_word` and `index` kept their places, so most declarations may move. Work out which names have the right `bucket` for a place, choose from those, and order the declarations inside each bucket to suit.
 
 **Separate variable or member?** Three signs in the exact code decide it, and each needs one look:
 

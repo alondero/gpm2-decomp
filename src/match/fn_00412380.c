@@ -3,7 +3,7 @@
 
 extern int picture_area[4];
 
-int unpack_pcx(int screen, int data, int screen_width, int width, int height, int flags)
+int unpack_pcx(char *screen, char *data, int screen_width, int width, int height, int flags)
 {
     int screen_width_2;
     int i;
@@ -25,16 +25,16 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
         for (i = 0; i < height; i++) {
             screen_width_2 = screen_width;
             while (screen_width_2 < width) {
-                pixel = *(char *)(data);
+                pixel = *data;
                 data++;
                 if ((unsigned char)(pixel & 0xc0) == 0xc0) {
                     run = pixel & 0x3f;
-                    pixel = *(char *)(data);
+                    pixel = *data;
                     data++;
                     if (pixel != 0) {
                         while (run-- != 0) {
                             if (screen_width_2 >= the_left && screen_width_2 <= right_edge && i >= first_row && i <= bottom) {
-                                *(char *)(screen) = (char)pixel;
+                                *screen = (char)pixel;
                                 screen++;
                             }
                             else {
@@ -50,7 +50,7 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
                 }
                 else {
                     if (screen_width_2 >= the_left && screen_width_2 <= right_edge && i >= first_row && i <= bottom && pixel != 0) {
-                        *(char *)(screen) = (char)pixel;
+                        *screen = (char)pixel;
                         screen++;
                     }
                     else {
@@ -60,7 +60,7 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
                 }
             }
             screen -= width - screen_width;
-            screen += 0x280;
+            screen += 640;
         }
     }
     else {
@@ -68,42 +68,42 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
             for (i = 0; i < height; i++) {
                 screen_width_2 = screen_width;
                 while (screen_width_2 < width) {
-                    pixel = *(char *)(data);
+                    pixel = *data;
                     data++;
                     if ((unsigned char)(pixel & 0xc0) == 0xc0) {
                         run = pixel & 0x3f;
-                        pixel = *(char *)(data);
+                        pixel = *data;
                         data++;
                         screen_width_2 += run;
                         while (run-- != 0) {
-                            *(char *)(screen) = (char)pixel;
+                            *screen = (char)pixel;
                             screen++;
                         }
                     }
                     else {
-                        *(char *)(screen) = (char)pixel;
+                        *screen = (char)pixel;
                         screen++;
                         screen_width_2++;
                     }
                 }
                 screen -= width - screen_width;
-                screen += 0x280;
+                screen += 640;
             }
         }
         else {
             for (i = 0; i < height; i++) {
                 screen_width_2 = screen_width;
                 while (screen_width_2 < width) {
-                    pixel = *(char *)(data);
+                    pixel = *data;
                     data++;
                     if ((unsigned char)(pixel & 0xc0) == 0xc0) {
                         run = pixel & 0x3f;
-                        pixel = *(char *)(data);
+                        pixel = *data;
                         data++;
                         screen_width_2 += run;
                         if (pixel != 0) {
                             while (run-- != 0) {
-                                *(char *)(screen) = (char)pixel;
+                                *screen = (char)pixel;
                                 screen++;
                             }
                         }
@@ -113,7 +113,7 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
                     }
                     else {
                         if (pixel != 0) {
-                            *(char *)(screen) = (char)pixel;
+                            *screen = (char)pixel;
                             screen++;
                         }
                         else {
@@ -123,7 +123,7 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
                     }
                 }
                 screen -= width - screen_width;
-                screen += 0x280;
+                screen += 640;
             }
         }
     }

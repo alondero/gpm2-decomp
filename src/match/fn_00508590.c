@@ -20,28 +20,28 @@ extern int __fastcall read_serial_buffer(int, int, int, int);
 char send_serial_packet(char kind)
 {
     unsigned char start_mark;
-    int question;
+    int *question;
     struct packet_header report;
-    int this_port;
+    int *this_port;
     int the_count;
 
-    this_port = *(int *)(network.app + 0x866);
+    this_port = (int *)*(int *)(network.app + 0x866);
     the_count = 0;
     if (serial_send_is_running != 0) {
         return 0;
     }
-    question = (int)(outgoing_packet + 0x17);
-    if (outgoing_packet_kind == 2 && (&outgoing_packet_kind)[3] == 3 && notice_is_open() == 0 && *(int *)(question + 0x10) == 0x75) {
+    question = (int *)(outgoing_packet + 0x17);
+    if (outgoing_packet_kind == 2 && (&outgoing_packet_kind)[3] == 3 && notice_is_open() == 0 && question[4] == 0x75) {
         return 1;
     }
     serial_send_is_running = 1;
 LAB_00508617:
     ;
     start_mark = 0xab;
-    (*(int (__fastcall *)(int, int))*(int *)(this_port + 0x24))(this_port, start_mark);
+    (*(int (__fastcall *)(int, int))*(int *)((int)this_port + 0x24))(this_port, start_mark);
     read_serial_buffer(this_port, (int)packet_buffer, 1, 0xc8);
-    if ((unsigned int)*(int *)(this_port + 0x18) > 0) {
-        *(char *)(packet_buffer + *(int *)(this_port + 0x18)) = 0;
+    if ((unsigned int)this_port[6] > 0) {
+        *(char *)(packet_buffer + this_port[6]) = 0;
     }
     if (*(unsigned char *)packet_buffer != 0x83) {
         if (*(unsigned char *)packet_buffer == 0xab) {
@@ -63,10 +63,10 @@ LAB_00508617:
             goto LAB_00508617;
         }
     }
-    (*(int (__fastcall *)(int, int, int))*(int *)(this_port + 0x58))(this_port, (int)outgoing_packet, network.packet_length);
+    (*(int (__fastcall *)(int, int, int))*(int *)((int)this_port + 0x58))(this_port, (int)outgoing_packet, network.packet_length);
     read_serial_buffer(this_port, (int)packet_buffer, 2, 0xc8);
-    if ((unsigned int)*(int *)(this_port + 0x18) > 0) {
-        *(char *)(packet_buffer + *(int *)(this_port + 0x18)) = 0;
+    if ((unsigned int)this_port[6] > 0) {
+        *(char *)(packet_buffer + this_port[6]) = 0;
     }
     if (*(unsigned char *)packet_buffer != 0x97) {
     LAB_0050873d:

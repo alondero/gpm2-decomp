@@ -3,14 +3,14 @@
 
 extern int framebuffer;
 
-void draw_half_size_picture(int logo, int x, int y, int width, int height, int pictures)
+void draw_half_size_picture(int logo, int x, int y, int width, int height, unsigned char *pictures)
 {
     int screen;
-    int this_screen;
+    char *this_screen;
     int i;
     int j;
 
-    this_screen = framebuffer;
+    this_screen = (char *)framebuffer;
     if (x < 0) {
     }
     else {
@@ -25,15 +25,15 @@ void draw_half_size_picture(int logo, int x, int y, int width, int height, int p
                 else {
                     pictures += height * width * logo;
                     this_screen += y * 0x280 + x;
-                    screen = this_screen;
+                    screen = (int)this_screen;
                     for (j = 0; height > j; j++) {
                         if ((j & 1) != 0) {
                             pictures += width;
                         }
                         else {
                             for (i = 0; width > i; i++) {
-                                if (*(unsigned char *)(pictures) != 0) {
-                                    *(char *)(this_screen) = *(char *)(pictures);
+                                if (*pictures != 0) {
+                                    *this_screen = *pictures;
                                 }
                                 pictures++;
                                 if ((i & 1) != 0) {
@@ -41,7 +41,7 @@ void draw_half_size_picture(int logo, int x, int y, int width, int height, int p
                                 }
                             }
                             this_screen -= width >> 1;
-                            this_screen += 0x280;
+                            this_screen += 640;
                         }
                     }
                 }

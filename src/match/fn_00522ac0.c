@@ -14,7 +14,7 @@ extern int sprintf();
 extern int strchr();
 extern int strcpy();
 
-int gap_text(int car, int other_car, int text, int flags)
+int gap_text(int car, int other_car, char *text, int flags)
 {
     int this_result;
     int lap_3;
@@ -43,7 +43,7 @@ int gap_text(int car, int other_car, int text, int flags)
             }
         }
         else {
-            *(char *)(text) = 0;
+            *text = 0;
         }
         sprintf(strchr(text, 0), "%.2d:%.2d.%.3d", lap_time_8.minutes, lap_time_8.seconds, lap_time_8.fraction);
         this_result = 1;

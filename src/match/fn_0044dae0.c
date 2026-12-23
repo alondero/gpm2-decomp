@@ -6,7 +6,7 @@
 
 #pragma intrinsic(memset)
 
-void set_system_colours(int colours, int count_2)
+void set_system_colours(unsigned char *colours, int count_2)
 {
     int this_half;
     unsigned char the_palette[1024];
@@ -24,9 +24,9 @@ void set_system_colours(int colours, int count_2)
     the_dc = GetDC((HWND)0);
     if (GetSystemPaletteUse(the_dc) == 2) {
         for (index_6 = 0; index_6 < count_2; index_6 = index_6 + 1) {
-            the_palette[index_6 * 4] = *(unsigned char *)(colours + 2 + index_6 * 4);
-            the_palette[index_6 * 4 + 1] = *(unsigned char *)(colours + 1 + index_6 * 4);
-            the_palette[index_6 * 4 + 2] = *(unsigned char *)(colours + index_6 * 4);
+            the_palette[index_6 * 4] = colours[index_6 * 4 + 2];
+            the_palette[index_6 * 4 + 1] = colours[index_6 * 4 + 1];
+            the_palette[index_6 * 4 + 2] = colours[index_6 * 4];
             the_palette[index_6 * 4 + 3] = 1;
         }
         for (; index_6 < 0x100; index_6 = index_6 + 1) {
@@ -54,9 +54,9 @@ void set_system_colours(int colours, int count_2)
         index_6 = index_6 + 1;
     copy2_test:
         if (index_6 < remaining_a) {
-            the_palette[index_6 * 4] = *(unsigned char *)(colours + 2 + index_6 * 4);
-            the_palette[index_6 * 4 + 1] = *(unsigned char *)(colours + 1 + index_6 * 4);
-            the_palette[index_6 * 4 + 2] = *(unsigned char *)(colours + index_6 * 4);
+            the_palette[index_6 * 4] = colours[index_6 * 4 + 2];
+            the_palette[index_6 * 4 + 1] = colours[index_6 * 4 + 1];
+            the_palette[index_6 * 4 + 2] = colours[index_6 * 4];
             the_palette[index_6 * 4 + 3] = 1;
             goto copy2_inc;
         }

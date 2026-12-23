@@ -14,11 +14,11 @@ void draw_movie_runs(int pixels)
     int x;
     int this_movie_height;
     int right_edge;
-    int pixels_2;
+    char *pixels_2;
     int y;
 
     this_movie_height = movie_height;
-    pixels_2 = pixels;
+    pixels_2 = (char *)pixels;
     y = movie_y;
     right_edge = movie_width + movie_x;
     while (--this_movie_height >= 0) {
@@ -26,7 +26,7 @@ void draw_movie_runs(int pixels)
         pixels_2++;
         the_count = 0;
         while (((x += the_count)) < right_edge) {
-            the_count = *(char *)(pixels_2);
+            the_count = *pixels_2;
             pixels_2++;
             if (the_count >= 0) {
                 repeat_movie_pixel(x, y, *(char *)(pixels_2++), the_count);

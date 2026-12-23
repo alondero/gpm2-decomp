@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "network.h"
+#include "direct_play.h"
 
 extern int link_dialog;
 extern char link_team_player[];
@@ -16,10 +17,10 @@ extern int memcpy();
 extern int sprintf();
 extern int strcpy();
 
-int add_link_player(int message)
+int add_link_player(struct direct_play_message *message)
 {
     char the_data[24];
-    int this_buffer;
+    char *this_buffer;
     char the_text[200];
     int i;
 
@@ -29,24 +30,24 @@ int add_link_player(int message)
             break;
         }
     }
-    this_buffer = (int)the_data;
-    *(char *)(this_buffer) = 3;
+    this_buffer = the_data;
+    *this_buffer = 3;
     this_buffer++;
-    *(char *)(this_buffer) = (char)i;
+    *this_buffer = (char)i;
     this_buffer++;
-    *(char *)(this_buffer) = (char)network.players;
+    *this_buffer = (char)network.players;
     this_buffer++;
     memcpy(this_buffer, (int)link_team_player, 0xe);
-    this_buffer += 0xe;
-    *(int *)(this_buffer) = link_players[network.player].connection;
+    this_buffer += 14;
+    *(int *)this_buffer = link_players[network.player].connection;
     this_buffer += 4;
     list_link_teams(GetDlgItem(link_dialog, 0x3f5));
     sprintf((int)the_text, "sending DP_MSG_INITIAL_TEAM to %d", network.players);
     no_action((int)the_text);
-    send_direct_play(link_players[network.player].connection, *(int *)(message + 8), 1, (int)the_data, 0x16);
+    send_direct_play(link_players[network.player].connection, message->player, 1, (int)the_data, 0x16);
     link_players[network.players].team = (char)i;
-    link_players[network.players].connection = *(int *)(message + 8);
-    strcpy((int)(link_players[network.players].name), *(int *)(message + 0x20));
+    link_players[network.players].connection = message->player;
+    strcpy((int)(link_players[network.players].name), message->long_name);
     network.players++;
     send_link_teams();
     list_link_players();

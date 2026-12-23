@@ -9,37 +9,37 @@ extern int draw_movie_word_changes();
 extern int clear_movie_picture();
 extern int copy_movie_picture();
 
-int draw_movie_frame(int buffer, int chunk)
+int draw_movie_frame(short *buffer, int chunk)
 {
     int i;
-    int the_chunk;
+    int *the_chunk;
 
-    for (i = 0; *(short *)(buffer + 6) > i; i++) {
-        the_chunk = chunk;
-        chunk += *(int *)(the_chunk);
-        switch (*(unsigned short *)(the_chunk + 4)) {
+    for (i = 0; buffer[3] > i; i++) {
+        the_chunk = (int *)chunk;
+        chunk += *the_chunk;
+        switch ((unsigned short)the_chunk[1]) {
         case 0xc:
-            draw_movie_line_changes(the_chunk + 6);
+            draw_movie_line_changes((int)the_chunk + 6);
             break;
         case 0xf:
-            draw_movie_runs(the_chunk + 6);
+            draw_movie_runs((int)the_chunk + 6);
             break;
         case 4:
             movie_palette_shift = 0;
-            read_movie_palette(the_chunk + 6);
+            read_movie_palette((int)the_chunk + 6);
             break;
         case 7:
-            draw_movie_word_changes(the_chunk + 6);
+            draw_movie_word_changes((int)the_chunk + 6);
             break;
         case 0xb:
             movie_palette_shift = 2;
-            read_movie_palette(the_chunk + 6);
+            read_movie_palette((int)the_chunk + 6);
             break;
         case 0xd:
-            clear_movie_picture(the_chunk + 6);
+            clear_movie_picture((int)the_chunk + 6);
             break;
         case 0x10:
-            copy_movie_picture(the_chunk + 6);
+            copy_movie_picture((int)the_chunk + 6);
             break;
         default:
             break;

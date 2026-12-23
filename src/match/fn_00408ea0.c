@@ -13,7 +13,7 @@ extern int unused_4;
 extern int unused_5;
 extern int unused_6;
 
-void draw_letter_pixels(int picture, char colour, int width, int height)
+void draw_letter_pixels(unsigned char *picture, char colour, int width, int height)
 {
     int screen;
     int j;
@@ -21,29 +21,29 @@ void draw_letter_pixels(int picture, char colour, int width, int height)
     int unread_a;
     int k;
     char colour_5;
-    int screen_2;
+    char *screen_2;
 
-    screen_2 = framebuffer;
+    screen_2 = (char *)framebuffer;
     unread_a = glyph_x;
     colour_5 = colour;
     picture += (int)((unsigned int)glyph_index * width) * height;
     screen_2 += glyph_y * 0x280 + glyph_x;
-    screen = screen_2;
+    screen = (int)screen_2;
     for (k = 0; k < height; k++) {
         glyph_x_p = glyph_x;
         for (j = 0; j < width && glyph_x_p < 0x280; j++) {
-            if (*(unsigned char *)(picture) == 0xf) {
-                *(char *)(screen_2) = colour_5;
+            if (*picture == 0xf) {
+                *screen_2 = colour_5;
             }
             else {
-                if (*(unsigned char *)(picture) != 0) {
-                    *(char *)(screen_2) = *(char *)(picture);
+                if (*picture != 0) {
+                    *screen_2 = *picture;
                 }
             }
             picture++;
             screen_2++;
         }
         screen_2 -= width;
-        screen_2 += 0x280;
+        screen_2 += 640;
     }
 }

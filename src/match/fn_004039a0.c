@@ -9,33 +9,33 @@ extern int letter_width(char, int);
 extern int draw_line();
 extern int draw_glyph(char, int);
 
-int draw_text(int text, int x, int y, int font)
+int draw_text(unsigned char *text, int x, int y, int font)
 {
     int this_flag;
     int the_left;
     int i;
 
     i = x;
-    while (*(unsigned char *)(text) != 0) {
+    while (*text != 0) {
         the_left = x;
         this_flag = 0;
-        if (*(unsigned char *)(text) == 0x7e) {
+        if (*text == 0x7e) {
             y += 0xf;
             text++;
             x = i;
-            if (*(unsigned char *)(text) == 0) {
+            if (*text == 0) {
                 break;
             }
         }
         else {
-            if (*(unsigned char *)(text) == 0x5c && *(unsigned char *)(text + 1) == 0x26) {
+            if (*text == 0x5c && text[1] == 0x26) {
                 this_flag = 1;
                 text += 2;
             }
         }
         glyph_x = x;
         glyph_y = y;
-        glyph_index = *(unsigned char *)(text) - 0x20;
+        glyph_index = *text - 0x20;
         switch (font) {
         case 9:
         case 0xa:
@@ -102,7 +102,7 @@ int draw_text(int text, int x, int y, int font)
             draw_glyph(text_colour, 0);
             break;
         }
-        x += letter_width(*(char *)(text), font);
+        x += letter_width(*text, font);
         if (this_flag != 0) {
             draw_line(the_left, y + 0xc, x, y + 0xc, text_colour);
         }

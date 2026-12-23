@@ -3,14 +3,14 @@
 
 extern int framebuffer;
 
-void draw_highlighted_picture(int picture, int x, int y, int width, int height, int pictures)
+void draw_highlighted_picture(int picture, int x, int y, int width, int height, unsigned char *pictures)
 {
     int screen;
-    int this_screen;
+    char *this_screen;
     int i;
     int j;
 
-    this_screen = framebuffer;
+    this_screen = (char *)framebuffer;
     if (x < 0) {
     }
     else {
@@ -25,22 +25,22 @@ void draw_highlighted_picture(int picture, int x, int y, int width, int height, 
                 else {
                     pictures += height * width * picture;
                     this_screen += y * 0x280 + x;
-                    screen = this_screen;
+                    screen = (int)this_screen;
                     for (j = 0; height > j; j++) {
                         for (i = 0; width > i; i++) {
-                            if (*(unsigned char *)(pictures) == 0xe) {
-                                *(char *)(this_screen) = 0xb;
+                            if (*pictures == 0xe) {
+                                *this_screen = 0xb;
                             }
                             else {
-                                if (*(unsigned char *)(pictures) != 0) {
-                                    *(char *)(this_screen) = *(char *)(pictures);
+                                if (*pictures != 0) {
+                                    *this_screen = *pictures;
                                 }
                             }
                             pictures++;
                             this_screen++;
                         }
                         this_screen -= width;
-                        this_screen += 0x280;
+                        this_screen += 640;
                     }
                 }
             }

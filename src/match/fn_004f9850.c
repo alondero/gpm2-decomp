@@ -16,21 +16,21 @@ extern int tolower();
 
 void write_debug_line(int kind, int file, int text, int line, int format, int first_value)
 {
-    int text_4;
+    char *text_4;
     char the_letter;
-    int copied_3;
+    char *copied_3;
     char copied_format_3[200];
-    int text_8;
-    int the_format_mark;
+    char *text_8;
+    char *the_format_mark;
     char the_lparam[200];
-    int found;
+    char *found;
     int the_wparam;
-    int next_argument_3;
+    int *next_argument_3;
 
-    text_4 = (int)copied_format_3;
-    text_8 = (int)the_lparam;
+    text_4 = copied_format_3;
+    text_8 = the_lparam;
     if ((kind & debug_kinds) != 0 && debug_window != 0) {
-        *(char *)(text_8) = 0;
+        *text_8 = 0;
         if ((debug_filter & 1) != 0) {
             strcat(text_8, debug_kind_name(kind));
         }
@@ -47,38 +47,38 @@ void write_debug_line(int kind, int file, int text, int line, int format, int fi
         if ((debug_filter & 0x10) != 0) {
             strncpy(text_4, (int)the_lparam, 0xc7);
             strncpy(text_4, format, 0xc7);
-            next_argument_3 = (int)&first_value;
-            while ((the_format_mark = strchr(text_4, 0x25)) != 0) {
-                *(char *)(the_format_mark) = 0;
+            next_argument_3 = (int *)&first_value;
+            while ((the_format_mark = (char *)strchr(text_4, 0x25)) != 0) {
+                *the_format_mark = 0;
                 strcat(text_8, text_4);
                 the_format_mark++;
                 text_4 = the_format_mark;
-                the_letter = tolower(*(char *)(text_4));
+                the_letter = tolower(*text_4);
                 text_4++;
                 if (the_letter == 0x63) {
-                    next_argument_3 += 4;
-                    sprintf(strchr(text_8, 0), "%c", *(char *)(next_argument_3 - 4));
+                    next_argument_3++;
+                    sprintf(strchr(text_8, 0), "%c", (char)next_argument_3[-1]);
                 }
                 else {
                     if (the_letter == 0x64) {
-                        next_argument_3 += 4;
-                        sprintf(strchr(text_8, 0), "%d", *(int *)(next_argument_3 - 4));
+                        next_argument_3++;
+                        sprintf(strchr(text_8, 0), "%d", next_argument_3[-1]);
                     }
                     else {
-                        if (the_letter == 0x6c && *(char *)(text_4) == 0x64) {
-                            next_argument_3 += 4;
-                            sprintf(strchr(text_8, 0), "%ld", *(int *)(next_argument_3 - 4));
+                        if (the_letter == 0x6c && *text_4 == 0x64) {
+                            next_argument_3++;
+                            sprintf(strchr(text_8, 0), "%ld", next_argument_3[-1]);
                             text_4++;
                         }
                         else {
                             if (the_letter == 0x73) {
-                                next_argument_3 += 4;
-                                copied_3 = *(int *)(next_argument_3 - 4);
-                                while (*(char *)(copied_3) != 0) {
-                                    found = strchr(text_8, 0);
-                                    *(char *)(found) = *(char *)(copied_3);
+                                next_argument_3++;
+                                copied_3 = (char *)next_argument_3[-1];
+                                while (*copied_3 != 0) {
+                                    found = (char *)strchr(text_8, 0);
+                                    *found = *copied_3;
                                     found++;
-                                    *(char *)(found) = 0;
+                                    *found = 0;
                                     copied_3++;
                                 }
                             }

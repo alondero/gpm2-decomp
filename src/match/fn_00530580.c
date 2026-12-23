@@ -27,7 +27,7 @@ extern int update_course_window();
 extern int push_window();
 extern int pop_window();
 
-void receive_car_places(int data)
+void receive_car_places(unsigned char *data)
 {
     int form;
     int heading;
@@ -39,7 +39,7 @@ void receive_car_places(int data)
     int the_other_car;
     int car_3;
 
-    data_2 = data;
+    data_2 = (int)data;
     redraw_a = 0;
     if (windows[0].page_draw == (int)draw_race_page && ui_mode == 0xb) {
         redraw_a = 1;
@@ -57,9 +57,9 @@ void receive_car_places(int data)
     for (the_other_car = 0; the_other_car < 0x27; the_other_car++) {
         *(char *)(car_was_in_packet + the_other_car * 4) = 0;
     }
-    cars_listed = *(unsigned char *)(data);
+    cars_listed = *data;
     data++;
-    form = *(unsigned char *)(data);
+    form = *data;
     data++;
     if (redraw_a != 0) {
         if (form == 1) {
@@ -76,11 +76,11 @@ void receive_car_places(int data)
             }
         }
     }
-    data_2 = data;
+    data_2 = (int)data;
     step = 0;
     car_3 = -1;
     for (car_a = 0; cars_listed > car_a; car_a++) {
-        the_other_car = *(unsigned char *)(data);
+        the_other_car = *data;
         data++;
         heading = the_other_car & 0xf;
         the_other_car >>= 4;
@@ -91,12 +91,12 @@ void receive_car_places(int data)
         if ((the_other_car += step) < 0 || the_other_car >= 0x27) {
         }
         else {
-            cars[the_other_car].x = *(unsigned char *)(data) * 3;
+            cars[the_other_car].x = *data * 3;
             data++;
-            cars[the_other_car].y = *(unsigned char *)(data) * 2;
+            cars[the_other_car].y = *data * 2;
             data++;
             cars[the_other_car].heading = heading;
-            cars[the_other_car].state = *(unsigned char *)(data);
+            cars[the_other_car].state = *data;
             data++;
             *(char *)(car_was_in_packet + the_other_car * 4) = 1;
             *(char *)(kept_car_x + the_other_car * 4) = cars[the_other_car].x;

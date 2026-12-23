@@ -3,11 +3,11 @@
 
 int memcpy();
 
-int append_result(int times, int buffer)
+int append_result(short *times, int buffer)
 {
-    if (*(short *)(times + 0x30c) < 0x1e) {
-        memcpy((char *)times + *(short *)(times + 0x30c) * 0x1a, buffer, 0x1a);
-        ++*(short *)(times + 0x30c);
+    if (times[390] < 0x1e) {
+        memcpy((char *)(int)times + times[390] * 0x1a, buffer, 0x1a);
+        ++times[390];
         return 1;
     } else {
         return 0;

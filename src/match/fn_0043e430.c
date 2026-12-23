@@ -16,7 +16,7 @@ extern int sprintf();
 void winning_points_panel_action(void)
 {
     int entered;
-    int this_scratch_buffer;
+    int *this_scratch_buffer;
     int k;
     int unread;
     int the_unread;
@@ -24,15 +24,15 @@ void winning_points_panel_action(void)
 
     unread = 0x32;
     the_unread = 0;
-    this_scratch_buffer = scratch_buffer;
+    this_scratch_buffer = (int *)scratch_buffer;
     switch (panel_control) {
     case -1:
         next_panel_text_field(2, 0x16);
         return;
     case 1:
         for (k = 0; k < 0x15; k++) {
-            *(short *)(points_for_place + k * 2) = *(int *)(this_scratch_buffer);
-            this_scratch_buffer += 4;
+            *(short *)(points_for_place + k * 2) = *this_scratch_buffer;
+            this_scratch_buffer++;
         }
     case 0:
         close_panel(4);

@@ -11,18 +11,18 @@ void draw_movie_line_changes(int pixels)
     short change_count;
     unsigned char run_2;
     char count_2;
-    int pixels_7;
+    short *pixels_7;
     int x;
     int the_count;
     int pixels_2;
 
-    pixels_7 = pixels;
-    pixels_2 = pixels_7 + 4;
+    pixels_7 = (short *)pixels;
+    pixels_2 = (int)pixels_7 + 4;
     x = 0;
     the_count = 0;
-    the_count = *(short *)(pixels_7) + movie_y;
-    pixels_7 += 2;
-    change_count = *(short *)(pixels_7);
+    the_count = *pixels_7 + movie_y;
+    pixels_7++;
+    change_count = *pixels_7;
     while (--change_count >= 0 && x < 0x280) {
         x = movie_x;
         run_2 = *(char *)(pixels_2);

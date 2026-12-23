@@ -51,9 +51,9 @@ extern int strcmp();
 extern int strcpy();
 extern int strrchr();
 
-int save_or_load(int mode, int name)
+int save_or_load(int mode, char *name)
 {
-    int found_l;
+    char *found_l;
     char text[200];
     int the_result;
     char this_text[200];
@@ -80,13 +80,13 @@ int save_or_load(int mode, int name)
     else {
         strcpy((int)text, last_file_name);
         if (strrchr((int)text, 0x5c) != 0) {
-            found_l = strrchr((int)text, 0x5c);
-            *(char *)(found_l) = 0;
+            found_l = (char *)strrchr((int)text, 0x5c);
+            *found_l = 0;
         }
     }
     _chdir((int)text);
     _chdrive(drive_before_save);
-    if (name == 0 || *(char *)(name) == 0) {
+    if (name == 0 || *name == 0) {
         show_errors = 1;
         switch (mode) {
         case 1:

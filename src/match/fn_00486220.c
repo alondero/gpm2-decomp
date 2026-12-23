@@ -19,7 +19,7 @@ extern char pit_is_busy[];
 extern char teams_to_run[];
 extern short first_running_team;
 extern short teams_to_run_count;
-extern char laps_to_run[];
+extern short laps_to_run;
 extern short teams_run;
 extern unsigned char car_setup_kept;
 extern short car_count;
@@ -181,11 +181,11 @@ void prepare_session(void)
             cars[this_car].team = 0xffff;
             cars[this_car].driver = 0xffff;
         }
-        *(short *)laps_to_run = 0x5a;
+        laps_to_run = 0x5a;
         for (this_car = 0; this_car < 0x27; this_car++) {
-            cars[this_car].lap_limit = *(char *)laps_to_run;
-            cars[this_car].laps_left = *(short *)laps_to_run;
-            cars[this_car].lap_target = *(short *)laps_to_run;
+            cars[this_car].lap_limit = *(char *)&laps_to_run;
+            cars[this_car].laps_left = laps_to_run;
+            cars[this_car].lap_target = laps_to_run;
             cars[this_car].fuel_laps = 0x14;
         }
     }

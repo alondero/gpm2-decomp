@@ -32,7 +32,7 @@ void send_file(int target, int name, int kind)
 {
     int unread_8;
     int bytes_read;
-    int this_data;
+    char *this_data;
     int file_block_size_6;
     int name_9;
     int the_file;
@@ -76,19 +76,19 @@ LAB_005069e7:
     the_file = _lopen(name, 0x10);
     unread_8 = _llseek(the_file, 0, 2);
     file_block_size_6 = file_block_size;
-    this_data = malloc(file_block_size + 3);
+    this_data = (char *)malloc(file_block_size + 3);
     if (this_data != 0) {
         send_packet(0x63, 0, target, 0, (int)&count_9, 1);
         wait_for_network(0x7d0);
         count_9 = 0;
-        *(char *)(this_data) = 3;
-        *(char *)(this_data + 1) = (char)kind;
+        *this_data = 3;
+        this_data[1] = (char)kind;
         _llseek(the_file, 0, 0);
         do {
-            *(char *)(this_data + 2) = (char)count_9;
+            this_data[2] = (char)count_9;
             bytes_read = _hread(the_file, this_data + 3, file_block_size_6);
             if (file_block_size_6 != bytes_read) {
-                *(char *)(this_data + 2) = *(unsigned char *)(this_data + 2) | 0x80;
+                this_data[2] = (unsigned char)this_data[2] | 0x80;
             }
             send_packet(0x17, 0, target, 0, this_data, bytes_read + 3);
             count_9++;

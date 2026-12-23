@@ -21,7 +21,7 @@ void draw_credits_text(int flags)
     int line;
     int string_id_5;
     int y;
-    int the_text;
+    char *the_text;
 
     string_id_5 = 0x1388;
     if ((flags & 4) != 0) {
@@ -35,8 +35,8 @@ void draw_credits_text(int flags)
     line = 0;
     for (; *(int *)(credits_page_lines + credits_page * 4) > line; line++, string_id_5++) {
         LoadStringA(app_instance, string_id_5, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        if (*(char *)(the_text) == 0x2a) {
+        the_text = text_buffer;
+        if (*the_text == 0x2a) {
             if (palette_is_black() != 0) {
                 text_colour = 0x8e;
             }

@@ -9,12 +9,12 @@ extern int framebuffer;
 
 void restore_pixel(int x, int y)
 {
-    int screen_8;
-    int saved_n;
+    char *screen_8;
+    char *saved_n;
     int pixel;
 
-    saved_n = saved_screen;
-    screen_8 = framebuffer;
+    saved_n = (char *)saved_screen;
+    screen_8 = (char *)framebuffer;
     pixel = y * 640 + x;
-    *(char *)(pixel + screen_8) = *(char *)(pixel + saved_n);
+    screen_8[pixel] = saved_n[pixel];
 }

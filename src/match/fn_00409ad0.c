@@ -16,24 +16,24 @@ void shade_area(int x, int y, int width, int height, int shade)
 {
     int i;
     int unread_a;
-    int the_saved;
-    int screen_2;
+    unsigned char *the_saved;
+    char *screen_2;
     int j;
 
     unread_a = 0;
-    the_saved = saved_screen;
-    screen_2 = framebuffer;
+    the_saved = (unsigned char *)saved_screen;
+    screen_2 = (char *)framebuffer;
     the_saved += y * 0x280 + x;
     screen_2 += y * 0x280 + x;
     for (j = 0; j < height; j++) {
         for (i = 0; i < width; i++) {
-            *(char *)(screen_2) = *(char *)(shading + *(unsigned char *)(the_saved) + shade);
+            *screen_2 = *(char *)(shading + *the_saved + shade);
             the_saved++;
             screen_2++;
         }
-        the_saved += 0x280;
+        the_saved += 640;
         the_saved -= width;
-        screen_2 += 0x280;
+        screen_2 += 640;
         screen_2 -= width;
     }
 }

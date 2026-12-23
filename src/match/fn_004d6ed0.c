@@ -27,14 +27,14 @@ void FUN_004d6ed0(void)
     double down_9;
     double new_y_2;
     int unread;
-    int the_screen;
+    char *the_screen;
     int the_target;
     double the_dx;
     double middle_y_6;
     double the_middle_x;
     double y;
 
-    the_screen = framebuffer;
+    the_screen = (char *)framebuffer;
     return;
     the_middle_x = 320.0;
     middle_y_6 = 220.0;
@@ -65,7 +65,7 @@ void FUN_004d6ed0(void)
                 else {
                     the_target = (int)new_y_2 * 0x280;
                     the_target += (int)new_x;
-                    *(char *)(the_target + the_screen) = *(char *)(picture_offset + saved_screen);
+                    the_screen[the_target] = *(char *)(picture_offset + saved_screen);
                 }
                 picture_offset++;
             }

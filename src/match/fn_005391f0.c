@@ -36,7 +36,7 @@ __declspec(dllimport) int __stdcall PostMessageA(int, int, int, int);
 extern int memcpy();
 extern int sprintf();
 
-void receive_link_packet(int packet)
+void receive_link_packet(unsigned char *packet)
 {
     char the_unused[4];
     int this_player;
@@ -55,7 +55,7 @@ void receive_link_packet(int packet)
     int result_2;
 
     reading.cursor = packet;
-    switch (*(unsigned char *)(packet)) {
+    switch (*packet) {
     case 1:
         return;
     case 9:

@@ -37,14 +37,14 @@ void draw_session_times_page(void)
     char this_unused[8];
     struct finisher slowest_time;
     char lap_records[208];
-    int the_entry;
+    char *the_entry;
     char text_9[252];
     int car_2;
     int this_count;
     int count;
 
     grid_slot_4 = 0;
-    the_entry = (int)lap_records;
+    the_entry = lap_records;
     count = 1;
     mark_qualifiers();
     if (qualifying_times.count != 0) {
@@ -138,7 +138,7 @@ void draw_session_times_page(void)
                         cars[car_2].best_lap_number = rand() * 2 / 0x7fff + 3;
                     }
                     sprintf((int)text_9, "%d", cars[car_2].best_lap_number);
-                    *(char *)(the_entry + 2) = cars[car_2].best_lap_number;
+                    the_entry[2] = cars[car_2].best_lap_number;
                 }
                 else {
                     sprintf((int)text_9, "--");

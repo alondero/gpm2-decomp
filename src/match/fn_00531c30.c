@@ -21,7 +21,7 @@ void send_race_panel(int target, int team, int car_4)
     int the_data;
     int lap_4;
     int this_car_team;
-    int buffer_5;
+    char *buffer_5;
     struct {
         unsigned char target;
         char car;
@@ -46,19 +46,19 @@ void send_race_panel(int target, int team, int car_4)
         case 0:
             packet_2.lap = laps_to_run;
             packet_2.count = 0x27;
-            buffer_5 = (int)packet_2.bytes;
+            buffer_5 = (char *)packet_2.bytes;
             for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
-                *(char *)(buffer_5) = cars[this_other_car].status;
+                *buffer_5 = cars[this_other_car].status;
                 buffer_5++;
-                *(char *)(buffer_5) = race_times[this_other_car].laps;
+                *buffer_5 = race_times[this_other_car].laps;
                 buffer_5++;
-                *(char *)(buffer_5) = race_times[this_other_car].time[MINUTES];
+                *buffer_5 = race_times[this_other_car].time[MINUTES];
                 buffer_5++;
-                *(char *)(buffer_5) = race_times[this_other_car].time[SECONDS];
+                *buffer_5 = race_times[this_other_car].time[SECONDS];
                 buffer_5++;
-                *(char *)(buffer_5) = race_times[this_other_car].time[FRACTION] >> 8;
+                *buffer_5 = race_times[this_other_car].time[FRACTION] >> 8;
                 buffer_5++;
-                *(char *)(buffer_5) = race_times[this_other_car].time[FRACTION];
+                *buffer_5 = race_times[this_other_car].time[FRACTION];
                 buffer_5++;
             }
             the_data = (int)&packet_2.target;
@@ -67,23 +67,23 @@ void send_race_panel(int target, int team, int car_4)
         case 1:
             packet_2.lap = laps_to_run;
             packet_2.count = 0x27;
-            buffer_5 = (int)packet_2.bytes;
+            buffer_5 = (char *)packet_2.bytes;
             for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
-                *(char *)(buffer_5) = cars[this_other_car].status;
+                *buffer_5 = cars[this_other_car].status;
                 buffer_5++;
-                *(char *)(buffer_5) = cars[this_other_car].state;
+                *buffer_5 = cars[this_other_car].state;
                 buffer_5++;
-                *(char *)(buffer_5) = cars[this_other_car].lap;
+                *buffer_5 = cars[this_other_car].lap;
                 buffer_5++;
-                *(char *)(buffer_5) = *(char *)(car_incident + this_other_car);
+                *buffer_5 = *(char *)(car_incident + this_other_car);
                 buffer_5++;
-                *(char *)(buffer_5) = race_times[this_other_car].time[MINUTES];
+                *buffer_5 = race_times[this_other_car].time[MINUTES];
                 buffer_5++;
-                *(char *)(buffer_5) = race_times[this_other_car].time[SECONDS];
+                *buffer_5 = race_times[this_other_car].time[SECONDS];
                 buffer_5++;
-                *(char *)(buffer_5) = race_times[this_other_car].time[FRACTION] >> 8;
+                *buffer_5 = race_times[this_other_car].time[FRACTION] >> 8;
                 buffer_5++;
-                *(char *)(buffer_5) = race_times[this_other_car].time[FRACTION];
+                *buffer_5 = race_times[this_other_car].time[FRACTION];
                 buffer_5++;
             }
             the_data = (int)&packet_2.target;
@@ -95,21 +95,21 @@ void send_race_panel(int target, int team, int car_4)
             break;
         case 3:
             the_data = (int)&packet_2.target;
-            buffer_5 = (int)&packet_2.lap;
+            buffer_5 = (char *)&packet_2.lap;
             for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
-                *(char *)(buffer_5) = cars[this_other_car].status;
+                *buffer_5 = cars[this_other_car].status;
                 buffer_5++;
-                *(char *)(buffer_5) = cars[this_other_car].best_lap_number;
+                *buffer_5 = cars[this_other_car].best_lap_number;
                 buffer_5++;
-                *(char *)(buffer_5) = cars[this_other_car].lap;
+                *buffer_5 = cars[this_other_car].lap;
                 buffer_5++;
-                *(char *)(buffer_5) = cars[this_other_car].best_minutes;
+                *buffer_5 = cars[this_other_car].best_minutes;
                 buffer_5++;
-                *(char *)(buffer_5) = cars[this_other_car].best_seconds;
+                *buffer_5 = cars[this_other_car].best_seconds;
                 buffer_5++;
-                *(char *)(buffer_5) = cars[this_other_car].best_fraction >> 8;
+                *buffer_5 = cars[this_other_car].best_fraction >> 8;
                 buffer_5++;
-                *(char *)(buffer_5) = cars[this_other_car].best_fraction;
+                *buffer_5 = cars[this_other_car].best_fraction;
                 buffer_5++;
             }
             lap_4 = buffer_5 - (int)&packet_2.target;
@@ -134,60 +134,60 @@ void send_race_panel(int target, int team, int car_4)
             break;
         case 6:
             the_data = (int)&packet_2.target;
-            buffer_5 = (int)&packet_2.lap;
-            *(char *)(buffer_5) = (char)this_car;
+            buffer_5 = (char *)&packet_2.lap;
+            *buffer_5 = (char)this_car;
             buffer_5++;
-            *(char *)(buffer_5) = cars[this_car].status;
+            *buffer_5 = cars[this_car].status;
             buffer_5++;
-            *(char *)(buffer_5) = cars[this_car].fuel_laps;
+            *buffer_5 = cars[this_car].fuel_laps;
             buffer_5++;
-            *(char *)(buffer_5) = cars[this_car].lap_target;
+            *buffer_5 = cars[this_car].lap_target;
             buffer_5++;
-            *(char *)(buffer_5) = cars[this_car].lap;
+            *buffer_5 = cars[this_car].lap;
             buffer_5++;
-            *(char *)(buffer_5) = cars[this_car].race_hours;
+            *buffer_5 = cars[this_car].race_hours;
             buffer_5++;
-            *(char *)(buffer_5) = cars[this_car].race_minutes;
+            *buffer_5 = cars[this_car].race_minutes;
             buffer_5++;
-            *(char *)(buffer_5) = (unsigned char)cars[this_car].race_fraction >> 8;
+            *buffer_5 = (unsigned char)cars[this_car].race_fraction >> 8;
             buffer_5++;
-            *(char *)(buffer_5) = cars[this_car].race_fraction;
+            *buffer_5 = cars[this_car].race_fraction;
             buffer_5++;
-            *(char *)(buffer_5) = cars[this_car].pit_lap[0];
+            *buffer_5 = cars[this_car].pit_lap[0];
             buffer_5++;
-            *(char *)(buffer_5) = cars[this_car].pit_lap[1];
+            *buffer_5 = cars[this_car].pit_lap[1];
             buffer_5++;
-            *(char *)(buffer_5) = cars[this_car].pit_lap[2];
+            *buffer_5 = cars[this_car].pit_lap[2];
             buffer_5++;
-            *(char *)(buffer_5) = cars[this_car].pit_lap[3];
+            *buffer_5 = cars[this_car].pit_lap[3];
             buffer_5++;
-            *(char *)(buffer_5) = *(char *)(car_incident + this_car);
+            *buffer_5 = *(char *)(car_incident + this_car);
             buffer_5++;
             memcpy(buffer_5, (int)(chassis[cars[this_car].team][cars[this_car].seat].condition), 0x28);
-            buffer_5 += 0x28;
+            buffer_5 += 40;
             lap_4 = buffer_5 - (int)&packet_2.target;
             break;
         case 8:
             the_data = (int)&packet_2.target;
-            buffer_5 = (int)&packet_2.lap;
+            buffer_5 = (char *)&packet_2.lap;
             lap_4 = 0x4e;
             for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
-                *(char *)(buffer_5) = cars[this_other_car].state;
+                *buffer_5 = cars[this_other_car].state;
                 buffer_5++;
-                *(char *)(buffer_5) = cars[this_other_car].position;
+                *buffer_5 = cars[this_other_car].position;
                 buffer_5++;
             }
             break;
         case 7:
             the_data = (int)&packet_2.target;
-            buffer_5 = (int)&packet_2.lap;
+            buffer_5 = (char *)&packet_2.lap;
             lap_4 = 0x75;
             for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
-                *(char *)(buffer_5) = cars[this_other_car].state;
+                *buffer_5 = cars[this_other_car].state;
                 buffer_5++;
-                *(char *)(buffer_5) = cars[this_other_car].position;
+                *buffer_5 = cars[this_other_car].position;
                 buffer_5++;
-                *(char *)(buffer_5) = cars[this_other_car].status;
+                *buffer_5 = cars[this_other_car].status;
                 buffer_5++;
             }
             break;
@@ -199,7 +199,7 @@ void send_race_panel(int target, int team, int car_4)
         case 0xa:
             choose_race_drivers();
             the_data = (int)coverage_flags;
-            buffer_5 = (int)&packet_2.lap;
+            buffer_5 = (char *)&packet_2.lap;
             memcpy(buffer_5, (int)coverage_flags, 0x27);
             lap_4 = 0x29;
             packet_2.target = 0x78;

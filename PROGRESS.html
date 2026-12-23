@@ -52,9 +52,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - small structures, network packets and high scores (2026-12-23)</h2>
-<p><strong>All 2,277 functions are still exact</strong>. The structures with empty names (<code>packet_2</code>, <code>the_record</code>) now say what they hold. Three race functions turned out to return a small structure, and every network message starts with the same 18 byte header, which 11 functions now share. The high score table and the text field in use are structures too. One function read a settings file of 118 bytes into 88; a new test finds such mistakes.</p>
-<p>Spellings that only settle the compiler's order are down from 36 to 27. Next: locals with a number behind their name that mislead, and the last marks.</p>
+<h2>Latest update - typed pointers and whole network records (2026-12-23)</h2>
+<p><strong>All 2,277 functions are still exact</strong>. 127 addresses that were kept in plain integers are typed pointers now. Seven functions had one record split over several locals, which matched the bytes but would have lost data in a port; they use whole structures, and the tests look for that mistake. The function that receives every network message has readable names.</p>
+<p>Next: look for more records split over locals, then names for locals with a number behind them, and names for the network message numbers.</p>
 </div>
 
 <div class="position">
@@ -132,6 +132,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-23</td><td>Readable code, eighteenth part: <code>tools/match_pointers.py</code> turns addresses kept in integers into pointers (127 variables, 86 files); <code>question.h</code>, <code>window_place.h</code>, <code>direct_play.h</code> and <code>zmodem.h</code>; seven records split over locals made whole; 13 files give their globals the type they read; names for <code>receive_game_packet</code>. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-23</td><td>Readable code, seventeenth part: names for 70 weak structures; <code>place.h</code>, <code>packet.h</code>, <code>score.h</code> and <code>text_field.h</code>; <code>match_rows.py --as</code> for addresses that come from a parameter or a call; the overrun check covers files and structures declared in place</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-23</td><td>Readable code, sixteenth part: the last frame structures split (<code>match_split.py</code>); order marks down from 123 to 36 with a search over excerpts (<code>tools/match_excerpt.py</code>); race times as <code>time[4]</code>; table rows through typed pointers (<code>tools/match_rows.py</code>); <code>slowest_allowed_time</code> returns a structure; five undersized locals fixed. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-23</td><td>Readable code, fifteenth part: the rule for operand order measured on the compiler (<code>tests/test_match_order.py</code>) and used by <code>tools/match_order.py</code>; <code>network_state.h</code> replaces 17 loose variables in 281 files; <code>struct finisher_list</code> in <code>result.h</code>; <code>team</code> of the staff tables signed, 86 casts gone. Still 2,277/2,277 exact</td></tr>

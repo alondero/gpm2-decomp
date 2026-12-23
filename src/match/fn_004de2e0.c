@@ -18,7 +18,7 @@ int send_mail(int team, int param_2, int kind, int first_value)
 {
     int this_count;
     int count;
-    int next_argument_5;
+    int *next_argument_5;
     int argument_value_3;
 
     count = 0;
@@ -28,10 +28,10 @@ int send_mail(int team, int param_2, int kind, int first_value)
     if (teams[team].control != 1 && teams[team].control != 5) {
         return 0;
     }
-    next_argument_5 = (int)&first_value;
+    next_argument_5 = (int *)&first_value;
     do {
-        next_argument_5 += 4;
-        argument_value_3 = *(int *)(next_argument_5 - 4);
+        next_argument_5++;
+        argument_value_3 = next_argument_5[-1];
         ((int *)(mail[team][*(short *)(mail_count + team * 2)].values))[count] = argument_value_3;
         count++;
     } while (argument_value_3 != -1 && (unsigned int)count < 0xa);

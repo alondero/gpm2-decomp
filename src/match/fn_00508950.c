@@ -56,17 +56,17 @@ void read_serial_link(void)
         char pad_1[2];
     } this_packet;
     struct packet_header the_fast_header;
-    int this_port;
+    int *this_port;
     int the_size_read;
 
-    this_port = *(int *)(network.app + 0x866);
+    this_port = (int *)*(int *)(network.app + 0x866);
     own_checksum = 0;
     the_checksum_sent = 0;
     this_second_byte = 0;
     this_size = 0;
     try_count = 0;
     do {
-        (*(int (__fastcall *)(int, int))*(int *)(this_port + 0x24))(this_port, 0x83);
+        (*(int (__fastcall *)(int, int))*(int *)((int)this_port + 0x24))(this_port, 0x83);
         received = read_serial_buffer(this_port, (int)serial_input, 5, 0xc8);
     } while (*(unsigned char *)serial_input == 0xab && ++try_count < 0xa);
 LAB_005089ce:
@@ -76,8 +76,8 @@ LAB_005089ce:
         the_size_read = 0;
         try_count = 0;
         do {
-            memcpy((int)(packet_buffer + the_size_read), (int)serial_input, *(int *)(this_port + 0x18));
-            the_size_read = (int)((unsigned int)(*(int *)(this_port + 0x18)) + the_size_read);
+            memcpy((int)(packet_buffer + the_size_read), (int)serial_input, this_port[6]);
+            the_size_read = (int)((unsigned int)(this_port[6]) + the_size_read);
             if (the_size_read < 5) {
                 received = read_serial_buffer(this_port, (int)serial_input, 5 - the_size_read, 0xc8);
             }
@@ -92,7 +92,7 @@ LAB_005089ce:
     else {
         memcpy((int)packet_buffer, (int)serial_input, 5);
     }
-    if ((unsigned int)*(int *)(this_port + 0x18) > 0) {
+    if ((unsigned int)this_port[6] > 0) {
         this_size = *(char *)packet_buffer;
         the_checksum_sent = *(unsigned char *)((char *)packet_buffer + 0x1);
         this_second_byte = *(unsigned char *)((char *)packet_buffer + 0x2);
@@ -110,8 +110,8 @@ LAB_005089ce:
                 the_size_read = 0;
                 try_count = 0;
                 do {
-                    memcpy((int)(packet_buffer + the_size_read), (int)serial_input, *(int *)(this_port + 0x18));
-                    the_size_read = (int)((unsigned int)(*(int *)(this_port + 0x18)) + the_size_read);
+                    memcpy((int)(packet_buffer + the_size_read), (int)serial_input, this_port[6]);
+                    the_size_read = (int)((unsigned int)(this_port[6]) + the_size_read);
                     if (this_size > the_size_read) {
                         received = read_serial_buffer(this_port, (int)serial_input, this_size - the_size_read, 0xc8);
                     }
@@ -126,8 +126,8 @@ LAB_005089ce:
             else {
                 memcpy((int)packet_buffer, (int)serial_input, this_size);
             }
-            if ((unsigned int)*(int *)(this_port + 0x18) > 0) {
-                *(char *)(packet_buffer + *(int *)(this_port + 0x18)) = 0;
+            if ((unsigned int)this_port[6] > 0) {
+                *(char *)(packet_buffer + this_port[6]) = 0;
             }
             the_checksum_sent <<= 8;
             this_second_byte &= 0xff;

@@ -1,11 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00508270.
 
+#include "question.h"
+
 void close_timed_notice();
 
-void connection_question_answered(int question, int *answer)
+void connection_question_answered(int packet, struct network_question *question)
 {
-    if (answer[4] == 1) {
+    if (question->kind == 1) {
         close_timed_notice();
     }
 }

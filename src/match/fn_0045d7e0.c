@@ -13,7 +13,7 @@ extern char wind_tunnel_step[];
 extern char tunnel_points[];
 extern char tunnel_points_y[];
 extern short tunnel_last_point;
-extern char tunnel_point_count[];
+extern short tunnel_point_count;
 extern unsigned char tunnel_opened_from_setup;
 extern char wind_tunnel_ticks;
 extern int wind_tunnel_state;
@@ -142,11 +142,11 @@ void wind_tunnel_page_action(void)
         *(short *)(tunnel_points + tunnel_point * 4) = mouse_x;
         *(short *)(tunnel_points_y + tunnel_point * 4) = mouse_y;
         tunnel_point++;
-        *(short *)tunnel_point_count = (short)tunnel_point;
+        tunnel_point_count = (short)tunnel_point;
         break;
     case 7:
         file_2 = _lcreat("tunnel1.wtd", 0);
-        _lwrite(file_2, (int)tunnel_point_count, 2);
+        _lwrite(file_2, (int)&tunnel_point_count, 2);
         _lwrite(file_2, (int)tunnel_points, 0x960);
         _lclose(file_2);
         break;

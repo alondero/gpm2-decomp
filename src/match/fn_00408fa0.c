@@ -6,14 +6,14 @@ extern int glyph_index;
 extern int glyph_x;
 extern int glyph_y;
 
-void draw_tile(int pictures)
+void draw_tile(unsigned char *pictures)
 {
     int screen;
-    int this_screen;
+    char *this_screen;
     int i;
     int j;
 
-    this_screen = framebuffer;
+    this_screen = (char *)framebuffer;
     if (glyph_x < 0) {
     }
     else {
@@ -28,17 +28,17 @@ void draw_tile(int pictures)
                 else {
                     pictures += glyph_index << 8;
                     this_screen += glyph_y * 0x280 + glyph_x;
-                    screen = this_screen;
+                    screen = (int)this_screen;
                     for (j = 0; j < 0x10; j++) {
                         for (i = 0; i < 0x10; i++) {
-                            if (*(unsigned char *)(pictures) != 0) {
-                                *(char *)(this_screen) = *(char *)(pictures);
+                            if (*pictures != 0) {
+                                *this_screen = *pictures;
                             }
                             pictures++;
                             this_screen++;
                         }
-                        this_screen -= 0x10;
-                        this_screen += 0x280;
+                        this_screen -= 16;
+                        this_screen += 640;
                     }
                 }
             }

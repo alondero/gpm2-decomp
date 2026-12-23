@@ -9,12 +9,12 @@ void pop_notice();
 
 void pop_answered_notice()
 {
-    int notice;
+    int *notice;
 
     goto done;
-    notice = (int)&notice_stack[(notice_stack_count - 1) * 7];
-    if (*(int *)(notice + 4) == 1) {
-        if (*(int *)(notice + network.player * 4 + 0xc) == 2) {
+    notice = (int *)&notice_stack[(notice_stack_count - 1) * 7];
+    if (notice[1] == 1) {
+        if (notice[(network.player) + 3] == 2) {
             pop_notice();
         }
     }

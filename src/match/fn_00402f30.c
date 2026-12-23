@@ -8,7 +8,7 @@ extern int unused_0;
 void fill_bitmap_row(int *bitmap, int screen, int row, int colour)
 {
     int visible_width;
-    int colour_k;
+    char *colour_k;
     int b;
     int rows;
     int stride;
@@ -17,12 +17,12 @@ void fill_bitmap_row(int *bitmap, int screen, int row, int colour)
     visible_width = 0x27e;
     rows = bitmap[2];
     if (rows > 0) {
-        colour_k = (rows - 1 - row) * stride + screen;
+        colour_k = (char *)((rows - 1 - row) * stride + screen);
     } else {
-        colour_k = row * stride + screen;
+        colour_k = (char *)(row * stride + screen);
     }
     for (b = 0; visible_width > b; b++) {
-        *(char *)colour_k = (char)colour;
+        *colour_k = (char *)(char)colour;
         colour_k++;
     }
 }

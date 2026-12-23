@@ -44,7 +44,7 @@ extern int strrchr();
 
 void write_setup_advice(int format)
 {
-    int found_8;
+    char *found_8;
     int other_part;
     int part_name_4;
     int condition_o;
@@ -297,10 +297,10 @@ void write_setup_advice(int format)
                 }
             }
         }
-        found_8 = strrchr((int)this_text, 0x2c);
-        *(char *)(found_8) = 0x2e;
+        found_8 = (char *)strrchr((int)this_text, 0x2c);
+        *found_8 = 0x2e;
         found_8++;
-        *(char *)(found_8) = 0;
+        *found_8 = 0;
         text_a[0] = 0;
         for (k = 0; k < 9; k++) {
             line_progress_n = teams[player_team].line_progress[k] / 0xa * step_work[k] + this_first_work[k];
@@ -317,16 +317,16 @@ void write_setup_advice(int format)
             }
         }
         if (text_a[0] != 0) {
-            found_8 = strrchr((int)text_a, 0x2c);
-            *(char *)(found_8) = 0x2e;
+            found_8 = (char *)strrchr((int)text_a, 0x2c);
+            *found_8 = 0x2e;
             found_8++;
-            *(char *)(found_8) = 0;
+            *found_8 = 0;
             sprintf((int)trimmed_6, load_text(0x239a), (int)text_a);
             if (text[0] != 0) {
-                found_8 = strrchr((int)text, 0x2c);
-                *(char *)(found_8) = 0x2e;
+                found_8 = (char *)strrchr((int)text, 0x2c);
+                *found_8 = 0x2e;
                 found_8++;
-                *(char *)(found_8) = 0;
+                *found_8 = 0;
                 strcpy((int)text_a, (int)text);
                 sprintf((int)text, load_text(0x239b), (int)text_a);
             }

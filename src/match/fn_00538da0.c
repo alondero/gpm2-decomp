@@ -8,7 +8,7 @@ struct Fun00538da0Copy {
 int malloc();
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-int __stdcall add_session_to_list(int object, int unused, int flags, int window)
+int __stdcall add_session_to_list(int *object, int unused, int flags, int window)
 {
     int copy;
     int result;
@@ -25,8 +25,8 @@ int __stdcall add_session_to_list(int object, int unused, int flags, int window)
     if (copy == 0) {
         return 0;
     }
-    *(struct Fun00538da0Copy *)copy = *(struct Fun00538da0Copy *)(object + 8);
-    result = SendMessageA(target, 0x180, 0, *(int *)(object + 0x30));
+    *(struct Fun00538da0Copy *)copy = *(struct Fun00538da0Copy *)((int)object + 8);
+    result = SendMessageA(target, 0x180, 0, object[12]);
     SendMessageA(target, 0x19a, result, copy);
     return 1;
 }

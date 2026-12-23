@@ -120,7 +120,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
 {
     int title_k;
     int the_dc;
-    int the_lparam;
+    int *the_lparam;
     struct rect area_j;
     struct rect area_4;
     int wparam_2;
@@ -130,7 +130,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
     int lparam_3;
     int dc_9;
     int result_2;
-    int found_6;
+    char *found_6;
     char paint_7[64];
     int lparam_2;
 
@@ -201,10 +201,10 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
                 else {
                     if (_stricmp((int)(file_2 + the_extension), ".wav") == 0) {
                         strcpy((int)commentary_text, (int)file_2);
-                        found_6 = strchr((int)commentary_text, 0);
-                        *(char *)(found_6) = 0x21;
+                        found_6 = (char *)strchr((int)commentary_text, 0);
+                        *found_6 = 0x21;
                         found_6++;
-                        *(char *)(found_6) = 0;
+                        *found_6 = 0;
                         for (a = 0; a < 0x14; a++) {
                             *(char *)(commentary_text + a) = *(char *)((commentary_text + 16) + a);
                         }
@@ -335,9 +335,9 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         }
         MoveWindow(handle, area_4.right - 0x280 >> 1, area_4.bottom - (area_j.bottom - area_j.top) >> 1, area_j.right - area_j.left, area_j.bottom - area_j.top, 0);
         if (message_box_state == 1) {
-            the_lparam = lparam;
-            if (*(int *)(the_lparam + 0x14) < 0x258) {
-                *(int *)(the_lparam + 0x14) = 0xc8;
+            the_lparam = (int *)lparam;
+            if (the_lparam[5] < 0x258) {
+                the_lparam[5] = 0xc8;
             }
         }
         return 0;

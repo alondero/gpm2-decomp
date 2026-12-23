@@ -6,7 +6,7 @@
 #include "team.h"
 
 extern int page_choice_1;
-extern char page_choice_2[];
+extern int page_choice_2;
 extern char text_buffer[];
 extern short player_team;
 extern char panel_text[];
@@ -41,12 +41,12 @@ void agree_tyre_contract(void)
 
     remaining_cost = 0;
     entered_l = atoi((int)(panel_text + 0xc8));
-    the_accepted = tyre_contract_length_ok(player_team, *(int *)page_choice_2, entered_l);
+    the_accepted = tyre_contract_length_ok(player_team, page_choice_2, entered_l);
     if (the_accepted != 0) {
         if (teams[player_team].tyre_supplier != 5) {
             remaining_cost = teams[page_choice_1].tyre_races_left * teams[page_choice_1].tyre_cost;
         }
-        the_price = tyre_price(*(int *)page_choice_2, entered_l);
+        the_price = tyre_price(page_choice_2, entered_l);
         this_amount = atol((int)(panel_text + 0xfa));
         sprintf((int)this_text, load_text(0x270d), entered_l, money_text(this_amount));
         if (teams[player_team].tyre_supplier != 5 && remaining_cost != 0 && teams[player_team].tyre_races_left > 0) {
@@ -61,10 +61,10 @@ void agree_tyre_contract(void)
                 }
                 teams[player_team].tyre_races = (char)entered_l;
                 teams[player_team].tyre_races_left = teams[player_team].tyre_races;
-                teams[player_team].tyre_supplier = *(char *)page_choice_2;
+                teams[player_team].tyre_supplier = *(char *)&page_choice_2;
                 teams[player_team].tyre_cost = this_amount;
                 send_mail(player_team, 0, 0xe, 2, teams[player_team].tyre_supplier, -1);
-                send_staff_change(player_team, 1, *(int *)page_choice_2, entered_l);
+                send_staff_change(player_team, 1, page_choice_2, entered_l);
                 close_panel(0);
                 show_page(0);
             }

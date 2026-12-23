@@ -3,7 +3,7 @@
 
 #include "control.h"
 
-extern char active_control[];
+extern int active_control;
 extern int icon_label_is_shown;
 extern int icon_label_x;
 extern int icon_label_y;
@@ -16,7 +16,7 @@ extern int page_flags;
 extern char ui_mode;
 extern int icon_at_mouse;
 extern int panel_event;
-extern char last_icon[];
+extern int last_icon;
 extern unsigned char last_icon_button;
 extern int main_window;
 extern int draw_picture();
@@ -30,7 +30,7 @@ void icon_bar_action(void)
     int first_control;
     int this_flag;
 
-    if (page_controls[*(int *)active_control].value > 0xc8) {
+    if (page_controls[active_control].value > 0xc8) {
         if (event_is(4)) {
             if (icon_at_mouse == icon_label && icon_at_mouse != -1) {
                 this_flag = 1;
@@ -40,22 +40,22 @@ void icon_bar_action(void)
             }
             hide_control_label();
             if (icon_at_mouse != -1) {
-                draw_picture(page_controls[*(int *)last_icon].pressed_picture, page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14, icon_bar_pictures);
-                show_area(page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14);
+                draw_picture(page_controls[last_icon].pressed_picture, page_controls[last_icon].left, page_controls[last_icon].top, 0x14, 0x14, icon_bar_pictures);
+                show_area(page_controls[last_icon].left, page_controls[last_icon].top, 0x14, 0x14);
             }
             if (this_flag != 0) {
-                *(int *)last_icon = icon_at_mouse + 1;
-                if (*(int *)last_icon >= 0 && *(int *)last_icon <= 0x30) {
-                    if (*(int *)last_icon == 0x2a) {
-                        *(int *)last_icon = last_icon_button;
+                last_icon = icon_at_mouse + 1;
+                if (last_icon >= 0 && last_icon <= 0x30) {
+                    if (last_icon == 0x2a) {
+                        last_icon = last_icon_button;
                         last_icon_button = icon_button;
-                        icon_button = *(char *)last_icon;
+                        icon_button = *(char *)&last_icon;
                     }
                     else {
                         last_icon_button = icon_button;
-                        icon_button = *(char *)last_icon;
+                        icon_button = *(char *)&last_icon;
                     }
-                    icon_bar_choice(*(int *)last_icon);
+                    icon_bar_choice(last_icon);
                 }
                 icon_at_mouse = -1;
                 return;
@@ -65,49 +65,49 @@ void icon_bar_action(void)
             }
         }
         if (event_is(1)) {
-            first_control = *(int *)active_control;
+            first_control = active_control;
             hide_control_label();
-            *(int *)active_control = first_control;
+            active_control = first_control;
             SetTimer(main_window, 0xc, 0x1f4, 0);
-            icon_label = page_controls[*(int *)active_control].value - 0xc9;
-            icon_label_x = page_controls[*(int *)active_control].left;
-            icon_label_y = page_controls[*(int *)active_control].top;
+            icon_label = page_controls[active_control].value - 0xc9;
+            icon_label_x = page_controls[active_control].left;
+            icon_label_y = page_controls[active_control].top;
             icon_label_is_shown = 1;
         }
         if (event_is(5)) {
-            icon_at_mouse = page_controls[*(int *)active_control].value - 0xc9;
+            icon_at_mouse = page_controls[active_control].value - 0xc9;
             icon_label = icon_at_mouse;
-            *(int *)last_icon = *(int *)active_control;
-            icon_label_x = page_controls[*(int *)active_control].left;
-            icon_label_y = page_controls[*(int *)active_control].top;
+            last_icon = active_control;
+            icon_label_x = page_controls[active_control].left;
+            icon_label_y = page_controls[active_control].top;
             icon_label_is_shown = 1;
         }
         if ((flag_is_set(4) || event_is(5)) && icon_at_mouse != -1 && icon_at_mouse == icon_label && !event_is(3)) {
-            draw_picture(page_controls[*(int *)last_icon].picture, page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14, icon_bar_pictures);
-            show_area(page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14);
+            draw_picture(page_controls[last_icon].picture, page_controls[last_icon].left, page_controls[last_icon].top, 0x14, 0x14, icon_bar_pictures);
+            show_area(page_controls[last_icon].left, page_controls[last_icon].top, 0x14, 0x14);
         }
         if (event_is(3)) {
             hide_control_label();
             if (icon_at_mouse != -1 && icon_at_mouse == icon_label) {
-                draw_picture(page_controls[*(int *)last_icon].pressed_picture, page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14, icon_bar_pictures);
-                show_area(page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14);
+                draw_picture(page_controls[last_icon].pressed_picture, page_controls[last_icon].left, page_controls[last_icon].top, 0x14, 0x14, icon_bar_pictures);
+                show_area(page_controls[last_icon].left, page_controls[last_icon].top, 0x14, 0x14);
             }
         }
     }
     else {
-        if (page_controls[*(int *)active_control].value > 0x64) {
-            *(int *)active_control = page_controls[*(int *)active_control].value - 0x64;
-            if (*(int *)active_control >= 0 && *(int *)active_control <= 0x30) {
-                if (*(int *)active_control == 0x2a) {
-                    *(int *)active_control = last_icon_button;
+        if (page_controls[active_control].value > 0x64) {
+            active_control = page_controls[active_control].value - 0x64;
+            if (active_control >= 0 && active_control <= 0x30) {
+                if (active_control == 0x2a) {
+                    active_control = last_icon_button;
                     last_icon_button = icon_button;
-                    icon_button = *(char *)active_control;
+                    icon_button = *(char *)&active_control;
                 }
                 else {
                     last_icon_button = icon_button;
-                    icon_button = *(char *)active_control;
+                    icon_button = *(char *)&active_control;
                 }
-                icon_bar_choice(*(int *)active_control);
+                icon_bar_choice(active_control);
             }
         }
     }

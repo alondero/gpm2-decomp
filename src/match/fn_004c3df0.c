@@ -12,7 +12,7 @@ extern unsigned char event_index;
 extern int events_to_run;
 extern short page_context;
 extern int page_choice_1;
-extern char race_index[];
+extern short race_index;
 extern unsigned char season_number;
 extern unsigned short game_options;
 extern int control_pictures;
@@ -117,7 +117,7 @@ void next_event(void)
                 }
                 if (network.mode != 0) {
                     show_waiting_notice();
-                    send_packet(0x71, 0, 0xfc, 0, (int)race_index, 1);
+                    send_packet(0x71, 0, 0xfc, 0, (int)&race_index, 1);
                     if (network.mode == 2 && network.player != 0) {
                         KillTimer(main_window, 0x1e);
                     }
@@ -243,7 +243,7 @@ void next_event(void)
             else {
                 count_down_driver_contracts();
                 flag_a = 1;
-                if (*(short *)race_index == 0) {
+                if (race_index == 0) {
                     give_champion_numbers();
                 }
             }
@@ -361,7 +361,7 @@ void next_event(void)
             if (network.mode != 0) {
                 show_waiting_notice();
                 send_packet_251();
-                send_packet(0x57, 0, 0xfc, 0, (int)race_index, 1);
+                send_packet(0x57, 0, 0xfc, 0, (int)&race_index, 1);
             }
             else {
                 flag_a = 1;

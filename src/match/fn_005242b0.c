@@ -17,9 +17,9 @@ void course_from_picture(void)
     int side_flag;
     int speed;
     int speed_steps[5];
-    int path;
+    short *path;
 
-    path = (int)(track_path + 4);
+    path = (short *)(track_path + 4);
     speed_steps[0] = 0x55f0;
     speed_steps[1] = 0x4a38;
     speed_steps[2] = 0x3e80;
@@ -33,14 +33,14 @@ void course_from_picture(void)
     }
     else {
         for (; ; n++) {
-            if (*(short *)(path) == 0) {
+            if (*path == 0) {
                 course.point_count = n;
                 return;
             }
-            course.points[n].x = *(short *)(path);
-            path += 2;
-            course.points[n].y = *(short *)(path);
-            path += 2;
+            course.points[n].x = *path;
+            path++;
+            course.points[n].y = *path;
+            path++;
             course.points[n].marker = 0;
             pixel_4 = *(unsigned char *)(course.points[n].y * 0x280 + course.points[n].x + track_picture);
             if (pixel_4 >= 0x61 && pixel_4 <= 0x68) {

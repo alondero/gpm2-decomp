@@ -14,15 +14,15 @@ extern int unused_6;
 
 void draw_tinted_picture(int picture, int x, int y, int width, int height, int picture_data, int shade)
 {
-    int row_table;
+    int *row_table;
     int row_offsets[13];
     int a;
     int p;
-    int mixed_picture_n;
-    int picture_data_p;
+    char *mixed_picture_n;
+    unsigned char *picture_data_p;
 
-    picture_data_p = picture_data;
-    mixed_picture_n = (int)mixed_picture;
+    picture_data_p = (unsigned char *)picture_data;
+    mixed_picture_n = mixed_picture;
     row_offsets[0] = 0;
     row_offsets[1] = 0;
     row_offsets[2] = 0x100;
@@ -36,15 +36,15 @@ void draw_tinted_picture(int picture, int x, int y, int width, int height, int p
     row_offsets[10] = 0xd00;
     row_offsets[11] = 0xe00;
     row_offsets[12] = 0xf00;
-    row_table = (int)&row_offsets[0];
+    row_table = (int *)&row_offsets[0];
     picture_data_p += picture * width * height;
     for (a = 0; a < height; a++) {
         for (p = 0; p < width; p++) {
-            if (*(unsigned char *)(picture_data_p) <= 6 && *(unsigned char *)(picture_data_p) != 0) {
-                *(char *)(mixed_picture_n) = *(char *)(shading + *(int *)(row_table + *(unsigned char *)(picture_data_p) * 4) + shade);
+            if (*picture_data_p <= 6 && *picture_data_p != 0) {
+                *mixed_picture_n = *(char *)(shading + row_table[*picture_data_p] + shade);
             }
             else {
-                *(char *)(mixed_picture_n) = *(char *)(picture_data_p);
+                *mixed_picture_n = *picture_data_p;
             }
             picture_data_p++;
             mixed_picture_n++;

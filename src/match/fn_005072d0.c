@@ -3,6 +3,7 @@
 
 #include "packet.h"
 #include "network_state.h"
+#include "question.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -18,19 +19,12 @@ extern int unused_10;
 extern int unused_11;
 extern int unused_12;
 extern char kept_packet_flags[];
-extern char player_question[];
-extern char transfer_answers[];
-extern int transfer_packets_done;
 extern char kept_packet_answered[];
 extern int main_window;
-extern int transfer_finished_call;
-extern char transfer_header[];
 extern char kept_packet_waiting[];
-extern int transfer_packets_sent;
 extern int chat_to_top_on_message;
 extern int chat_ping_on_message;
 extern int chat_centre_on_message;
-struct block_24 { char bytes[24]; };
 extern int centre_window();
 extern int release_kept_packet();
 extern int send_packet();
@@ -39,28 +33,26 @@ __declspec(dllimport) int __stdcall BringWindowToTop(int);
 __declspec(dllimport) int __stdcall MessageBeep(int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-void link_event(struct packet_header *event, int lparam)
+void link_event(struct packet_header *packet, int *data)
 {
-    int this_lparam;
-    int wparam_l;
-    int the_lparam;
-    int lparam_5;
-    int this_data;
-    int lparam_2;
-    int data[3];
-    char unused_1[8];
-    int lparam_4;
+    struct network_answer *their_answer;
+    int line;
+    int unread_text;
+    struct asked_question *asked;
+    int question;
+    struct network_answer this_answer;
+    int unread_data;
 
-    the_lparam = lparam;
-    lparam_2 = lparam;
-    lparam_5 = lparam;
-    lparam_4 = lparam_2;
-    this_lparam = lparam_2;
-    switch (event->type) {
+    unread_text = (int)data;
+    question = (int)data;
+    asked = (struct asked_question *)data;
+    unread_data = question;
+    their_answer = (struct network_answer *)question;
+    switch (packet->type) {
     case 0:
-        wparam_l = SendMessageA(network.log_list, 0x180, 0, lparam);
-        SendMessageA(network.log_list, 0x186, wparam_l, 0);
-        if (network.player != event->player) {
+        line = SendMessageA(network.log_list, 0x180, 0, data);
+        SendMessageA(network.log_list, 0x186, line, 0);
+        if (network.player != packet->player) {
             if (chat_to_top_on_message != 0) {
                 MessageBeep(0);
             }
@@ -73,17 +65,17 @@ void link_event(struct packet_header *event, int lparam)
         }
         return;
     case 8:
-        *(char *)(kept_packet_answered + event->player + *(int *)(lparam) * 0x32) = 1;
-        (*(int *)(kept_packet_waiting + *(int *)(lparam) * 0x32))--;
-        if (*(int *)(kept_packet_waiting + *(int *)(lparam) * 0x32) == 0) {
-            release_kept_packet(*(int *)(lparam));
-            if ((*(unsigned char *)(kept_packet_flags + *(int *)(lparam) * 0x32) & 1) != 0) {
+        *(char *)(kept_packet_answered + packet->player + *data * 0x32) = 1;
+        (*(int *)(kept_packet_waiting + *data * 0x32))--;
+        if (*(int *)(kept_packet_waiting + *data * 0x32) == 0) {
+            release_kept_packet(*data);
+            if ((*(unsigned char *)(kept_packet_flags + *data * 0x32) & 1) != 0) {
                 end_closing_dialog();
             }
         }
         return;
     case 0xa:
-        send_packet(9, 0, event->player, 0, *(int *)(lparam));
+        send_packet(9, 0, packet->player, 0, *data);
         return;
     case 9:
         return;
@@ -91,38 +83,38 @@ void link_event(struct packet_header *event, int lparam)
         return;
     case 3:
         if (network.event_handler != 0) {
-            network.event_handler(lparam_2, (int)data);
+            network.event_handler(question, (int)&this_answer);
         }
-        send_packet(4, 0, event->player, 0, (int)data);
+        send_packet(4, 0, packet->player, 0, (int)&this_answer);
         return;
     case 4:
-        *(int *)(this_lparam + 0x14) = 1;
-        *(int *)(this_lparam + 0x10) = *(int *)((char *)transfer_header + 0x10);
-        *(struct block_24 *)(transfer_answers + event->player * 0x18) = *(struct block_24 *)(this_lparam);
-        transfer_packets_done++;
-        if (transfer_packets_done >= transfer_packets_sent && transfer_finished_call != 0 && transfer_packets_sent != 0) {
-            (*(int (*)())transfer_finished_call)((int)transfer_header);
+        their_answer->came = 1;
+        their_answer->kind = outgoing_transfer.question.kind;
+        outgoing_transfer.answers[packet->player] = *their_answer;
+        outgoing_transfer.done++;
+        if (outgoing_transfer.done >= outgoing_transfer.sent && outgoing_transfer.finished != 0 && outgoing_transfer.sent != 0) {
+            (*(int (*)())outgoing_transfer.finished)((int)&outgoing_transfer);
         }
         return;
     case 5:
         if (network.extra_handler != 0) {
-            network.extra_handler(event, lparam_5 + 4, (int)data);
+            network.extra_handler(packet, &asked->question, (int)&this_answer);
         }
-        send_packet(6, 0, event->player, 0, this_data, data[0]);
+        send_packet(6, 0, packet->player, 0, this_answer.data, this_answer.value);
         return;
     case 6:
-        if (*(int *)player_question != 0) {
-            (*(int (*)())*(int *)player_question)(event, (int)(player_question + 4), lparam);
+        if (player_question.answered != 0) {
+            (*(int (*)())player_question.answered)(packet, (int)&player_question.question, data);
         }
         return;
     case 7:
         if (network.event_handler != 0) {
-            network.event_handler(lparam_2, (int)data);
+            network.event_handler(question, (int)&this_answer);
         }
         return;
     default:
         if (network.packet_handler != 0) {
-            network.packet_handler(event, lparam);
+            network.packet_handler(packet, data);
         }
         return;
     }

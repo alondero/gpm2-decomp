@@ -15,7 +15,7 @@ void cull_packets(void)
 {
     int type_8;
     char after_8[52];
-    int record_8;
+    unsigned char *record_8;
     char before_2[100];
     int the_ptr5;
     int the_remaining;
@@ -33,9 +33,9 @@ continuation:
     sprintf(before_2, "$s B4 cull=%d", packet_count);
     log_network_text(before_2);
     the_remaining = packet_count * 0x7f;
-    record_8 = (int)stored_packets;
+    record_8 = stored_packets;
     for (i = 0; i < packet_count; i++) {
-        type_8 = *(unsigned char *)(record_8 + 4);
+        type_8 = record_8[4];
         the_ptr5 = record_8 + 5;
         the_ptr17 = record_8 + 0x17;
         if (type_8 == 2) {
@@ -44,7 +44,7 @@ continuation:
                     goto delete;
                 }
             }
-            record_8 += 0x7f;
+            record_8 += 127;
             goto loopend;
         }
     delete:

@@ -14,7 +14,7 @@ void draw_chosen_circuit(int redraw)
     int x_9;
     int the_screen;
     int unread;
-    int screen_pixel;
+    unsigned char *screen_pixel;
     int i;
     int y_j;
 
@@ -28,16 +28,16 @@ void draw_chosen_circuit(int redraw)
     draw_outline(x_9 - 2, y_j - 2, 0x44, 0x44, 0xb);
     draw_outline(x_9 - 1, y_j - 1, 0x42, 0x42, 0xa);
     draw_outline(x_9 - 3, y_j - 3, 0x46, 0x46, 0xa);
-    screen_pixel = offset + the_screen;
+    screen_pixel = (unsigned char *)(offset + the_screen);
     for (n = 0; n < 0x40; n++) {
         for (i = 0; i < 0x40; i++) {
-            if (*(unsigned char *)(screen_pixel) == 0x23) {
-                *(char *)(screen_pixel) = 0xb;
+            if (*screen_pixel == 0x23) {
+                *screen_pixel = 0xb;
             }
             screen_pixel++;
         }
-        screen_pixel -= 0x40;
-        screen_pixel += 0x280;
+        screen_pixel -= 64;
+        screen_pixel += 640;
     }
     if (redraw != 0) {
         show_area(x_9 - 4, y_j - 4, 0x48, 0x48);

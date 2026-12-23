@@ -56,7 +56,7 @@ void reassign_staff(void)
     char trimmed_7[32];
     int next_engineers[14];
     int old_designers_j[14];
-    int next;
+    int *next;
     int leaving_mechanics[14];
     int the_new_managers[14];
     char this_text[300];
@@ -140,7 +140,7 @@ void reassign_staff(void)
         }
     }
     for (the_lists.team = 0; the_lists.team < 0xd; the_lists.team++) {
-        next = (int)the_lists.people_leaving;
+        next = (int *)the_lists.people_leaving;
         the_lists.count = 0;
         if (teams[the_lists.team].control != 1) {
             continue;
@@ -152,10 +152,10 @@ void reassign_staff(void)
                 if (network.mode == 0 && teams[the_lists.team].control == 1) {
                     show_message_box(main_window, (int)this_text, load_text(0x2201), 0);
                 }
-                *(int *)(next) = 0;
-                next += 4;
-                *(int *)(next) = designers[old_designers_j[the_lists.team]].id;
-                next += 4;
+                *next = 0;
+                next++;
+                *next = designers[old_designers_j[the_lists.team]].id;
+                next++;
                 the_lists.count++;
             }
             if (the_old_engineers[the_lists.team] != -1 && next_engineers[the_lists.team] == -1) {
@@ -164,10 +164,10 @@ void reassign_staff(void)
                 if (network.mode == 0 && teams[the_lists.team].control == 1) {
                     show_message_box(main_window, (int)this_text, load_text(0x2201), 0);
                 }
-                *(int *)(next) = 1;
-                next += 4;
-                *(int *)(next) = engineers[the_old_engineers[the_lists.team]].id;
-                next += 4;
+                *next = 1;
+                next++;
+                *next = engineers[the_old_engineers[the_lists.team]].id;
+                next++;
                 the_lists.count++;
             }
             if (leaving_mechanics[the_lists.team] != -1 && next_mechanics[the_lists.team] == -1) {
@@ -176,10 +176,10 @@ void reassign_staff(void)
                 if (network.mode == 0 && teams[the_lists.team].control == 1) {
                     show_message_box(main_window, (int)this_text, load_text(0x2201), 0);
                 }
-                *(int *)(next) = 2;
-                next += 4;
-                *(int *)(next) = mechanics[leaving_mechanics[the_lists.team]].id;
-                next += 4;
+                *next = 2;
+                next++;
+                *next = mechanics[leaving_mechanics[the_lists.team]].id;
+                next++;
                 the_lists.count++;
             }
             if (the_lists.leaving_managers[the_lists.team] != -1 && the_new_managers[the_lists.team] == -1) {
@@ -188,10 +188,10 @@ void reassign_staff(void)
                 if (network.mode == 0 && teams[the_lists.team].control == 1) {
                     show_message_box(main_window, (int)this_text, load_text(0x2201), 0);
                 }
-                *(int *)(next) = 3;
-                next += 4;
-                *(int *)(next) = commercial_managers[the_lists.leaving_managers[the_lists.team]].id;
-                next += 4;
+                *next = 3;
+                next++;
+                *next = commercial_managers[the_lists.leaving_managers[the_lists.team]].id;
+                next++;
                 the_lists.count++;
             }
             if (network.mode != 0 && the_lists.team >= 0) {

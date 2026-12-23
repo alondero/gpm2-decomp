@@ -6,6 +6,7 @@
 #include <windows.h>
 #undef sprintf
 #include "network_state.h"
+#include "question.h"
 
 extern unsigned int page_choice_1;
 extern unsigned char game_folder;
@@ -17,23 +18,21 @@ int team_choice_answered();
 int save_or_load(int mode, char *name);
 unsigned int tell_players_leaving(void);
 int send_file(unsigned int target, LPCSTR name, unsigned char kind);
-int start_network_transfer(unsigned int target, unsigned int flags, unsigned int *header, int mode);
+int start_network_transfer(unsigned int target, unsigned int flags, struct network_question *header, int mode);
 int show_waiting_notice(void);
 int sprintf();
 
 void link_team_selection_panel_action(void)
 {
     char this_text[100];
-    int values_7[4];
-    unsigned int the_command;
-    int unused_1;
+    struct network_question question;
 
     switch (panel_control) {
     case 0:
         show_waiting_notice();
-        the_command = 2;
-        values_7[0] = page_choice_1;
-        start_network_transfer(0xfc, 0, values_7, (void *)team_choice_answered);
+        question.kind = 2;
+        question.value = page_choice_1;
+        start_network_transfer(0xfc, 0, &question, (void *)team_choice_answered);
         break;
     case 1:
         close_panel(4);

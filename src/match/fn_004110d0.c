@@ -8,16 +8,16 @@ int capitalise_words(int text)
 {
     int i;
     unsigned char flag_j;
-    int the_text;
+    char *the_text;
 
     flag_j = 1;
-    the_text = text;
+    the_text = (char *)text;
     for (i = 0; strlen(text) > i; i++) {
         if (flag_j != 0) {
-            *(char *)(the_text) = toupper(*(char *)(the_text));
+            *the_text = toupper(*the_text);
             flag_j = 0;
         }
-        switch (*(char *)(the_text)) {
+        switch (*the_text) {
         case 0x20:
         case 0x2a:
         case 0x2c:

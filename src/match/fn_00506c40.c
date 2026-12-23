@@ -4,22 +4,17 @@
 #include "packet.h"
 #include "network_state.h"
 #include "network.h"
+#include "question.h"
 
 extern int outgoing_data;
 extern char unread_packet_bytes[];
 extern char outgoing_blocks[];
 extern char kept_packet_memory[];
-extern char transfer_header[];
-extern int transfer_packets_sent;
 extern int transfer_was_cancelled;
-extern char arriving_header[];
-extern int arriving_sent;
-extern int arriving_done;
 extern int packet_count;
 extern struct packet_header outgoing_event;
 extern int link_is_blocked;
 extern int send_packet_is_running;
-struct block_132 { char bytes[132]; };
 extern int link_event();
 extern int clear_shown_transfer();
 extern int no_action();
@@ -35,11 +30,11 @@ int send_packet(int type, int send_options, int target, int flags, int data)
     struct packet_header report;
     int result_o;
     char unused_8[8];
-    int next_argument_3;
+    int *next_argument_3;
     int packet_data;
     int value;
     struct packet_header this_header;
-    int transfer;
+    struct network_transfer *transfer;
     int link_app_3;
     int the_unread;
     int kept_packet;
@@ -79,7 +74,7 @@ LAB_00506c8e:
         if (network.mode == 2) {
         }
     }
-    next_argument_3 = (int)&data;
+    next_argument_3 = (int *)&data;
     clear_shown_transfer();
     if (network.mode == 0x63 || network.mode == 1) {
         (*(int (__fastcall *)(int))*(int *)(*(int *)(link_app_3 + 0x866) + 0x54))(*(int *)(link_app_3 + 0x866));
@@ -116,8 +111,8 @@ LAB_00506c8e:
     this_header.player = network.player;
     switch (type) {
     case 0:
-        next_argument_3 += 4;
-        text_9 = *(int *)(next_argument_3 - 4);
+        next_argument_3++;
+        text_9 = next_argument_3[-1];
         this_lparam = text_9;
         this_header.size = strlen(text_9) + 1;
         break;
@@ -125,51 +120,51 @@ LAB_00506c8e:
         flags |= 8;
         break;
     case 0xa:
-        next_argument_3 += 4;
-        value = *(int *)(next_argument_3 - 4);
+        next_argument_3++;
+        value = next_argument_3[-1];
         this_lparam = (int)&value;
         this_header.size = 4;
         break;
     case 1:
-        next_argument_3 += 4;
-        this_lparam = *(int *)(next_argument_3 - 4);
+        next_argument_3++;
+        this_lparam = next_argument_3[-1];
         this_header.size = 0;
         break;
     case 8:
-        next_argument_3 += 4;
-        value = *(int *)(next_argument_3 - 4);
+        next_argument_3++;
+        value = next_argument_3[-1];
         this_lparam = (int)&value;
         this_header.size = 4;
         break;
     case 3:
     case 7:
-        next_argument_3 += 4;
-        transfer = *(int *)(next_argument_3 - 4);
-        this_lparam = transfer;
+        next_argument_3++;
+        transfer = (struct network_transfer *)next_argument_3[-1];
+        this_lparam = (int)transfer;
         this_header.size = 0x84;
         break;
     case 4:
-        next_argument_3 += 4;
-        packet_data = *(int *)(next_argument_3 - 4);
+        next_argument_3++;
+        packet_data = next_argument_3[-1];
         this_lparam = packet_data;
         this_header.size = 0x18;
         break;
     case 5:
-        next_argument_3 += 4;
-        this_lparam = *(int *)(next_argument_3 - 4);
+        next_argument_3++;
+        this_lparam = next_argument_3[-1];
         this_header.size = 0x1c;
         break;
     case 6:
-        next_argument_3 += 4;
-        this_lparam = *(int *)(next_argument_3 - 4);
-        next_argument_3 += 4;
-        this_header.size = *(int *)(next_argument_3 - 4);
+        next_argument_3++;
+        this_lparam = next_argument_3[-1];
+        next_argument_3++;
+        this_header.size = next_argument_3[-1];
         break;
     default:
-        next_argument_3 += 4;
-        this_lparam = *(int *)(next_argument_3 - 4);
-        next_argument_3 += 4;
-        this_header.size = *(int *)(next_argument_3 - 4);
+        next_argument_3++;
+        this_lparam = next_argument_3[-1];
+        next_argument_3++;
+        this_header.size = next_argument_3[-1];
         break;
     }
     outgoing_event = this_header;
@@ -177,17 +172,17 @@ LAB_00506c8e:
     if (type == 3) {
         for (p = the_other_player; the_player >= p; p++) {
             if ((network.player == p && target != 0xfe) || network.player != p) {
-                (*(int *)(transfer + 0x18))++;
-                if (transfer != (int)transfer_header) {
-                    transfer_packets_sent++;
+                transfer->sent++;
+                if (transfer != &outgoing_transfer) {
+                    outgoing_transfer.sent++;
                 }
             }
         }
-        *(struct block_132 *)arriving_header = *(struct block_132 *)transfer_header;
+        arriving_transfer = outgoing_transfer;
     }
     else {
-        arriving_sent = 0;
-        arriving_done = 0;
+        arriving_transfer.sent = 0;
+        arriving_transfer.done = 0;
     }
     memset((int)unread_packet_bytes, 0, 0x10);
     for (p = the_other_player; the_player >= p; p++) {

@@ -10,25 +10,25 @@ extern int send_packet();
 
 void send_fitted_parts(int team, int seat)
 {
-    int data_2;
+    char *data_2;
     char the_data[44];
     struct chassis *car_chassis;
     int this_component;
 
-    data_2 = (int)the_data;
+    data_2 = the_data;
     car_chassis = &chassis[team][seat];
     if (network.mode != 0) {
-        *(char *)(data_2) = (char)team;
+        *data_2 = (char)team;
         data_2++;
-        *(char *)(data_2) = (char)seat;
+        *data_2 = (char)seat;
         data_2++;
         for (this_component = 0; this_component < 0x13; this_component++) {
-            *(char *)(data_2) = fitted_part(team, seat, this_component, 0, 2);
+            *data_2 = fitted_part(team, seat, this_component, 0, 2);
             data_2++;
-            *(char *)(data_2) = car_chassis->condition[this_component];
+            *data_2 = car_chassis->condition[this_component];
             data_2++;
         }
-        *(int *)(data_2) = teams[team].cash;
+        *(int *)data_2 = teams[team].cash;
         send_packet(0x68, 0, 0xfe, 0, (int)the_data, 0x2c);
     }
 }

@@ -34,7 +34,7 @@ int __stdcall child_window_message(int handle, int message, int wparam, int lpar
     struct rect area_m;
     char the_paint[64];
     int this_window;
-    int the_lparam;
+    int *the_lparam;
     int dc_2;
 
     switch (message & 0xffff) {
@@ -113,9 +113,9 @@ int __stdcall child_window_message(int handle, int message, int wparam, int lpar
     case 0x24:
         the_other_window = window_with_handle(handle);
         if (the_other_window != -1) {
-            the_lparam = lparam;
-            *(int *)(the_lparam + 0x20) = windows[the_other_window].width;
-            *(int *)(the_lparam + 0x24) = windows[the_other_window].height;
+            the_lparam = (int *)lparam;
+            the_lparam[8] = windows[the_other_window].width;
+            the_lparam[9] = windows[the_other_window].height;
         }
         return 0;
     case 0x10:

@@ -23,7 +23,7 @@ void give_computer_assistants(void)
     int mechanics_base_3;
     int team_total_6;
     int this_roll;
-    int this_teams;
+    char *this_teams;
     int roll_a;
     int j;
     char order[16];
@@ -31,7 +31,7 @@ void give_computer_assistants(void)
     int roll_range_k;
     int assistants_8;
 
-    this_teams = (int)order;
+    this_teams = order;
     unread_list_j[0] = 3;
     unread_list_j[1] = 4;
     unread_list_j[2] = 0xff;
@@ -43,7 +43,7 @@ void give_computer_assistants(void)
     unread_list_j[8] = 0xff;
     team_total_6 = order_computer_teams(this_teams);
     for (j = 0; j <= team_total_6; j++) {
-        other_team = *(char *)(this_teams);
+        other_team = *this_teams;
         this_teams++;
         if (j < 3) {
             assistants_n = 0x1e;

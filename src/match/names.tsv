@@ -2615,10 +2615,7 @@ outgoing_data	0x0054e8c8	send_packet keeps its data; write_link_packet copies it
 modal_text	0x0054e8d0	drawn in dialog 0x88
 connecting_timer_proc	0x0055d420	SetTimer in the timed notice
 connecting_timer_id	0x0055d424	close_timed_notice, KillTimer
-transfer_header	0x0055d530	start_network_transfer copies the packet header here
-transfer_packets_sent	0x0055d548	send_packet counts them
-transfer_packets_done	0x0055d54c	link_event counts them
-transfer_finished_call	0x0055d5b0	link_event calls it when as many packets are done as sent
+outgoing_transfer	0x0055d530	struct network_transfer in question.h; start_network_transfer
 notice_was_cancelled	0x0055d5c8	notice_dialog sets it; close_notice answers with it
 notice_shown	0x0055d5d0	open_notice sets it; close_notice checks it
 packet_write_point	0x0055dba8	add_packet_byte writes there
@@ -2632,9 +2629,7 @@ sent_file_kind	0x0055dc38	send_file keeps its third parameter
 sent_file_target	0x0055dc3c	send_file keeps its target; 0xfb is everybody
 closing_dialog	0x0056c6a0	the handle of the dialog that EndDialog closes later
 closing_dialog_timer	0x0056c6a4	SetTimer in that dialog
-arriving_header	0x0056c6b0	send_packet copies transfer_header here
-arriving_sent	0x0056c6c8	compared with arriving_done
-arriving_done	0x0056c6cc	compared with arriving_sent
+arriving_transfer	0x0056c6b0	struct network_transfer in question.h; send_packet copies outgoing_transfer here
 modal_dialog_proc	0x0056c740	DialogBoxParamA of dialog 0x88
 modal_title	0x0057b300	SetWindowTextA of dialog 0x88
 baton_hold_ticks	0x0057b3c8	set_baton_times, a tenth of its first parameter
@@ -2666,7 +2661,7 @@ window_stack_framebuffer	0x005b0170	push_window keeps framebuffer
 window_stack_saved_screen	0x005b01a0	push_window keeps saved_screen
 window_stack_handle	0x005b01d0	push_window keeps window_handle
 window_draw_calls	0x0058ab10	create_window keeps the draw function by window
-window_places	0x0058ab30	find_window_place, 0x14 bytes for each kind of window
+window_places	0x0058ab30	7 records; layout in window_place.h; find_window_place
 window_place_count	0x005b0204	remember_window_place
 course_mark_y	0x005b0138	draw_car_on_course restores the area round it
 course_mark_x	0x005b0200	draw_car_on_course restores the area round it
@@ -3300,16 +3295,11 @@ kept_packet_waiting	0x0055d43c	link_event: players that have not answered
 kept_packet_answered	0x0055d444	link_event: one byte for each player
 kept_packet_memory	0x0055d44c	GlobalFree
 kept_packet_flags	0x0055d451	bit 0 closes the dialog when all have answered
-transfer_answers	0x0055d550	24 bytes for each player, copied by link_event
-transfer_answer_came	0x0055d564	start_network_transfer clears it for each player
 notice_dialog_call	0x0055d5c0	open_notice: notice_dialog
 notice_text	0x0055d5d4	open_notice copies the text here; notice_dialog draws it
 serial_input	0x0055d6a0	read_serial_link
 player_question	0x0055dbb0	ask_other_players: the function for the answer, then the question
 closing_packet_number	0x0056c6a8	show_closing_dialog; sent with packet 9
-arriving_kind	0x0056c6c0	answer_arrived_packets; 0x75 is answered with 0
-arriving_answers	0x0056c6d0	24 bytes for each player
-arriving_answer_came	0x0056c6e4	answer_arrived_packets
 modal_dialog_is_open	0x0056c744	show_modal_message; nothing sets it to 1
 packet_reply	0x0056c820	read_serial_link: 0xa1, then the reason
 outgoing_event	0x0057b2a0	send_packet: the 18 byte header of the packet
@@ -3407,3 +3397,9 @@ unread_race_flag_5	0x0061b26c	one byte; saved, never read
 unread_race_flag_6	0x0066e507	one byte; saved, never read
 tv_queue_block	0x006510d1	queue_tv_event queues only while it is 0, 1 or 10; race_step clears it, nothing sets it
 unread_time_control_byte	0x00716259	reset_game_data and time_control_panel_action clear it; never read
+unread_transfer_30	0x0055dbe4	show_transfer_progress copies it from struct zmodem_transfer; nothing reads it
+unread_transfer_40	0x0055dbe8	show_transfer_progress copies it from struct zmodem_transfer; nothing reads it
+unread_transfer_38	0x0055dbf0	show_transfer_progress copies it from struct zmodem_transfer; nothing reads it
+unread_transfer_4c	0x0055dbf4	show_transfer_progress copies it from struct zmodem_transfer; nothing reads it
+unread_transfer_size	0x0055dbf8	show_transfer_progress copies it from struct zmodem_transfer; nothing reads it
+unread_transfer_5a	0x0055dbfc	show_transfer_progress copies it from struct zmodem_transfer; nothing reads it

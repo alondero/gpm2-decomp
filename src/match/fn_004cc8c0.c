@@ -37,7 +37,7 @@ void fill_empty_seats(int team, int other_team)
         int the_values[6];
     } packet_a;
     struct driver *driver_2;
-    int compound_9;
+    short *compound_9;
     int session_n;
     int durability_2;
     int *out_2;
@@ -68,9 +68,9 @@ void fill_empty_seats(int team, int other_team)
                     }
                     else {
                         if (driver_has_next_contract(slot_9) != 0) {
-                            compound_9 = (int)next_contract(row_2, session_n);
-                            if (*(short *)(compound_9 + 0x32) > 0) {
-                                durability_2 = (int)*(short *)(compound_9 + 0x32);
+                            compound_9 = (short *)next_contract(row_2, session_n);
+                            if (compound_9[25] > 0) {
+                                durability_2 = (int)compound_9[25];
                             }
                             else {
                                 durability_2 = 1;

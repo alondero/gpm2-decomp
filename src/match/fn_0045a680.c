@@ -24,7 +24,7 @@ extern int sprintf();
 
 void draw_part_shelf_panel(void)
 {
-    int this_part_owned;
+    unsigned char *this_part_owned;
     unsigned char the_column_offsets[16];
     char other_name[52];
     unsigned char shelf_offsets[16];
@@ -39,7 +39,7 @@ void draw_part_shelf_panel(void)
 
     part_n = 0;
     flag_p = 0;
-    this_part_owned = (int)(teams[player_team].part_owned[page_choice_3]);
+    this_part_owned = (unsigned char *)(teams[player_team].part_owned[page_choice_3]);
     unread[0] = 0;
     unread[1] = 0;
     unread[2] = 0;
@@ -95,13 +95,13 @@ void draw_part_shelf_panel(void)
     sprintf((int)other_name, "part\\part%d.edy", page_choice_3);
     load_file((int)other_name, graphics_buffer, 0xa500);
     for (; part_n < 0x10; part_n++) {
-        if (*(unsigned char *)(this_part_owned) >= 8) {
-            the_shown_part = *(unsigned char *)(this_part_owned) - 8;
+        if (*this_part_owned >= 8) {
+            the_shown_part = *this_part_owned - 8;
         }
         else {
-            the_shown_part = *(unsigned char *)(this_part_owned);
+            the_shown_part = *this_part_owned;
         }
-        if (parts[(page_choice_3 << 4) + part_n].cost >= 0 && *(unsigned char *)(this_part_owned) != 0x10) {
+        if (parts[(page_choice_3 << 4) + part_n].cost >= 0 && *this_part_owned != 0x10) {
             if (marked_part == part_n) {
                 frame_colour = 0xb;
                 shade_6 = 0;
@@ -116,7 +116,7 @@ void draw_part_shelf_panel(void)
             draw_bevel(left_j, top_k, left_j + 0x3c, top_k + 0x2c, frame_colour, frame_colour, 0);
         }
         this_part_owned++;
-        if (*(unsigned char *)(this_part_owned) >= 8 && flag_p == 0) {
+        if (*this_part_owned >= 8 && flag_p == 0) {
             load_file_block((int)other_name, graphics_buffer, 0xa500, 1);
             flag_p = 1;
         }

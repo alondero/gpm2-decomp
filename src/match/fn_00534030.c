@@ -29,14 +29,14 @@ extern int player_ready_team;
 extern int teams_topic;
 extern int freed_team;
 extern int own_machine;
-extern char known_machine_count[];
+extern int known_machine_count;
 extern char computer_name[];
 extern int player_ready_string;
 extern int joiner_string;
 extern char dde_dialog_result;
 extern int packet_topic;
 extern int can_send_string;
-extern char new_machine[];
+extern int new_machine;
 extern int host_dialog;
 extern int test_connection_string;
 extern char dde_topic_name[];
@@ -178,9 +178,9 @@ int __stdcall dde_callback(int type, int format, int lparam, int topic, int item
         if (game_is_hosted == 0) {
             return 0;
         }
-        *(int *)new_machine = find_free_machine();
-        link_machines[*(int *)new_machine].player = *(char *)new_machine;
-        if (*(int *)new_machine == 4) {
+        new_machine = find_free_machine();
+        link_machines[new_machine].player = *(char *)&new_machine;
+        if (new_machine == 4) {
             return 0;
         }
         DdeQueryStringA(dde_instance, item, (int)the_asked_name, 0x80, 0);
@@ -208,11 +208,11 @@ int __stdcall dde_callback(int type, int format, int lparam, int topic, int item
         if (allocate((int)&this_lparam, this_wparam) == 0) {
             DdeGetData(data, this_lparam, this_wparam, 0);
             if (DdeCmpStringHandles(item, joiner_string) == 0) {
-                *(int *)new_machine = find_free_machine();
-                strcpy((int)(link_machines[*(int *)new_machine].name), this_lparam);
-                link_machines[*(int *)new_machine].conversation = lparam;
+                new_machine = find_free_machine();
+                strcpy((int)(link_machines[new_machine].name), this_lparam);
+                link_machines[new_machine].conversation = lparam;
                 freed_team = first_free_team();
-                strcpy((int)(link_machines[*(int *)new_machine].team_name), (int)(short_team_names + freed_team * 0xa));
+                strcpy((int)(link_machines[new_machine].team_name), (int)(short_team_names + freed_team * 0xa));
                 list_machines(host_dialog);
                 list_free_teams(host_dialog);
                 dde_connections++;
@@ -242,18 +242,18 @@ int __stdcall dde_callback(int type, int format, int lparam, int topic, int item
                             if (DdeCmpStringHandles(item, slave_leaving_string) == 0) {
                                 own_machine = find_machine(this_lparam);
                                 memcpy((int)received_machines, (int)link_machines, 0x118);
-                                *(int *)known_machine_count = 0;
+                                known_machine_count = 0;
                                 for (f = 0; f < 4; f++) {
                                     link_machines[f].conversation = 0;
                                     link_machines[f].name[0] = 0;
                                     if (f == own_machine) {
                                         continue;
                                     }
-                                    strcpy((int)(link_machines[*(int *)known_machine_count].name), (int)(received_machines + f * 0x46));
-                                    link_machines[*(int *)known_machine_count].conversation = *(int *)((received_machines + 20) + f * 0x46);
-                                    strcpy((int)(link_machines[*(int *)known_machine_count].team_name), (int)(received_machines + f * 0x46 + 0x18));
-                                    link_machines[*(int *)known_machine_count].player = *(char *)known_machine_count;
-                                    (*(int *)known_machine_count)++;
+                                    strcpy((int)(link_machines[known_machine_count].name), (int)(received_machines + f * 0x46));
+                                    link_machines[known_machine_count].conversation = *(int *)((received_machines + 20) + f * 0x46);
+                                    strcpy((int)(link_machines[known_machine_count].team_name), (int)(received_machines + f * 0x46 + 0x18));
+                                    link_machines[known_machine_count].player = *(char *)&known_machine_count;
+                                    (known_machine_count)++;
                                 }
                                 dde_connections--;
                                 list_machines(host_dialog);

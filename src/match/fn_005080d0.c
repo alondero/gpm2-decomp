@@ -1,16 +1,21 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005080d0.
 
-extern int sent_file_data;
+extern int unread_transfer_30;
+extern int unread_transfer_40;
 extern int shown_transfer_bytes;
+extern int unread_transfer_38;
+extern int unread_transfer_4c;
+extern int unread_transfer_size;
+extern int unread_transfer_5a;
 
 void clear_shown_transfer()
 {
-    (&sent_file_data)[1] = 4294967295;
-    (&sent_file_data)[2] = 4294967295;
-    shown_transfer_bytes = 4294967295;
-    (&shown_transfer_bytes)[1] = 4294967295;
-    (&shown_transfer_bytes)[2] = 4294967295;
-    (&shown_transfer_bytes)[3] = 4294967295;
-    (&shown_transfer_bytes)[4] = 4294967295;
+    unread_transfer_30 = -1;
+    unread_transfer_40 = -1;
+    shown_transfer_bytes = -1;
+    unread_transfer_38 = -1;
+    unread_transfer_4c = -1;
+    unread_transfer_size = -1;
+    unread_transfer_5a = -1;
 }

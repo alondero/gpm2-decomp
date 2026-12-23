@@ -3,11 +3,11 @@
 
 extern int toupper();
 
-void upper_case(int text)
+void upper_case(char *text)
 {
     char the_letter;
 
-    while ((the_letter = *(char *)(text)) != 0) {
+    while ((the_letter = *text) != 0) {
         if ((unsigned char)the_letter > 0x7f) {
             switch (the_letter) {
             case -4:
@@ -23,11 +23,11 @@ void upper_case(int text)
                 the_letter = 0xd6;
                 break;
             }
-            *(char *)(text) = the_letter;
+            *text = the_letter;
             text++;
         }
         else {
-            *(char *)(text) = toupper(the_letter);
+            *text = toupper(the_letter);
             text++;
         }
     }

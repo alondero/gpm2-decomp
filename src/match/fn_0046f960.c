@@ -3,7 +3,7 @@
 
 
 extern char text_field_text[52];
-extern char pressed_key[];
+extern int pressed_key;
 extern int panel_control;
 extern int active_control;
 extern int last_text_field;
@@ -44,7 +44,7 @@ void text_field_key(void)
     char letter_2;
 
     flag_a = 0;
-    letter_2 = *(char *)pressed_key;
+    letter_2 = *(char *)&pressed_key;
     result_a = 0;
     if (((short)GetKeyState(0x14) & 1) != 0) {
         flag_a = 1;
@@ -57,7 +57,7 @@ void text_field_key(void)
             flag_a = 1;
         }
     }
-    switch (*(int *)pressed_key) {
+    switch (pressed_key) {
     case 0x2d:
         text_field.overtype = 1 - text_field.overtype;
         break;
@@ -160,29 +160,29 @@ void text_field_key(void)
     case 0x67:
     case 0x68:
     case 0x69:
-        *(int *)pressed_key -= 0x30;
+        pressed_key -= 0x30;
         break;
     }
     letter_2 = 0;
-    if ((unsigned int)*(int *)pressed_key >= 0x41 && (unsigned int)*(int *)pressed_key <= 0x5a && (text_field.flags & 8) != 0) {
+    if ((unsigned int)pressed_key >= 0x41 && (unsigned int)pressed_key <= 0x5a && (text_field.flags & 8) != 0) {
         if (flag_a == 0) {
-            letter_2 = tolower(*(int *)pressed_key);
+            letter_2 = tolower(pressed_key);
         }
         else {
-            letter_2 = *(char *)pressed_key;
+            letter_2 = *(char *)&pressed_key;
         }
     }
     else {
-        if (((unsigned int)*(int *)pressed_key >= 0x30 && (unsigned int)*(int *)pressed_key <= 0x39) || *(int *)pressed_key == 0xbc) {
-            if (*(int *)pressed_key == 0xbc) {
+        if (((unsigned int)pressed_key >= 0x30 && (unsigned int)pressed_key <= 0x39) || pressed_key == 0xbc) {
+            if (pressed_key == 0xbc) {
                 letter_2 = 0x2c;
             }
             else {
-                letter_2 = *(char *)pressed_key;
+                letter_2 = *(char *)&pressed_key;
             }
         }
         else {
-            if (*(int *)pressed_key == 0x20 && (text_field.flags & 8) != 0) {
+            if (pressed_key == 0x20 && (text_field.flags & 8) != 0) {
                 letter_2 = 0x20;
             }
         }

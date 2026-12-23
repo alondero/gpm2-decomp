@@ -14,8 +14,8 @@ void draw_speed_graph(int car)
     int best_sample;
     int top_3;
     int the_bottom;
-    int best_speed_5;
-    int lap_speed_k;
+    unsigned char *best_speed_5;
+    unsigned char *lap_speed_k;
     int left_2;
     int flag_a;
     int top_4;
@@ -24,8 +24,8 @@ void draw_speed_graph(int car)
     int the_right;
 
     i = 0;
-    lap_speed_k = (int)cars[car].lap_speed;
-    best_speed_5 = (int)cars[car].best_speed;
+    lap_speed_k = (unsigned char *)cars[car].lap_speed;
+    best_speed_5 = (unsigned char *)cars[car].best_speed;
     if (race_view_on == 0 || cars[car].seat != race_seat || cars[car].team != race_team) {
     }
     else {
@@ -41,7 +41,7 @@ void draw_speed_graph(int car)
             top_3 = 0x94;
             top_4 = 0xb6;
             for (i = 0; i < 0xdc; i++) {
-                the_bottom = 0xb6 - (*(unsigned char *)(best_speed_5) >> 1);
+                the_bottom = 0xb6 - (*best_speed_5 >> 1);
                 best_speed_5++;
                 the_bottom = the_bottom < 0xaa ? the_bottom : 0xaa;
                 top_4 = top_4 < 0xaa ? top_4 : 0xaa;
@@ -52,15 +52,15 @@ void draw_speed_graph(int car)
                 top_4 = the_bottom;
             }
         }
-        best_speed_5 = (int)cars[car].best_speed;
+        best_speed_5 = (unsigned char *)cars[car].best_speed;
         left_2 = 0x17;
         the_right = left_2;
         top_3 = 0xb6;
         top_4 = top_3;
         top_3 = 0xb6 - (cars[car].lap_speed[0] >> 1);
-        top_4 = (*(unsigned char *)(best_speed_5) - *(unsigned char *)(lap_speed_k) >> 3) + 0x94;
+        top_4 = (*best_speed_5 - *lap_speed_k >> 3) + 0x94;
         for (i = 0; cars[car].sample_count > i; i++) {
-            the_bottom = 0xb6 - (*(unsigned char *)(lap_speed_k) >> 1);
+            the_bottom = 0xb6 - (*lap_speed_k >> 1);
             the_bottom = the_bottom < 0xaa ? the_bottom : 0xaa;
             top_3 = top_3 < 0xaa ? top_3 : 0xaa;
             draw_line(left_2, top_3, the_right, the_bottom, 0x19);
@@ -70,14 +70,14 @@ void draw_speed_graph(int car)
             left_2 = the_right;
             the_right++;
         }
-        lap_speed_k = (int)cars[car].lap_speed;
-        best_speed_5 = (int)cars[car].best_speed;
+        lap_speed_k = (unsigned char *)cars[car].lap_speed;
+        best_speed_5 = (unsigned char *)cars[car].best_speed;
         if (cars[car].laps_since_pit > flag_a) {
             left_2 = 0x17;
             the_right = left_2;
             for (i = 0; cars[car].sample_count > i; i++) {
-                best_sample = *(unsigned char *)(best_speed_5);
-                speed_now_2 = *(unsigned char *)(lap_speed_k);
+                best_sample = *best_speed_5;
+                speed_now_2 = *lap_speed_k;
                 the_bottom = (best_sample - speed_now_2) / 8 + 0x94;
                 the_bottom = the_bottom < 0xaa ? the_bottom : 0xaa;
                 top_4 = top_4 < 0xaa ? top_4 : 0xaa;

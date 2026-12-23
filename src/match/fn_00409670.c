@@ -20,13 +20,13 @@ void draw_see_through_picture(int picture, int x, int y, int width, int height, 
     int shade_rows[13];
     int a;
     int p;
-    int mixed_picture_n;
-    int saved_n;
-    int this_pictures;
+    char *mixed_picture_n;
+    unsigned char *saved_n;
+    unsigned char *this_pictures;
 
-    saved_n = saved_screen;
-    this_pictures = pictures;
-    mixed_picture_n = (int)mixed_picture;
+    saved_n = (unsigned char *)saved_screen;
+    this_pictures = (unsigned char *)pictures;
+    mixed_picture_n = mixed_picture;
     shade_rows[0] = 0;
     shade_rows[1] = 0;
     shade_rows[2] = 0x100;
@@ -48,17 +48,17 @@ void draw_see_through_picture(int picture, int x, int y, int width, int height, 
     }
     for (a = 0; a < height; a++) {
         for (p = 0; p < width; p++) {
-            if (*(unsigned char *)(this_pictures) <= 6 && *(unsigned char *)(this_pictures) != 0) {
-                *(char *)(mixed_picture_n) = *(char *)(shading + *(unsigned char *)(saved_n) + shade);
+            if (*this_pictures <= 6 && *this_pictures != 0) {
+                *mixed_picture_n = *(char *)(shading + *saved_n + shade);
             }
             else {
-                *(char *)(mixed_picture_n) = *(char *)(this_pictures);
+                *mixed_picture_n = *this_pictures;
             }
             saved_n++;
             this_pictures++;
             mixed_picture_n++;
         }
-        saved_n += 0x280;
+        saved_n += 640;
         saved_n -= width;
     }
     draw_picture(0, x, y, width, height, (int)mixed_picture);

@@ -14,14 +14,14 @@ void draw_movie_word_changes(int pixels)
     int x;
     int y;
     int x_2;
-    int pixels_2;
+    unsigned char *pixels_2;
     short the_words;
     int the_count;
-    int the_pixels;
+    short *the_pixels;
 
     y_2 = movie_width + movie_x - 1;
-    pixels_2 = pixels;
-    the_words = *(short *)(pixels_2);
+    pixels_2 = (unsigned char *)pixels;
+    the_words = *(short *)pixels_2;
     pixels_2 += 2;
     y = movie_y;
     goto LAB_004ed9e6;
@@ -30,7 +30,7 @@ LAB_004ed9d9:
     y -= (short)x_2;
 LAB_004ed9e6:
     ;
-    *(short *)&x_2 = *(short *)(pixels_2);
+    *(short *)&x_2 = *(short *)pixels_2;
     pixels_2 += 2;
     if ((short)x_2 >= 0) {
     }
@@ -39,7 +39,7 @@ LAB_004ed9e6:
             goto LAB_004ed9d9;
         }
         set_movie_pixel((short)x_2, y_2, y);
-        *(short *)&x_2 = *(short *)(pixels_2);
+        *(short *)&x_2 = *(short *)pixels_2;
         pixels_2 += 2;
         if ((short)x_2 == 0) {
             y++;
@@ -53,9 +53,9 @@ LAB_004ed9e6:
     x = movie_x;
 LAB_004eda6f:
     ;
-    x += *(unsigned char *)(pixels_2);
+    x += *pixels_2;
     pixels_2++;
-    the_count = *(char *)(pixels_2);
+    the_count = (char)*pixels_2;
     pixels_2++;
     if ((the_count += the_count) >= 0) {
         copy_movie_pixels(x, y, pixels_2, the_count);
@@ -73,9 +73,9 @@ LAB_004eda6f:
     }
     else {
         the_count = -the_count;
-        the_pixels = pixels_2;
+        the_pixels = (short *)pixels_2;
         pixels_2 += 2;
-        repeat_movie_pair(x, y, *(short *)(the_pixels), the_count >> 1);
+        repeat_movie_pair(x, y, *the_pixels, the_count >> 1);
         x += the_count;
         (*(short *)&x_2)--;
         if ((short)x_2 != 0) {

@@ -19,17 +19,17 @@ void give_teams_parts(void)
 {
     int the_part;
     int i;
-    int teams_p;
+    unsigned char *teams_p;
     int the_component;
     int the_team;
     int team_total_4;
     char this_team_order[16];
 
-    teams_p = (int)this_team_order;
+    teams_p = (unsigned char *)this_team_order;
     i = 0;
     team_total_4 = order_computer_teams(teams_p);
     for (i = 0; team_total_4 >= i; i++) {
-        the_team = *(unsigned char *)(teams_p);
+        the_team = *teams_p;
         teams_p++;
         for (the_component = 0; the_component < 0x13; the_component++) {
             if (i < 3) {

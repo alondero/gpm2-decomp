@@ -18,12 +18,12 @@ extern int label_letter_width(char);
 extern int panel_x;
 extern int panel_y;
 
-void add_panel_control(int value, int label, int x, int y, int tiles, int key, int key_position, int picture, int flags)
+void add_panel_control(int value, char *label, int x, int y, int tiles, int key, int key_position, int picture, int flags)
 {
     int height;
     int middle_width;
     int this_underline_x;
-    int label_a;
+    char *label_a;
 
     height = 0x1a;
     this_underline_x = 0;
@@ -123,16 +123,16 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
     panel_controls[panel_control_count].right = panel_controls[panel_control_count].left + tiles;
     panel_controls[panel_control_count].bottom = panel_controls[panel_control_count].top + height;
     if (key != 0 && key_position != 0 && (*(int *)((char *)&key + 1) & 0x40) == 0) {
-        key = tolower(*(char *)(key_position + label - 1));
+        key = tolower(label[key_position - 1]);
     }
     panel_controls[panel_control_count].key = key;
     panel_controls[panel_control_count].underline_width = 0;
     panel_controls[panel_control_count].underline_x = 0;
     this_underline_x = 0;
     if (label_a != 0) {
-        while (*(char *)(label_a) != 0) {
+        while (*label_a != 0) {
             if (--key_position == 0) {
-                panel_controls[panel_control_count].underline_width = label_letter_width(*(char *)(label_a)) - 1;
+                panel_controls[panel_control_count].underline_width = label_letter_width(*label_a) - 1;
                 panel_controls[panel_control_count].underline_x = this_underline_x;
             }
             this_underline_x += label_letter_width(*(char *)(label_a++));

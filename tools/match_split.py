@@ -83,8 +83,12 @@ COUNTED = re.compile(r"\b(?:send_packet|send_link_packet|memcpy|memset|memmove|_
 ADDRESS = r"(?:\((?:unsigned )?(?:int|char|short|void|DWORD|DWORD_PTR|LPARAM)\s*\**\)\s*|\()*&?\s*%s\s*\.\s*(\w+)(?:\[0\])?\)*"
 
 
-# Windows functions that read or write a structure: the argument with its address, and its bytes.
-SIZED = {"BeginPaint": (1, 64), "ClientToScreen": (1, 8), "CreateBrushIndirect": (0, 12), "DispatchMessageA": (0, 28),
+# Functions that read or write a structure: the argument with its address, and its bytes. The first ones are the
+# game's own (question.h); the others belong to Windows.
+SIZED = {"start_network_transfer": (2, 24), "request_transfer": (2, 24), "ask_other_players": (2, 24),
+         "event_handler": (1, 24), "extra_handler": (2, 24), "packet_handler": (0, 18),
+         "create_window": (2, 16), "remember_window_place": (1, 16),
+         "BeginPaint": (1, 64), "ClientToScreen": (1, 8), "CreateBrushIndirect": (0, 12), "DispatchMessageA": (0, 28),
          "DrawTextA": (3, 16), "EndPaint": (1, 64), "FillRect": (1, 16), "FrameRect": (1, 16), "GetClientRect": (1, 16),
          "GetCursorPos": (0, 8), "GetMessageA": (0, 28), "GetTextMetricsA": (1, 56), "GetUpdateRect": (1, 16),
          "GetWindowRect": (1, 16), "InvalidateRect": (1, 16), "IsDialogMessageA": (1, 28), "PeekMessageA": (0, 28),

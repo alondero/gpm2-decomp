@@ -9,13 +9,13 @@ int find_driver(unsigned int team, unsigned int seat);
 unsigned int contract_can_be_offered(unsigned int team, unsigned int seat)
 {
     int row;
-    int info;
+    char *info;
 
     row = find_driver(team, seat) - 1;
-    info = next_contract(team, seat);
-    if ((unsigned int)(unsigned char)*(char *)(info + 0x30) != 0) {
+    info = (char *)next_contract(team, seat);
+    if ((unsigned int)(unsigned char)info[48] != 0) {
         if (row >= 0) {
-            if ((int)drivers[row].contract_races_left >= (int)*(short *)(info + 0x32)) {
+            if ((int)drivers[row].contract_races_left >= (int)*(short *)&info[50]) {
                 return 0;
             }
         }

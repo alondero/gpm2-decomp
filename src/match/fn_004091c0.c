@@ -5,14 +5,14 @@ extern int picture_target;
 extern int picture_target_start;
 extern int framebuffer;
 
-void draw_picture(int picture, int x, int y, int width, int height, int pictures)
+void draw_picture(int picture, int x, int y, int width, int height, unsigned char *pictures)
 {
     int unread_8;
     int the_pictures;
     int i;
     int j;
 
-    the_pictures = pictures;
+    the_pictures = (int)pictures;
     if (picture < 0) {
     }
     else {
@@ -35,8 +35,8 @@ void draw_picture(int picture, int x, int y, int width, int height, int pictures
                         unread_8 = picture_target;
                         for (j = 0; height > j; j++) {
                             for (i = 0; width > i; i++) {
-                                if (*(unsigned char *)(pictures) != 0) {
-                                    *(char *)(picture_target) = *(char *)(pictures);
+                                if (*pictures != 0) {
+                                    *(char *)(picture_target) = *pictures;
                                 }
                                 pictures++;
                                 picture_target++;

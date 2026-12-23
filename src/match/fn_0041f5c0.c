@@ -4,7 +4,17 @@
 #include "network_state.h"
 #include "text.h"
 #include "control.h"
+#include "question.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
 extern char finish_network_transfer[];
 extern short page_context;
 extern int page_choice_1;
@@ -33,11 +43,7 @@ extern int strcpy();
 void recruitment_panel_action(void)
 {
     int person;
-    int this_header[2];
-    char unused_1[4];
-    char unused_3[4];
-    int unread_a;
-    int person_2;
+    struct network_question header;
     int row_2;
     char text[200];
 
@@ -88,10 +94,10 @@ void recruitment_panel_action(void)
             return;
         }
         if (network.mode != 0 && person < 0x20) {
-            unread_a = 0x47;
-            this_header[0] = staff_kind;
-            person_2 = person;
-            start_network_transfer(0xfe, 0, (int)this_header, (int)finish_network_transfer);
+            header.kind = 0x47;
+            header.value = staff_kind;
+            header.person = person;
+            start_network_transfer(0xfe, 0, (int)&header, (int)finish_network_transfer);
             return;
         }
         if (person <= 0x20) {
