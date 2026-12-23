@@ -24,14 +24,14 @@ void draw_qualifying_list(void)
     int j;
     int this_car;
     int this_other_car;
-    int local_2;
+    int the_swap;
     int local_1[1];
     int local_174[38];
     int h;
     int local_d8[1];
     int local_9[38];
     int a;
-    int local_13;
+    int swap_2;
     char text_11[52];
 
     for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
@@ -51,12 +51,12 @@ void draw_qualifying_list(void)
     for (this_other_car = 0; this_other_car < 0x26; this_other_car++) {
         for (j = 0; j < 0x26; j++) {
             if (local_9[j] < local_d8[j]) {
-                local_2 = local_9[j];
+                the_swap = local_9[j];
                 local_9[j] = local_d8[j];
-                local_d8[j] = local_2;
-                local_13 = local_174[j];
+                local_d8[j] = the_swap;
+                swap_2 = local_174[j];
                 local_174[j] = local_1[j];
-                local_1[j] = local_13;
+                local_1[j] = swap_2;
                 continue;
             }
         }

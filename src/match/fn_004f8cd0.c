@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f8cd0.
 
+#include "rect.h"
+
 extern char app_title[];
 extern char debug_class_name[];
 extern int debug_kinds;
@@ -22,12 +24,10 @@ __declspec(dllimport) int __stdcall ShowWindow(int, int);
 int create_debug_window(int param_1, int param_2, int param_3)
 {
     int this_result;
-    int local_6;
+    struct rect this_area;
     int local_34;
-    int local_44;
     int local_1;
     int local_5;
-    char this_rect[8];
     int local_4;
     int local_3;
     char local_2[40];
@@ -50,17 +50,17 @@ int create_debug_window(int param_1, int param_2, int param_3)
         }
         this_result = 1;
         if (this_result != 0) {
-            GetWindowRect(GetDesktopWindow(), (int)this_rect);
+            GetWindowRect(GetDesktopWindow(), (int)&this_area);
             local_3 = 0x96;
             local_34 = 0x190;
             if ((param_3 & 2) != 0) {
-                local_5 = local_6 - local_3;
+                local_5 = this_area.right - local_3;
             }
             else {
                 local_5 = 0;
             }
             if ((param_3 & 8) != 0) {
-                local_4 = local_44 - local_34;
+                local_4 = this_area.bottom - local_34;
             }
             else {
                 local_4 = 0;

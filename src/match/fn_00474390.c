@@ -38,7 +38,7 @@ int sprintf();
 
 void loan_amount_panel_action(void)
 {
-    unsigned int local_8;
+    unsigned int lowest_a;
     char this_text[200];
     int loan_remaining_9;
     int avail_6;
@@ -47,33 +47,33 @@ void loan_amount_panel_action(void)
         unsigned short result_pad;
     } the_record;
 
-    local_8 = atol((char *)&panel_text + 0x64);
+    lowest_a = atol((char *)&panel_text + 0x64);
     if (panel_control < 2) {
         if (panel_control == 1) {
             if (page_choice_1 == 0) {
-                if (local_8 == 0) {
+                if (lowest_a == 0) {
                     show_message(main_window, (char *)load_text(0x2263), (char *)load_title(0x2264), 0);
                     return;
                 }
-                if ((0 < (int)(teams[player_team].loan_remaining - local_8)) &&
-                    ((int)(teams[player_team].loan_remaining - local_8) < 1000)) {
+                if ((0 < (int)(teams[player_team].loan_remaining - lowest_a)) &&
+                    ((int)(teams[player_team].loan_remaining - lowest_a) < 1000)) {
                     show_message(main_window, (char *)load_text(0x2398), (char *)load_title(0x2264), 0);
                     return;
                 }
                 unsaved_changes = 1;
-                if (teams[player_team].cash < local_8) {
-                    local_8 = teams[player_team].cash;
+                if (teams[player_team].cash < lowest_a) {
+                    lowest_a = teams[player_team].cash;
                 }
-                if (teams[player_team].loan < local_8) {
-                    local_8 = teams[player_team].loan;
+                if (teams[player_team].loan < lowest_a) {
+                    lowest_a = teams[player_team].loan;
                 }
-                if (teams[player_team].loan_remaining < (int)local_8) {
-                    local_8 = teams[player_team].loan;
+                if (teams[player_team].loan_remaining < (int)lowest_a) {
+                    lowest_a = teams[player_team].loan;
                 }
                 loan_remaining_9 = teams[player_team].loan_remaining;
-                teams[player_team].loan_repay = local_8;
+                teams[player_team].loan_repay = lowest_a;
                 teams[player_team].loan =
-                    teams[player_team].loan - local_8;
+                    teams[player_team].loan - lowest_a;
                 change_loan(1);
                 if (0 < teams[player_team].loan_remaining) {
                     sprintf(this_text, (char *)load_text(0x2266), money_text(teams[player_team].loan_remaining),
@@ -86,14 +86,14 @@ void loan_amount_panel_action(void)
                 the_record.result = show_message(main_window, this_text, (char *)load_title(0x2264), 4);
                 if (the_record.result == 7) {
                     close_panel(0);
-                    teams[player_team].loan_borrow = local_8;
+                    teams[player_team].loan_borrow = lowest_a;
                     teams[player_team].loan =
-                        teams[player_team].loan + local_8;
+                        teams[player_team].loan + lowest_a;
                     change_loan(0);
                     return;
                 }
                 close_panel(0);
-                book_payment((int)player_team, 0x19, local_8);
+                book_payment((int)player_team, 0x19, lowest_a);
                 show_page(0);
                 show_message(main_window, (char *)load_text(0x2267), (char *)load_title(0x2264), 0);
                 send_mail((int)player_team, 0, 5, 0x15,
@@ -104,38 +104,38 @@ void loan_amount_panel_action(void)
             }
             else {
                 avail_6 = largest_loan();
-                if (local_8 == 0) {
+                if (lowest_a == 0) {
                     show_message(main_window, (char *)load_text(0x2268), (char *)load_title(0x2264), 0);
                     return;
                 }
-                if ((int)local_8 % 1000 != 0) {
+                if ((int)lowest_a % 1000 != 0) {
                     show_message(main_window, (char *)load_text(0x2269), (char *)load_title(0x2264), 0);
                     return;
                 }
-                if (avail_6 < local_8) {
-                    local_8 = avail_6;
+                if (avail_6 < lowest_a) {
+                    lowest_a = avail_6;
                     show_message(main_window, (char *)load_text(0x226a), (char *)load_title(0x2264), 0);
                     show_panel(0);
                     return;
                 }
                 unsaved_changes = 1;
-                teams[player_team].loan_borrow = local_8;
+                teams[player_team].loan_borrow = lowest_a;
                 teams[player_team].loan =
-                    teams[player_team].loan + local_8;
+                    teams[player_team].loan + lowest_a;
                 change_loan(0);
                 sprintf(this_text, (char *)load_text(0x226b), money_text(teams[player_team].loan_remaining),
                     teams[player_team].loan_races_left,
                     money_text_2(teams[player_team].loan_instalment));
                 the_record.result = show_message(main_window, this_text, (char *)load_title(0x2264), 4);
                 if (the_record.result == 7) {
-                    teams[player_team].loan_repay = local_8;
+                    teams[player_team].loan_repay = lowest_a;
                     teams[player_team].loan =
-                        teams[player_team].loan - local_8;
+                        teams[player_team].loan - lowest_a;
                     change_loan(1);
                     return;
                 }
                 close_panel(0);
-                book_payment((int)player_team, 6, local_8);
+                book_payment((int)player_team, 6, lowest_a);
                 show_page(0);
                 show_message(main_window, (char *)load_text(0x2267), (char *)load_title(0x2264), 0);
                 send_mail((int)player_team, 0, 5, 0x14,

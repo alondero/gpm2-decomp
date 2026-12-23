@@ -5,7 +5,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
 extern char ignore_key[];
 extern char draw_insurance_page[];
 extern char insurance_page_action[];

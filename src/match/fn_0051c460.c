@@ -51,7 +51,7 @@ void draw_cars_near_page(void)
     int local_18;
     int this_aiStack_a4[39];
     int team_l;
-    int local_26;
+    int the_swap;
     int k;
     int local_168;
     int local_2[40];
@@ -66,7 +66,7 @@ void draw_cars_near_page(void)
         else {
             local_1[this_other_car + 1] =
                 (((race_times[this_other_car].minutes * 6000 +
-                (int)race_times[this_other_car].fraction / 100) * 1 +
+                (int)race_times[this_other_car].fraction / 100) +
                 race_times[this_other_car].seconds * 100) * 1 +
                 race_times[this_other_car].hours * 360000);
             this_aiStack_a4[this_other_car] = (int)race_times[this_other_car].laps;
@@ -78,12 +78,12 @@ void draw_cars_near_page(void)
                 local_2[0] = local_1[k + 2];
                 local_1[k + 2] = local_1[k + 1];
                 local_1[k + 1] = local_2[0];
-                local_26 = this_aiStack_a4[k + 1];
+                the_swap = this_aiStack_a4[k + 1];
                 this_aiStack_a4[k + 1] = this_aiStack_a4[k];
-                this_aiStack_a4[k] = local_26;
-                local_26 = local_2[k + 2];
+                this_aiStack_a4[k] = the_swap;
+                the_swap = local_2[k + 2];
                 local_2[k + 2] = local_2[k + 1];
-                local_2[k + 1] = local_26;
+                local_2[k + 1] = the_swap;
                 continue;
             }
             if ((this_aiStack_a4[k + 1] == this_aiStack_a4[k]) &&
@@ -91,12 +91,12 @@ void draw_cars_near_page(void)
                 local_2[0] = local_1[k + 2];
                 local_1[k + 2] = local_1[k + 1];
                 local_1[k + 1] = local_2[0];
-                local_26 = this_aiStack_a4[k + 1];
+                the_swap = this_aiStack_a4[k + 1];
                 this_aiStack_a4[k + 1] = this_aiStack_a4[k];
-                this_aiStack_a4[k] = local_26;
-                local_26 = local_2[k + 2];
+                this_aiStack_a4[k] = the_swap;
+                the_swap = local_2[k + 2];
                 local_2[k + 2] = local_2[k + 1];
-                local_2[k + 1] = local_26;
+                local_2[k + 1] = the_swap;
                 continue;
             }
         }
@@ -213,7 +213,7 @@ void draw_cars_near_page(void)
                 local_8 = local_8 - local_158;
             }
             local_2[0] = local_8 / 360000;
-            local_26 = local_2[0];
+            the_swap = local_2[0];
             local_8 = local_8 - local_2[0] * 360000;
             local_2[0] = local_8 / 6000;
             local_17 = local_2[0];
@@ -294,7 +294,7 @@ void draw_cars_near_page(void)
                     local_8 = local_8 - local_158;
                 }
                 local_2[0] = local_8 / 360000;
-                local_26 = local_2[0];
+                the_swap = local_2[0];
                 local_8 = local_8 - local_2[0] * 360000;
                 local_2[0] = local_8 / 6000;
                 local_17 = local_2[0];

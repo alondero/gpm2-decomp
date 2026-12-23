@@ -7,9 +7,6 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern unsigned char advice_number;
 extern char text_file_buffer[];
 extern char setup_error_found;
@@ -47,31 +44,31 @@ extern int strrchr();
 
 void write_setup_advice(int format)
 {
-    int part_j;
-    int flag_7;
-    int local_9;
     int found_8;
-    int k;
     int other_part;
-    char text_a[300];
     int local_8;
-    int this_counter;
-    int roll_o;
-    int flag_8;
     int condition_o;
-    int other_component_8;
-    int name_number_a;
-    int n;
-    int local_1[9];
-    char text_j[5000];
-    int component_o;
     int name_m;
-    int line_progress_n;
-    char this_text[300];
-    int local_2[9];
-    char trimmed_6[300];
-    char text[300];
+    int flag_8;
+    char text_a[300];
+    int flag_7;
     int local_12;
+    int k;
+    char trimmed_6[300];
+    int part_j;
+    int local_9;
+    int local_2[9];
+    int roll_o;
+    int this_counter;
+    int component_o;
+    int n;
+    char text[300];
+    char this_text[300];
+    char text_j[5000];
+    int name_number_a;
+    int local_1[9];
+    int other_component_8;
+    int line_progress_n;
 
     flag_7 = 0;
     local_1[0] = 0x3e8;

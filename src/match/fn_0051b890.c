@@ -26,7 +26,7 @@ void draw_lap_chart(void)
     int local_54;
     int unread_j;
     int local_14;
-    int local_48;
+    int the_left;
     int this_y;
     char text_9[60];
     int unread_8;
@@ -34,7 +34,7 @@ void draw_lap_chart(void)
     h = 0;
     unread_8 = 0;
     local_54 = 0x10e;
-    local_48 = 0x1e;
+    the_left = 0x1e;
     this_y = 0x163;
     unread_a = 0x41;
     unread_k = 0;
@@ -44,8 +44,8 @@ void draw_lap_chart(void)
     x = draw_text(load_text(0x2336), 0x1e, 0x32, 9);
     text_colour = 0xe0;
     draw_text(driver_name(cars[focus_car].driver), x, 0x32, 9);
-    draw_line(local_48 - 6, this_y + 1, 0x212, this_y + 1, 0xa);
-    draw_line(local_48 - 6, this_y - local_54, local_48 - 6, this_y + 1, 0xa);
+    draw_line(the_left - 6, this_y + 1, 0x212, this_y + 1, 0xa);
+    draw_line(the_left - 6, this_y - local_54, the_left - 6, this_y + 1, 0xa);
     for (h = 1; h < 0x53; h++) {
         if (*(char *)(lap_positions + h + focus_car * 0x5a) > 0x1b || cars[focus_car].lap <= h) {
             break;

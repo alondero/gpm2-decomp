@@ -220,7 +220,7 @@ void draw_mechanics_report_page(void)
                     this_component = local_218[n];
                     if (part_can_be_changed(page_choice_1, page_choice_2, this_component) != 0) {
                         part_name(page_choice_1, page_choice_2, this_component, 0, (int)&part_9);
-                        if (teams[(&player_team)[0]].part_owned[this_component][part_9 + 1] < 0x10) {
+                        if (teams[player_team].part_owned[this_component][part_9 + 1] < 0x10) {
                             sprintf(strchr((int)this_text, 0), load_text(0x265e), *(int *)(component_names + this_component * 4));
                             local_5 = 0;
                             n = 0x64;

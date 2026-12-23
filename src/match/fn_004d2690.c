@@ -52,9 +52,9 @@ void developer_page_action(void)
     int entered_3;
     int k;
     int flag_2;
-    int local_1;
+    int entered_2;
     int i;
-    int local_2;
+    int entered_c;
     int the_count;
 
     flag_2 = 0;
@@ -198,12 +198,12 @@ void developer_page_action(void)
     case 0xb:
         if (active_control == 5 || active_control == 6) {
             the_count = 0;
-            local_1 = atoi((int)(page_text + 0x64));
-            local_2 = atoi((int)(page_text + 0x96));
+            entered_2 = atoi((int)(page_text + 0x64));
+            entered_c = atoi((int)(page_text + 0x96));
             entered_3 = atoi((int)(page_text + 0xc8));
-            test_picture_handle = GlobalAlloc(0, (int)((unsigned int)((entered_3 + 0)) * local_2) * local_1);
+            test_picture_handle = GlobalAlloc(0, (int)((unsigned int)((entered_3 + 0)) * entered_c) * entered_2);
             test_picture = GlobalLock(test_picture_handle);
-            if (local_1 == 0 || local_2 == 0 || entered_3 == 0) {
+            if (entered_2 == 0 || entered_c == 0 || entered_3 == 0) {
                 MessageBeep(0);
             }
             else {
@@ -213,10 +213,10 @@ void developer_page_action(void)
                 else {
                     fill_area(0xe6, 0x3c, 0x168, 0xfa, 0xb);
                     sprintf((int)this_name, "%s.edy", (int)(page_text + 0x32));
-                    load_file((int)this_name, test_picture, (int)((unsigned int)((entered_3 + 0)) * local_2) * local_1);
-                    for (i = 0; (int)((unsigned int)0xfa / local_2) > i && (unsigned int)(the_count & 0xffff) < entered_3; i++) {
-                        for (k = 0; (int)((unsigned int)0x140 / local_1) > k && (unsigned int)(the_count & 0xffff) < entered_3; k++) {
-                            draw_picture(the_count++, local_1 * k + 0xe6, local_2 * i + 0x3c, local_1, local_2, test_picture);
+                    load_file((int)this_name, test_picture, (int)((unsigned int)((entered_3 + 0)) * entered_c) * entered_2);
+                    for (i = 0; (int)((unsigned int)0xfa / entered_c) > i && (unsigned int)(the_count & 0xffff) < entered_3; i++) {
+                        for (k = 0; (int)((unsigned int)0x140 / entered_2) > k && (unsigned int)(the_count & 0xffff) < entered_3; k++) {
+                            draw_picture(the_count++, entered_2 * k + 0xe6, entered_c * i + 0x3c, entered_2, entered_c, test_picture);
                         }
                     }
                     show_area(0xe6, 0x3c, 0x168, 0xfa);

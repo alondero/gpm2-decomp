@@ -33,7 +33,7 @@ void draw_driver_aids_page(void)
     int m = 0;
     int width_9;
     int old_colour_9;
-    int local_8;
+    int x_p;
     int font_9 = 0;
     char text[12];
     int local_9[9] = {0x87, 0x12c, 0x1d1, 0x87, 0x12c, 0x1d1, 0x87, 0x12c, 0x1d1};
@@ -61,8 +61,8 @@ void draw_driver_aids_page(void)
     control_n = 5;
     for (; m < 9; m++) {
         text_colour = 0xb;
-        local_8 = local_9[m] + 0x1e;
-        draw_text(*(int *)(research_line_names + m * 4), local_8 - (text_width(*(int *)(research_line_names + m * 4), 0) >> 1), local_1[m] - 0x12, 0);
+        x_p = local_9[m] + 0x1e;
+        draw_text(*(int *)(research_line_names + m * 4), x_p - (text_width(*(int *)(research_line_names + m * 4), 0) >> 1), local_1[m] - 0x12, 0);
         if (player_team == page_choice_1 || developer_mode != 0 || page_context == 6) {
             value_n = teams[page_choice_1].line_progress[m];
             sprintf((int)text, load_text(0x23a4), value_n / 0xa);
@@ -89,15 +89,15 @@ void draw_driver_aids_page(void)
             width_9 = text_width((int)&the_record.text_3, font_9);
             old_colour_9 = text_colour;
             text_colour = 0xa;
-            draw_text((int)&the_record.text_3, (local_8 - 0x28 - (width_9 + 2)) + 1, i, font_9);
-            draw_text((int)&the_record.text_3, local_8 + 0x2b, i, font_9);
+            draw_text((int)&the_record.text_3, (x_p - 0x28 - (width_9 + 2)) + 1, i, font_9);
+            draw_text((int)&the_record.text_3, x_p + 0x2b, i, font_9);
             text_colour = 0xe0;
-            draw_text((int)&the_record.text_3, local_8 - 0x28 - (width_9 + 2), i - 1, font_9);
-            draw_text((int)&the_record.text_3, local_8 + 0x2a, i - 1, font_9);
+            draw_text((int)&the_record.text_3, x_p - 0x28 - (width_9 + 2), i - 1, font_9);
+            draw_text((int)&the_record.text_3, x_p + 0x2a, i - 1, font_9);
             text_colour = (char)old_colour_9;
         }
-        draw_bar(local_8 - 0x24, local_1[m] + 0x2f, 0x46, 0xc, value_n, 0x64, 4);
-        draw_text((int)text, local_8 - (text_width((int)text, 0) >> 1), local_1[m] + 0x2e, 0);
+        draw_bar(x_p - 0x24, local_1[m] + 0x2f, 0x46, 0xc, value_n, 0x64, 4);
+        draw_text((int)text, x_p - (text_width((int)text, 0) >> 1), local_1[m] + 0x2e, 0);
         draw_driver_aid(m, 0);
         if (page_context == 6) {
             line_progress_k = teams[page_choice_1].line_progress[m];

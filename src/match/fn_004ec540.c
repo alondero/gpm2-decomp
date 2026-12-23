@@ -34,7 +34,7 @@ int sprintf();
 void scroll_drivers_roll(void)
 {
     int this_roll_row;
-    int ww;
+    int x_3;
     int y_3;
     char this_text[52];
     int unread_8;
@@ -86,10 +86,10 @@ void scroll_drivers_roll(void)
         draw_control(1, 0);
     }
     draw_aligned_text(load_text(0x22fc), 0x16, 0x1b, 10, 0, 0);
-    ww = draw_aligned_text(load_text(0x22fc), 0x13, 0x18, 0xdc, 0, 0);
+    x_3 = draw_aligned_text(load_text(0x22fc), 0x13, 0x18, 0xdc, 0, 0);
     sprintf(this_text, "%d", (int)current_year);
-    draw_aligned_text(this_text, ww + 9, 0x1b, 10, 0, 0);
-    draw_aligned_text(this_text, ww + 6, 0x18, 0xe0, 0, 0);
+    draw_aligned_text(this_text, x_3 + 9, 0x1b, 10, 0, 0);
+    draw_aligned_text(this_text, x_3 + 6, 0x18, 0xe0, 0, 0);
     show_area(0x13, 0x14, 0x24e, 0x1e);
     show_area(0x32, 0x3c, 0x24e, 300);
 }

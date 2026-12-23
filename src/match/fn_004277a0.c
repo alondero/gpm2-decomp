@@ -5,14 +5,14 @@
 
 void swap_driver_teams(int driver, int other_driver)
 {
-    unsigned char uVar1;
+    unsigned char swap;
 
-    uVar1 = drivers[driver].team;
+    swap = drivers[driver].team;
     drivers[driver].team = drivers[other_driver].team;
-    drivers[other_driver].team = uVar1;
-    uVar1 = drivers[driver].seat;
+    drivers[other_driver].team = swap;
+    swap = drivers[driver].seat;
     drivers[driver].seat = drivers[other_driver].seat;
-    drivers[other_driver].seat = uVar1;
+    drivers[other_driver].seat = swap;
     drivers[other_driver].contract_races = 1;
     drivers[other_driver].contract_races_left = drivers[other_driver].contract_races;
 }

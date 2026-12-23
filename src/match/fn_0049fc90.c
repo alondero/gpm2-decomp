@@ -33,7 +33,7 @@ void draw_race_order(void)
     int split_record_9;
     int k;
     int j;
-    int local_28;
+    int swap_k;
     int this_position;
     int local_2;
     int local_1[1];
@@ -42,7 +42,7 @@ void draw_race_order(void)
     int local_1cc[1];
     int local_16[38];
     int d;
-    int local_12c;
+    int this_swap;
     int split_j;
     int car_4;
     int local_20;
@@ -98,27 +98,27 @@ void draw_race_order(void)
     for (this_position = 0; this_position < 0x26; this_position++) {
         for (k = 0; k < 0x26; k++) {
             if ((local_8[k]) > local_9[k]) {
-                local_28 = local_16[k];
+                swap_k = local_16[k];
                 local_16[k] = local_1cc[k];
-                local_1cc[k] = local_28;
-                local_12c = local_8[k];
+                local_1cc[k] = swap_k;
+                this_swap = local_8[k];
                 local_8[k] = local_9[k];
-                local_9[k] = local_12c;
-                local_12c = local_268[k];
+                local_9[k] = this_swap;
+                this_swap = local_268[k];
                 local_268[k] = local_1[k];
-                local_1[k] = local_12c;
+                local_1[k] = this_swap;
                 continue;
             }
             if (local_8[k] == local_9[k] && local_16[k] < local_1cc[k]) {
-                local_28 = local_16[k];
+                swap_k = local_16[k];
                 local_16[k] = local_1cc[k];
-                local_1cc[k] = local_28;
-                local_12c = local_8[k];
+                local_1cc[k] = swap_k;
+                this_swap = local_8[k];
                 local_8[k] = local_9[k];
-                local_9[k] = local_12c;
-                local_12c = local_268[k];
+                local_9[k] = this_swap;
+                this_swap = local_268[k];
                 local_268[k] = local_1[k];
-                local_1[k] = local_12c;
+                local_1[k] = this_swap;
                 continue;
             }
         }

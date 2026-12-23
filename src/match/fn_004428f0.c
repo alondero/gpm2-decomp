@@ -11,23 +11,23 @@ void draw_chosen_circuit(int redraw)
     int chosen_circuit_j;
     int n;
     int local_3;
-    int local_1;
+    int x_9;
     int the_screen;
     int unread;
     int local_12;
     int i;
-    int local_2;
+    int y_j;
 
     chosen_circuit_j = chosen_circuit;
-    local_1 = chosen_circuit_j % 5 * 0x51 + 0x21;
-    local_2 = (chosen_circuit_j / 5 & 3) * 0x64 + 0x32;
+    x_9 = chosen_circuit_j % 5 * 0x51 + 0x21;
+    y_j = (chosen_circuit_j / 5 & 3) * 0x64 + 0x32;
     unread = 0;
     the_screen = framebuffer;
-    local_3 = local_2 * 0x280 + local_1;
-    draw_outline(local_1 - 4, local_2 - 4, 0x48, 0x48, 0xb);
-    draw_outline(local_1 - 2, local_2 - 2, 0x44, 0x44, 0xb);
-    draw_outline(local_1 - 1, local_2 - 1, 0x42, 0x42, 0xa);
-    draw_outline(local_1 - 3, local_2 - 3, 0x46, 0x46, 0xa);
+    local_3 = y_j * 0x280 + x_9;
+    draw_outline(x_9 - 4, y_j - 4, 0x48, 0x48, 0xb);
+    draw_outline(x_9 - 2, y_j - 2, 0x44, 0x44, 0xb);
+    draw_outline(x_9 - 1, y_j - 1, 0x42, 0x42, 0xa);
+    draw_outline(x_9 - 3, y_j - 3, 0x46, 0x46, 0xa);
     local_12 = local_3 + the_screen;
     for (n = 0; n < 0x40; n++) {
         for (i = 0; i < 0x40; i++) {
@@ -40,6 +40,6 @@ void draw_chosen_circuit(int redraw)
         local_12 += 0x280;
     }
     if (redraw != 0) {
-        show_area(local_1 - 4, local_2 - 4, 0x48, 0x48);
+        show_area(x_9 - 4, y_j - 4, 0x48, 0x48);
     }
 }

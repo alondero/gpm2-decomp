@@ -29,7 +29,7 @@ void show_driver_nationality_panel(void)
     char the_title[100];
     int x;
     int i;
-    int local_1;
+    int y;
 
     i = 0;
     load_file("flagpics.edy", graphics_buffer, 0xc000);
@@ -43,8 +43,8 @@ void show_driver_nationality_panel(void)
     add_customise_buttons(2);
     for (i = 0; i < 0x18; i++) {
         x = i % 4 * 0x66 + 0xf;
-        local_1 = i / 4 * 0x39 + 0x23;
-        add_panel_hotspot(0, x, local_1 - 3, 0x41, 0x37);
+        y = i / 4 * 0x39 + 0x23;
+        add_panel_hotspot(0, x, y - 3, 0x41, 0x37);
     }
     show_panel(0);
 }

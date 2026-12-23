@@ -6,8 +6,6 @@
 #include "car.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
 extern short laps_to_run;
 extern unsigned char session_type;
 extern char session_started;
@@ -25,26 +23,26 @@ extern int sprintf();
 
 void draw_race_order_list(void)
 {
-    int b;
-    int local_238_m;
     int local_230_l;
+    int b;
+    char local_9c_p[152];
+    int local_238_m;
     int local_22c_k[1];
     char local_228_l[152];
     int count_7;
-    int car_4;
     int y_a;
     char local_188_l[4];
     char local_184_l[152];
     int x_a;
+    int car_4;
     int laps_a;
+    int local_4_l;
     int local_e4_i;
     int local_e0_i;
     int local_dc_g;
     int local_d8_i;
     char text_j[52];
-    char local_9c_p[152];
     int local_a0_i;
-    int local_4_l;
 
     count_7 = 0;
     for (car_4 = 0; car_4 < 0x27; car_4++) {
@@ -61,7 +59,7 @@ void draw_race_order_list(void)
     }
     for (car_4 = 0; car_4 < 0x26; car_4++) {
         for (b = 0; b < 0x26; b++) {
-            if ((*(int *)(local_9c_p + b * 4) + 0) > *(int *)((char *)&local_a0_i + b * 4)) {
+            if ((*(int *)(local_9c_p + b * 4)) > *(int *)((char *)&local_a0_i + b * 4)) {
                 local_230_l = *(int *)(local_184_l + b * 4);
                 *(int *)(local_184_l + b * 4) = *(int *)(local_188_l + b * 4);
                 *(int *)(local_188_l + b * 4) = local_230_l;

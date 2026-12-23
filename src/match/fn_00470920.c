@@ -4,10 +4,6 @@
 #include "text.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern short page_context;
 extern int page_choice_1;
 extern char text_buffer[];
@@ -22,24 +18,24 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void draw_finance_page(void)
 {
-    int amount_10;
+    int k;
     int amount_5;
     int local_27;
-    int local_2;
-    int k;
     int amount_8;
-    int text_3;
-    int amount_6;
-    int this_amount;
-    int amount_a;
-    int local_1;
     int amount_3;
+    int this_amount;
+    int local_1;
+    int local_2;
     int n;
     int amount_4;
-    int m;
-    int amount_2;
-    int unread_p;
+    int text_3;
     int amount_d;
+    int unread_p;
+    int amount_a;
+    int amount_6;
+    int amount_2;
+    int m;
+    int amount_10;
 
     m = 0x49;
     amount_4 = 0;

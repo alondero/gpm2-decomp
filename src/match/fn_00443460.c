@@ -37,15 +37,15 @@ extern int sprintf();
 
 void choose_circuit_page_action(void)
 {
-    int local_8;
-    int local_9;
+    int x_a;
+    int y_2;
     int this_amount;
     int chosen_circuit_j;
     char text_9[200];
 
     chosen_circuit_j = chosen_circuit;
-    local_8 = chosen_circuit_j % 5 * 0x51 + 0x21;
-    local_9 = (chosen_circuit_j / 5 & 3) * 0x64 + 0x32;
+    x_a = chosen_circuit_j % 5 * 0x51 + 0x21;
+    y_2 = (chosen_circuit_j / 5 & 3) * 0x64 + 0x32;
     switch (active_control) {
         return;
     case 1:
@@ -94,11 +94,11 @@ void choose_circuit_page_action(void)
             show_message(main_window, load_text(0x3b33), load_title(0x2404), 0);
             return;
         }
-        restore_area(local_8 - 4, local_9 - 4, 0x48, 0x48);
+        restore_area(x_a - 4, y_2 - 4, 0x48, 0x48);
         chosen_circuit = active_control - 3;
         chosen_country = tracks[chosen_circuit].country;
         redraw_circuit(1);
-        show_area(local_8 - 4, local_9 - 4, 0x48, 0x48);
+        show_area(x_a - 4, y_2 - 4, 0x48, 0x48);
         return;
     case 0:
         ;

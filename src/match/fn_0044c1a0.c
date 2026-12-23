@@ -28,18 +28,18 @@ void send_player_list(void)
     int i;
 
     char data_9[500];
-    int local_1;
+    int this_length;
     char this_text[200];
 
     data_9[0] = 0;
-    local_1 = 0;
+    this_length = 0;
     log_link_text(load_text(0x3b93));
     for (i = 0; network_players > i; i = i + 1) {
         log_link_text(this_text);
         strcpy(strchr(data_9, 0) + 1, this_text);
-        local_1 = strlen(this_text) + 1;
+        this_length = strlen(this_text) + 1;
     }
     memset(this_text, 0x2d, 0xc6);
     log_link_text(this_text);
-    send_packet(0x67, 0, 0xfe, 0, data_9, local_1);
+    send_packet(0x67, 0, 0xfe, 0, data_9, this_length);
 }

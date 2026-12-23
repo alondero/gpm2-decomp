@@ -359,6 +359,28 @@ def follows_an_address(name, function):
     return False
 
 
+# What the shape of a value says about the variable that keeps it.
+SHAPES = [(re.compile(pattern), role) for pattern, role in (
+    (r".*\bright\b[^,;]* - [^,;]*\bleft\b.*", "width"), (r".*\bbottom\b[^,;]* - [^,;]*\b(?:the_)?top\b.*", "height"),
+    (r"strlen\([^()]*(?:\([^()]*\))*[^()]*\)", "length"), (r"(?:\(unsigned int\))?lparam & 0xffff", "low_word"),
+    (r"\(?(?:\(unsigned int\))?lparam >> (?:0x10|16)\)?(?: & 0xffff)?", "high_word"),
+    (r"GetDlgItem\(.*\)", "item_handle"), (r"ato[il]\(.*\)", "entered"))]
+AREAS = {"x", "y", "left", "top", "right", "bottom"}
+
+
+def shape_meaning(name, values, body):
+    """What a variable is by the shape of its values, or by the statements around them: swap, highest and lowest."""
+    spelled = re.escape(name)
+    place = r"([\w.]+(?:\[[^][;]*\])+(?:\.\w+)?)"
+    if re.search(r"(?<![\w.])%s = %s;\s*\1 = %s;\s*\2 = %s;" % (spelled, place, place, spelled), body):
+        return "swap"
+    for sign, role in ((">", "highest"), ("<", "lowest")):
+        if re.search(r"\bif \((.+) %s %s\) \{\s*%s = \1;" % (sign, spelled, spelled), body):
+            return role
+    found = {next((role for pattern, role in SHAPES if pattern.fullmatch(value)), None) for value in values if value not in ("0", "1", "-1")}
+    return found.pop() if len(found) == 1 else None
+
+
 def weak_meaning(name, item, roles, named):
     """What a variable is when no table, call or member says so. Such a meaning stays inside its function."""
     if name in item.function.parameters:
@@ -377,6 +399,9 @@ def weak_meaning(name, item, roles, named):
         return None
     if set(values) == {"0", "1"}:
         return "flag"
+    shape = shape_meaning(name, values, body)
+    if shape:
+        return shape
     first = [value for value in values if value not in ("0", "1", "-1") and not re.search(pattern, value)]
     if not first:
         return None
@@ -390,7 +415,7 @@ def weak_meaning(name, item, roles, named):
         inner = value
         while re.search(r"\[[^][]*\]", inner):
             members = re.findall(r"\b\w+(?:\[[^][]*\])+\.(\w+)", inner)
-            found.update(MEMBERS.get(member, member) or None for member in members if not re.match(r"(?:field|unknown)_", member))
+            found.update((member if member in ("x", "y") else MEMBERS.get(member, member)) or None for member in members if not re.match(r"(?:field|unknown)_", member))
             inner = re.sub(r"\b\w+(?:\[[^][]*\])+(?:\.\w+)?", "0", inner, count=1) if members else re.sub(r"\[[^][]*\]", "", inner)
         if re.search(r"\w\s*\(", inner):
             return None
@@ -470,6 +495,10 @@ class Meanings:
                         variable = item.variable(value) or item.variable(re.sub(r"^&", "", core(value)))
                         if variable:
                             votes[variable][parameters[place]] += 6
+                        elif parameters[place] in AREAS:
+                            moved = re.fullmatch(r"([\w.]+) [+-] (?:0x[0-9a-f]+|\d+)", core(value))
+                            if moved and moved[1] in item.known:
+                                votes[moved[1]][parameters[place]] += 2
                     elif not direct:
                         role = item.meaning(value, self.roles[name], self.known)
                         if role and role not in OWN:

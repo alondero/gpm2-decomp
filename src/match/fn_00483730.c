@@ -7,7 +7,6 @@
 #include "control.h"
 #include "car.h"
 
-extern int unused_0;
 extern char next_session[];
 extern int prefers_two_cars_page;
 extern int network_player;
@@ -101,21 +100,21 @@ extern int sprintf();
 
 void race_page_action(void)
 {
-    int unread_9;
-    char name_n[100];
     int p;
+    char name_n[100];
     int lap_target_a;
-    int value_5;
+    int the_pace;
+    int unread_9;
     int car_3;
     struct {
         int data;
         int local_1c;
         int race_speed;
     } packet_2;
-    int the_pace;
     int local_14;
-    int the_change;
     int control_value;
+    int value_5;
+    int the_change;
 
     unread_9 = 0;
     if (active_control >= 0) {

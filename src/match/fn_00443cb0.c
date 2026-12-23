@@ -23,12 +23,12 @@ void race_calendar_page_action(void)
 {
     int row_j;
     int i;
-    int local_c;
-    int local_10;
+    int x_j;
+    int y_k;
 
     i = chosen_circuit;
-    local_c = i % 5 * 0x51 + 0x21;
-    local_10 = (i / 5 & 3) * 0x64 + 0x32;
+    x_j = i % 5 * 0x51 + 0x21;
+    y_k = (i / 5 & 3) * 0x64 + 0x32;
     switch (active_control) {
         return;
     case 2:
@@ -47,21 +47,21 @@ void race_calendar_page_action(void)
             if (calendar_race != row_j) {
                 draw_calendar_row(row_j, 1);
                 draw_calendar_row(calendar_race, 1);
-                restore_area(local_c - 4, local_10 - 4, 0x48, 0x48);
-                show_area(local_c - 4, local_10 - 4, 0x48, 0x48);
+                restore_area(x_j - 4, y_k - 4, 0x48, 0x48);
+                show_area(x_j - 4, y_k - 4, 0x48, 0x48);
                 chosen_circuit = rules.season_tracks[calendar_race];
                 chosen_country = tracks[chosen_circuit].country;
                 draw_chosen_circuit(1);
             }
         }
         else {
-            restore_area(local_c - 4, local_10 - 4, 0x48, 0x48);
+            restore_area(x_j - 4, y_k - 4, 0x48, 0x48);
             chosen_circuit = active_control - 3;
             chosen_country = tracks[chosen_circuit].country;
             rules.season_tracks[calendar_race] = chosen_circuit;
             draw_chosen_circuit(1);
             draw_calendar_row(calendar_race, 1);
-            show_area(local_c - 4, local_10 - 4, 0x48, 0x48);
+            show_area(x_j - 4, y_k - 4, 0x48, 0x48);
         }
         return;
     case 0:

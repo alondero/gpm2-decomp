@@ -42,7 +42,7 @@ int restore_area(int x, int y, int width, int height);
 void show_sponsor_offers_panel(void)
 {
     int i = 0;
-    int local_8;
+    int lowest_a;
     int this_count = 0;
     unsigned int key[16] = {
         0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
@@ -56,23 +56,23 @@ void show_sponsor_offers_panel(void)
             *(unsigned int *)(&offer_amounts + this_count * 4) =
                 sponsor_offer((int)player_team, i, page_choice_3);
             if (*(int *)(&interest_wanted + sponsors[i].wealth * 4) == 0) {
-                local_8 = 4;
+                lowest_a = 4;
             }
             else {
-                local_8 = (int)((unsigned int)teams[player_team].sponsor_interest[i] << 4)
+                lowest_a = (int)((unsigned int)teams[player_team].sponsor_interest[i] << 4)
                     / *(int *)(&interest_wanted + sponsors[i].wealth * 4);
             }
-            if (local_8 < 4) {
-                local_8 = 4;
+            if (lowest_a < 4) {
+                lowest_a = 4;
             }
-            else if (0x10 < local_8) {
-                local_8 = 0x10;
+            else if (0x10 < lowest_a) {
+                lowest_a = 0x10;
             }
-            local_8 >>= 1;
-            local_8 <<= 1;
-            local_8 = 0x14 - local_8;
-            (&offer_races)[this_count] = (unsigned char)local_8;
-            *(int *)(&offer_amounts + this_count * 4) = *(int *)(&offer_amounts + this_count * 4) * local_8;
+            lowest_a >>= 1;
+            lowest_a <<= 1;
+            lowest_a = 0x14 - lowest_a;
+            (&offer_races)[this_count] = (unsigned char)lowest_a;
+            *(int *)(&offer_amounts + this_count * 4) = *(int *)(&offer_amounts + this_count * 4) * lowest_a;
             *(unsigned int *)(&offer_amounts + this_count * 4) = *(unsigned int *)(&offer_amounts + this_count * 4) >> 4;
             if (1000 < *(unsigned int *)(&offer_amounts + this_count * 4)) {
                 (&offer_sponsors)[this_count] = (unsigned char)i;

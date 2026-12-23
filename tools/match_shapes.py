@@ -752,6 +752,61 @@ def with_records(text, offsets, shapes):
 
 
 # --------------------------------------------------------------------------
+# Rectangles that Windows fills in
+# --------------------------------------------------------------------------
+
+RECT_CALL = re.compile(r"\b(?:GetClientRect|GetWindowRect|GetUpdateRect|DrawTextA|FillRect)\(([^;]*)\);")
+RECT = [(4 * number, name, "int", 4, ()) for number, name in enumerate(("left", "top", "right", "bottom"))]
+
+
+def rectangle_groups(text, found):
+    """[(Group, {local: member})] of locals that are the pieces of one rectangle."""
+    body, out, taken = match_variables.Function(text).body, [], set()
+    shapes = Shapes({})
+    shapes.leaves["rect"], shapes.sizes["rect"] = RECT, 16
+    for call in RECT_CALL.finditer(body):
+        for base in found.values():
+            address = r"(?<![\w.])%s\b(?!\s*[\[.(])" if base.dims else r"&%s\b(?!\s*[\[.])"
+            if ("." in base.name or base.offset in taken or base.size >= 16 or base.words not in ("int", "char", "unsigned int", "unsigned char")
+                    or not re.search(address % re.escape(base.name), call[1])):
+                continue
+            inside = sorted((place for place in found.values() if base.offset <= place.offset < base.offset + 16), key=lambda place: place.offset)
+            names = {used(place.name): shapes.member("rect", place, place.offset - base.offset)
+                     for place in inside if place is not base and not re.match(r"(?:pad|unused)", place.name)}
+            if None not in names.values() and all("." not in place.name for place in inside) and sum(place.size for place in inside) == 16:
+                taken.add(base.offset)
+                out.append((Group(inside, "struct rect", [], 16), names))
+    return out
+
+
+def with_rectangles(text, offsets):
+    """The text with struct rect for the loose locals that a Windows call writes to."""
+    new, frame, tried = text, dict(offsets), set()
+    while True:
+        item = next((item for item in rectangle_groups(new, places(new, frame)) if item[0].places[0].offset not in tried), None)
+        if item is None:
+            return [match_records.with_header(new, ["rect.h"])] if new != text else []
+        group, names = item
+        base = group.places[0]
+        tried.add(base.offset)
+
+        def uses(body, name, base=base, names=names):
+            old = re.escape(base.name)
+            body = re.sub((r"(?<![\w.])%s\b(?!\s*[\[.(])" if base.dims else r"&%s\b(?!\s*[\[.])") % old, "&@rect@", body)
+            body = re.sub((r"(?<![\w.])%s\[0\]" if base.dims else r"(?<![\w.])%s\b") % old, "@rect@.left", body)
+            for spelled, member in names.items():
+                body = re.sub(spelled, lambda _, member=member: "@rect@." + member, body)
+            return body.replace("@rect@", name)
+        changed = regroup(new, group, "area", "struct rect %s", uses)
+        if changed:
+            old = {name for name, _ in match_variables.Function(new).locals}
+            now = {name for name, _ in match_variables.Function(changed).locals}
+            frame = {name: place for name, place in frame.items() if name in now}
+            frame.update({name: base.offset for name in now - old})
+            new = changed
+
+
+# --------------------------------------------------------------------------
 # Steps
 # --------------------------------------------------------------------------
 
@@ -1120,7 +1175,7 @@ def hidden_only(change, text, offsets):
 # Command line
 # --------------------------------------------------------------------------
 
-PASSES = ("records", "arrays", "types", "initialisers", "events", "hidden", "locals", "buffers")
+PASSES = ("records", "arrays", "types", "initialisers", "events", "hidden", "locals", "buffers", "rectangles")
 
 
 def promising(name, text):
@@ -1142,11 +1197,13 @@ def proposals(name, paths, blockers=None):
     """{path: [text, ...]} of one pass."""
     if name in ("arrays", "records"):
         paths = [path for path in paths if promising(name, path.read_text(encoding="utf-8"))]
+    if name == "rectangles":
+        paths = [path for path in paths if RECT_CALL.search(path.read_text(encoding="utf-8"))]
     if name == "buffers":
         paths = [path for path in paths if re.search(r"char (?:unused_|pad_|local_)\w+\[", path.read_text(encoding="utf-8"))]
     if name == "hidden":
         paths = [path for path in paths if any(new != path.read_text(encoding="utf-8") for new in hidden_versions(path.read_text(encoding="utf-8")))]
-    offsets = frames(paths) if name in ("arrays", "records", "hidden", "buffers") else {}
+    offsets = frames(paths) if name in ("arrays", "records", "hidden", "buffers", "rectangles") else {}
     shapes = Shapes.of_headers() if name in ("records", "initialisers") else None
     out = {}
     for path in paths:
@@ -1161,6 +1218,8 @@ def proposals(name, paths, blockers=None):
             texts = with_initialisers(text, shapes)
         elif name == "events":
             texts = [new for new in (with_events(text),) if new != text]
+        elif name == "rectangles":
+            texts = with_rectangles(text, offsets.get(path, {}))
         elif name == "buffers":
             texts = with_buffers(text, offsets.get(path, {}))
         elif name == "locals":

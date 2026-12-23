@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044d9a0.
 
+#include "rect.h"
+
 extern int main_window;
 extern int open_message_box;
 extern int message_box_state;
@@ -11,16 +13,11 @@ __declspec(dllimport) int __stdcall SetWindowPos(int, int, int, int, int, int, i
 
 int __stdcall message_box_message(int handle, int param_2, int param_3, int param_4)
 {
-    int rect_3;
-    int local_8;
-    int local_3;
-    int local_5;
+    struct rect area_k;
+    struct rect area_p;
+    int height_k;
     int local_12;
-    int local_4;
-    int local_1;
-    char unused_4[8];
-    int rect_2;
-    int local_2;
+    int width;
 
     message_box_is_active = 1;
     switch (param_2 & 0xffff) {
@@ -31,11 +28,11 @@ int __stdcall message_box_message(int handle, int param_2, int param_3, int para
         }
         return 1;
     case 0x18:
-        GetWindowRect(main_window, (int)&rect_3);
-        GetWindowRect(handle, (int)&rect_2);
-        local_4 = local_1 - rect_2;
-        local_5 = local_8 - local_2;
-        SetWindowPos(handle, 0, (0x280 - local_4 >> 1) + rect_3, (0x1e0 - local_5 >> 1) + local_3, 0, 0, 5);
+        GetWindowRect(main_window, (int)&area_k);
+        GetWindowRect(handle, (int)&area_p);
+        width = area_p.right - area_p.left;
+        height_k = area_p.bottom - area_p.top;
+        SetWindowPos(handle, 0, (0x280 - width >> 1) + area_k.left, (0x1e0 - height_k >> 1) + area_k.top, 0, 0, 5);
         return 0;
     case 2:
         message_box_state = 2;

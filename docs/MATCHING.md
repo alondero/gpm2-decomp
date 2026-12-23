@@ -186,7 +186,7 @@ python tools/match_read.py unpad         # fewer unused_N declarations, or none
 python tools/match_read.py variables     # parameters and locals named after what they hold
 python tools/match_split.py              # frame structures become ordinary locals
 python tools/match_split.py --join       # one structure for locals that one call sends together
-python tools/match_shapes.py             # arrays, records, initialisers and hidden values instead of loose locals
+python tools/match_shapes.py hidden 004b82a0   # one pass on some files; without arguments every pass on every file (minutes)
 python tools/match.py check              # everything still exact
 ```
 
@@ -233,11 +233,27 @@ The same holds for a copy of a whole structure through a pointer, `rules = *(str
 | `arrays` | locals that a loop indexes, or that are filled in a row, as one array |
 | `types` | word arrays that were declared as bytes |
 | `initialisers` | constants stored at the top of a function: `char a[3] = {1, 2, 3}` compiles to the same stores |
-| `strings` | `load_text(0x1afe)` from `text.h` inside the call, instead of `LoadStringA(...)` and a copy of the buffer's address |
-| `choices` | `row < 13 ? a : b` inside the statement that uses it, instead of an `if` that sets a local; `chosen_value()` from `control.h` is the commonest |
-| `steps` | `if (count++ == 5)` instead of a copy of the old value |
+| `events` | `event_is(3)` and `flag_is_set(4)` from `control.h`, where a panel or the page behind it was asked in full |
+| `hidden` | every local that stood for a hidden slot; see below |
+| `locals` | `int a[3]` that only constants index: separate locals, some of them hidden slots |
+| `buffers` | `char text; char unused_1[196];`: one `char text[200]` |
+| `rectangles` | `struct rect` from `rect.h` for the loose integers that `GetWindowRect` and its kind write to |
 
-The last three undo hidden slots. This compiler keeps the value of a comma expression, a conditional expression or `n++` in a stack slot of its own. Hidden slots lie below every named local, in the order of use. So once one string stands in its call, every local below its slot must be hidden too, and a file only becomes exact when all of them are converted. When a file is left over, look at what lies below its first string slot.
+**Hidden slots.** This compiler keeps the value of a comma expression, a conditional expression, a `switch`, `n++` or a structure that a function returns in a stack slot of its own. Hidden slots lie below every named local, in the order of use. `hidden` therefore starts from the bottom of the frame and stops at the first local that must be real; everything above that one is real too. When it prints `ADDRESS: NAME stays`, look at what NAME holds: either it is an ordinary local and the file is finished, or it is a kind of hidden value that the tool does not know yet. It recognises:
+
+| In the file | What the source said |
+|---|---|
+| `LoadStringA(app_instance, 7, text_buffer, 0xff); a = text_buffer; draw_text(a, ...)` | `draw_text(load_text(7), ...)` |
+| `if (row < 13) a = x; else a = y; draw(a + 3);` | `draw((row < 13 ? x : y) + 3);` |
+| `a = n; n++; use(a);` (also inside a string number, and on members) | `use(n++);` |
+| `a = find_designer(team); designers[a].morale--;` | `designers[find_designer(team)].morale--;` |
+| `if ((a = test ? 1 : 0) != 0)` | `if ((test ? 1 : 0) != 0)` |
+
+By hand so far: `goto` chains around `do ... while (mode == 2)` are `switch (mode) { case 2: ... }`, and a function whose first argument is an address that it fills and returns gives a structure back by value (`struct lap_time gap_between_cars(int car, int other_car)`; its own code proves it).
+
+When a rewrite makes a frame structure shorter, look for `((char *)&_f)[n * 0x64 + 0x3a0]`: such an offset counts from the start of the structure and names a member in the middle of it (`reasons[n]`). `x >= 3 ? a : b` and `3 <= x ? a : b` compile differently in a conditional expression.
+
+**Sizes that the byte check cannot see.** A buffer declared as its first element gives the same bytes, but a port would write past it. `buffers` and `rectangles` repair these, and `tests/test_match_shapes.py` refuses a new one.
 
 **Naming variables.** `variables` (`tools/match_variables.py`) works out what each variable holds: the table it indexes, the parameter it is passed to, the member or call it is set from. Meanings spread through calls in both directions. The best way to help it is a row in `src/match/signatures.tsv`, which says what a function's parameters are; one row can name variables in a hundred files.
 
@@ -249,7 +265,7 @@ python tools/match_variables.py 0x4c17b0     # the votes behind each name in one
 - A parameter, or a member of an invented `_f` structure, can take any name.
 - A plain local's name decides its stack slot (`match_decomp.bucket`). `rename_locals` therefore tries several spellings (`team`, `the_team`, `team_index`, `team_2`) and takes the best set that leaves every slot alone. That is why a lone local may be called `the_text`.
 - Only names that tools gave (`param_1`, `local_8`, `iVar1`, `pp`) are replaced. To correct a wrong name, fix the row in `signatures.tsv` or the rule, then edit the name in the file by hand. Declarations of other functions follow `signatures.tsv` on every run.
-- Weak evidence names a local only when nothing better exists, and never spreads to other functions: `flag` (only ever 0 or 1), `time`, `unread` (stored and never read), or the global it was copied from.
+- Weak evidence names a local only when nothing better exists, and never spreads to other functions: `flag` (only ever 0 or 1), `time`, `unread` (stored and never read), or the global it was copied from. The shape of a value counts too (`SHAPES`): `right - left` is a `width`, and a value that changes places with another is a `swap`.
 - The byte check cannot see a misleading name, so read a sample of the files after changing a rule.
 
 **Why headers carry padding.** The compiler orders the operands of some sums by where their symbols sit in its memory. It allocates symbols in blocks, so a header moves every later symbol unless it fills a whole number of blocks (about 14.5 declarations). The `x_padding_N` line in each header rounds it up, and `padding` works out the count. A file that is still disturbed gets `unused_N` declarations of its own. If no number of those helps, the headers go below the file's own declarations, which then keep their places; a comment in the file says so (`fn_004c5be0.c`).

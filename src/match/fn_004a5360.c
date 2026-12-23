@@ -43,12 +43,12 @@ int wait_for_race();
 
 void show_transport_page(void)
 {
-    int dd;
+    int lowest;
     int gg;
     int the_team;
     int team_4;
     int y_2;
-    int jj;
+    int x_2;
     int count;
     unsigned int pp [18];
 
@@ -91,41 +91,41 @@ void show_transport_page(void)
         plan_transport();
     }
     for (; team_4 < 0xd; team_4 = team_4 + 1) {
-        dd = transport_plans[team_4].wanted[0];
+        lowest = transport_plans[team_4].wanted[0];
         team_transport[team_4].available[0] = count_assistants(team_4, 4) + 1;
-        if (team_transport[team_4].available[0] < dd) {
-            dd = team_transport[team_4].available[0];
+        if (team_transport[team_4].available[0] < lowest) {
+            lowest = team_transport[team_4].available[0];
         }
-        team_transport[team_4].taken[0] = dd;
-        dd = transport_plans[team_4].wanted[1];
+        team_transport[team_4].taken[0] = lowest;
+        lowest = transport_plans[team_4].wanted[1];
         team_transport[team_4].available[1] = count_assistants(team_4, 5) + 1;
-        if (team_transport[team_4].available[1] < dd) {
-            dd = team_transport[team_4].available[1];
+        if (team_transport[team_4].available[1] < lowest) {
+            lowest = team_transport[team_4].available[1];
         }
-        team_transport[team_4].taken[1] = dd;
-        dd = transport_plans[team_4].wanted[2];
+        team_transport[team_4].taken[1] = lowest;
+        lowest = transport_plans[team_4].wanted[2];
         team_transport[team_4].available[2] = count_assistants(team_4, 6) + 1;
-        if (team_transport[team_4].available[2] < dd) {
-            dd = team_transport[team_4].available[2];
+        if (team_transport[team_4].available[2] < lowest) {
+            lowest = team_transport[team_4].available[2];
         }
-        team_transport[team_4].taken[2] = dd;
+        team_transport[team_4].taken[2] = lowest;
         count = 0;
         for (the_team = 0; the_team < 3; the_team = the_team + 1) {
             if (chassis[team_4][the_team].season_built != -1) {
                 count = count + 1;
             }
         }
-        dd = transport_plans[team_4].wanted[3];
+        lowest = transport_plans[team_4].wanted[3];
         if (find_driver(team_4, 2) != 0) {
             team_transport[team_4].available[3] = 3;
         }
         else {
             team_transport[team_4].available[3] = 2;
         }
-        if (team_transport[team_4].available[3] < dd) {
-            dd = team_transport[team_4].available[3];
+        if (team_transport[team_4].available[3] < lowest) {
+            lowest = team_transport[team_4].available[3];
         }
-        team_transport[team_4].taken[3] = dd;
+        team_transport[team_4].taken[3] = lowest;
         team_transport[team_4].available[4] = (short)count;
         team_transport[team_4].taken[4] =
             min(transport_plans[team_4].wanted[4], count);
@@ -187,7 +187,7 @@ void show_transport_page(void)
         race_button_set = 0;
         open_page((void *)draw_transport_page, (void *)transport_page_action, (void *)no_key_action);
         for (the_team = 0; the_team < 7; the_team = the_team + 1) {
-            jj = 0x78;
+            x_2 = 0x78;
             if (the_team >= 4) {
                 if (the_team >= 6) {
                     y_2 = the_team * 0x14 + 0xa0;
@@ -199,9 +199,9 @@ void show_transport_page(void)
             else {
                 y_2 = the_team * 0x14 + 100;
             }
-            add_control(0, "", jj + 0x82, y_2 - 2, 0, pp[the_team * 2], 0, 0, 8);
-            add_control(0, "", jj + 0x6e, y_2 - 2, 0, pp[the_team * 2 + 1], 0, 0, 0x10);
-            add_press_hotspot(0, jj - 10, y_2, 0x78, 0x10);
+            add_control(0, "", x_2 + 0x82, y_2 - 2, 0, pp[the_team * 2], 0, 0, 8);
+            add_control(0, "", x_2 + 0x6e, y_2 - 2, 0, pp[the_team * 2 + 1], 0, 0, 0x10);
+            add_press_hotspot(0, x_2 - 10, y_2, 0x78, 0x10);
         }
         add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
         add_control(0, "", 500, 0x199, 2, 0x401b, 1, 9, 0);

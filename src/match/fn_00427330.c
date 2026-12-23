@@ -8,8 +8,6 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
-extern int unused_4;
-extern int unused_5;
 int find_driver(unsigned int team, unsigned int seat);
 int book_payment(unsigned int team, int item, int amount);
 

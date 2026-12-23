@@ -23,7 +23,7 @@ void end_race_at_two_hours(void)
     int other_car;
     int e;
     int car_6;
-    int tt;
+    int this_swap;
     int count_9;
     int ww[39];
     int gg[39];
@@ -57,9 +57,9 @@ void end_race_at_two_hours(void)
     for (car_6 = 0; car_6 < 0x26; car_6 = car_6 + 1) {
         for (e = 0; e < 0x26; e = e + 1) {
             if (pp[e + 1] > pp[e]) {
-                tt = gg[e + 1];
+                this_swap = gg[e + 1];
                 gg[e + 1] = gg[e];
-                gg[e] = tt;
+                gg[e] = this_swap;
                 car_3 = pp[e + 1];
                 pp[e + 1] = pp[e];
                 pp[e] = car_3;
@@ -70,9 +70,9 @@ void end_race_at_two_hours(void)
             }
             if ((pp[e + 1] == pp[e]) &&
                 (gg[e + 1] < (gg[e] + 0))) {
-                tt = gg[e + 1];
+                this_swap = gg[e + 1];
                 gg[e + 1] = gg[e];
-                gg[e] = tt;
+                gg[e] = this_swap;
                 car_3 = pp[e + 1];
                 pp[e + 1] = pp[e];
                 pp[e] = car_3;

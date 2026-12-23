@@ -10,7 +10,6 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
 extern int page_choice_2;
 extern char unsaved_changes;
 extern int mouse_x;

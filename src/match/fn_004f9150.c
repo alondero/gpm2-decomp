@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f9150.
 
+#include "rect.h"
+
 extern int new_debug_list;
 extern int debug_kinds;
 extern int debug_list;
@@ -23,13 +25,11 @@ __declspec(dllimport) int __stdcall ReleaseDC(int, int);
 
 int __stdcall debug_window_message(int handle, int param_2, int wparam, int lparam)
 {
-    int local_6;
-    int local_5;
+    int high_word_6;
+    int low_word_5;
     int this_metrics[14];
     int local_4;
-    int rect_4[2];
-    int local_3;
-    int local_2;
+    struct rect area_l;
     int dc_2;
     char unread_2;
     char the_paint[64];
@@ -45,21 +45,21 @@ int __stdcall debug_window_message(int handle, int param_2, int wparam, int lpar
         dc_2 = GetDC(handle);
         GetTextMetricsA(dc_2, (int)this_metrics);
         ReleaseDC(handle, dc_2);
-        GetClientRect(handle, (int)rect_4);
+        GetClientRect(handle, (int)&area_l);
         local_4 = this_metrics[0] + 2;
         if ((debug_kinds & 0x20) != 0) {
-            local_2 -= local_4;
+            area_l.bottom -= local_4;
         }
-        local_2 = local_2 / 2;
-        local_2 = 5;
-        new_debug_list = CreateWindowExA(0, "listbox", 0, 0x50a00003, 0, 0, local_3 - rect_4[0], local_2, handle, 0, GetWindowLongA(handle, -6), 0);
+        area_l.bottom = area_l.bottom / 2;
+        area_l.bottom = 5;
+        new_debug_list = CreateWindowExA(0, "listbox", 0, 0x50a00003, 0, 0, area_l.right - area_l.left, area_l.bottom, handle, 0, GetWindowLongA(handle, -6), 0);
         debug_list = new_debug_list;
         return 0;
     case 5:
         if (wparam == 0 || wparam == 2) {
-            local_5 = lparam & 0xffff;
-            local_6 = (unsigned int)lparam >> 0x10 & 0xffff;
-            MoveWindow(new_debug_list, 0, 0, local_5, local_6, 1);
+            low_word_5 = lparam & 0xffff;
+            high_word_6 = (unsigned int)lparam >> 0x10 & 0xffff;
+            MoveWindow(new_debug_list, 0, 0, low_word_5, high_word_6, 1);
         }
         break;
     case 2:

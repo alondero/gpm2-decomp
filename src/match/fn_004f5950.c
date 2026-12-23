@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f5950.
 
+#include "rect.h"
 #include "window.h"
 
 extern int mouse_x;
@@ -29,16 +30,12 @@ __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 int __stdcall child_window_message(int handle, int message, int wparam, int lparam)
 {
     int the_other_window;
-    char rect_3[8];
-    int unread_5;
+    struct rect area_k;
+    struct rect area_m;
     char the_paint[64];
-    int local_2;
-    int unread_6;
     int this_window;
     int the_lparam;
     int dc_2;
-    char this_rect[8];
-    int local_3;
 
     switch (message & 0xffff) {
     case 0x200:
@@ -106,11 +103,11 @@ int __stdcall child_window_message(int handle, int message, int wparam, int lpar
     case 3:
         if (IsIconic(handle) == 0) {
             the_other_window = window_with_handle(handle);
-            GetWindowRect(windows[the_other_window].handle, (int)this_rect);
-            GetClientRect(windows[the_other_window].handle, (int)rect_3);
-            unread_6 = local_3;
-            unread_5 = local_2;
-            remember_window_place(windows[the_other_window].kind, (int)this_rect);
+            GetWindowRect(windows[the_other_window].handle, (int)&area_m);
+            GetClientRect(windows[the_other_window].handle, (int)&area_k);
+            area_m.right = area_k.right;
+            area_m.bottom = area_k.bottom;
+            remember_window_place(windows[the_other_window].kind, (int)&area_m);
         }
         break;
     case 0x24:

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00507650.
 
+#include "rect.h"
 #include "text.h"
 
 extern int unused_0;
@@ -8,7 +9,6 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
 extern int notice_dialog_parameter;
 extern char notice_dialog_call[];
 extern int notice_window;
@@ -36,11 +36,8 @@ extern int strlen();
 int __stdcall notice_dialog(int handle, int param_2, int param_3, int param_4)
 {
     char paint_7[64];
-    int local_9;
-    int the_rect;
-    int local_13;
+    struct rect area;
     int dc_9;
-    int local_54;
     int file_2;
 
     switch ((unsigned int)param_2) {
@@ -83,13 +80,13 @@ int __stdcall notice_dialog(int handle, int param_2, int param_3, int param_4)
         break;
     case 0xf:
         dc_9 = BeginPaint(handle, (int)paint_7);
-        GetClientRect(handle, (int)&the_rect);
+        GetClientRect(handle, (int)&area);
         if (notice_window == handle) {
-            the_rect += 0xa;
-            local_9 -= 0x14;
-            local_54 += 0x14;
-            local_13 -= 0x28;
-            DrawTextA(dc_9, (int)(notice_dialog_call + 0x14), strlen((int)(notice_dialog_call + 0x14)), (int)&the_rect, 0x110);
+            area.left += 0xa;
+            area.right -= 0x14;
+            area.top += 0x14;
+            area.bottom -= 0x28;
+            DrawTextA(dc_9, (int)(notice_dialog_call + 0x14), strlen((int)(notice_dialog_call + 0x14)), (int)&area, 0x110);
         }
         EndPaint(handle, (int)paint_7);
         return 0;

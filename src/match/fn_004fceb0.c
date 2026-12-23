@@ -1684,7 +1684,7 @@ void receive_game_packet(int packet, int name)
             _f.data_2++;
         }
         teams[_f.team].cash = *(int *)(_f.data_2);
-        if ((page_choice_1 + 0) == _f.team && ((&page_choice_2)[0] + 0) == _f.local_d8) {
+        if ((page_choice_1 + 0) == _f.team && (page_choice_2 + 0) == _f.local_d8) {
             if (page_draw == (int)draw_internals_page) {
                 load_internal_part_pictures();
             }

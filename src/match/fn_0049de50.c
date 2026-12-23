@@ -10,7 +10,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
 extern int network_player;
 extern int network_mode;
 extern char cars_off_track;
@@ -62,7 +61,7 @@ void update_positions(void)
         int i;
         int j;
         int other_car;
-        int local_468;
+        int swap;
         int local_464;
         char local_460[40];
         int local_438[1];
@@ -74,7 +73,7 @@ void update_positions(void)
         int y;
         int car_4;
         char local_258[40];
-        int local_230;
+        int swap_2;
         int car_5;
         int car_6;
         int split_record;
@@ -140,27 +139,27 @@ void update_positions(void)
         for (_f.other_car = 0; _f.other_car < 0x26; _f.other_car++) {
             for (_f.i = 0; _f.i < 0x26; _f.i++) {
                 if ((_f.local_13c[_f.i] + 0) > _f.local_140[_f.i]) {
-                    _f.local_468 = _f.local_398[_f.i];
+                    _f.swap = _f.local_398[_f.i];
                     _f.local_398[_f.i] = _f.local_39c[_f.i];
-                    _f.local_39c[_f.i] = _f.local_468;
-                    _f.local_230 = _f.local_13c[_f.i];
+                    _f.local_39c[_f.i] = _f.swap;
+                    _f.swap_2 = _f.local_13c[_f.i];
                     _f.local_13c[_f.i] = _f.local_140[_f.i];
-                    _f.local_140[_f.i] = _f.local_230;
-                    _f.local_230 = _f.local_434[_f.i];
+                    _f.local_140[_f.i] = _f.swap_2;
+                    _f.swap_2 = _f.local_434[_f.i];
                     _f.local_434[_f.i] = _f.local_438[_f.i];
-                    _f.local_438[_f.i] = _f.local_230;
+                    _f.local_438[_f.i] = _f.swap_2;
                     continue;
                 }
                 if (_f.local_13c[_f.i + 0] == _f.local_140[_f.i] && _f.local_398[_f.i + 0] >= _f.local_39c[_f.i]) {
-                    _f.local_468 = _f.local_398[_f.i];
+                    _f.swap = _f.local_398[_f.i];
                     _f.local_398[_f.i] = _f.local_39c[_f.i];
-                    _f.local_39c[_f.i] = _f.local_468;
-                    _f.local_230 = _f.local_13c[_f.i];
+                    _f.local_39c[_f.i] = _f.swap;
+                    _f.swap_2 = _f.local_13c[_f.i];
                     _f.local_13c[_f.i] = _f.local_140[_f.i];
-                    _f.local_140[_f.i] = _f.local_230;
-                    _f.local_230 = _f.local_434[_f.i];
+                    _f.local_140[_f.i] = _f.swap_2;
+                    _f.swap_2 = _f.local_434[_f.i];
                     _f.local_434[_f.i] = _f.local_438[_f.i];
-                    _f.local_438[_f.i] = _f.local_230;
+                    _f.local_438[_f.i] = _f.swap_2;
                     continue;
                 }
             }
@@ -252,27 +251,27 @@ void update_positions(void)
         for (_f.other_car = 0; _f.other_car < 0x26; _f.other_car++) {
             for (_f.i = 0; _f.i < 0x26; _f.i++) {
                 if ((_f.local_13c[_f.i] + 0) > _f.local_140[_f.i]) {
-                    _f.local_468 = _f.local_398[_f.i];
+                    _f.swap = _f.local_398[_f.i];
                     _f.local_398[_f.i] = _f.local_39c[_f.i];
-                    _f.local_39c[_f.i] = _f.local_468;
-                    _f.local_230 = _f.local_13c[_f.i];
+                    _f.local_39c[_f.i] = _f.swap;
+                    _f.swap_2 = _f.local_13c[_f.i];
                     _f.local_13c[_f.i] = _f.local_140[_f.i];
-                    _f.local_140[_f.i] = _f.local_230;
-                    _f.local_230 = _f.local_434[_f.i];
+                    _f.local_140[_f.i] = _f.swap_2;
+                    _f.swap_2 = _f.local_434[_f.i];
                     _f.local_434[_f.i] = _f.local_438[_f.i];
-                    _f.local_438[_f.i] = _f.local_230;
+                    _f.local_438[_f.i] = _f.swap_2;
                     continue;
                 }
                 if (_f.local_13c[_f.i + 0] == _f.local_140[_f.i] && _f.local_398[_f.i + 0] < _f.local_39c[_f.i]) {
-                    _f.local_468 = _f.local_398[_f.i];
+                    _f.swap = _f.local_398[_f.i];
                     _f.local_398[_f.i] = _f.local_39c[_f.i];
-                    _f.local_39c[_f.i] = _f.local_468;
-                    _f.local_230 = _f.local_13c[_f.i];
+                    _f.local_39c[_f.i] = _f.swap;
+                    _f.swap_2 = _f.local_13c[_f.i];
                     _f.local_13c[_f.i] = _f.local_140[_f.i];
-                    _f.local_140[_f.i] = _f.local_230;
-                    _f.local_230 = _f.local_434[_f.i];
+                    _f.local_140[_f.i] = _f.swap_2;
+                    _f.swap_2 = _f.local_434[_f.i];
                     _f.local_434[_f.i] = _f.local_438[_f.i];
-                    _f.local_438[_f.i] = _f.local_230;
+                    _f.local_438[_f.i] = _f.swap_2;
                     continue;
                 }
             }

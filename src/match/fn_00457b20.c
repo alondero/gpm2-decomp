@@ -30,10 +30,10 @@ void draw_tyre_pressure(int page_kind, int redraw)
 {
     int m;
     int k;
-    int local_3;
+    int y_j;
     char local_2[4];
     int local_1;
-    int local_18;
+    int x;
     int local_14;
     char cosine_9[4];
     int local_8;
@@ -42,16 +42,16 @@ void draw_tyre_pressure(int page_kind, int redraw)
 
     the_old_object = SelectObject(memory_dc, CreatePen(0, 2, 0xffffff));
     if (page_kind == 4) {
-        local_18 = 0x1ed;
-        local_3 = 0x12d;
+        x = 0x1ed;
+        y_j = 0x12d;
     }
     else {
-        local_18 = 0x102;
-        local_3 = 0x48;
+        x = 0x102;
+        y_j = 0x48;
     }
     tyre_pressure_p = chassis[page_choice_1][page_choice_2].tyre_pressure;
     if (redraw != 0) {
-        restore_area(local_18 - 0x2e, local_3 - 0x2e, 0x5c, 0x5c);
+        restore_area(x - 0x2e, y_j - 0x2e, 0x5c, 0x5c);
     }
     if (page_kind == 4) {
         k = 0x137;
@@ -71,10 +71,10 @@ void draw_tyre_pressure(int page_kind, int redraw)
     *(double *)local_2 = (double)tyre_pressure_p * 6.28318509 / 360.0;
     *(double *)local_2 = -sin(*(int *)local_2, local_1);
     *(double *)local_2 = *(double *)local_2 * 37.0;
-    MoveToEx(memory_dc, local_18, local_3, 0);
-    LineTo(memory_dc, local_18 + (int)*(double *)cosine_9, local_3 + (int)*(double *)local_2);
+    MoveToEx(memory_dc, x, y_j, 0);
+    LineTo(memory_dc, x + (int)*(double *)cosine_9, y_j + (int)*(double *)local_2);
     DeleteObject(SelectObject(memory_dc, the_old_object));
     if (redraw != 0) {
-        show_area(local_18 - 0x2e, local_3 - 0x2e, 0x5e, 0x5e);
+        show_area(x - 0x2e, y_j - 0x2e, 0x5e, 0x5e);
     }
 }

@@ -24,7 +24,7 @@ int __stdcall chat_edit_proc(int handle, int message, int wparam, int lparam)
         int stream;
         char text[200];
         int wparam;
-        int local_cc;
+        int length;
         char name[2];
         char local_c6[198];
     } _f;
@@ -44,8 +44,8 @@ int __stdcall chat_edit_proc(int handle, int message, int wparam, int lparam)
     case 0x233:
         _f.wparam = wparam;
         DragQueryFileA(_f.wparam, 0, (int)_f.name, 0xc8);
-        _f.local_cc = strlen((int)_f.name) - 4;
-        if (_stricmp((int)(&((char *)&_f)[_f.local_cc + 0xd8]), ".txt") == 0 || _stricmp((int)(&((char *)&_f)[_f.local_cc + 0xda]), ".c") == 0) {
+        _f.length = strlen((int)_f.name) - 4;
+        if (_stricmp((int)(&((char *)&_f)[_f.length + 0xd8]), ".txt") == 0 || _stricmp((int)(&((char *)&_f)[_f.length + 0xda]), ".c") == 0) {
             _f.stream = fopen((int)_f.name, "r");
             do {
                 _f.line_read = fgets((int)_f.text, 0xc7, _f.stream);

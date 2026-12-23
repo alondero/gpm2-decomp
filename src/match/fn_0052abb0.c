@@ -32,7 +32,7 @@ void draw_lap_times_page(void)
     int k;
     char text_3[8];
     int j;
-    int local_2;
+    int x_j;
     int local_80;
     int count_l;
     char text[8];
@@ -94,7 +94,7 @@ void draw_lap_times_page(void)
     local_80 = (int)(&lap_times[car_n][1]);
     the_count = 0;
     count_l = the_count;
-    local_2 = local_9[the_count];
+    x_j = local_9[the_count];
     j = 0x39;
     for (k = 1; cars[car_n].lap > k; k++) {
         if (k != 0) {
@@ -105,7 +105,7 @@ void draw_lap_times_page(void)
                 text_colour = 0xb;
             }
             sprintf((int)text_j, "%d.", k);
-            draw_text((int)text_j, local_2 - text_width((int)text_j, 0), j, 0);
+            draw_text((int)text_j, x_j - text_width((int)text_j, 0), j, 0);
             goto LAB_0052b0da;
             local_5 = lap_times[car_n][0].fraction + *(short *)(local_80 + 8);
             local_4 = lap_times[car_n][0].seconds + *(short *)(local_80 + 6);
@@ -128,13 +128,13 @@ void draw_lap_times_page(void)
             sprintf((int)text_j, "%d:%.2d:%.3d", *(short *)(local_80 + 4), *(short *)(local_80 + 6), *(short *)(local_80 + 8));
         LAB_0052b103:
             ;
-            draw_text((int)text_j, local_2 + 0x19, j, 0);
+            draw_text((int)text_j, x_j + 0x19, j, 0);
             if (*(unsigned char *)(local_80 + 0xb) == 0) {
                 if (k == 0) {
-                    draw_text((int)text, local_2 + 0x5a, j, 0);
+                    draw_text((int)text, x_j + 0x5a, j, 0);
                 }
                 else {
-                    draw_text((int)text_3, local_2 + 0x5a, j, 0);
+                    draw_text((int)text_3, x_j + 0x5a, j, 0);
                 }
             }
             record_9.local_48 = *(short *)(local_80 + 8) + record_9.local_48;
@@ -158,7 +158,7 @@ void draw_lap_times_page(void)
                 if (local_7c[the_count] <= count_l) {
                     count_l = 0;
                     the_count++;
-                    local_2 = local_9[the_count];
+                    x_j = local_9[the_count];
                     j = 0x39;
                 }
                 else {

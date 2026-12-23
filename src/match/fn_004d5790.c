@@ -15,16 +15,16 @@ extern int sprintf();
 int __stdcall edit_tracks_dialog(int handle, int param_2, int param_3, int param_4)
 {
     char name_2[20];
-    int local_1;
+    int the_item_handle;
     int this_track;
 
     switch (param_2 & 0xffff) {
     case 0x110:
-        local_1 = GetDlgItem(handle, 0x3ee);
+        the_item_handle = GetDlgItem(handle, 0x3ee);
         for (this_track = 0; this_track < 0x14; this_track++) {
         }
-        SendMessageA(local_1, 0x186, 0, 0);
-        local_1 = GetDlgItem(handle, 0x3fe);
+        SendMessageA(the_item_handle, 0x186, 0, 0);
+        the_item_handle = GetDlgItem(handle, 0x3fe);
         for (this_track = 0; this_track < 0x18; this_track++) {
         }
         fill_track_fields(handle, 0);
@@ -42,9 +42,9 @@ int __stdcall edit_tracks_dialog(int handle, int param_2, int param_3, int param
             return 1;
         case 0x3ee:
             if (((unsigned int)param_4 >> 0x10 & 0xffff) == 1) {
-                local_1 = GetDlgItem(handle, 0x3ee);
+                the_item_handle = GetDlgItem(handle, 0x3ee);
                 read_track_fields(handle, edited_track);
-                edited_track = SendMessageA(local_1, 0x188, 0, 0);
+                edited_track = SendMessageA(the_item_handle, 0x188, 0, 0);
                 fill_track_fields(handle, edited_track);
             }
             return 1;

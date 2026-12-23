@@ -433,6 +433,15 @@ def test_a_buffer_has_all_the_bytes_that_are_written_to_it():
     assert match_shapes.with_buffers(text.replace("&text", "text"), offsets) == []
 
 
+def test_the_pieces_of_a_rectangle_that_windows_fills_in():
+    text = function("    int rect_2;\n    int local_1;\n    int local_4;\n    int local_3;\n\n    GetWindowRect(handle, (int)&rect_2);\n"
+                    "    move(local_4 - rect_2, local_3 - local_1);\n")
+    text = match_shapes.with_rectangles(text, {"rect_2": -16, "local_1": -12, "local_4": -8, "local_3": -4})[0]
+    name = re.search(r"    struct rect (\w+);", text)[1]
+    assert "GetWindowRect(handle, (int)&%s);" % name in text and '#include "rect.h"' in text
+    assert "move({0}.right - {0}.left, {0}.bottom - {0}.top);".format(name) in text
+
+
 FALSE_ARRAY = """extern unsigned char text_buffer;
 extern int app_instance;
 

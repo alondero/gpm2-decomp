@@ -84,9 +84,23 @@ def test_a_value_stored_in_a_member_is_what_the_member_is():
     ("    local_8 = teams[team].line_progress[2] / 0xa * 3 + 5;\n    use(local_8);\n", "line_progress"),
     ("    local_8 = mouse_y - 0x66;\n    use(local_8);\n", "y"),
     ("    local_8 = 7;\n", "unread"),
+    ("    local_8 = page_controls[team].right - left;\n    use(local_8);\n", "width"),
+    ("    local_8 = page_controls[team].bottom - the_top;\n    use(local_8);\n", "height"),
+    ("    local_8 = strlen((int)name);\n    use(local_8);\n", "length"),
+    ("    local_8 = lparam & 0xffff;\n    use(local_8);\n", "low_word"),
+    ("    local_8 = (unsigned int)lparam >> 0x10 & 0xffff;\n    use(local_8);\n", "high_word"),
+    ("    local_8 = tag_players[team].x;\n    use(local_8);\n", "x"),
+    ("    local_8 = order[team];\n    order[team] = order[team + 1];\n    order[team + 1] = local_8;\n", "swap"),
+    ("    local_8 = 0;\n    if (order[team] > local_8) {\n        local_8 = order[team];\n    }\n    use(local_8);\n", "highest"),
 ])
 def test_weak_evidence_names_what_nothing_else_explains(body, role):
     assert roles_of(body)["local_8"] == role
+
+
+def test_a_place_with_a_margin_is_still_a_place():
+    caller = "void FUN_00401000(void)\n{\n    int local_8;\n\n    local_8 = 7;\n    draw_text(1, 2, local_8 + 0x10);\n}\n"
+    found = match_variables.Meanings([caller], known={"draw_text": (None, ["text", "x", "y"])}, named=set())
+    assert found.roles["FUN_00401000"]["local_8"] == "y"
 
 
 def test_weak_evidence_gives_way_and_does_not_spread():

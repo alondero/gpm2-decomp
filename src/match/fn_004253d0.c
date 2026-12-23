@@ -9,11 +9,11 @@ int restore_area(int x, int y, int width, int height);
 void draw_offer_bar(int x, int y, int width, int height, int value, int term,
     int drawn)
 {
-    int local_1;
+    int right;
     int iVar2;
     int local_c;
 
-    local_1 = width + x - 2;
+    right = width + x - 2;
     iVar2 = width - 5;
     if ((&sponsor_order)[term + 2] != 0) {
         local_c = ((value - (&sponsor_order)[term]) * iVar2) / (&sponsor_order)[term + 2]
@@ -30,7 +30,7 @@ void draw_offer_bar(int x, int y, int width, int height, int value, int term,
     }
     restore_area(x, y, width, height);
     if (drawn != 0) {
-        fill_rectangle(local_1 - local_c, y + 2, local_1 + 1, height + y - 2, 0xe0);
-        draw_bevel(local_1 - local_c, y + 1, local_1 + 1, height + y - 1, 10, 10, 0);
+        fill_rectangle(right - local_c, y + 2, right + 1, height + y - 2, 0xe0);
+        draw_bevel(right - local_c, y + 1, right + 1, height + y - 1, 10, 10, 0);
     }
 }

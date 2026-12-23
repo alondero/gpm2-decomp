@@ -25,8 +25,8 @@ void draw_course(void)
     int local_12;
     int local_8;
     struct {
-        short local_4;
-        short local_2;
+        short x;
+        short y;
     } record_8;
 
     j = 0;
@@ -58,8 +58,8 @@ void draw_course(void)
             local_8 = local_1;
             break;
         }
-        record_8.local_4 = cars[0].x;
-        record_8.local_2 = cars[0].y;
+        record_8.x = cars[0].x;
+        record_8.y = cars[0].y;
         the_heading = cars[0].heading;
         cars[0].x = course.points[local_8].x;
         cars[0].y = course.points[local_8].y;
@@ -74,8 +74,8 @@ void draw_course(void)
         draw_line(this_left + 1, top_9, this_right + 1, bottom_2, 0xdc);
         draw_line(this_left + 1, top_9, this_right + 1, bottom_2, 0x40);
         draw_line(this_left + 2, top_9, this_right + 2, bottom_2, 0x40);
-        cars[0].x = record_8.local_4;
-        cars[0].y = record_8.local_2;
+        cars[0].x = record_8.x;
+        cars[0].y = record_8.y;
         cars[0].heading = the_heading;
     }
 }

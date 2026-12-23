@@ -18,7 +18,7 @@ void sort_cars_by_race_time(void)
     int i;
     int the_car;
     int car;
-    int local_1fc_l;
+    int swap;
     int local_1f8_a;
     int local_1f4_a[1];
     int local_1f0[38];
@@ -27,7 +27,7 @@ void sort_cars_by_race_time(void)
     int local_150_l[38];
     int car_2;
     int local_b4_h;
-    int local_b0_h;
+    int swap_a;
     int local_ac_g;
     int unread_h;
     int unread_8;
@@ -53,27 +53,27 @@ void sort_cars_by_race_time(void)
     for (car = 0; car < 0x26; car++) {
         for (i = 0; i < 0x26; i++) {
             if (local_9c_p[i] > local_a0_h[i]) {
-                local_1fc_l = local_150_l[i];
+                swap = local_150_l[i];
                 local_150_l[i] = local_154[i];
-                local_154[i] = local_1fc_l;
-                local_b0_h = local_9c_p[i];
+                local_154[i] = swap;
+                swap_a = local_9c_p[i];
                 local_9c_p[i] = local_a0_h[i];
-                local_a0_h[i] = local_b0_h;
-                local_b0_h = local_1f0[i];
+                local_a0_h[i] = swap_a;
+                swap_a = local_1f0[i];
                 local_1f0[i] = local_1f4_a[i];
-                local_1f4_a[i] = local_b0_h;
+                local_1f4_a[i] = swap_a;
                 continue;
             }
             if (local_9c_p[i] == local_a0_h[i] && local_150_l[i] < local_154[i]) {
-                local_1fc_l = local_150_l[i];
+                swap = local_150_l[i];
                 local_150_l[i] = local_154[i];
-                local_154[i] = local_1fc_l;
-                local_b0_h = local_9c_p[i];
+                local_154[i] = swap;
+                swap_a = local_9c_p[i];
                 local_9c_p[i] = local_a0_h[i];
-                local_a0_h[i] = local_b0_h;
-                local_b0_h = local_1f0[i];
+                local_a0_h[i] = swap_a;
+                swap_a = local_1f0[i];
                 local_1f0[i] = local_1f4_a[i];
-                local_1f4_a[i] = local_b0_h;
+                local_1f4_a[i] = swap_a;
                 continue;
             }
         }

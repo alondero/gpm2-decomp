@@ -23,7 +23,7 @@ void draw_high_scores_page(void)
     int i;
     short *local_1;
     int local_24[8];
-    int local_34;
+    int lowest_k;
     int j;
 
     local_24[0] = 0x28;
@@ -49,11 +49,11 @@ void draw_high_scores_page(void)
     local_1 = &high_scores;
     text_colour = 0xb;
     load_file("records.dat", &high_scores, 0x3c2);
-    local_34 = (int)high_score_count;
-    if (0xf < local_34) {
-        local_34 = 0xf;
+    lowest_k = (int)high_score_count;
+    if (0xf < lowest_k) {
+        lowest_k = 0xf;
     }
-    for (j = 0; j < local_34 + 0; j = j + 1) {
+    for (j = 0; j < lowest_k + 0; j = j + 1) {
         local_24[7] = local_24[7] + 0x11;
         draw_number((int)*local_1, local_24[0], local_24[7], 0);
         draw_text(local_1 + 1, local_24[1], local_24[7], 0);

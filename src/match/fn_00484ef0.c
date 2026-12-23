@@ -28,7 +28,7 @@ void draw_pick_car_on_track_page(void)
     int the_car;
     int car;
     int colour_4;
-    int local_1;
+    int y;
 
     the_car = 0;
     car = team_car(0, race_team);
@@ -40,9 +40,9 @@ void draw_pick_car_on_track_page(void)
     restore_area(0, 0, 0x13a, 0xe6);
     for (; car_count > the_car; the_car++) {
         if (car_is_running(the_car) != 0) {
-            local_1 = cars[the_car].y;
+            y = cars[the_car].y;
             local_14 = cars[the_car].x;
-            restore_area(local_14, local_1, 8, 8);
+            restore_area(local_14, y, 8, 8);
             text_colour = 0xb;
             if (the_car == car) {
                 colour = 0xe0;
@@ -71,11 +71,11 @@ void draw_pick_car_on_track_page(void)
                 local_14 = 0x26d;
             }
             colour_4 = colour + 1;
-            draw_line(local_14 + 1, local_1, local_14 + 0x11, local_1, colour_4);
-            draw_line(local_14 + 1, local_1 + 0xd, local_14 + 0x11, local_1 + 0xd, colour_4);
-            draw_line(local_14, local_1 + 1, local_14, local_1 + 0xd, colour_4);
-            draw_line(local_14 + 0x11, local_1 + 1, local_14 + 0x11, local_1 + 0xd, colour_4);
-            fill_rectangle(local_14 + 1, local_1 + 1, local_14 + 0x11, local_1 + 0xc, colour);
+            draw_line(local_14 + 1, y, local_14 + 0x11, y, colour_4);
+            draw_line(local_14 + 1, y + 0xd, local_14 + 0x11, y + 0xd, colour_4);
+            draw_line(local_14, y + 1, local_14, y + 0xd, colour_4);
+            draw_line(local_14 + 0x11, y + 1, local_14 + 0x11, y + 0xd, colour_4);
+            fill_rectangle(local_14 + 1, y + 1, local_14 + 0x11, y + 0xc, colour);
             the_number = car_number(the_car);
             if (the_number < 0xa) {
                 local_14 += 4;

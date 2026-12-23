@@ -4,8 +4,6 @@
 #include "network.h"
 
 extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern int direct_play_host_left;
 extern unsigned char enough_players;
 extern int own_direct_play_player;

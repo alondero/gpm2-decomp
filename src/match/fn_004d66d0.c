@@ -19,15 +19,15 @@ void move_tag_player(int player, int key)
     } the_packet;
     int local_9;
     int local_3;
-    int local_8;
+    int x_a;
     int local_12;
-    int local_14;
+    int y;
 
     local_3 = 8;
-    local_8 = tag_players[player].x;
-    local_12 = local_8;
-    local_14 = tag_players[player].y;
-    local_9 = local_14;
+    x_a = tag_players[player].x;
+    local_12 = x_a;
+    y = tag_players[player].y;
+    local_9 = y;
     the_packet.this_data = 0;
     the_packet.player_2 = player;
     switch (key) {
@@ -37,8 +37,8 @@ void move_tag_player(int player, int key)
     case 0x61:
     case 0x64:
     case 0x67:
-        if (local_8 > local_3) {
-            local_8 -= local_3;
+        if (x_a > local_3) {
+            x_a -= local_3;
             the_packet.this_data = 1;
         }
         break;
@@ -48,8 +48,8 @@ void move_tag_player(int player, int key)
     case 0x63:
     case 0x66:
     case 0x69:
-        if (local_8 + local_3 < 0x26c) {
-            local_8 += local_3;
+        if (x_a + local_3 < 0x26c) {
+            x_a += local_3;
             the_packet.this_data = 1;
         }
         break;
@@ -61,8 +61,8 @@ void move_tag_player(int player, int key)
     case 0x67:
     case 0x68:
     case 0x69:
-        if (local_14 > local_3) {
-            local_14 -= local_3;
+        if (y > local_3) {
+            y -= local_3;
             the_packet.this_data = 1;
         }
         else {
@@ -75,8 +75,8 @@ void move_tag_player(int player, int key)
     case 0x61:
     case 0x62:
     case 0x63:
-        if (local_14 + local_3 < 0x17c) {
-            local_14 += local_3;
+        if (y + local_3 < 0x17c) {
+            y += local_3;
             the_packet.this_data = 1;
         }
         else {
@@ -84,13 +84,13 @@ void move_tag_player(int player, int key)
         }
         break;
     }
-    tag_players[player].x = local_8;
-    tag_players[player].y = local_14;
+    tag_players[player].x = x_a;
+    tag_players[player].y = y;
     if (the_packet.this_data == 1 && tag_player_touches(player) != 6) {
         tag_players[player].x = local_12;
         tag_players[player].y = local_9;
-        the_packet.local_2 = local_8;
-        the_packet.local_1 = local_14;
+        the_packet.local_2 = x_a;
+        the_packet.local_1 = y;
         player = tag_player_it;
         pass_tag();
         if (player == tag_player_it && the_packet.this_data == 1) {

@@ -55,7 +55,7 @@ void draw_drivers_report_page(void)
     int unread_i;
     int local_fc;
     int a;
-    int local_ec;
+    int the_bottom;
     int wing_angle_9;
     int count_3;
     int d;
@@ -69,9 +69,9 @@ void draw_drivers_report_page(void)
 
     q = 0xaa;
     unread_9 = 0x190;
-    local_ec = 0x84;
+    the_bottom = 0x84;
     unread_i = 0x10;
-    a = local_ec;
+    a = the_bottom;
     this_part = (int)(chassis[page_choice_1][page_choice_2].part);
     draw_page_background(0x5b);
     draw_page_title();
@@ -319,18 +319,18 @@ void draw_drivers_report_page(void)
         if (cheats_on == 0 && is_setup_known(page_choice_1, page_choice_2, d) == 0) {
             strcpy((int)text_9, load_text(0x3b92));
         }
-        a = local_ec;
+        a = the_bottom;
         text_colour = 0xdc;
         draw_text(load_text(d + 0x3aad), 0x23, a, 0);
         text_colour = 0xb;
         draw_text((int)text_9, q, a, 0);
         this_text = (int)text_9;
         while ((this_text = strchr(this_text, 0x7e)) != 0) {
-            local_ec += 0x10;
+            the_bottom += 0x10;
             this_text++;
         }
-        local_ec += 0x14;
-        draw_bevel(0x19, a - 5, 0x262, local_ec - 5, 0xa, 0xa, 0);
-        draw_line(q - 5, a - 5, q - 5, local_ec - 5, 0xa);
+        the_bottom += 0x14;
+        draw_bevel(0x19, a - 5, 0x262, the_bottom - 5, 0xa, 0xa, 0);
+        draw_line(q - 5, a - 5, q - 5, the_bottom - 5, 0xa);
     }
 }

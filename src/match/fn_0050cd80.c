@@ -12,7 +12,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
 extern char compare_unsigned[];
 extern int network_player;
 extern int network_mode;

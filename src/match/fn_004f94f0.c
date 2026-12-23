@@ -17,7 +17,7 @@ int __stdcall debug_options_dialog(int handle, int param_2, int param_3, int par
         char lparam[199];
         char local_1;
     } the_packet;
-    int local_cc;
+    int item_handle;
     int the_dc;
     int n;
 
@@ -28,21 +28,21 @@ int __stdcall debug_options_dialog(int handle, int param_2, int param_3, int par
         return 0;
     case 0x110:
         for (n = 0; n < 5; n++) {
-            local_cc = GetDlgItem(handle, n + 0x3f1);
+            item_handle = GetDlgItem(handle, n + 0x3f1);
             if ((debug_filter & 1 << (char)n) != 0) {
-                SendMessageA(local_cc, 0xf1, 1, 0);
+                SendMessageA(item_handle, 0xf1, 1, 0);
             }
             else {
-                SendMessageA(local_cc, 0xf1, 0, 0);
+                SendMessageA(item_handle, 0xf1, 0, 0);
             }
         }
         for (n = 0; n < 0xa; n++) {
-            local_cc = GetDlgItem(handle, n + 0x3f6);
+            item_handle = GetDlgItem(handle, n + 0x3f6);
             if ((debug_kinds & 1 << (char)n) != 0) {
-                SendMessageA(local_cc, 0xf1, 1, 0);
+                SendMessageA(item_handle, 0xf1, 1, 0);
             }
             else {
-                SendMessageA(local_cc, 0xf1, 0, 0);
+                SendMessageA(item_handle, 0xf1, 0, 0);
             }
         }
         return 1;
@@ -50,8 +50,8 @@ int __stdcall debug_options_dialog(int handle, int param_2, int param_3, int par
         switch (param_3 & 0xffff) {
         case 0x400:
             for (n = 0; n < 5; n++) {
-                local_cc = GetDlgItem(handle, n + 0x3f1);
-                if (SendMessageA(local_cc, 0xf0, 0, 0) != 0) {
+                item_handle = GetDlgItem(handle, n + 0x3f1);
+                if (SendMessageA(item_handle, 0xf0, 0, 0) != 0) {
                     debug_filter |= 1 << (char)n;
                 }
                 else {
@@ -59,8 +59,8 @@ int __stdcall debug_options_dialog(int handle, int param_2, int param_3, int par
                 }
             }
             for (n = 0; n < 0xa; n++) {
-                local_cc = GetDlgItem(handle, n + 0x3f6);
-                if (SendMessageA(local_cc, 0xf0, 0, 0) != 0) {
+                item_handle = GetDlgItem(handle, n + 0x3f6);
+                if (SendMessageA(item_handle, 0xf0, 0, 0) != 0) {
                     debug_kinds |= 1 << (char)n;
                 }
                 else {

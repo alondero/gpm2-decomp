@@ -36,7 +36,7 @@ void recruitment_panel_action(void)
     int this_header[2];
     char unused_1[4];
     char unused_3[4];
-    int local_1;
+    int unread_a;
     int person_2;
     int row_2;
     char text[200];
@@ -88,7 +88,7 @@ void recruitment_panel_action(void)
             return;
         }
         if (network_mode != 0 && person < 0x20) {
-            local_1 = 0x47;
+            unread_a = 0x47;
             this_header[0] = staff_kind;
             person_2 = person;
             start_network_transfer(0xfe, 0, (int)this_header, (int)finish_network_transfer);
