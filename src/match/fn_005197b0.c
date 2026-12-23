@@ -1,16 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005197b0.
 
+#include "text.h"
 #include "result.h"
 #include "car.h"
 #include "team.h"
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
 extern short laps_to_run;
 extern unsigned char session_type;
 extern char session_started;
@@ -28,19 +25,6 @@ extern int sprintf();
 
 void draw_race_order_list(void)
 {
-    int format;
-    int local_26c_l;
-    int local_268_m;
-    int local_264_m;
-    int local_260_m;
-    int local_25c_l;
-    int text_k;
-    int local_254_m;
-    int local_250_m;
-    int local_24c_l;
-    int local_248_m;
-    int local_244_m;
-    int status_j;
     int b;
     int local_238_m;
     int local_230_l;
@@ -65,7 +49,7 @@ void draw_race_order_list(void)
     count_7 = 0;
     for (car_4 = 0; car_4 < 0x27; car_4++) {
         local_22c_k[car_4] = car_4;
-        if (!((status_j = cars[car_4].status == 5 || cars[car_4].status == 0x19 ? 1 : 0) != 0)) {
+        if (!((cars[car_4].status == 5 || cars[car_4].status == 0x19 ? 1 : 0) != 0)) {
             *(int *)(local_188_l + car_4 * 4) = -3;
             *(int *)((char *)&local_a0_i + car_4 * 4) = -3;
         }
@@ -104,38 +88,18 @@ void draw_race_order_list(void)
         }
     }
     text_colour = 0xa;
-    LoadStringA(app_instance, 0x2322, (int)text_buffer, 0xff);
-    local_244_m = (int)text_buffer;
-    draw_centred_text(local_244_m, 0x140, 0x3f, 9);
+    draw_centred_text(load_text(0x2322), 0x140, 0x3f, 9);
     text_colour = 0xe0;
-    LoadStringA(app_instance, 0x2322, (int)text_buffer, 0xff);
-    local_248_m = (int)text_buffer;
-    draw_centred_text(local_248_m, 0x140, 0x3d, 9);
+    draw_centred_text(load_text(0x2322), 0x140, 0x3d, 9);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1b99, (int)text_buffer, 0xff);
-    local_24c_l = (int)text_buffer;
-    draw_text(local_24c_l, 7, 0x88, 0);
-    LoadStringA(app_instance, 0x1b99, (int)text_buffer, 0xff);
-    local_250_m = (int)text_buffer;
-    draw_text(local_250_m, 0x145, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9a, (int)text_buffer, 0xff);
-    local_254_m = (int)text_buffer;
-    draw_text(local_254_m, 0x8e, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9a, (int)text_buffer, 0xff);
-    text_k = (int)text_buffer;
-    draw_text(text_k, 0x1cc, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9b, (int)text_buffer, 0xff);
-    local_25c_l = (int)text_buffer;
-    draw_text(local_25c_l, 0xe4, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9b, (int)text_buffer, 0xff);
-    local_260_m = (int)text_buffer;
-    draw_text(local_260_m, 0x223, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9c, (int)text_buffer, 0xff);
-    local_264_m = (int)text_buffer;
-    draw_text(local_264_m, 0x125, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9c, (int)text_buffer, 0xff);
-    local_268_m = (int)text_buffer;
-    draw_text(local_268_m, 0x263, 0x88, 0);
+    draw_text(load_text(0x1b99), 7, 0x88, 0);
+    draw_text(load_text(0x1b99), 0x145, 0x88, 0);
+    draw_text(load_text(0x1b9a), 0x8e, 0x88, 0);
+    draw_text(load_text(0x1b9a), 0x1cc, 0x88, 0);
+    draw_text(load_text(0x1b9b), 0xe4, 0x88, 0);
+    draw_text(load_text(0x1b9b), 0x223, 0x88, 0);
+    draw_text(load_text(0x1b9c), 0x125, 0x88, 0);
+    draw_text(load_text(0x1b9c), 0x263, 0x88, 0);
     if (session_started == 0) {
         count_7 = qualifying_count;
         for (car_4 = 0; car_4 < count_7; car_4++) {
@@ -150,13 +114,7 @@ void draw_race_order_list(void)
         else {
             x_a = 7;
         }
-        if (car_4 >= 0xd) {
-            local_26c_l = car_4 - 0xd << 4;
-        }
-        else {
-            local_26c_l = car_4 << 4;
-        }
-        y_a = local_26c_l + 0x98;
+        y_a = (car_4 >= 0xd ? car_4 - 0xd << 4 : car_4 << 4) + 0x98;
         local_238_m = local_22c_k[car_4];
         text_colour = 0xb;
         if (teams[race_times[local_238_m].team].control == 1) {
@@ -173,9 +131,7 @@ void draw_race_order_list(void)
         else {
             if (*(int *)((char *)&local_a0_i + car_4 * 4) != local_a0_i) {
                 laps_a = *(int *)((char *)&local_a0_i + car_4 * 4) - local_a0_i;
-                LoadStringA(app_instance, 0x12e0, (int)text_buffer, 0xff);
-                format = (int)text_buffer;
-                sprintf((int)text_j, format, laps_a);
+                sprintf((int)text_j, load_text(0x12e0), laps_a);
             }
             else {
                 local_4_l = *(int *)(local_188_l + car_4 * 4);

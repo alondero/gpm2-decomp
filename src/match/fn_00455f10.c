@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00455f10.
 
+#include "control.h"
 #include "chassis.h"
 
 extern int unused_0;
@@ -37,7 +38,7 @@ void drag_gear_ratio(void)
     local_4_l = mouse_x - 0x66;
     local_14_b = 0;
     p = 0;
-    if (ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) {
+    if (flag_is_set(1)) {
         for (; chassis[page_choice_1][page_choice_2].gears - 1 > p; p++) {
             local_8 = abs(local_4_l - chassis[page_choice_1][page_choice_2].gear_ratio[p]);
             if (local_8 < local_c_g) {
@@ -52,7 +53,7 @@ void drag_gear_ratio(void)
     }
 LAB_00456044:
     ;
-    if ((ui_mode == 0xa ? panel_event == 4 : page_event == 4) && chassis[page_choice_1][page_choice_2].gear_ratio[dragged_gear] != dragged_gear_ratio) {
+    if (event_is(4) && chassis[page_choice_1][page_choice_2].gear_ratio[dragged_gear] != dragged_gear_ratio) {
         take_mechanics_work(player_team, 1);
         draw_mechanics_bar(0x56, 0x3a, 1);
         setup_item_changed(page_choice_1, page_choice_2, 1);

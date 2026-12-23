@@ -11,12 +11,13 @@
 #undef strcat
 #undef strchr
 #undef strcpy
+#include "text.h"
 #include "team.h"
 
 extern short page_context;
 extern char team_names;
 extern int panel_y;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int panel_x;
@@ -36,11 +37,6 @@ int strcpy();
 
 void draw_letter_page(void)
 {
-    char *slot2_3;
-    UINT oldid_m;
-    char *slot1_3;
-    int oldcount_2;
-    char *slot0_3;
     int the_count;
     int the_skill;
     char *rowptr_2;
@@ -56,9 +52,7 @@ void draw_letter_page(void)
     panel_y = 0x19;
     text_colour = 0xb;
     load_backdrop("peracc.pcx", 0x34);
-    LoadStringA(app_instance, 0x1979, &text_buffer, 0xff);
-    slot0_3 = &text_buffer;
-    strcpy(this_text, slot0_3);
+    strcpy(this_text, load_text(0x1979));
     trim_name((&manager_names)[teams[player_team].manager],
         strchr(this_text, 0));
     strcat(this_text, ",");
@@ -99,20 +93,15 @@ void draw_letter_page(void)
         break;
     }
     text_colour = 0xb;
-    while ((oldcount_2 = the_count--) > 0) {
-        oldid_m = stringid_2++;
-        LoadStringA(app_instance, oldid_m, &text_buffer, 0xff);
-        slot1_3 = &text_buffer;
-        sprintf(this_text, slot1_3,
+    while ((the_count--) > 0) {
+        sprintf(this_text, load_text(stringid_2++),
             &team_names + (unsigned int)teams[player_team].name * 0x14);
         i = i + 0x10;
         draw_text(this_text, panel_x + 0x1e, i, 0);
     }
     i = i + 0x10;
     i = i + 0x10;
-    LoadStringA(app_instance, 0x197a, &text_buffer, 0xff);
-    slot2_3 = &text_buffer;
-    draw_text(slot2_3, panel_x + 0x1e, i, 0);
+    draw_text(load_text(0x197a), panel_x + 0x1e, i, 0);
     i = i + 0x10;
     draw_coloured_panel_text(rowptr_2, 0x50, i, 0xb);
     panel_x = this_saved;

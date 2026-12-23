@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049de50.
 
+#include "text.h"
 #include "transport.h"
 #include "result.h"
 #include "car.h"
@@ -10,7 +11,6 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
-extern int unused_3;
 extern int network_player;
 extern int network_mode;
 extern char cars_off_track;
@@ -46,7 +46,7 @@ extern int send_packet();
 extern int queue_tv_event();
 extern int last_split_passed();
 extern int split_time();
-extern int gap_between_cars();
+struct lap_time gap_between_cars(int car, int other_car);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int abs();
 extern int sprintf();
@@ -56,17 +56,6 @@ void update_positions(void)
 {
 #pragma pack(push, 1)
     struct {
-        int text;
-        int text_2;
-        int text_3;
-        char gap[12];
-        int text_4;
-        int text_5;
-        int text_6;
-        int text_7;
-        int car;
-        int status;
-        int status_2;
         unsigned char count;
         char local_493[27];
         int local_478;
@@ -131,7 +120,7 @@ void update_positions(void)
             *(char *)(_f.local_460 + _f.other_car) = car_in_place(cars[_f.other_car].position - 1);
             *(char *)(_f.local_258 + _f.other_car) = car_in_place(cars[_f.other_car].position + 1);
             _f.local_438[_f.other_car] = _f.other_car;
-            if (!((_f.status_2 = cars[_f.other_car].status == 5 || cars[_f.other_car].status == 0x19 ? 1 : 0) != 0)) {
+            if (!((cars[_f.other_car].status == 5 || cars[_f.other_car].status == 0x19 ? 1 : 0) != 0)) {
                 _f.local_39c[_f.other_car] = -3;
                 _f.local_140[_f.other_car] = -3;
             }
@@ -253,7 +242,7 @@ void update_positions(void)
             _f.car_8 = *(int *)((char *)&_f.car_9 + _f.other_car * 4);
             _f.car_8 = _f.other_car;
             _f.local_438[_f.other_car] = _f.car_8;
-            if (!((_f.status = cars[_f.car_8].status == 5 || cars[_f.car_8].status == 0x19 ? 1 : 0) != 0)) {
+            if (!((cars[_f.car_8].status == 5 || cars[_f.car_8].status == 0x19 ? 1 : 0) != 0)) {
                 _f.local_39c[_f.other_car] = -3;
                 _f.local_140[_f.other_car] = -3;
             }
@@ -310,13 +299,7 @@ void update_positions(void)
         }
         _f.count_2 = _f.car_7;
         _f.j = _f.car_7;
-        if (session_type == 5) {
-            _f.car = 6;
-        }
-        else {
-            _f.car = _f.car_6;
-        }
-        _f.local_4 = _f.j + _f.car;
+        _f.local_4 = _f.j + (session_type == 5 ? 6 : _f.car_6);
         _f.y = 0x20;
         for (; (_f.local_4 + 0) > _f.j; _f.j++) {
             _f.y += 0xf;
@@ -329,25 +312,17 @@ void update_positions(void)
             draw_text((int)&_f.text_8, 0x120 - text_width((int)&_f.text_8, 0), _f.y, 0);
             draw_text((int)(team_names + teams[cars[_f.car_5].team].name * 0x14), 0x9f, _f.y, 0);
             if (cars[_f.car_5].state == 0x82) {
-                LoadStringA(app_instance, 0x1c00, (int)text_buffer, 0xff);
-                _f.text_7 = (int)text_buffer;
-                draw_text(_f.text_7, 0x21, _f.y, 0);
-                LoadStringA(app_instance, 0x2672, (int)text_buffer, 0xff);
-                _f.text_6 = (int)text_buffer;
-                draw_text(_f.text_6, 0xd7, _f.y, 0);
+                draw_text(load_text(0x1c00), 0x21, _f.y, 0);
+                draw_text(load_text(0x2672), 0xd7, _f.y, 0);
             }
             else {
                 draw_number(_f.j + 1, 0x21, _f.y, 0);
                 if ((cars[_f.car_5].laps_since_pit < 0 && cars[_f.car_5].lap > 1 && cars[_f.car_4].last_split == 0) || cars[_f.car_5].state == 0x8d || (char)car_is_in_pits(_f.car_5) != 0) {
-                    LoadStringA(app_instance, 0x2671, (int)text_buffer, 0xff);
-                    _f.text_5 = (int)text_buffer;
-                    strcpy((int)&_f.text_8, _f.text_5);
+                    strcpy((int)&_f.text_8, load_text(0x2671));
                 }
                 else {
                     if (session_type == 5 && cars[_f.car_5].laps_since_pit <= 1 && cars[_f.car_5].time_at_split_1[0] == -1) {
-                        LoadStringA(app_instance, 0x2672, (int)text_buffer, 0xff);
-                        _f.text_4 = (int)text_buffer;
-                        strcpy((int)&_f.text_8, _f.text_4);
+                        strcpy((int)&_f.text_8, load_text(0x2672));
                     }
                     else {
                         if (session_type != 5 || cars[_f.car_5].state == 0x87) {
@@ -359,7 +334,7 @@ void update_positions(void)
                             }
                         }
                         else {
-                            _f.lap_time = *(struct lap_time *)(gap_between_cars((int)_f.gap, _f.car_4, _f.car_5));
+                            _f.lap_time = gap_between_cars(_f.car_4, _f.car_5);
                             if (_f.lap_time.unknown_00 == 0) {
                                 if (_f.j == 0) {
                                     _f.text_8 = 0;
@@ -377,9 +352,7 @@ void update_positions(void)
                                 }
                             }
                             else {
-                                LoadStringA(app_instance, 0x2672, (int)text_buffer, 0xff);
-                                _f.text_3 = (int)text_buffer;
-                                strcpy((int)&_f.text_8, _f.text_3);
+                                strcpy((int)&_f.text_8, load_text(0x2672));
                             }
                         }
                     }
@@ -392,9 +365,7 @@ void update_positions(void)
         }
         if (_f.car_7 == 0 && session_type == 5 && car_count != 0) {
             if ((char)car_is_in_pits(_f.car_4) != 0 || (cars[_f.car_4].laps_since_pit <= 0 && cars[_f.car_4].lap > 1 && cars[_f.car_4].last_split == 0) || cars[_f.car_4].state == 0x8d) {
-                LoadStringA(app_instance, 0x2671, (int)text_buffer, 0xff);
-                _f.text_2 = (int)text_buffer;
-                strcpy((int)&_f.text_8, _f.text_2);
+                strcpy((int)&_f.text_8, load_text(0x2671));
             }
             else {
                 if ((race_flags & 8) != 0) {
@@ -403,9 +374,7 @@ void update_positions(void)
                 else {
                     _f.j = last_split_passed(_f.car_4);
                     if (cars[_f.car_4].laps_since_pit <= 1 && cars[_f.car_4].time_at_split_1[0] == -1) {
-                        LoadStringA(app_instance, 0x2672, (int)text_buffer, 0xff);
-                        _f.text = (int)text_buffer;
-                        strcpy((int)&_f.text_8, _f.text);
+                        strcpy((int)&_f.text_8, load_text(0x2672));
                     }
                     else {
                         _f.split_record = split_time(_f.car_4, _f.j);

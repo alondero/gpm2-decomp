@@ -20,6 +20,7 @@ extern int unused_8;
 extern int unused_9;
 extern int unused_10;
 extern int unused_11;
+extern int unused_12;
 extern int network_mode;
 extern char mail_count[];
 extern char raced_track;
@@ -110,7 +111,6 @@ extern int rand();
 
 void finish_race(void)
 {
-    int this_designer;
     int local_78_d;
     int local_74_d;
     int roll_m;
@@ -162,7 +162,7 @@ void finish_race(void)
     }
     drivers[pole_driver].poles++;
     drivers[pole_driver].season_poles++;
-    (teams[drivers[pole_driver].team].poles)++;
+    teams[drivers[pole_driver].team].poles++;
     add_event(0xc, 0, 1, -1);
     add_event(0x17, 0, 1, -1);
     add_event(0x18, 0, 1, -1);
@@ -414,8 +414,7 @@ void finish_race(void)
                     if ((teams[player_team].chassis_percent - local_20) * (rules.races_in_season - race_index) + teams[player_team].chassis_percent < 0x64) {
                         send_mail(player_team, 0, 1, 1, -1);
                         if ((rand() << 2) / 0x7fff == 0 && designers[find_designer(player_team)].morale > 0) {
-                            this_designer = find_designer(player_team);
-                            designers[this_designer].morale--;
+                            designers[find_designer(player_team)].morale--;
                         }
                     }
                     else {

@@ -105,7 +105,7 @@ void acquire_part_panel_action(void)
                 send_news(0x21, page_choice_1, 0);
                 send_mail(page_choice_1, 0, 8, -1);
             }
-            (teams[player_team].offences)++;
+            teams[player_team].offences++;
         }
         return;
     }

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049fc90.
 
+#include "text.h"
 #include "result.h"
 #include "car.h"
 #include "team.h"
@@ -21,20 +22,13 @@ extern int clear_team_times();
 extern int draw_positions_window();
 extern int last_split_passed();
 extern int split_time();
-extern int gap_between_cars();
+struct lap_time gap_between_cars(int car, int other_car);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
 void draw_race_order(void)
 {
-    int text_8;
-    int text_7;
-    char gap_m[12];
-    int text_6;
-    int text_5;
-    int text_4;
-    int status_3;
     int car_m;
     int split_record_9;
     int k;
@@ -81,7 +75,7 @@ void draw_race_order(void)
         car_2 = -1;
         car_m = 0;
         do {
-            if (cars[car_m].position == this_position && (status_3 = cars[car_m].status == 5 || cars[car_m].status == 0x19 ? 1 : 0) != 0) {
+            if (cars[car_m].position == this_position && (cars[car_m].status == 5 || cars[car_m].status == 0x19 ? 1 : 0) != 0) {
                 car_2 = car_m;
                 goto LAB_0049fe1a;
             }
@@ -144,19 +138,13 @@ void draw_race_order(void)
         draw_text((int)&text_j, 0x120 - text_width((int)&text_j, 0), d, 0);
         draw_text((int)(team_names + teams[cars[car_4].team].name * 0x14), 0x9f, d, 0);
         if (cars[car_4].state == 0x82) {
-            LoadStringA(app_instance, 0x1c00, (int)text_buffer, 0xff);
-            text_4 = (int)text_buffer;
-            draw_text(text_4, 0x21, d, 0);
-            LoadStringA(app_instance, 0x1c01, (int)text_buffer, 0xff);
-            text_5 = (int)text_buffer;
-            draw_text(text_5, 0xd7, d, 0);
+            draw_text(load_text(0x1c00), 0x21, d, 0);
+            draw_text(load_text(0x1c01), 0xd7, d, 0);
         }
         else {
             draw_number(j + 1, 0x21, d, 0);
             if ((cars[car_4].laps_since_pit <= 1 && cars[car_4].lap > 1) || cars[car_4].state == 0x8d) {
-                LoadStringA(app_instance, 0x1c01, (int)text_buffer, 0xff);
-                text_6 = (int)text_buffer;
-                strcpy((int)&text_j, text_6);
+                strcpy((int)&text_j, load_text(0x1c01));
             }
             else {
                 if (session_type != 5 || cars[car_4].state == 0x87) {
@@ -172,11 +160,9 @@ void draw_race_order(void)
                         text_j = 0;
                     }
                     else {
-                        lap_time_2 = *(struct lap_time *)(gap_between_cars((int)gap_m, other_car_m, car_4));
+                        lap_time_2 = gap_between_cars(other_car_m, car_4);
                         if (lap_time_2.unknown_00 != 0) {
-                            LoadStringA(app_instance, 0x2672, (int)text_buffer, 0xff);
-                            text_7 = (int)text_buffer;
-                            strcpy((int)&text_j, text_7);
+                            strcpy((int)&text_j, load_text(0x2672));
                         }
                         else {
                             local_2 = *(short *)(local_14 + 4);
@@ -192,9 +178,7 @@ void draw_race_order(void)
         }
     }
     if ((cars[other_car_m].laps_since_pit <= 1 && cars[other_car_m].lap > 1) || cars[other_car_m].state == 0x8d) {
-        LoadStringA(app_instance, 0x1c01, (int)text_buffer, 0xff);
-        text_8 = (int)text_buffer;
-        strcpy((int)&text_j, text_8);
+        strcpy((int)&text_j, load_text(0x1c01));
     }
     else {
         if ((race_flags & 8) != 0) {

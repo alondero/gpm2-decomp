@@ -755,35 +755,99 @@ def with_records(text, offsets, shapes):
 # Steps
 # --------------------------------------------------------------------------
 
-STEP = re.compile(r"(?m)^[ \t]*(?P<copy>[A-Za-z_][\w.]*) = (?P<value>[A-Za-z_][\w.]*);\n[ \t]*(?P=value)(?:(?P<sign>\+\+|--)| = (?P=value) (?P<way>[+-]) 1);\n"
-                  r"(?P<next>[^\n]*)")
+VALUE = r"[A-Za-z_][\w.]*(?:\[[^\n;=]*\](?:\.\w+)?)*"
+STEP = re.compile(r"(?m)^[ \t]*(?P<copy>[A-Za-z_][\w.]*) = (?P<value>" + VALUE + r")(?:(?P<at_once>\+\+|--);\n|;\n[ \t]*"
+                  r"(?:\(?(?P=value)\)?(?P<sign>\+\+|--)|(?P<before>\+\+|--)\(?(?P=value)\)?|(?P=value) = (?P=value) (?P<way>[+-]) 1);\n)"
+                  r"(?![ \t]*(?:while|for|do|case|default|else|\}))(?P<next>[^;{]*[;{])")
+INSIDE = re.compile(r"(?<![\w)\]])\((?P<copy>[A-Za-z_][\w.]*) = ")
+FOUND = re.compile(r"(?m)^[ \t]*(?P<copy>[A-Za-z_][\w.]*) = (?P<call>[a-z_]\w*\([^;\n]*\));\n(?P<next>[^;{}]*\[(?P=copy)\][^;{}]*;)")
 
 
-def with_steps(text):
-    """The text with n++ inside the test instead of a copy of the old n."""
+def without_declarations(body):
+    return re.sub(r"(?m)^[ \t]+(?:(?:unsigned|signed|struct)\s+)?\w+[ \t]*\**[ \t]*\w+(?:\[\w+\])*;$", "", body)
+
+
+def with_steps(text, real=()):
+    """The text with n++ inside the statement that uses the old n, instead of a copy of it.
+
+    real names the locals that cannot stand for a hidden slot (hidden_only).
+    """
     function = match_variables.Function(text)
     if not function.name:
         return []
-    new = text
-    counts = collections.Counter(found["copy"] for found in STEP.finditer(function.body))
-    names = [name for name, count in counts.items() if len(re.findall(used(name), re.sub(r"(?m)^[ \t]+(?:unsigned )?\w+ \w+;$", "", function.body))) == 2 * count]
+    head, body = text[:function.start], text[function.start:]
+    counts = collections.Counter(found["copy"] for found in STEP.finditer(body))
+    code = without_declarations(body)
+    names = [name for name, count in counts.items() if name not in real and occurrences(code, name) == 2 * count]
+    kept, unsigned = set(), set()
 
     def change(found):
-        if found["copy"] not in names or len(re.findall(used(found["copy"]), found["next"])) != 1:
+        name = found["copy"]
+        if name not in names:
             return found[0]
-        sign = found["sign"] or found["way"] * 2
-        return re.sub(used(found["copy"]), lambda _: found["value"] + sign, found["next"])
-    new = STEP.sub(change, text)
-    if new == text:
+        if occurrences(found["next"], name) != 1:
+            kept.add(name)
+            return found[0]
+        if re.search(r"(?m)^[ \t]+unsigned \w+ %s;$" % re.escape(name.split(".")[-1]), text):
+            unsigned.add(found["value"])
+        value = found["value"]
+        step = value + (found["at_once"] or found["sign"] or found["before"] or found["way"] * 2)
+        return re.sub(used(name), lambda _: step, found["next"])
+    new = STEP.sub(change, body)
+    if new == body:
         return []
-    for name in names:
-        if not re.search(used(name), re.sub(r"(?m)^[ \t]+(?:unsigned )?\w+ %s;$" % re.escape(name.split(".")[-1]), "", new)):
-            new = re.sub(r"(?m)^[ \t]+(?:unsigned )?(?:char|short|int) %s;\n" % re.escape(name.split(".")[-1]), "", new)
-    unsigned = new
-    for found in STEP.finditer(text):
-        if found["copy"] in names and re.search(r"(?m)^[ \t]+unsigned \w+ %s;$" % re.escape(found["copy"].split(".")[-1]), text):
-            unsigned = re.sub(r"(?m)^extern (char|short|int) %s;$" % re.escape(found["value"]), r"extern unsigned \1 %s;" % found["value"], unsigned)
-    return list(dict.fromkeys([new, unsigned]))
+    new = without_locals(head + new, sorted(set(names) - kept))
+    if new is None:
+        return []
+    other = new
+    for value in unsigned:
+        other = re.sub(r"(?m)^extern (char|short|int) %s;$" % re.escape(value), r"extern unsigned \1 %s;" % value, other)
+    return list(dict.fromkeys([new, other]))
+
+
+def with_calls(text, real=()):
+    """The text with table[find(x)].member++ instead of a local for the index, and without locals that are set inside a test."""
+    function = match_variables.Function(text)
+    if not function.name:
+        return []
+    head, body = text[:function.start], text[function.start:]
+    counts, code = collections.Counter(found["copy"] for found in FOUND.finditer(body)), without_declarations(body)
+    names = {name for name, count in counts.items() if name not in real and occurrences(code, name) == 2 * count}
+    names -= {found["copy"] for found in FOUND.finditer(body) if occurrences(found["next"], found["copy"]) != 1}
+    new = FOUND.sub(lambda found: re.sub(used(found["copy"]), lambda _: found["call"], found["next"]) if found["copy"] in names else found[0], body)
+    inside = collections.Counter(found["copy"] for found in INSIDE.finditer(new))
+    alone = {name for name, count in inside.items() if name not in real and occurrences(code, name) == count}
+    new = INSIDE.sub(lambda found: "(" if found["copy"] in alone else found[0], new)
+    done = without_locals(head + new, sorted(names | alone)) if new != body else None
+    return [done] if done else []
+
+
+# --------------------------------------------------------------------------
+# Events: the panel in front, or the page behind it
+# --------------------------------------------------------------------------
+
+FRONT = r"ui_mode == (?:10|0xa|'\\n')"
+EVENT = r"\(?panel_event == (?P<number>\w+)\)?"
+EVENT_BLOCK = re.compile(r"(?m)^(?P<indent>[ \t]*)if \(" + FRONT + r"\) \{\s*(?:(?P<copy>\w+) = " + EVENT + r";|"
+                         r"if \(panel_event == (?P<number_2>\w+)\) \{\s*(?P<copy_2>\w+) = 1;\s*\}\s*else \{\s*(?P=copy_2) = 0;\s*\})\s*\}\s*"
+                         r"else (?P<nested>\{\s*)?if \(page_event == (?P<other>\w+)\) \{\s*(?P<copy_3>\w+) = 1;\s*\}\s*else \{\s*(?P=copy_3) = 0;\s*\}(?(nested)\s*\})(?=\n)")
+FLAG_BLOCK = re.compile(r"(?m)^(?P<indent>[ \t]*)if \(" + FRONT + r"\) \{\s*(?P<copy>\w+) = panel_flags & (?P<number>\w+);\s*\}\s*"
+                        r"else \{\s*(?P=copy) = page_flags & (?P=number);\s*\}(?=\n)")
+IN_LINE = re.compile(FRONT + r" \? panel_(?P<kind>event ==|flags &) (?P<number>\w+) : page_(?P=kind) (?P=number)\b")
+EVENT_WORDS = {"event ==": "event_is", "flags &": "flag_is_set"}
+
+
+def with_events(text):
+    """The text with event_is() and flag_is_set() of control.h instead of the choice written out."""
+    def block(found):
+        copy, number = found["copy"] or found["copy_2"], found["number"] or found["number_2"]
+        return "%s%s = event_is(%s);" % (found["indent"], copy, number) if copy == found["copy_3"] and number == found["other"] else found[0]
+
+    new = EVENT_BLOCK.sub(block, text)
+    new = FLAG_BLOCK.sub(lambda found: "%s%s = flag_is_set(%s);" % (found["indent"], found["copy"], found["number"]), new)
+    new = IN_LINE.sub(lambda found: "%s(%s)" % (EVENT_WORDS[found["kind"]], found["number"]), new)
+    new = re.sub(r"(\(|!|&& |\|\| )\(((?:event_is|flag_is_set)\(\w+\))\)", r"\1\2", new)
+    return match_records.with_header(new, ["control.h"]) if new != text else text
 
 
 # --------------------------------------------------------------------------
@@ -814,7 +878,7 @@ def without_locals(text, names):
         found = next((item for item in match_split.STRUCTURE.finditer(text) if item[3] == variable), None)
         if not found:
             return None
-        rest = re.sub(r"(?m)^[ \t]+(?:(?:unsigned|signed)\s+)?\w+\s*\**\s*%s(?:\[\w+\])?;\n" % re.escape(member), "", found[2])
+        rest = re.sub(r"(?m)^[ \t]+(?:(?:unsigned|signed)\s+)?\w+\s*\**\s*%s(?:\[\w+\])?;\n(?:[ \t]+char pad_\d+\[[123]\];\n)?" % re.escape(member), "", found[2])
         if rest == found[2]:
             return None
         if rest.strip():
@@ -824,13 +888,14 @@ def without_locals(text, names):
     return text
 
 
-CHOICE = re.compile(r"\n[ \t]*if \((?P<test>[^\n]*)\) \{\n[ \t]*(?P<copy>[A-Za-z_][\w.]*) = (?P<yes>[^;{}]*);\n[ \t]*\}"
+CHOICE = re.compile(r"\n[ \t]*if \((?P<test>[^;{}]*)\) \{\n[ \t]*(?P<copy>[A-Za-z_][\w.]*) = (?P<yes>[^;{}]*);\n[ \t]*\}"
                     r"\n[ \t]*else \{\n[ \t]*(?P=copy) = (?P<no>[^;{}]*);\n[ \t]*\}(?=\n)"
-                    r"|\n[ \t]*(?P<copy_2>[A-Za-z_][\w.]*) = (?P<test_2>[^;{}?]*) \? (?P<yes_2>[^;{}?]*) : (?P<no_2>[^;{}?]*);(?=\n)")
+                    r"|\n[ \t]*(?P<copy_2>[A-Za-z_][\w.]*) = (?P<test_2>[^;{}?]*) \? (?P<yes_2>[^;{}?]*) : (?P<no_2>[^;{}?]*);(?=\n)"
+                    r"|\n[ \t]*(?P<copy_3>[A-Za-z_][\w.]*) = (?P<whole>(?:event_is|flag_is_set)\(\w+\));(?=\n)")
 CONTROL_VALUE = ("panel_controls[panel_control].value", "page_controls[active_control].value")
 
 
-def with_choices(text):
+def with_choices(text, real=()):
     """Versions of the text that choose between two values inside the statement that uses the value.
 
     The compiler keeps the value of a conditional expression, or of a condition, in a hidden slot, like that of a string.
@@ -839,17 +904,16 @@ def with_choices(text):
     if not function.name:
         return []
     head, body = text[:function.start], text[function.start:]
-    declared = re.compile(r"(?m)^[ \t]+(?:(?:unsigned|signed|struct)\s+)?\w+[ \t]*\**[ \t]*\w+(?:\[\w+\])*;$")
-    code = declared.sub("", body)
+    code = without_declarations(body)
     choices, wanted = list(CHOICE.finditer(body)), collections.Counter()
     for found in choices:
-        wanted[found["copy"] or found["copy_2"]] += 3 if found["copy"] else 2
-    names = {name for name, count in wanted.items() if occurrences(code, name) == count}
+        wanted[found["copy"] or found["copy_2"] or found["copy_3"]] += 3 if found["copy"] else 2
+    names = {name for name, count in wanted.items() if name not in real and occurrences(code, name) == count}
     versions = []
     for plain in (True, False):
         new, taken, kept = body, set(), set()
         for found in reversed(choices):
-            name = found["copy"] or found["copy_2"]
+            name = found["copy"] or found["copy_2"] or found["copy_3"]
             test, yes, no = (found[key] or found[key + "_2"] for key in ("test", "yes", "no"))
             if name not in names:
                 continue
@@ -861,11 +925,17 @@ def with_choices(text):
             if not use or re.match(r"\s*(?:while|for|do|case|default|else|\})", new[place:]):
                 kept.add(name)
                 continue
-            if (yes, no) == CONTROL_VALUE and re.fullmatch(r"\(?ui_mode == (?:10|0xa|'\\n')\)?", test):
+            if found["whole"]:
+                value = found["whole"]
+            elif (yes, no) == CONTROL_VALUE and re.fullmatch(r"\(?ui_mode == (?:10|0xa|'\\n')\)?", test):
                 value = "chosen_value()"
             elif plain and (yes, no) == ("1", "0"):
                 value = "(%s)" % test
             else:
+                # The compiler tests the other way round when the constant stands first.
+                turned = re.fullmatch(r"(-?\w*\d\w*) (<=|<|>=|>) ([^<>=&|?]+)", test)
+                if turned and re.fullmatch(r"-?(?:0x[0-9a-fA-F]+|\d+)", turned[1]):
+                    test = "%s %s %s" % (turned[3], {"<": ">", ">": "<"}[turned[2][0]] + turned[2][1:], turned[1])
                 value = "(%s ? %s : %s)" % (test, yes, no)
             new = new[:found.start()] + new[found.end():place + use.start()] + value + new[place + use.end():]
             taken.add(name)
@@ -875,13 +945,17 @@ def with_choices(text):
     return list(dict.fromkeys(versions))
 
 
-def with_hidden_values(text):
+def with_hidden_values(text, real=()):
     """The text and its versions with fewer locals that stand for a hidden slot, the most thorough first."""
-    chosen = with_choices(text)
-    return list(dict.fromkeys([new for version in chosen for new in with_steps(version)[:1]] + chosen + with_steps(text)[:1] + [text]))
+    versions = []
+    for base in dict.fromkeys([with_events(text), text]):
+        base = next(iter(with_calls(base, real)), base)
+        chosen = with_choices(base, real)
+        versions += [new for version in chosen for new in with_steps(version, real)[:1]] + chosen + with_steps(base, real) + [base]
+    return list(dict.fromkeys(versions + [text]))
 
 
-def with_strings(text):
+def with_strings(text, real=()):
     """Versions of the text that load a string inside the call that uses it, instead of keeping its address in a local.
 
     The compiler keeps the value of (LoadStringA(...), text_buffer) in a hidden slot, so such a local was never written.
@@ -890,12 +964,12 @@ def with_strings(text):
     if not function.name or "LoadStringA(app_instance" not in text:
         return []
     versions = []
-    for stepped in with_hidden_values(text):
+    for stepped in with_hidden_values(text, real):
         head, body = stepped[:match_variables.Function(stepped).start], stepped[match_variables.Function(stepped).start:]
         taken, at = {}, 0
-        declared = re.compile(r"(?m)^[ \t]+(?:(?:unsigned|signed|struct)\s+)?\w+[ \t]*\**[ \t]*\w+(?:\[\w+\])*;$")
-        count = declared.sub("", body)
-        loads = [found for found in LOADED.finditer(body) if occurrences(count, found["copy"]) == 2 and "(" not in found["copy"]]
+        count = without_declarations(body)
+        loads = [found for found in LOADED.finditer(body) if occurrences(count, found["copy"]) == 2 and "(" not in found["copy"]
+                 and found["copy"].split("[")[0] not in real]
         arrays = collections.defaultdict(set)
         for found in loads:
             if "[" in found["copy"]:
@@ -936,10 +1010,68 @@ def with_strings(text):
 
 
 # --------------------------------------------------------------------------
+# Arrays that never were
+# --------------------------------------------------------------------------
+
+LOOSE = re.compile(r"(?m)^    (?P<type>(?:unsigned )?int) (?P<name>\w+)\[(?P<count>[1-9])\];\n")
+ORDERS = 6
+
+
+def with_locals(text):
+    """Versions of the text with separate locals instead of a small array that only constants index.
+
+    The decompiler makes such an array of neighbours of one type. A structure stands in for them, because
+    match_split knows how to turn its members into locals that keep their slots.
+    """
+    function = match_variables.Function(text)
+    if not function.name or match_split.STRUCTURE.search(function.body):
+        return []
+    code = without_declarations(function.body)
+    for found in LOOSE.finditer(text, function.start):
+        name, count = found["name"], int(found["count"])
+        uses = re.findall(r"(?<![\w.>])%s\b(?:\[(\d+)\])?" % name, code)
+        if not uses or "" in uses or len(set(uses)) != count or re.search(r"&%s\b" % name, code):
+            continue
+        members = ["local_%x" % (4 * (count - number)) for number in range(count)]
+        frame = "#pragma pack(push, 1)\n    struct {\n%s    } _f;\n#pragma pack(pop)\n" % "".join(
+            "        %s %s;\n" % (found["type"], member) for member in members)
+        tail = re.sub(r"(?<![\w.>])%s\[(\d+)\]" % name, lambda use: "_f." + members[int(use[1])], text[found.end():])
+        loose = text[:found.start()] + frame + tail
+        out = []
+        for version in dict.fromkeys(hidden_versions(loose) + [loose]):
+            out += match_split.proposals(version, ORDERS) if match_split.STRUCTURE.search(version) else [version]
+        return list(dict.fromkeys(out))
+    return []
+
+
+# --------------------------------------------------------------------------
+# Which locals can be hidden slots
+# --------------------------------------------------------------------------
+
+def hidden_only(change, text, offsets):
+    """(versions, blocker) of a change that hides locals, for the locals that lie below every other one.
+
+    Hidden slots lie below the named locals, so a local above one that stays is real. blocker is the lowest local that stays
+    while the change wanted to hide one above it: what it holds is the next thing to teach this tool.
+    """
+    found, real, blocker = places(text, offsets), set(), None
+    while True:
+        versions = change(text, real)
+        if not versions or not found:
+            return versions, blocker
+        left = set(match_variables.Function(versions[0]).variables())
+        stays = min((place for place in found.values() if place.name in left), key=lambda place: place.offset, default=None)
+        above = {place.name for place in found.values() if place.name not in left and stays and place.offset > stays.offset}
+        if not above:
+            return versions, blocker
+        blocker, real = stays.name, real | above
+
+
+# --------------------------------------------------------------------------
 # Command line
 # --------------------------------------------------------------------------
 
-PASSES = ("records", "arrays", "types", "initialisers", "strings", "choices", "steps")
+PASSES = ("records", "arrays", "types", "initialisers", "events", "hidden", "locals")
 
 
 def promising(name, text):
@@ -949,11 +1081,21 @@ def promising(name, text):
     return "((char *)&" in text or len(re.findall(r"(?m)^[ \t]*[\w.]+ = (?:%s);$" % CONSTANT, text)) >= UNREAD_RUN
 
 
-def proposals(name, paths):
+SETTLE = 60         # spellings of the padding and the declarations for each of the first versions
+
+
+def hidden_versions(text, real=()):
+    """Versions of the text with fewer locals that stand for hidden slots, or none."""
+    return [new for new in with_strings(text, real) + with_hidden_values(text, real) if new != text]
+
+
+def proposals(name, paths, blockers=None):
     """{path: [text, ...]} of one pass."""
     if name in ("arrays", "records"):
         paths = [path for path in paths if promising(name, path.read_text(encoding="utf-8"))]
-    offsets = frames(paths) if name in ("arrays", "records") else {}
+    if name == "hidden":
+        paths = [path for path in paths if any(new != path.read_text(encoding="utf-8") for new in hidden_versions(path.read_text(encoding="utf-8")))]
+    offsets = frames(paths) if name in ("arrays", "records", "hidden") else {}
     shapes = Shapes.of_headers() if name in ("records", "initialisers") else None
     out = {}
     for path in paths:
@@ -966,13 +1108,17 @@ def proposals(name, paths):
             texts = with_types(text)
         elif name == "initialisers":
             texts = with_initialisers(text, shapes)
-        elif name == "strings":
-            texts = with_strings(text)
-        elif name == "choices":
-            texts = with_choices(text)
+        elif name == "events":
+            texts = [new for new in (with_events(text),) if new != text]
+        elif name == "locals":
+            texts = with_locals(text)
         else:
-            texts = with_steps(text)
-        if texts:
+            texts, blocker = hidden_only(hidden_versions, text, offsets.get(path, {}))
+            if blocker and blockers is not None:
+                blockers[path] = blocker
+        if texts and name in ("events", "hidden"):
+            out[path] = list(dict.fromkeys(texts + [new for version in texts[:3] for new in match_read.settle_proposals(version)[:SETTLE]]))
+        elif texts:
             padded = [match_read.shifted(new, count) for new in texts for count in (3, 6, 9, 12) if "unused_" not in text]
             out[path] = texts + padded
     return out
@@ -988,7 +1134,8 @@ def main(argv=None):
     paths = [match.find_source(int(item, 16)) for item in addresses] or match.source_files()
     session = match.Session()
     for name in names:
-        found = proposals(name, paths)
+        blockers = {}
+        found = proposals(name, paths, blockers)
         if arguments.show:
             for path, texts in found.items():
                 print(texts[0])
@@ -996,6 +1143,8 @@ def main(argv=None):
         result = match_read.settle(session, found)
         left = sorted(path.stem[3:] for path, index in result.items() if index is None)
         print("%s: %d files rewritten, %d left%s" % (name, len(result) - len(left), len(left), ": " + " ".join(left) if left else ""))
+        for path, blocker in sorted(blockers.items()):
+            print("  %s: %s stays, so the locals above it are taken for real" % (path.stem[3:], blocker))
     return 0
 
 

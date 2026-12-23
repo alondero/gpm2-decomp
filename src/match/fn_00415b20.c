@@ -51,7 +51,7 @@ void driver_new_role_panel_action(void)
                     drivers[second].morale++;
                 }
                 if (0 < drivers[first].morale) {
-                    (drivers[first].morale)--;
+                    drivers[first].morale--;
                 }
             }
             else {
@@ -59,7 +59,7 @@ void driver_new_role_panel_action(void)
                     drivers[first].morale++;
                 }
                 if (0 < drivers[second].morale) {
-                    (drivers[second].morale)--;
+                    drivers[second].morale--;
                 }
             }
             if ((drivers[first].morale < 0) ||

@@ -1,23 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004680a0.
 
+#include "text.h"
 #include "track.h"
 #include "chassis.h"
 #include "driver.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int unused_12;
 extern short page_context;
 extern char weather_now;
 extern int page_choice_1;
@@ -56,213 +44,130 @@ extern int strcpy();
 
 void draw_drivers_report_page(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int text_2;
-        int text_3;
-        int format;
-        int format_2;
-        int text_4;
-        int text_5;
-        int format_3;
-        int text_6;
-        int text_7;
-        int text_8;
-        int text_9;
-        int text_10;
-        int text_11;
-        int text_12;
-        int text_13;
-        int text_14;
-        int text_15;
-        int text_16;
-        int text_17;
-        int text_18;
-        int text_19;
-        int text_20;
-        int text_21;
-        int text_22;
-        int text_23;
-        int text_24;
-        int text_25;
-        int text_26;
-        int text_27;
-        int text_28;
-        int text_29;
-        int text_30;
-        int text_31;
-        int text_32;
-        int text_33;
-        int text_34;
-        int text_35;
-        int text_36;
-        int text_37;
-        int text_38;
-        int text_39;
-        int text_40;
-        char local_26c[40];
-        char local_244[40];
-        char local_21c[40];
-        char local_1f4[40];
-        int local_1cc[4];
-        int count;
-        int count_2;
-        int local_1b4[4];
-        char local_1a4[40];
-        char local_17c[40];
-        char local_154[40];
-        char local_12c[40];
-        int driver;
-        int part;
-        int local_fc;
-        int quickness;
-        int i;
-        int text_41;
-        int local_ec;
-        int wing_angle;
-        int count_3;
-        int x;
-        int local_dc;
-        int y;
-        int suspension;
-        int local_d0;
-        char text_42;
-        char pad_1[199];
-        int other_driver;
-    } _f;
-#pragma pack(pop)
+    int quickness_2;
+    int q;
+    char text_9;
+    int this_text;
+    int this_part;
+    int local_1[4];
+    int the_driver;
+    char unused_13[196];
+    int count_2;
+    int local_9;
+    int local_fc;
+    int a;
+    int local_ec;
+    int wing_angle_9;
+    int count_3;
+    int d;
+    char the_below_ideal[4][40];
+    int this_suspension;
+    int other_driver_k;
+    char the_above_ideal[4][40];
+    int local_6[4];
+    int local_13;
+    int count_8;
 
-    _f.x = 0xaa;
-    _f.local_d0 = 0x190;
-    _f.local_ec = 0x84;
-    _f.local_dc = 0x10;
-    _f.y = _f.local_ec;
-    _f.part = (int)(chassis[page_choice_1][page_choice_2].part);
+    q = 0xaa;
+    local_13 = 0x190;
+    local_ec = 0x84;
+    local_9 = 0x10;
+    a = local_ec;
+    this_part = (int)(chassis[page_choice_1][page_choice_2].part);
     draw_page_background(0x5b);
     draw_page_title();
     if (page_context == 7) {
-        _f.driver = find_driver(page_choice_1, page_choice_2) - 1;
-        if (_f.driver != -1) {
-            load_helmet(_f.driver);
+        the_driver = find_driver(page_choice_1, page_choice_2) - 1;
+        if (the_driver != -1) {
+            load_helmet(the_driver);
             draw_picture(0, 0x21f, 0x20, 0x40, 0x40, scratch_buffer);
             text_colour = 0xb;
-            draw_text(driver_name(_f.driver), 0x212 - text_width(driver_name(_f.driver), 0), 0x2d, 0);
+            draw_text(driver_name(the_driver), 0x212 - text_width(driver_name(the_driver), 0), 0x2d, 0);
         }
         else {
-            LoadStringA(app_instance, 0x19e8, (int)text_buffer, 0xff);
-            _f.text_40 = (int)text_buffer;
-            LoadStringA(app_instance, 0x19e8, (int)text_buffer, 0xff);
-            _f.text_39 = (int)text_buffer;
-            draw_text(_f.text_39, 0x212 - text_width(_f.text_40, 0), 0x2d, 0);
+            draw_text(load_text(0x19e8), 0x212 - text_width(load_text(0x19e8), 0), 0x2d, 0);
         }
     }
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x3b2c, (int)text_buffer, 0xff);
-    _f.text_38 = (int)text_buffer;
-    draw_text(_f.text_38, 0x1e, 0x4a, 4);
+    draw_text(load_text(0x3b2c), 0x1e, 0x4a, 4);
     text_colour = 0xdc;
-    for (_f.i = 0; _f.i < 6; _f.i++) {
-        LoadStringA(app_instance, 0x3ab6, (int)text_buffer, 0xff);
-        _f.text_37 = (int)text_buffer;
-        strcpy((int)&_f.text_42, _f.text_37);
-        switch (_f.i) {
+    for (d = 0; d < 6; d++) {
+        strcpy((int)&text_9, load_text(0x3ab6));
+        switch (d) {
         case 0:
-            _f.local_fc = 0;
-            _f.wing_angle = wing_angle_for_weather();
+            local_fc = 0;
+            wing_angle_9 = wing_angle_for_weather();
             if (driver_can_report(page_choice_1, page_choice_2) != 0) {
-                if (*(short *)(_f.part + 0x16) < _f.wing_angle) {
-                    LoadStringA(app_instance, 0x2427, (int)text_buffer, 0xff);
-                    _f.text_36 = (int)text_buffer;
-                    strcpy((int)&_f.text_42, _f.text_36);
-                    _f.local_fc = 1;
+                if (*(short *)(this_part + 0x16) < wing_angle_9) {
+                    strcpy((int)&text_9, load_text(0x2427));
+                    local_fc = 1;
                 }
                 else {
-                    if (*(short *)(_f.part + 0x16) > _f.wing_angle) {
-                        LoadStringA(app_instance, 0x23ba, (int)text_buffer, 0xff);
-                        _f.text_35 = (int)text_buffer;
-                        strcpy((int)&_f.text_42, _f.text_35);
-                        _f.local_fc = 1;
+                    if (*(short *)(this_part + 0x16) > wing_angle_9) {
+                        strcpy((int)&text_9, load_text(0x23ba));
+                        local_fc = 1;
                     }
                 }
             }
             else {
-                if (*(short *)(_f.part + 0x16) == _f.wing_angle) {
+                if (*(short *)(this_part + 0x16) == wing_angle_9) {
                 }
                 else {
-                    if (*(short *)(_f.part + 0x16) >= _f.wing_angle - 5 && *(short *)(_f.part + 0x16) <= _f.wing_angle + 5) {
-                        LoadStringA(app_instance, 0x3b94, (int)text_buffer, 0xff);
-                        _f.text_34 = (int)text_buffer;
-                        strcpy((int)&_f.text_42, _f.text_34);
-                        _f.local_fc = 2;
+                    if (*(short *)(this_part + 0x16) >= wing_angle_9 - 5 && *(short *)(this_part + 0x16) <= wing_angle_9 + 5) {
+                        strcpy((int)&text_9, load_text(0x3b94));
+                        local_fc = 2;
                     }
                     else {
-                        if (*(short *)(_f.part + 0x16) < _f.wing_angle - 5) {
-                            LoadStringA(app_instance, 0x2427, (int)text_buffer, 0xff);
-                            _f.text_33 = (int)text_buffer;
-                            strcpy((int)&_f.text_42, _f.text_33);
-                            _f.local_fc = 1;
+                        if (*(short *)(this_part + 0x16) < wing_angle_9 - 5) {
+                            strcpy((int)&text_9, load_text(0x2427));
+                            local_fc = 1;
                         }
                         else {
-                            if (*(short *)(_f.part + 0x16) > _f.wing_angle + 5) {
-                                LoadStringA(app_instance, 0x23ba, (int)text_buffer, 0xff);
-                                _f.text_32 = (int)text_buffer;
-                                strcpy((int)&_f.text_42, _f.text_32);
-                                _f.local_fc = 1;
+                            if (*(short *)(this_part + 0x16) > wing_angle_9 + 5) {
+                                strcpy((int)&text_9, load_text(0x23ba));
+                                local_fc = 1;
                             }
                         }
                     }
                 }
             }
-            _f.wing_angle = wing_reference_angle();
+            wing_angle_9 = wing_reference_angle();
             if (driver_can_report(page_choice_1, page_choice_2) != 0) {
-                if (*(short *)(_f.part + 0x18) < _f.wing_angle) {
-                    LoadStringA(app_instance, 0x2426, (int)text_buffer, 0xff);
-                    _f.text_31 = (int)text_buffer;
-                    strcpy((int)&_f.text_42, _f.text_31);
-                    _f.local_fc = 1;
+                if (*(short *)(this_part + 0x18) < wing_angle_9) {
+                    strcpy((int)&text_9, load_text(0x2426));
+                    local_fc = 1;
                 }
                 else {
-                    if (*(short *)(_f.part + 0x18) > _f.wing_angle) {
-                        LoadStringA(app_instance, 0x23bb, (int)text_buffer, 0xff);
-                        _f.text_30 = (int)text_buffer;
-                        strcpy((int)&_f.text_42, _f.text_30);
-                        _f.local_fc = 1;
+                    if (*(short *)(this_part + 0x18) > wing_angle_9) {
+                        strcpy((int)&text_9, load_text(0x23bb));
+                        local_fc = 1;
                     }
                 }
             }
             else {
-                if (*(short *)(_f.part + 0x18) == _f.wing_angle) {
+                if (*(short *)(this_part + 0x18) == wing_angle_9) {
                 }
                 else {
-                    if (*(short *)(_f.part + 0x18) >= _f.wing_angle - 5 && *(short *)(_f.part + 0x18) <= _f.wing_angle + 5 && _f.local_fc != 1) {
-                        LoadStringA(app_instance, 0x3b94, (int)text_buffer, 0xff);
-                        _f.text_29 = (int)text_buffer;
-                        strcpy((int)&_f.text_42, _f.text_29);
-                        _f.local_fc = 2;
+                    if (*(short *)(this_part + 0x18) >= wing_angle_9 - 5 && *(short *)(this_part + 0x18) <= wing_angle_9 + 5 && local_fc != 1) {
+                        strcpy((int)&text_9, load_text(0x3b94));
+                        local_fc = 2;
                     }
                     else {
-                        if (*(short *)(_f.part + 0x18) < _f.wing_angle - 5) {
-                            LoadStringA(app_instance, 0x2426, (int)text_buffer, 0xff);
-                            _f.text_28 = (int)text_buffer;
-                            strcpy((int)&_f.text_42, _f.text_28);
-                            _f.local_fc = 1;
+                        if (*(short *)(this_part + 0x18) < wing_angle_9 - 5) {
+                            strcpy((int)&text_9, load_text(0x2426));
+                            local_fc = 1;
                         }
                         else {
-                            if (*(short *)(_f.part + 0x18) > _f.wing_angle + 5) {
-                                LoadStringA(app_instance, 0x23bb, (int)text_buffer, 0xff);
-                                _f.text_27 = (int)text_buffer;
-                                strcpy((int)&_f.text_42, _f.text_27);
-                                _f.local_fc = 1;
+                            if (*(short *)(this_part + 0x18) > wing_angle_9 + 5) {
+                                strcpy((int)&text_9, load_text(0x23bb));
+                                local_fc = 1;
                             }
                         }
                     }
                 }
             }
-            if (_f.local_fc != 0 && weather_now >= 2) {
-                LoadStringA(app_instance, 0x3b69, (int)text_buffer, 0xff);
-                _f.text_26 = (int)text_buffer;
-                strcat((int)&_f.text_42, _f.text_26);
+            if (local_fc != 0 && weather_now >= 2) {
+                strcat((int)&text_9, load_text(0x3b69));
             }
             break;
         case 1:
@@ -270,64 +175,44 @@ void draw_drivers_report_page(void)
                 if (driver_can_report(page_choice_1, page_choice_2) != 0) {
                     switch (gear_ratio_error(page_choice_1, page_choice_2)) {
                     case 1:
-                        LoadStringA(app_instance, 0x3b5a, (int)text_buffer, 0xff);
-                        _f.text_25 = (int)text_buffer;
-                        strcpy((int)&_f.text_42, _f.text_25);
+                        strcpy((int)&text_9, load_text(0x3b5a));
                         break;
                     case 2:
-                        LoadStringA(app_instance, 0x3b59, (int)text_buffer, 0xff);
-                        _f.text_24 = (int)text_buffer;
-                        strcpy((int)&_f.text_42, _f.text_24);
+                        strcpy((int)&text_9, load_text(0x3b59));
                         break;
                     case 3:
-                        LoadStringA(app_instance, 0x3b5b, (int)text_buffer, 0xff);
-                        _f.text_23 = (int)text_buffer;
-                        strcpy((int)&_f.text_42, _f.text_23);
+                        strcpy((int)&text_9, load_text(0x3b5b));
                         break;
                     default:
-                        LoadStringA(app_instance, 0x242e, (int)text_buffer, 0xff);
-                        _f.text_22 = (int)text_buffer;
-                        strcpy((int)&_f.text_42, _f.text_22);
+                        strcpy((int)&text_9, load_text(0x242e));
                         break;
                     }
                 }
                 else {
-                    LoadStringA(app_instance, 0x242e, (int)text_buffer, 0xff);
-                    _f.text_21 = (int)text_buffer;
-                    strcpy((int)&_f.text_42, _f.text_21);
+                    strcpy((int)&text_9, load_text(0x242e));
                 }
             }
             break;
         case 2:
             if (chassis_is_too_heavy(page_choice_1, page_choice_2) == 1) {
-                LoadStringA(app_instance, 0x23b5, (int)text_buffer, 0xff);
-                _f.text_20 = (int)text_buffer;
-                strcpy((int)&_f.text_42, _f.text_20);
+                strcpy((int)&text_9, load_text(0x23b5));
             }
             else {
                 switch (centre_of_gravity_error(page_choice_1, page_choice_2)) {
                 case 1:
                     if (driver_can_report(page_choice_1, page_choice_2) != 0) {
-                        LoadStringA(app_instance, 0x23b8, (int)text_buffer, 0xff);
-                        _f.text_19 = (int)text_buffer;
-                        strcpy((int)&_f.text_42, _f.text_19);
+                        strcpy((int)&text_9, load_text(0x23b8));
                     }
                     else {
-                        LoadStringA(app_instance, 0x3b8b, (int)text_buffer, 0xff);
-                        _f.text_18 = (int)text_buffer;
-                        strcpy((int)&_f.text_42, _f.text_18);
+                        strcpy((int)&text_9, load_text(0x3b8b));
                     }
                     break;
                 case 2:
                     if (driver_can_report(page_choice_1, page_choice_2) != 0) {
-                        LoadStringA(app_instance, 0x23b9, (int)text_buffer, 0xff);
-                        _f.text_17 = (int)text_buffer;
-                        strcpy((int)&_f.text_42, _f.text_17);
+                        strcpy((int)&text_9, load_text(0x23b9));
                     }
                     else {
-                        LoadStringA(app_instance, 0x3b8b, (int)text_buffer, 0xff);
-                        _f.text_16 = (int)text_buffer;
-                        strcpy((int)&_f.text_42, _f.text_16);
+                        strcpy((int)&text_9, load_text(0x3b8b));
                     }
                     break;
                 }
@@ -337,152 +222,116 @@ void draw_drivers_report_page(void)
             switch (brake_balance_error(page_choice_1, page_choice_2)) {
             case 1:
                 if (driver_can_report(page_choice_1, page_choice_2) != 0) {
-                    LoadStringA(app_instance, 0x23b6, (int)text_buffer, 0xff);
-                    _f.text_15 = (int)text_buffer;
-                    strcpy((int)&_f.text_42, _f.text_15);
+                    strcpy((int)&text_9, load_text(0x23b6));
                 }
                 else {
-                    LoadStringA(app_instance, 0x3b8c, (int)text_buffer, 0xff);
-                    _f.text_14 = (int)text_buffer;
-                    strcpy((int)&_f.text_42, _f.text_14);
+                    strcpy((int)&text_9, load_text(0x3b8c));
                 }
                 break;
             case 2:
                 if (driver_can_report(page_choice_1, page_choice_2) != 0) {
-                    LoadStringA(app_instance, 0x23b7, (int)text_buffer, 0xff);
-                    _f.text_13 = (int)text_buffer;
-                    strcpy((int)&_f.text_42, _f.text_13);
+                    strcpy((int)&text_9, load_text(0x23b7));
                 }
                 else {
-                    LoadStringA(app_instance, 0x3b8c, (int)text_buffer, 0xff);
-                    _f.text_12 = (int)text_buffer;
-                    strcpy((int)&_f.text_42, _f.text_12);
+                    strcpy((int)&text_9, load_text(0x3b8c));
                 }
                 break;
             }
             break;
         case 4:
-            _f.count_3 = tyre_pressure_error(page_choice_1, page_choice_2);
-            switch (_f.count_3) {
+            count_8 = tyre_pressure_error(page_choice_1, page_choice_2);
+            switch (count_8) {
             case 1:
                 if (driver_can_report(page_choice_1, page_choice_2) != 0) {
-                    LoadStringA(app_instance, 0x2435, (int)text_buffer, 0xff);
-                    _f.text_11 = (int)text_buffer;
-                    strcpy((int)&_f.text_42, _f.text_11);
+                    strcpy((int)&text_9, load_text(0x2435));
                 }
                 else {
-                    LoadStringA(app_instance, 0x3b8d, (int)text_buffer, 0xff);
-                    _f.text_10 = (int)text_buffer;
-                    strcpy((int)&_f.text_42, _f.text_10);
+                    strcpy((int)&text_9, load_text(0x3b8d));
                 }
                 break;
             case 2:
                 if (driver_can_report(page_choice_1, page_choice_2) != 0) {
-                    LoadStringA(app_instance, 0x2434, (int)text_buffer, 0xff);
-                    _f.text_9 = (int)text_buffer;
-                    strcpy((int)&_f.text_42, _f.text_9);
+                    strcpy((int)&text_9, load_text(0x2434));
                 }
                 else {
-                    LoadStringA(app_instance, 0x3b8d, (int)text_buffer, 0xff);
-                    _f.text_8 = (int)text_buffer;
-                    strcpy((int)&_f.text_42, _f.text_8);
+                    strcpy((int)&text_9, load_text(0x3b8d));
                 }
                 break;
             }
-            if ((_f.count_3 == 1 || _f.count_3 == 2) && weather_now >= 2) {
-                LoadStringA(app_instance, 0x3b69, (int)text_buffer, 0xff);
-                _f.text_7 = (int)text_buffer;
-                strcat((int)&_f.text_42, _f.text_7);
+            if ((count_8 == 1 || count_8 == 2) && weather_now >= 2) {
+                strcat((int)&text_9, load_text(0x3b69));
             }
             break;
         case 5:
-            _f.count_3 = 0;
-            _f.other_driver = find_driver(page_choice_1, page_choice_2) - 1;
-            if (_f.other_driver != -1) {
-                _f.quickness = drivers[_f.other_driver].quickness;
-                for (_f.driver = 0; _f.driver < 4; _f.driver++) {
-                    if (*(unsigned char *)(_f.driver + _f.part + 0x89) != ideal_suspension(current_track.suspension, _f.quickness, _f.driver)) {
-                        _f.count_3++;
+            count_8 = 0;
+            other_driver_k = find_driver(page_choice_1, page_choice_2) - 1;
+            if (other_driver_k != -1) {
+                quickness_2 = drivers[other_driver_k].quickness;
+                for (the_driver = 0; the_driver < 4; the_driver++) {
+                    if (*(unsigned char *)(the_driver + this_part + 0x89) != ideal_suspension(current_track.suspension, quickness_2, the_driver)) {
+                        count_8++;
                     }
                 }
             }
-            if (_f.other_driver == -1) {
-                LoadStringA(app_instance, 0x3acd, (int)text_buffer, 0xff);
-                _f.text_6 = (int)text_buffer;
-                strcpy((int)&_f.text_42, _f.text_6);
+            if (other_driver_k == -1) {
+                strcpy((int)&text_9, load_text(0x3acd));
             }
             else {
-                if (_f.count_3 != 0) {
-                    _f.count_2 = 0;
-                    _f.count = 0;
-                    LoadStringA(app_instance, 0x3ac1, (int)text_buffer, 0xff);
-                    _f.format_3 = (int)text_buffer;
-                    sprintf((int)&_f.text_42, _f.format_3);
-                    _f.wing_angle = 0;
-                    for (_f.driver = 0; _f.driver < 4; _f.driver++) {
-                        _f.suspension = ideal_suspension(current_track.suspension, _f.quickness, _f.driver);
-                        if (*(unsigned char *)(_f.driver + _f.part + 0x89) > _f.suspension) {
-                            LoadStringA(app_instance, _f.driver + 0x3ac4, (int)text_buffer, 0xff);
-                            _f.text_5 = (int)text_buffer;
-                            strcpy((int)(&((char *)&_f)[_f.count * 0x28 + 0xac]), _f.text_5);
-                            _f.local_1b4[_f.count] = _f.driver;
-                            _f.count++;
+                if (count_8 != 0) {
+                    count_2 = 0;
+                    count_3 = 0;
+                    sprintf((int)&text_9, load_text(0x3ac1));
+                    wing_angle_9 = 0;
+                    for (the_driver = 0; the_driver < 4; the_driver++) {
+                        this_suspension = ideal_suspension(current_track.suspension, quickness_2, the_driver);
+                        if (*(unsigned char *)(the_driver + this_part + 0x89) > this_suspension) {
+                            strcpy((int)the_above_ideal[count_3], load_text(the_driver + 0x3ac4));
+                            local_1[count_3] = the_driver;
+                            count_3++;
                         }
                         else {
-                            if (*(unsigned char *)(_f.driver + _f.part + 0x89) < _f.suspension) {
-                                LoadStringA(app_instance, _f.driver + 0x3ac4, (int)text_buffer, 0xff);
-                                _f.text_4 = (int)text_buffer;
-                                strcpy((int)(&((char *)&_f)[_f.count_2 * 0x28 + 0x174]), _f.text_4);
-                                _f.local_1cc[_f.count_2] = _f.driver;
-                                _f.count_2++;
+                            if (*(unsigned char *)(the_driver + this_part + 0x89) < this_suspension) {
+                                strcpy((int)the_below_ideal[count_2], load_text(the_driver + 0x3ac4));
+                                local_6[count_2] = the_driver;
+                                count_2++;
                             }
                         }
                     }
-                    if (_f.count != 0) {
-                        LoadStringA(app_instance, _f.count + 0x3ba0, (int)text_buffer, 0xff);
-                        _f.format_2 = (int)text_buffer;
-                        sprintf((int)&_f.text_42, _f.format_2, (int)_f.local_26c, (int)_f.local_244, (int)_f.local_21c, (int)_f.local_1f4);
-                        strcat((int)&_f.text_42, "~");
+                    if (count_3 != 0) {
+                        sprintf((int)&text_9, load_text(count_3 + 0x3ba0), (int)the_above_ideal[0], (int)the_above_ideal[1], (int)the_above_ideal[2], (int)the_above_ideal[3]);
+                        strcat((int)&text_9, "~");
                     }
                     else {
-                        _f.text_42 = 0;
+                        text_9 = 0;
                     }
-                    if (_f.count_2 != 0) {
-                        LoadStringA(app_instance, _f.count_2 + 0x3b9c, (int)text_buffer, 0xff);
-                        _f.format = (int)text_buffer;
-                        sprintf(strchr((int)&_f.text_42, 0), _f.format, (int)_f.local_1a4, (int)_f.local_17c, (int)_f.local_154, (int)_f.local_12c);
-                        if (_f.count == 0) {
-                            strcat((int)&_f.text_42, "~");
+                    if (count_2 != 0) {
+                        sprintf(strchr((int)&text_9, 0), load_text(count_2 + 0x3b9c), (int)the_below_ideal[0], (int)the_below_ideal[1], (int)the_below_ideal[2], (int)the_below_ideal[3]);
+                        if (count_3 == 0) {
+                            strcat((int)&text_9, "~");
                         }
                     }
                     if (weather_now >= 2) {
-                        LoadStringA(app_instance, 0x3b69, (int)text_buffer, 0xff);
-                        _f.text_3 = (int)text_buffer;
-                        strcat((int)&_f.text_42, _f.text_3);
+                        strcat((int)&text_9, load_text(0x3b69));
                     }
                 }
             }
             break;
         }
-        if (cheats_on == 0 && is_setup_known(page_choice_1, page_choice_2, _f.i) == 0) {
-            LoadStringA(app_instance, 0x3b92, (int)text_buffer, 0xff);
-            _f.text_2 = (int)text_buffer;
-            strcpy((int)&_f.text_42, _f.text_2);
+        if (cheats_on == 0 && is_setup_known(page_choice_1, page_choice_2, d) == 0) {
+            strcpy((int)&text_9, load_text(0x3b92));
         }
-        _f.y = _f.local_ec;
+        a = local_ec;
         text_colour = 0xdc;
-        LoadStringA(app_instance, _f.i + 0x3aad, (int)text_buffer, 0xff);
-        _f.text = (int)text_buffer;
-        draw_text(_f.text, 0x23, _f.y, 0);
+        draw_text(load_text(d + 0x3aad), 0x23, a, 0);
         text_colour = 0xb;
-        draw_text((int)&_f.text_42, _f.x, _f.y, 0);
-        _f.text_41 = (int)&_f.text_42;
-        while ((_f.text_41 = strchr(_f.text_41, 0x7e)) != 0) {
-            _f.local_ec += 0x10;
-            _f.text_41++;
+        draw_text((int)&text_9, q, a, 0);
+        this_text = (int)&text_9;
+        while ((this_text = strchr(this_text, 0x7e)) != 0) {
+            local_ec += 0x10;
+            this_text++;
         }
-        _f.local_ec += 0x14;
-        draw_bevel(0x19, _f.y - 5, 0x262, _f.local_ec - 5, 0xa, 0xa, 0);
-        draw_line(_f.x - 5, _f.y - 5, _f.x - 5, _f.local_ec - 5, 0xa);
+        local_ec += 0x14;
+        draw_bevel(0x19, a - 5, 0x262, local_ec - 5, 0xa, 0xa, 0);
+        draw_line(q - 5, a - 5, q - 5, local_ec - 5, 0xa);
     }
 }

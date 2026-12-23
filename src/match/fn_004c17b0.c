@@ -24,7 +24,7 @@ unsigned int take_mechanics_work(int team, int work)
 
         if (teams[team].mechanics_refusals == 25) {
             if (0 < mechanics[find_mechanic(team)].morale) {
-                (mechanics[find_mechanic(team)].morale)--;
+                mechanics[find_mechanic(team)].morale--;
             }
         }
         return 0;

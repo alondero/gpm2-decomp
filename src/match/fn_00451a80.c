@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "rules.h"
 #include "engine.h"
 #include "team.h"
@@ -13,7 +14,7 @@ extern char team_names;
 extern char engine_names;
 extern short race_index;
 extern char manufacturer_names;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int page_subject;
@@ -32,8 +33,6 @@ int draw_contract_details(int supplier, unsigned int text, unsigned int races);
 
 void draw_engine_details(int redraw)
 {
-    int the_tempy;
-    int this_cache;
     int value_4;
     int this_driverloop;
     char bitmap_3[1024];
@@ -48,9 +47,7 @@ void draw_engine_details(int redraw)
     p = 0x7e;
     redraw_text(&engine_names + engines[page_subject].name * 0x14, p, 0x69, 0x46, 0);
     coord_9 = draw_number((int)engines[page_subject].weight, p, 0xa5, 0);
-    LoadStringA(app_instance, 0x23af, &text_buffer, 0xff);
-    this_cache = (int)&text_buffer;
-    draw_text(this_cache, coord_9 + 3, 0xa5, 0);
+    draw_text(load_text(0x23af), coord_9 + 3, 0xa5, 0);
     draw_number((int)engines[page_subject].horsepower, p, 0x91, 0);
     redraw_text(&manufacturer_names + engines[page_subject].manufacturer * 0x14, p, 0x7d, 100, 0
         );
@@ -61,10 +58,8 @@ void draw_engine_details(int redraw)
             (teams[this_driverloop].control != 2)) {
             if (this_driverloop != page_choice_2) {
                 this_count = this_count + 1;
-                the_tempy = this_icons;
-                this_icons = this_icons + 1;
                 redraw_text(&team_names + (unsigned int)teams[this_driverloop].name * 0x14, 0x11d,
-                    the_tempy * 0xf + 0x69, 100, 0);
+                    this_icons++ * 0xf + 0x69, 100, 0);
             }
         }
     }

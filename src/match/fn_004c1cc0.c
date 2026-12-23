@@ -26,7 +26,7 @@ unsigned int take_engineers_work(int team, int param_2)
 
         if (teams[team].engineers_refusals == 25) {
             if (0 < engineers[find_engineer(team)].morale) {
-                (engineers[find_engineer(team)].morale)--;
+                engineers[find_engineer(team)].morale--;
             }
         }
         return 0;

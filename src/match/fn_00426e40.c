@@ -9,16 +9,16 @@ void hire_assistant(unsigned int role, int person)
 {
     switch(role) {
     case 4:
-        (designers[person].assistants[0])++;
+        designers[person].assistants[0]++;
         break;
     case 5:
-        (engineers[person].assistants[0])++;
+        engineers[person].assistants[0]++;
         break;
     case 6:
-        (mechanics[person].assistants[0])++;
+        mechanics[person].assistants[0]++;
         break;
     case 7:
-        (commercial_managers[person].assistants[0])++;
+        commercial_managers[person].assistants[0]++;
         break;
     }
     promote_assistant(role, person);

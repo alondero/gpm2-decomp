@@ -17,7 +17,7 @@ void roll_sponsor_wealth(void)
         do {
             roll_8 = rand() * 5 / 0x7fff;
         } while (local_5_8[roll_8] == 0);
-        (local_5_8[roll_8])--;
+        local_5_8[roll_8]--;
         roll = rand() * 3 / 0x7fff - 1;
         roll_3 = rand() * 3 / 0x7fff - 1;
         switch (roll_8) {

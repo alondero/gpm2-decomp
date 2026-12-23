@@ -14,16 +14,17 @@ __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 
 void show_modal_message(int text, int text_2)
 {
-    int aa[2];
+    int local_1;
+    int local_2;
 
-    aa[0] = link_window;
-    aa[1] = link_instance;
+    local_2 = link_window;
+    local_1 = link_instance;
     if (modal_dialog_is_open != 0) {
     } else {
         strcpy(modal_text, text);
         strcpy(modal_title, text_2);
         modal_dialog_proc = (int)modal_message_proc;
-        DialogBoxParamA(aa[1], 0x88, main_window, modal_dialog_proc, 0);
+        DialogBoxParamA(local_1, 0x88, main_window, modal_dialog_proc, 0);
         modal_dialog_is_open = 0;
     }
 }

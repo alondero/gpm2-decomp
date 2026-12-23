@@ -5,19 +5,17 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "result.h"
 #include "car.h"
+#include "lap.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern short focus_car;
 extern char car_incident;
 extern short cars_finished;
 extern char team_names;
-extern char text_buffer;
+extern char text_buffer[];
 extern char text_colour;
 extern int graphics_buffer;
 extern int app_instance;
@@ -29,350 +27,291 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int draw_aligned_text();
 int car_in_place(int place);
 char * last_name(char *name);
-int * gap_between_cars(int *gap, int car, int other_car);
+struct lap_time gap_between_cars(int car, int other_car);
 unsigned int gap_text(int car, int other_car, char *text, unsigned char flags);
 int car_number(int car);
 int sprintf();
 
-struct time_value {
-    int unused0;
-    short minutes;
-    short seconds;
-    short milliseconds;
-    short unused10;
-};
-
 void draw_cars_near_page(void)
 {
-    struct frame {
-        unsigned char *str_310;
-        unsigned char *str_30c;
-        unsigned char *str_308;
-        unsigned char *str_304;
-        unsigned char *str_300;
-        unsigned char *str_2fc;
-        unsigned char *str_2f8;
-        unsigned char *str_2f4;
-        unsigned char *str_2f0;
-        unsigned char *str_2ec;
-        unsigned char gap[12];
-        unsigned char *text;
-        unsigned char *text_2;
-        unsigned char *text_3;
-        unsigned char *text_4;
-        unsigned char *text_5;
-        unsigned char *text_6;
-        int x;
-        unsigned int name;
-        int picture;
-        int team;
-        int car;
-        int i;
-        int other_car;
-        int local_2ac[40];
-        int local_20c[40];
-        int local_16c;
-        int local_168;
-        unsigned int number;
-        int local_160;
-        int local_15c;
-        int local_158;
-        struct time_value local_150;
-        int local_148;
-        char text_7[152];
-        int driver;
-        int y;
-        int aiStack_a4[39];
-        int local_8;
-    } f;
+    int local_8;
+    int this_picture;
+    int car_m;
+    int local_158;
+    int local_15;
+    char this_text[152];
+    int b;
+    int driver_4;
+    struct lap_time local_16;
+    int local_1[40];
+    int n;
+    int local_17;
+    unsigned int number_6;
+    int this_other_car;
+    int local_18;
+    int this_aiStack_a4[39];
+    int team_l;
+    int local_26;
+    int k;
+    int local_168;
+    int local_2[40];
+    unsigned int the_name;
 
-    for (f.other_car = 0; f.other_car < 0x27; f.other_car = f.other_car + 1) {
-        f.local_2ac[f.other_car + 1] = f.other_car;
-        if (8 <= cars[f.other_car].status) {
-            f.local_20c[f.other_car + 1] = -3;
-            f.aiStack_a4[f.other_car] = -3;
+    for (this_other_car = 0; this_other_car < 0x27; this_other_car = this_other_car + 1) {
+        local_2[this_other_car + 1] = this_other_car;
+        if (8 <= cars[this_other_car].status) {
+            local_1[this_other_car + 1] = -3;
+            this_aiStack_a4[this_other_car] = -3;
         }
         else {
-            f.local_20c[f.other_car + 1] =
-                (((race_times[f.other_car].minutes * 6000 +
-                (int)race_times[f.other_car].fraction / 100) * 1 +
-                race_times[f.other_car].seconds * 100) * 1 +
-                race_times[f.other_car].hours * 360000);
-            f.aiStack_a4[f.other_car] = (int)race_times[f.other_car].laps;
+            local_1[this_other_car + 1] =
+                (((race_times[this_other_car].minutes * 6000 +
+                (int)race_times[this_other_car].fraction / 100) * 1 +
+                race_times[this_other_car].seconds * 100) * 1 +
+                race_times[this_other_car].hours * 360000);
+            this_aiStack_a4[this_other_car] = (int)race_times[this_other_car].laps;
         }
     }
-    for (f.other_car = 0; f.other_car < 0x26; f.other_car = f.other_car + 1) {
-        for (f.i = 0; f.i < 0x26; f.i = f.i + 1) {
-            if (f.aiStack_a4[f.i] < f.aiStack_a4[f.i + 1]) {
-                f.local_2ac[0] = f.local_20c[f.i + 2];
-                f.local_20c[f.i + 2] = f.local_20c[f.i + 1];
-                f.local_20c[f.i + 1] = f.local_2ac[0];
-                f.local_16c = f.aiStack_a4[f.i + 1];
-                f.aiStack_a4[f.i + 1] = f.aiStack_a4[f.i];
-                f.aiStack_a4[f.i] = f.local_16c;
-                f.local_16c = f.local_2ac[f.i + 2];
-                f.local_2ac[f.i + 2] = f.local_2ac[f.i + 1];
-                f.local_2ac[f.i + 1] = f.local_16c;
+    for (this_other_car = 0; this_other_car < 0x26; this_other_car = this_other_car + 1) {
+        for (k = 0; k < 0x26; k = k + 1) {
+            if (this_aiStack_a4[k] < this_aiStack_a4[k + 1]) {
+                local_2[0] = local_1[k + 2];
+                local_1[k + 2] = local_1[k + 1];
+                local_1[k + 1] = local_2[0];
+                local_26 = this_aiStack_a4[k + 1];
+                this_aiStack_a4[k + 1] = this_aiStack_a4[k];
+                this_aiStack_a4[k] = local_26;
+                local_26 = local_2[k + 2];
+                local_2[k + 2] = local_2[k + 1];
+                local_2[k + 1] = local_26;
                 continue;
             }
-            if ((f.aiStack_a4[f.i + 1] == f.aiStack_a4[f.i]) &&
-                (f.local_20c[f.i + 2] < f.local_20c[f.i + 1])) {
-                f.local_2ac[0] = f.local_20c[f.i + 2];
-                f.local_20c[f.i + 2] = f.local_20c[f.i + 1];
-                f.local_20c[f.i + 1] = f.local_2ac[0];
-                f.local_16c = f.aiStack_a4[f.i + 1];
-                f.aiStack_a4[f.i + 1] = f.aiStack_a4[f.i];
-                f.aiStack_a4[f.i] = f.local_16c;
-                f.local_16c = f.local_2ac[f.i + 2];
-                f.local_2ac[f.i + 2] = f.local_2ac[f.i + 1];
-                f.local_2ac[f.i + 1] = f.local_16c;
+            if ((this_aiStack_a4[k + 1] == this_aiStack_a4[k]) &&
+                (local_1[k + 2] < local_1[k + 1])) {
+                local_2[0] = local_1[k + 2];
+                local_1[k + 2] = local_1[k + 1];
+                local_1[k + 1] = local_2[0];
+                local_26 = this_aiStack_a4[k + 1];
+                this_aiStack_a4[k + 1] = this_aiStack_a4[k];
+                this_aiStack_a4[k] = local_26;
+                local_26 = local_2[k + 2];
+                local_2[k + 2] = local_2[k + 1];
+                local_2[k + 1] = local_26;
                 continue;
             }
         }
     }
-    LoadStringA(app_instance, 0x233b, &text_buffer, 0xff);
-    f.text_6 = &text_buffer;
-    f.x = draw_aligned_text(f.text_6, 0x20, 0x14, 10, 0, 0);
+    n = draw_aligned_text(load_text(0x233b), 0x20, 0x14, 10, 0, 0);
     draw_aligned_text(driver_name((int)cars[focus_car].driver),
-        f.x, 0x14, 10, 0, 0);
-    LoadStringA(app_instance, 0x233b, &text_buffer, 0xff);
-    f.text_5 = &text_buffer;
-    f.x = draw_aligned_text(f.text_5, 0x1e, 0x12, 0xdc, 0, 0);
+        n, 0x14, 10, 0, 0);
+    n = draw_aligned_text(load_text(0x233b), 0x1e, 0x12, 0xdc, 0, 0);
     draw_aligned_text(driver_name((int)cars[focus_car].driver),
-        f.x, 0x12, 0xe0, 0, 0);
-    LoadStringA(app_instance, 0x233c, &text_buffer, 0xff);
-    f.text_4 = &text_buffer;
-    draw_aligned_text(f.text_4, 0x20, 0x48, 10, 0, 0);
-    LoadStringA(app_instance, 0x233c, &text_buffer, 0xff);
-    f.text_3 = &text_buffer;
-    draw_aligned_text(f.text_3, 0x1e, 0x46, 0xe0, 0, 0);
-    LoadStringA(app_instance, 0x233d, &text_buffer, 0xff);
-    f.text_2 = &text_buffer;
-    draw_aligned_text(f.text_2, 0x142, 0x48, 10, 0, 0);
-    LoadStringA(app_instance, 0x233d, &text_buffer, 0xff);
-    f.text = &text_buffer;
-    draw_aligned_text(f.text, 0x140, 0x46, 0xe0, 0, 0);
-    f.driver = (int)cars[focus_car].driver;
-    f.name = last_name(driver_name(f.driver));
-    f.team = (int)cars[focus_car].team;
-    f.local_148 = (int)cars[focus_car].position + (int)cars_finished;
-    f.picture = f.local_148;
-    for (f.car = 0; f.car < 0x1a; f.car = f.car + 1) {
-        if (f.local_2ac[f.car + 1] == (int)focus_car) break;
+        n, 0x12, 0xe0, 0, 0);
+    draw_aligned_text(load_text(0x233c), 0x20, 0x48, 10, 0, 0);
+    draw_aligned_text(load_text(0x233c), 0x1e, 0x46, 0xe0, 0, 0);
+    draw_aligned_text(load_text(0x233d), 0x142, 0x48, 10, 0, 0);
+    draw_aligned_text(load_text(0x233d), 0x140, 0x46, 0xe0, 0, 0);
+    driver_4 = (int)cars[focus_car].driver;
+    the_name = last_name(driver_name(driver_4));
+    team_l = (int)cars[focus_car].team;
+    local_15 = (int)cars[focus_car].position + (int)cars_finished;
+    this_picture = local_15;
+    for (car_m = 0; car_m < 0x1a; car_m = car_m + 1) {
+        if (local_2[car_m + 1] == (int)focus_car) break;
     }
-    f.local_20c[0] = f.car;
-    f.y = 200;
-    draw_picture(f.picture, 0x1e, f.y, 0x21, 0x21, scratch_buffer);
-    f.x = draw_aligned_text(f.name, 0x43, f.y, 0xdc, 0, 0);
+    local_1[0] = car_m;
+    b = 200;
+    draw_picture(this_picture, 0x1e, b, 0x21, 0x21, scratch_buffer);
+    n = draw_aligned_text(the_name, 0x43, b, 0xdc, 0, 0);
     text_colour = 0xb;
-    f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,
-        0x43, f.y + 0x20, 0);
+    n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
+        0x43, b + 0x20, 0);
     text_colour = 0xdc;
-    f.local_150 = *(struct time_value *)gap_between_cars((int *)f.gap, (int)focus_car, (int)focus_car);
-    sprintf(f.text_7, "%.2d:%.2d.%.3d", (int)f.local_150.minutes, (int)f.local_150.seconds,
-        (int)f.local_150.milliseconds);
-    f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
+    local_16 = gap_between_cars((int)focus_car, (int)focus_car);
+    sprintf(this_text, "%.2d:%.2d.%.3d", (int)local_16.minutes, (int)local_16.seconds,
+        (int)local_16.fraction);
+    n = draw_text(this_text, n + 10, b + 0x20, 0);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x233e, &text_buffer, 0xff);
-    f.str_2ec = &text_buffer;
-    f.x = draw_text(f.str_2ec, f.x + 0x11, f.y + 0x20, 0);
+    n = draw_text(load_text(0x233e), n + 0x11, b + 0x20, 0);
     text_colour = 0xdc;
-    f.number = car_number((int)focus_car);
-    draw_number(f.number, f.x, f.y + 0x20, 0);
-    draw_picture(teams[f.team].livery, 0x43, f.y + 0x30, 0x80, 0x1e, graphics_buffer);
-    f.y = 200;
-    draw_picture(f.local_20c[0], 0x140, f.y, 0x21, 0x21, scratch_buffer);
-    f.x = draw_aligned_text(f.name, 0x165, f.y, 0xdc, 0, 0);
+    number_6 = car_number((int)focus_car);
+    draw_number(number_6, n, b + 0x20, 0);
+    draw_picture(teams[team_l].livery, 0x43, b + 0x30, 0x80, 0x1e, graphics_buffer);
+    b = 200;
+    draw_picture(local_1[0], 0x140, b, 0x21, 0x21, scratch_buffer);
+    n = draw_aligned_text(the_name, 0x165, b, 0xdc, 0, 0);
     text_colour = 0xb;
-    f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,
-        0x165, f.y + 0x20, 0);
+    n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
+        0x165, b + 0x20, 0);
     text_colour = 0xdc;
-    sprintf(f.text_7, "%d:%.2d:%.2d.%.3d", (int)race_times[focus_car].hours
+    sprintf(this_text, "%d:%.2d:%.2d.%.3d", (int)race_times[focus_car].hours
         , (int)race_times[focus_car].minutes,
         (int)race_times[focus_car].seconds,
         (int)race_times[focus_car].fraction);
-    f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
+    n = draw_text(this_text, n + 10, b + 0x20, 0);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x233e, &text_buffer, 0xff);
-    f.str_2f0 = &text_buffer;
-    f.x = draw_text(f.str_2f0, f.x + 0x11, f.y + 0x20, 0);
+    n = draw_text(load_text(0x233e), n + 0x11, b + 0x20, 0);
     text_colour = 0xdc;
-    draw_number(f.number, f.x, f.y + 0x20, 0);
-    draw_picture(teams[f.team].livery, 0x165, f.y + 0x30, 0x80, 0x1e, graphics_buffer);
-    if (0 < f.picture) {
-        f.car = car_in_place((f.picture - 1) - (int)cars_finished);
-        f.driver = (int)cars[f.car].driver;
-        f.name = last_name(driver_name(f.driver));
-        f.team = (int)cars[f.car].team;
-        f.local_148 = (int)cars[f.car].position;
-        f.y = 100;
-        draw_picture((int)cars_finished + f.local_148, 0x1e, f.y, 0x21, 0x21, scratch_buffer);
-        f.x = draw_aligned_text(f.name, 0x43, f.y, 0xdc, 0, 0);
+    draw_number(number_6, n, b + 0x20, 0);
+    draw_picture(teams[team_l].livery, 0x165, b + 0x30, 0x80, 0x1e, graphics_buffer);
+    if (0 < this_picture) {
+        car_m = car_in_place((this_picture - 1) - (int)cars_finished);
+        driver_4 = (int)cars[car_m].driver;
+        the_name = last_name(driver_name(driver_4));
+        team_l = (int)cars[car_m].team;
+        local_15 = (int)cars[car_m].position;
+        b = 100;
+        draw_picture((int)cars_finished + local_15, 0x1e, b, 0x21, 0x21, scratch_buffer);
+        n = draw_aligned_text(the_name, 0x43, b, 0xdc, 0, 0);
         text_colour = 0xb;
-        f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,
-            0x43, f.y + 0x20, 0);
+        n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
+            0x43, b + 0x20, 0);
         text_colour = 0xdc;
         if (cars[focus_car].lap <
-            cars[f.car].lap) {
-            LoadStringA(app_instance, 0x12e0, &text_buffer, 0xff);
-            f.str_2f4 = &text_buffer;
-            sprintf(f.text_7, f.str_2f4,
-                (unsigned int)cars[f.car].lap -
+            cars[car_m].lap) {
+            sprintf(this_text, load_text(0x12e0),
+                (unsigned int)cars[car_m].lap -
                 (unsigned int)cars[focus_car].lap);
         }
         else {
-            gap_text((int)focus_car, f.car, f.text_7, 1);
+            gap_text((int)focus_car, car_m, this_text, 1);
         }
-        f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
+        n = draw_text(this_text, n + 10, b + 0x20, 0);
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x233e, &text_buffer, 0xff);
-        f.str_2f8 = &text_buffer;
-        f.x = draw_text(f.str_2f8, f.x + 0x11, f.y + 0x20, 0);
+        n = draw_text(load_text(0x233e), n + 0x11, b + 0x20, 0);
         text_colour = 0xdc;
-        f.number = car_number(f.car);
-        draw_number(f.number, f.x, f.y + 0x20, 0);
-        draw_picture(teams[f.team].livery, 0x43, f.y + 0x30, 0x80, 0x1e, graphics_buffer);
+        number_6 = car_number(car_m);
+        draw_number(number_6, n, b + 0x20, 0);
+        draw_picture(teams[team_l].livery, 0x43, b + 0x30, 0x80, 0x1e, graphics_buffer);
     }
-    if (0 < f.local_20c[0]) {
-        f.car = f.local_2ac[f.local_20c[0]];
-        f.driver = (int)cars[f.car].driver;
-        f.name = last_name(driver_name(f.driver));
-        f.team = (int)cars[f.car].team;
-        f.local_148 = f.local_20c[0] - 1;
-        f.y = 100;
-        draw_picture(f.local_148, 0x140, f.y, 0x21, 0x21, scratch_buffer);
-        f.x = draw_aligned_text(f.name, 0x165, f.y, 0xdc, 0, 0);
+    if (0 < local_1[0]) {
+        car_m = local_2[local_1[0]];
+        driver_4 = (int)cars[car_m].driver;
+        the_name = last_name(driver_name(driver_4));
+        team_l = (int)cars[car_m].team;
+        local_15 = local_1[0] - 1;
+        b = 100;
+        draw_picture(local_15, 0x140, b, 0x21, 0x21, scratch_buffer);
+        n = draw_aligned_text(the_name, 0x165, b, 0xdc, 0, 0);
         text_colour = 0xb;
-        f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,
-            0x165, f.y + 0x20, 0);
+        n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
+            0x165, b + 0x20, 0);
         text_colour = 0xdc;
-        f.local_158 = f.local_20c[f.local_20c[0] + 1];
-        f.local_8 = f.local_20c[f.local_20c[0]];
+        local_158 = local_1[local_1[0] + 1];
+        local_8 = local_1[local_1[0]];
         if (cars[focus_car].lap <
-            cars[f.car].lap) {
-            LoadStringA(app_instance, 0x12e0, &text_buffer, 0xff);
-            f.str_2fc = &text_buffer;
-            sprintf(f.text_7, f.str_2fc,
-                (unsigned int)cars[f.car].lap -
+            cars[car_m].lap) {
+            sprintf(this_text, load_text(0x12e0),
+                (unsigned int)cars[car_m].lap -
                 (unsigned int)cars[focus_car].lap);
         }
         else {
-            if (f.local_158 > f.local_8) {
-                f.local_8 = f.local_158 - f.local_8;
+            if (local_158 > local_8) {
+                local_8 = local_158 - local_8;
             }
             else {
-                f.local_8 = f.local_8 - f.local_158;
+                local_8 = local_8 - local_158;
             }
-            f.local_2ac[0] = f.local_8 / 360000;
-            f.local_16c = f.local_2ac[0];
-            f.local_8 = f.local_8 - f.local_2ac[0] * 360000;
-            f.local_2ac[0] = f.local_8 / 6000;
-            f.local_15c = f.local_2ac[0];
-            f.local_8 = f.local_8 - f.local_2ac[0] * 6000;
-            f.local_2ac[0] = f.local_8 / 100;
-            f.local_160 = f.local_2ac[0];
-            f.local_8 = f.local_8 - f.local_2ac[0] * 100;
-            f.local_168 = f.local_8;
-            sprintf(f.text_7, "%d:%.2d:%.2d", f.local_15c, f.local_160, f.local_168);
+            local_2[0] = local_8 / 360000;
+            local_26 = local_2[0];
+            local_8 = local_8 - local_2[0] * 360000;
+            local_2[0] = local_8 / 6000;
+            local_17 = local_2[0];
+            local_8 = local_8 - local_2[0] * 6000;
+            local_2[0] = local_8 / 100;
+            local_18 = local_2[0];
+            local_8 = local_8 - local_2[0] * 100;
+            local_168 = local_8;
+            sprintf(this_text, "%d:%.2d:%.2d", local_17, local_18, local_168);
         }
-        f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
+        n = draw_text(this_text, n + 10, b + 0x20, 0);
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x233e, &text_buffer, 0xff);
-        f.str_300 = &text_buffer;
-        f.x = draw_text(f.str_300, f.x + 0x11, f.y + 0x20, 0);
+        n = draw_text(load_text(0x233e), n + 0x11, b + 0x20, 0);
         text_colour = 0xdc;
-        f.number = car_number(f.car);
-        draw_number(f.number, f.x, f.y + 0x20, 0);
-        draw_picture(teams[f.team].livery, 0x165, f.y + 0x30, 0x80, 0x1e, graphics_buffer);
+        number_6 = car_number(car_m);
+        draw_number(number_6, n, b + 0x20, 0);
+        draw_picture(teams[team_l].livery, 0x165, b + 0x30, 0x80, 0x1e, graphics_buffer);
     }
-    if (f.picture < 0x19) {
-        f.car = car_in_place((f.picture + 1) - (int)cars_finished);
-        if ((&car_incident)[f.car] == 0) {
-            f.driver = (int)cars[f.car].driver;
-            f.name = last_name(driver_name(f.driver));
-            f.team = (int)cars[f.car].team;
-            f.local_148 = (int)cars[f.car].position;
-            f.y = 300;
-            draw_picture((int)cars_finished + f.local_148, 0x1e, f.y, 0x21, 0x21, scratch_buffer);
-            f.x = draw_aligned_text(f.name, 0x43, f.y, 0xdc, 0, 0);
+    if (this_picture < 0x19) {
+        car_m = car_in_place((this_picture + 1) - (int)cars_finished);
+        if ((&car_incident)[car_m] == 0) {
+            driver_4 = (int)cars[car_m].driver;
+            the_name = last_name(driver_name(driver_4));
+            team_l = (int)cars[car_m].team;
+            local_15 = (int)cars[car_m].position;
+            b = 300;
+            draw_picture((int)cars_finished + local_15, 0x1e, b, 0x21, 0x21, scratch_buffer);
+            n = draw_aligned_text(the_name, 0x43, b, 0xdc, 0, 0);
             text_colour = 0xb;
-            f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,
-                0x43, f.y + 0x20, 0);
+            n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
+                0x43, b + 0x20, 0);
             text_colour = 0xdc;
-            if (cars[f.car].lap <
+            if (cars[car_m].lap <
                 cars[focus_car].lap) {
-                LoadStringA(app_instance, 0x12e0, &text_buffer, 0xff);
-                f.str_304 = &text_buffer;
-                sprintf(f.text_7, f.str_304,
+                sprintf(this_text, load_text(0x12e0),
                     (unsigned int)cars[focus_car].lap -
-                    (unsigned int)cars[f.car].lap);
+                    (unsigned int)cars[car_m].lap);
             }
             else {
-                gap_text((int)focus_car, f.car, f.text_7, 1);
+                gap_text((int)focus_car, car_m, this_text, 1);
             }
-            f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
+            n = draw_text(this_text, n + 10, b + 0x20, 0);
             text_colour = 0xb;
-            LoadStringA(app_instance, 0x233e, &text_buffer, 0xff);
-            f.str_308 = &text_buffer;
-            f.x = draw_text(f.str_308, f.x + 0x11, f.y + 0x20, 0);
+            n = draw_text(load_text(0x233e), n + 0x11, b + 0x20, 0);
             text_colour = 0xdc;
-            f.number = car_number(f.car);
-            draw_number(f.number, f.x, f.y + 0x20, 0);
-            draw_picture(teams[f.team].livery, 0x43, f.y + 0x30, 0x80, 0x1e, graphics_buffer);
+            number_6 = car_number(car_m);
+            draw_number(number_6, n, b + 0x20, 0);
+            draw_picture(teams[team_l].livery, 0x43, b + 0x30, 0x80, 0x1e, graphics_buffer);
         }
     }
-    if (f.local_20c[0] < 0x19) {
-        f.car = f.local_2ac[f.local_20c[0] + 2];
-        if ((&car_incident)[f.car] == 0) {
-            f.driver = (int)cars[f.car].driver;
-            f.name = last_name(driver_name(f.driver));
-            f.team = (int)cars[f.car].team;
-            f.local_148 = f.local_20c[0] + 1;
-            f.y = 300;
-            draw_picture(f.local_148, 0x140, f.y, 0x21, 0x21, scratch_buffer);
-            f.x = draw_aligned_text(f.name, 0x165, f.y, 0xdc, 0, 0);
+    if (local_1[0] < 0x19) {
+        car_m = local_2[local_1[0] + 2];
+        if ((&car_incident)[car_m] == 0) {
+            driver_4 = (int)cars[car_m].driver;
+            the_name = last_name(driver_name(driver_4));
+            team_l = (int)cars[car_m].team;
+            local_15 = local_1[0] + 1;
+            b = 300;
+            draw_picture(local_15, 0x140, b, 0x21, 0x21, scratch_buffer);
+            n = draw_aligned_text(the_name, 0x165, b, 0xdc, 0, 0);
             text_colour = 0xb;
-            f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,
-                0x165, f.y + 0x20, 0);
+            n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
+                0x165, b + 0x20, 0);
             text_colour = 0xdc;
-            f.local_158 = f.local_20c[f.local_20c[0] + 1];
-            f.local_8 = f.local_20c[f.local_20c[0] + 2];
-            if (cars[f.car].lap <
+            local_158 = local_1[local_1[0] + 1];
+            local_8 = local_1[local_1[0] + 2];
+            if (cars[car_m].lap <
                 cars[focus_car].lap) {
-                LoadStringA(app_instance, 0x12e0, &text_buffer, 0xff);
-                f.str_30c = &text_buffer;
-                sprintf(f.text_7, f.str_30c,
+                sprintf(this_text, load_text(0x12e0),
                     (unsigned int)cars[focus_car].lap -
-                    (unsigned int)cars[f.car].lap);
+                    (unsigned int)cars[car_m].lap);
             }
             else {
-                if (f.local_158 > f.local_8) {
-                    f.local_8 = f.local_158 - f.local_8;
+                if (local_158 > local_8) {
+                    local_8 = local_158 - local_8;
                 }
                 else {
-                    f.local_8 = f.local_8 - f.local_158;
+                    local_8 = local_8 - local_158;
                 }
-                f.local_2ac[0] = f.local_8 / 360000;
-                f.local_16c = f.local_2ac[0];
-                f.local_8 = f.local_8 - f.local_2ac[0] * 360000;
-                f.local_2ac[0] = f.local_8 / 6000;
-                f.local_15c = f.local_2ac[0];
-                f.local_8 = f.local_8 - f.local_2ac[0] * 6000;
-                f.local_2ac[0] = f.local_8 / 100;
-                f.local_160 = f.local_2ac[0];
-                f.local_8 = f.local_8 - f.local_2ac[0] * 100;
-                f.local_168 = f.local_8;
-                sprintf(f.text_7, "%d:%.2d:%.2d", f.local_15c, f.local_160, f.local_168);
+                local_2[0] = local_8 / 360000;
+                local_26 = local_2[0];
+                local_8 = local_8 - local_2[0] * 360000;
+                local_2[0] = local_8 / 6000;
+                local_17 = local_2[0];
+                local_8 = local_8 - local_2[0] * 6000;
+                local_2[0] = local_8 / 100;
+                local_18 = local_2[0];
+                local_8 = local_8 - local_2[0] * 100;
+                local_168 = local_8;
+                sprintf(this_text, "%d:%.2d:%.2d", local_17, local_18, local_168);
             }
-            f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
+            n = draw_text(this_text, n + 10, b + 0x20, 0);
             text_colour = 0xb;
-            LoadStringA(app_instance, 0x233e, &text_buffer, 0xff);
-            f.str_310 = &text_buffer;
-            f.x = draw_text(f.str_310, f.x + 0x11, f.y + 0x20, 0);
+            n = draw_text(load_text(0x233e), n + 0x11, b + 0x20, 0);
             text_colour = 0xdc;
-            f.number = car_number(f.car);
-            draw_number(f.number, f.x, f.y + 0x20, 0);
-            draw_picture(teams[f.team].livery, 0x165, f.y + 0x30, 0x80, 0x1e, graphics_buffer);
+            number_6 = car_number(car_m);
+            draw_number(number_6, n, b + 0x20, 0);
+            draw_picture(teams[team_l].livery, 0x165, b + 0x30, 0x80, 0x1e, graphics_buffer);
         }
     }
 }

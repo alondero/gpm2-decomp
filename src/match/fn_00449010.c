@@ -28,23 +28,8 @@ int show_area(int x, int y, int width, int height);
 void drop_down_panel_action(void)
 {
     int local_8;
-    int bVar1;
-    unsigned int local_1;
-    int bVar2;
-    unsigned int local_18;
-    int bVar3;
-    int bVar4;
 
-    if (ui_mode == '\n') {
-        bVar1 = panel_event == 1;
-    }
-    else if (page_event == 1) {
-        bVar1 = 1;
-    }
-    else {
-        bVar1 = 0;
-    }
-    if (bVar1) {
+    if (event_is(1)) {
         panel_control = panel_control_under_mouse();
         if (panel_control < (int)(unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)drop_down_menu * 2)) {
             if (ui_mode == '\n') {
@@ -53,16 +38,7 @@ void drop_down_panel_action(void)
             else {
                 menu_row = page_controls[active_control].value;
             }
-            if (ui_mode == '\n') {
-                bVar2 = panel_event == 5;
-            }
-            else if (page_event == 5) {
-                bVar2 = 1;
-            }
-            else {
-                bVar2 = 0;
-            }
-            if (bVar2) {
+            if (event_is(5)) {
                 drop_down_was_pressed = 1;
             }
         }
@@ -74,50 +50,20 @@ void drop_down_panel_action(void)
         }
     }
     else {
-        if (ui_mode == '\n') {
-            bVar3 = panel_event == 3;
-        }
-        else if (page_event == 3) {
-            bVar3 = 1;
-        }
-        else {
-            bVar3 = 0;
-        }
-        if (bVar3) {
+        if (event_is(3)) {
             menu_row = 0xff;
         }
     }
-    if (ui_mode == '\n') {
-        local_18 = panel_flags & 4;
-    }
-    else {
-        local_18 = page_flags & 4;
-    }
-    if (local_18 != 0) {
+    if (flag_is_set(4) != 0) {
         drop_down_was_pressed = 1;
     }
-    if (ui_mode == '\n') {
-        bVar4 = panel_event == 4;
-    }
-    else if (page_event == 4) {
-        bVar4 = 1;
-    }
-    else {
-        bVar4 = 0;
-    }
-    if ((bVar4) && (drop_down_was_pressed != 0)) {
+    if ((event_is(4)) && (drop_down_was_pressed != 0)) {
         local_8 = 1;
     }
     draw_drop_down_panel();
     show_area(menu_left, menu_top, panel_controls[0].right - (unsigned int)menu_left,
         (unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)drop_down_menu * 2) << 4);
-    if (ui_mode == '\n') {
-        local_1 = panel_flags & 4;
-    }
-    else {
-        local_1 = page_flags & 4;
-    }
-    if ((local_1 == 0) && (local_8 == 1)) {
+    if ((flag_is_set(4) == 0) && (local_8 == 1)) {
         close_panel(0);
         if (drop_down_is_from_icon != 0) {
             draw_shadowed_picture(0x16, menu_left, menu_top - 0x1c, 0x20, 0x20, &panel_pictures);

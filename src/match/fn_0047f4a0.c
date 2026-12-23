@@ -6,6 +6,7 @@
 
 extern int unused_0;
 extern int unused_1;
+extern int unused_2;
 extern int sponsors_time_opened;
 extern int page_choice_1;
 extern char unsaved_changes;
@@ -30,7 +31,6 @@ extern int show_advice_panel();
 
 void sponsors_time_page_action(void)
 {
-    int control_value;
     int local_1c_a;
     int local_18_b;
     int row_a;
@@ -84,13 +84,7 @@ void sponsors_time_page_action(void)
         draw_merchandising_time(1);
         return;
     default:
-        if (ui_mode == 0xa) {
-            control_value = panel_controls[panel_control].value;
-        }
-        else {
-            control_value = page_controls[active_control].value;
-        }
-        if (control_value >= 0x64) {
+        if (chosen_value() >= 0x64) {
             icon_bar_action();
         }
         else {

@@ -373,6 +373,10 @@ def test_a_value_chosen_for_the_next_statement_is_chosen_in_it():
     assert "int y;" not in text and "int value;" not in text and '#include "control.h"' in text
 
 
+def test_a_choice_names_the_variable_before_the_constant():
+    assert "(row >= 3 ? row << 4 :" in match_shapes.with_choices(CHOICE.replace("(row < 0xd)", "(3 <= row)"))[0]
+
+
 def test_a_chosen_value_that_is_used_again_keeps_its_variable():
     text = match_shapes.with_choices(CHOICE.replace("draw(2, 0)", "draw(2, y)"))[0]
     assert "y = row << 4;" in text and "chosen_value() == 4" in text
@@ -390,6 +394,98 @@ def test_one_or_zero_is_the_condition_itself():
 def test_a_step_may_stand_inside_any_statement():
     text = "void FUN_00401000(void)\n{\n    int local_4;\n    int count;\n\n    local_4 = count;\n    count++;\n    copy(rows[local_4], 7);\n}\n"
     assert "    copy(rows[count++], 7);\n" in match_shapes.with_steps(text)[0]
+
+
+def function(body, declarations=""):
+    return declarations + "\nvoid FUN_00401000(void)\n{\n" + body + "}\n"
+
+
+def test_a_step_may_stand_in_a_string_number_or_on_a_member():
+    text = function("    int number;\n    int old;\n    int line;\n\n    number = line;\n    line++;\n    LoadStringA(app_instance, number, &text_buffer, 0xff);\n"
+                    "    old = points[line].heading;\n    --points[line].heading;\n    if (old == 0) {\n        use(1);\n    }\n")
+    text = match_shapes.with_steps(text)[0]
+    assert "LoadStringA(app_instance, line++, &text_buffer, 0xff);" in text and "if (points[line].heading-- == 0) {" in text
+    assert "int number;" not in text and "int old;" not in text
+
+
+def test_a_copy_and_a_step_may_be_one_statement():
+    text = function("    int old;\n\n    old = number++;\n    draw(old, 1);\n")
+    assert "    draw(number++, 1);\n" in match_shapes.with_steps(text)[0]
+
+
+def test_a_choice_may_have_a_long_test():
+    text = match_shapes.with_choices(CHOICE.replace("(row < 0xd)", "((row == 1) ||\n        (row == 2))"))[0]
+    assert "(row == 2) ? row << 4 :" in text and "int y;" not in text
+
+
+def test_the_padding_behind_a_hidden_short_goes_with_it():
+    text = function("    struct {\n        short old;\n        char pad_1[2];\n        int row;\n    } _f;\n\n    _f.old = ticks;\n    ticks++;\n    use(_f.old, _f.row);\n")
+    text = match_shapes.with_steps(text)[0]
+    assert "use(ticks++, _f.row);" in text and "pad_1" not in text and "int row;" in text
+
+
+FALSE_ARRAY = """extern unsigned char text_buffer;
+extern int app_instance;
+
+void FUN_00401000(int x)
+{
+    int local_c[3];
+
+    local_c[1] = 0x84;
+    local_c[2] = x;
+    LoadStringA(app_instance, 7, &text_buffer, 0xff);
+    local_c[0] = (int)&text_buffer;
+    draw_text(local_c[0], local_c[1], local_c[2], 0);
+}
+"""
+
+
+def test_an_array_that_only_constants_index_was_separate_locals():
+    text = match_shapes.with_locals(FALSE_ARRAY)[0]
+    first, second = re.search(r"draw_text\(load_text\(7\), (\w+), (\w+), 0\);", text).groups()
+    assert "    %s = 0x84;\n    %s = x;\n" % (first, second) in text and "local_c[" not in text and "struct" not in text
+    assert bucket(first) >= bucket(second)      # the lower slot
+
+
+@pytest.mark.parametrize("use", ["fill(local_c);", "local_c[x] = 1;", "fill(&local_c[1]);"])
+def test_an_array_that_is_used_as_one_stays(use):
+    assert match_shapes.with_locals(FALSE_ARRAY.replace("    LoadStringA", "    " + use + "\n    LoadStringA")) == []
+
+
+def test_an_index_that_is_looked_up_for_one_step_is_looked_up_in_it():
+    text = function("    int manager;\n\n    if (rand()) {\n        manager = find_manager(team);\n        (managers[manager].morale)--;\n    }\n")
+    assert "        (managers[find_manager(team)].morale)--;\n" in match_shapes.with_calls(text)[0]
+    assert match_shapes.with_calls(text.replace("    }\n", "        use(manager);\n    }\n")) == []
+
+
+def test_a_local_that_is_only_set_inside_a_test_goes():
+    text = function("    int busy;\n\n    if ((busy = mode == 2 ? 1 : 0) != 0) {\n        use(1);\n    }\n")
+    assert "if ((mode == 2 ? 1 : 0) != 0) {" in match_shapes.with_calls(text)[0]
+
+
+@pytest.mark.parametrize("event", [
+    "    if (ui_mode == 0xa) {\n        if (panel_event == 3) {\n            moved = 1;\n        }\n        else {\n            moved = 0;\n        }\n    }\n"
+    "    else {\n        if (page_event == 3) {\n            moved = 1;\n        }\n        else {\n            moved = 0;\n        }\n    }\n",
+    "    if (ui_mode == '\\n') {\n        moved = panel_event == 3;\n    }\n    else if (page_event == 3) {\n        moved = 1;\n    }\n    else {\n        moved = 0;\n    }\n"])
+def test_the_event_of_the_panel_or_the_page_behind_it(event):
+    text = match_shapes.with_events(function("    int moved;\n\n" + event + "    if (moved) {\n        use(1);\n    }\n"))
+    assert "    moved = event_is(3);\n    if (moved) {" in text and '#include "control.h"' in text
+    assert "    if (event_is(3)) {" in match_shapes.with_choices(text)[0]
+
+
+def test_an_event_or_flag_written_out_in_a_test():
+    text = function("    if (!(ui_mode == 0xa ? panel_event == 3 : page_event == 3) || (ui_mode == 0xa ? panel_flags & 4 : page_flags & 4)) {\n        use(1);\n    }\n")
+    assert "if (!event_is(3) || flag_is_set(4)) {" in match_shapes.with_events(text)
+    different = text.replace("page_event == 3", "page_event == 4")
+    assert "panel_event == 3" in match_shapes.with_events(different)
+
+
+def test_only_the_locals_below_every_other_one_can_be_hidden():
+    text = function("    int a;\n    int b;\n    int real;\n\n    real = 1;\n    a = n;\n    n++;\n    use(a);\n    b = m;\n    m++;\n    use(b, real);\n")
+    versions, blocker = match_shapes.hidden_only(match_shapes.with_steps, text, {"b": -12, "real": -8, "a": -4})
+    assert blocker == "real" and "use(m++, real);" in versions[0] and "use(a);" in versions[0]
+    versions, blocker = match_shapes.hidden_only(match_shapes.with_steps, text, {"b": -12, "a": -8, "real": -4})
+    assert blocker is None and "use(n++);" in versions[0]
 
 
 @pytest.mark.skipif(not match.ORACLE.is_file(), reason="oracle executable not present")

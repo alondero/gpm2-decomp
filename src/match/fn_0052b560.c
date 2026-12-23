@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052b560.
 
+#include "text.h"
 #include "team.h"
 
 extern int page_choice_1;
@@ -20,17 +21,13 @@ __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, cha
 
 void show_select_car_panel(void)
 {
-    int ww;
-    int title_a;
     int race_driver_n;
     int count_7;
     int p;
 
     count_7 = 0;
     page_choice_2 = page_choice_1;
-    LoadStringA(app_instance, 0x277b, (char *)text_buffer, 0xff);
-    title_a = (int)text_buffer;
-    open_panel(title_a, 0x1e2, 0x170, 0, (int)draw_select_car_panel, (int)select_car_panel_action);
+    open_panel(load_text(0x277b), 0x1e2, 0x170, 0, (int)draw_select_car_panel, (int)select_car_panel_action);
     add_panel_buttons(2);
     for (p = 0; p < 0x1a; p++) {
         race_driver_n = teams[p >> 1].race_driver[p & 1];
@@ -38,12 +35,7 @@ void show_select_car_panel(void)
             if (race_driver_n == page_choice_1) {
                 page_choice_2 = panel_control_count;
             }
-            if (count_7 >= 0xd) {
-                ww = (count_7 - 0xd) * 16;
-            } else {
-                ww = count_7 * 16;
-            }
-            add_panel_hotspot(race_driver_n, (count_7 < 0xd ? 0x23 : 0xf0) - 0xa, ww + 0x24, 0xc8, 0x10);
+            add_panel_hotspot(race_driver_n, (count_7 < 0xd ? 0x23 : 0xf0) - 0xa, (count_7 >= 0xd ? (count_7 - 0xd) * 16 : count_7 * 16) + 0x24, 0xc8, 0x10);
             count_7++;
         }
     }

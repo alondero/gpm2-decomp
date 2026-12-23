@@ -3,10 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern unsigned int kept_choice;
 extern int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int page_subject;
 extern int panel_x;
 extern int app_instance;
@@ -18,13 +19,11 @@ int engine_terms_panel_action(void);
 
 void show_engine_terms_panel(void)
 {
-    int local_8[2];
+    int local_4;
 
-    local_8[1] = 0;
+    local_4 = 0;
     kept_choice = page_subject;
-    LoadStringA(app_instance, 0x242c, &text_buffer, 0xff);
-    local_8[0] = (int)&text_buffer;
-    open_panel(local_8[0], 0x140, 0xdc, 0, draw_engine_terms_panel, engine_terms_panel_action);
+    open_panel(load_text(0x242c), 0x140, 0xdc, 0, draw_engine_terms_panel, engine_terms_panel_action);
     panel_x = 0x10e;
     panel_y = 0xd8;
     add_panel_buttons(0x10);

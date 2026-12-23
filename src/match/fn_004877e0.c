@@ -48,7 +48,7 @@ void set_grid_from_qualifying(void)
                 cars[other_car].qualifying_seconds = cars[other_car].qualifying_seconds + 5;
                 if (cars[other_car].qualifying_seconds >= 0x3c) {
                     cars[other_car].qualifying_seconds = 0;
-                    (cars[other_car].qualifying_minutes)++;
+                    cars[other_car].qualifying_minutes++;
                 }
             }
         }

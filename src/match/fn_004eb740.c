@@ -15,7 +15,6 @@ void driver_names_roll_step(void)
 {
     int counter_k;
     int this_scroll;
-    unsigned char *the_row;
     int the_ypos;
     int the_xpos;
 
@@ -33,13 +32,7 @@ void driver_names_roll_step(void)
             restore_area(the_xpos, the_ypos, 0x27e - the_xpos, 0x1e);
             draw_picture(counter_k, the_xpos, the_ypos, 0x80, 0x1e, graphics_buffer);
             if (the_xpos + 0x82 < 0x1fe) {
-                if (0 <= (int)((unsigned int)roll_row + counter_k)) {
-                    the_row = &driver_names + ((unsigned int)roll_row + counter_k) * 0x15;
-                }
-                else {
-                    the_row = &invented_names + (-(int)((unsigned int)roll_row + counter_k) - 1) * 0x14;
-                }
-                draw_aligned_text(the_row, the_xpos + 0x82, the_ypos, 10, 0x1fe, 0);
+                draw_aligned_text((int)((unsigned int)roll_row + counter_k) >= 0 ? &driver_names + ((unsigned int)roll_row + counter_k) * 0x15 : &invented_names + (-(int)((unsigned int)roll_row + counter_k) - 1) * 0x14, the_xpos + 0x82, the_ypos, 10, 0x1fe, 0);
             }
         }
         this_scroll = this_scroll + 0x32;

@@ -4,17 +4,12 @@
 #include "car.h"
 #include "lap.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
 extern int time_is_faster();
 extern int last_split_passed();
 extern int split_time();
 extern int memcpy();
 
-int gap_between_cars(int gap, int car, int other_car)
+struct lap_time gap_between_cars(int car, int other_car)
 {
     struct {
         int buffer;
@@ -79,6 +74,5 @@ int gap_between_cars(int gap, int car, int other_car)
             }
         }
     }
-    *(struct lap_time *)(gap) = lap_time_j;
-    return gap;
+    return lap_time_j;
 }

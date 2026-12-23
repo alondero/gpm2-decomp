@@ -90,7 +90,7 @@ panel_draw	0x006be6f0	function that draws the panel (FUN_00406770)
 panel_handler	0x006be6f4	function called when a control in a panel is used (FUN_00406ec0)
 focused_control	0x00695f14	control that space and return press (docs/CONTROL-SYSTEM.md)
 page_flags	0x00690a00	bits: 1 handler is busy, 4 button is held (docs/CONTROL-SYSTEM.md)
-page_event	0x006973c0	why page_handler was called: 3 move, 4 release, 5 press (docs/CONTROL-SYSTEM.md)
+page_event	0x006973c0	why page_handler was called: 1 the mouse comes onto the control, 3 leaves it, 4 release, 5 press (docs/CONTROL-SYSTEM.md)
 panel_event	0x00715094	the same for panel_handler (FUN_00406ec0, FUN_00407030, FUN_004070e0)
 page_x	0x00695f10	added to the x of each new control (FUN_0044e240)
 page_y	0x00695f18	added to the y of each new control (FUN_0044e240)
@@ -1344,7 +1344,7 @@ send_car_out	0x00489aa0	(seat, team) leaves the pits in practice and testing
 tv_events_waiting	0x00520e50	coverage_queue_length
 cars_out_waiting	0x00528050	car_out_count
 add_race_time	0x00522da0	(times, car, race_hours, race_minutes, race_seconds, race_fraction, lap, -) row of a result table
-gap_between_cars	0x00522750	(-, car, other_car) from the split times
+gap_between_cars	0x00522750	(car, other_car) from the split times; returns a struct lap_time by value
 announce_next_race	0x004a3d60	show_race_announcement_page with page_choice_1 set to 1
 go_to_race	0x004a3d80	show_race_announcement_page, after waiting for the master machine
 allocate_race	0x004a7780	memory for 39 cars and the track picture

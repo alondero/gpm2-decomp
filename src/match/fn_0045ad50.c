@@ -46,10 +46,8 @@ void part_shelf_panel_action(void)
 {
     int the_car;
     int this_place;
-    int flag;
     int local_1;
     int i;
-    int flag_k;
 
     if (ui_mode == 0xa) {
         local_1 = panel_controls[panel_control].value;
@@ -103,47 +101,15 @@ void part_shelf_panel_action(void)
         if (parts[(page_choice_3 << 4) + local_1].cost < 0) {
             return;
         }
-        if (ui_mode == 0xa) {
-            if (panel_event == 3) {
-                flag_k = 1;
-            }
-            else {
-                flag_k = 0;
-            }
-        }
-        else {
-            if (page_event == 3) {
-                flag_k = 1;
-            }
-            else {
-                flag_k = 0;
-            }
-        }
-        if (flag_k != 0) {
+        if (event_is(3) != 0) {
             draw_part_shelf_message(0, 1);
         }
         else {
-            if (ui_mode == 0xa) {
-                if (panel_event == 1) {
-                    flag = 1;
-                }
-                else {
-                    flag = 0;
-                }
-            }
-            else {
-                if (page_event == 1) {
-                    flag = 1;
-                }
-                else {
-                    flag = 0;
-                }
-            }
-            if (flag != 0) {
+            if (event_is(1) != 0) {
                 draw_part_shelf_message(panel_control - 1, 1);
             }
             else {
-                if ((ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) != 0) {
+                if (flag_is_set(1) != 0) {
                     draw_part_shelf_message(panel_control - 1, 1);
                     for (i = 0; i < 0x10; i++) {
                         if (teams[page_choice_1].part_owned[page_choice_3][i] == local_1) {

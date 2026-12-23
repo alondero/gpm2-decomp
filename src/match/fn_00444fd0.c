@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00444fd0.
 
+#include "control.h"
+
 extern int page_flags;
 extern int page_choice_2;
 extern int page_choice_3;
@@ -31,7 +33,7 @@ void drag_main_button(void)
     int local_4_l;
     int local_14_c;
 
-    if (ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) {
+    if (flag_is_set(1)) {
         unread = 0x270f;
         counter_k = -1;
         for (r = 0; r < 0xb; r++) {

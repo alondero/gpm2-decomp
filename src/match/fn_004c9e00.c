@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c9e00.
 
+#include "text.h"
 #include "staff.h"
 #include "team.h"
 
@@ -35,22 +36,6 @@ extern int sprintf();
 
 void reassign_staff(void)
 {
-    int manager_index;
-    int mechanic_7;
-    int other_engineer;
-    int designer_6;
-    int the_other_manager;
-    int this_other_mechanic;
-    int the_other_engineer;
-    int other_designer_4;
-    int this_title;
-    int format_9;
-    int title_4;
-    int this_format;
-    int title_3;
-    int format_h;
-    int the_title;
-    int format_8;
     int local_17[14];
     int local_22;
     struct {
@@ -140,7 +125,7 @@ void reassign_staff(void)
             else {
                 *(int *)(local_5fc + packet_4.team * 4) = local_22;
             }
-            (teams[packet_4.team].engine_seasons)--;
+            teams[packet_4.team].engine_seasons--;
             if (teams[packet_4.team].engine_seasons == 0 && teams[packet_4.team].engine_races_left == 0x10) {
                 send_mail(packet_4.team, 0, 0xe, 7, teams[packet_4.team].engine_seasons, -1);
                 if (season_number != 9 || race_index != 0) {
@@ -159,13 +144,9 @@ void reassign_staff(void)
         if (season_number != 9 || race_index != 0) {
             if (*(int *)(local_670 + packet_4.team * 4) != -1 && local_17[packet_4.team] == -1) {
                 trim_name((int)(designer_names + designers[*(int *)(local_670 + packet_4.team * 4)].id * 0x14), (int)trimmed_6);
-                LoadStringA(app_instance, 0x23fd, (int)text_buffer, 0xff);
-                format_8 = (int)text_buffer;
-                sprintf((int)this_text, format_8, (int)trimmed_6);
+                sprintf((int)this_text, load_text(0x23fd), (int)trimmed_6);
                 if (network_mode == 0 && teams[packet_4.team].control == 1) {
-                    LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-                    the_title = (int)text_buffer;
-                    show_message_box(main_window, (int)this_text, the_title, 0);
+                    show_message_box(main_window, (int)this_text, load_text(0x2201), 0);
                 }
                 *(int *)(local_21) = 0;
                 local_21 += 4;
@@ -175,13 +156,9 @@ void reassign_staff(void)
             }
             if (*(int *)(local_14 + packet_4.team * 4) != -1 && *(int *)(local_6a8 + packet_4.team * 4) == -1) {
                 trim_name((int)(engineer_names + engineers[*(int *)(local_14 + packet_4.team * 4)].id * 0x14), (int)trimmed_6);
-                LoadStringA(app_instance, 0x23fe, (int)text_buffer, 0xff);
-                format_h = (int)text_buffer;
-                sprintf((int)this_text, format_h, (int)trimmed_6);
+                sprintf((int)this_text, load_text(0x23fe), (int)trimmed_6);
                 if (network_mode == 0 && teams[packet_4.team].control == 1) {
-                    LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-                    title_3 = (int)text_buffer;
-                    show_message_box(main_window, (int)this_text, title_3, 0);
+                    show_message_box(main_window, (int)this_text, load_text(0x2201), 0);
                 }
                 *(int *)(local_21) = 1;
                 local_21 += 4;
@@ -191,13 +168,9 @@ void reassign_staff(void)
             }
             if (*(int *)(local_15 + packet_4.team * 4) != -1 && *(int *)(local_16 + packet_4.team * 4) == -1) {
                 trim_name((int)(mechanic_names + mechanics[*(int *)(local_15 + packet_4.team * 4)].id * 0x14), (int)trimmed_6);
-                LoadStringA(app_instance, 0x23ff, (int)text_buffer, 0xff);
-                this_format = (int)text_buffer;
-                sprintf((int)this_text, this_format, (int)trimmed_6);
+                sprintf((int)this_text, load_text(0x23ff), (int)trimmed_6);
                 if (network_mode == 0 && teams[packet_4.team].control == 1) {
-                    LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-                    title_4 = (int)text_buffer;
-                    show_message_box(main_window, (int)this_text, title_4, 0);
+                    show_message_box(main_window, (int)this_text, load_text(0x2201), 0);
                 }
                 *(int *)(local_21) = 2;
                 local_21 += 4;
@@ -207,13 +180,9 @@ void reassign_staff(void)
             }
             if (*(int *)(packet_4.local_7bc + packet_4.team * 4) != -1 && *(int *)(local_5fc + packet_4.team * 4) == -1) {
                 trim_name((int)(commercial_manager_names + commercial_managers[*(int *)(packet_4.local_7bc + packet_4.team * 4)].id * 0x14), (int)trimmed_6);
-                LoadStringA(app_instance, 0x2400, (int)text_buffer, 0xff);
-                format_9 = (int)text_buffer;
-                sprintf((int)this_text, format_9, (int)trimmed_6);
+                sprintf((int)this_text, load_text(0x2400), (int)trimmed_6);
                 if (network_mode == 0 && teams[packet_4.team].control == 1) {
-                    LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-                    this_title = (int)text_buffer;
-                    show_message_box(main_window, (int)this_text, this_title, 0);
+                    show_message_box(main_window, (int)this_text, load_text(0x2201), 0);
                 }
                 *(int *)(local_21) = 3;
                 local_21 += 4;
@@ -294,14 +263,10 @@ void reassign_staff(void)
     }
     for (packet_4.team = 0; packet_4.team < 0xd; packet_4.team++) {
         for (packet_4.assistant = 0; packet_4.assistant < 5; packet_4.assistant++) {
-            other_designer_4 = find_designer(packet_4.team);
-            designers[other_designer_4].assistants[packet_4.assistant] = ((int (*)[20])local_13)[packet_4.team][packet_4.assistant];
-            the_other_engineer = find_engineer(packet_4.team);
-            engineers[the_other_engineer].assistants[packet_4.assistant] = *(int *)(local_9 + packet_4.team * 0x50 + packet_4.assistant * 4);
-            this_other_mechanic = find_mechanic(packet_4.team);
-            mechanics[this_other_mechanic].assistants[packet_4.assistant] = ((int (*)[20])local_8)[packet_4.team][packet_4.assistant];
-            the_other_manager = find_commercial_manager(packet_4.team);
-            commercial_managers[the_other_manager].assistants[packet_4.assistant] = *(int *)(local_12 + packet_4.team * 0x50 + packet_4.assistant * 4);
+            designers[find_designer(packet_4.team)].assistants[packet_4.assistant] = ((int (*)[20])local_13)[packet_4.team][packet_4.assistant];
+            engineers[find_engineer(packet_4.team)].assistants[packet_4.assistant] = *(int *)(local_9 + packet_4.team * 0x50 + packet_4.assistant * 4);
+            mechanics[find_mechanic(packet_4.team)].assistants[packet_4.assistant] = ((int (*)[20])local_8)[packet_4.team][packet_4.assistant];
+            commercial_managers[find_commercial_manager(packet_4.team)].assistants[packet_4.assistant] = *(int *)(local_12 + packet_4.team * 0x50 + packet_4.assistant * 4);
         }
     }
     for (packet_4.team = 0; packet_4.team < 0xd; packet_4.team++) {
@@ -329,8 +294,7 @@ void reassign_staff(void)
             if ((local_17[packet_4.team] == -1 || local_17[packet_4.team] == 0x20) && count_assistants(packet_4.team, 4) > 1) {
                 for (packet_4.assistant = 4; packet_4.assistant >= 0; packet_4.assistant--) {
                     if (designers[find_designer(packet_4.team)].assistants[packet_4.assistant] != 0) {
-                        designer_6 = find_designer(packet_4.team);
-                        (designers[designer_6].assistants[packet_4.assistant])--;
+                        designers[find_designer(packet_4.team)].assistants[packet_4.assistant]--;
                         break;
                     }
                 }
@@ -338,8 +302,7 @@ void reassign_staff(void)
             if ((*(int *)(local_6a8 + packet_4.team * 4) == -1 || *(int *)(local_6a8 + packet_4.team * 4) == 0x20) && count_assistants(packet_4.team, 5) > 2) {
                 for (packet_4.assistant = 4; packet_4.assistant >= 0; packet_4.assistant--) {
                     if (engineers[find_engineer(packet_4.team)].assistants[packet_4.assistant] != 0) {
-                        other_engineer = find_engineer(packet_4.team);
-                        (engineers[other_engineer].assistants[packet_4.assistant])--;
+                        engineers[find_engineer(packet_4.team)].assistants[packet_4.assistant]--;
                         break;
                     }
                 }
@@ -347,16 +310,14 @@ void reassign_staff(void)
             if ((*(int *)(local_16 + packet_4.team * 4) == -1 || *(int *)(local_16 + packet_4.team * 4) == 0x20) && count_assistants(packet_4.team, 6) > 3) {
                 for (packet_4.assistant = 4; packet_4.assistant >= 0; packet_4.assistant--) {
                     if (mechanics[find_mechanic(packet_4.team)].assistants[packet_4.assistant] != 0) {
-                        mechanic_7 = find_mechanic(packet_4.team);
-                        (mechanics[mechanic_7].assistants[packet_4.assistant])--;
+                        mechanics[find_mechanic(packet_4.team)].assistants[packet_4.assistant]--;
                     }
                 }
             }
             if ((*(int *)(local_5fc + packet_4.team * 4) == -1 || *(int *)(local_5fc + packet_4.team * 4) == 0x20) && count_assistants(packet_4.team, 7) > 1) {
                 for (packet_4.assistant = 4; packet_4.assistant >= 0; packet_4.assistant--) {
                     if (commercial_managers[find_commercial_manager(packet_4.team)].assistants[packet_4.assistant] != 0) {
-                        manager_index = find_commercial_manager(packet_4.team);
-                        (commercial_managers[manager_index].assistants[packet_4.assistant])--;
+                        commercial_managers[find_commercial_manager(packet_4.team)].assistants[packet_4.assistant]--;
                         break;
                     }
                 }

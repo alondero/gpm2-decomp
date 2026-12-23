@@ -9,6 +9,7 @@
 #undef memset
 #undef qsort
 #undef rand
+#include "text.h"
 #include "rules.h"
 #include "sponsor.h"
 #include "engine.h"
@@ -21,8 +22,8 @@ extern unsigned int network_mode;
 extern short race_index;
 extern unsigned char season_number;
 extern unsigned int marked_driver;
-extern unsigned char text_buffer;
-extern unsigned char title_buffer;
+extern unsigned char text_buffer[];
+extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
 extern unsigned char part_count;
@@ -66,25 +67,9 @@ int rand();
 
 void start_season(void)
 {
-    char *title;
-    int temp_1dc_2;
     int buffer_8[14][3];
     unsigned int component_k;
-    int temp_1d8_3;
-    int temp_1d4_3;
-    int temp_1d0_3;
-    int temp_1cc_2;
-    int temp_1c8_3;
-    int temp_1c4_3;
-    char *the_text;
     int other_team_2;
-    int this_temp_1e8;
-    int temp_1c0_4;
-    int the_temp_1bc;
-    int temp_1b8_3;
-    int temp_1b4_4;
-    int temp_1b0_4;
-    int temp_1ac_2;
     int buffer_9[16];
     int team_7;
     int local_54;
@@ -147,9 +132,7 @@ void start_season(void)
         }
         for (team_7 = 0, local_54 = (rand() * local_58) / 0x7fff; team_7 < 0xd; team_7 = team_7 + 1) {
             if (teams[team_7].control == 2) {
-                temp_1ac_2 = local_54;
-                --local_54;
-                if (temp_1ac_2 == 0) {
+                if (local_54-- == 0) {
                     break;
                 }
             }
@@ -277,70 +260,58 @@ void start_season(void)
             if (local_58 == 1) {
                 if (((rand() * 2) / 0x7fff == 1) &&
                     (0 < designers[find_designer(team_7)].ability)) {
-                    temp_1b0_4 = find_designer(team_7);
-                    --designers[temp_1b0_4].ability;
+                    --designers[find_designer(team_7)].ability;
                 }
                 if (((rand() * 2) / 0x7fff == 1) &&
                     (0 < mechanics[find_mechanic(team_7)].ability)) {
-                    temp_1b4_4 = find_mechanic(team_7);
-                    --mechanics[temp_1b4_4].ability;
+                    --mechanics[find_mechanic(team_7)].ability;
                 }
                 if (((rand() * 2) / 0x7fff == 1) &&
                     (0 < engineers[find_engineer(team_7)].ability)) {
-                    temp_1b8_3 = find_engineer(team_7);
-                    --engineers[temp_1b8_3].ability;
+                    --engineers[find_engineer(team_7)].ability;
                 }
                 if (((rand() * 2) / 0x7fff == 1) &&
                     (0 < commercial_managers[find_commercial_manager(team_7)].ability)) {
-                    the_temp_1bc = find_commercial_manager(team_7);
-                    --commercial_managers[the_temp_1bc].ability;
+                    --commercial_managers[find_commercial_manager(team_7)].ability;
                 }
             }
             else if (local_58 == -1) {
                 if ((((rand() * 2) / 0x7fff == 1) &&
                     (designers[find_designer(team_7)].ability < 9)) ||
                     (0x3b < designers[find_designer(team_7)].age)) {
-                    temp_1c0_4 = find_designer(team_7);
-                    ++designers[temp_1c0_4].ability;
+                    ++designers[find_designer(team_7)].ability;
                 }
                 if ((((rand() * 2) / 0x7fff == 1) &&
                     (mechanics[find_mechanic(team_7)].ability < 9)) ||
                     (0x3b < mechanics[find_mechanic(team_7)].age)) {
-                    temp_1c4_3 = find_mechanic(team_7);
-                    ++mechanics[temp_1c4_3].ability;
+                    ++mechanics[find_mechanic(team_7)].ability;
                 }
                 if ((((rand() * 2) / 0x7fff == 1) &&
                     (engineers[find_engineer(team_7)].ability < 9)) ||
                     (0x3b < engineers[find_engineer(team_7)].age)) {
-                    temp_1c8_3 = find_engineer(team_7);
-                    ++engineers[temp_1c8_3].ability;
+                    ++engineers[find_engineer(team_7)].ability;
                 }
                 if ((((rand() * 2) / 0x7fff == 1) &&
                     (commercial_managers[find_commercial_manager(team_7)].ability < 9)) ||
                     (0x3b < commercial_managers[find_commercial_manager(team_7)].age)) {
-                    temp_1cc_2 = find_commercial_manager(team_7);
-                    ++commercial_managers[temp_1cc_2].ability;
+                    ++commercial_managers[find_commercial_manager(team_7)].ability;
                 }
             }
             if ((designers[find_designer(team_7)].ability < 9) &&
                 (0x3b < designers[find_designer(team_7)].age)) {
-                temp_1d0_3 = find_designer(team_7);
-                ++designers[temp_1d0_3].ability;
+                ++designers[find_designer(team_7)].ability;
             }
             if ((mechanics[find_mechanic(team_7)].ability < 9) &&
                 (0x3b < mechanics[find_mechanic(team_7)].age)) {
-                temp_1d4_3 = find_mechanic(team_7);
-                ++mechanics[temp_1d4_3].ability;
+                ++mechanics[find_mechanic(team_7)].ability;
             }
             if ((engineers[find_engineer(team_7)].ability < 9) &&
                 (0x3b < engineers[find_engineer(team_7)].age)) {
-                temp_1d8_3 = find_engineer(team_7);
-                ++engineers[temp_1d8_3].ability;
+                ++engineers[find_engineer(team_7)].ability;
             }
             if ((commercial_managers[find_commercial_manager(team_7)].ability < 9) &&
                 (0x3b < commercial_managers[find_commercial_manager(team_7)].age)) {
-                temp_1dc_2 = find_commercial_manager(team_7);
-                ++commercial_managers[temp_1dc_2].ability;
+                ++commercial_managers[find_commercial_manager(team_7)].ability;
             }
             teams[team_7].quality = teams[team_7].quality * '\n';
             teams[team_7].quality = teams[team_7].quality + '\n';
@@ -385,11 +356,7 @@ void start_season(void)
             }
             if ((((season_number != 9) || (race_index != 0)) && (local_58 != 0)) &&
                 (teams[team_7].control == 1)) {
-                LoadStringA(app_instance, 0x1e8d, &title_buffer, 0xff);
-                title = &title_buffer;
-                LoadStringA(app_instance, 0x1e8c, &text_buffer, 0xff);
-                the_text = &text_buffer;
-                show_message_to_team(team_7, main_window, the_text, title, 0);
+                show_message_to_team(team_7, main_window, load_text(0x1e8c), load_title(0x1e8d), 0);
             }
             for (component_k = 0; (int)component_k < 0x13; component_k = component_k + 1) {
                 this_part = newest_part(team_7, component_k);
@@ -455,9 +422,7 @@ void start_season(void)
                         flag_9 = 1;
                     }
                     else {
-                        this_temp_1e8 = local_58;
-                        ++local_58;
-                        if (this_temp_1e8 >= 0x14) {
+                        if (local_58++ >= 0x14) {
                             flag_9 = 1;
                         }
                     }

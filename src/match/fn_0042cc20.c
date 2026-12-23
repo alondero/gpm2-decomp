@@ -609,13 +609,13 @@ void reset_game_data(void)
                     if ((unsigned char)part_count[2] - 1 > part_9) {
                         part_9++;
                         teams[i_18].part_owned[2][part_9] = (char)part_9;
-                        (chassis[i_18][m].part[2])++;
+                        chassis[i_18][m].part[2]++;
                     }
                     part_9 = newest_part(i_18, 6);
                     if ((unsigned char)part_count[6] - 1 > part_9) {
                         part_9++;
                         teams[i_18].part_owned[6][part_9] = (char)part_9;
-                        (chassis[i_18][m].part[6])++;
+                        chassis[i_18][m].part[6]++;
                     }
                 }
                 while (cooling_is_good_enough(i_18, m) == 0) {
@@ -640,16 +640,16 @@ void reset_game_data(void)
                         teams[i_18].part_owned[this_component][part_9] = (char)part_9;
                         switch (this_component) {
                         case 0xb:
-                            (chassis[i_18][m].part[11])++;
+                            chassis[i_18][m].part[11]++;
                             break;
                         case 0xc:
-                            (chassis[i_18][m].part[12])++;
+                            chassis[i_18][m].part[12]++;
                             break;
                         case 0x11:
-                            (chassis[i_18][m].part[17])++;
+                            chassis[i_18][m].part[17]++;
                             break;
                         case 1:
-                            (chassis[i_18][m].part[1])++;
+                            chassis[i_18][m].part[1]++;
                             break;
                         }
                     }

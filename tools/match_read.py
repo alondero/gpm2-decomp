@@ -835,7 +835,7 @@ def settle_proposals(text):
     return list(dict.fromkeys(ways[0][:14 * min(len(versions), 4)] + turns))
 
 
-def nearest(session, path, limit=24, counts=(0, 3, 6, 9, 12)):
+def nearest(session, path, limit=64, counts=(0, 3, 6, 9, 12)):
     """(differing instructions, text, diff lines) of the spelling that comes closest: it says which operand to change.
 
     A search that fails says nothing; this takes seconds and points at the line. An EXACT text counts as -1.

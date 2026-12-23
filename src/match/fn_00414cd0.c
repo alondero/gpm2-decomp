@@ -144,7 +144,7 @@ void driver_options_panel_action(void)
             if (show_message(main_window, (int)text_9, load_text(0x2201), 1) == 1) {
                 unsaved_changes = 1;
                 book_payment(*(short *)player_team, 0xe, this_amount);
-                (teams[*(short *)player_team].dismissals)++;
+                teams[*(short *)player_team].dismissals++;
                 teams[*(short *)player_team].contracts[page_choice_2 + 4].is_signed = 0;
                 if (network_mode != 0) {
                     memcpy((int)packet_3.buffer, (int)(&teams[*(short *)player_team].contracts[page_choice_2 + 4]), 0x34);
@@ -166,7 +166,7 @@ void driver_options_panel_action(void)
                 if (show_message(main_window, (int)text_9, load_text(0x2201), 1) == 1) {
                     unsaved_changes = 1;
                     book_payment(*(short *)player_team, 0xe, this_amount);
-                    (teams[*(short *)player_team].dismissals)++;
+                    teams[*(short *)player_team].dismissals++;
                     drivers[driver_2].team = 0xe;
                     drivers[driver_2].absence_cause = 0;
                     drivers[driver_2].absence_races = 0;

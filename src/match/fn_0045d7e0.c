@@ -59,7 +59,6 @@ void wind_tunnel_page_action(void)
     int unread;
     char local_4[4];
     int unread_n;
-    int local_50;
     char local_34[4];
     char local_10[4];
     int the_unread;
@@ -231,7 +230,7 @@ void wind_tunnel_page_action(void)
             draw_wing_angles(1, 1);
             break;
         }
-        if ((active_control == 4 || active_control == 5) && (network_mode == 2 || (local_50 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0)) {
+        if ((active_control == 4 || active_control == 5) && (network_mode == 2 || (event_is(4)) != 0)) {
             send_wing_angles(page_choice_1, page_choice_2);
         }
     }

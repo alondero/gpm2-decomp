@@ -7,16 +7,26 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "result.h"
 #include "car.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
 extern short page_context;
 extern char car_incident;
 extern char session_started;
 extern char team_names;
 extern short qualifying_count;
-extern char text_buffer;
+extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 int draw_text();
@@ -29,85 +39,46 @@ int strcpy();
 
 void draw_retirements_list(void)
 {
-    int the_row_offset;
-    int valid_3;
     int order_k[39];
-    int this_heading8;
     int count_8;
     int inner_4;
-    int alt_title_l;
-    int this_heading5;
     int zero_2;
-    int this_heading4;
-    int heading3_5;
     int driver_5;
     int time_swap_9;
-    int this_heading7;
     int r;
-    int the_final_string;
     int times_8[39];
-    int this_heading6;
     int row_5;
     char text_j[152];
-    int the_title;
-    int heading2_4;
     int b;
     int swap_3;
-    int heading1_4;
     int positions_l[39];
 
     row_5 = 0;
     zero_2 = 0;
     count_8 = 0;
     if (page_context == 10) {
-        LoadStringA(app_instance, 0x23ae, &text_buffer, 0xff);
-        the_title = (int)&text_buffer;
-        strcpy(text_j, the_title);
+        strcpy(text_j, load_text(0x23ae));
     }
     else {
-        LoadStringA(app_instance, 0x2323, &text_buffer, 0xff);
-        alt_title_l = (int)&text_buffer;
-        strcpy(text_j, alt_title_l);
+        strcpy(text_j, load_text(0x2323));
     }
     text_colour = 10;
     draw_centred_text(text_j, 0x140, 0x3f, 9);
     text_colour = 0xe0;
     draw_centred_text(text_j, 0x140, 0x3d, 9);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    heading1_4 = (int)&text_buffer;
-    draw_text(heading1_4, 7, 0x88, 0);
-    LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    heading2_4 = (int)&text_buffer;
-    draw_text(heading2_4, 0x145, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    heading3_5 = (int)&text_buffer;
-    draw_text(heading3_5, 0x8e, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    this_heading4 = (int)&text_buffer;
-    draw_text(this_heading4, 0x1cc, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9b, &text_buffer, 0xff);
-    this_heading5 = (int)&text_buffer;
-    draw_text(this_heading5, 0xe4, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9b, &text_buffer, 0xff);
-    this_heading6 = (int)&text_buffer;
-    draw_text(this_heading6, 0x223, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
-    this_heading7 = (int)&text_buffer;
-    draw_text(this_heading7, 0x125, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
-    this_heading8 = (int)&text_buffer;
-    draw_text(this_heading8, 0x263, 0x88, 0);
+    draw_text(load_text(0x1b99), 7, 0x88, 0);
+    draw_text(load_text(0x1b99), 0x145, 0x88, 0);
+    draw_text(load_text(0x1b9a), 0x8e, 0x88, 0);
+    draw_text(load_text(0x1b9a), 0x1cc, 0x88, 0);
+    draw_text(load_text(0x1b9b), 0xe4, 0x88, 0);
+    draw_text(load_text(0x1b9b), 0x223, 0x88, 0);
+    draw_text(load_text(0x1b9c), 0x125, 0x88, 0);
+    draw_text(load_text(0x1b9c), 0x263, 0x88, 0);
     for (row_5 = 0; row_5 < 0x27; row_5 = row_5 + 1) {
         order_k[row_5] = row_5;
-        if ((cars[row_5].status == 5) ||
-            (cars[row_5].status == 25)) {
-            valid_3 = 1;
-        }
-        else {
-            valid_3 = 0;
-        }
-        if (valid_3 == 0) {
+        if (((cars[row_5].status == 5) ||
+            (cars[row_5].status == 25)) == 0) {
             times_8[row_5] = -3;
             positions_l[row_5] = -3;
         }
@@ -169,13 +140,7 @@ void draw_retirements_list(void)
         else {
             b = 7;
         }
-        if (row_5 >= 0xd) {
-            the_row_offset = (row_5 - 0xd) << 4;
-        }
-        else {
-            the_row_offset = row_5 << 4;
-        }
-        r = the_row_offset + 0x98;
+        r = (row_5 >= 0xd ? (row_5 - 0xd) << 4 : row_5 << 4) + 0x98;
         driver_5 = order_k[row_5];
         text_colour = 0xb;
         if (cars[driver_5].state == 0x82) {
@@ -194,9 +159,7 @@ void draw_retirements_list(void)
             retirement_reason((int)(char)(&car_incident)[driver_5], text_j);
         }
         else {
-            LoadStringA(app_instance, 0x2333, &text_buffer, 0xff);
-            the_final_string = (int)&text_buffer;
-            sprintf(text_j, the_final_string);
+            sprintf(text_j, load_text(0x2333));
         }
         draw_text(text_j, b + 0xdf, r, 0);
         sprintf(text_j, "%d", (unsigned int)cars[driver_5].lap);

@@ -59,7 +59,7 @@ void set_car_speed(int car)
     if (14000 < cars[car].revs) {
         if (cars[car].gear <
             cars[car].top_gear) {
-            (cars[car].gear)++;
+            cars[car].gear++;
             cars[car].revs = 8000;
             if (teams[cars[car].team].control == 1) {
                 if (current_track.wing_angle == 0) {

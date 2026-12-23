@@ -4,25 +4,17 @@
 #include "control.h"
 #include "car.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern char grid_slots[];
-extern short car_count;
 extern short track_points;
-extern char track_path[];
-extern short focus_car;
-extern char track_path_y[];
-extern int mouse_x;
+extern short car_count;
 extern int mouse_y;
+extern char track_path[];
+extern char track_path_y[];
+extern char grid_slots[];
+extern int mouse_x;
 extern char ui_mode;
-extern int panel_control;
 extern int active_control;
+extern short focus_car;
+extern int panel_control;
 extern int show_page();
 extern int start_session();
 extern int point_beside_car();
@@ -30,7 +22,6 @@ extern int save_or_load_grid();
 
 void grid_editor_page_action(void)
 {
-    int control_value;
     int track_position_5;
     int unread_h;
     int car_2;
@@ -44,13 +35,7 @@ void grid_editor_page_action(void)
     *(int *)place_7 = point_beside_car(focus_car, cars[focus_car].lane_offset);
     local_c_g = *(short *)place_7;
     unread_8 = *(short *)((place_7 + 2));
-    if (ui_mode == 0xa) {
-        control_value = panel_controls[panel_control].value;
-    }
-    else {
-        control_value = page_controls[active_control].value;
-    }
-    switch (control_value) {
+    switch (chosen_value()) {
     case 3:
         start_session(4);
         break;
@@ -156,7 +141,7 @@ void grid_editor_page_action(void)
         track_position_5 = 2;
         unread_h = 0x3e7;
         for (; track_points > track_position_5; track_position_5 += 2) {
-            if (((short (*)[771])((int)&cars[0]))[focus_car][0] >= *(short *)(track_path + track_position_5 * 2) - 2 && *(short *)(track_path_y + track_position_5 * 2) - 2 <= cars[focus_car].y && ((short (*)[771])((int)&cars[0]))[focus_car][0] <= *(short *)(track_path + track_position_5 * 2) + 2 && cars[focus_car].y <= *(short *)(track_path_y + track_position_5 * 2) + 2) {
+            if (*(short *)(track_path + track_position_5 * 2) - 2 <= (cars[focus_car].x + 0) && cars[focus_car].y >= *(short *)(track_path_y + track_position_5 * 2) - 2 && (cars[focus_car].x + 0) <= *(short *)(track_path + track_position_5 * 2) + 2 && *(short *)(track_path_y + track_position_5 * 2) + 2 >= cars[focus_car].y) {
                 cars[focus_car].track_position = track_position_5;
                 flag_a = 1;
                 break;

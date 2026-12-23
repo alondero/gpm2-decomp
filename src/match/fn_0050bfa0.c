@@ -19,15 +19,15 @@ void raise_morale_after_test(void)
     if ((rand() * 2) / 0x7fff == 0) {
         this_designer = find_designer((int)player_team);
         if (designers[this_designer].morale < 4) {
-            (designers[this_designer].morale)++;
+            designers[this_designer].morale++;
         }
         person = find_mechanic((int)player_team);
         if (mechanics[person].morale < 4) {
-            (mechanics[person].morale)++;
+            mechanics[person].morale++;
         }
         person = find_engineer((int)player_team);
         if (engineers[person].morale < 4) {
-            (engineers[person].morale)++;
+            engineers[person].morale++;
         }
         person = find_driver((int)player_team, 0) - 1;
         if (drivers[person].morale < 4) {

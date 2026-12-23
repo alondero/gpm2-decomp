@@ -79,11 +79,11 @@ void wear_car(int car)
             }
             else {
                 if (cars[car].stability > 0x64) {
-                    (cars[car].stability)--;
+                    cars[car].stability--;
                 }
                 else {
                     if (cars[car].stability < 0x64) {
-                        (cars[car].stability)++;
+                        cars[car].stability++;
                     }
                 }
             }
@@ -93,7 +93,7 @@ void wear_car(int car)
         }
         cars[car].brake_slowdown = (cars[car].stability - 0x64) * 5 + cars[car].base_brake_slowdown;
         if (weather_now >= 2 && cars[car].stability > 0x5b) {
-            (cars[car].stability)--;
+            cars[car].stability--;
         }
         if (cars[car].stability >= 0x78) {
             plan_incident(car, 3);
@@ -117,18 +117,18 @@ void wear_car(int car)
             }
             (*(char *)(tyres_2 + 1))++;
             if (cars[car].fuel_laps > 0) {
-                (cars[car].fuel_laps)--;
+                cars[car].fuel_laps--;
                 local_9 = (char)cars[car].fuel_mix - 0x17;
                 if (local_9 > 0) {
                     if (rand() * 0x3c / 0x7fff < local_9) {
-                        (cars[car].fuel_laps)--;
+                        cars[car].fuel_laps--;
                     }
                 }
                 else {
                     if (local_9 < 0) {
                         local_9 = 0x17 - (char)cars[car].fuel_mix;
                         if (rand() * 0x3c / 0x7fff < local_9) {
-                            (cars[car].fuel_laps)++;
+                            cars[car].fuel_laps++;
                         }
                     }
                 }
@@ -189,7 +189,7 @@ void wear_car(int car)
                     }
                 }
             }
-            (chassis[the_team][other_seat].laps_used[component_8])++;
+            chassis[the_team][other_seat].laps_used[component_8]++;
         }
         FUN_0049d630(car);
         if (cars[car].state != 0x84) {
@@ -271,7 +271,7 @@ void wear_car(int car)
         if (cars[car].lap == session_track.laps - 0x15 && running_cars > 0xe) {
             local_15 = *(unsigned char *)(other_part_l + 2) * 2 + 0x1a;
             if (rand() * local_15 / 0x7fff == 1 && cars[car].top_gear == *(short *)(other_part_l + 0x2a)) {
-                (cars[car].top_gear)--;
+                cars[car].top_gear--;
                 report_car_incident(car, car_number(car), 0x75, 0);
             }
         }

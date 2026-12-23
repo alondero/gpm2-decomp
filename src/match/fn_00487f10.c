@@ -44,7 +44,7 @@ void line_up_grid(void)
         if (car_a < 0x27) {
             if (cars[car_a].status != 5 && cars[car_a].status < 8) {
             }
-            (team_transport[cars[car_a].team].cars_sent_out)++;
+            team_transport[cars[car_a].team].cars_sent_out++;
             the_count++;
             cars[car_a].blocked_ticks = 0;
             cars[car_a].track_position = *(short *)(grid_slots + count_2 * 2);

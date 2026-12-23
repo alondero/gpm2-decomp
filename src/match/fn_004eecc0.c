@@ -35,7 +35,7 @@ void credits_roll_step(void)
     roll_y = roll_y - 4;
     if (roll_y < 0x28) {
         roll_y = roll_y + 0x23;
-        (credits_line)++;
+        credits_line++;
         if (credits_line == 0x6a) {
             roll_y = 0x168;
             credits_line = 0;

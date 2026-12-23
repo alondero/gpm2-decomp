@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052c5d0.
 
+#include "text.h"
 #include "lap.h"
 #include "control.h"
 #include "car.h"
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
 extern char draw_two_cars_page[];
 extern short focus_car;
 extern short cars_finished;
@@ -42,13 +42,6 @@ extern int strcpy();
 
 void draw_two_cars_panel(int mask, int now)
 {
-    int format_2;
-    int text_8;
-    int text_7;
-    int text_f;
-    int text_6;
-    int local_5;
-    int text_5;
     int local_4;
     int flag;
     int this_car;
@@ -200,9 +193,7 @@ void draw_two_cars_panel(int mask, int now)
                 text_colour = 0xdc;
                 y = 0xf;
                 for (local_1 = 0; local_1 < 5; local_1++) {
-                    LoadStringA(app_instance, local_1 + 0x3ace, (int)text_buffer, 0xff);
-                    text_5 = (int)text_buffer;
-                    draw_text(text_5, x_c[local_1], y, 0);
+                    draw_text(load_text(local_1 + 0x3ace), x_c[local_1], y, 0);
                 }
                 if (now != 0) {
                     show_area(x_c[0], y, 0xc8, 0x10);
@@ -225,7 +216,7 @@ void draw_two_cars_panel(int mask, int now)
                 local_28 = 0;
                 for (; local_28 < 0x1a; local_28++, local_1++, y += 0xf) {
                     other_car = car_in_place(local_1);
-                    if (cars[other_car].position != local_1 || !((local_5 = cars[other_car].status == session_type || cars[other_car].status == session_type + 0x14 ? 1 : 0) != 0)) {
+                    if (cars[other_car].position != local_1 || !((cars[other_car].status == session_type || cars[other_car].status == session_type + 0x14 ? 1 : 0) != 0)) {
                         break;
                     }
                     driver_4 = cars[other_car].driver;
@@ -245,12 +236,8 @@ void draw_two_cars_panel(int mask, int now)
                     draw_text((int)(team_names + teams[cars[other_car].team].name * 0x14), x_c[2], y, 0);
                     sprintf((int)the_text, "%d", cars[other_car].lap);
                     if (cars[other_car].state == 0x82) {
-                        LoadStringA(app_instance, 0x1c00, (int)text_buffer, 0xff);
-                        text_6 = (int)text_buffer;
-                        draw_text(text_6, x_c[0], y, 0);
-                        LoadStringA(app_instance, 0x1c01, (int)text_buffer, 0xff);
-                        text_f = (int)text_buffer;
-                        draw_text(text_f, x_c[3], y, 0);
+                        draw_text(load_text(0x1c00), x_c[0], y, 0);
+                        draw_text(load_text(0x1c01), x_c[3], y, 0);
                     }
                     else {
                         draw_number(local_1 + 1, x_c[0], y, 0);
@@ -264,9 +251,7 @@ void draw_two_cars_panel(int mask, int now)
                             lap_time_5.hours = lap_time_5.minutes;
                         }
                         if ((cars[other_car].laps_since_pit < 0 && cars[other_car].lap > 1) || cars[other_car].state == 0x8d || cars[other_car].state == 0x84 || cars[other_car].state == 0x86 || cars[other_car].state == 0x85) {
-                            LoadStringA(app_instance, 0x1c01, (int)text_buffer, 0xff);
-                            text_7 = (int)text_buffer;
-                            strcpy((int)this_text, text_7);
+                            strcpy((int)this_text, load_text(0x1c01));
                             strcpy((int)the_text, "P");
                         }
                         else {
@@ -299,9 +284,7 @@ void draw_two_cars_panel(int mask, int now)
                                             local_4++;
                                         }
                                         if (local_2 > 0x32) {
-                                            LoadStringA(app_instance, 0x1c01, (int)text_buffer, 0xff);
-                                            text_8 = (int)text_buffer;
-                                            strcpy((int)this_text, text_8);
+                                            strcpy((int)this_text, load_text(0x1c01));
                                             strcpy((int)the_text, "--");
                                         }
                                         else {
@@ -310,9 +293,7 @@ void draw_two_cars_panel(int mask, int now)
                                         }
                                     }
                                     else {
-                                        LoadStringA(app_instance, 0x3adc, (int)text_buffer, 0xff);
-                                        format_2 = (int)text_buffer;
-                                        sprintf((int)this_text, format_2, cars[this_other_car].lap - cars[other_car].lap);
+                                        sprintf((int)this_text, load_text(0x3adc), cars[this_other_car].lap - cars[other_car].lap);
                                     }
                                 }
                             }

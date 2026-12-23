@@ -15,12 +15,10 @@ extern int draw_select_team_row();
 void select_team_panel_action(void)
 {
     int the_other_team;
-    int the_team;
 
     switch (panel_control) {
     case 0:
-        the_team = next_human_team(0);
-        teams[the_team].control = 0;
+        teams[next_human_team(0)].control = 0;
         teams[team_to_select].control = 1;
         teams[team_to_select].difficulty = game_difficulty;
         move_players_first();

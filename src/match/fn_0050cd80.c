@@ -426,7 +426,7 @@ void play_out_race(void)
                     }
                     local_17 = time_n - time_6;
                     while ((unsigned int)time_5 < local_17) {
-                        (cars[this_car].lap)--;
+                        cars[this_car].lap--;
                         local_17 -= time_5;
                         if (cars[this_car].lap < 2) {
                             break;
@@ -443,7 +443,7 @@ void play_out_race(void)
                         }
                         local_17 = time_6 - time_n;
                         while ((unsigned int)time_5 < local_17) {
-                            (cars[this_car].lap)--;
+                            cars[this_car].lap--;
                             local_17 -= time_5;
                             if (cars[this_car].lap < 2) {
                                 break;

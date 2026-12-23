@@ -17,11 +17,8 @@ int return_from_testing(void);
 
 void next_test_car(void)
 {
-    int old_selection;
 
-    old_selection = page_choice_2;
-    --page_choice_2;
-    if (old_selection == 0) {
+    if (page_choice_2-- == 0) {
         page_choice_2 = 2;
     }
     test_seat = next_seat_with_car(page_choice_2);

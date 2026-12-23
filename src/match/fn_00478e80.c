@@ -9,6 +9,8 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern int page_choice_2;
 extern char unsaved_changes;
 extern int mouse_x;
@@ -31,8 +33,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void research_project_page_action(void)
 {
-    int this_page_choice_2;
-    int page_choice_2_9;
     int the_line;
     int local_18_b;
     int percent_left_n;
@@ -49,17 +49,13 @@ void research_project_page_action(void)
         show_research_projects_page();
         return;
     case 2:
-        page_choice_2_9 = page_choice_2;
-        page_choice_2--;
-        if (page_choice_2_9 == 0) {
+        if (page_choice_2-- == 0) {
             page_choice_2 = 8;
         }
         show_page(0);
         return;
     case 3:
-        this_page_choice_2 = page_choice_2;
-        page_choice_2++;
-        if (this_page_choice_2 == 8) {
+        if (page_choice_2++ == 8) {
             page_choice_2 = 0;
         }
         show_page(0);
@@ -74,7 +70,7 @@ void research_project_page_action(void)
         else {
             role_j = (active_control - 4) / 3;
             if (teams[player_team].line_share[role_j].line[page_choice_2] < 0x64 && unshared_line_percent(player_team, role_j) > 0) {
-                (teams[player_team].line_share[role_j].line[page_choice_2])++;
+                teams[player_team].line_share[role_j].line[page_choice_2]++;
             }
             unsaved_changes = 1;
             draw_research_bar(page_choice_2, role_j, 2);
@@ -91,7 +87,7 @@ void research_project_page_action(void)
         else {
             role_j = (active_control - 5) / 3;
             if (teams[player_team].line_share[role_j].line[page_choice_2] > 0) {
-                (teams[player_team].line_share[role_j].line[page_choice_2])--;
+                teams[player_team].line_share[role_j].line[page_choice_2]--;
             }
             unsaved_changes = 1;
             draw_research_bar(page_choice_2, role_j, 2);

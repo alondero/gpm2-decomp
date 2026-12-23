@@ -47,7 +47,6 @@ int memset();
 void show_race_announcement_page(void)
 {
     int the_loop;
-    int the_row_y;
 
     the_loop = 0;
     if ((network_mode != 0) && (page_choice_1 == 0)) {
@@ -89,13 +88,7 @@ void show_race_announcement_page(void)
                 disable_control(control_count - 2);
             }
             for (the_loop = 0; the_loop < 5; the_loop = the_loop + 1) {
-                if (3 <= the_loop) {
-                    the_row_y = (the_loop - 3) * 0x30 + 0xdc;
-                }
-                else {
-                    the_row_y = the_loop * 0x30 + 0xdc;
-                }
-                add_control(0, "", ((the_loop < 3) - 1 & 0xb8) + 0x88, the_row_y, 0x3c,
+                add_control(0, "", ((the_loop < 3) - 1 & 0xb8) + 0x88, (the_loop >= 3 ? (the_loop - 3) * 0x30 + 0xdc : the_loop * 0x30 + 0xdc), 0x3c,
                     0, 0, ((((unsigned int)(((int)(unsigned int)stages_to_play >> (char)the_loop) & 1U) < 1) ? -1 : 0) & 0xfffffffe) + 3, 0);
             }
         }

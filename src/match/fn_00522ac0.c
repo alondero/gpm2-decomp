@@ -7,7 +7,7 @@
 
 extern char text_buffer[];
 extern int app_instance;
-extern int gap_between_cars();
+struct lap_time gap_between_cars(int car, int other_car);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int abs();
 extern int sprintf();
@@ -16,13 +16,12 @@ extern int strcpy();
 
 int gap_text(int car, int other_car, int text, int flags)
 {
-    char gap_9[12];
     int this_result;
     int lap_3;
     struct lap_time lap_time_8;
 
     this_result = 0;
-    lap_time_8 = *(struct lap_time *)(gap_between_cars((int)gap_9, car, other_car));
+    lap_time_8 = gap_between_cars(car, other_car);
     if (lap_time_8.unknown_00 == -1) {
         lap_3 = cars[car].lap - cars[other_car].lap;
         if (lap_3 != 0) {

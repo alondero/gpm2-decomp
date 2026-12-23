@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00401710.
 
+#include "text.h"
 #include "window.h"
 
 extern int unused_0;
@@ -8,6 +9,7 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
+extern int unused_5;
 extern char app_title[];
 extern char no_key_action[];
 extern char draw_car_setup_page[];
@@ -120,7 +122,6 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
 {
 #pragma pack(push, 1)
     struct {
-        int text;
         int title;
         int dc;
         int lparam;
@@ -185,19 +186,17 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         _f.wparam = wparam;
         DragQueryFileA(_f.wparam, 0, (int)_f.name, 0xc8);
         _f.local_124 = strlen((int)_f.name) - 4;
-        if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".csu") == 0) {
+        if (_stricmp((int)((char *)_f.name + _f.local_124), ".csu") == 0) {
             if (page_draw == (int)draw_car_setup_page) {
                 save_or_load(0x200, (int)_f.name);
                 show_page_busy(0);
             }
             else {
-                LoadStringA(app_instance, 0x3b02, (int)text_buffer, 0xff);
-                _f.text = (int)text_buffer;
-                show_message(main_window, _f.text, app_title, 0);
+                show_message(main_window, load_text(0x3b02), app_title, 0);
             }
         }
         else {
-            if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".pcx") == 0) {
+            if (_stricmp((int)((char *)_f.name + _f.local_124), ".pcx") == 0) {
                 load_backdrop((int)_f.name, 0);
                 if (page_draw == (int)draw_tag_page) {
                     save_screen();
@@ -208,11 +207,11 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
                 }
             }
             else {
-                if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".fli") == 0) {
+                if (_stricmp((int)((char *)_f.name + _f.local_124), ".fli") == 0) {
                     play_movie((int)_f.name, "NULL", 0xa, 0x9b, 0x7e, 0, (int)no_key_action);
                 }
                 else {
-                    if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".wav") == 0) {
+                    if (_stricmp((int)((char *)_f.name + _f.local_124), ".wav") == 0) {
                         strcpy((int)commentary_text, (int)_f.name);
                         _f.found = strchr((int)commentary_text, 0);
                         *(char *)(_f.found) = 0x21;
@@ -225,12 +224,12 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
                         play_speech(0x32, 0);
                     }
                     else {
-                        if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".txt") == 0 || _stricmp((int)(&((char *)&_f)[_f.local_124 + 0x3a]), ".c") == 0) {
+                        if (_stricmp((int)((char *)_f.name + _f.local_124), ".txt") == 0 || _stricmp((int)((char *)_f.name + (_f.local_124 + 2)), ".c") == 0) {
                             clear_screen(0xb);
                             draw_text_file((int)_f.name, 0xa, 0xa, 0, 0xa);
                         }
                         else {
-                            if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".cht") == 0) {
+                            if (_stricmp((int)((char *)_f.name + _f.local_124), ".cht") == 0) {
                             }
                             else {
                                 load_saved_game((int)_f.name);

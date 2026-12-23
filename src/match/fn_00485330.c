@@ -59,12 +59,12 @@ void pick_car_on_track_page_action(void)
         else {
             the_control_value = page_controls[active_control].value;
         }
-        if ((ui_mode == '\n' ? panel_event == 1 : page_event == 1)) {
+        if (event_is(1)) {
             shown_car = the_control_value;
             draw_car_details_panel();
         }
         else {
-            if ((ui_mode == '\n' ? panel_event == 3 : page_event == 3)) {
+            if (event_is(3)) {
                 restore_screen();
             }
         }

@@ -108,7 +108,7 @@ void staff_page_action(void)
         case 4:
             if (designers[page_subject].assistants[0xa - active_control] < 0x32) {
                 unsaved_changes = 1;
-                (designers[page_subject].assistants[0xa - active_control])++;
+                designers[page_subject].assistants[0xa - active_control]++;
                 find_salary_ranges();
                 draw_assistant_counts(2);
                 draw_department_wages(2);
@@ -117,7 +117,7 @@ void staff_page_action(void)
         case 5:
             if (engineers[page_subject].assistants[0xa - active_control] < 0x32) {
                 unsaved_changes = 1;
-                (engineers[page_subject].assistants[0xa - active_control])++;
+                engineers[page_subject].assistants[0xa - active_control]++;
                 find_salary_ranges();
                 draw_assistant_counts(2);
                 draw_department_wages(2);
@@ -126,7 +126,7 @@ void staff_page_action(void)
         case 6:
             if (mechanics[page_subject].assistants[0xa - active_control] < 0x32) {
                 unsaved_changes = 1;
-                (mechanics[page_subject].assistants[0xa - active_control])++;
+                mechanics[page_subject].assistants[0xa - active_control]++;
                 find_salary_ranges();
                 draw_assistant_counts(2);
                 draw_department_wages(2);
@@ -135,7 +135,7 @@ void staff_page_action(void)
         case 7:
             if (commercial_managers[page_subject].assistants[0xa - active_control] < 0x32) {
                 unsaved_changes = 1;
-                (commercial_managers[page_subject].assistants[0xa - active_control])++;
+                commercial_managers[page_subject].assistants[0xa - active_control]++;
                 find_salary_ranges();
                 draw_assistant_counts(2);
                 draw_department_wages(2);
@@ -158,7 +158,7 @@ void staff_page_action(void)
                 else {
                     take_designers_away(player_team, 0xf - active_control, 1);
                     unsaved_changes = 1;
-                    (designers[page_subject].assistants[0xf - active_control])--;
+                    designers[page_subject].assistants[0xf - active_control]--;
                     find_salary_ranges();
                     draw_assistant_counts(2);
                     draw_department_wages(2);
@@ -174,7 +174,7 @@ void staff_page_action(void)
                 else {
                     take_engineers_away(player_team, 0xf - active_control, 1);
                     unsaved_changes = 1;
-                    (engineers[page_subject].assistants[0xf - active_control])--;
+                    engineers[page_subject].assistants[0xf - active_control]--;
                     find_salary_ranges();
                     draw_assistant_counts(2);
                     draw_department_wages(2);
@@ -190,7 +190,7 @@ void staff_page_action(void)
                 else {
                     take_mechanics_away(player_team, 0xf - active_control, 1);
                     unsaved_changes = 1;
-                    (mechanics[page_subject].assistants[0xf - active_control])--;
+                    mechanics[page_subject].assistants[0xf - active_control]--;
                     find_salary_ranges();
                     draw_assistant_counts(2);
                     draw_department_wages(2);
@@ -205,7 +205,7 @@ void staff_page_action(void)
                 }
                 else {
                     unsaved_changes = 1;
-                    (commercial_managers[page_subject].assistants[0xf - active_control])--;
+                    commercial_managers[page_subject].assistants[0xf - active_control]--;
                     find_salary_ranges();
                     draw_assistant_counts(2);
                     draw_department_wages(2);

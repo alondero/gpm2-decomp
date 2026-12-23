@@ -73,7 +73,7 @@ void signing_panel_action(void)
                 book_payment(player_team, 0xe, asking_price);
                 break;
             }
-            (teams[player_team].dismissals)++;
+            teams[player_team].dismissals++;
             sign_contract();
         }
         else {

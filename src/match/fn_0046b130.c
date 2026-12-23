@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046b130.
 
+#include "text.h"
 #include "control.h"
 #include "chassis.h"
 #include "team.h"
@@ -87,15 +88,6 @@ extern int sprintf();
 
 void car_setup_page_action(void)
 {
-    int text_8;
-    int title_m;
-    int control_value_p;
-    int local_7;
-    int text_7;
-    int title_l;
-    int local_10;
-    int local_6;
-    int local_90;
     char local_8c[4];
     int local_5;
     char local_4[4];
@@ -252,7 +244,7 @@ void car_setup_page_action(void)
             }
             if (control_value_5 == 1 && chassis[page_choice_1][page_choice_2].gears < 7) {
                 if (take_mechanics_work(player_team, 0x19) != 0) {
-                    (chassis[page_choice_1][page_choice_2].gears)++;
+                    chassis[page_choice_1][page_choice_2].gears++;
                     if (chassis[page_choice_1][page_choice_2].gears == 7) {
                         release_control();
                     }
@@ -272,7 +264,7 @@ void car_setup_page_action(void)
                 }
                 if (this_control_value == 2 && chassis[page_choice_1][page_choice_2].gears > 4) {
                     if (take_mechanics_work(player_team, 0x19) != 0) {
-                        (chassis[page_choice_1][page_choice_2].gears)--;
+                        chassis[page_choice_1][page_choice_2].gears--;
                         if (chassis[page_choice_1][page_choice_2].gears == 4) {
                             release_control();
                         }
@@ -291,7 +283,7 @@ void car_setup_page_action(void)
                         control_value_6 = page_controls[active_control].value;
                     }
                     if (control_value_6 == 3) {
-                        if (!((local_17 = ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) != 0) || ((local_18 = ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) != 0 && mechanics_have_work(player_team, 1) != 0)) {
+                        if (!((local_17 = flag_is_set(1)) != 0) || ((local_18 = flag_is_set(1)) != 0 && mechanics_have_work(player_team, 1) != 0)) {
                             drag_gear_ratio(1);
                         }
                         else {
@@ -337,7 +329,7 @@ void car_setup_page_action(void)
         case 0xe:
             if (control_value == 0xb && chassis[page_choice_1][page_choice_2].front_wing < 0x5a) {
                 if (take_mechanics_work(player_team, 1) != 0) {
-                    (chassis[page_choice_1][page_choice_2].front_wing)++;
+                    chassis[page_choice_1][page_choice_2].front_wing++;
                     flag_a = 1;
                 }
                 else {
@@ -348,7 +340,7 @@ void car_setup_page_action(void)
             else {
                 if (control_value == 0xc && chassis[page_choice_1][page_choice_2].front_wing > 0) {
                     if (take_mechanics_work(player_team, 1) != 0) {
-                        (chassis[page_choice_1][page_choice_2].front_wing)--;
+                        chassis[page_choice_1][page_choice_2].front_wing--;
                         flag_a = 1;
                     }
                     else {
@@ -365,7 +357,7 @@ void car_setup_page_action(void)
                     }
                     else {
                         if (control_value == 0xe) {
-                            if (((local_24 = ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) != 0 && take_mechanics_work(player_team, 1) != 0) || teams[page_choice_1].mechanics.available != 0) {
+                            if (((local_24 = flag_is_set(1)) != 0 && take_mechanics_work(player_team, 1) != 0) || teams[page_choice_1].mechanics.available != 0) {
                                 if (atan2((double)(mouse_y - 0xef), (double)(mouse_x - 0xc3)) * -59.0 >= 90.0) {
                                     *(int *)local_2 = 0;
                                     unread_2 = 0x40568000;
@@ -405,7 +397,7 @@ void car_setup_page_action(void)
                 draw_control(local_9, 0);
                 draw_mechanics_bar(0x56, 0x3a, 1);
                 setup_item_changed(page_choice_1, page_choice_2, 0);
-                if (network_mode == 2 || ((local_34 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0 && control_value == 0xe)) {
+                if (network_mode == 2 || ((local_34 = event_is(4)) != 0 && control_value == 0xe)) {
                     send_wing_angles(page_choice_1, page_choice_2);
                 }
             }
@@ -415,7 +407,7 @@ void car_setup_page_action(void)
         case 0x17:
             if (control_value == 0x15 && chassis[page_choice_1][page_choice_2].rear_wing < 0x5a) {
                 if (take_mechanics_work(player_team, 1) != 0) {
-                    (chassis[page_choice_1][page_choice_2].rear_wing)++;
+                    chassis[page_choice_1][page_choice_2].rear_wing++;
                     flag_a = 1;
                 }
                 else {
@@ -426,7 +418,7 @@ void car_setup_page_action(void)
             else {
                 if (control_value == 0x16 && chassis[page_choice_1][page_choice_2].rear_wing > 0) {
                     if (take_mechanics_work(player_team, 1) != 0) {
-                        (chassis[page_choice_1][page_choice_2].rear_wing)--;
+                        chassis[page_choice_1][page_choice_2].rear_wing--;
                         flag_a = 1;
                     }
                     else {
@@ -445,7 +437,7 @@ void car_setup_page_action(void)
             }
         case 0x18:
             if (control_value == 0x18) {
-                if (((local_74 = ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) != 0 && take_mechanics_work(player_team, 1) != 0) || teams[page_choice_1].mechanics.available != 0) {
+                if (((local_74 = flag_is_set(1)) != 0 && take_mechanics_work(player_team, 1) != 0) || teams[page_choice_1].mechanics.available != 0) {
                     if (atan2((double)(mouse_y - 0xef), (double)(mouse_x - 0x178)) * -59.0 >= 90.0) {
                         *(int *)local_4 = 0;
                         unread = 0x40568000;
@@ -482,7 +474,7 @@ void car_setup_page_action(void)
                 draw_control(local_9, 0);
                 draw_mechanics_bar(0x56, 0x3a, 1);
                 setup_item_changed(page_choice_1, page_choice_2, 0);
-                if (network_mode == 2 || ((local_90 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0 && control_value == 0x18)) {
+                if (network_mode == 2 || (event_is(4) != 0 && control_value == 0x18)) {
                     send_wing_angles(page_choice_1, page_choice_2);
                 }
             }
@@ -506,7 +498,7 @@ void car_setup_page_action(void)
                     }
                 }
                 else {
-                    if (((local_6 = ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) != 0 && take_mechanics_work(player_team, 1) != 0) || teams[page_choice_1].mechanics.available != 0) {
+                    if ((flag_is_set(1) != 0 && take_mechanics_work(player_team, 1) != 0) || teams[page_choice_1].mechanics.available != 0) {
                         *(short *)(tyre_pressure_p) = (int)(atan2((double)(mouse_y - 0x12d), (double)(mouse_x - 0x1ed)) * -57.0);
                     }
                 }
@@ -527,7 +519,7 @@ void car_setup_page_action(void)
             draw_tyre_pressure(4, 1);
             draw_mechanics_bar(0x56, 0x3a, 1);
             setup_item_changed(page_choice_1, page_choice_2, 4);
-            if (network_mode != 0 && (network_mode == 2 || ((local_10 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0 && control_value == 0x20))) {
+            if (network_mode != 0 && (network_mode == 2 || (event_is(4) != 0 && control_value == 0x20))) {
                 send_tyre_pressure(page_choice_1, page_choice_2);
             }
             return;
@@ -565,7 +557,7 @@ void car_setup_page_action(void)
             flag_a = 0;
             if (control_value == 0x28 && chassis[page_choice_1][page_choice_2].ballast < 0x3e7) {
                 if (take_mechanics_work(player_team, 5) != 0) {
-                    (chassis[page_choice_1][page_choice_2].ballast)++;
+                    chassis[page_choice_1][page_choice_2].ballast++;
                     flag_a = 1;
                 }
                 else {
@@ -576,7 +568,7 @@ void car_setup_page_action(void)
             else {
                 if (control_value == 0x29 && chassis[page_choice_1][page_choice_2].ballast > 0) {
                     if (take_mechanics_work(player_team, 5) != 0) {
-                        (chassis[page_choice_1][page_choice_2].ballast)--;
+                        chassis[page_choice_1][page_choice_2].ballast--;
                         flag_a = 1;
                     }
                     else {
@@ -623,15 +615,11 @@ void car_setup_page_action(void)
                 stop_page_key_timers();
                 draw_control(active_control, 0);
                 active_control = 0x270f;
-                LoadStringA(app_instance, 0x1ef2, (int)title_buffer, 0xff);
-                title_l = (int)title_buffer;
-                LoadStringA(app_instance, 0x852, (int)text_buffer, 0xff);
-                text_7 = (int)text_buffer;
-                show_message(main_window, text_7, title_l, 0);
+                show_message(main_window, load_text(0x852), load_title(0x1ef2), 0);
             }
             else {
                 if (control_value == 0x34) {
-                    if (((local_7 = ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) != 0 && take_mechanics_work(player_team, 5) != 0) || mechanics_have_work(player_team, 0) != 0) {
+                    if ((flag_is_set(1) != 0 && take_mechanics_work(player_team, 5) != 0) || mechanics_have_work(player_team, 0) != 0) {
                         ballast_marker_y = mouse_y - 6;
                     }
                 }
@@ -671,21 +659,11 @@ void car_setup_page_action(void)
             if (mechanics_have_work(player_team, 0xa) != 0) {
                 right_k = page_controls[active_control].right;
                 page_controls[active_control].right = page_controls[active_control].left + 0x5a;
-                if (ui_mode == 0xa) {
-                    control_value_p = panel_controls[panel_control].value;
-                }
-                else {
-                    control_value_p = page_controls[active_control].value;
-                }
-                show_drop_down_panel(active_control, control_value_p - 0x36, (int)suspension_chosen);
+                show_drop_down_panel(active_control, chosen_value() - 0x36, (int)suspension_chosen);
                 page_controls[active_control].right = right_k;
             }
             else {
-                LoadStringA(app_instance, 0x1aff, (int)title_buffer, 0xff);
-                title_m = (int)title_buffer;
-                LoadStringA(app_instance, 0x1afe, (int)text_buffer, 0xff);
-                text_8 = (int)text_buffer;
-                show_message(main_window, text_8, title_m, 0);
+                show_message(main_window, load_text(0x1afe), load_title(0x1aff), 0);
             }
             return;
         }

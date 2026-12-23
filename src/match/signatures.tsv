@@ -223,7 +223,7 @@ set_system_colours	-	colours count	copies count colours of four bytes
 FUN_004a7e80	-	team seat place flags	loads cars\carovr<livery>.pcx in one of three places
 FUN_00452f10	-	engine redraw	
 take_spare_parts	-	team work	
-FUN_00522750	-	- car other_car	
+FUN_00522750	-	car other_car	
 FUN_00407700	-	callback milliseconds slot	SetTimer 3
 SendMessageA	-	handle message wparam lparam	Windows
 PostMessageA	-	handle message wparam lparam	Windows
@@ -435,7 +435,7 @@ reset_tyre_pressure	-	car	tyre_pressure back to 90 when the race is wet
 put_car_in_pit	-	car team	position and heading of the pit of the team
 send_car_out	-	seat team	leaves the pits in practice and testing
 add_race_time	-	times car race_hours race_minutes race_seconds race_fraction lap unused_flag	never read
-gap_between_cars	-	gap car other_car	the time_value it fills in and returns
+gap_between_cars	gap	car other_car	returns a struct lap_time by value; its own code and its four callers are exact that way
 start_link_poll_timer	-	fast	timer 0x11 of link_window: 60 ms or 1 s
 slowest_allowed_time	-	result	107 per cent of the best qualifying time
 time_is_longer	-	hours minutes seconds fraction other_hours other_minutes other_seconds other_fraction	(hours, minutes, seconds, fraction, other_hours, other_minutes, other_seconds, other_fraction)

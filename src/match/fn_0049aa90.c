@@ -172,7 +172,7 @@ int car_is_blocked(int car, int other_x, int other_y)
                         cars[car_a].y = this_record.local_6e;
                         cars[car_a].lane_marker = 0x73;
                         if (cars[car_a].gear > 0) {
-                            (cars[car_a].gear)--;
+                            cars[car_a].gear--;
                         }
                         if (cars[car_ahead].position > 5 && *(char *)(car_incident + car_ahead) == 0 && rand() * 0x1f / 0x7fff == 0 && cars[car_ahead].state != 0x84 && cars[car_ahead].state != 0x85 && cars[car_ahead].lap > 0xa) {
                             play_commentary(0x3d, 0, 2, drivers[cars[car_ahead].driver].id, 0, 0, 0);

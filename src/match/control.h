@@ -39,4 +39,9 @@ extern int control_padding_0, control_padding_1, control_padding_2, control_padd
  * value of a conditional expression in a stack slot of its own. */
 #define chosen_value() (ui_mode == 10 ? panel_controls[panel_control].value : page_controls[active_control].value)
 
+/* Why the same panel or page was called, and its bits: event 1 is the mouse coming onto the control, 3 leaving it,
+ * 4 a release and 5 a press; bit 1 is a busy handler and bit 4 a button that is held (docs/CONTROL-SYSTEM.md). */
+#define event_is(number) (ui_mode == 10 ? panel_event == number : page_event == number)
+#define flag_is_set(bit) (ui_mode == 10 ? panel_flags & bit : page_flags & bit)
+
 #endif

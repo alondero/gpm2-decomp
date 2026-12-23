@@ -56,7 +56,6 @@ extern int rand();
 
 void transport_page_action(void)
 {
-    unsigned char hospitality_2;
     struct {
         short data;
         char buffer[14];
@@ -74,7 +73,7 @@ void transport_page_action(void)
     case 0x10:
         driver_2 = (active_control - 1) / 3;
         if (team_transport[page_choice_1].available[driver_2] > team_transport[page_choice_1].taken[driver_2]) {
-            (team_transport[page_choice_1].taken[driver_2])++;
+            team_transport[page_choice_1].taken[driver_2]++;
             draw_transport_row(driver_2, 1);
         }
         return;
@@ -86,7 +85,7 @@ void transport_page_action(void)
     case 0x11:
         driver_2 = (active_control - 2) / 3;
         if (team_transport[page_choice_1].taken[driver_2] > 0) {
-            (team_transport[page_choice_1].taken[driver_2])--;
+            team_transport[page_choice_1].taken[driver_2]--;
             draw_transport_row(driver_2, 1);
         }
         return;
@@ -103,16 +102,14 @@ void transport_page_action(void)
         draw_transport_row(driver_2, 1);
         return;
     case 0x13:
-        (team_transport[page_choice_1].hospitality)++;
+        team_transport[page_choice_1].hospitality++;
         if (team_transport[page_choice_1].hospitality >= 5) {
             team_transport[page_choice_1].hospitality = 4;
         }
         draw_transport_row(6, 1);
         return;
     case 0x14:
-        hospitality_2 = team_transport[page_choice_1].hospitality;
-        (team_transport[page_choice_1].hospitality)--;
-        if (hospitality_2 == 0) {
+        if (team_transport[page_choice_1].hospitality-- == 0) {
             team_transport[page_choice_1].hospitality = 0;
         }
         draw_transport_row(6, 1);
@@ -185,7 +182,7 @@ void transport_page_action(void)
             driver_2 = find_driver(page_choice_1, 2);
             if (driver_2 != 0) {
                 if (drivers[driver_2].experience < 1) {
-                    (drivers[driver_2].experience)++;
+                    drivers[driver_2].experience++;
                 }
                 if (network_mode != 0 && network_player != 0) {
                 }

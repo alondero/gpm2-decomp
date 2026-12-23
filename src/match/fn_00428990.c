@@ -3,20 +3,20 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 
 void draw_join_now_panel(void)
 {
-    int local_c[3];
+    int local_1;
+    int local_2;
 
-    local_c[1] = 0x84;
-    local_c[2] = 0x128;
+    local_2 = 0x84;
+    local_1 = 0x128;
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x267a, &text_buffer, 0xff);
-    local_c[0] = (int)&text_buffer;
-    draw_panel_text(local_c[0], 0x14, 0x23, 0, 0xb);
+    draw_panel_text(load_text(0x267a), 0x14, 0x23, 0, 0xb);
 }

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0048b350.
 
+#include "text.h"
 #include "course.h"
 #include "transport.h"
 #include "part.h"
@@ -15,6 +16,8 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern char no_key_action[];
 extern char draw_race_page[];
 extern int network_player;
@@ -180,22 +183,6 @@ void race_step(void)
 {
 #pragma pack(push, 1)
     struct {
-        int held_up_ticks;
-        int local_810;
-        int format;
-        int format_2;
-        int format_3;
-        int format_4;
-        short lane_offset;
-        char pad_1[2];
-        int text;
-        int title;
-        int text_2;
-        int title_2;
-        int text_3;
-        int title_3;
-        short ticks_to_next_car;
-        char pad_2[2];
         char local_7dc[4];
         int roll;
         int local_7d4[5];
@@ -317,9 +304,7 @@ LAB_0048b44c:
     do {
         race_ticks++;
         if (session_type != 5 && session_type != 4 && ticks_between_cars != 0 && (cars_on_track < 8 || race_view_on == 0)) {
-            _f.ticks_to_next_car = ticks_to_next_car;
-            ticks_to_next_car--;
-            if (_f.ticks_to_next_car <= 0) {
+            if (ticks_to_next_car-- <= 0) {
                 ticks_to_next_car = ticks_between_cars;
                 send_car_out(running_seat, running_team);
                 start_car_on_track(running_seat, running_team);
@@ -340,14 +325,10 @@ LAB_0048b44c:
                     }
                     running_team = *(unsigned char *)(teams_to_run + teams_run);
                     teams_run++;
-                    if (teams_to_run_count < teams_run) {
+                    if ((teams_to_run_count + 0) < teams_run) {
                         if ((race_flags & 8) == 0 && race_view_on != 0 && session_type == 2) {
                             play_commentary(0x49, 0, 0xc, 0, 0, 0, 0);
-                            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                            _f.title_3 = (int)title_buffer;
-                            LoadStringA(app_instance, 0x2417, (int)text_buffer, 0xff);
-                            _f.text_3 = (int)text_buffer;
-                            show_network_message(main_window, _f.text_3, _f.title_3, 0);
+                            show_network_message(main_window, load_text(0x2417), load_title(0x2404), 0);
                         }
                         session_over_ticks = 1;
                         ticks_between_cars = 0;
@@ -374,11 +355,7 @@ LAB_0048b44c:
             if (network_mode != 0 && (network_mode == 0x63 || network_mode == 1)) {
             }
             else {
-                LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                _f.title_2 = (int)title_buffer;
-                LoadStringA(app_instance, 0x2418, (int)text_buffer, 0xff);
-                _f.text_2 = (int)text_buffer;
-                show_network_message(main_window, _f.text_2, _f.title_2, 0);
+                show_network_message(main_window, load_text(0x2418), load_title(0x2404), 0);
             }
             stop_race_clock();
             hide_and_fade((int)no_key_action, 0);
@@ -434,11 +411,7 @@ LAB_0048b44c:
             if (network_mode != 0 && (network_mode == 0x63 || network_mode == 1)) {
             }
             else {
-                LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                _f.title = (int)title_buffer;
-                LoadStringA(app_instance, 0x2418, (int)text_buffer, 0xff);
-                _f.text = (int)text_buffer;
-                show_network_message(main_window, _f.text, _f.title, 0);
+                show_network_message(main_window, load_text(0x2418), load_title(0x2404), 0);
             }
             stop_race_clock();
             lower_message_box_count();
@@ -538,7 +511,7 @@ LAB_0048b44c:
             _f.local_764 = (int)&cars[_f.other_car].y;
             _f.flag_3 = 0;
             cars[_f.other_car].lap_fraction = cars[_f.other_car].lap_fraction / 0x64;
-            (cars[_f.other_car].lap_fraction)++;
+            cars[_f.other_car].lap_fraction++;
             if (cars[_f.other_car].lap_fraction >= 0xa) {
                 cars[_f.other_car].lap_fraction = 0;
                 if (cars[_f.other_car].state == 0x8f && (cars[_f.other_car].lap_fraction >= 2 || cars[_f.other_car].lap_seconds != 0)) {
@@ -551,13 +524,13 @@ LAB_0048b44c:
                     }
                     continue;
                 }
-                (cars[_f.other_car].lap_seconds)++;
+                cars[_f.other_car].lap_seconds++;
                 if (cars[_f.other_car].lap_seconds >= 0x3c) {
                     cars[_f.other_car].lap_seconds = 0;
-                    (cars[_f.other_car].lap_minutes)++;
+                    cars[_f.other_car].lap_minutes++;
                     if (cars[_f.other_car].lap_minutes >= 0x3c) {
                         cars[_f.other_car].lap_minutes = 0;
-                        (cars[_f.other_car].lap_hours)++;
+                        cars[_f.other_car].lap_hours++;
                     }
                     if (cars[_f.other_car].lap_minutes > 0 && cars[_f.other_car].lap == 0 && session_type == 5) {
                         cars[_f.other_car].lap = 1;
@@ -594,16 +567,16 @@ LAB_0048b44c:
             _f.roll_4 = rand() * 0x5a / 0x7fff;
             cars[_f.other_car].lap_fraction = cars[_f.other_car].lap_fraction * 0x64 + _f.roll_4;
             cars[_f.other_car].race_fraction = cars[_f.other_car].race_fraction / 0x64;
-            (cars[_f.other_car].race_fraction)++;
+            cars[_f.other_car].race_fraction++;
             if (cars[_f.other_car].race_fraction >= 0xa) {
                 cars[_f.other_car].race_fraction = 0;
-                (cars[_f.other_car].race_seconds)++;
+                cars[_f.other_car].race_seconds++;
                 if (cars[_f.other_car].race_seconds >= 0x3c) {
                     cars[_f.other_car].race_seconds = 0;
-                    (cars[_f.other_car].race_minutes)++;
+                    cars[_f.other_car].race_minutes++;
                     if (cars[_f.other_car].race_minutes >= 0x3c) {
                         cars[_f.other_car].race_minutes = 0;
-                        (cars[_f.other_car].race_hours)++;
+                        cars[_f.other_car].race_hours++;
                         if (cars[_f.other_car].race_hours >= 2) {
                             first_finisher = _f.other_car;
                             for (_f.car = 0; _f.car < 0x27; _f.car++) {
@@ -702,13 +675,13 @@ LAB_0048b44c:
                 continue;
             }
             if (cars[_f.other_car].state == 0x83) {
-                (cars[_f.other_car].heading)++;
+                cars[_f.other_car].heading++;
                 if (cars[_f.other_car].heading >= 0x10) {
                     cars[_f.other_car].heading = 0;
                 }
                 _f.local_19c = cars[_f.other_car].heading;
                 cars[_f.other_car].heading = _f.local_19c;
-                (cars[_f.other_car].spin_ticks)++;
+                cars[_f.other_car].spin_ticks++;
                 if (cars[_f.other_car].spin_ticks > 0xb) {
                     cars[_f.other_car].state = 8;
                     cars[_f.other_car].lane_offset = 0;
@@ -725,7 +698,7 @@ LAB_0048b44c:
                 continue;
             }
             if (cars[_f.other_car].state == 0x80) {
-                (cars[_f.other_car].heading)++;
+                cars[_f.other_car].heading++;
                 if (cars[_f.other_car].heading >= 0x10) {
                     cars[_f.other_car].heading = 0;
                 }
@@ -733,7 +706,7 @@ LAB_0048b44c:
                 cars[_f.other_car].heading = cars[_f.other_car].lane_offset;
                 *(int *)_f.place = point_beside_car(_f.other_car, 1);
                 cars[_f.other_car].heading = _f.local_19c;
-                (cars[_f.other_car].spin_ticks)++;
+                cars[_f.other_car].spin_ticks++;
                 *(short *)(_f.local_750) = *(short *)_f.place;
                 *(short *)(_f.local_764) = _f.local_76a;
                 if (*(short *)(_f.local_764) < 5 || *(short *)(_f.local_764) > 0x1c2 || *(short *)(_f.local_750) < 5 || *(short *)(_f.local_750) > 0x276 || *(unsigned char *)((*(short *)(_f.local_764) + 3) * 0x280 + (int)((unsigned int)*(short *)(_f.local_750) + 3) + track_picture) < 0x60 || *(unsigned char *)((*(short *)(_f.local_764) - 3) * 0x280 + (int)((unsigned int)*(short *)(_f.local_750) - 3) + track_picture) > 0x75 || cars[_f.other_car].spin_ticks >= 0x14) {
@@ -744,9 +717,7 @@ LAB_0048b44c:
                 continue;
             }
             if (cars[_f.other_car].state == 0x8c) {
-                _f.lane_offset = cars[_f.other_car].lane_offset;
-                (cars[_f.other_car].lane_offset)++;
-                if (_f.lane_offset >= 9) {
+                if (cars[_f.other_car].lane_offset++ >= 9) {
                     _f.x = *(short *)(_f.local_750) - 9;
                     _f.y = *(short *)(_f.local_764) - 9;
                     cars[_f.other_car].state = 0x82;
@@ -785,9 +756,7 @@ LAB_0048b44c:
                         if (session_type != 5) {
                             cars[_f.other_car].state = 0x8e;
                         }
-                        LoadStringA(app_instance, 0x2305, (int)text_buffer, 0xff);
-                        _f.format_4 = (int)text_buffer;
-                        sprintf((int)_f.text_4, _f.format_4, driver_name(cars[_f.other_car].driver));
+                        sprintf((int)_f.text_4, load_text(0x2305), driver_name(cars[_f.other_car].driver));
                         report_car_incident(_f.other_car, _f.other_car, 0x71, 0);
                         if ((race_flags & 8) == 0 && teams[cars[_f.other_car].team].control == 1) {
                             add_car_out(_f.other_car, 0x17, 0);
@@ -815,14 +784,12 @@ LAB_0048b44c:
                                     }
                                 }
                                 else {
-                                    (team_transport[cars[_f.other_car].team].taken[4])--;
+                                    team_transport[cars[_f.other_car].team].taken[4]--;
                                     memcpy((int)(chassis[cars[_f.other_car].team][cars[_f.other_car].seat].part), (int)(chassis[cars[_f.other_car].team][_f.seat].part), 0x90);
                                     chassis[cars[_f.other_car].team][_f.seat].season_built = 0xffff;
                                     limit_fuel(_f.other_car);
                                     cars[_f.other_car].fuel_laps = 0;
-                                    LoadStringA(app_instance, 0x240c, (int)text_buffer, 0xff);
-                                    _f.format_3 = (int)text_buffer;
-                                    sprintf((int)_f.text_4, _f.format_3, driver_name(cars[_f.other_car].driver));
+                                    sprintf((int)_f.text_4, load_text(0x240c), driver_name(cars[_f.other_car].driver));
                                     report_car_incident(_f.other_car, _f.other_car, 0x67, 0);
                                     if (teams[cars[_f.other_car].team].control == 1 && session_type != 5 && (race_flags & 8) == 0) {
                                         add_car_out(_f.other_car, 0x18, 0);
@@ -831,9 +798,7 @@ LAB_0048b44c:
                                 keep_race_event(2, cars[_f.other_car].team, 0, 0);
                             }
                             else {
-                                LoadStringA(app_instance, 0x2306, (int)text_buffer, 0xff);
-                                _f.format_2 = (int)text_buffer;
-                                sprintf((int)_f.text_4, _f.format_2, driver_name(cars[_f.other_car].driver));
+                                sprintf((int)_f.text_4, load_text(0x2306), driver_name(cars[_f.other_car].driver));
                                 report_car_incident(_f.other_car, _f.other_car, 0x67, 0);
                                 if (teams[cars[_f.other_car].team].control == 1 && session_type != 5 && (race_flags & 8) == 0) {
                                     add_car_out(_f.other_car, 0xa, 0);
@@ -868,9 +833,7 @@ LAB_0048b44c:
                                             cars[_f.other_car].state = 0x8e;
                                         }
                                         report_car_incident(_f.other_car, _f.other_car, 0x67, 0);
-                                        LoadStringA(app_instance, 0x2307, (int)text_buffer, 0xff);
-                                        _f.format = (int)text_buffer;
-                                        sprintf((int)_f.text_4, _f.format, driver_name(cars[_f.other_car].driver));
+                                        sprintf((int)_f.text_4, load_text(0x2307), driver_name(cars[_f.other_car].driver));
                                         if (teams[cars[_f.other_car].team].control == 1 && session_type != 5 && (race_flags & 8) == 0) {
                                             add_car_out(_f.other_car, 0x1a, 0);
                                         }
@@ -929,9 +892,7 @@ LAB_0048b44c:
                 }
                 if (session_type == 4 && cars[_f.other_car].laps_since_pit > 0) {
                     _f.local_19c = cars[_f.other_car].grid_slot * 5;
-                    _f.local_810 = _f.local_19c;
-                    _f.local_19c++;
-                    if (*(short *)(grid_slots + _f.local_810 * 2) - 4 <= cars[_f.other_car].track_position || cars[_f.other_car].laps_since_pit > 1) {
+                    if (*(short *)(grid_slots + _f.local_19c++ * 2) - 4 <= cars[_f.other_car].track_position || cars[_f.other_car].laps_since_pit > 1) {
                         cars[_f.other_car].x = *(short *)(grid_slots + _f.local_19c * 2);
                         _f.local_19c++;
                         cars[_f.other_car].y = *(short *)(grid_slots + _f.local_19c * 2);
@@ -939,11 +900,11 @@ LAB_0048b44c:
                         cars[_f.other_car].heading = *(short *)(grid_slots + _f.local_19c * 2) * 2;
                         cars[_f.other_car].state = 0x13;
                         if (cars[_f.other_car].fuel_laps > 0) {
-                            (cars[_f.other_car].fuel_laps)--;
+                            cars[_f.other_car].fuel_laps--;
                         }
                         if (cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].condition > 3) {
                             cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].condition = cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].condition - 3;
-                            (cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].laps)++;
+                            cars[_f.other_car].tyres[cars[_f.other_car].tyre_set].laps++;
                         }
                         if ((focus_car + 0) == _f.other_car) {
                             update_race_panel(0x18, 1);
@@ -974,10 +935,10 @@ LAB_0048b44c:
                     cars[_f.other_car].heading = course.points[cars[_f.other_car].track_position >> 1].heading;
                     if (cars[_f.other_car].blocked_ticks < 5 && car_is_blocked(_f.other_car, _f.other_x, _f.other_y) == 1) {
                         cars[_f.other_car].track_position = _f.track_position;
-                        (cars[_f.other_car].blocked_ticks)++;
+                        cars[_f.other_car].blocked_ticks++;
                         if (cars[_f.other_car].blocked_ticks >= 5) {
                             cars[_f.other_car].blocked_ticks = 0;
-                            if (cars[car_ahead].position >= cars[_f.other_car].position && session_type == 5) {
+                            if ((cars[car_ahead].position + 0) >= cars[_f.other_car].position && session_type == 5) {
                                 _f.local_19c = cars[car_ahead].track_position;
                                 cars[car_ahead].track_position = cars[_f.other_car].track_position;
                                 cars[_f.other_car].track_position = _f.local_19c;
@@ -997,7 +958,7 @@ LAB_0048b44c:
                                 break;
                             }
                         }
-                        if (cars[_f.other_car].orders == 6 && cars[car_ahead].position > cars[_f.other_car].position) {
+                        if (cars[_f.other_car].orders == 6 && (cars[car_ahead].position + 0) > cars[_f.other_car].position) {
                             if (rand() * 0x83 / 0x7fff == 0) {
                                 play_commentary(0x3d, 0, 7, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                             }
@@ -1154,9 +1115,7 @@ LAB_0048b44c:
                     }
                     cars[_f.other_car].track_position = _f.track_position;
                     if (_f.other_car == held_up_car) {
-                        _f.held_up_ticks = held_up_ticks;
-                        held_up_ticks++;
-                        if (_f.held_up_ticks >= 7) {
+                        if (held_up_ticks++ >= 7) {
                             cars[_f.other_car].state = 0x83;
                             cars[_f.other_car].spin_ticks = 0;
                             cars[_f.other_car].lane_offset = cars[_f.other_car].heading;
@@ -1203,7 +1162,7 @@ LAB_0048b44c:
                 if (_f.flag_3 == 1) {
                     record_lap_speed(_f.other_car, _f.speed);
                     if (cars[_f.other_car].sample_count < 0xdb) {
-                        (cars[_f.other_car].sample_count)++;
+                        cars[_f.other_car].sample_count++;
                     }
                 }
                 if (_f.flag == 1) {
@@ -1211,11 +1170,11 @@ LAB_0048b44c:
                     if (session_type == 4) {
                         switch (cars[_f.other_car].laps_since_pit) {
                         case 0:
-                            (cars[_f.other_car].laps_since_pit)++;
+                            cars[_f.other_car].laps_since_pit++;
                             break;
                         case 1:
                             if (cars[_f.other_car].race_minutes > 0) {
-                                (cars[_f.other_car].laps_since_pit)++;
+                                cars[_f.other_car].laps_since_pit++;
                             }
                             break;
                         default:
@@ -1249,7 +1208,7 @@ LAB_0048b44c:
                 }
                 _f.lane_marker = *(unsigned char *)(*(short *)(track_path_y + cars[_f.other_car].track_position * 2) * 0x280 + *(short *)(track_path + cars[_f.other_car].track_position * 2) + track_picture);
                 if (_f.lane_marker <= 0x75 && _f.lane_marker > 0x60) {
-                    (cars[_f.other_car].field_5a6)++;
+                    cars[_f.other_car].field_5a6++;
                 }
                 cars[_f.other_car].heading = course.points[cars[_f.other_car].track_position >> 1].heading;
                 if (_f.lane_marker >= 0x69 && _f.lane_marker <= 0x6d) {
@@ -1785,7 +1744,7 @@ LAB_004939dc:
                     *(char *)(_f.local_7dc + _f.other_car) = 0;
                 }
                 _f.seat = pit_queue_length();
-                for (_f.other_car = 0; _f.seat > _f.other_car; _f.other_car++) {
+                for (_f.other_car = 0; (_f.seat + 0) > _f.other_car; _f.other_car++) {
                     if (*(unsigned char *)(_f.local_7dc + cars[*(unsigned char *)(pit_queue + _f.other_car)].team) == 0) {
                         send_view_5(cars[*(unsigned char *)(pit_queue + _f.other_car)].team);
                         send_pit_stops(cars[*(unsigned char *)(pit_queue + _f.other_car)].team, cars[*(unsigned char *)(pit_queue + _f.other_car)].seat, 1);

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004fceb0.
 
+#include "text.h"
 #include "event.h"
 #include "popup.h"
 #include "transport.h"
@@ -18,7 +19,6 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
 extern char app_title[];
 extern char no_key_action[];
 extern char draw_team_drivers_page[];
@@ -246,24 +246,6 @@ void receive_game_packet(int packet, int name)
 {
 #pragma pack(push, 1)
     struct {
-        int data;
-        int text;
-        int text_2;
-        int text_3;
-        int text_4;
-        int text_5;
-        int text_6;
-        int text_7;
-        int text_8;
-        int text_9;
-        int text_10;
-        int text_11;
-        int text_12;
-        int text_13;
-        int text_14;
-        int text_15;
-        int text_16;
-        int text_17;
         int kind;
         int local_3dc;
         int phrase;
@@ -484,14 +466,10 @@ void receive_game_packet(int packet, int name)
             }
             if (*(unsigned char *)(_f.data_2) != network_player) {
                 if (*(unsigned char *)(_f.data_2) != 0) {
-                    LoadStringA(app_instance, 0x3b50, (int)text_buffer, 0xff);
-                    _f.text_17 = (int)text_buffer;
-                    show_message(main_window, _f.text_17, app_title, 0);
+                    show_message(main_window, load_text(0x3b50), app_title, 0);
                 }
                 else {
-                    LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
-                    _f.text_16 = (int)text_buffer;
-                    show_message(main_window, _f.text_16, app_title, 0);
+                    show_message(main_window, load_text(0x3b52), app_title, 0);
                 }
             }
         }
@@ -503,14 +481,10 @@ void receive_game_packet(int packet, int name)
             leave_network_game();
             if (*(unsigned char *)(_f.data_2) != network_player) {
                 if (*(unsigned char *)(_f.data_2) != 0) {
-                    LoadStringA(app_instance, 0x3b50, (int)text_buffer, 0xff);
-                    _f.text_15 = (int)text_buffer;
-                    show_message(main_window, _f.text_15, app_title, 0);
+                    show_message(main_window, load_text(0x3b50), app_title, 0);
                 }
                 else {
-                    LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
-                    _f.text_14 = (int)text_buffer;
-                    show_message(main_window, _f.text_14, app_title, 0);
+                    show_message(main_window, load_text(0x3b52), app_title, 0);
                 }
             }
             if (*(unsigned char *)(_f.data_2) == network_player && *(unsigned char *)(_f.data_2 + 1) != 0) {
@@ -587,14 +561,10 @@ void receive_game_packet(int packet, int name)
         close_notice();
         switch (_f.local_2d0) {
         case 1:
-            LoadStringA(app_instance, 0x3b5d, (int)text_buffer, 0xff);
-            _f.text_13 = (int)text_buffer;
-            strcpy((int)_f.text_19, _f.text_13);
+            strcpy((int)_f.text_19, load_text(0x3b5d));
             break;
         case 2:
-            LoadStringA(app_instance, 0x3b5e, (int)text_buffer, 0xff);
-            _f.text_12 = (int)text_buffer;
-            strcpy((int)_f.text_19, _f.text_12);
+            strcpy((int)_f.text_19, load_text(0x3b5e));
             break;
         case 0xa:
             break;
@@ -621,9 +591,7 @@ void receive_game_packet(int packet, int name)
         return;
     case 0x67:
         _f.text_18 = _f.data_2;
-        LoadStringA(app_instance, 0x3b93, (int)text_buffer, 0xff);
-        _f.text_11 = (int)text_buffer;
-        log_link_text(_f.text_11);
+        log_link_text(load_text(0x3b93));
         for (_f.car = 0; (network_players + 0) > _f.car; _f.car++) {
             log_link_text(_f.text_18);
             _f.text_18 = strchr(_f.text_18, 0) + 1;
@@ -757,9 +725,7 @@ void receive_game_packet(int packet, int name)
         return;
     case 0xf:
     case 0x73:
-        LoadStringA(app_instance, 0x3b1d, (int)text_buffer, 0xff);
-        _f.text_10 = (int)text_buffer;
-        show_message(main_window, _f.text_10, app_title, 0);
+        show_message(main_window, load_text(0x3b1d), app_title, 0);
         tell_players_leaving();
         if (palette_is_black() != 0) {
             fade_to_black((int)no_key_action);
@@ -768,9 +734,7 @@ void receive_game_packet(int packet, int name)
         return;
     case 0x14:
     case 0x15:
-        LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
-        _f.text_9 = (int)text_buffer;
-        show_message(main_window, _f.text_9, app_title, 0);
+        show_message(main_window, load_text(0x3b52), app_title, 0);
         leave_network_game();
         if (palette_is_black() != 0) {
             fade_to_black((int)no_key_action);
@@ -785,14 +749,10 @@ void receive_game_packet(int packet, int name)
     LAB_004fe386:
         ;
         if (network_player == 0) {
-            LoadStringA(app_instance, 0x3b50, (int)text_buffer, 0xff);
-            _f.text_8 = (int)text_buffer;
-            show_message(main_window, _f.text_8, app_title, 0);
+            show_message(main_window, load_text(0x3b50), app_title, 0);
         }
         else {
-            LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
-            _f.text_7 = (int)text_buffer;
-            show_message(main_window, _f.text_7, app_title, 0);
+            show_message(main_window, load_text(0x3b52), app_title, 0);
         }
         leave_network_game();
         if (palette_is_black() != 0) {
@@ -905,10 +865,8 @@ void receive_game_packet(int packet, int name)
                 }
             }
         }
-        if (_f.local_ec == 0 && *(short *)player_team == _f.team) {
-            LoadStringA(app_instance, 0x3b85, (int)text_buffer, 0xff);
-            _f.text_6 = (int)text_buffer;
-            show_message(main_window, _f.text_6, app_title, 0);
+        if (_f.local_ec == 0 && (*(short *)player_team + 0) == _f.team) {
+            show_message(main_window, load_text(0x3b85), app_title, 0);
         }
         return;
     case 0x11:
@@ -926,9 +884,7 @@ void receive_game_packet(int packet, int name)
         save_or_load(0x400, (int)_f.other_name);
         if (network_mode == 2) {
             players_ready = 0;
-            LoadStringA(app_instance, 0x3b24, (int)text_buffer, 0xff);
-            _f.text_5 = (int)text_buffer;
-            open_notice(_f.text_5, 1, 0);
+            open_notice(load_text(0x3b24), 1, 0);
             send_packet(0x7c, 0, 0xfc, 0, (int)&_f.data_5, 4);
         }
         else {
@@ -1085,9 +1041,7 @@ void receive_game_packet(int packet, int name)
         case 0xa:
             _f.buffer_4 += 4;
             if (((&network_player)[0] + 0) != *(int *)(_f.buffer_4)) {
-                LoadStringA(app_instance, 0x3b24, (int)text_buffer, 0xff);
-                _f.text_4 = (int)text_buffer;
-                show_notice(_f.text_4, 1, 0);
+                show_notice(load_text(0x3b24), 1, 0);
             }
             if (network_player == 0 && _f.flag_3 != 0) {
                 stop_race_clock();
@@ -1096,15 +1050,11 @@ void receive_game_packet(int packet, int name)
         case 5:
             _f.buffer_4 += 4;
             if (((&network_player)[0] + 0) != *(int *)(_f.buffer_4)) {
-                LoadStringA(app_instance, 0x3b24, (int)text_buffer, 0xff);
-                _f.text_3 = (int)text_buffer;
-                show_notice(_f.text_3, 1, 0);
+                show_notice(load_text(0x3b24), 1, 0);
             }
             else {
                 if (network_player != 0) {
-                    LoadStringA(app_instance, 0x3b25, (int)text_buffer, 0xff);
-                    _f.text_2 = (int)text_buffer;
-                    show_notice(_f.text_2, 1, 0);
+                    show_notice(load_text(0x3b25), 1, 0);
                 }
             }
             if (network_player == 0 && _f.flag_3 != 0) {
@@ -1128,9 +1078,7 @@ void receive_game_packet(int packet, int name)
             if (network_player == 0) {
                 stop_race_clock();
             }
-            LoadStringA(app_instance, 0x3b24, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            show_notice(_f.text, 1, 0);
+            show_notice(load_text(0x3b24), 1, 0);
             break;
         case 0xc:
             show_banned_teams_page();
@@ -1731,9 +1679,7 @@ void receive_game_packet(int packet, int name)
         _f.local_d8 = *(unsigned char *)(_f.data_2);
         _f.data_2++;
         for (_f.car = 0; _f.car < 0x13; _f.car++) {
-            _f.data = _f.data_2;
-            _f.data_2++;
-            fitted_part(_f.team, _f.local_d8, _f.car, *(unsigned char *)(_f.data), 1);
+            fitted_part(_f.team, _f.local_d8, _f.car, *(unsigned char *)(_f.data_2++), 1);
             chassis[_f.team][_f.local_d8].condition[_f.car] = *(unsigned char *)(_f.data_2);
             _f.data_2++;
         }

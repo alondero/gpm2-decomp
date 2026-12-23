@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00525320.
 
-extern int editor_right_position;
-extern int editor_left_position;
-extern char page_text[];
-extern char ui_mode;
-extern int panel_control;
-extern int active_control;
 extern short track_number;
+extern int active_control;
+extern int panel_control;
+extern char ui_mode;
+extern char page_text[];
+extern int editor_left_position;
+extern int editor_right_position;
 extern int save_file();
 extern int next_page_text_field();
 extern int open_race_page();
@@ -20,21 +20,11 @@ extern int atoi();
 extern int sprintf();
 
 // Below the declarations, because above them it would change the operand order.
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 #include "course.h"
 #include "control.h"
 
 void track_edit_page_key(void)
 {
-    int this_control_value;
-    int the_control_value;
-    int control_value_2;
-    short local_8c_p;
-    int local_88_a;
-    int control_value_a;
-    int control_value;
     int p;
     int entered_9;
     int local_74_a;
@@ -47,13 +37,7 @@ void track_edit_page_key(void)
         next_page_text_field(1, 2);
     }
     else {
-        if (ui_mode == 0xa) {
-            control_value = panel_controls[panel_control].value;
-        }
-        else {
-            control_value = page_controls[active_control].value;
-        }
-        switch (control_value) {
+        switch (chosen_value()) {
         case 1:
             open_race_page();
             return;
@@ -94,19 +78,13 @@ void track_edit_page_key(void)
             return;
         case 5:
         case 6:
-            if (ui_mode == 0xa) {
-                control_value_a = panel_controls[panel_control].value;
-            }
-            else {
-                control_value_a = page_controls[active_control].value;
-            }
-            if (control_value_a == 5) {
+            if (chosen_value() == 5) {
                 local_c_g = editor_left_position;
             }
             else {
                 local_c_g = editor_right_position;
             }
-            (course.points[local_c_g].heading)++;
+            course.points[local_c_g].heading++;
             if (course.points[local_c_g].heading >= 0x10) {
                 course.points[local_c_g].heading = 0;
             }
@@ -114,21 +92,13 @@ void track_edit_page_key(void)
             return;
         case 0x19:
         case 0x1a:
-            if (ui_mode == 0xa) {
-                local_88_a = panel_controls[panel_control].value;
-            }
-            else {
-                local_88_a = page_controls[active_control].value;
-            }
-            if (local_88_a == 0x19) {
+            if (chosen_value() == 0x19) {
                 local_c_g = editor_left_position;
             }
             else {
                 local_c_g = editor_right_position;
             }
-            local_8c_p = course.points[local_c_g].heading;
-            (course.points[local_c_g].heading)--;
-            if (local_8c_p == 0) {
+            if (course.points[local_c_g].heading-- == 0) {
                 course.points[local_c_g].heading = 0xf;
             }
             refresh_editor_positions(1);
@@ -151,13 +121,7 @@ void track_edit_page_key(void)
             return;
         case 0xa:
         case 0xb:
-            if (ui_mode == 0xa) {
-                control_value_2 = panel_controls[panel_control].value;
-            }
-            else {
-                control_value_2 = page_controls[active_control].value;
-            }
-            if (control_value_2 == 0xa) {
+            if (chosen_value() == 0xa) {
                 local_c_g = editor_left_position;
             }
             else {
@@ -181,13 +145,7 @@ void track_edit_page_key(void)
             return;
         case 0xf:
         case 0x10:
-            if (ui_mode == 0xa) {
-                the_control_value = panel_controls[panel_control].value;
-            }
-            else {
-                the_control_value = page_controls[active_control].value;
-            }
-            if (the_control_value == 0xf) {
+            if (chosen_value() == 0xf) {
                 entered_9 = course.points[editor_left_position].heading;
             }
             else {
@@ -200,13 +158,7 @@ void track_edit_page_key(void)
             return;
         case 0x11:
         case 0x12:
-            if (ui_mode == 0xa) {
-                this_control_value = panel_controls[panel_control].value;
-            }
-            else {
-                this_control_value = page_controls[active_control].value;
-            }
-            if (this_control_value == 0x11) {
+            if (chosen_value() == 0x11) {
                 entered_9 = course.points[editor_left_position].field_0a;
             }
             else {

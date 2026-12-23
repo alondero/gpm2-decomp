@@ -136,7 +136,7 @@ void record_race_result(void)
     }
     strcpy((int)(current_track.last_winner), driver_name(race_results[0].driver));
     strcpy((int)(current_track.last_winning_team), (int)(team_names + teams[race_results[0].team].name * 0x14));
-    (drivers[race_results[0].driver].season_wins)++;
+    drivers[race_results[0].driver].season_wins++;
     tracks[raced_track] = current_track;
     for (driver_2 = 0; (unsigned int)driver_2 < 0x14; driver_2++) {
         if (race_results[driver_2].team != -1) {
@@ -234,12 +234,12 @@ void record_race_result(void)
             teams[driver_2].successive_wins = 0;
         }
     }
-    (teams[race_results[0].team].season_wins)++;
+    teams[race_results[0].team].season_wins++;
     if (race_results[1].team != -1) {
-        (teams[race_results[1].team].season_seconds)++;
+        teams[race_results[1].team].season_seconds++;
     }
     if (race_results[2].team != -1) {
-        (teams[race_results[2].team].season_thirds)++;
+        teams[race_results[2].team].season_thirds++;
     }
     best_minutes_9 = 0x270f;
     best_seconds_p = 0x270f;
@@ -348,7 +348,7 @@ void record_race_result(void)
         }
         if (rules.races_in_season - 1 == race_index && drivers[driver_2].position == 0 && teams[drivers[driver_2].team].control != 2 && drivers[driver_2].seat < 2) {
             drivers[driver_2].championships++;
-            (teams[drivers[driver_2].team].driver_championships)++;
+            teams[drivers[driver_2].team].driver_championships++;
             if (drivers[driver_2].championships == 1) {
                 add_news(0xa, driver_2, 0);
             }

@@ -43,11 +43,7 @@ __declspec(dllimport) int __stdcall ReleaseCapture(void);
 void merchandise_page_action(void)
 {
     char races_2;
-    int this_flag;
-    int this_control_value;
     int row_2;
-    int flag_6;
-    int local_3;
     int this_amount;
 
     switch (active_control) {
@@ -64,53 +60,15 @@ void merchandise_page_action(void)
         }
         return;
     default:
-        if (ui_mode == 0xa) {
-            this_control_value = panel_controls[panel_control].value;
-        }
-        else {
-            this_control_value = page_controls[active_control].value;
-        }
-        if (this_control_value >= 0x64) {
+        if (chosen_value() >= 0x64) {
             icon_bar_action();
             return;
         }
         text_colour = 0xb;
-        if (ui_mode == 0xa) {
-            if (panel_event == 3) {
-                this_flag = 1;
-            }
-            else {
-                this_flag = 0;
-            }
+        if (event_is(3) != 0) {
         }
         else {
-            if (page_event == 3) {
-                this_flag = 1;
-            }
-            else {
-                this_flag = 0;
-            }
-        }
-        if (this_flag != 0) {
-        }
-        else {
-            if (ui_mode == 0xa) {
-                if (panel_event == 1) {
-                    flag_6 = 1;
-                }
-                else {
-                    flag_6 = 0;
-                }
-            }
-            else {
-                if (page_event == 1) {
-                    flag_6 = 1;
-                }
-                else {
-                    flag_6 = 0;
-                }
-            }
-            if (flag_6 != 0) {
+            if (event_is(1) != 0) {
                 row_2 = page_choice_3;
                 if (ui_mode == 0xa) {
                     page_choice_3 = panel_controls[panel_control].value;
@@ -122,13 +80,7 @@ void merchandise_page_action(void)
                 draw_goods_row(page_choice_3, 1, 1);
             }
             else {
-                if (ui_mode == 0xa) {
-                    local_3 = panel_flags & 1;
-                }
-                else {
-                    local_3 = page_flags & 1;
-                }
-                if (local_3 != 0) {
+                if (flag_is_set(1) != 0) {
                     page_flags &= -2;
                     windows[0].page_flags = page_flags;
                     page_flags &= -5;

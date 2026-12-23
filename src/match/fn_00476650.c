@@ -71,7 +71,7 @@ void design_spending_page_action(void)
     case 0x1b:
     case 0x1e:
         if (teams[player_team].line_share[page_choice_1].line[(active_control - 6) / 3] < 0x64 && unshared_line_percent(player_team, page_choice_1) > 0) {
-            (teams[player_team].line_share[page_choice_1].line[(active_control - 6) / 3])++;
+            teams[player_team].line_share[page_choice_1].line[(active_control - 6) / 3]++;
         }
         return;
     case 7:
@@ -84,7 +84,7 @@ void design_spending_page_action(void)
     case 0x1c:
     case 0x1f:
         if (teams[player_team].line_share[page_choice_1].line[(active_control - 7) / 3] > 0) {
-            (teams[player_team].line_share[page_choice_1].line[(active_control - 7) / 3])--;
+            teams[player_team].line_share[page_choice_1].line[(active_control - 7) / 3]--;
         }
         return;
     case 8:

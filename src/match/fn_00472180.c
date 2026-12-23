@@ -4,6 +4,8 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern char ignore_key[];
 extern char draw_insurance_page[];
 extern char insurance_page_action[];
@@ -31,9 +33,6 @@ void show_insurance_page(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_28;
-        int local_24;
-        int local_20;
         int seat;
         int x;
         int x_2;
@@ -63,27 +62,9 @@ void show_insurance_page(void)
     open_page((int)draw_insurance_page, (int)insurance_page_action, (int)ignore_key);
     add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (_f.seat = 0; _f.seat < 3; _f.seat++) {
-        if ((teams[player_team].insurance_policy[_f.seat] & 1) != 0 && find_driver(player_team, _f.seat) != 0) {
-            _f.local_20 = 2;
-        }
-        else {
-            _f.local_20 = 0;
-        }
-        add_control(0, "", _f.x, _f.local_c[_f.seat], 1, 0, 0, _f.local_20 + 0x59, 0x8000);
-        if ((teams[player_team].insurance_policy[_f.seat] & 2) != 0 && find_driver(player_team, _f.seat) != 0) {
-            _f.local_24 = 2;
-        }
-        else {
-            _f.local_24 = 0;
-        }
-        add_control(0, "", _f.x_2, _f.local_c[_f.seat], 1, 0, 0, _f.local_24 + 0x59, 0x8000);
-        if ((teams[player_team].insurance_policy[_f.seat] & 4) != 0 && find_driver(player_team, _f.seat) != 0) {
-            _f.local_28 = 2;
-        }
-        else {
-            _f.local_28 = 0;
-        }
-        add_control(0, "", _f.x_3, _f.local_c[_f.seat], 1, 0, 0, _f.local_28 + 0x59, 0x8000);
+        add_control(0, "", _f.x, _f.local_c[_f.seat], 1, 0, 0, ((teams[player_team].insurance_policy[_f.seat] & 1) != 0 && find_driver(player_team, _f.seat) != 0 ? 2 : 0) + 0x59, 0x8000);
+        add_control(0, "", _f.x_2, _f.local_c[_f.seat], 1, 0, 0, ((teams[player_team].insurance_policy[_f.seat] & 2) != 0 && find_driver(player_team, _f.seat) != 0 ? 2 : 0) + 0x59, 0x8000);
+        add_control(0, "", _f.x_3, _f.local_c[_f.seat], 1, 0, 0, ((teams[player_team].insurance_policy[_f.seat] & 4) != 0 && find_driver(player_team, _f.seat) != 0 ? 2 : 0) + 0x59, 0x8000);
     }
     add_icon_bar();
     show_page(0);

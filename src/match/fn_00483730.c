@@ -7,6 +7,7 @@
 #include "control.h"
 #include "car.h"
 
+extern int unused_0;
 extern char next_session[];
 extern int prefers_two_cars_page;
 extern int network_player;
@@ -102,7 +103,6 @@ void race_page_action(void)
 {
     int unread_9;
     char name_n[100];
-    int local_98;
     int p;
     int lap_target_a;
     int value_5;
@@ -193,7 +193,7 @@ void race_page_action(void)
         race_speed = (mouse_x - page_controls[active_control].left) + 2;
         race_speed = race_speed > 8 ? race_speed : 8;
         update_race_panel(0x20, 1);
-        if (network_mode != 0 && !((local_98 = ui_mode == 0xa ? panel_flags & 4 : page_flags & 4) != 0)) {
+        if (network_mode != 0 && !((flag_is_set(4)) != 0)) {
             packet_2.data = 0;
             packet_2.local_1c = 0x6d;
             packet_2.race_speed = race_speed;
