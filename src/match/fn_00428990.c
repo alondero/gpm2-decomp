@@ -12,11 +12,11 @@ int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned
 
 void draw_join_now_panel(void)
 {
-    int local_1;
-    int local_2;
+    int the_unread;
+    int unread;
 
-    local_2 = 0x84;
-    local_1 = 0x128;
+    unread = 0x84;
+    the_unread = 0x128;
     text_colour = 0xb;
     draw_panel_text(load_text(0x267a), 0x14, 0x23, 0, 0xb);
 }

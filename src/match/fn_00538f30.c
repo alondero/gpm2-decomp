@@ -3,6 +3,9 @@
 
 #include "network.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern int direct_play_host_left;
 extern unsigned char enough_players;
 extern int own_direct_play_player;
@@ -25,7 +28,6 @@ extern int memcpy();
 void direct_play_system_message(int other_message)
 {
     char unused_1[4];
-    char unused_6[200];
     int the_message;
     struct {
         char data;
@@ -33,7 +35,7 @@ void direct_play_system_message(int other_message)
         char buffer[14];
     } this_packet;
     int other_message_4;
-    char data;
+    char data[204];
     int n;
 
     switch ((unsigned int)*(int *)(other_message)) {
@@ -47,9 +49,9 @@ void direct_play_system_message(int other_message)
                 add_link_player(the_message);
             }
             else {
-                data = 9;
+                data[0] = 9;
                 direct_play_host_left = 1;
-                send_direct_play(own_direct_play_player, *(int *)(the_message + 8), 1, (int)&data, 3);
+                send_direct_play(own_direct_play_player, *(int *)(the_message + 8), 1, (int)data, 3);
             }
         }
         return;

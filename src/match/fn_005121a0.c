@@ -9,17 +9,17 @@ int draw_panel_text();
 
 void draw_driver_messages_panel()
 {
-    int local_1;
-    int local_2;
-    int local_c;
-    int local_10;
+    int unread_8;
+    int unread_9;
+    int the_y;
+    int i;
 
-    local_2 = driver_message_first[focus_car];
-    local_1 = driver_message_next[focus_car];
-    local_c = 0x10;
-    local_10 = 0;
-    for (; local_10 < 0xa; local_10++) {
-        local_c += 0x10;
-        draw_panel_text(&race_message_texts[local_10 * 151], 0x14, local_c, 0, 0xb);
+    unread_9 = driver_message_first[focus_car];
+    unread_8 = driver_message_next[focus_car];
+    the_y = 0x10;
+    i = 0;
+    for (; i < 0xa; i++) {
+        the_y += 0x10;
+        draw_panel_text(&race_message_texts[i * 151], 0x14, the_y, 0, 0xb);
     }
 }

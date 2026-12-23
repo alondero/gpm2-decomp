@@ -1045,6 +1045,55 @@ def with_locals(text):
 
 
 # --------------------------------------------------------------------------
+# Buffers declared as their first element
+# --------------------------------------------------------------------------
+
+def short_buffers(text, offsets):
+    """[(Place, Place)] of a scalar whose address is taken and the unused bytes behind it.
+
+    Whoever gets the address fills the unused bytes too: char text; char unused_1[196]; is char text[200].
+    The bytes of the program are the same, but a port would write behind the variable.
+    """
+    function = match_variables.Function(text)
+    code = without_declarations(function.body) if function.name else ""
+    row, found = sorted(places(text, offsets).values(), key=lambda place: place.offset), []
+    for first, rest in zip(row, row[1:]):
+        together = first.owner == rest.owner or "." not in first.name + rest.name
+        behind = rest.dims and rest.one == 1 and rest.size >= 3 and rest.offset - first.offset <= 4 and occurrences(code, rest.name) == 0
+        if (together and behind and not first.dims and first.one in (1, 4)
+                and re.search(r"&%s\b(?!\s*[\[.])" % re.escape(first.name), code)):
+            found.append((first, rest))
+    return found
+
+
+def with_buffers(text, offsets):
+    """Versions of the text whose buffers have their whole size."""
+    pairs = short_buffers(text, offsets)
+    if not pairs:
+        return []
+    out = []
+    for keep in (True, False):                          # the place of the first or of the second declaration
+        new = text
+        for first, rest in pairs:
+            count = (rest.offset + rest.size - first.offset) // first.one
+            start = match_variables.Function(new).start
+            head, body = new[:start], new[start:]
+            name, tail = first.name.split(".")[-1], rest.name.split(".")[-1]
+            old = re.compile(r"(?m)^([ \t]+(?:unsigned )?\w+ )%s;\n" % re.escape(name))
+            unused = re.compile(r"(?m)^[ \t]+(?:unsigned )?char %s\[\w+\];\n" % re.escape(tail))
+            line = old.search(body)
+            if len(old.findall(body)) != 1 or len(unused.findall(body)) != 1:
+                return []
+            whole, marker = line[1] + "%s[%d];\n" % (name, count), "@declaration@\n"
+            body = unused.sub("", old.sub(marker, body)) if keep else old.sub("", unused.sub(marker, body))
+            body = re.sub(r"&%s\b(?!\s*[\[.])" % re.escape(first.name), "@address@", body)
+            body = re.sub(used(first.name), lambda _: first.name + "[0]", body)
+            new = head + body.replace("@address@", first.name).replace(marker, whole)
+        out.append(new)
+    return list(dict.fromkeys(out))
+
+
+# --------------------------------------------------------------------------
 # Which locals can be hidden slots
 # --------------------------------------------------------------------------
 
@@ -1071,7 +1120,7 @@ def hidden_only(change, text, offsets):
 # Command line
 # --------------------------------------------------------------------------
 
-PASSES = ("records", "arrays", "types", "initialisers", "events", "hidden", "locals")
+PASSES = ("records", "arrays", "types", "initialisers", "events", "hidden", "locals", "buffers")
 
 
 def promising(name, text):
@@ -1093,9 +1142,11 @@ def proposals(name, paths, blockers=None):
     """{path: [text, ...]} of one pass."""
     if name in ("arrays", "records"):
         paths = [path for path in paths if promising(name, path.read_text(encoding="utf-8"))]
+    if name == "buffers":
+        paths = [path for path in paths if re.search(r"char (?:unused_|pad_|local_)\w+\[", path.read_text(encoding="utf-8"))]
     if name == "hidden":
         paths = [path for path in paths if any(new != path.read_text(encoding="utf-8") for new in hidden_versions(path.read_text(encoding="utf-8")))]
-    offsets = frames(paths) if name in ("arrays", "records", "hidden") else {}
+    offsets = frames(paths) if name in ("arrays", "records", "hidden", "buffers") else {}
     shapes = Shapes.of_headers() if name in ("records", "initialisers") else None
     out = {}
     for path in paths:
@@ -1110,6 +1161,8 @@ def proposals(name, paths, blockers=None):
             texts = with_initialisers(text, shapes)
         elif name == "events":
             texts = [new for new in (with_events(text),) if new != text]
+        elif name == "buffers":
+            texts = with_buffers(text, offsets.get(path, {}))
         elif name == "locals":
             texts = with_locals(text)
         else:

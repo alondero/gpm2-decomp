@@ -44,8 +44,7 @@ void show_two_cars_message(void)
     int other_car_o;
     int kind_4;
     char name_2[20];
-    char this_other_name;
-    char unused_16[96];
+    char this_other_name[100];
 
     if (two_cars_view_on == 0) {
     }
@@ -68,39 +67,39 @@ void show_two_cars_message(void)
             case 0xe:
                 stop_race_clock();
                 grey_out_screen(1);
-                sprintf((int)&this_other_name, "flis\\%d%c.fli", the_car, (char)(other_car_o + 0x61));
-                if (strcmp((int)&this_other_name, (int)shown_tv_text) == 0) {
+                sprintf((int)this_other_name, "flis\\%d%c.fli", the_car, (char)(other_car_o + 0x61));
+                if (strcmp((int)this_other_name, (int)shown_tv_text) == 0) {
                     return;
                 }
-                if (play_movie((int)&this_other_name, "NULL", 0xa, 0x114, 0x24, 0, (int)end_two_cars_film) == 0) {
+                if (play_movie((int)this_other_name, "NULL", 0xa, 0x114, 0x24, 0, (int)end_two_cars_film) == 0) {
                     end_two_cars_film();
                 }
                 else {
-                    strcpy((int)shown_tv_text, (int)&this_other_name);
+                    strcpy((int)shown_tv_text, (int)this_other_name);
                     return;
                 }
                 break;
             default:
-                this_other_name = 0;
+                this_other_name[0] = 0;
                 sprintf((int)name_2, "tvs\\tyre%c.pcx", teams[cars[the_car].team].livery + 0x41);
                 switch (kind_4) {
                 case 1:
                 case 2:
-                    strcpy((int)&this_other_name, load_text(0x3ad3));
+                    strcpy((int)this_other_name, load_text(0x3ad3));
                     if (the_car > 2 && cars[the_car].position != 0) {
                     }
                     sprintf((int)name_2, "tvs\\end%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 3:
                     sprintf((int)name_2, "tvs\\over%c.pcx", teams[cars[the_car].team].livery + 0x41);
-                    strcpy((int)&this_other_name, load_text(0x3ad4));
+                    strcpy((int)this_other_name, load_text(0x3ad4));
                     break;
                 case 4:
-                    strcpy((int)&this_other_name, load_text(0x3ad5));
+                    strcpy((int)this_other_name, load_text(0x3ad5));
                     sprintf((int)name_2, "tvs\\pits%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 5:
-                    strcpy((int)&this_other_name, load_text(0x3ad6));
+                    strcpy((int)this_other_name, load_text(0x3ad6));
                     if (rand() * 2 / 0x7fff == 0) {
                         sprintf((int)name_2, "tvs\\spin%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     }
@@ -109,15 +108,15 @@ void show_two_cars_message(void)
                     }
                     break;
                 case 6:
-                    strcpy((int)&this_other_name, load_text(0x3ad7));
+                    strcpy((int)this_other_name, load_text(0x3ad7));
                     sprintf((int)name_2, "tvs\\end%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 8:
-                    strcpy((int)&this_other_name, load_text(0x3ad8));
+                    strcpy((int)this_other_name, load_text(0x3ad8));
                     sprintf((int)name_2, "tvs\\record_%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 0x11:
-                    strcpy((int)&this_other_name, load_text(0x3b04));
+                    strcpy((int)this_other_name, load_text(0x3b04));
                     sprintf((int)name_2, "tvs\\record_%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 0x10:
@@ -125,25 +124,25 @@ void show_two_cars_message(void)
                 case 7:
                 case 9:
                 case 0xa:
-                    strcpy((int)&this_other_name, load_text(0x3ad9));
+                    strcpy((int)this_other_name, load_text(0x3ad9));
                     break;
                 case 0xc:
-                    strcpy((int)&this_other_name, load_text(0x3adb));
+                    strcpy((int)this_other_name, load_text(0x3adb));
                     sprintf((int)name_2, "tvs\\stall%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 0xf:
                     if (other_car_o != 0) {
-                        strcpy((int)&this_other_name, load_text(0x3b36));
+                        strcpy((int)this_other_name, load_text(0x3b36));
                     }
                     else {
-                        strcpy((int)&this_other_name, load_text(0x3b37));
+                        strcpy((int)this_other_name, load_text(0x3b37));
                     }
                     sprintf((int)name_2, "tvs\\over%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 }
                 load_page_picture((int)name_2, 0x115, 0x25, 0x140, 0xc8, 0x14);
                 text_colour = 0xb;
-                draw_text((int)&this_other_name, 0x19b, 0xb9, 0);
+                draw_text((int)this_other_name, 0x19b, 0xb9, 0);
                 draw_text((int)(team_names + teams[cars[the_car].team].name * 0x14), 0x119, 0xce, 9);
                 draw_text(driver_name(cars[the_car].driver), 0x19b, 0xa9, 0);
                 load_helmet(cars[the_car].driver);

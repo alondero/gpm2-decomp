@@ -24,8 +24,7 @@ char ready_to_race(int team, int session)
     int unread_j;
     char the_format[100];
     int unread_9;
-    char text_9;
-    char unused_13[196];
+    char text_9[200];
     char format_3[100];
     int unread_8;
 
@@ -50,38 +49,38 @@ char ready_to_race(int team, int session)
         LoadStringA(app_instance, 0x21ec, (int)title_buffer, 0xff);
         the_title = (int)title_buffer;
     }
-    text_9 = 0;
+    text_9[0] = 0;
     if (team > -1) {
         if (teams[team].parts_supplier == 5) {
-            sprintf((int)&text_9, (int)this_format, (int)(team_names + teams[team].name * 0x14));
+            sprintf((int)text_9, (int)this_format, (int)(team_names + teams[team].name * 0x14));
         }
         if (teams[team].tyre_supplier == 5) {
-            sprintf((int)&text_9, (int)format, (int)(team_names + teams[team].name * 0x14));
+            sprintf((int)text_9, (int)format, (int)(team_names + teams[team].name * 0x14));
         }
         if (teams[team].fuel_supplier == 5) {
-            sprintf((int)&text_9, (int)format_3, (int)(team_names + teams[team].name * 0x14));
+            sprintf((int)text_9, (int)format_3, (int)(team_names + teams[team].name * 0x14));
         }
         if (teams[team].engine_seasons == 4) {
-            sprintf((int)&text_9, (int)the_format, (int)(team_names + teams[team].name * 0x14));
+            sprintf((int)text_9, (int)the_format, (int)(team_names + teams[team].name * 0x14));
         }
     }
     else {
         for (team = 0; team < 0xd; team++) {
             if (teams[team].control == 1) {
                 if (teams[team].parts_supplier == 5) {
-                    sprintf((int)&text_9, (int)this_format, (int)(team_names + teams[team].name * 0x14));
+                    sprintf((int)text_9, (int)this_format, (int)(team_names + teams[team].name * 0x14));
                 }
                 else {
                     if (teams[team].tyre_supplier == 5) {
-                        sprintf((int)&text_9, (int)format, (int)(team_names + teams[team].name * 0x14));
+                        sprintf((int)text_9, (int)format, (int)(team_names + teams[team].name * 0x14));
                     }
                     else {
                         if (teams[team].fuel_supplier == 5) {
-                            sprintf((int)&text_9, (int)format_3, (int)(team_names + teams[team].name * 0x14));
+                            sprintf((int)text_9, (int)format_3, (int)(team_names + teams[team].name * 0x14));
                         }
                         else {
                             if (teams[team].engine_seasons == 4) {
-                                sprintf((int)&text_9, (int)the_format, (int)(team_names + teams[team].name * 0x14));
+                                sprintf((int)text_9, (int)the_format, (int)(team_names + teams[team].name * 0x14));
                             }
                         }
                     }
@@ -89,8 +88,8 @@ char ready_to_race(int team, int session)
             }
         }
     }
-    if (text_9 != 0) {
-        show_message(main_window, (int)&text_9, the_title, 0);
+    if (text_9[0] != 0) {
+        show_message(main_window, (int)text_9, the_title, 0);
         return 0;
     }
     else {

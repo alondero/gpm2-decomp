@@ -11,6 +11,8 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern char compare_unsigned[];
 extern int network_player;
 extern int network_mode;
@@ -39,7 +41,7 @@ void play_out_race(void)
     int seat_m;
     int roll_9;
     int time_n;
-    unsigned char local_2;
+    unsigned char local_2[232];
     int local_17;
     int time_6;
     int local_6;
@@ -51,7 +53,6 @@ void play_out_race(void)
     int difficulty_9;
     int car_5;
     int count_n;
-    char unused_4[228];
     unsigned char lap_n;
     int other_team;
     char buffer_5[156];
@@ -102,7 +103,7 @@ void play_out_race(void)
         }
         for (this_car = 0; car_count > this_car; this_car++) {
             FUN_0049d630(this_car);
-            *(char *)((char *)&local_2 + this_car * 6) = (char)this_car;
+            *(char *)((char *)local_2 + this_car * 6) = (char)this_car;
             *(int *)((char *)&table_j + this_car * 6) = cars[this_car].corner_speed[0] + cars[this_car].straight_speed[0] * 2;
             top_speed_l = chassis[cars[this_car].team][cars[this_car].seat].top_speed;
             *(int *)((char *)&table_j + this_car * 6) = (unsigned int)top_speed_l / 0x64 * 2 - (unsigned int)cars[this_car].brake_slowdown / 0xa;
@@ -172,7 +173,7 @@ void play_out_race(void)
         }
         memset((int)buffer_5, 0, 0x9c);
         for (roll_9 = 0; car_count > roll_9; roll_9++) {
-            this_car = *(unsigned char *)((char *)&local_2 + roll_9 * 6);
+            this_car = *(unsigned char *)((char *)local_2 + roll_9 * 6);
             time_n = local_6 + (unsigned int)((table_j - *(int *)((char *)&table_j + roll_9 * 6)) * local_6) / local_6;
             if (cars[this_car].state != 0x82 && cars[this_car].state != 0x80 && cars[this_car].state != 0x87 && cars[this_car].state != 0x8e && cars[this_car].status < 8) {
                 local_17 = cars[this_car].race_fraction + ((cars[this_car].race_hours * 0x3c + cars[this_car].race_minutes) * 0x3c + cars[this_car].race_seconds) * 0x3e8;
@@ -357,7 +358,7 @@ void play_out_race(void)
         for (this_car = 0; car_count > this_car; this_car++) {
             cars[this_car].laps_since_pit = cars[this_car].lap;
             if (cars[this_car].laps_since_pit == *(short *)laps_to_run) {
-                *(char *)((char *)&local_2 + roll_9 * 6) = (char)this_car;
+                *(char *)((char *)local_2 + roll_9 * 6) = (char)this_car;
                 *(int *)((char *)&table_j + roll_9 * 6) = cars[this_car].race_fraction + ((cars[this_car].race_hours * 0x3c + cars[this_car].race_minutes) * 0x3c + cars[this_car].race_seconds) * 0x3e8;
                 roll_9++;
             }
@@ -365,10 +366,10 @@ void play_out_race(void)
         count_7 = (char)roll_9;
         qsort((int)&table_j, roll_9, 6, (int)compare_unsigned);
         for (this_car = 0; this_car < roll_9; this_car++) {
-            cars[*(unsigned char *)((char *)&local_2 + this_car * 6)].position = this_car;
+            cars[*(unsigned char *)((char *)local_2 + this_car * 6)].position = this_car;
         }
         if (lap_n == 0) {
-            this_car = local_2;
+            this_car = local_2[0];
         }
         else {
             if (first_finisher == -1) {
@@ -383,7 +384,7 @@ void play_out_race(void)
             roll_9 = 0;
             for (this_car = 0; car_count > this_car; this_car++) {
                 if (cars[this_car].laps_since_pit != *(short *)laps_to_run) {
-                    *(char *)((char *)&local_2 + roll_9 * 6) = (char)this_car;
+                    *(char *)((char *)local_2 + roll_9 * 6) = (char)this_car;
                     *(int *)((char *)&table_j + roll_9 * 6) = *(short *)laps_to_run - cars[this_car].lap;
                     roll_9++;
                 }
@@ -407,7 +408,7 @@ void play_out_race(void)
                 }
             }
             for (this_car = 0; this_car < roll_9; this_car++) {
-                cars[*(unsigned char *)((char *)&local_2 + this_car * 6)].position = count_7 + this_car;
+                cars[*(unsigned char *)((char *)local_2 + this_car * 6)].position = count_7 + this_car;
             }
         }
         for (this_car = 0; this_car < roll_9; this_car++) {

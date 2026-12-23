@@ -12,7 +12,7 @@ void send_team_details(unsigned int target, int team)
 {
     unsigned int *out_2;
     unsigned int packet_2[21];
-    int local_4;
+    int i;
 
     out_2 = packet_2;
     *out_2 = team;
@@ -33,10 +33,10 @@ void send_team_details(unsigned int target, int team)
     out_2 = out_2 + 1;
     *out_2 = (unsigned int)teams[team].chassis_year;
     out_2 = out_2 + 1;
-    for (local_4 = 0; local_4 < 3; local_4 = local_4 + 1) {
-        *out_2 = (unsigned int)(unsigned char)((unsigned char (*)[0x90])(&chassis[team][0].engine_fitted))[local_4][0];
+    for (i = 0; i < 3; i = i + 1) {
+        *out_2 = (unsigned int)(unsigned char)((unsigned char (*)[0x90])(&chassis[team][0].engine_fitted))[i][0];
         out_2 = out_2 + 1;
-        *out_2 = (int)*(short *)&((unsigned char (*)[0x90])(&chassis[team][0].season_built))[local_4][0];
+        *out_2 = (int)*(short *)&((unsigned char (*)[0x90])(&chassis[team][0].season_built))[i][0];
         out_2 = out_2 + 1;
     }
     send_packet(0x56, 0, target, 0, packet_2, 0x54);

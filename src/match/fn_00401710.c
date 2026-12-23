@@ -120,31 +120,29 @@ extern int strlen();
 
 int __stdcall main_window_message(int handle, int message, int wparam, int lparam)
 {
-#pragma pack(push, 1)
+    int title_k;
+    int the_dc;
+    int the_lparam;
+    int rect_2;
+    int local_1;
+    int local_140;
+    int local_13c;
+    char the_rect[8];
+    int local_130;
+    int local_12c;
+    int wparam_2;
+    int local_9;
     struct {
-        int title;
-        int dc;
-        int lparam;
-        int rect_2;
-        int local_144;
-        int local_140;
-        int local_13c;
-        char rect[8];
-        int local_130;
-        int local_12c;
-        int wparam;
-        int local_124;
         char name[2];
         char local_11e[198];
-        int i;
-        int lparam_2;
-        int dc_2;
-        int result;
-        int found;
-        char paint[64];
-        int lparam_3;
-    } _f;
-#pragma pack(pop)
+    } record_9;
+    int a;
+    int lparam_3;
+    int dc_9;
+    int result_2;
+    int found_6;
+    char paint_7[64];
+    int lparam_2;
 
     if (movie != 0 && movie_loops == 0) {
         return movie_window_message(handle, message, wparam, lparam);
@@ -183,12 +181,12 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         }
         break;
     case 0x233:
-        _f.wparam = wparam;
-        DragQueryFileA(_f.wparam, 0, (int)_f.name, 0xc8);
-        _f.local_124 = strlen((int)_f.name) - 4;
-        if (_stricmp((int)((char *)_f.name + _f.local_124), ".csu") == 0) {
+        wparam_2 = wparam;
+        DragQueryFileA(wparam_2, 0, (int)record_9.name, 0xc8);
+        local_9 = strlen((int)record_9.name) - 4;
+        if (_stricmp((int)((char *)record_9.name + local_9), ".csu") == 0) {
             if (page_draw == (int)draw_car_setup_page) {
-                save_or_load(0x200, (int)_f.name);
+                save_or_load(0x200, (int)record_9.name);
                 show_page_busy(0);
             }
             else {
@@ -196,50 +194,50 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
             }
         }
         else {
-            if (_stricmp((int)((char *)_f.name + _f.local_124), ".pcx") == 0) {
-                load_backdrop((int)_f.name, 0);
+            if (_stricmp((int)((char *)record_9.name + local_9), ".pcx") == 0) {
+                load_backdrop((int)record_9.name, 0);
                 if (page_draw == (int)draw_tag_page) {
                     save_screen();
-                    send_file(0xfe, (int)_f.name, 0xfd);
+                    send_file(0xfe, (int)record_9.name, 0xfd);
                 }
                 else {
                     save_screen();
                 }
             }
             else {
-                if (_stricmp((int)((char *)_f.name + _f.local_124), ".fli") == 0) {
-                    play_movie((int)_f.name, "NULL", 0xa, 0x9b, 0x7e, 0, (int)no_key_action);
+                if (_stricmp((int)((char *)record_9.name + local_9), ".fli") == 0) {
+                    play_movie((int)record_9.name, "NULL", 0xa, 0x9b, 0x7e, 0, (int)no_key_action);
                 }
                 else {
-                    if (_stricmp((int)((char *)_f.name + _f.local_124), ".wav") == 0) {
-                        strcpy((int)commentary_text, (int)_f.name);
-                        _f.found = strchr((int)commentary_text, 0);
-                        *(char *)(_f.found) = 0x21;
-                        _f.found++;
-                        *(char *)(_f.found) = 0;
-                        for (_f.i = 0; _f.i < 0x14; _f.i++) {
-                            *(char *)(commentary_text + _f.i) = *(char *)((commentary_text + 16) + _f.i);
+                    if (_stricmp((int)((char *)record_9.name + local_9), ".wav") == 0) {
+                        strcpy((int)commentary_text, (int)record_9.name);
+                        found_6 = strchr((int)commentary_text, 0);
+                        *(char *)(found_6) = 0x21;
+                        found_6++;
+                        *(char *)(found_6) = 0;
+                        for (a = 0; a < 0x14; a++) {
+                            *(char *)(commentary_text + a) = *(char *)((commentary_text + 16) + a);
                         }
                         current_music = 0;
                         play_speech(0x32, 0);
                     }
                     else {
-                        if (_stricmp((int)((char *)_f.name + _f.local_124), ".txt") == 0 || _stricmp((int)((char *)_f.name + (_f.local_124 + 2)), ".c") == 0) {
+                        if (_stricmp((int)((char *)record_9.name + local_9), ".txt") == 0 || _stricmp((int)((char *)record_9.name + (local_9 + 2)), ".c") == 0) {
                             clear_screen(0xb);
-                            draw_text_file((int)_f.name, 0xa, 0xa, 0, 0xa);
+                            draw_text_file((int)record_9.name, 0xa, 0xa, 0, 0xa);
                         }
                         else {
-                            if (_stricmp((int)((char *)_f.name + _f.local_124), ".cht") == 0) {
+                            if (_stricmp((int)((char *)record_9.name + local_9), ".cht") == 0) {
                             }
                             else {
-                                load_saved_game((int)_f.name);
+                                load_saved_game((int)record_9.name);
                             }
                         }
                     }
                 }
             }
         }
-        DragFinish(_f.wparam);
+        DragFinish(wparam_2);
         break;
     case 0x48:
         switch ((unsigned int)wparam) {
@@ -340,16 +338,16 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         return 0;
     case 1:
         app_instance = *(int *)(lparam + 4);
-        GetWindowRect(handle, (int)&_f.rect_2);
-        GetWindowRect(GetDesktopWindow(), (int)_f.rect);
-        if (_f.local_130 > 0x280) {
-            _f.local_12c -= 0x26;
+        GetWindowRect(handle, (int)&rect_2);
+        GetWindowRect(GetDesktopWindow(), (int)the_rect);
+        if (local_130 > 0x280) {
+            local_12c -= 0x26;
         }
-        MoveWindow(handle, _f.local_130 - 0x280 >> 1, _f.local_12c - (_f.local_13c - _f.local_144) >> 1, _f.local_140 - _f.rect_2, _f.local_13c - _f.local_144, 0);
+        MoveWindow(handle, local_130 - 0x280 >> 1, local_12c - (local_13c - local_1) >> 1, local_140 - rect_2, local_13c - local_1, 0);
         if (message_box_state == 1) {
-            _f.lparam = lparam;
-            if (*(int *)(_f.lparam + 0x14) < 0x258) {
-                *(int *)(_f.lparam + 0x14) = 0xc8;
+            the_lparam = lparam;
+            if (*(int *)(the_lparam + 0x14) < 0x258) {
+                *(int *)(the_lparam + 0x14) = 0xc8;
             }
         }
         return 0;
@@ -415,9 +413,9 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
             if (shutting_down == 0) {
                 switch_system_colours(activate_flag);
                 if (palette != 0) {
-                    _f.dc = GetDC(handle);
-                    use_palette(_f.dc, palette, 0);
-                    ReleaseDC(handle, _f.dc);
+                    the_dc = GetDC(handle);
+                    use_palette(the_dc, palette, 0);
+                    ReleaseDC(handle, the_dc);
                 }
             }
             if ((game_options & 1) != 0 && music_is_paused == 1) {
@@ -450,36 +448,36 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
             break;
         }
     case 0x46:
-        _f.lparam_3 = lparam;
+        lparam_2 = lparam;
         break;
     case 0x24:
-        _f.lparam_2 = lparam;
-        *(int *)(_f.lparam_2 + 0x18) = 0x280;
-        *(int *)(_f.lparam_2 + 0x20) = *(int *)(_f.lparam_2 + 0x18);
-        *(int *)(_f.lparam_2 + 0x1c) = 0x1e0;
-        *(int *)(_f.lparam_2 + 0x24) = *(int *)(_f.lparam_2 + 0x1c);
+        lparam_3 = lparam;
+        *(int *)(lparam_3 + 0x18) = 0x280;
+        *(int *)(lparam_3 + 0x20) = *(int *)(lparam_3 + 0x18);
+        *(int *)(lparam_3 + 0x1c) = 0x1e0;
+        *(int *)(lparam_3 + 0x24) = *(int *)(lparam_3 + 0x1c);
         return 0;
     case 0x30f:
-        _f.dc_2 = GetDC(handle);
-        _f.result = use_palette(window_dc, palette, 0);
-        ReleaseDC(handle, _f.dc_2);
-        if (_f.result != 0) {
+        dc_9 = GetDC(handle);
+        result_2 = use_palette(window_dc, palette, 0);
+        ReleaseDC(handle, dc_9);
+        if (result_2 != 0) {
             InvalidateRect(handle, 0, 1);
         }
-        return _f.result;
+        return result_2;
     case 0xf:
-        _f.dc_2 = BeginPaint(handle, (int)_f.paint);
+        dc_9 = BeginPaint(handle, (int)paint_7);
         if (palette != 0) {
-            use_palette(_f.dc_2, palette, 0);
+            use_palette(dc_9, palette, 0);
         }
         if (memory_dc != 0) {
             WinGBitBlt(window_dc, 0, 0, 0x280, 0x1cc, windows[0].memory_dc, 0, 0);
         }
-        EndPaint(handle, (int)_f.paint);
+        EndPaint(handle, (int)paint_7);
         return 0;
     case 0x46b:
-        _f.title = strchr(lparam, 0) + 1;
-        show_message_window(lparam, _f.title);
+        title_k = strchr(lparam, 0) + 1;
+        show_message_window(lparam, title_k);
         free(lparam);
         return 0;
     case 0x84:

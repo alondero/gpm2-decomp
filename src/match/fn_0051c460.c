@@ -42,7 +42,7 @@ void draw_cars_near_page(void)
     char this_text[152];
     int b;
     int driver_4;
-    struct lap_time local_16;
+    struct lap_time gap_4;
     int local_1[40];
     int n;
     int local_17;
@@ -127,9 +127,9 @@ void draw_cars_near_page(void)
     n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
         0x43, b + 0x20, 0);
     text_colour = 0xdc;
-    local_16 = gap_between_cars((int)focus_car, (int)focus_car);
-    sprintf(this_text, "%.2d:%.2d.%.3d", (int)local_16.minutes, (int)local_16.seconds,
-        (int)local_16.fraction);
+    gap_4 = gap_between_cars((int)focus_car, (int)focus_car);
+    sprintf(this_text, "%.2d:%.2d.%.3d", (int)gap_4.minutes, (int)gap_4.seconds,
+        (int)gap_4.fraction);
     n = draw_text(this_text, n + 10, b + 0x20, 0);
     text_colour = 0xb;
     n = draw_text(load_text(0x233e), n + 0x11, b + 0x20, 0);

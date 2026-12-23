@@ -7,6 +7,9 @@
 #include "chassis.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern unsigned char advice_number;
 extern char text_file_buffer[];
 extern char setup_error_found;
@@ -44,19 +47,15 @@ extern int strrchr();
 
 void write_setup_advice(int format)
 {
-    char unused_21[296];
     int part_j;
     int flag_7;
     int local_9;
     int found_8;
     int k;
-    char unused_18[296];
     int other_part;
-    char text_a;
-    char unused_16[296];
+    char text_a[300];
     int local_8;
-    int local_4;
-    char unused_2[296];
+    int this_counter;
     int roll_o;
     int flag_8;
     int condition_o;
@@ -68,10 +67,10 @@ void write_setup_advice(int format)
     int component_o;
     int name_m;
     int line_progress_n;
-    char this_text;
+    char this_text[300];
     int local_2[9];
-    char trimmed_6;
-    char text;
+    char trimmed_6[300];
+    char text[300];
     int local_12;
 
     flag_7 = 0;
@@ -107,32 +106,32 @@ void write_setup_advice(int format)
         if (advice_number == 0x26) {
             switch (brake_balance_error(player_team, reported_car)) {
             case 1:
-                strcpy((int)&this_text, load_text(0x23b6));
-                strcat((int)text_file_buffer, (int)&this_text);
+                strcpy((int)this_text, load_text(0x23b6));
+                strcat((int)text_file_buffer, (int)this_text);
                 advice_was_written = 1;
                 break;
             case 2:
-                strcpy((int)&this_text, load_text(0x23b7));
-                strcat((int)text_file_buffer, (int)&this_text);
+                strcpy((int)this_text, load_text(0x23b7));
+                strcat((int)text_file_buffer, (int)this_text);
                 advice_was_written = 1;
                 break;
             }
             if (top_gear_is_wrong(player_team, reported_car) > 0) {
                 switch (gear_ratio_error(player_team, reported_car)) {
                 case 1:
-                    strcpy((int)&this_text, load_text(0x3b5a));
+                    strcpy((int)this_text, load_text(0x3b5a));
                     break;
                 case 2:
-                    strcpy((int)&this_text, load_text(0x3b59));
+                    strcpy((int)this_text, load_text(0x3b59));
                     break;
                 case 3:
-                    strcpy((int)&this_text, load_text(0x3b5b));
+                    strcpy((int)this_text, load_text(0x3b5b));
                     break;
                 default:
-                    strcpy((int)&this_text, load_text(0x242e));
+                    strcpy((int)this_text, load_text(0x242e));
                     break;
                 }
-                strcat((int)text_file_buffer, (int)&this_text);
+                strcat((int)text_file_buffer, (int)this_text);
                 advice_was_written = 1;
             }
         }
@@ -148,47 +147,47 @@ void write_setup_advice(int format)
                 break;
             }
             if (chassis_is_too_heavy(player_team, reported_car) == 1) {
-                strcpy((int)&this_text, load_text(0x23b5));
-                strcat((int)text_file_buffer, (int)&this_text);
+                strcpy((int)this_text, load_text(0x23b5));
+                strcat((int)text_file_buffer, (int)this_text);
                 advice_was_written = 1;
             }
             else {
                 switch (centre_of_gravity_error(player_team, reported_car)) {
                 case 1:
-                    strcpy((int)&this_text, load_text(0x23b8));
-                    strcat((int)text_file_buffer, (int)&this_text);
+                    strcpy((int)this_text, load_text(0x23b8));
+                    strcat((int)text_file_buffer, (int)this_text);
                     advice_was_written = 1;
                     break;
                 case 2:
-                    strcpy((int)&this_text, load_text(0x23b9));
-                    strcat((int)text_file_buffer, (int)&this_text);
+                    strcpy((int)this_text, load_text(0x23b9));
+                    strcat((int)text_file_buffer, (int)this_text);
                     advice_was_written = 1;
                     break;
                 }
             }
             roll_o = wing_reference_angle();
             if (chassis[player_team][reported_car].rear_wing < roll_o) {
-                strcpy((int)&this_text, load_text(0x2426));
-                strcat((int)text_file_buffer, (int)&this_text);
+                strcpy((int)this_text, load_text(0x2426));
+                strcat((int)text_file_buffer, (int)this_text);
                 advice_was_written = 1;
                 flag_8 = 1;
             }
             if (chassis[player_team][reported_car].rear_wing > roll_o) {
-                strcpy((int)&this_text, load_text(0x23bb));
-                strcat((int)text_file_buffer, (int)&this_text);
+                strcpy((int)this_text, load_text(0x23bb));
+                strcat((int)text_file_buffer, (int)this_text);
                 flag_8 = 1;
                 advice_was_written = 1;
             }
             roll_o = wing_angle_for_weather();
             if (chassis[player_team][reported_car].front_wing < roll_o) {
-                strcpy((int)&this_text, load_text(0x2427));
+                strcpy((int)this_text, load_text(0x2427));
                 advice_was_written = 1;
-                strcat((int)text_file_buffer, (int)&this_text);
+                strcat((int)text_file_buffer, (int)this_text);
                 flag_8 = 1;
             }
             if (chassis[player_team][reported_car].front_wing > roll_o) {
-                strcpy((int)&this_text, load_text(0x23ba));
-                strcat((int)text_file_buffer, (int)&this_text);
+                strcpy((int)this_text, load_text(0x23ba));
+                strcat((int)text_file_buffer, (int)this_text);
                 advice_was_written = 1;
                 flag_8 = 1;
             }
@@ -212,8 +211,8 @@ void write_setup_advice(int format)
             }
         }
         if (condition_o < 0x14) {
-            sprintf((int)&this_text, load_text(0x23bc), *(int *)(component_names + other_component_8 * 4));
-            strcat((int)text_file_buffer, (int)&this_text);
+            sprintf((int)this_text, load_text(0x23bc), *(int *)(component_names + other_component_8 * 4));
+            strcat((int)text_file_buffer, (int)this_text);
             advice_was_written = 1;
         }
         else {
@@ -230,8 +229,8 @@ void write_setup_advice(int format)
                     }
                 }
                 if (local_8 != 0 && name_m != 0) {
-                    sprintf((int)&this_text, load_text(0x22bc), local_8, name_m);
-                    strcat((int)text_file_buffer, (int)&this_text);
+                    sprintf((int)this_text, load_text(0x22bc), local_8, name_m);
+                    strcat((int)text_file_buffer, (int)this_text);
                     advice_was_written = 1;
                 }
             }
@@ -247,19 +246,19 @@ void write_setup_advice(int format)
         }
         return;
     case 0x25:
-        local_4 = -1;
+        this_counter = -1;
         for (component_o = 0; component_o < 0x1a; component_o++) {
             if (sponsor_is_available(player_team, component_o, 0x10) != 0) {
                 if (sponsors[component_o].team != player_team) {
-                    sprintf((int)&this_text, load_text(0x22bd), *(int *)(sponsor_names + component_o * 4));
-                    strcpy((int)text_file_buffer, (int)&this_text);
+                    sprintf((int)this_text, load_text(0x22bd), *(int *)(sponsor_names + component_o * 4));
+                    strcpy((int)text_file_buffer, (int)this_text);
                     break;
                 }
             }
             else {
                 if (sponsors[component_o].team == player_team) {
-                    sprintf((int)&this_text, load_text(0x22be), *(int *)(sponsor_names + component_o * 4));
-                    strcpy((int)text_file_buffer, (int)&this_text);
+                    sprintf((int)this_text, load_text(0x22be), *(int *)(sponsor_names + component_o * 4));
+                    strcpy((int)text_file_buffer, (int)this_text);
                     break;
                 }
             }
@@ -270,13 +269,13 @@ void write_setup_advice(int format)
             }
             else {
                 for (n = 0; n < 0x1a; n++) {
-                    if ((local_4 == -1 || sponsors[n].money_left > sponsors[local_4].money_left) && (int)((unsigned int)sponsors[n].budget >> 1) <= sponsors[n].money_left) {
-                        local_4 = n;
+                    if ((this_counter == -1 || sponsors[n].money_left > sponsors[this_counter].money_left) && (int)((unsigned int)sponsors[n].budget >> 1) <= sponsors[n].money_left) {
+                        this_counter = n;
                     }
                 }
-                if (local_4 > -1) {
-                    sprintf((int)&this_text, load_text(0x22c0), trim_name(*(int *)(sponsor_names + local_4 * 4), (int)&trimmed_6));
-                    strcpy((int)text_file_buffer, (int)&this_text);
+                if (this_counter > -1) {
+                    sprintf((int)this_text, load_text(0x22c0), trim_name(*(int *)(sponsor_names + this_counter * 4), (int)trimmed_6));
+                    strcpy((int)text_file_buffer, (int)this_text);
                     return;
                 }
                 else {
@@ -287,65 +286,65 @@ void write_setup_advice(int format)
         }
         return;
     case 0x21:
-        this_text = 0;
-        trimmed_6 = 0;
-        text = 0;
+        this_text[0] = 0;
+        trimmed_6[0] = 0;
+        text[0] = 0;
         roll_o = 0;
         for (component_o = 0; component_o < 9; component_o++) {
             if ((1 << component_o & rules.banned_driver_aids) != 0) {
                 roll_o++;
-                strcat((int)&this_text, *(int *)(research_line_names + component_o * 4));
-                strcat((int)&this_text, ", ");
+                strcat((int)this_text, *(int *)(research_line_names + component_o * 4));
+                strcat((int)this_text, ", ");
                 if (roll_o % 3 == 0) {
-                    strcat((int)&this_text, "~");
+                    strcat((int)this_text, "~");
                 }
             }
         }
-        found_8 = strrchr((int)&this_text, 0x2c);
+        found_8 = strrchr((int)this_text, 0x2c);
         *(char *)(found_8) = 0x2e;
         found_8++;
         *(char *)(found_8) = 0;
-        text_a = 0;
+        text_a[0] = 0;
         for (k = 0; k < 9; k++) {
             line_progress_n = teams[player_team].line_progress[k] / 0xa * local_2[k] + local_1[k];
             if (teams[player_team].line_done[k].design >= line_progress_n >> 1) {
-                strcat((int)&text_a, *(int *)(research_line_names + k * 4));
-                strcat((int)&text_a, ",");
+                strcat((int)text_a, *(int *)(research_line_names + k * 4));
+                strcat((int)text_a, ",");
                 if (teams[player_team].line_done[k].engineering >= line_progress_n >> 1) {
-                    strcat((int)&text, *(int *)(research_line_names + k * 4));
-                    strcat((int)&text, ",");
+                    strcat((int)text, *(int *)(research_line_names + k * 4));
+                    strcat((int)text, ",");
                 }
             }
             if (teams[player_team].line_progress[k] != 0) {
                 flag_7 = 1;
             }
         }
-        if (text_a != 0) {
-            found_8 = strrchr((int)&text_a, 0x2c);
+        if (text_a[0] != 0) {
+            found_8 = strrchr((int)text_a, 0x2c);
             *(char *)(found_8) = 0x2e;
             found_8++;
             *(char *)(found_8) = 0;
-            sprintf((int)&trimmed_6, load_text(0x239a), (int)&text_a);
-            if (text != 0) {
-                found_8 = strrchr((int)&text, 0x2c);
+            sprintf((int)trimmed_6, load_text(0x239a), (int)text_a);
+            if (text[0] != 0) {
+                found_8 = strrchr((int)text, 0x2c);
                 *(char *)(found_8) = 0x2e;
                 found_8++;
                 *(char *)(found_8) = 0;
-                strcpy((int)&text_a, (int)&text);
-                sprintf((int)&text, load_text(0x239b), (int)&text_a);
+                strcpy((int)text_a, (int)text);
+                sprintf((int)text, load_text(0x239b), (int)text_a);
             }
             else {
-                text = 0;
+                text[0] = 0;
             }
         }
         else {
-            strcpy((int)&trimmed_6, load_text(0x22c1));
-            text = 0;
+            strcpy((int)trimmed_6, load_text(0x22c1));
+            text[0] = 0;
         }
         if (flag_7 == 0) {
         }
-        strcpy((int)&trimmed_6, load_text(0x239e));
-        sprintf((int)text_j, format, (int)&this_text, (int)&trimmed_6, (int)&text);
+        strcpy((int)trimmed_6, load_text(0x239e));
+        sprintf((int)text_j, format, (int)this_text, (int)trimmed_6, (int)text);
         strcpy(format, (int)text_j);
         return;
     default:

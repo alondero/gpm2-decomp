@@ -204,3 +204,20 @@ def test_no_function_sends_more_than_the_local_it_names():
     """The bytes agree either way, but the values behind the first local would look like dead code."""
     found = {path.name: match_split.overruns(path.read_text(encoding="utf-8")) for path in match.source_files()}
     assert {name: lengths for name, lengths in found.items() if lengths} == {}
+
+
+def test_a_structure_that_the_file_declares_has_a_size():
+    known = match_split.known_structures("""#pragma pack(push, 2)
+struct part_condition {
+    int condition;
+    unsigned char component;
+};
+#pragma pack(pop)
+
+struct range {
+    int most;
+    short least;
+    struct part_condition parts[2];
+};
+""")
+    assert known["part_condition"].size == 6 and known["range"].size == 20

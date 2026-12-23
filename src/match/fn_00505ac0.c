@@ -35,14 +35,11 @@ extern int strlen();
 
 int __stdcall chat_window_message(int handle, int message, int wparam, int lparam)
 {
-    int text_size;
-    char unused_7[4];
+    int text_size[2];
     int local_5;
     int local_4;
-    int text_size_k;
-    char unused_6[4];
-    int the_metrics;
-    char unused_5[52];
+    int text_size_k[2];
+    int the_metrics[14];
     int text_size_9;
     int local_2;
     char rect_2[16];
@@ -68,15 +65,15 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
         break;
     case 1:
         dc_2 = GetDC(handle);
-        GetTextMetricsA(dc_2, (int)&the_metrics);
+        GetTextMetricsA(dc_2, (int)the_metrics);
         GetClientRect(handle, (int)rect_2);
         new_chat_log_list = CreateWindowExA(0, "listbox", 0, 0x50600000, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
         log_list = new_chat_log_list;
         new_chat_edit_box = create_chat_edit(handle);
         chat_edit_box = new_chat_edit_box;
         sprintf((int)this_text, load_text(0x3e80));
-        GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)&text_size_k);
-        text_size_9 = text_size_k;
+        GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)text_size_k);
+        text_size_9 = text_size_k[0];
         new_chat_send_button = CreateWindowExA(0, "button", (int)this_text, 0x50000001, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
         chat_send_button = new_chat_send_button;
         ReleaseDC(handle, dc_2);
@@ -85,15 +82,15 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
     case 5:
         if (wparam == 0 || wparam == 2) {
             dc_2 = GetDC(handle);
-            GetTextMetricsA(dc_2, (int)&the_metrics);
+            GetTextMetricsA(dc_2, (int)the_metrics);
             local_4 = lparam & 0xffff;
             local_5 = (unsigned int)lparam >> 0x10 & 0xffff;
-            SetWindowPos(new_chat_log_list, 0, 5, 5, local_4 - 0xa, local_5 - (the_metrics * 2 + 0x18) - the_metrics, 4);
-            SetWindowPos(new_chat_edit_box, 0, 5, local_5 - (the_metrics * 2 + 0x18), local_4 - 0xa, the_metrics + 0xa, 4);
+            SetWindowPos(new_chat_log_list, 0, 5, 5, local_4 - 0xa, local_5 - (the_metrics[0] * 2 + 0x18) - the_metrics[0], 4);
+            SetWindowPos(new_chat_edit_box, 0, 5, local_5 - (the_metrics[0] * 2 + 0x18), local_4 - 0xa, the_metrics[0] + 0xa, 4);
             sprintf((int)this_text, load_text(0x3e80));
-            GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)&text_size);
-            text_size_9 = text_size + 0x14;
-            SetWindowPos(new_chat_send_button, 0, local_4 - (text_size_9 + 0xf), local_5 - (the_metrics + 0xa), text_size_9 + 0xa, the_metrics + 5, 4);
+            GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)text_size);
+            text_size_9 = text_size[0] + 0x14;
+            SetWindowPos(new_chat_send_button, 0, local_4 - (text_size_9 + 0xf), local_5 - (the_metrics[0] + 0xa), text_size_9 + 0xa, the_metrics[0] + 5, 4);
             ReleaseDC(handle, dc_2);
             return 0;
         }

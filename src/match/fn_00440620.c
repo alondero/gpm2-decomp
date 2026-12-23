@@ -30,7 +30,7 @@ int frame_controls(int first, int last, unsigned int flags);
 
 void draw_customise_engine_panel(void)
 {
-    int local_2;
+    int row_j;
     int local_1;
 
     draw_panel_title(0);
@@ -45,8 +45,8 @@ void draw_customise_engine_panel(void)
     else {
         local_1 = 0xd;
     }
-    for (local_2 = 0; local_2 < local_1; local_2 = local_2 + 1) {
-        draw_customise_engine_row(local_2, 0);
+    for (row_j = 0; row_j < local_1; row_j = row_j + 1) {
+        draw_customise_engine_row(row_j, 0);
     }
     text_colour = 0xdc;
     draw_text(load_text(0x11ea), 0x24, panel_y + 0x16, 0);

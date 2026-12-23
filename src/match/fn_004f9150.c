@@ -25,11 +25,9 @@ int __stdcall debug_window_message(int handle, int param_2, int wparam, int lpar
 {
     int local_6;
     int local_5;
-    int this_metrics;
-    char unused_7[52];
+    int this_metrics[14];
     int local_4;
-    int rect_4;
-    char unused_6[4];
+    int rect_4[2];
     int local_3;
     int local_2;
     int dc_2;
@@ -45,16 +43,16 @@ int __stdcall debug_window_message(int handle, int param_2, int wparam, int lpar
         break;
     case 1:
         dc_2 = GetDC(handle);
-        GetTextMetricsA(dc_2, (int)&this_metrics);
+        GetTextMetricsA(dc_2, (int)this_metrics);
         ReleaseDC(handle, dc_2);
-        GetClientRect(handle, (int)&rect_4);
-        local_4 = this_metrics + 2;
+        GetClientRect(handle, (int)rect_4);
+        local_4 = this_metrics[0] + 2;
         if ((debug_kinds & 0x20) != 0) {
             local_2 -= local_4;
         }
         local_2 = local_2 / 2;
         local_2 = 5;
-        new_debug_list = CreateWindowExA(0, "listbox", 0, 0x50a00003, 0, 0, local_3 - rect_4, local_2, handle, 0, GetWindowLongA(handle, -6), 0);
+        new_debug_list = CreateWindowExA(0, "listbox", 0, 0x50a00003, 0, 0, local_3 - rect_4[0], local_2, handle, 0, GetWindowLongA(handle, -6), 0);
         debug_list = new_debug_list;
         return 0;
     case 5:

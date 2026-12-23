@@ -33,12 +33,11 @@ extern int strcpy();
 void recruitment_panel_action(void)
 {
     int person;
-    int this_header;
+    int this_header[2];
     char unused_1[4];
     char unused_3[4];
     int local_1;
     int person_2;
-    char unused_5[4];
     int row_2;
     char text[200];
 
@@ -90,9 +89,9 @@ void recruitment_panel_action(void)
         }
         if (network_mode != 0 && person < 0x20) {
             local_1 = 0x47;
-            this_header = staff_kind;
+            this_header[0] = staff_kind;
             person_2 = person;
-            start_network_transfer(0xfe, 0, (int)&this_header, (int)finish_network_transfer);
+            start_network_transfer(0xfe, 0, (int)this_header, (int)finish_network_transfer);
             return;
         }
         if (person <= 0x20) {

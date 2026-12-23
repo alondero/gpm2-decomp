@@ -86,13 +86,11 @@ void update_positions(void)
         char local_204[156];
         int local_168;
         int local_164;
-        char text_8;
-        char pad_3[31];
+        char text_8[32];
         int local_140[1];
         int local_13c[38];
         int car_8;
-        int car_9;
-        char pad_4[152];
+        int car_9[39];
         int local_4;
     } _f;
 #pragma pack(pop)
@@ -108,7 +106,7 @@ void update_positions(void)
         for (_f.j = 0; _f.j < 3; _f.j++) {
             _f.car_5 = race_team * 3 + _f.j;
             if (cars[_f.car_5].status < 8) {
-                *(int *)((char *)&_f.car_9 + _f.other_car * 4) = _f.car_5;
+                *(int *)((char *)_f.car_9 + _f.other_car * 4) = _f.car_5;
                 _f.other_car++;
             }
         }
@@ -170,7 +168,7 @@ void update_positions(void)
         for (_f.other_car = 0; _f.other_car < 0x1a; _f.other_car++) {
             cars[_f.local_438[_f.other_car]].position = _f.other_car;
             *(short *)(car_order + _f.other_car * 2) = _f.local_438[_f.other_car];
-            *(int *)((char *)&_f.car_9 + _f.other_car * 4) = _f.local_438[_f.other_car];
+            *(int *)((char *)_f.car_9 + _f.other_car * 4) = _f.local_438[_f.other_car];
         }
         if (network_mode != 0 && network_player == 0 && race_view_on != 0) {
             _f.local_478 = (int)_f.local_493;
@@ -239,7 +237,7 @@ void update_positions(void)
             focus_car = _f.car_7;
         }
         for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
-            _f.car_8 = *(int *)((char *)&_f.car_9 + _f.other_car * 4);
+            _f.car_8 = *(int *)((char *)_f.car_9 + _f.other_car * 4);
             _f.car_8 = _f.other_car;
             _f.local_438[_f.other_car] = _f.car_8;
             if (!((cars[_f.car_8].status == 5 || cars[_f.car_8].status == 0x19 ? 1 : 0) != 0)) {
@@ -280,9 +278,9 @@ void update_positions(void)
             }
         }
         for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
-            *(int *)((char *)&_f.car_9 + _f.other_car * 4) = _f.local_438[_f.other_car];
+            *(int *)((char *)_f.car_9 + _f.other_car * 4) = _f.local_438[_f.other_car];
         }
-        _f.car_4 = _f.car_9;
+        _f.car_4 = _f.car_9[0];
         if (cars[focus_car].position < 6 || (unsigned char)team_transport[race_team].cars_sent_out == 0) {
             _f.car_7 = 0;
         }
@@ -303,13 +301,13 @@ void update_positions(void)
         _f.y = 0x20;
         for (; (_f.local_4 + 0) > _f.j; _f.j++) {
             _f.y += 0xf;
-            _f.car_5 = *(int *)((char *)&_f.car_9 + _f.count_2 * 4);
+            _f.car_5 = *(int *)((char *)_f.car_9 + _f.count_2 * 4);
             fill_area(0x1e, _f.y, 0x104, 0xf, 0xb);
             cars[_f.car_5].field_010 = cars[_f.car_5].position;
             _f.driver = cars[_f.car_5].driver;
             draw_text(driver_name(_f.driver), 0x2e, _f.y, 0);
-            sprintf((int)&_f.text_8, "%d", cars[_f.car_5].lap);
-            draw_text((int)&_f.text_8, 0x120 - text_width((int)&_f.text_8, 0), _f.y, 0);
+            sprintf((int)_f.text_8, "%d", cars[_f.car_5].lap);
+            draw_text((int)_f.text_8, 0x120 - text_width((int)_f.text_8, 0), _f.y, 0);
             draw_text((int)(team_names + teams[cars[_f.car_5].team].name * 0x14), 0x9f, _f.y, 0);
             if (cars[_f.car_5].state == 0x82) {
                 draw_text(load_text(0x1c00), 0x21, _f.y, 0);
@@ -318,26 +316,26 @@ void update_positions(void)
             else {
                 draw_number(_f.j + 1, 0x21, _f.y, 0);
                 if ((cars[_f.car_5].laps_since_pit < 0 && cars[_f.car_5].lap > 1 && cars[_f.car_4].last_split == 0) || cars[_f.car_5].state == 0x8d || (char)car_is_in_pits(_f.car_5) != 0) {
-                    strcpy((int)&_f.text_8, load_text(0x2671));
+                    strcpy((int)_f.text_8, load_text(0x2671));
                 }
                 else {
                     if (session_type == 5 && cars[_f.car_5].laps_since_pit <= 1 && cars[_f.car_5].time_at_split_1[0] == -1) {
-                        strcpy((int)&_f.text_8, load_text(0x2672));
+                        strcpy((int)_f.text_8, load_text(0x2672));
                     }
                     else {
                         if (session_type != 5 || cars[_f.car_5].state == 0x87) {
                             if (session_type == 5) {
-                                sprintf((int)&_f.text_8, "%.1d.%.2d:%.2d.%.3d", cars[_f.car_5].race_hours, cars[_f.car_5].race_minutes, cars[_f.car_5].race_seconds, cars[*(int *)((char *)&_f.car_9 + _f.count_2 * 4)].race_fraction);
+                                sprintf((int)_f.text_8, "%.1d.%.2d:%.2d.%.3d", cars[_f.car_5].race_hours, cars[_f.car_5].race_minutes, cars[_f.car_5].race_seconds, cars[*(int *)((char *)_f.car_9 + _f.count_2 * 4)].race_fraction);
                             }
                             else {
-                                sprintf((int)&_f.text_8, "%.2d:%.2d.%.3d", cars[_f.car_5].lap_minutes, cars[_f.car_5].lap_seconds, cars[_f.car_5].lap_fraction);
+                                sprintf((int)_f.text_8, "%.2d:%.2d.%.3d", cars[_f.car_5].lap_minutes, cars[_f.car_5].lap_seconds, cars[_f.car_5].lap_fraction);
                             }
                         }
                         else {
                             _f.lap_time = gap_between_cars(_f.car_4, _f.car_5);
                             if (_f.lap_time.unknown_00 == 0) {
                                 if (_f.j == 0) {
-                                    _f.text_8 = 0;
+                                    _f.text_8[0] = 0;
                                 }
                                 else {
                                     if (_f.lap_time.is_clean != 0 && _f.car_4 != _f.car_5) {
@@ -348,41 +346,41 @@ void update_positions(void)
                                             draw_text("-", 0xd2, _f.y, 0);
                                         }
                                     }
-                                    sprintf((int)&_f.text_8, "%.2d:%.2d.%.3d", abs(_f.lap_time.minutes), abs(_f.lap_time.seconds), abs(_f.lap_time.fraction));
+                                    sprintf((int)_f.text_8, "%.2d:%.2d.%.3d", abs(_f.lap_time.minutes), abs(_f.lap_time.seconds), abs(_f.lap_time.fraction));
                                 }
                             }
                             else {
-                                strcpy((int)&_f.text_8, load_text(0x2672));
+                                strcpy((int)_f.text_8, load_text(0x2672));
                             }
                         }
                     }
                 }
                 if (_f.j != 0) {
-                    draw_text((int)&_f.text_8, 0xd8, _f.y, 0);
+                    draw_text((int)_f.text_8, 0xd8, _f.y, 0);
                 }
             }
             _f.count_2++;
         }
         if (_f.car_7 == 0 && session_type == 5 && car_count != 0) {
             if ((char)car_is_in_pits(_f.car_4) != 0 || (cars[_f.car_4].laps_since_pit <= 0 && cars[_f.car_4].lap > 1 && cars[_f.car_4].last_split == 0) || cars[_f.car_4].state == 0x8d) {
-                strcpy((int)&_f.text_8, load_text(0x2671));
+                strcpy((int)_f.text_8, load_text(0x2671));
             }
             else {
                 if ((race_flags & 8) != 0) {
-                    sprintf((int)&_f.text_8, "%d:%.2d:%.2d.%.3d", cars[_f.car_9].lap_hours, cars[_f.car_9].lap_minutes, cars[_f.car_9].lap_seconds, cars[_f.car_9].lap_fraction);
+                    sprintf((int)_f.text_8, "%d:%.2d:%.2d.%.3d", cars[_f.car_9[0]].lap_hours, cars[_f.car_9[0]].lap_minutes, cars[_f.car_9[0]].lap_seconds, cars[_f.car_9[0]].lap_fraction);
                 }
                 else {
                     _f.j = last_split_passed(_f.car_4);
                     if (cars[_f.car_4].laps_since_pit <= 1 && cars[_f.car_4].time_at_split_1[0] == -1) {
-                        strcpy((int)&_f.text_8, load_text(0x2672));
+                        strcpy((int)_f.text_8, load_text(0x2672));
                     }
                     else {
                         _f.split_record = split_time(_f.car_4, _f.j);
-                        sprintf((int)&_f.text_8, "%d:%.2d:%.2d.%.3d", *(short *)(_f.split_record + 2), *(short *)(_f.split_record + 4), *(short *)(_f.split_record + 6), *(short *)(_f.split_record + 8));
+                        sprintf((int)_f.text_8, "%d:%.2d:%.2d.%.3d", *(short *)(_f.split_record + 2), *(short *)(_f.split_record + 4), *(short *)(_f.split_record + 6), *(short *)(_f.split_record + 8));
                     }
                 }
             }
-            draw_text((int)&_f.text_8, 0xd8, 0x2f, 0);
+            draw_text((int)_f.text_8, 0xd8, 0x2f, 0);
         }
         redraw_whole_window();
         pop_window();

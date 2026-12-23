@@ -19,9 +19,9 @@ int engine_terms_panel_action(void);
 
 void show_engine_terms_panel(void)
 {
-    int local_4;
+    int unread;
 
-    local_4 = 0;
+    unread = 0;
     kept_choice = page_subject;
     open_panel(load_text(0x242c), 0x140, 0xdc, 0, draw_engine_terms_panel, engine_terms_panel_action);
     panel_x = 0x10e;

@@ -4,15 +4,6 @@
 
 #include "text.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
 extern char compare_unsigned[];
 extern short page_context;
 extern int page_choice_1;
@@ -64,114 +55,109 @@ struct range {
     int unknown_08;
 };
 
-void draw_mechanics_report_page(void)
-{
-#pragma pack(push, 1)
-    struct {
-        int seat;
-        int i;
-        int component;
-        int team;
-        int local_7f4;
-        int table;
-        unsigned char local_7ec;
-        char pad_1[1];
-        int local_7ea;
-        unsigned char local_7e6;
-        char pad_2[1];
-        int local_7e4;
-        unsigned char local_7e0;
-        char pad_3[151];
-        struct range range[40];
-        int value;
-        int part;
-        int local_560;
-        int part_3;
-        int j;
-        int text_17;
-        int y;
-        int line_progress_10;
-        char reasons[8][100];
-        int x;
-        int height;
-        int other_part;
-        int y_2;
-        int local_218[4];
-        int width;
-        int last;
-        char text_18;
-        char pad_29[499];
-        int count;
-        int local_8;
-        int first;
-    } _f;
+/* The parts that can be changed, sorted by condition; 100 is as new. */
+#pragma pack(push, 2)
+struct part_condition {
+    int condition;
+    unsigned char component;
+};
 #pragma pack(pop)
 
-    _f.x = 0xaa;
-    _f.width = 0x190;
-    _f.y = 0x6e;
-    _f.height = 0x10;
-    _f.local_218[0] = 0xc;
-    _f.local_218[1] = 0xb;
-    _f.local_218[2] = 1;
-    _f.local_218[3] = 0x11;
+void draw_mechanics_report_page(void)
+{
+    int count_8;
+    int part_9;
+    struct part_condition the_parts[28];
+    int other_part_2;
+    int local_218[4];
+    char this_text[500];
+    int n;
+    int g;
+    int y_5;
+    int this_component;
+    int i;
+    int team_m;
+    int unread_2;
+    int the_first;
+    struct range range_2[40];
+    int local_5;
+    int value;
+    int the_text;
+    int line_progress_5;
+    int width_m;
+    char reasons_5[8][100];
+    int y;
+    int the_last;
+    int part_k;
+    int seat_a;
+    int local_14;
+    int the_height;
+
+    g = 0xaa;
+    width_m = 0x190;
+    y = 0x6e;
+    the_height = 0x10;
+    local_218[0] = 0xc;
+    local_218[1] = 0xb;
+    local_218[2] = 1;
+    local_218[3] = 0x11;
     work_out_performance(0);
-    memset((int)_f.range, 0, 0x1e0);
-    for (_f.local_7f4 = 0; _f.local_7f4 < 0x28; _f.local_7f4++) {
-        _f.range[_f.local_7f4].least = 0x7fff;
+    memset((int)range_2, 0, 0x1e0);
+    for (local_5 = 0; local_5 < 0x28; local_5++) {
+        range_2[local_5].least = 0x7fff;
     }
-    _f.other_part = (int)(chassis[page_choice_1][page_choice_2].part);
-    for (_f.team = 0; _f.team < 0xd; _f.team++) {
-        if (teams[_f.team].control != 2) {
-            for (_f.seat = 0; _f.seat < 3; _f.seat++) {
-                _f.part = (int)(chassis[_f.team][_f.seat].part);
-                for (_f.component = 0; _f.component < 0x13; _f.component++) {
-                    part_name(_f.team, _f.seat, _f.component, 0, (int)&_f.line_progress_10);
-                    if (_f.range[_f.component].most < _f.line_progress_10) {
-                        _f.range[_f.component].most = _f.line_progress_10;
+    other_part_2 = (int)(chassis[page_choice_1][page_choice_2].part);
+    for (team_m = 0; team_m < 0xd; team_m++) {
+        if (teams[team_m].control != 2) {
+            for (seat_a = 0; seat_a < 3; seat_a++) {
+                part_k = (int)(chassis[team_m][seat_a].part);
+                for (this_component = 0; this_component < 0x13; this_component++) {
+                    part_name(team_m, seat_a, this_component, 0, (int)&line_progress_5);
+                    if (range_2[this_component].most < line_progress_5) {
+                        range_2[this_component].most = line_progress_5;
                     }
-                    if (_f.range[_f.component].least > _f.line_progress_10) {
-                        _f.range[_f.component].least = _f.line_progress_10;
-                    }
-                }
-                for (_f.component = 0; _f.component < 9; _f.component++) {
-                    _f.line_progress_10 = teams[_f.team].line_progress[_f.component];
-                    if (_f.range[_f.component + 0x13].most < _f.line_progress_10) {
-                        _f.range[_f.component + 0x13].most = _f.line_progress_10;
-                    }
-                    if (_f.range[_f.component + 0x13].least > _f.line_progress_10) {
-                        _f.range[_f.component + 0x13].least = _f.line_progress_10;
+                    if (range_2[this_component].least > line_progress_5) {
+                        range_2[this_component].least = line_progress_5;
                     }
                 }
-                if (*(short *)(_f.part + 0x80) > _f.range[31].most) {
-                    _f.range[31].most = *(short *)(_f.part + 0x80);
+                for (this_component = 0; this_component < 9; this_component++) {
+                    line_progress_5 = teams[team_m].line_progress[this_component];
+                    if (range_2[this_component + 0x13].most < line_progress_5) {
+                        range_2[this_component + 0x13].most = line_progress_5;
+                    }
+                    if (range_2[this_component + 0x13].least > line_progress_5) {
+                        range_2[this_component + 0x13].least = line_progress_5;
+                    }
                 }
-                if (*(short *)(_f.part + 0x80) < _f.range[31].least) {
-                    _f.range[31].least = *(short *)(_f.part + 0x80);
+                if (*(short *)(part_k + 0x80) > range_2[31].most) {
+                    range_2[31].most = *(short *)(part_k + 0x80);
                 }
-                if (*(short *)(_f.part + 0x82) > _f.range[30].most) {
-                    _f.range[30].most = *(short *)(_f.part + 0x82);
+                if (*(short *)(part_k + 0x80) < range_2[31].least) {
+                    range_2[31].least = *(short *)(part_k + 0x80);
                 }
-                if (*(short *)(_f.part + 0x82) < _f.range[30].least) {
-                    _f.range[30].least = *(short *)(_f.part + 0x82);
+                if (*(short *)(part_k + 0x82) > range_2[30].most) {
+                    range_2[30].most = *(short *)(part_k + 0x82);
                 }
-                if (*(short *)(_f.part + 0x7c) > _f.range[32].most) {
-                    _f.range[32].most = *(short *)(_f.part + 0x7c);
+                if (*(short *)(part_k + 0x82) < range_2[30].least) {
+                    range_2[30].least = *(short *)(part_k + 0x82);
                 }
-                if (*(short *)(_f.part + 0x7c) < _f.range[32].least) {
-                    _f.range[32].least = *(short *)(_f.part + 0x7c);
+                if (*(short *)(part_k + 0x7c) > range_2[32].most) {
+                    range_2[32].most = *(short *)(part_k + 0x7c);
                 }
-                if (*(short *)(_f.part + 0x7e) > _f.range[34].most) {
-                    _f.range[34].most = *(short *)(_f.part + 0x7e);
+                if (*(short *)(part_k + 0x7c) < range_2[32].least) {
+                    range_2[32].least = *(short *)(part_k + 0x7c);
                 }
-                if (*(short *)(_f.part + 0x7e) < _f.range[34].least) {
-                    _f.range[34].least = *(short *)(_f.part + 0x7e);
+                if (*(short *)(part_k + 0x7e) > range_2[34].most) {
+                    range_2[34].most = *(short *)(part_k + 0x7e);
                 }
-                if (engines[teams[_f.team].engine].horsepower > _f.range[33].most) {
-                    _f.range[33].most = engines[teams[_f.team].engine].horsepower;
+                if (*(short *)(part_k + 0x7e) < range_2[34].least) {
+                    range_2[34].least = *(short *)(part_k + 0x7e);
                 }
-                if (engines[teams[_f.team].engine].horsepower < _f.range[33].least) {
-                    _f.range[33].least = engines[teams[_f.team].engine].horsepower;
+                if (engines[teams[team_m].engine].horsepower > range_2[33].most) {
+                    range_2[33].most = engines[teams[team_m].engine].horsepower;
+                }
+                if (engines[teams[team_m].engine].horsepower < range_2[33].least) {
+                    range_2[33].least = engines[teams[team_m].engine].horsepower;
                 }
             }
         }
@@ -181,271 +167,271 @@ void draw_mechanics_report_page(void)
     text_colour = 0xb;
     draw_text(load_text(0x264e), 0x1e, 0x4a, 4);
     if (page_context == 7) {
-        _f.local_7f4 = find_driver(page_choice_1, page_choice_2) - 1;
-        if (_f.local_7f4 != -1) {
-            load_helmet(_f.local_7f4);
+        local_5 = find_driver(page_choice_1, page_choice_2) - 1;
+        if (local_5 != -1) {
+            load_helmet(local_5);
             draw_picture(0, 0x21f, 0x20, 0x40, 0x40, scratch_buffer);
             text_colour = 0xb;
-            draw_text(driver_name(_f.local_7f4), 0x212 - text_width(driver_name(_f.local_7f4), 0), 0x2d, 0);
+            draw_text(driver_name(local_5), 0x212 - text_width(driver_name(local_5), 0), 0x2d, 0);
         }
         else {
             draw_text(load_text(0x19e8), 0x212 - text_width(load_text(0x19e8), 0), 0x2d, 0);
         }
     }
     text_colour = 0xdc;
-    for (_f.j = 0; _f.j < 6; _f.j++) {
-        _f.text_18 = 0;
-        _f.count = 0;
-        switch (_f.j) {
+    for (i = 0; i < 6; i++) {
+        this_text[0] = 0;
+        count_8 = 0;
+        switch (i) {
         case 0:
-            _f.value = *(short *)(_f.other_part + 0x82);
-            _f.last = _f.range[30].most;
-            _f.first = 0;
-            if (engines[teams[page_choice_1].engine].horsepower != _f.range[33].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), load_text(0x265a));
+            value = *(short *)(other_part_2 + 0x82);
+            the_last = range_2[30].most;
+            the_first = 0;
+            if (engines[teams[page_choice_1].engine].horsepower != range_2[33].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), load_text(0x265a));
             }
-            if ((rules.banned_driver_aids & 4) == 0 && teams[page_choice_1].line_progress[2] != _f.range[21].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 21 * 4));
+            if ((rules.banned_driver_aids & 4) == 0 && teams[page_choice_1].line_progress[2] != range_2[21].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 21 * 4));
             }
-            if (*(unsigned char *)(_f.other_part + 5) != _f.range[5].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 5 * 4));
+            if (*(unsigned char *)(other_part_2 + 5) != range_2[5].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 5 * 4));
             }
-            if (*(unsigned char *)(_f.other_part + 6) != _f.range[6].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 6 * 4));
+            if (*(unsigned char *)(other_part_2 + 6) != range_2[6].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 6 * 4));
             }
-            if (_f.count > 3) {
-                _f.count = 3;
+            if (count_8 > 3) {
+                count_8 = 3;
             }
-            if (_f.count == 0) {
-                strcpy((int)&_f.text_18, load_text(0x2658));
-                _f.value = _f.last;
+            if (count_8 == 0) {
+                strcpy((int)this_text, load_text(0x2658));
+                value = the_last;
             }
             else {
-                sprintf((int)&_f.text_18, load_text(_f.count + 0x264f), (int)_f.reasons[0], (int)_f.reasons[1], (int)_f.reasons[2], (int)_f.reasons[3]);
+                sprintf((int)this_text, load_text(count_8 + 0x264f), (int)reasons_5[0], (int)reasons_5[1], (int)reasons_5[2], (int)reasons_5[3]);
             }
             if (gearbox_is_strong_enough(page_choice_1, page_choice_2, engines[teams[page_choice_1].engine].horsepower) == 0) {
-                strcat((int)&_f.text_18, "~");
-                strcat(strchr((int)&_f.text_18, 0), load_text(0x2657));
+                strcat((int)this_text, "~");
+                strcat(strchr((int)this_text, 0), load_text(0x2657));
             }
             if (cooling_is_good_enough(page_choice_1, page_choice_2) == 0) {
-                strcat((int)&_f.text_18, "~");
-                strcat(strchr((int)&_f.text_18, 0), load_text(0x265b));
-                for (_f.i = 0; _f.i < 4; _f.i++) {
-                    _f.component = _f.local_218[_f.i];
-                    if (part_can_be_changed(page_choice_1, page_choice_2, _f.component) != 0) {
-                        part_name(page_choice_1, page_choice_2, _f.component, 0, (int)&_f.part_3);
-                        if (teams[(&player_team)[0]].part_owned[_f.component][_f.part_3 + 1] < 0x10) {
-                            sprintf(strchr((int)&_f.text_18, 0), load_text(0x265e), *(int *)(component_names + _f.component * 4));
-                            _f.local_7f4 = 0;
-                            _f.i = 0x64;
+                strcat((int)this_text, "~");
+                strcat(strchr((int)this_text, 0), load_text(0x265b));
+                for (n = 0; n < 4; n++) {
+                    this_component = local_218[n];
+                    if (part_can_be_changed(page_choice_1, page_choice_2, this_component) != 0) {
+                        part_name(page_choice_1, page_choice_2, this_component, 0, (int)&part_9);
+                        if (teams[(&player_team)[0]].part_owned[this_component][part_9 + 1] < 0x10) {
+                            sprintf(strchr((int)this_text, 0), load_text(0x265e), *(int *)(component_names + this_component * 4));
+                            local_5 = 0;
+                            n = 0x64;
                         }
                     }
                 }
-                if (_f.i < 0x64) {
-                    for (_f.i = 0; _f.i < 4; _f.i++) {
-                        _f.component = _f.local_218[_f.i];
-                        if (teams[player_team].part_owned[_f.component][*(unsigned char *)(part_count + _f.component) - 1] != *(unsigned char *)(part_count + _f.component) - 1) {
-                            sprintf(strchr((int)&_f.text_18, 0), load_text(0x265f), *(int *)(component_names + _f.component * 4));
-                            _f.local_7f4 = 0;
-                            _f.i = 0x64;
+                if (n < 0x64) {
+                    for (n = 0; n < 4; n++) {
+                        this_component = local_218[n];
+                        if (teams[player_team].part_owned[this_component][*(unsigned char *)(part_count + this_component) - 1] != *(unsigned char *)(part_count + this_component) - 1) {
+                            sprintf(strchr((int)this_text, 0), load_text(0x265f), *(int *)(component_names + this_component * 4));
+                            local_5 = 0;
+                            n = 0x64;
                         }
                     }
                 }
             }
             break;
         case 1:
-            _f.value = *(short *)(_f.other_part + 0x80);
-            _f.last = _f.range[31].most;
-            _f.first = 0;
-            if ((rules.banned_driver_aids & 4) == 0 && teams[page_choice_1].line_progress[2] != _f.range[21].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 21 * 4));
+            value = *(short *)(other_part_2 + 0x80);
+            the_last = range_2[31].most;
+            the_first = 0;
+            if ((rules.banned_driver_aids & 4) == 0 && teams[page_choice_1].line_progress[2] != range_2[21].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 21 * 4));
             }
-            if ((rules.banned_driver_aids & 0x40) == 0 && teams[page_choice_1].line_progress[6] != _f.range[25].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 25 * 4));
+            if ((rules.banned_driver_aids & 0x40) == 0 && teams[page_choice_1].line_progress[6] != range_2[25].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 25 * 4));
             }
-            if ((rules.banned_driver_aids & 0x20) == 0 && teams[page_choice_1].line_progress[5] != _f.range[24].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 24 * 4));
+            if ((rules.banned_driver_aids & 0x20) == 0 && teams[page_choice_1].line_progress[5] != range_2[24].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 24 * 4));
             }
-            if (*(unsigned char *)(_f.other_part + 6) != _f.range[6].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 6 * 4));
+            if (*(unsigned char *)(other_part_2 + 6) != range_2[6].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 6 * 4));
             }
-            if (_f.count == 0) {
-                strcpy((int)&_f.text_18, load_text(0x2659));
-                _f.value = _f.last;
+            if (count_8 == 0) {
+                strcpy((int)this_text, load_text(0x2659));
+                value = the_last;
             }
             else {
-                if (_f.count > 3) {
-                    _f.count = 3;
+                if (count_8 > 3) {
+                    count_8 = 3;
                 }
-                sprintf((int)&_f.text_18, load_text(_f.count + 0x264f), (int)_f.reasons[0], (int)_f.reasons[1], (int)_f.reasons[2], (int)_f.reasons[3]);
+                sprintf((int)this_text, load_text(count_8 + 0x264f), (int)reasons_5[0], (int)reasons_5[1], (int)reasons_5[2], (int)reasons_5[3]);
             }
             break;
         case 2:
-            _f.value = _f.range[34].most + _f.range[34].least - *(short *)(_f.other_part + 0x7e);
-            _f.last = _f.range[34].most;
-            _f.first = _f.range[34].least;
-            _f.count = 0;
-            if (*(short *)(_f.other_part + 0x7a) < season_number) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), load_text(0x265d));
+            value = range_2[34].most + range_2[34].least - *(short *)(other_part_2 + 0x7e);
+            the_last = range_2[34].most;
+            the_first = range_2[34].least;
+            count_8 = 0;
+            if (*(short *)(other_part_2 + 0x7a) < season_number) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), load_text(0x265d));
             }
-            if (*(unsigned char *)(_f.other_part + 0xe) != _f.range[14].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 14 * 4));
+            if (*(unsigned char *)(other_part_2 + 0xe) != range_2[14].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 14 * 4));
             }
-            if (*(unsigned char *)(_f.other_part + 0xd) != _f.range[13].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 13 * 4));
+            if (*(unsigned char *)(other_part_2 + 0xd) != range_2[13].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 13 * 4));
             }
-            if (*(unsigned char *)(_f.other_part + 0xb) != _f.range[11].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 11 * 4));
+            if (*(unsigned char *)(other_part_2 + 0xb) != range_2[11].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 11 * 4));
             }
-            if ((rules.banned_driver_aids & 0x10) == 0 && teams[page_choice_1].line_progress[4] != _f.range[23].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 23 * 4));
+            if ((rules.banned_driver_aids & 0x10) == 0 && teams[page_choice_1].line_progress[4] != range_2[23].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 23 * 4));
             }
-            if (*(unsigned char *)(_f.other_part + 0x11) != _f.range[17].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 17 * 4));
+            if (*(unsigned char *)(other_part_2 + 0x11) != range_2[17].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 17 * 4));
             }
-            if (*(unsigned char *)(_f.other_part + 0xc) != _f.range[12].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 12 * 4));
+            if (*(unsigned char *)(other_part_2 + 0xc) != range_2[12].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 12 * 4));
             }
-            if (*(unsigned char *)(_f.other_part + 0x12) != _f.range[18].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 18 * 4));
+            if (*(unsigned char *)(other_part_2 + 0x12) != range_2[18].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 18 * 4));
             }
-            if (_f.count == 0) {
-                strcpy((int)&_f.text_18, load_text(0x2660));
-                _f.value = _f.last;
+            if (count_8 == 0) {
+                strcpy((int)this_text, load_text(0x2660));
+                value = the_last;
             }
             else {
-                if (_f.count > 3) {
-                    _f.count = 3;
+                if (count_8 > 3) {
+                    count_8 = 3;
                 }
-                sprintf((int)&_f.text_18, load_text(_f.count + 0x264f), (int)_f.reasons[0], (int)_f.reasons[1], (int)_f.reasons[2], (int)_f.reasons[3]);
+                sprintf((int)this_text, load_text(count_8 + 0x264f), (int)reasons_5[0], (int)reasons_5[1], (int)reasons_5[2], (int)reasons_5[3]);
             }
             break;
         case 3:
-            _f.value = ((&_f.range[32].most)[0]) + _f.range[32].least - *(short *)(_f.other_part + 0x7c);
-            _f.last = _f.range[32].most;
-            _f.first = _f.range[32].least;
-            if ((rules.banned_driver_aids & 0x100) == 0 && teams[page_choice_1].line_progress[8] != _f.range[27].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 27 * 4));
+            value = ((&range_2[32].most)[0]) + range_2[32].least - *(short *)(other_part_2 + 0x7c);
+            the_last = range_2[32].most;
+            the_first = range_2[32].least;
+            if ((rules.banned_driver_aids & 0x100) == 0 && teams[page_choice_1].line_progress[8] != range_2[27].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 27 * 4));
             }
-            if ((rules.banned_driver_aids & 0x80) == 0 && teams[page_choice_1].line_progress[7] != _f.range[26].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 26 * 4));
+            if ((rules.banned_driver_aids & 0x80) == 0 && teams[page_choice_1].line_progress[7] != range_2[26].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 26 * 4));
             }
-            if ((rules.banned_driver_aids & 8) == 0 && teams[page_choice_1].line_progress[3] != _f.range[22].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 22 * 4));
+            if ((rules.banned_driver_aids & 8) == 0 && teams[page_choice_1].line_progress[3] != range_2[22].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 22 * 4));
             }
-            if ((rules.banned_driver_aids & 1) == 0 && teams[page_choice_1].line_progress[0] != _f.range[19].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 19 * 4));
+            if ((rules.banned_driver_aids & 1) == 0 && teams[page_choice_1].line_progress[0] != range_2[19].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 19 * 4));
             }
             if (driver_aids_are_outdated(page_choice_1, page_choice_2) != 0) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 6 * 4));
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 6 * 4));
             }
-            if (*(unsigned char *)(_f.other_part + 4) != _f.range[4].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 4 * 4));
+            if (*(unsigned char *)(other_part_2 + 4) != range_2[4].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 4 * 4));
             }
-            if (*(unsigned char *)(_f.other_part + 3) != _f.range[3].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 3 * 4));
+            if (*(unsigned char *)(other_part_2 + 3) != range_2[3].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 3 * 4));
             }
-            if (*(unsigned char *)(_f.other_part + 8) != _f.range[7].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 7 * 4));
+            if (*(unsigned char *)(other_part_2 + 8) != range_2[7].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 7 * 4));
             }
-            if ((rules.banned_driver_aids & 2) == 0 && teams[page_choice_1].line_progress[1] != _f.range[20].most) {
-                strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + 20 * 4));
+            if ((rules.banned_driver_aids & 2) == 0 && teams[page_choice_1].line_progress[1] != range_2[20].most) {
+                strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 20 * 4));
             }
-            if (_f.count == 0) {
-                strcpy((int)&_f.text_18, load_text(0x265c));
-                _f.value = _f.last;
+            if (count_8 == 0) {
+                strcpy((int)this_text, load_text(0x265c));
+                value = the_last;
             }
             else {
-                if (_f.count > 3) {
-                    _f.count = 3;
+                if (count_8 > 3) {
+                    count_8 = 3;
                 }
                 do {
-                    sprintf((int)&_f.text_18, load_text(_f.count + 0x264f), (int)_f.reasons[0], (int)_f.reasons[1], (int)_f.reasons[2], (int)_f.reasons[3]);
-                    _f.count--;
-                } while (text_width((int)&_f.text_18, 0) > 0x1ae);
+                    sprintf((int)this_text, load_text(count_8 + 0x264f), (int)reasons_5[0], (int)reasons_5[1], (int)reasons_5[2], (int)reasons_5[3]);
+                    count_8--;
+                } while (text_width((int)this_text, 0) > 0x1ae);
             }
-            for (_f.local_7f4 = 0; _f.local_7f4 < 0x13; _f.local_7f4++) {
-                if (*(unsigned char *)(((&_f.local_7f4)[0]) + _f.other_part + 0x56) == 0 && part_can_be_changed(_f.team, _f.seat, _f.local_7f4) != 0) {
-                    sprintf((int)&_f.text_18, load_text(0x2709), *(int *)(component_names + _f.local_7f4 * 4));
+            for (local_5 = 0; local_5 < 0x13; local_5++) {
+                if (*(unsigned char *)(((&local_5)[0]) + other_part_2 + 0x56) == 0 && part_can_be_changed(team_m, seat_a, local_5) != 0) {
+                    sprintf((int)this_text, load_text(0x2709), *(int *)(component_names + local_5 * 4));
                     break;
                 }
             }
             if (teams[page_choice_1].chassis_test_laps < 0x12c) {
-                strcpy((int)&_f.text_18, load_text(0x2710));
+                strcpy((int)this_text, load_text(0x2710));
             }
             if (teams[page_choice_1].engine_test_laps < 0x64) {
-                strcpy((int)&_f.text_18, load_text(0x2710));
+                strcpy((int)this_text, load_text(0x2710));
             }
             break;
         case 5:
-            _f.value = *(short *)(_f.other_part + 0x74);
-            _f.last = rules.minimum_weight;
-            _f.first = 0;
-            if ((_f.last + 0) > _f.value) {
-                sprintf((int)&_f.text_18, load_text(0x2648), _f.last - _f.value);
+            value = *(short *)(other_part_2 + 0x74);
+            the_last = rules.minimum_weight;
+            the_first = 0;
+            if ((the_last + 0) > value) {
+                sprintf((int)this_text, load_text(0x2648), the_last - value);
             }
             else {
-                if ((_f.last + 0) == _f.value) {
-                    sprintf((int)&_f.text_18, load_text(0x2649));
+                if ((the_last + 0) == value) {
+                    sprintf((int)this_text, load_text(0x2649));
                 }
                 else {
-                    sprintf((int)&_f.text_18, load_text(0x264a), _f.value - _f.last);
-                    strcat((int)&_f.text_18, "~");
-                    for (_f.component = 0; _f.component < 0x13 && _f.count < 3; _f.component++) {
-                        if (part_can_be_changed(page_choice_1, page_choice_2, _f.component) != 0) {
-                            part_name(page_choice_1, page_choice_2, _f.component, 0, (int)&_f.part_3);
-                            for (_f.local_7f4 = 0xf; _f.local_7f4 >= 0; _f.local_7f4--) {
-                                if (((unsigned char (*)[16])(&teams[player_team].part_owned[0][_f.local_7f4]))[_f.component][0] < *(unsigned char *)(part_count + _f.component) && parts[(_f.component << 4) + _f.part_3].score > parts[(_f.component << 4) + _f.local_7f4].score) {
-                                    strcpy((int)((char *)_f.reasons + _f.count++ * 100), *(int *)(component_names + _f.component * 4));
-                                    _f.local_7f4 = 0;
+                    sprintf((int)this_text, load_text(0x264a), value - the_last);
+                    strcat((int)this_text, "~");
+                    for (this_component = 0; this_component < 0x13 && count_8 < 3; this_component++) {
+                        if (part_can_be_changed(page_choice_1, page_choice_2, this_component) != 0) {
+                            part_name(page_choice_1, page_choice_2, this_component, 0, (int)&part_9);
+                            for (local_5 = 0xf; local_5 >= 0; local_5--) {
+                                if (((unsigned char (*)[16])(&teams[player_team].part_owned[0][local_5]))[this_component][0] < *(unsigned char *)(part_count + this_component) && parts[(this_component << 4) + part_9].score > parts[(this_component << 4) + local_5].score) {
+                                    strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + this_component * 4));
+                                    local_5 = 0;
                                 }
                             }
                         }
                     }
-                    if (_f.count > 3) {
-                        _f.count = 3;
+                    if (count_8 > 3) {
+                        count_8 = 3;
                     }
-                    if (_f.count != 0) {
-                        sprintf(strchr((int)&_f.text_18, 0), load_text(_f.count + 0x2661), (int)_f.reasons[0], (int)_f.reasons[1], (int)_f.reasons[2], (int)_f.reasons[3]);
+                    if (count_8 != 0) {
+                        sprintf(strchr((int)this_text, 0), load_text(count_8 + 0x2661), (int)reasons_5[0], (int)reasons_5[1], (int)reasons_5[2], (int)reasons_5[3]);
                     }
                 }
             }
-            _f.last <<= 1;
+            the_last <<= 1;
             break;
         case 4:
-            _f.local_560 = 0;
-            _f.local_8 = 0x7fff;
-            _f.value = 0;
-            _f.first = 0;
-            _f.component = 0;
-            _f.last = 0;
-            for (_f.local_7f4 = 0; _f.local_7f4 < 0x13; _f.local_7f4++) {
-                if (part_can_be_changed(page_choice_1, page_choice_2, _f.local_7f4) != 0) {
-                    _f.last += 0x64;
-                    _f.value += *(short *)(_f.other_part + _f.local_7f4 * 2 + 0x2e);
-                    *(int *)((char *)&_f.table + _f.component * 6) = *(short *)(_f.other_part + _f.local_7f4 * 2 + 0x2e);
-                    *(char *)((char *)&_f.local_7ec + _f.component * 6) = (char)_f.local_7f4;
-                    _f.component++;
+            unread_2 = 0;
+            local_14 = 0x7fff;
+            value = 0;
+            the_first = 0;
+            this_component = 0;
+            the_last = 0;
+            for (local_5 = 0; local_5 < 0x13; local_5++) {
+                if (part_can_be_changed(page_choice_1, page_choice_2, local_5) != 0) {
+                    the_last += 0x64;
+                    value += *(short *)(other_part_2 + local_5 * 2 + 0x2e);
+                    the_parts[this_component].condition = *(short *)(other_part_2 + local_5 * 2 + 0x2e);
+                    the_parts[this_component].component = (char)local_5;
+                    this_component++;
                 }
             }
-            qsort((int)&_f.table, _f.component, 6, (int)compare_unsigned);
-            if (_f.table == 0x64) {
-                strcpy((int)&_f.text_18, load_text(0x264b));
+            qsort((int)the_parts, this_component, 6, (int)compare_unsigned);
+            if (the_parts[0].condition == 0x64) {
+                strcpy((int)this_text, load_text(0x264b));
             }
             else {
-                if ((unsigned int)_f.table >= 0x5a) {
-                    strcpy((int)&_f.text_18, load_text(0x3b88));
+                if ((unsigned int)the_parts[0].condition >= 0x5a) {
+                    strcpy((int)this_text, load_text(0x3b88));
                 }
                 else {
-                    if (_f.table == 0) {
-                        sprintf((int)&_f.text_18, load_text(0x264c), *(int *)(component_names + _f.local_7ec * 4));
+                    if (the_parts[0].condition == 0) {
+                        sprintf((int)this_text, load_text(0x264c), *(int *)(component_names + the_parts[0].component * 4));
                     }
                     else {
-                        sprintf((int)&_f.text_18, load_text(0x264d), *(int *)(component_names + _f.local_7ec * 4), *(short *)(_f.other_part + _f.local_7ec * 2 + 0x2e), *(int *)(component_names + _f.local_7e6 * 4), *(short *)(_f.other_part + _f.local_7e6 * 2 + 0x2e), *(int *)(component_names + _f.local_7e0 * 4), *(short *)(_f.other_part + _f.local_7e0 * 2 + 0x2e));
-                        if (text_width((int)&_f.text_18, 0) > 0x1ae || _f.local_7e4 == 0x64) {
-                            sprintf((int)&_f.text_18, load_text(0x2653), *(int *)(component_names + _f.local_7ec * 4), *(short *)(_f.other_part + _f.local_7ec * 2 + 0x2e), *(int *)(component_names + _f.local_7e6 * 4), *(short *)(_f.other_part + _f.local_7e6 * 2 + 0x2e));
-                            if (text_width((int)&_f.text_18, 0) > 0x1ae || _f.local_7ea == 0x64) {
-                                sprintf((int)&_f.text_18, load_text(0x26fe), *(int *)(component_names + _f.local_7ec * 4), *(short *)(_f.other_part + _f.local_7ec * 2 + 0x2e));
+                        sprintf((int)this_text, load_text(0x264d), *(int *)(component_names + the_parts[0].component * 4), *(short *)(other_part_2 + the_parts[0].component * 2 + 0x2e), *(int *)(component_names + the_parts[1].component * 4), *(short *)(other_part_2 + the_parts[1].component * 2 + 0x2e), *(int *)(component_names + the_parts[2].component * 4), *(short *)(other_part_2 + the_parts[2].component * 2 + 0x2e));
+                        if (text_width((int)this_text, 0) > 0x1ae || the_parts[2].condition == 0x64) {
+                            sprintf((int)this_text, load_text(0x2653), *(int *)(component_names + the_parts[0].component * 4), *(short *)(other_part_2 + the_parts[0].component * 2 + 0x2e), *(int *)(component_names + the_parts[1].component * 4), *(short *)(other_part_2 + the_parts[1].component * 2 + 0x2e));
+                            if (text_width((int)this_text, 0) > 0x1ae || the_parts[1].condition == 0x64) {
+                                sprintf((int)this_text, load_text(0x26fe), *(int *)(component_names + the_parts[0].component * 4), *(short *)(other_part_2 + the_parts[0].component * 2 + 0x2e));
                             }
                         }
                     }
@@ -453,25 +439,25 @@ void draw_mechanics_report_page(void)
             }
             break;
         }
-        _f.y_2 = _f.y;
+        y_5 = y;
         text_colour = 0xdc;
-        draw_text(load_text(_f.j + 0x25f8), 0x1e, _f.y + 2, 0);
-        if (_f.j == 5) {
-            draw_range_bar(_f.x, _f.y, _f.width, _f.height, 0xdc, 0x19, _f.first, _f.value, _f.last, 0);
-            draw_line((_f.width >> 1) + _f.x, _f.y - 2, (_f.width >> 1) + _f.x, ((&_f.height)[0]) + _f.y + 2, 0xa);
+        draw_text(load_text(i + 0x25f8), 0x1e, y + 2, 0);
+        if (i == 5) {
+            draw_range_bar(g, y, width_m, the_height, 0xdc, 0x19, the_first, value, the_last, 0);
+            draw_line((width_m >> 1) + g, y - 2, (width_m >> 1) + g, ((&the_height)[0]) + y + 2, 0xa);
         }
         else {
-            draw_range_bar(_f.x, _f.y, _f.width, _f.height, 0x5b, 0xe0, _f.first, _f.value, _f.last, 0);
+            draw_range_bar(g, y, width_m, the_height, 0x5b, 0xe0, the_first, value, the_last, 0);
         }
         text_colour = 0xb;
-        draw_text((int)&_f.text_18, _f.x, _f.y + 0x13, 0);
-        _f.text_17 = (int)&_f.text_18;
-        while ((_f.text_17 = strchr(_f.text_17, 0x7e)) != 0) {
-            _f.y += 0x10;
-            _f.text_17++;
+        draw_text((int)this_text, g, y + 0x13, 0);
+        the_text = (int)this_text;
+        while ((the_text = strchr(the_text, 0x7e)) != 0) {
+            y += 0x10;
+            the_text++;
         }
-        _f.y += 0x28;
-        draw_bevel(0x19, _f.y_2 - 5, 0x262, _f.y - 5, 0xa, 0xa, 0);
-        draw_line(_f.x - 5, _f.y_2 - 5, _f.x - 5, _f.y - 5, 0xa);
+        y += 0x28;
+        draw_bevel(0x19, y_5 - 5, 0x262, y - 5, 0xa, 0xa, 0);
+        draw_line(g - 5, y_5 - 5, g - 5, y - 5, 0xa);
     }
 }

@@ -23,9 +23,8 @@ extern int toupper();
 int find_media_folder(void)
 {
     unsigned char letter;
-    char local_90_a;
+    char local_90_a[20];
     char this_name[200];
-    char local_8c_p[16];
     int file;
     char buffer_a[20];
     char buffer[4];
@@ -34,9 +33,9 @@ int find_media_folder(void)
     int f;
 
     local_4_l = 0;
-    GetPrivateProfileStringA("GPM_PATHS", "CD", "d:\\", (int)&local_90_a, 0x14, "GPM2MICP.INI");
+    GetPrivateProfileStringA("GPM_PATHS", "CD", "d:\\", (int)local_90_a, 0x14, "GPM2MICP.INI");
     letter = game_folder;
-    *(char *)media_folder = local_90_a;
+    *(char *)media_folder = local_90_a[0];
     sprintf((int)(media_folder + 1), ":\\gpm2\\tunnel1.wtd");
     while (local_4_l == 0) {
         if (toupper(*(char *)media_folder) == toupper(letter)) {

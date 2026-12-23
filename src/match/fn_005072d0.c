@@ -40,14 +40,13 @@ void link_event(int event, int lparam)
 {
     int lparam_2;
     int this_lparam;
-    char unused_4[8];
     int lparam_4;
     int wparam_l;
     int lparam_5;
     int the_lparam;
     char unused_1[8];
     int this_data;
-    int data;
+    int data[3];
 
     the_lparam = lparam;
     lparam_2 = lparam;
@@ -89,9 +88,9 @@ void link_event(int event, int lparam)
         return;
     case 3:
         if (link_event_handler != 0) {
-            (*(int (*)())link_event_handler)(lparam_2, (int)&data);
+            (*(int (*)())link_event_handler)(lparam_2, (int)data);
         }
-        send_packet(4, 0, *(int *)(event + 0xa), 0, (int)&data);
+        send_packet(4, 0, *(int *)(event + 0xa), 0, (int)data);
         return;
     case 4:
         *(int *)(this_lparam + 0x14) = 1;
@@ -104,9 +103,9 @@ void link_event(int event, int lparam)
         return;
     case 5:
         if (link_extra_handler != 0) {
-            (*(int (*)())link_extra_handler)(event, lparam_5 + 4, (int)&data);
+            (*(int (*)())link_extra_handler)(event, lparam_5 + 4, (int)data);
         }
-        send_packet(6, 0, *(int *)(event + 0xa), 0, this_data, data);
+        send_packet(6, 0, *(int *)(event + 0xa), 0, this_data, data[0]);
         return;
     case 6:
         if (*(int *)player_question != 0) {
@@ -115,7 +114,7 @@ void link_event(int event, int lparam)
         return;
     case 7:
         if (link_event_handler != 0) {
-            (*(int (*)())link_event_handler)(lparam_2, (int)&data);
+            (*(int (*)())link_event_handler)(lparam_2, (int)data);
         }
         return;
     default:

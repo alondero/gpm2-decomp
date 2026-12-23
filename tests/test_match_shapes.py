@@ -424,6 +424,15 @@ def test_the_padding_behind_a_hidden_short_goes_with_it():
     assert "use(ticks++, _f.row);" in text and "pad_1" not in text and "int row;" in text
 
 
+def test_a_buffer_has_all_the_bytes_that_are_written_to_it():
+    text = function("    char text;\n    int row;\n    char unused_1[196];\n\n    text = 0;\n    row = 1;\n    strcpy((int)&text, 7);\n")
+    offsets = {"text": -204, "unused_1": -200, "row": -4}
+    new = match_shapes.with_buffers(text, offsets)[0]
+    assert "    char text[200];\n    int row;\n" in new and "unused_1" not in new
+    assert "    text[0] = 0;\n" in new and "strcpy((int)text, 7);" in new
+    assert match_shapes.with_buffers(text.replace("&text", "text"), offsets) == []
+
+
 FALSE_ARRAY = """extern unsigned char text_buffer;
 extern int app_instance;
 
@@ -486,6 +495,14 @@ def test_only_the_locals_below_every_other_one_can_be_hidden():
     assert blocker == "real" and "use(m++, real);" in versions[0] and "use(a);" in versions[0]
     versions, blocker = match_shapes.hidden_only(match_shapes.with_steps, text, {"b": -12, "a": -8, "real": -4})
     assert blocker is None and "use(n++);" in versions[0]
+
+
+@pytest.mark.skipif(not match.ORACLE.is_file(), reason="oracle executable not present")
+def test_no_buffer_is_declared_as_its_first_element():
+    paths = [path for path in match.source_files() if re.search(r"char (?:unused_|pad_)\w+\[", path.read_text(encoding="utf-8"))]
+    offsets = match_shapes.frames(paths)
+    short = {path.stem: [first.name for first, _ in match_shapes.short_buffers(path.read_text(encoding="utf-8"), offsets.get(path, {}))] for path in paths}
+    assert {name: found for name, found in short.items() if found} == {}
 
 
 @pytest.mark.skipif(not match.ORACLE.is_file(), reason="oracle executable not present")

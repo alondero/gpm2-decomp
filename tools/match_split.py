@@ -306,6 +306,26 @@ def structures():
     return _structures
 
 
+Sized = collections.namedtuple("Sized", "size")
+
+
+def known_structures(text):
+    """The structures of the headers and the ones that this file declares itself."""
+    known = dict(structures())
+    for found in re.finditer(r"(?m)^(?:#pragma pack\(push, (\d)\)\n)?struct (\w+) \{([^{}]*)\};", text):
+        offset, widest, limit = 0, 1, int(found[1] or 8)
+        for item in found[3].split(";")[:-1]:
+            parts = MEMBER.match(item.replace("\n", " "))
+            sizes = parts and size_of(parts[1], parts[2], parts[4], known)
+            if not sizes:
+                break
+            align = min(sizes[1], limit, 4)
+            offset, widest = offset + -offset % align + sizes[0], max(widest, align)
+        else:
+            known.setdefault(found[2], Sized(offset + -offset % widest))
+    return known
+
+
 def read_frame(text):
     """The Frame of a file whose locals sit in one structure, or None when it has none that can be split."""
     code = match_variables.code_only(text)
@@ -321,7 +341,7 @@ def read_frame(text):
     lengths = counted(code[:found.start()] + rest, variable, set(re.findall(r"(\w+)\s*\[", found[2])))
     if lengths is None:
         return None
-    parts = segments(found[2], found[0].startswith("#pragma"), structures(), lengths)
+    parts = segments(found[2], found[0].startswith("#pragma"), known_structures(code), lengths)
     if not parts or len(parts) == 1 and parts[0].inside:
         return None
     if re.search(r"\b(?:%s)\b" % "|".join(r"%s\s*\.\s*pad\w*" % variable for _ in (0,)), rest):
