@@ -36,10 +36,10 @@ extern int rand();
 void wear_car(int car)
 {
     int count_8;
-    int local_14;
+    int the_wing_wear;
     int component_8;
-    int local_15;
-    char local_9;
+    int wear_limit;
+    char setting_difference_6;
     int other_seat;
     int tyres_2;
     int other_part_l;
@@ -56,23 +56,23 @@ void wear_car(int car)
     }
     else {
         count_8 = tyre_wear(*(unsigned char *)(tyres_2), car);
-        local_9 = (char)cars[car].tyre_use - 0x17;
-        if (local_9 > 0) {
-            if (rand() * 0x17 / 0x7fff < local_9) {
+        setting_difference_6 = (char)cars[car].tyre_use - 0x17;
+        if (setting_difference_6 > 0) {
+            if (rand() * 0x17 / 0x7fff < setting_difference_6) {
                 count_8++;
             }
-            cars[car].stability = cars[car].stability + local_9 / 0xa + 1;
+            cars[car].stability = cars[car].stability + setting_difference_6 / 0xa + 1;
             if (tyre_temperature_level(car) == 2) {
                 report_car_incident(car, car_number(car), 0x76, 0);
             }
         }
         else {
-            if (local_9 < 0) {
-                local_9 = 0x17 - (char)cars[car].tyre_use;
-                if (rand() * 0x17 / 0x7fff < local_9) {
+            if (setting_difference_6 < 0) {
+                setting_difference_6 = 0x17 - (char)cars[car].tyre_use;
+                if (rand() * 0x17 / 0x7fff < setting_difference_6) {
                     count_8 >>= 1;
                 }
-                cars[car].stability = cars[car].stability - local_9 / 0xc;
+                cars[car].stability = cars[car].stability - setting_difference_6 / 0xc;
                 if (tyre_temperature_level(car) == -2) {
                     report_car_incident(car, car_number(car), 0x77, 0);
                 }
@@ -118,16 +118,16 @@ void wear_car(int car)
             (*(char *)(tyres_2 + 1))++;
             if (cars[car].fuel_laps > 0) {
                 cars[car].fuel_laps--;
-                local_9 = (char)cars[car].fuel_mix - 0x17;
-                if (local_9 > 0) {
-                    if (rand() * 0x3c / 0x7fff < local_9) {
+                setting_difference_6 = (char)cars[car].fuel_mix - 0x17;
+                if (setting_difference_6 > 0) {
+                    if (rand() * 0x3c / 0x7fff < setting_difference_6) {
                         cars[car].fuel_laps--;
                     }
                 }
                 else {
-                    if (local_9 < 0) {
-                        local_9 = 0x17 - (char)cars[car].fuel_mix;
-                        if (rand() * 0x3c / 0x7fff < local_9) {
+                    if (setting_difference_6 < 0) {
+                        setting_difference_6 = 0x17 - (char)cars[car].fuel_mix;
+                        if (rand() * 0x3c / 0x7fff < setting_difference_6) {
                             cars[car].fuel_laps++;
                         }
                     }
@@ -269,8 +269,8 @@ void wear_car(int car)
             }
         }
         if (cars[car].lap == session_track.laps - 0x15 && running_cars > 0xe) {
-            local_15 = *(unsigned char *)(other_part_l + 2) * 2 + 0x1a;
-            if (rand() * local_15 / 0x7fff == 1 && cars[car].top_gear == *(short *)(other_part_l + 0x2a)) {
+            wear_limit = *(unsigned char *)(other_part_l + 2) * 2 + 0x1a;
+            if (rand() * wear_limit / 0x7fff == 1 && cars[car].top_gear == *(short *)(other_part_l + 0x2a)) {
                 cars[car].top_gear--;
                 report_car_incident(car, car_number(car), 0x75, 0);
             }
@@ -281,19 +281,19 @@ void wear_car(int car)
                 count_8 = 0x11;
                 *(int *)(other_part_l + 0x84) |= 0x80;
             }
-            local_14 = *(short *)(other_part_l + 0x1a);
-            if (local_14 < -0x5a) {
-                local_14 = 0xb4;
+            the_wing_wear = *(short *)(other_part_l + 0x1a);
+            if (the_wing_wear < -0x5a) {
+                the_wing_wear = 0xb4;
             }
-            if (local_14 < 0) {
-                local_14 = 0;
+            if (the_wing_wear < 0) {
+                the_wing_wear = 0;
             }
-            if (local_14 < 0xa) {
+            if (the_wing_wear < 0xa) {
                 *(int *)(other_part_l + 0x84) |= 4;
                 count_8 = 0xc;
             }
             else {
-                if (local_14 > 0xaa) {
+                if (the_wing_wear > 0xaa) {
                     *(int *)(other_part_l + 0x84) |= 8;
                     count_8 = 0xc;
                 }

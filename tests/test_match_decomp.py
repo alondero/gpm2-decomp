@@ -140,9 +140,14 @@ def test_spelling_alternatives_leave_the_default_text_alone(session, stdcall):
 
 
 @needs_compiler
-def test_bucket_predicts_stack_slots():
+@pytest.mark.parametrize("names", [
+    ["local_4", "local_8_c", "local_40_p", "i", "count", "x1", "Total", "local_4b0_d"],
+    # Long names: the compiler works out the bucket in 32 bits, and what no longer fits is gone.
+    ["the_link_practice_kinds", "available_engineer_score", "first_race_picture_shown", "longest_driver_control_number", "session_manager_second_value"],
+])
+def test_bucket_predicts_stack_slots(names):
     """Names in rising bucket order get slots going away from ebp, whatever order they are declared in."""
-    names = sorted(["local_4", "local_8_c", "local_40_p", "i", "count", "x1", "Total", "local_4b0_d"], key=match_decomp.bucket)
+    names = sorted(names, key=match_decomp.bucket)
     assert len({match_decomp.bucket(name) for name in names}) == len(names)
     folder = match.OUT / "test-bucket"
     folder.mkdir(parents=True, exist_ok=True)

@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-from tools import match, match_shapes
+from tools import match, match_shapes, match_variables
 from tools.match_decomp import bucket
 
 TABLE = """extern struct team teams[];
@@ -498,6 +498,40 @@ def test_an_event_or_flag_written_out_in_a_test():
     assert "panel_event == 3" in match_shapes.with_events(different)
 
 
+DOUBLES = """extern double cos();
+
+void FUN_00401000(int angle)
+{
+    char local_8[4];
+    int local_4;
+    char local_10[4];
+    int local_c;
+
+    *(double *)local_8 = (double)angle / 360.0;
+    *(double *)local_8 = cos(*(int *)local_8, local_4);
+    if (*(double *)local_8 <= 2.0) {
+        *(int *)local_8 = 0;
+        local_4 = -0x40100000;
+    }
+    local_c = local_4;
+    *(int *)local_10 = *(int *)local_8;
+    use((int)*(double *)local_10);
+}
+"""
+
+
+def test_two_words_that_are_read_as_a_double_are_one_double():
+    text = match_shapes.with_doubles(DOUBLES, {"local_8": -8, "local_4": -4, "local_10": -16, "local_c": -12})[0]
+    assert "    double local_8;\n    double local_10;\n" in text
+    assert "local_8 = cos(local_8);" in text and "        local_8 = -1.0;\n    }\n    local_10 = local_8;\n" in text
+    assert "use((int)local_10);" in text and "local_4" not in text and "local_c" not in text
+
+
+def test_a_double_whose_upper_word_has_a_use_of_its_own_stays():
+    offsets = {"local_8": -8, "local_4": -4, "local_10": -16, "local_c": -12}
+    assert match_shapes.with_doubles(DOUBLES.replace("use((int)", "use(local_4 + (int)"), offsets) == []
+
+
 def test_only_the_locals_below_every_other_one_can_be_hidden():
     text = function("    int a;\n    int b;\n    int real;\n\n    real = 1;\n    a = n;\n    n++;\n    use(a);\n    b = m;\n    m++;\n    use(b, real);\n")
     versions, blocker = match_shapes.hidden_only(match_shapes.with_steps, text, {"b": -12, "real": -8, "a": -4})
@@ -520,3 +554,23 @@ def test_an_initialised_table_compiles_to_the_oracle_bytes():
     text = (match.SRC / "fn_0047e0e0.c").read_text(encoding="utf-8")
     assert "[24] = {0, 1, 2, 3, 4, 7, 5, 6," in text and "local_" not in text
     assert (match.SRC / "fn_0047e0e0.c") in match.Session().exact_sources([match.SRC / "fn_0047e0e0.c"])
+
+
+@pytest.mark.skipif(not match.SRC.is_dir(), reason="no matched sources")
+def test_no_column_of_a_table_is_an_array_of_its_own():
+    """char a[1], b[1], c[157] with the index n * 4 is one table of records, and one local that n runs past is part of it."""
+    width = {"char": 1, "short": 2, "int": 4}
+    found = []
+    for path in match.source_files():
+        function = match_variables.Function(path.read_text(encoding="utf-8"))
+        for name, declaration in function.locals + [member for members in function.fields.values() for member in members]:
+            shape = re.fullmatch(r"(?:unsigned )?(char|short|int)\s*((?:\[(?:0x[0-9a-f]+|\d+)\])+)", declaration.strip())
+            if not shape:
+                continue
+            size = width[shape[1]]
+            for count in re.findall(r"\w+", shape[2]):
+                size *= int(count, 0)
+            if size <= 4 and re.search(r"\b%s(?:\[| \+ )(?!0x)[a-z_]" % name, function.body):
+                found.append((path.stem, name))
+    # The original marks a car in this array of four and asks for a team, so it goes past the end by itself.
+    assert found == [("fn_0048b350", "stop_was_sent")]

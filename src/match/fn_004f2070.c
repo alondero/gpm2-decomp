@@ -5,6 +5,7 @@
 #define qsort qsort_hidden
 #include <windows.h>
 #undef qsort
+#include "sort.h"
 #include "supplier.h"
 #include "team.h"
 
@@ -30,17 +31,16 @@ int qsort();
 void show_security_contract_page(void)
 {
     int i;
-    int table;
-    unsigned char abStack_24 [28];
+    struct sort_entry ranking[5];
     int this_y;
 
     i = 0;
     this_y = 0x2f;
     for (i = 0; i < 5; i = i + 1) {
-        abStack_24[i * 6] = (unsigned char)i;
-        *(int *)((int)&table + i * 6) = 10 - security_firms[i].quality;
+        ranking[i].item = (unsigned char)i;
+        ranking[i].score = 10 - security_firms[i].quality;
     }
-    qsort(&table, 5, 6, compare_unsigned);
+    qsort(ranking, 5, 6, compare_unsigned);
     page_choice_1 = (int)player_team;
     if (5 < teams[page_choice_1].security_adviser) {
         teams[page_choice_1].security_adviser = 5;
@@ -56,7 +56,7 @@ void show_security_contract_page(void)
     add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (i = 0; i < 5; i = i + 1) {
         this_y = this_y + 0x26;
-        add_control(abStack_24[i * 6], security_firms[(unsigned int)abStack_24[i * 6]].name, 0x1b
+        add_control(ranking[i].item, security_firms[(unsigned int)ranking[i].item].name, 0x1b
             , this_y, 5, 0, 0, 0, 0);
     }
     this_y = this_y + 0x28;

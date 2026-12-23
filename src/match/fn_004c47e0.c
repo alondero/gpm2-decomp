@@ -25,8 +25,7 @@ extern int strcpy();
 void draw_fia_notice_page(void)
 {
     struct {
-        char rule_changes[3];
-        char rule_bits[1];
+        int rule_changes;
     } record_7;
     int k;
     char part[4];
@@ -45,7 +44,7 @@ void draw_fia_notice_page(void)
     x_3 = 0x3c;
     x = 0x55;
     notice_kind = events[event_index].values[0];
-    *(int *)record_7.rule_changes = events[event_index].values[1];
+    record_7.rule_changes = events[event_index].values[1];
     unread_5 = events[event_index].values[2];
     the_amount = events[event_index].values[3];
     penalty_2 = events[event_index].values[4];
@@ -58,10 +57,10 @@ void draw_fia_notice_page(void)
         text_colour = 0xdc;
         m += 0x10;
         draw_text(load_text(0x1b26), x_3, m, 0);
-        *(int *)record_7.rule_changes = events[event_index].values[1];
-        *(int *)record_7.rule_changes = events[event_index].values[2];
-        *(int *)record_7.rule_changes = events[event_index].values[3];
-        *(int *)record_7.rule_changes = events[event_index].values[4];
+        record_7.rule_changes = events[event_index].values[1];
+        record_7.rule_changes = events[event_index].values[2];
+        record_7.rule_changes = events[event_index].values[3];
+        record_7.rule_changes = events[event_index].values[4];
         trim_name((int)(tracks[events[event_index].values[2]].name), (int)trimmed);
         text_colour = 0xb;
         m += 6;
@@ -138,7 +137,7 @@ void draw_fia_notice_page(void)
         }
         m += 6;
         text_colour = 0xb;
-        if ((*(int *)record_7.rule_bits & 0x20) != 0) {
+        if ((record_7.rule_changes & 0x20000000) != 0) {
             if (rules.last_engine_capacity > rules.engine_capacity) {
                 m += 0x10;
                 draw_text(load_text(0x1b32), x, m, 0);
@@ -148,13 +147,13 @@ void draw_fia_notice_page(void)
                 draw_text(load_text(0x1b33), x, m, 0);
             }
         }
-        if ((*(int *)record_7.rule_bits & 0x10) != 0) {
+        if ((record_7.rule_changes & 0x10000000) != 0) {
             sprintf((int)trimmed, load_text(0x1b34), rules.minimum_weight);
             m += 0x10;
             draw_text((int)trimmed, x, m, 0);
         }
         for (n = 0; n < 0x1c; n++) {
-            if ((*(int *)record_7.rule_changes & 1 << (char)n) != 0) {
+            if ((record_7.rule_changes & 1 << (char)n) != 0) {
                 if (n < 9) {
                     if ((rules.banned_driver_aids & 1 << (char)n) != 0) {
                         sprintf((int)trimmed, load_text(0x1b35), *(int *)(research_line_names + n * 4));

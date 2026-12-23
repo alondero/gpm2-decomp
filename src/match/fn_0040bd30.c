@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040bd30.
 
+#include "rect.h"
 #include "team.h"
 
 extern int unused_0;
@@ -38,18 +39,15 @@ extern int strcat();
 void draw_page_background(char background)
 {
     int old_colour_6;
-    int local_5;
+    int text_layout_3;
     int m;
-    int local_4;
-    int area_k;
-    int local_3;
-    int local_2;
-    int local_1;
+    int work_percent;
+    struct rect shown_area;
     int x;
     int this_flag;
     int engine_7;
     char pictures_2[1024];
-    int local_15;
+    int team_colour_5;
     int team_3;
     char this_name[260];
     unsigned char flag_3;
@@ -68,7 +66,7 @@ void draw_page_background(char background)
     this_y = 0;
     team_3 = player_team;
     unread_i = 0;
-    local_15 = 0xe0;
+    team_colour_5 = 0xe0;
     this_flag = 0;
     engine_7 = -1;
     memcpy((int)pictures_2, (int)team_logo, 0x400);
@@ -561,7 +559,7 @@ void draw_page_background(char background)
         flag_3 = 0;
     case 1:
         strcat((int)this_name, (int)main_picture_file);
-        local_15 = 0xe0;
+        team_colour_5 = 0xe0;
         this_flag = 1;
         x_a = 0xa;
         break;
@@ -603,13 +601,13 @@ void draw_page_background(char background)
             draw_icon_bar();
             break;
         case 0x43:
-            *(short *)&local_4 = teams[player_team].chassis_percent;
-            area_k = 0;
-            local_3 = 0;
-            local_2 = (local_4 & 0xffff) * 0x1fc / 0x64 + 0x28;
-            local_1 = 0x1cc;
+            *(short *)&work_percent = teams[player_team].chassis_percent;
+            shown_area.left = 0;
+            shown_area.top = 0;
+            shown_area.right = (work_percent & 0xffff) * 0x1fc / 0x64 + 0x28;
+            shown_area.bottom = 0x1cc;
             shade_page_area(0xe, 0x30, 0xb4, 0x91, 0x700);
-            load_page_picture_area("cars\\10.pcx", (int)&area_k, 0x14);
+            load_page_picture_area("cars\\10.pcx", (int)&shown_area, 0x14);
             break;
         case 0x50:
         case 0x55:
@@ -626,7 +624,7 @@ void draw_page_background(char background)
         restore_screen();
     }
     if (x_a != 0) {
-        local_5 = 0;
+        text_layout_3 = 0;
         m = x_a;
         if (x == 0) {
             x = x_a;
@@ -635,20 +633,20 @@ void draw_page_background(char background)
             this_y = b + 0x25;
         }
         if (background != 0xd && background != 0x46 && x_a > 0x140) {
-            local_5 = 2;
+            text_layout_3 = 2;
             x_a -= 0x20;
         }
         if (x != -1) {
             old_colour_6 = text_colour;
             text_colour = 0xa;
-            if ((local_5 & 2) != 0) {
+            if ((text_layout_3 & 2) != 0) {
                 draw_text((int)(team_names + teams[team_3].name * 0x14), x + 2 - text_width((int)(team_names + teams[team_3].name * 0x14), 9), this_y + 2, 9);
             }
             else {
                 x_2 = draw_text((int)(team_names + teams[team_3].name * 0x14), x + 2, this_y + 2, 9);
             }
-            text_colour = (char)local_15;
-            if ((local_5 & 2) != 0) {
+            text_colour = (char)team_colour_5;
+            if ((text_layout_3 & 2) != 0) {
                 draw_text((int)(team_names + teams[team_3].name * 0x14), x - text_width((int)(team_names + teams[team_3].name * 0x14), 9), this_y, 9);
             }
             else {

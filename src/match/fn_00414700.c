@@ -26,24 +26,24 @@ void draw_signed_driver(unsigned int team, int seat, int redraw)
 {
     int first_8;
     int right_3;
-    int iVar1c_2;
+    int x;
     char buf_7[200];
     int the_old_colour;
     int driver_2;
 
     first_8 = find_driver(team, seat) - 1;
     right_3 = page_controls[seat + 4].right + 3;
-    iVar1c_2 = right_3;
+    x = right_3;
     the_old_colour = (int)text_colour;
     driver_2 = first_8;
     if (redraw != 0) {
-        restore_area(iVar1c_2, 0x192, 100, 0x10);
+        restore_area(x, 0x192, 100, 0x10);
     }
     text_colour = 0xb;
     driver_2 = 0xffffffff;
     driver_2 = signed_person(team, seat);
     if (driver_2 == -1) {
-        draw_text(load_title(0x21ff), iVar1c_2, 0x192, 0);
+        draw_text(load_title(0x21ff), x, 0x192, 0);
     }
     else {
         if (strchr((char *)driver_name(driver_2), 0x20) == (char *)0x0) {
@@ -52,10 +52,10 @@ void draw_signed_driver(unsigned int team, int seat, int redraw)
         else {
             strcpy(buf_7, strchr((char *)driver_name(driver_2), 0x20) + 1);
         }
-        draw_text(buf_7, iVar1c_2, 0x192, 0);
+        draw_text(buf_7, x, 0x192, 0);
     }
     text_colour = (unsigned char)the_old_colour;
     if (redraw != 0) {
-        show_area(iVar1c_2, 0x192, 100, 0x10);
+        show_area(x, 0x192, 100, 0x10);
     }
 }

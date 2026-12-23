@@ -24,7 +24,7 @@ void send_pit_stops(int target, unsigned int seat, unsigned int stops)
         unsigned int is_fixed_2;
         unsigned int is_fixed_3;
         unsigned int the_seat;
-        unsigned int local_4;
+        unsigned int pit_stops;
         unsigned int race_flags;
         int sending_all_pit_stops;
         int state;
@@ -42,7 +42,7 @@ void send_pit_stops(int target, unsigned int seat, unsigned int stops)
     the_packet.is_fixed_2 = 0;
     the_packet.is_fixed_3 = 0;
     the_packet.the_seat = seat;
-    the_packet.local_4 = stops;
+    the_packet.pit_stops = stops;
     the_packet.race_flags = (unsigned int)race_flags;
     the_packet.sending_all_pit_stops = sending_all_pit_stops;
     the_packet.state = 0;

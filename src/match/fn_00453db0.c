@@ -29,10 +29,10 @@ int show_advice_panel(int advice);
 
 void show_internals_page(void)
 {
-    HCURSOR local_pad;
+    HCURSOR cursor;
     int i;
 
-    local_pad = SetCursor(LoadCursorA((HINSTANCE)0x0, (LPCSTR)0x7f02));
+    cursor = SetCursor(LoadCursorA((HINSTANCE)0x0, (LPCSTR)0x7f02));
     control_pictures = page_button_pictures;
     if ((page_context == 5) || (page_context == 7)) {
         open_page(draw_internals_page, internals_page_action, no_key_action);

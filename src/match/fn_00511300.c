@@ -16,9 +16,8 @@ int race_strength(int car)
     int other_team;
     int condition_m;
     int condition;
-    char root_j[4];
+    double root_j;
     int the_result;
-    int local_13;
     int driver_2;
     int i;
 
@@ -36,17 +35,17 @@ int race_strength(int car)
     if (target_weather >= 2) {
         the_result += drivers[driver_2].wet_weather * 2;
     }
-    *(double *)root_j = (double)(9 - teams[other_team].quality);
-    *(double *)root_j = *(double *)root_j * *(double *)root_j * *(double *)root_j;
-    *(double *)root_j = sqrt(*(int *)root_j, local_13);
-    the_result += (int)*(double *)root_j;
+    root_j = (double)(9 - teams[other_team].quality);
+    root_j = root_j * root_j * root_j;
+    root_j = sqrt(root_j);
+    the_result += (int)root_j;
     if (chassis[other_team][cars[car].seat].season_built < season_number) {
         the_result -= 0x32;
     }
     if (teams[other_team].control == 1) {
         for (i = 0; i < 0x13; i++) {
             if (part_can_fail(other_team, car, i) != 0) {
-                condition = chassis[other_team][car].condition[i];
+                condition = chassis[other_team][car].condition[(&i)[0]];
                 if (condition < condition_m) {
                     condition_m = condition;
                 }
@@ -66,3 +65,4 @@ int race_strength(int car)
     }
     return the_result;
 }
+

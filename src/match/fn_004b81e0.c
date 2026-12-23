@@ -6,7 +6,7 @@
 
 void pause_for_sound(void)
 {
-    unsigned char local_pad[200];
+    unsigned char unread[200];
 
     Sleep(3);
 }

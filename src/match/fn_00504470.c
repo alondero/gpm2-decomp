@@ -47,7 +47,7 @@ void start_network_game(int mode)
         unsigned int field_2;
         unsigned int field_3;
         unsigned int player_numbers;
-        unsigned char local_19e_pad[2];
+        unsigned char pad[2];
     } this_packet;
 #pragma pack(pop)
     int the_team;

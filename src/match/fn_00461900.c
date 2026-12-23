@@ -30,28 +30,29 @@ void show_manufacturing_page(void)
     int xbase_2;
     int ypos_4;
     int the_count;
-    int local_1[19];
+    int keys[18];
+    int shown_component;
 
     the_count = 0;
-    local_1[0x12] = page_choice_1;
-    local_1[0] = 0x31;
-    local_1[1] = 0x71;
-    local_1[2] = 0x32;
-    local_1[3] = 0x77;
-    local_1[4] = 0x33;
-    local_1[5] = 0x65;
-    local_1[6] = 0x34;
-    local_1[7] = 0x72;
-    local_1[8] = 0x35;
-    local_1[9] = 0x74;
-    local_1[10] = 0x36;
-    local_1[0xb] = 0x79;
-    local_1[0xc] = 0x37;
-    local_1[0xd] = 0x75;
-    local_1[0xe] = 0x38;
-    local_1[0xf] = 0x69;
-    local_1[0x10] = 0x39;
-    local_1[0x11] = 0x6f;
+    shown_component = page_choice_1;
+    keys[0] = 0x31;
+    keys[1] = 0x71;
+    keys[2] = 0x32;
+    keys[3] = 0x77;
+    keys[4] = 0x33;
+    keys[5] = 0x65;
+    keys[6] = 0x34;
+    keys[7] = 0x72;
+    keys[8] = 0x35;
+    keys[9] = 0x74;
+    keys[10] = 0x36;
+    keys[11] = 0x79;
+    keys[12] = 0x37;
+    keys[13] = 0x75;
+    keys[14] = 0x38;
+    keys[15] = 0x69;
+    keys[16] = 0x39;
+    keys[17] = 0x6f;
     open_page((void *)draw_manufacturing_page, (void *)manufacturing_page_action, (void *)ignore_key);
     add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     if (page_choice_1 == 0) {
@@ -62,13 +63,13 @@ void show_manufacturing_page(void)
     }
     add_control(0, "", 0xf3, 0x50, 0, 0x3d, 0, 0, 8);
     add_control(0, "", 0xdf, 0x50, 0, 0x2d, 0, 0, 0x10);
-    for (the_value = 0; the_value < page_choice_2; the_value = the_value + 1, local_1[0x12] = local_1[0x12] + 1) {
-        if ((((local_1[0x12] != 8) && (local_1[0x12] != 9)) && (local_1[0x12] != 10)) &&
-            (local_1[0x12] != 0x10)) {
+    for (the_value = 0; the_value < page_choice_2; the_value = the_value + 1, shown_component = shown_component + 1) {
+        if ((((shown_component != 8) && (shown_component != 9)) && (shown_component != 10)) &&
+            (shown_component != 0x10)) {
             xbase_2 = 0x32;
             ypos_4 = the_count * 0x14 + 0x91;
-            add_control(the_value, "", xbase_2 + 0xdc, ypos_4 - 3, 0, local_1[the_count * 2], 0, 0, 8);
-            add_control(the_value, "", xbase_2 + 0xc8, ypos_4 - 3, 0, local_1[the_count * 2 + 1], 0, 0, 0x10);
+            add_control(the_value, "", xbase_2 + 0xdc, ypos_4 - 3, 0, keys[the_count * 2], 0, 0, 8);
+            add_control(the_value, "", xbase_2 + 0xc8, ypos_4 - 3, 0, keys[the_count * 2 + 1], 0, 0, 0x10);
             add_press_hotspot(the_value, xbase_2 + 0x46, ypos_4 - 2, 0x82, 0x10);
             the_count = the_count + 1;
         }

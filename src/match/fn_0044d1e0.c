@@ -24,27 +24,27 @@ extern int strlen();
 
 int __stdcall link_teams_dialog(int handle, int param_2, int timer, int param_4)
 {
-    int local_1;
+    int session_number;
     char unused_1[4];
-    int local_5;
+    int dialog_item;
     int the_length;
     struct {
         char data;
         char player;
         unsigned char wparam;
         char pad_1[1];
-    } this_packet;
+    } packet_n;
 
     switch ((unsigned int)param_2) {
     case 0x110:
         centre_window(handle, main_window);
         link_teams_dialog_handle = handle;
-        local_5 = GetDlgItem(handle, 0x3f5);
-        list_link_teams(local_5);
-        local_5 = GetDlgItem(handle, 0x3f7);
-        local_1 = read_session_details();
-        if (local_1 >= 0) {
-            SetWindowTextA(local_5, *(int *)(session_details + 0x30));
+        dialog_item = GetDlgItem(handle, 0x3f5);
+        list_link_teams(dialog_item);
+        dialog_item = GetDlgItem(handle, 0x3f7);
+        session_number = read_session_details();
+        if (session_number >= 0) {
+            SetWindowTextA(dialog_item, *(int *)(session_details + 0x30));
         }
         the_length = strlen(window_title_prefix);
         strcpy((int)(link_choice + 0xfc), *(int *)(session_details + 0x30) + the_length);
@@ -57,11 +57,11 @@ int __stdcall link_teams_dialog(int handle, int param_2, int timer, int param_4)
         case 0x3f5:
             switch ((unsigned int)timer >> 0x10 & 0xffff) {
             case 1:
-                this_packet.data = 4;
-                this_packet.player = network_player;
-                this_packet.wparam = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
-                this_packet.wparam = SendDlgItemMessageA(handle, 0x3f5, 0x150, this_packet.wparam, 0);
-                send_link_packet(0xfc, (int)&this_packet.data, 3);
+                packet_n.data = 4;
+                packet_n.player = network_player;
+                packet_n.wparam = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
+                packet_n.wparam = SendDlgItemMessageA(handle, 0x3f5, 0x150, packet_n.wparam, 0);
+                send_link_packet(0xfc, (int)&packet_n.data, 3);
                 break;
             }
             return 1;

@@ -55,23 +55,23 @@ int sprintf();
 void pit_stop_step(int car)
 {
     struct frame {
-        char *local_str3;
-        char *local_str2;
-        char *local_str1;
+        char *message;
+        char *race_text;
+        char *name_format;
         char data[2];
         int reliability;
-        union { unsigned int dword; unsigned short word[2]; } local_b4;
-        union { unsigned int dword; short word[2]; } local_b0;
-        unsigned char *local_ac;
-        int local_a8;
-        int local_a4;
-        int local_a0;
-        char local_9c[152];
+        union { unsigned int dword; unsigned short word[2]; } pit_point;
+        union { unsigned int dword; short word[2]; } time_needed;
+        unsigned char *tyre_set;
+        int old_value;
+        int new_y;
+        int new_x;
+        char text[152];
     } f;
 
     if (cars[car].stop_counter == 0) {
         ++cars[car].pit_progress;
-        f.local_a8 = (int)cars[car].pit_position;
+        f.old_value = (int)cars[car].pit_position;
         cars[car].pit_position =
             (short)(((int)(int)cars[car].pit_progress *
             course.pit_point_count & 0xffffffffU) / 0xbe);
@@ -83,13 +83,13 @@ void pit_stop_step(int car)
             if (cars[car].track_position <
                 cars[car_ahead].track_position) {
                 --cars[car].pit_progress;
-                cars[car].pit_position = (short)f.local_a8;
+                cars[car].pit_position = (short)f.old_value;
                 goto LAB_00495e91;
             }
             if ((cars[car_ahead].track_position ==
                 cars[car].track_position) && (car_ahead < car)) {
                 --cars[car].pit_progress;
-                cars[car].pit_position = (short)f.local_a8;
+                cars[car].pit_position = (short)f.old_value;
                 goto LAB_00495e91;
             }
         }
@@ -110,8 +110,8 @@ void pit_stop_step(int car)
         }
     }
 LAB_00495e91:
-    f.local_a0 = (int)cars[car].x;
-    f.local_a4 = (int)cars[car].y;
+    f.new_x = (int)cars[car].x;
+    f.new_y = (int)cars[car].y;
     if ((cars[car].state == 0x85) &&
         (0 < cars[car].stop_counter)) {
         --cars[car].stop_counter;
@@ -212,11 +212,11 @@ LAB_00495e91:
                     send_packet(0x6b, 0, 0xfe, 0, &f.data, 2);
                 }
             }
-            f.local_b4.dword = point_beside_car(car, (int)session_track.pit_box_side_step);
-            cars[car].pit_x = f.local_b4.word[0];
+            f.pit_point.dword = point_beside_car(car, (int)session_track.pit_box_side_step);
+            cars[car].pit_x = f.pit_point.word[0];
             cars[car].x =
                 cars[car].pit_x;
-            cars[car].pit_y = f.local_b4.word[1];
+            cars[car].pit_y = f.pit_point.word[1];
             cars[car].y =
                 cars[car].pit_y;
             if (teams[cars[car].team].control == 1) {
@@ -246,40 +246,40 @@ LAB_00495e91:
                 }
             }
             else {
-                f.local_ac = (unsigned char *)((int)&cars[car].tyres[(unsigned int)cars[car].tyre_set]);
-                f.local_ac[2] = 100;
+                f.tyre_set = (unsigned char *)((int)&cars[car].tyres[(unsigned int)cars[car].tyre_set]);
+                f.tyre_set[2] = 100;
                 cars[car].stop_counter = 0x96;
                 if (session_type == 5) {
-                    f.local_a8 = (int)cars[car].fuel_laps;
+                    f.old_value = (int)cars[car].fuel_laps;
                     drop_passed_pit_lap(car);
                     refuel_computer_car(car);
-                    f.local_b0.dword = pit_stop_time((int)cars[car].driver, 1,
-                        cars[car].fuel_laps - f.local_a8);
-                    cars[car].stop_time = f.local_b0.word[0];
+                    f.time_needed.dword = pit_stop_time((int)cars[car].driver, 1,
+                        cars[car].fuel_laps - f.old_value);
+                    cars[car].stop_time = f.time_needed.word[0];
                     cars[car].stop_counter =
-                        (unsigned short)pit_time_to_ticks((int)f.local_b0.word[0]);
+                        (unsigned short)pit_time_to_ticks((int)f.time_needed.word[0]);
                     raise_stop_counter(car);
                     if (cars[car].pit_request != 3) {
-                        record_pit_time(car, (int)f.local_b0.word[0]);
+                        record_pit_time(car, (int)f.time_needed.word[0]);
                     }
                 }
                 else {
                     cars[car].fuel_laps = 0x1e;
                 }
-                *f.local_ac = compound_for_weather();
+                *f.tyre_set = compound_for_weather();
             }
         }
         return;
     }
     if (cars[car].pit_position >= course.pit_point_count) {
-        cars[car].x = (short)f.local_a0;
-        cars[car].y = (short)f.local_a4;
-        f.local_a0 = (int)course.pit_points[course.pit_point_count - 1].x - 4;
-        f.local_a4 = (int)course.pit_points[course.pit_point_count - 1].y - 4;
+        cars[car].x = (short)f.new_x;
+        cars[car].y = (short)f.new_y;
+        f.new_x = (int)course.pit_points[course.pit_point_count - 1].x - 4;
+        f.new_y = (int)course.pit_points[course.pit_point_count - 1].y - 4;
         cars[car].state = 8;
         cars[car].speed_step = 0;
         cars[car].track_position =
-            (short)(find_course_point(f.local_a0 + 4, f.local_a4 + 4) * 2);
+            (short)(find_course_point(f.new_x + 4, f.new_y + 4) * 2);
         cars[car].laps_since_pit = 0xffff;
         if ((cars[car].lap < 1) && (session_type < 4)) {
             cars[car].lap_minutes = 0;
@@ -317,17 +317,17 @@ LAB_00495e91:
                     0, 0, 0);
                 report_incident(7, car, 0xffffffff);
                 LoadStringA(app_instance, 0x238f, &text_buffer, 0xff);
-                f.local_str1 = &text_buffer;
-                sprintf(f.local_9c, f.local_str1, driver_name((int)cars[car].driver));
+                f.name_format = &text_buffer;
+                sprintf(f.text, f.name_format, driver_name((int)cars[car].driver));
                 if (network_mode != 0) {
                     LoadStringA(app_instance, 0x2308, &text_buffer, 0xff);
-                    f.local_str2 = &text_buffer;
-                    send_race_text(1, 0xfb, main_window, f.local_9c, f.local_str2, 0);
+                    f.race_text = &text_buffer;
+                    send_race_text(1, 0xfb, main_window, f.text, f.race_text, 0);
                 }
                 else if (race_view_on != 0) {
                     LoadStringA(app_instance, 0x2308, &text_buffer, 0xff);
-                    f.local_str3 = &text_buffer;
-                    show_network_message(main_window, f.local_9c, f.local_str3, 0);
+                    f.message = &text_buffer;
+                    show_network_message(main_window, f.text, f.message, 0);
                 }
             }
         }

@@ -13,31 +13,31 @@ __declspec(dllimport) int __stdcall SelectPalette(int, int, int);
 void clear_system_palette(void)
 {
     struct {
-        char buffer[1];
-        char green[1];
-        char blue[1];
-        char flags[1021];
-    } packet_2;
-    struct {
         short version;
         short entry_count;
-    } the_record;
+        struct {
+            char red;
+            char green;
+            char blue;
+            char flags;
+        } entries[256];
+    } palette;
     int i;
     int this_old_palette;
     int the_dc;
 
-    the_record.version = 0x300;
-    the_record.entry_count = 0x100;
-    memset(packet_2.buffer, 0, 0x400);
+    palette.version = 0x300;
+    palette.entry_count = 0x100;
+    memset(palette.entries, 0, 0x400);
     this_old_palette = 0;
     for (i = 0; i < 0x100; i++) {
-        *(char *)(packet_2.buffer + i * 4) = 0;
-        *(char *)(packet_2.green + i * 4) = 0;
-        *(char *)(packet_2.blue + i * 4) = 0;
-        *(char *)(packet_2.flags + i * 4) = 4;
+        palette.entries[i].red = 0;
+        palette.entries[i].green = 0;
+        palette.entries[i].blue = 0;
+        palette.entries[i].flags = 4;
     }
     the_dc = GetDC(0);
-    this_old_palette = CreatePalette((int)&the_record.version);
+    this_old_palette = CreatePalette((int)&palette.version);
     this_old_palette = SelectPalette(the_dc, this_old_palette, 0);
     RealizePalette(the_dc);
     this_old_palette = SelectPalette(the_dc, this_old_palette, 0);

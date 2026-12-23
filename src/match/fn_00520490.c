@@ -5,46 +5,46 @@
 
 void compare_lap_zones(unsigned int faster, int car)
 {
-    int this_aiStack_2c[5];
-    int aiStack_18[5];
-    int aiStack_68[5];
-    int this_aiStack_7c[5];
-    int aiStack_5[5];
-    int aiStack_40[5];
+    int the_best_result[5];
+    int lap_average[5];
+    int lap_total[5];
+    int this_best_totals[5];
+    int best_count[5];
+    int lap_counts[5];
     int lap_zone;
-    int this_sample;
+    int sample_o;
 
-    for (this_sample = 0; this_sample < 5; this_sample = this_sample + 1) {
-        this_aiStack_7c[this_sample] = 0;
-        aiStack_68[this_sample] = 0;
-        aiStack_5[this_sample] = 0;
-        aiStack_40[this_sample] = 0;
-        this_aiStack_2c[this_sample] = 0;
-        aiStack_18[this_sample] = 0;
+    for (sample_o = 0; sample_o < 5; sample_o = sample_o + 1) {
+        this_best_totals[sample_o] = 0;
+        lap_total[sample_o] = 0;
+        best_count[sample_o] = 0;
+        lap_counts[sample_o] = 0;
+        the_best_result[sample_o] = 0;
+        lap_average[sample_o] = 0;
     }
-    for (this_sample = 0; this_sample < 0x118; this_sample = this_sample + 1) {
-        if ((0 < cars[car].best_speed[this_sample]) &&
-            (0 < cars[car].lap_speed[this_sample])) {
-            lap_zone = cars[car].best_zone[this_sample];
-            this_aiStack_7c[lap_zone] =
-                this_aiStack_7c[lap_zone] + (int)*(unsigned char *)((char *)((int)cars[car].best_speed) + this_sample);
-            aiStack_5[lap_zone] = aiStack_5[lap_zone] + 1;
-            lap_zone = cars[car].lap_zone[this_sample];
-            aiStack_68[lap_zone] =
-                aiStack_68[lap_zone] + (int)*(unsigned char *)((char *)((int)cars[car].lap_speed) + this_sample);
-            aiStack_40[lap_zone] = aiStack_40[lap_zone] + 1;
+    for (sample_o = 0; sample_o < 0x118; sample_o = sample_o + 1) {
+        if ((0 < cars[car].best_speed[sample_o]) &&
+            (0 < cars[car].lap_speed[sample_o])) {
+            lap_zone = cars[car].best_zone[sample_o];
+            this_best_totals[lap_zone] =
+                this_best_totals[lap_zone] + (int)*(unsigned char *)((char *)((int)cars[car].best_speed) + sample_o);
+            best_count[lap_zone] = best_count[lap_zone] + 1;
+            lap_zone = cars[car].lap_zone[sample_o];
+            lap_total[lap_zone] =
+                lap_total[lap_zone] + (int)*(unsigned char *)((char *)((int)cars[car].lap_speed) + sample_o);
+            lap_counts[lap_zone] = lap_counts[lap_zone] + 1;
         }
     }
-    for (this_sample = 0; this_sample < 5; this_sample = this_sample + 1) {
-        if (0 < aiStack_5[this_sample]) {
-            this_aiStack_2c[this_sample] = this_aiStack_7c[this_sample] / aiStack_5[this_sample];
+    for (sample_o = 0; sample_o < 5; sample_o = sample_o + 1) {
+        if (0 < best_count[sample_o]) {
+            the_best_result[sample_o] = this_best_totals[sample_o] / best_count[sample_o];
         }
-        if (0 < aiStack_40[this_sample]) {
-            aiStack_18[this_sample] = aiStack_68[this_sample] / aiStack_40[this_sample];
+        if (0 < lap_counts[sample_o]) {
+            lap_average[sample_o] = lap_total[sample_o] / lap_counts[sample_o];
         }
     }
-    for (this_sample = 0x109; this_sample < 0x10e; this_sample = this_sample + 1) {
-        cars[car].lap_zone[this_sample] = aiStack_18[this_sample - 0x109];
-        cars[car].best_zone[this_sample] = this_aiStack_2c[this_sample - 0x109];
+    for (sample_o = 0x109; sample_o < 0x10e; sample_o = sample_o + 1) {
+        cars[car].lap_zone[sample_o] = lap_average[sample_o - 0x109];
+        cars[car].best_zone[sample_o] = the_best_result[sample_o - 0x109];
     }
 }

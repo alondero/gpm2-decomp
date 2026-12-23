@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004bfa50.
 
+#include "sort.h"
 #include "staff.h"
 #include "driver.h"
 #include "team.h"
@@ -26,15 +27,14 @@ int strcpy();
 
 void plan_computer_contracts(void)
 {
-    unsigned int auStack_6b4_7[32];
+    unsigned int manager_order_9[32];
     int count_5;
-    unsigned int auStack_8[32];
+    unsigned int the_mechanic_order[32];
     int count_4;
     unsigned int team_n;
     int n;
     unsigned int person_6;
-    unsigned int table_m;
-    unsigned char abStack_59c_2[464];
+    struct sort_entry ranking_2[78];
     int count_3;
     int entry_3;
     int contract_m;
@@ -42,12 +42,12 @@ void plan_computer_contracts(void)
     int count_2;
     int the_count;
     unsigned int this_driver;
-    unsigned int auStack_3b0_9[32];
-    unsigned int auStack[78];
-    unsigned int this_other_driver;
-    unsigned int this_auStack_1f4[32];
-    unsigned int auStack_2[14];
-    unsigned int the_auStack_13c[78];
+    unsigned int engineers_in_order[32];
+    unsigned int the_best_drivers[78];
+    unsigned int other_driver_2;
+    unsigned int designers_in_order[32];
+    unsigned int teams_in_order[14];
+    unsigned int drivers_by_seat[78];
 
     team_n = 0;
     n = 0;
@@ -57,56 +57,56 @@ void plan_computer_contracts(void)
     count_2 = 0;
     count_3 = 0;
     for (entry_3 = 0; entry_3 < 0xe; entry_3 = entry_3 + 1) {
-        abStack_59c_2[entry_3 * 6] = (unsigned char)entry_3;
-        *(unsigned int *)((int)&table_m + entry_3 * 6) = (unsigned int)teams[entry_3].quality;
+        ranking_2[entry_3].item = (unsigned char)entry_3;
+        ranking_2[entry_3].score = (unsigned int)teams[entry_3].quality;
     }
-    qsort(&table_m, 0xd, 6, (void *)compare_unsigned);
+    qsort(ranking_2, 0xd, 6, (void *)compare_unsigned);
     for (entry_3 = 0; entry_3 < 0xe; entry_3 = entry_3 + 1) {
-        auStack_2[entry_3] = (unsigned int)abStack_59c_2[entry_3 * 6];
+        teams_in_order[entry_3] = (unsigned int)ranking_2[entry_3].item;
     }
     for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
-        abStack_59c_2[entry_3 * 6] = (unsigned char)entry_3;
-        *(int *)((int)&table_m + entry_3 * 6) = 9 - designers[entry_3].ability;
+        ranking_2[entry_3].item = (unsigned char)entry_3;
+        ranking_2[entry_3].score = 9 - designers[entry_3].ability;
     }
-    qsort(&table_m, 0xd, 6, (void *)compare_unsigned);
+    qsort(ranking_2, 0xd, 6, (void *)compare_unsigned);
     for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
-        this_auStack_1f4[entry_3] = (unsigned int)abStack_59c_2[entry_3 * 6];
-    }
-    for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
-        abStack_59c_2[entry_3 * 6] = (unsigned char)entry_3;
-        *(int *)((int)&table_m + entry_3 * 6) = 9 - engineers[entry_3].ability;
-    }
-    qsort(&table_m, 0x20, 6, (void *)compare_unsigned);
-    for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
-        auStack_3b0_9[entry_3] = (unsigned int)abStack_59c_2[entry_3 * 6];
+        designers_in_order[entry_3] = (unsigned int)ranking_2[entry_3].item;
     }
     for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
-        abStack_59c_2[entry_3 * 6] = (unsigned char)entry_3;
-        *(int *)((int)&table_m + entry_3 * 6) = 9 - mechanics[entry_3].ability;
+        ranking_2[entry_3].item = (unsigned char)entry_3;
+        ranking_2[entry_3].score = 9 - engineers[entry_3].ability;
     }
-    qsort(&table_m, 0x20, 6, (void *)compare_unsigned);
+    qsort(ranking_2, 0x20, 6, (void *)compare_unsigned);
     for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
-        auStack_8[entry_3] = (unsigned int)abStack_59c_2[entry_3 * 6];
+        engineers_in_order[entry_3] = (unsigned int)ranking_2[entry_3].item;
     }
     for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
-        abStack_59c_2[entry_3 * 6] = (unsigned char)entry_3;
-        *(int *)((int)&table_m + entry_3 * 6) = 9 - commercial_managers[entry_3].ability;
+        ranking_2[entry_3].item = (unsigned char)entry_3;
+        ranking_2[entry_3].score = 9 - mechanics[entry_3].ability;
     }
-    qsort(&table_m, 0x20, 6, (void *)compare_unsigned);
+    qsort(ranking_2, 0x20, 6, (void *)compare_unsigned);
     for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
-        auStack_6b4_7[entry_3] = (unsigned int)abStack_59c_2[entry_3 * 6];
+        the_mechanic_order[entry_3] = (unsigned int)ranking_2[entry_3].item;
+    }
+    for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
+        ranking_2[entry_3].item = (unsigned char)entry_3;
+        ranking_2[entry_3].score = 9 - commercial_managers[entry_3].ability;
+    }
+    qsort(ranking_2, 0x20, 6, (void *)compare_unsigned);
+    for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
+        manager_order_9[entry_3] = (unsigned int)ranking_2[entry_3].item;
     }
     for (entry_3 = 0; entry_3 < 0x4e; entry_3 = entry_3 + 1) {
-        abStack_59c_2[entry_3 * 6] = (unsigned char)entry_3;
-        *(unsigned int *)((int)&table_m + entry_3 * 6) =
+        ranking_2[entry_3].item = (unsigned char)entry_3;
+        ranking_2[entry_3].score =
             0x7fff - (unsigned int)drivers[entry_3].season_points;
     }
-    qsort(&table_m, 0x4e, 6, (void *)compare_unsigned);
+    qsort(ranking_2, 0x4e, 6, (void *)compare_unsigned);
     for (entry_3 = 0; entry_3 < 0x4e; entry_3 = entry_3 + 1) {
-        auStack[entry_3] = (unsigned int)abStack_59c_2[entry_3 * 6];
+        the_best_drivers[entry_3] = (unsigned int)ranking_2[entry_3].item;
     }
     for (n = 0; n < 0xd; n = n + 1) {
-        team_n = auStack_2[n];
+        team_n = teams_in_order[n];
         if (teams[team_n].control != 0) continue;
         {
             for (contract_m = 0; contract_m < 4; contract_m = contract_m + 1) {
@@ -135,40 +135,40 @@ void plan_computer_contracts(void)
                     else {
                         switch(contract_m) {
                         case 0:
-                            while (team_with_next_staff(4, this_auStack_1f4[the_count]) != 0xe) {
+                            while (team_with_next_staff(4, designers_in_order[the_count]) != 0xe) {
                                 the_count = the_count + 1;
                                 if (the_count >= 0x20) {
                                     the_count = 0;
                                 }
                             }
-                            person_6 = this_auStack_1f4[the_count];
+                            person_6 = designers_in_order[the_count];
                             break;
                         case 1:
-                            while (team_with_next_staff(5, auStack_3b0_9[count_4]) != 0xe) {
+                            while (team_with_next_staff(5, engineers_in_order[count_4]) != 0xe) {
                                 count_4 = count_4 + 1;
                                 if (count_4 >= 0x20) {
                                     count_4 = 0;
                                 }
                             }
-                            person_6 = auStack_3b0_9[count_4];
+                            person_6 = engineers_in_order[count_4];
                             break;
                         case 2:
-                            while (team_with_next_staff(6, auStack_8[count_5]) != 0xe) {
+                            while (team_with_next_staff(6, the_mechanic_order[count_5]) != 0xe) {
                                 count_5 = count_5 + 1;
                                 if (count_5 >= 0x20) {
                                     count_5 = 0;
                                 }
                             }
-                            person_6 = auStack_8[count_5];
+                            person_6 = the_mechanic_order[count_5];
                             break;
                         case 3:
-                            while (team_with_next_staff(7, auStack_6b4_7[count_2]) != 0xe) {
+                            while (team_with_next_staff(7, manager_order_9[count_2]) != 0xe) {
                                 count_2 = count_2 + 1;
                                 if (count_2 >= 0x20) {
                                     count_2 = 0;
                                 }
                             }
-                            person_6 = auStack_6b4_7[count_2];
+                            person_6 = manager_order_9[count_2];
                         default:
                             break;
                         }
@@ -232,44 +232,44 @@ void plan_computer_contracts(void)
         }
     }
     for (n = 0; n < 0x4e; n = n + 1) {
-        the_auStack_13c[n] = 0xffffffff;
+        drivers_by_seat[n] = 0xffffffff;
     }
-    this_other_driver = 0;
+    other_driver_2 = 0;
     for (n = 0; n < 0xd; n = n + 1) {
-        team_n = auStack_2[n];
-        the_auStack_13c[this_other_driver] = find_driver(team_n, 0) - 1;
-        this_other_driver = this_other_driver + 1;
-        the_auStack_13c[this_other_driver] = find_driver(team_n, 1) - 1;
-        this_other_driver = this_other_driver + 1;
+        team_n = teams_in_order[n];
+        drivers_by_seat[other_driver_2] = find_driver(team_n, 0) - 1;
+        other_driver_2 = other_driver_2 + 1;
+        drivers_by_seat[other_driver_2] = find_driver(team_n, 1) - 1;
+        other_driver_2 = other_driver_2 + 1;
     }
     for (n = 0; n < 0xd; n = n + 1) {
-        team_n = auStack_2[n];
-        the_auStack_13c[this_other_driver] = find_driver(team_n, 2) - 1;
-        this_other_driver = this_other_driver + 1;
+        team_n = teams_in_order[n];
+        drivers_by_seat[other_driver_2] = find_driver(team_n, 2) - 1;
+        other_driver_2 = other_driver_2 + 1;
     }
     for (n = 0; n < 0x4e; n = n + 1) {
-        if ((int)the_auStack_13c[n] < 0) continue;
+        if ((int)drivers_by_seat[n] < 0) continue;
         {
-            team_n = (unsigned int)drivers[the_auStack_13c[n]].team;
+            team_n = (unsigned int)drivers[drivers_by_seat[n]].team;
             if (teams[team_n].control == 0)
             {
-                this_other_driver = the_auStack_13c[n];
-                if ((((int)this_other_driver >= 0) && (driver_has_next_contract(this_other_driver) == 0)) &&
+                other_driver_2 = drivers_by_seat[n];
+                if ((((int)other_driver_2 >= 0) && (driver_has_next_contract(other_driver_2) == 0)) &&
                     (((race_index == 0xd || ((rand() * 2) / 0x7fff == 0)) ||
-                    (drivers[this_other_driver].contract_races_left < 4)))) {
+                    (drivers[other_driver_2].contract_races_left < 4)))) {
                     if ((rand() * 2) / 0x7fff == 0) {
-                        this_driver = this_other_driver;
+                        this_driver = other_driver_2;
                     }
                     else {
-                        while ((driver_has_next_contract(auStack[count_3]) == 1 ||
-                            (teams[(unsigned int)drivers[auStack[count_3]].team].last_position + 3 <=
+                        while ((driver_has_next_contract(the_best_drivers[count_3]) == 1 ||
+                            (teams[(unsigned int)drivers[the_best_drivers[count_3]].team].last_position + 3 <=
                             (int)teams[team_n].last_position))) {
                             count_3 = count_3 + 1;
                             if (count_3 >= 0x4e) {
                                 count_3 = 0;
                             }
                         }
-                        this_driver = auStack[count_3];
+                        this_driver = the_best_drivers[count_3];
                     }
                     entry_3 = (rand() * 5) / 0x7fff;
                     if (entry_3 < 3) {
@@ -278,7 +278,7 @@ void plan_computer_contracts(void)
                     else {
                         entry_3 = 0x20;
                     }
-                    other_contract_9 = (unsigned char *)next_contract(team_n, drivers[this_other_driver].seat);
+                    other_contract_9 = (unsigned char *)next_contract(team_n, drivers[other_driver_2].seat);
                     *other_contract_9 = (unsigned char)this_driver;
                     *(unsigned int *)(other_contract_9 + 2) = (unsigned int)(drivers[this_driver].salary * 0x69) / 100;
                     other_contract_9[0x30] = 1;
@@ -286,7 +286,7 @@ void plan_computer_contracts(void)
                     *(unsigned int *)(other_contract_9 + 8) = (unsigned int)(drivers[this_driver].race_bonus * 0x69) / 100;
                     *(unsigned int *)(other_contract_9 + 0xc) = (unsigned int)(drivers[this_driver].championship_bonus * 0x69) / 100
                         ;
-                    *(unsigned short *)(other_contract_9 + 0x32) = (unsigned short)drivers[this_other_driver].contract_races_left;
+                    *(unsigned short *)(other_contract_9 + 0x32) = (unsigned short)drivers[other_driver_2].contract_races_left;
                     if (teams[(unsigned int)drivers[this_driver].team].control == 1) {
                         add_news(0x34, this_driver, drivers[this_driver].team);
                     }

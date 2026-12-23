@@ -28,28 +28,30 @@ void show_sponsors_time_page(void)
 {
     int the_count;
     int i;
-    int local_5c [22];
+    int keys[20];
+    int x;
+    int top;
 
-    local_5c[0] = 0x31;
-    local_5c[1] = 0x71;
-    local_5c[2] = 0x32;
-    local_5c[3] = 0x77;
-    local_5c[4] = 0x33;
-    local_5c[5] = 0x65;
-    local_5c[6] = 0x34;
-    local_5c[7] = 0x72;
-    local_5c[8] = 0x35;
-    local_5c[9] = 0x74;
-    local_5c[10] = 0x36;
-    local_5c[0xb] = 0x79;
-    local_5c[0xc] = 0x37;
-    local_5c[0xd] = 0x75;
-    local_5c[0xe] = 0x38;
-    local_5c[0xf] = 0x69;
-    local_5c[0x10] = 0x39;
-    local_5c[0x11] = 0x6f;
-    local_5c[0x12] = 0x30;
-    local_5c[0x13] = 0x70;
+    keys[0] = 0x31;
+    keys[1] = 0x71;
+    keys[2] = 0x32;
+    keys[3] = 0x77;
+    keys[4] = 0x33;
+    keys[5] = 0x65;
+    keys[6] = 0x34;
+    keys[7] = 0x72;
+    keys[8] = 0x35;
+    keys[9] = 0x74;
+    keys[10] = 0x36;
+    keys[11] = 0x79;
+    keys[12] = 0x37;
+    keys[13] = 0x75;
+    keys[14] = 0x38;
+    keys[15] = 0x69;
+    keys[16] = 0x39;
+    keys[17] = 0x6f;
+    keys[18] = 0x30;
+    keys[19] = 0x70;
     the_count = 0;
     open_page(draw_sponsors_time_page, sponsors_time_page_action, ignore_key);
     add_control(0, "", 0x23a, 0xd1, 2, 0, 1, 0xb, 0);
@@ -68,13 +70,13 @@ void show_sponsors_time_page(void)
     add_control(0, "", 0x113, 0x48, 0, 0x3d, 0, 0, 8);
     add_control(0, "", 0xff, 0x48, 0, 0x2d, 0, 0, 0x10);
     for (i = 0; (i < 10 && (page_choice_1 + i < 0x1a)); i = i + 1) {
-        local_5c[0x14] = 0xd2;
-        local_5c[0x15] = the_count * 0x14 + 0x9b;
-        add_control((&sponsor_order)[i], "", 0xdc + local_5c[0x14], local_5c[0x15] - 2, 0,
-            local_5c[the_count * 2], 0, 0, 8);
-        add_control((&sponsor_order)[i], "", local_5c[0x14] + 200, local_5c[0x15] - 2, 0,
-            local_5c[the_count * 2 + 1], 0, 0, 0x10);
-        add_press_hotspot((&sponsor_order)[i], local_5c[0x14] + 0x46, local_5c[0x15], 0x82, 0x10);
+        x = 0xd2;
+        top = the_count * 0x14 + 0x9b;
+        add_control((&sponsor_order)[i], "", 0xdc + x, top - 2, 0,
+            keys[the_count * 2], 0, 0, 8);
+        add_control((&sponsor_order)[i], "", x + 200, top - 2, 0,
+            keys[the_count * 2 + 1], 0, 0, 0x10);
+        add_press_hotspot((&sponsor_order)[i], x + 0x46, top, 0x82, 0x10);
         the_count = the_count + 1;
     }
     add_icon_bar();

@@ -18,52 +18,52 @@ extern int strcpy();
 
 void draw_external_parts(int first, int last, int redraw)
 {
-    int local_9;
+    int unread_i;
     int i;
-    int local_2c;
-    int local_8;
+    int unread_n;
+    int unread_8;
     int height_8;
-    int local_2;
+    int right_3;
     int k;
-    int local_22;
-    int local_16;
-    int local_13;
+    int unread_l;
+    int unread_k;
+    int unread_9;
     char name_a[20];
-    int local_21;
+    int unread_width_2;
     int part_k;
     int j;
-    int local_23;
-    int local_17;
+    int unread_m;
+    int this_never_read;
     int the_x;
-    int local_3;
-    int local_14;
+    int bottom_4;
+    int unread_j;
     int the_y;
     int this_unread_n[4];
     int the_width;
-    int local_15;
-    int local_30;
+    int this_unread_size;
+    int unread_o;
 
     the_x = 0x280;
-    local_2 = 0;
+    right_3 = 0;
     the_y = 0x1e0;
-    local_3 = 0;
+    bottom_4 = 0;
     k = first;
-    local_22 = 0x94;
-    local_16 = 0x12c;
-    local_21 = 0x148;
-    local_15 = 0x1cd;
-    local_30 = 0xec;
-    local_2c = 0x12c;
-    local_23 = 0x6d;
-    local_17 = 0x96;
+    unread_l = 0x94;
+    unread_k = 0x12c;
+    unread_width_2 = 0x148;
+    this_unread_size = 0x1cd;
+    unread_o = 0xec;
+    unread_n = 0x12c;
+    unread_m = 0x6d;
+    this_never_read = 0x96;
     this_unread_n[0] = 0x4d;
     this_unread_n[1] = 0x4e;
     this_unread_n[2] = 0x41;
     this_unread_n[3] = 0x41;
-    local_14 = 0x49;
-    local_9 = 0x2f;
-    local_13 = 0x40;
-    local_8 = 0x4b;
+    unread_j = 0x49;
+    unread_i = 0x2f;
+    unread_9 = 0x40;
+    unread_8 = 0x4b;
     for (; (last + 0) >= k; k++) {
         if (page_context == 6) {
             part_k = newest_part(page_choice_1, k + 0xb);
@@ -116,12 +116,12 @@ void draw_external_parts(int first, int last, int redraw)
             draw_picture(0, i, j, the_width, height_8, scratch_buffer);
             the_x = (&the_x)[0] < i ? (&the_x)[0] : i;
             the_y = (&the_y)[0] < j ? (&the_y)[0] : j;
-            local_2 = the_width * 1 + i > local_2 ? the_width * 1 + i : local_2;
-            local_3 = height_8 + j > local_3 ? height_8 + j : local_3;
+            right_3 = the_width * 1 + i > right_3 ? the_width * 1 + i : right_3;
+            bottom_4 = height_8 + j > bottom_4 ? height_8 + j : bottom_4;
             copy_to_saved_screen(i, j, the_width, height_8);
         }
     }
     if (redraw != 0) {
-        show_area(the_x, the_y, local_2 - the_x, local_3 - the_y);
+        show_area(the_x, the_y, right_3 - the_x, bottom_4 - the_y);
     }
 }

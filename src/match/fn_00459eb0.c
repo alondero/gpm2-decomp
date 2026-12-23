@@ -10,10 +10,7 @@ int chassis_parts_score(int team, int seat)
 {
     int the_part;
     int score_8;
-    struct {
-        char local_c[1];
-        char local_b[3];
-    } the_record;
+    int aids;
 
     the_part = (int)(chassis[team][seat].part);
     score_8 = parts[*(unsigned char *)(the_part)].score;
@@ -37,32 +34,32 @@ int chassis_parts_score(int team, int seat)
     score_8 += parts[*(unsigned char *)(the_part + 0x12) + 288].score;
     score_8 += *(short *)(the_part + 0x76);
     score_8 += engines[teams[team].engine].weight;
-    *(int *)the_record.local_c = *(unsigned short *)(the_part + 0x14);
-    if ((*(int *)the_record.local_c & 1) != 0) {
+    aids = *(unsigned short *)(the_part + 0x14);
+    if ((aids & 1) != 0) {
         score_8 += 8;
     }
-    if ((*(int *)the_record.local_c & 2) != 0) {
+    if ((aids & 2) != 0) {
         score_8 += 3;
     }
-    if ((*(int *)the_record.local_c & 4) != 0) {
+    if ((aids & 4) != 0) {
         score_8 += 5;
     }
-    if ((*(int *)the_record.local_c & 8) != 0) {
+    if ((aids & 8) != 0) {
         score_8 += 2;
     }
-    if ((*(int *)the_record.local_c & 0x10) != 0) {
+    if ((aids & 0x10) != 0) {
         score_8 += 2;
     }
-    if ((*(int *)the_record.local_c & 0x20) != 0) {
+    if ((aids & 0x20) != 0) {
         score_8 += 5;
     }
-    if ((*(int *)the_record.local_c & 0x40) != 0) {
+    if ((aids & 0x40) != 0) {
         score_8 += 7;
     }
-    if ((*(int *)the_record.local_c & 0x80) != 0) {
+    if ((aids & 0x80) != 0) {
         score_8 += 3;
     }
-    if ((*(int *)the_record.local_b & 1) != 0) {
+    if ((aids & 0x100) != 0) {
         score_8 += 8;
     }
     score_8 += 0xe8;

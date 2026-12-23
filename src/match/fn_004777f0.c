@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004777f0.
 
+#include "sort.h"
 #include "supplier.h"
 #include "team.h"
 
@@ -27,20 +28,19 @@ int spying_succeeds(int team, int other_team)
         {2, 0xa, 0xf, 0x19, 0x28, 0x3c},
         {1, 2, 5, 0xf, 0x1e, 0x32},
     };
-    char local_6[28];
     int m;
     int n;
     int p;
-    char table_n[4];
+    struct sort_entry the_sorted_firms[5];
 
     for (n = 0; n < 5; n++) {
-        *(char *)(local_6 + n * 6) = (char)n;
-        *(int *)(table_n + n * 6) = 0xa - security_firms[n].quality;
+        the_sorted_firms[n].item = (char)n;
+        the_sorted_firms[n].score = 0xa - security_firms[n].quality;
     }
-    qsort((int)table_n, 5, 6, (int)compare_unsigned);
-    for (p = 0; p < 5 && *(unsigned char *)(local_6 + p * 6) != teams[team].security_adviser; p++) {
+    qsort(the_sorted_firms, 5, 6, (int)compare_unsigned);
+    for (p = 0; p < 5 && the_sorted_firms[p].item != teams[team].security_adviser; p++) {
     }
-    for (m = 0; m < 5 && *(unsigned char *)(local_6 + m * 6) != teams[other_team].security_adviser; m++) {
+    for (m = 0; m < 5 && the_sorted_firms[m].item != teams[other_team].security_adviser; m++) {
     }
     if ((1 << (char)other_team & teams[team].enquiries) != 0) {
         return 0;

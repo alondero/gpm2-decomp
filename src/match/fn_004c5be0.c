@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c5be0.
 
+#include "sort.h"
 #include "rules.h"
 #include "result.h"
 
@@ -57,8 +58,7 @@ extern int strcpy();
 
 void record_race_result(void)
 {
-    char table[4];
-    char the_season_order[16];
+    struct sort_entry entries[3];
     int seat_index;
     int quickness_a;
     int count_9;
@@ -388,13 +388,13 @@ void record_race_result(void)
                         else {
                             quickness_a = 0;
                         }
-                        *(char *)(the_season_order + seat_index * 6) = (char)driver_a;
-                        *(int *)(table + seat_index * 6) = quickness_a;
+                        entries[seat_index].item = (char)driver_a;
+                        entries[seat_index].score = quickness_a;
                     }
-                    qsort((int)table, 3, 6, (int)compare_unsigned);
+                    qsort(entries, 3, 6, (int)compare_unsigned);
                     for (seat_index = 0; seat_index < 3; seat_index++) {
-                        if (*(int *)(table + seat_index * 6) != 0) {
-                            drivers[*(unsigned char *)(the_season_order + seat_index * 6) - 1].seat = (char)seat_index;
+                        if (entries[seat_index].score != 0) {
+                            drivers[entries[seat_index].item - 1].seat = (char)seat_index;
                         }
                     }
                 }

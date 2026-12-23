@@ -1,0 +1,17 @@
+/* One row of a table that qsort puts in order with compare_unsigned (0x00511610), which looks at the first four bytes.
+ * Every such table in the game has rows of six bytes. A big score comes last, so callers store 9 - ability.
+ */
+#ifndef SORT_H
+#define SORT_H
+
+#pragma pack(push, 1)
+
+struct sort_entry {
+    unsigned int score;                 /* +0x00 */
+    unsigned char item;                 /* +0x04 what is sorted: a car, team, driver or person */
+    unsigned char unused;               /* +0x05 */
+};
+
+#pragma pack(pop)
+
+#endif

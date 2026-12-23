@@ -120,12 +120,12 @@ void reset_game_data(void)
     };
     char home_circuit_i[13] = {7, 7, 0xa, 7, 6, 7, 0xa, 7, 7, 0xa, 0xa, 7, 7};
     char home_country_27[13] = {0xd, 0xd, 6, 0xd, 9, 0xd, 6, 0xd, 0xd, 6, 6, 0xd, 0xd};
-    int local_1 = 0x2710;
-    int local_f4 = 0x32c8;
-    int local_f0 = 0x4268;
+    int the_unread_cost = 0x2710;
+    int unread_money = 0x32c8;
+    int unread_cost = 0x4268;
     int m;
-    int local_21 = 0x59d8;
-    int local_15 = 0x7148;
+    int the_unread_money = 0x59d8;
+    int unread_price = 0x7148;
     char last_position_14[14] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0};
     /* 48 ids for 78 drivers: the loop below reads on into the helmet table, which follows this one on the stack.
      * A port has to copy that or give drivers 48 to 77 the ids they end up with. */

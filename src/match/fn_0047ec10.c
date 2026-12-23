@@ -34,7 +34,7 @@ void draw_sponsors_time_page(void)
     int i;
     int y;
     int interest;
-    int local_row;
+    int this_top;
     int a;
     int p;
 
@@ -56,10 +56,10 @@ void draw_sponsors_time_page(void)
         text_colour = 0xb;
         draw_text((&sponsor_names)[(&sponsor_order)[i]], 0x32, y, 0);
         a = 0x89;
-        local_row = row_j * 0x14 + 0x9c;
+        this_top = row_j * 0x14 + 0x9c;
         for (p = 0; p < 5 - sponsors[(&sponsor_order)[i]].wealth;
             p = p + 1) {
-            draw_picture(0, a, local_row, 0x10, 0x10, control_pictures + 0xa500);
+            draw_picture(0, a, this_top, 0x10, 0x10, control_pictures + 0xa500);
             a = a + 0xe;
         }
         draw_text((&country_names)

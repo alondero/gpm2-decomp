@@ -21,32 +21,33 @@ int draw_title_text(unsigned int text);
 void draw_high_scores_page(void)
 {
     int i;
-    short *local_1;
-    int local_24[8];
+    short *high_score;
+    int columns[7];
+    int line_y;
     int lowest_k;
     int j;
 
-    local_24[0] = 0x28;
-    local_24[1] = 0x50;
-    local_24[2] = 0xbe;
-    local_24[3] = 0x136;
-    local_24[4] = 0x17c;
-    local_24[5] = 0x1c2;
-    local_24[6] = 0x208;
+    columns[0] = 0x28;
+    columns[1] = 0x50;
+    columns[2] = 0xbe;
+    columns[3] = 0x136;
+    columns[4] = 0x17c;
+    columns[5] = 0x1c2;
+    columns[6] = 0x208;
     draw_page_background(0x69);
     if (page_context != 0) {
         draw_title_text(app_title);
     }
-    local_24[7] = 0x50;
+    line_y = 0x50;
     text_colour = 0xb;
-    i = draw_text(load_text(0x3b7c), local_24[0], local_24[7], 4);
-    draw_text(load_text(0x3b7b), i + 4, local_24[7], 6);
-    local_24[7] = local_24[7] + 0x17;
+    i = draw_text(load_text(0x3b7c), columns[0], line_y, 4);
+    draw_text(load_text(0x3b7b), i + 4, line_y, 6);
+    line_y = line_y + 0x17;
     text_colour = 0xdc;
     for (j = 0; j < 7; j = j + 1) {
-        draw_text(load_text(j + 0x3b74), local_24[j], local_24[7], 0);
+        draw_text(load_text(j + 0x3b74), columns[j], line_y, 0);
     }
-    local_1 = &high_scores;
+    high_score = &high_scores;
     text_colour = 0xb;
     load_file("records.dat", &high_scores, 0x3c2);
     lowest_k = (int)high_score_count;
@@ -54,14 +55,14 @@ void draw_high_scores_page(void)
         lowest_k = 0xf;
     }
     for (j = 0; j < lowest_k + 0; j = j + 1) {
-        local_24[7] = local_24[7] + 0x11;
-        draw_number((int)*local_1, local_24[0], local_24[7], 0);
-        draw_text(local_1 + 1, local_24[1], local_24[7], 0);
-        draw_text(local_1 + 0xb, local_24[2], local_24[7], 0);
-        draw_number(local_1[0x15] + 1, local_24[3], local_24[7], 0);
-        draw_number((int)local_1[0x16], local_24[4], local_24[7], 0);
-        draw_number((int)local_1[0x17], local_24[5], local_24[7], 0);
-        draw_text(local_1 + 0x18, local_24[6], local_24[7], 0);
-        local_1 = local_1 + 0x1e;
+        line_y = line_y + 0x11;
+        draw_number((int)*high_score, columns[0], line_y, 0);
+        draw_text(high_score + 1, columns[1], line_y, 0);
+        draw_text(high_score + 0xb, columns[2], line_y, 0);
+        draw_number(high_score[0x15] + 1, columns[3], line_y, 0);
+        draw_number((int)high_score[0x16], columns[4], line_y, 0);
+        draw_number((int)high_score[0x17], columns[5], line_y, 0);
+        draw_text(high_score + 0x18, columns[6], line_y, 0);
+        high_score = high_score + 0x1e;
     }
 }

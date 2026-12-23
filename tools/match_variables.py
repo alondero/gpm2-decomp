@@ -156,17 +156,19 @@ class Function:
 
     def read_locals(self):
         """Fill locals with (name, declaration) in order, and fields with {frame variable: [(member, declaration)]}."""
-        body = self.body
+        body, places = self.body, {}
         for found in re.finditer(r"\bstruct\s*(\w+\s*)?\{", body):
             end = closing(body, found.end() - 1)
             variable = re.match(r"\s*(\w+)\s*;", body[end:])
             if variable:
                 self.fields[variable[1]] = declared(body[found.end():end - 1])
                 self.locals.append((variable[1], "struct"))
+                places[variable[1]] = found.start()
                 body = body[:found.start()] + re.sub(r"[^\n]", " ", body[found.start():end + variable.end()]) + body[end + variable.end():]
         for place in [0] + [found.end() for found in re.finditer(r"\{", body)][1:]:
             head = body[place + 1 if place == 0 else place:]
             self.locals += declared(head, stop=True)
+        self.locals.sort(key=lambda local: places[local[0]] if local[0] in places else re.search(r"\b%s\b" % local[0], body).start())
 
     def variables(self):
         """Every name a value can be read through: parameters, locals and frame.member."""

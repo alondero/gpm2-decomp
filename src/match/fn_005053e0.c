@@ -60,14 +60,14 @@ extern int strlen();
 
 int __stdcall message_window_proc(int handle, int message, int wparam, int lparam)
 {
-    int local_50;
+    int this_text_height;
     int the_high_word;
     int low_word_2;
     int dc_2;
     int text_size_8;
-    int local_3c;
-    int local_1;
-    char text_2[52];
+    int text_metrics_height_7;
+    int result;
+    char text[52];
 
     switch ((unsigned int)message) {
     case 0x100:
@@ -84,8 +84,8 @@ int __stdcall message_window_proc(int handle, int message, int wparam, int lpara
         }
         break;
     case 0x84:
-        local_1 = DefWindowProcA(handle, message, wparam, lparam);
-        switch (local_1) {
+        result = DefWindowProcA(handle, message, wparam, lparam);
+        switch (result) {
         case 0xa:
         case 0xb:
         case 0xc:
@@ -104,7 +104,7 @@ int __stdcall message_window_proc(int handle, int message, int wparam, int lpara
         message_window_old_font = SelectObject(message_window_dc, message_window_font);
         GetTextExtentPoint32A(message_window_dc, "O", 1, (int)&text_size_8);
         message_letter_width = text_size_8;
-        message_letter_height = local_3c;
+        message_letter_height = text_metrics_height_7;
         message_first_rectangle[0] = 0;
         message_first_rectangle[1] = 0;
         message_first_rectangle[2] = 0x190;
@@ -152,8 +152,8 @@ int __stdcall message_window_proc(int handle, int message, int wparam, int lpara
         break;
     case 1:
         centre_window(handle, main_window);
-        strcpy((int)text_2, load_text(0x12f0));
-        message_window_button = CreateWindowExA(0, "button", (int)text_2, 0x40000001, 0, 0, 0x4b, 0x14, handle, 0, GetWindowLongA(main_window, -6), 0);
+        strcpy((int)text, load_text(0x12f0));
+        message_window_button = CreateWindowExA(0, "button", (int)text, 0x40000001, 0, 0, 0x4b, 0x14, handle, 0, GetWindowLongA(main_window, -6), 0);
         GetWindowRect(message_window_button, (int)message_button_left);
         message_button_width = message_button_right - *(int *)message_button_left;
         return 0;
@@ -163,10 +163,10 @@ int __stdcall message_window_proc(int handle, int message, int wparam, int lpara
             GetTextMetricsA(dc_2, (int)message_window_metrics);
             low_word_2 = lparam & 0xffff;
             the_high_word = (unsigned int)lparam >> 0x10 & 0xffff;
-            sprintf((int)text_2, load_text(0x12f0));
-            GetTextExtentPoint32A(dc_2, (int)text_2, strlen((int)text_2), (int)&text_size_8);
-            local_50 = text_size_8 * 2 + 0x14;
-            SetWindowPos(message_window_button, 0, (low_word_2 - message_button_width) / 2, the_high_word - (*(int *)message_window_metrics + 0xf), local_50 + 0xa, *(int *)message_window_metrics + 0xa, 4);
+            sprintf((int)text, load_text(0x12f0));
+            GetTextExtentPoint32A(dc_2, (int)text, strlen((int)text), (int)&text_size_8);
+            this_text_height = text_size_8 * 2 + 0x14;
+            SetWindowPos(message_window_button, 0, (low_word_2 - message_button_width) / 2, the_high_word - (*(int *)message_window_metrics + 0xf), this_text_height + 0xa, *(int *)message_window_metrics + 0xa, 4);
             ReleaseDC(handle, dc_2);
             return 0;
         }

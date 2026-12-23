@@ -10,7 +10,7 @@ extern unsigned char icons_on_toolbar;
 void list_toolbar_icons(void)
 {
     int this_count;
-    unsigned char the_auStack[48];
+    unsigned char unused_icons[48];
     unsigned int i;
     unsigned int j;
 
@@ -33,12 +33,12 @@ void list_toolbar_icons(void)
             }
         }
         if (icons_on_toolbar == i) {
-            the_auStack[left_out_icon_count] = (unsigned char)j;
+            unused_icons[left_out_icon_count] = (unsigned char)j;
             left_out_icon_count++;
         }
     }
     for (j = 0; (int)j < (int)(unsigned int)left_out_icon_count; j = j + 1) {
-        (&toolbar_choices)[this_count * 2] = the_auStack[j];
+        (&toolbar_choices)[this_count * 2] = unused_icons[j];
         (&toolbar_choice_is_on)[this_count * 2] = 0;
         this_count = this_count + 1;
     }

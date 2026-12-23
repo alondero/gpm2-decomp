@@ -35,9 +35,9 @@ void show_sponsor_zones_page(int transfer_came)
 {
     int the_money_left;
     unsigned int a;
-    int local_y;
+    int top;
     int this_count;
-    int local_x;
+    int the_left;
     unsigned int budget_9;
 
     a = 0;
@@ -79,11 +79,11 @@ void show_sponsor_zones_page(int transfer_came)
         for (a = 0; a < 0x16; a = a + 1) {
             if (((&zone_class_is_open)[*(int *)(&zone_class + a * 4)] == 1) &&
                 (teams[player_team].sponsor[a] == 0xff)) {
-                local_x = (*(int *)(&sponsor_zone_width + a * 4) >> 1) +
+                the_left = (*(int *)(&sponsor_zone_width + a * 4) >> 1) +
                     *(int *)(&sponsor_zone_x + a * 4) - 10;
-                local_y = (*(int *)(&sponsor_zone_height + a * 4) >> 1) +
+                top = (*(int *)(&sponsor_zone_height + a * 4) >> 1) +
                     *(int *)(&sponsor_zone_y + a * 4) - 10;
-                add_control(a + 0x14, "", local_x, local_y, 1, 0, 0, a * 2 + 0x5d, 0x8000);
+                add_control(a + 0x14, "", the_left, top, 1, 0, 0, a * 2 + 0x5d, 0x8000);
                 this_count = this_count + 1;
             }
         }

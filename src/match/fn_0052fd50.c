@@ -9,14 +9,14 @@ extern int rand();
 
 int pit_stop_time(int driver, int change_tyres, int fuel_to_add)
 {
-    int local_2;
+    int pit_time;
     int roll_3;
     int experience;
     int the_roll;
     struct {
-        char local_18[2];
+        short time;
         short roll;
-    } this_record;
+    } record_4;
     int roll_4;
 
     roll_4 = 0;
@@ -29,9 +29,9 @@ int pit_stop_time(int driver, int change_tyres, int fuel_to_add)
         the_roll = rand() * 0x3e8 / 0x7fff + 0x7d0;
         the_roll += fuel_to_add * 0x190;
     }
-    local_2 = the_roll > roll_4 ? the_roll : roll_4;
-    if (teams[drivers[driver].team].control == 1 && teams[player_team].training_result[3] != 0 && local_2 > 0x258) {
-        local_2 -= 0x1f4;
+    pit_time = the_roll > roll_4 ? the_roll : roll_4;
+    if (teams[drivers[driver].team].control == 1 && teams[player_team].training_result[3] != 0 && pit_time > 0x258) {
+        pit_time -= 0x1f4;
     }
     experience = drivers[driver].experience + 0x3f;
     if (rand() * experience / 0x7fff == 0) {
@@ -39,7 +39,7 @@ int pit_stop_time(int driver, int change_tyres, int fuel_to_add)
         switch (roll_3) {
         case 1:
             if (change_tyres != 0) {
-                local_2 += rand() * 0xbb8 / 0x7fff + 0xbb8;
+                pit_time += rand() * 0xbb8 / 0x7fff + 0xbb8;
             }
             else {
                 roll_3 = 0;
@@ -47,21 +47,21 @@ int pit_stop_time(int driver, int change_tyres, int fuel_to_add)
             break;
         case 2:
             if (fuel_to_add != 0) {
-                local_2 += rand() * 0x2328 / 0x7fff + 0xbb8;
+                pit_time += rand() * 0x2328 / 0x7fff + 0xbb8;
             }
             else {
                 roll_3 = 0;
             }
             break;
         default:
-            local_2 += rand() * 0x7d0 / 0x7fff + 0x7d0;
+            pit_time += rand() * 0x7d0 / 0x7fff + 0x7d0;
             break;
         }
     }
-    if (local_2 < 0x7d0) {
-        local_2 += rand() * 0x1f4 / 0x7fff + 0x7d0;
+    if (pit_time < 0x7d0) {
+        pit_time += rand() * 0x1f4 / 0x7fff + 0x7d0;
     }
-    *(short *)this_record.local_18 = local_2;
-    this_record.roll = roll_3;
-    return *(int *)this_record.local_18;
+    record_4.time = pit_time;
+    record_4.roll = roll_3;
+    return *(int *)&record_4.time;
 }

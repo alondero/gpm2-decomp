@@ -31,13 +31,15 @@ void send_qualifying_times(void)
         char packet_minutes;
         char packet_seconds;
         short packet_fraction;
-        char drivers_sent[1];
-        char teams_sent[1];
-        char cars_sent[1];
-        char qualified_sent[1];
-        char minutes_sent[1];
-        char seconds_sent[1];
-        short fractions_sent[157];
+        struct {
+            char driver;
+            char team;
+            char car;
+            char qualified;
+            char minutes;
+            char seconds;
+            short fraction;
+        } times_sent[40];
         int time;
     } _f;
 #pragma pack(pop)
@@ -45,13 +47,13 @@ void send_qualifying_times(void)
     _f.time = 0;
     if (network_mode != 0 && network_player == 0) {
         for (_f.i = 0; *(short *)qualifying_count > _f.i; _f.i++) {
-            *(char *)(_f.drivers_sent + _f.i * 8) = qualifying_times[_f.i].driver;
-            *(char *)(_f.teams_sent + _f.i * 8) = qualifying_times[_f.i].team;
-            *(char *)(_f.minutes_sent + _f.i * 8) = qualifying_times[_f.i].minutes;
-            *(char *)(_f.seconds_sent + _f.i * 8) = qualifying_times[_f.i].seconds;
-            _f.fractions_sent[_f.i * 4] = qualifying_times[_f.i].fraction;
-            *(char *)(_f.cars_sent + _f.i * 8) = qualifying_times[_f.i].car;
-            *(char *)(_f.qualified_sent + _f.i * 8) = qualifying_times[_f.i].qualified;
+            _f.times_sent[_f.i].driver = qualifying_times[_f.i].driver;
+            _f.times_sent[_f.i].team = qualifying_times[_f.i].team;
+            _f.times_sent[_f.i].minutes = qualifying_times[_f.i].minutes;
+            _f.times_sent[_f.i].seconds = qualifying_times[_f.i].seconds;
+            _f.times_sent[_f.i].fraction = qualifying_times[_f.i].fraction;
+            _f.times_sent[_f.i].car = qualifying_times[_f.i].car;
+            _f.times_sent[_f.i].qualified = qualifying_times[_f.i].qualified;
         }
         _f.time = qualifying_times[0].fraction + (qualifying_times[0].minutes * 0x3c + qualifying_times[0].seconds) * 0x3e8;
         _f.time = _f.time * 0x6b;

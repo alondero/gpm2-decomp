@@ -1,4 +1,6 @@
 """Tests for tools/match_variables.py: naming parameters and locals after what they hold."""
+import re
+
 import pytest
 
 from tools import match, match_read, match_variables
@@ -23,6 +25,25 @@ def test_a_statement_is_not_a_declaration():
         "void FUN_00401000(int param_1)\n{\n    int local_8;\n    char *pcVar1;\n\n    glyph_x = 3;\n    local_8 = 1;\n"
         "    if (param_1) {\n        glyph_y = 4;\n    }\n}\n")
     assert [name for name, _ in function.locals] == ["local_8", "pcVar1"]
+
+
+def test_locals_are_listed_as_declared_when_one_has_a_structure_of_its_own():
+    """The order decides which of two locals in one bucket gets the higher stack slot."""
+    function = match_variables.Function(
+        "void FUN_00401000(void)\n{\n    int first;\n    struct {\n        int member;\n        short second;\n    } record;\n    int second;\n\n"
+        "    second = 1;\n    first = second;\n}\n")
+    assert [name for name, _ in function.locals] == ["first", "record", "second"]
+
+
+def test_no_local_keeps_a_name_that_a_tool_gave():
+    """Names say what a value is; local_8, auStack_c, iVar1 and tmp3 only say where a tool found it."""
+    given = re.compile(r"(?:(?:the|this)_)?(?:local_\w+|[a-z]{1,3}Stack\w*|[a-z]{1,3}Var\d+\w*|tmp\d+)$")
+    found = []
+    for path in match.source_files():
+        function = match_variables.Function(path.read_text(encoding="utf-8"))
+        members = [member for fields in function.fields.values() for member, _ in fields]
+        found += [(path.stem, name) for name in [name for name, _ in function.locals] + members if given.match(name)]
+    assert found == []
 
 
 def test_a_definition_may_start_on_the_line_above_its_name():

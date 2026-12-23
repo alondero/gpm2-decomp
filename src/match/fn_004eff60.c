@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004eff60.
 
+#include "sort.h"
 #include "supplier.h"
 
 extern short page_context;
@@ -22,14 +23,14 @@ int qsort();
 void show_tyre_contract_page(void)
 {
     int i;
-    unsigned char abStack_24 [30];
+    struct sort_entry ranking[5];
     int this_y;
 
     for (i = 0; i < 5; i = i + 1) {
-        abStack_24[i * 6 + 4] = (unsigned char)i;
-        *(int *)(abStack_24 + i * 6) = 10 - tyre_suppliers[i].quality;
+        ranking[i].item = (unsigned char)i;
+        ranking[i].score = 10 - tyre_suppliers[i].quality;
     }
-    qsort(abStack_24, 5, 6, compare_unsigned);
+    qsort(ranking, 5, 6, compare_unsigned);
     page_choice_1 = (int)player_team;
     if (page_context == 10) {
         open_page(draw_tyre_contract_page, tyre_contract_page_action, no_key_action);
@@ -40,7 +41,7 @@ void show_tyre_contract_page(void)
     add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     this_y = 0x56;
     for (i = 0; i < 5; i = i + 1) {
-        add_control(abStack_24[i * 6 + 4], tyre_suppliers[(unsigned int)abStack_24[i * 6 + 4]].name, 0x1b
+        add_control(ranking[i].item, tyre_suppliers[(unsigned int)ranking[i].item].name, 0x1b
             , this_y, 5, 0, 0, 0, 0);
         this_y = this_y + 0x26;
     }

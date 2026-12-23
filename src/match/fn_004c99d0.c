@@ -19,7 +19,7 @@ void give_computer_assistants(void)
     unsigned char other_team;
     int the_roll;
     int roll_l;
-    char local_3c_7[9];
+    char unread_list_j[9];
     int mechanics_base_3;
     int team_total_6;
     int this_roll;
@@ -32,15 +32,15 @@ void give_computer_assistants(void)
     int assistants_8;
 
     this_teams = (int)order;
-    local_3c_7[0] = 3;
-    local_3c_7[1] = 4;
-    local_3c_7[2] = 0xff;
-    local_3c_7[3] = 0xff;
-    local_3c_7[4] = 0xff;
-    local_3c_7[5] = 0xff;
-    local_3c_7[6] = 0xff;
-    local_3c_7[7] = 0xff;
-    local_3c_7[8] = 0xff;
+    unread_list_j[0] = 3;
+    unread_list_j[1] = 4;
+    unread_list_j[2] = 0xff;
+    unread_list_j[3] = 0xff;
+    unread_list_j[4] = 0xff;
+    unread_list_j[5] = 0xff;
+    unread_list_j[6] = 0xff;
+    unread_list_j[7] = 0xff;
+    unread_list_j[8] = 0xff;
     team_total_6 = order_computer_teams(this_teams);
     for (j = 0; j <= team_total_6; j++) {
         other_team = *(char *)(this_teams);

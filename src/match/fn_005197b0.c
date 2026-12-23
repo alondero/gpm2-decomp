@@ -23,64 +23,61 @@ extern int sprintf();
 
 void draw_race_order_list(void)
 {
-    int local_230_l;
+    int hours_2;
     int b;
-    char local_9c_p[152];
-    int local_238_m;
-    int local_22c_k[1];
-    char local_228_l[152];
+    int this_shown_car;
+    int sorted_cars_6[39];
     int count_7;
     int y_a;
-    char local_188_l[4];
-    char local_184_l[152];
+    int car_times[39];
     int x_a;
     int car_4;
     int laps_a;
-    int local_4_l;
-    int local_e4_i;
-    int local_e0_i;
-    int local_dc_g;
-    int local_d8_i;
+    int this_time_behind;
+    int shown_fraction_5;
+    int middle_shown;
+    int first_shown;
+    int the_first_time;
     char text_j[52];
-    int local_a0_i;
+    int laps_done_4[39];
 
     count_7 = 0;
     for (car_4 = 0; car_4 < 0x27; car_4++) {
-        local_22c_k[car_4] = car_4;
+        sorted_cars_6[car_4] = car_4;
         if (!((cars[car_4].status == 5 || cars[car_4].status == 0x19 ? 1 : 0) != 0)) {
-            *(int *)(local_188_l + car_4 * 4) = -3;
-            *(int *)((char *)&local_a0_i + car_4 * 4) = -3;
+            car_times[car_4] = -3;
+            laps_done_4[car_4] = -3;
         }
         else {
             count_7++;
-            *(int *)(local_188_l + car_4 * 4) = (int)((unsigned int)race_times[(&car_4)[0]].seconds * 0x64 + race_times[car_4].hours * 0x57e40 + race_times[car_4].fraction / 0x64) + race_times[car_4].minutes * 0x1770;
-            *(int *)((char *)&local_a0_i + car_4 * 4) = race_times[car_4].laps;
+            car_times[car_4] = (int)((unsigned int)race_times[(&car_4)[0]].seconds * 0x64 + race_times[car_4].hours * 0x57e40 + race_times[car_4].fraction / 0x64) + race_times[car_4].minutes * 0x1770;
+            laps_done_4[car_4] = race_times[car_4].laps;
         }
     }
     for (car_4 = 0; car_4 < 0x26; car_4++) {
         for (b = 0; b < 0x26; b++) {
-            if ((*(int *)(local_9c_p + b * 4)) > *(int *)((char *)&local_a0_i + b * 4)) {
-                local_230_l = *(int *)(local_184_l + b * 4);
-                *(int *)(local_184_l + b * 4) = *(int *)(local_188_l + b * 4);
-                *(int *)(local_188_l + b * 4) = local_230_l;
-                laps_a = *(int *)(local_9c_p + b * 4);
-                *(int *)(local_9c_p + b * 4) = *(int *)((char *)&local_a0_i + b * 4);
-                *(int *)((char *)&local_a0_i + b * 4) = laps_a;
-                laps_a = *(int *)(local_228_l + b * 4);
-                *(int *)(local_228_l + b * 4) = local_22c_k[b];
-                local_22c_k[b] = laps_a;
+            if ((laps_done_4[b + 1]) > laps_done_4[b]) {
+                hours_2 = car_times[b + 1];
+                car_times[b + 1] = car_times[b];
+                car_times[b] = hours_2;
+                laps_a = laps_done_4[b + 1];
+                laps_done_4[b + 1] = laps_done_4[b];
+                laps_done_4[b] = laps_a;
+                laps_a = sorted_cars_6[b + 1];
+                sorted_cars_6[b + 1] = sorted_cars_6[b];
+                sorted_cars_6[b] = laps_a;
                 continue;
             }
-            if ((*(int *)(local_9c_p + b * 4) + 0) == *(int *)((char *)&local_a0_i + b * 4) && *(int *)(local_184_l + b * 4) < *(int *)(local_188_l + b * 4)) {
-                local_230_l = *(int *)(local_184_l + b * 4);
-                *(int *)(local_184_l + b * 4) = *(int *)(local_188_l + b * 4);
-                *(int *)(local_188_l + b * 4) = local_230_l;
-                laps_a = *(int *)(local_9c_p + b * 4);
-                *(int *)(local_9c_p + b * 4) = *(int *)((char *)&local_a0_i + b * 4);
-                *(int *)((char *)&local_a0_i + b * 4) = laps_a;
-                laps_a = *(int *)(local_228_l + b * 4);
-                *(int *)(local_228_l + b * 4) = local_22c_k[b];
-                local_22c_k[b] = laps_a;
+            if ((laps_done_4[b + 1] + 0) == laps_done_4[b] && car_times[b + 1] < car_times[b]) {
+                hours_2 = car_times[b + 1];
+                car_times[b + 1] = car_times[b];
+                car_times[b] = hours_2;
+                laps_a = laps_done_4[b + 1];
+                laps_done_4[b + 1] = laps_done_4[b];
+                laps_done_4[b] = laps_a;
+                laps_a = sorted_cars_6[b + 1];
+                sorted_cars_6[b + 1] = sorted_cars_6[b];
+                sorted_cars_6[b] = laps_a;
                 continue;
             }
         }
@@ -101,7 +98,7 @@ void draw_race_order_list(void)
     if (session_started == 0) {
         count_7 = qualifying_count;
         for (car_4 = 0; car_4 < count_7; car_4++) {
-            local_22c_k[car_4] = qualifying_times[car_4].car;
+            sorted_cars_6[car_4] = qualifying_times[car_4].car;
         }
     }
     text_colour = 0xb;
@@ -113,42 +110,42 @@ void draw_race_order_list(void)
             x_a = 7;
         }
         y_a = (car_4 >= 0xd ? car_4 - 0xd << 4 : car_4 << 4) + 0x98;
-        local_238_m = local_22c_k[car_4];
+        this_shown_car = sorted_cars_6[car_4];
         text_colour = 0xb;
-        if (teams[race_times[local_238_m].team].control == 1) {
+        if (teams[race_times[this_shown_car].team].control == 1) {
             text_colour = 0xdc;
         }
         sprintf((int)text_j, "%.2d.", car_4 + 1);
         draw_text((int)text_j, x_a, y_a, 0);
-        draw_text(driver_name(race_times[local_238_m].driver), x_a + 0x16, y_a, 0);
-        draw_text((int)(team_names + teams[race_times[local_238_m].team].name * 0x14), x_a + 0x87, y_a, 0);
+        draw_text(driver_name(race_times[this_shown_car].driver), x_a + 0x16, y_a, 0);
+        draw_text((int)(team_names + teams[race_times[this_shown_car].team].name * 0x14), x_a + 0x87, y_a, 0);
         if (car_4 == 0) {
-            sprintf((int)text_j, "%d:%.2d:%.2d.%.3d", race_times[local_238_m].hours, race_times[local_238_m].minutes, race_times[local_238_m].seconds, race_times[local_238_m].fraction);
-            local_d8_i = (race_times[local_238_m].seconds + 0) * 0x64 + race_times[local_238_m].minutes * 0x1770 + race_times[local_238_m].hours * 0x57e40 + race_times[local_238_m].fraction / 0x64;
+            sprintf((int)text_j, "%d:%.2d:%.2d.%.3d", race_times[this_shown_car].hours, race_times[this_shown_car].minutes, race_times[this_shown_car].seconds, race_times[this_shown_car].fraction);
+            the_first_time = (race_times[this_shown_car].seconds + 0) * 0x64 + race_times[this_shown_car].minutes * 0x1770 + race_times[this_shown_car].hours * 0x57e40 + race_times[this_shown_car].fraction / 0x64;
         }
         else {
-            if (*(int *)((char *)&local_a0_i + car_4 * 4) != local_a0_i) {
-                laps_a = *(int *)((char *)&local_a0_i + car_4 * 4) - local_a0_i;
+            if (laps_done_4[car_4] != laps_done_4[0]) {
+                laps_a = laps_done_4[car_4] - laps_done_4[0];
                 sprintf((int)text_j, load_text(0x12e0), laps_a);
             }
             else {
-                local_4_l = *(int *)(local_188_l + car_4 * 4);
-                local_4_l -= local_d8_i;
-                local_230_l = local_4_l / 0x57e40;
-                laps_a = local_230_l;
-                local_4_l -= local_230_l * 0x57e40;
-                local_230_l = local_4_l / 0x1770;
-                local_dc_g = local_230_l;
-                local_4_l -= local_230_l * 0x1770;
-                local_230_l = local_4_l / 0x64;
-                local_e0_i = local_230_l;
-                local_4_l -= local_230_l * 0x64;
-                local_e4_i = local_4_l;
-                sprintf((int)text_j, "+%d:%.2d:%.2d", local_dc_g, local_e0_i, local_e4_i);
+                this_time_behind = car_times[car_4];
+                this_time_behind -= the_first_time;
+                hours_2 = this_time_behind / 0x57e40;
+                laps_a = hours_2;
+                this_time_behind -= hours_2 * 0x57e40;
+                hours_2 = this_time_behind / 0x1770;
+                first_shown = hours_2;
+                this_time_behind -= hours_2 * 0x1770;
+                hours_2 = this_time_behind / 0x64;
+                middle_shown = hours_2;
+                this_time_behind -= hours_2 * 0x64;
+                shown_fraction_5 = this_time_behind;
+                sprintf((int)text_j, "+%d:%.2d:%.2d", first_shown, middle_shown, shown_fraction_5);
             }
         }
         draw_text((int)text_j, x_a + 0xdf, y_a, 0);
-        laps_a = race_times[local_238_m].laps;
+        laps_a = race_times[this_shown_car].laps;
         if (session_type == 5 && laps_to_run < laps_a) {
             laps_a = laps_to_run;
         }

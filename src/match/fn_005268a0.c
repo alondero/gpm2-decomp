@@ -5,6 +5,7 @@
 #define qsort qsort_hidden
 #include <windows.h>
 #undef qsort
+#include "sort.h"
 #include "text.h"
 #include "car.h"
 
@@ -31,31 +32,30 @@ int qsort();
 void show_pick_focus_car_panel(void)
 {
     int the_car;
-    unsigned int table;
-    unsigned char the_abStack_f0[232];
-    size_t this_count;
+    struct sort_entry ranking[39];
+    size_t count;
 
     the_car = 0;
-    this_count = 0;
+    count = 0;
     for (; the_car < car_count; the_car = the_car + 1) {
         if ((cars[the_car].status < 8) && (the_car >= 0)) {
-            *(unsigned int *)((int)&table + this_count * 6) = car_number(the_car);
-            the_abStack_f0[this_count * 6] = (unsigned char)the_car;
-            this_count = this_count + 1;
+            ranking[count].score = car_number(the_car);
+            ranking[count].item = (unsigned char)the_car;
+            count = count + 1;
         }
     }
-    qsort(&table, this_count, 6, (void *)compare_unsigned);
-    for (the_car = 0; the_car < (int)this_count; the_car = the_car + 1) {
-        *(unsigned short *)(&focus_choices + the_car * 2) = (unsigned short)the_abStack_f0[the_car * 6];
-        if (the_abStack_f0[the_car * 6] == view_car) {
+    qsort(ranking, count, 6, (void *)compare_unsigned);
+    for (the_car = 0; the_car < (int)count; the_car = the_car + 1) {
+        *(unsigned short *)(&focus_choices + the_car * 2) = (unsigned short)ranking[the_car].item;
+        if (ranking[the_car].item == view_car) {
             focus_choice = (unsigned short)the_car;
         }
     }
-    focus_choice_count = (unsigned short)this_count;
+    focus_choice_count = (unsigned short)count;
     disable_race_menus();
     open_panel(load_text(0x2687), 0x1e2, 0x170, 0, (void *)draw_pick_focus_car_panel, (void *)pick_focus_car_panel_action);
     add_panel_buttons(2);
-    for (the_car = 0; the_car < (int)this_count; the_car = the_car + 1) {
+    for (the_car = 0; the_car < (int)count; the_car = the_car + 1) {
         add_panel_hotspot(the_car, (((the_car < 0xd) - 1 & 0xcd) + 0x23) - (0xa + sizeof(char) - 1), (the_car >= 0xd ? (the_car - 0xd) * 0x10 : the_car << 4) + 0x24, 200, 0x10);
     }
     show_panel(0);

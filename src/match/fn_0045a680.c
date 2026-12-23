@@ -25,7 +25,7 @@ extern int sprintf();
 void draw_part_shelf_panel(void)
 {
     int this_part_owned;
-    unsigned char local_48_3[16];
+    unsigned char the_column_offsets[16];
     char other_name[52];
     unsigned char shelf_offsets[16];
     int top_k;
@@ -56,22 +56,22 @@ void draw_part_shelf_panel(void)
     unread[13] = 2;
     unread[14] = 2;
     unread[15] = 2;
-    local_48_3[0] = 3;
-    local_48_3[1] = 3;
-    local_48_3[2] = 3;
-    local_48_3[3] = 3;
-    local_48_3[4] = 4;
-    local_48_3[5] = 4;
-    local_48_3[6] = 4;
-    local_48_3[7] = 4;
-    local_48_3[8] = 4;
-    local_48_3[9] = 4;
-    local_48_3[10] = 4;
-    local_48_3[11] = 4;
-    local_48_3[12] = 4;
-    local_48_3[13] = 4;
-    local_48_3[14] = 4;
-    local_48_3[15] = 4;
+    the_column_offsets[0] = 3;
+    the_column_offsets[1] = 3;
+    the_column_offsets[2] = 3;
+    the_column_offsets[3] = 3;
+    the_column_offsets[4] = 4;
+    the_column_offsets[5] = 4;
+    the_column_offsets[6] = 4;
+    the_column_offsets[7] = 4;
+    the_column_offsets[8] = 4;
+    the_column_offsets[9] = 4;
+    the_column_offsets[10] = 4;
+    the_column_offsets[11] = 4;
+    the_column_offsets[12] = 4;
+    the_column_offsets[13] = 4;
+    the_column_offsets[14] = 4;
+    the_column_offsets[15] = 4;
     shelf_offsets[0] = 4;
     shelf_offsets[1] = 4;
     shelf_offsets[2] = 4;
@@ -111,7 +111,7 @@ void draw_part_shelf_panel(void)
                 shade_6 = 0x700;
             }
             top_k = shelf_offsets[part_n] + ((int *)part_shelf_y)[part_n >> 2];
-            left_j = local_48_3[part_n] + (part_n & 3) * 0x45 + 0xb6;
+            left_j = the_column_offsets[part_n] + (part_n & 3) * 0x45 + 0xb6;
             draw_see_through_picture(the_shown_part * 2, left_j, top_k, 0x3c, 0x2c, graphics_buffer, shade_6);
             draw_bevel(left_j, top_k, left_j + 0x3c, top_k + 0x2c, frame_colour, frame_colour, 0);
         }
@@ -123,7 +123,7 @@ void draw_part_shelf_panel(void)
     }
     for (part_n = 0; part_n < 0x10; part_n++) {
         if (parts[(page_choice_3 << 4) + part_n].cost >= 0 && teams[player_team].part_owned[page_choice_3][part_n] != 0x10 && rules.newest_legal_part[page_choice_3] < part_n) {
-            left_j = local_48_3[part_n] + (part_n & 3) * 0x45 + 0xb6;
+            left_j = the_column_offsets[part_n] + (part_n & 3) * 0x45 + 0xb6;
             top_k = shelf_offsets[part_n] + ((int *)part_shelf_y)[part_n >> 2];
             draw_picture(2, left_j + 0xf, top_k + 9, 0x28, 0x24, (int)tick_cross_pictures);
         }

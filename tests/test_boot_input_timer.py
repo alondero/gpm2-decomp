@@ -221,10 +221,17 @@ def trace_lines(path):
     return path.read_text(encoding="utf-8", errors="ignore").splitlines()
 
 
+class TraceLines(list):
+    """The lines of a trace as they were read, and where to read again."""
+    def __init__(self, path, process):
+        super().__init__(trace_lines(path))
+        self.path, self.process = path, process
+
+
 def wait_for_trace(path, needle, process, timeout=60):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        lines = trace_lines(path)
+        lines = TraceLines(path, process)
         if any(needle in line for line in lines):
             return lines
         if process.poll() is not None:
@@ -239,7 +246,7 @@ def wait_for_trace(path, needle, process, timeout=60):
 def wait_for_trace_count(path, needle, count, process, timeout=60):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        lines = trace_lines(path)
+        lines = TraceLines(path, process)
         if sum(needle in line for line in lines) >= count:
             return lines
         if process.poll() is not None:
@@ -292,7 +299,27 @@ def click_and_wait(hwnd, path, process, stage):
     return wait_for_trace(path, stage, process)
 
 
-def assert_ordered(lines, needles):
+def assert_ordered(lines, needles, patience=5):
+    """The needles stand in the lines in this order.
+
+    The program can still be writing the last ones, so a trace that a running process grows is read again
+    for a few seconds. New lines only follow the old ones, so this finds no order that is not there.
+    """
+    deadline = time.time() + patience
+    while True:
+        try:
+            return check_ordered(lines, needles)
+        except AssertionError:
+            if not isinstance(lines, TraceLines) or time.time() > deadline:
+                raise
+            ended = lines.process.poll() is not None
+            lines = TraceLines(lines.path, lines.process)
+            if ended:
+                return check_ordered(lines, needles)
+            time.sleep(0.05)
+
+
+def check_ordered(lines, needles):
     position = -1
     for needle in needles:
         for candidate in range(position + 1, len(lines)):
@@ -301,6 +328,33 @@ def assert_ordered(lines, needles):
                 break
         else:
             raise AssertionError(f"{needle!r} missing after line {position}; trace={lines!r}")
+
+
+class RunningProcess:
+    """Stands for a boot process; returncode is what poll() answers."""
+    def __init__(self, returncode=None):
+        self.returncode = returncode
+
+    def poll(self):
+        return self.returncode
+
+
+def test_ordered_lines_may_still_be_on_their_way(tmp_path):
+    """The program writes several lines for one event, and the trace can be read between two of them."""
+    trace = tmp_path / "trace.log"
+    trace.write_text("row_input\n", encoding="utf-8")
+    lines = wait_for_trace(trace, "row_input", RunningProcess())
+    with trace.open("a", encoding="utf-8") as log:
+        log.write("row_redraw\n")
+    assert_ordered(lines, ["row_input", "row_redraw"])
+
+
+def test_ordered_lines_in_the_wrong_order_still_fail(tmp_path):
+    trace = tmp_path / "trace.log"
+    trace.write_text("row_redraw\nrow_input\n", encoding="utf-8")
+    lines = wait_for_trace(trace, "row_input", RunningProcess(returncode=0))
+    with pytest.raises(AssertionError, match="row_redraw"):
+        assert_ordered(lines, ["row_input", "row_redraw"])
 
 
 def reach_first_interactive_screen(process, hwnd):

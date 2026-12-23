@@ -22,6 +22,7 @@ groups from the places the original compiler gives the locals (its own debug rec
 import argparse
 import collections
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -1149,6 +1150,45 @@ def with_buffers(text, offsets):
 
 
 # --------------------------------------------------------------------------
+# Doubles in two words
+# --------------------------------------------------------------------------
+
+def with_doubles(text, offsets):
+    """Versions of the text with one double for char low[4] and the int above it.
+
+    The compiler moves a double word by word when it stores a constant, copies it or sends it to a function,
+    so the decompiler saw two variables wherever that happens.
+    """
+    row = {place.offset: place for place in places(text, offsets).values() if "." not in place.name}
+    pairs = [(low.name, row[low.offset + 4].name) for low in sorted(row.values())
+             if low.size == 4 and "*(double *)%s" % low.name in text and low.offset + 4 in row and row[low.offset + 4].size == 4]
+    if not pairs:
+        return []
+    upper = dict(pairs)
+    start = match_variables.Function(text).start
+    head, body = text[:start], text[start:]
+    for low, high in pairs:
+        body = re.sub(r"\(\*\(int \*\)%s, %s\)" % (low, high), "(%s)" % low, body)
+        first = r"\*\(int \*\)%s = (?P<low>%s|\*\(int \*\)(?P<from>\w+));" % (low, CONSTANT)
+        second = r"%s = (?P<high>%s|\w+);" % (high, CONSTANT)
+
+        def joined(found):
+            if found["from"]:
+                return "%s = %s;" % (low, found["from"]) if upper.get(found["from"]) == found["high"] else found[0]
+            words = [int(found[side], 0) & 0xffffffff for side in ("low", "high") if re.fullmatch(CONSTANT, found[side])]
+            return "%s = %r;" % (low, struct.unpack("<d", struct.pack("<II", *words))[0]) if len(words) == 2 else found[0]
+        for one, other in ((first, second), (second, first)):
+            body = re.sub(one + r"\s*" + other, joined, body)
+        body = re.sub(r"\*\(double \*\)%s\b" % low, low, body)
+        body = re.sub(r"(?m)^([ \t]+)char %s\[4\];$" % low, r"\1double %s;" % low, body)
+    for low, high in pairs:
+        body = re.sub(r"(?m)^[ \t]+int %s;\n" % high, "", body, count=1)
+        if re.search(used(high), body) or re.search(r"\*\(int \*\)%s\b" % low, body):
+            return []
+    return [head + body]
+
+
+# --------------------------------------------------------------------------
 # Which locals can be hidden slots
 # --------------------------------------------------------------------------
 
@@ -1175,7 +1215,7 @@ def hidden_only(change, text, offsets):
 # Command line
 # --------------------------------------------------------------------------
 
-PASSES = ("records", "arrays", "types", "initialisers", "events", "hidden", "locals", "buffers", "rectangles")
+PASSES = ("records", "arrays", "types", "initialisers", "events", "hidden", "locals", "buffers", "rectangles", "doubles")
 
 
 def promising(name, text):
@@ -1203,7 +1243,9 @@ def proposals(name, paths, blockers=None):
         paths = [path for path in paths if re.search(r"char (?:unused_|pad_|local_)\w+\[", path.read_text(encoding="utf-8"))]
     if name == "hidden":
         paths = [path for path in paths if any(new != path.read_text(encoding="utf-8") for new in hidden_versions(path.read_text(encoding="utf-8")))]
-    offsets = frames(paths) if name in ("arrays", "records", "hidden", "buffers", "rectangles") else {}
+    if name == "doubles":
+        paths = [path for path in paths if "*(double *)" in path.read_text(encoding="utf-8")]
+    offsets = frames(paths) if name in ("arrays", "records", "hidden", "buffers", "rectangles", "doubles") else {}
     shapes = Shapes.of_headers() if name in ("records", "initialisers") else None
     out = {}
     for path in paths:
@@ -1222,6 +1264,8 @@ def proposals(name, paths, blockers=None):
             texts = with_rectangles(text, offsets.get(path, {}))
         elif name == "buffers":
             texts = with_buffers(text, offsets.get(path, {}))
+        elif name == "doubles":
+            texts = with_doubles(text, offsets.get(path, {}))
         elif name == "locals":
             texts = with_locals(text)
         else:

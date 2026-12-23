@@ -29,27 +29,27 @@ void draw_shelf_part(unsigned int place)
     int the_cache;
     unsigned int frame_colour;
     unsigned int part_owned_2;
-    unsigned char local_1[216];
+    unsigned char x_offsets[216];
     int k;
     unsigned char the_offset_y[16];
     unsigned int shade_2;
 
-    local_1[0] = 3;
-    local_1[1] = 3;
-    local_1[2] = 3;
-    local_1[3] = 3;
-    local_1[4] = 4;
-    local_1[5] = 4;
-    local_1[6] = 4;
-    local_1[7] = 4;
-    local_1[8] = 4;
-    local_1[9] = 4;
-    local_1[10] = 4;
-    local_1[0xb] = 4;
-    local_1[0xc] = 4;
-    local_1[0xd] = 4;
-    local_1[0xe] = 4;
-    local_1[0xf] = 4;
+    x_offsets[0] = 3;
+    x_offsets[1] = 3;
+    x_offsets[2] = 3;
+    x_offsets[3] = 3;
+    x_offsets[4] = 4;
+    x_offsets[5] = 4;
+    x_offsets[6] = 4;
+    x_offsets[7] = 4;
+    x_offsets[8] = 4;
+    x_offsets[9] = 4;
+    x_offsets[10] = 4;
+    x_offsets[0xb] = 4;
+    x_offsets[0xc] = 4;
+    x_offsets[0xd] = 4;
+    x_offsets[0xe] = 4;
+    x_offsets[0xf] = 4;
     the_offset_y[0] = 4;
     the_offset_y[1] = 4;
     the_offset_y[2] = 4;
@@ -67,12 +67,12 @@ void draw_shelf_part(unsigned int place)
     the_offset_y[0xe] = 6;
     the_offset_y[0xf] = 6;
     the_cache = marked_part;
-    sprintf((char *)(local_1 + 0x10), "part\\part%d.edy", page_choice_3);
+    sprintf((char *)(x_offsets + 0x10), "part\\part%d.edy", page_choice_3);
     part_owned_2 = (unsigned int)teams[0].part_owned[page_choice_3][(player_team * 0xe78 + place)];
     if ((int)place >= 0x10) {
     }
     else {
-        load_file_block(local_1 + 0x10, graphics_buffer, 0x14a0, part_owned_2);
+        load_file_block(x_offsets + 0x10, graphics_buffer, 0x14a0, part_owned_2);
         if (marked_part == place) {
             frame_colour = 0xb;
             shade_2 = 0;
@@ -82,7 +82,7 @@ void draw_shelf_part(unsigned int place)
             shade_2 = 0x700;
         }
         k = (*(&part_shelf_y[0] + ((int)place >> 2))) + (unsigned int)the_offset_y[place];
-        j = (unsigned int)local_1[place] + (place & 3) * 0x45 + 0xb6;
+        j = (unsigned int)x_offsets[place] + (place & 3) * 0x45 + 0xb6;
         draw_see_through_picture(0, j, k, 0x3c, 0x2c, graphics_buffer, shade_2);
         draw_bevel(j, k, j + 0x3c, k + 0x2c, frame_colour, frame_colour, 0);
         if ((int)rules.newest_legal_part[page_choice_3] < (int)place) {

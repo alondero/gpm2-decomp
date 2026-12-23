@@ -5,37 +5,39 @@ int draw_car_sponsor(int team, int place, int position, unsigned int sponsor, in
 
 void draw_car_sponsors(unsigned int team, unsigned int seat, int all_zones)
 {
-    unsigned int local_60 [23];
+    unsigned int all_places[17];
+    unsigned int i;
+    unsigned int large_places[5];
 
-    local_60[0x11] = 0;
-    local_60[0x12] = 3;
-    local_60[0x13] = 4;
-    local_60[0x14] = 5;
-    local_60[0x15] = 0x14;
-    local_60[0x16] = 0x15;
-    local_60[0] = 0;
-    local_60[1] = 1;
-    local_60[2] = 2;
-    local_60[3] = 6;
-    local_60[4] = 7;
-    local_60[5] = 8;
-    local_60[6] = 9;
-    local_60[7] = 10;
-    local_60[8] = 0xb;
-    local_60[9] = 0xc;
-    local_60[10] = 0xd;
-    local_60[0xb] = 0xe;
-    local_60[0xc] = 0xf;
-    local_60[0xd] = 0x10;
-    local_60[0xe] = 0x11;
-    local_60[0xf] = 0x12;
-    local_60[0x10] = 0x13;
-    for (; local_60[0x11] < 5; local_60[0x11] = local_60[0x11] + 1) {
-        draw_car_sponsor(team, seat, local_60[local_60[0x11] + 0x12], 0xffffffff, 0);
+    i = 0;
+    large_places[0] = 3;
+    large_places[1] = 4;
+    large_places[2] = 5;
+    large_places[3] = 0x14;
+    large_places[4] = 0x15;
+    all_places[0] = 0;
+    all_places[1] = 1;
+    all_places[2] = 2;
+    all_places[3] = 6;
+    all_places[4] = 7;
+    all_places[5] = 8;
+    all_places[6] = 9;
+    all_places[7] = 10;
+    all_places[8] = 0xb;
+    all_places[9] = 0xc;
+    all_places[10] = 0xd;
+    all_places[11] = 0xe;
+    all_places[12] = 0xf;
+    all_places[13] = 0x10;
+    all_places[14] = 0x11;
+    all_places[15] = 0x12;
+    all_places[16] = 0x13;
+    for (; i < 5; i = i + 1) {
+        draw_car_sponsor(team, seat, large_places[i], 0xffffffff, 0);
     }
     if (all_zones != 0) {
-        for (local_60[0x11] = 0; local_60[0x11] < 0x11; local_60[0x11] = local_60[0x11] + 1) {
-            draw_car_sponsor(team, seat, local_60[local_60[0x11]], 0xffffffff, 0);
+        for (i = 0; i < 0x11; i = i + 1) {
+            draw_car_sponsor(team, seat, all_places[i], 0xffffffff, 0);
         }
     }
 }

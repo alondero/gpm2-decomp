@@ -28,21 +28,21 @@ extern int abs();
 
 void drag_gear_ratio(void)
 {
-    int local_14_b;
+    int nearest_gear;
     int p;
-    int local_c_g;
-    int local_8;
-    int local_4_l;
+    int least_distance_2;
+    int distance_j;
+    int mouse_ratio;
 
-    local_c_g = 0x3e7;
-    local_4_l = mouse_x - 0x66;
-    local_14_b = 0;
+    least_distance_2 = 0x3e7;
+    mouse_ratio = mouse_x - 0x66;
+    nearest_gear = 0;
     p = 0;
     if (flag_is_set(1)) {
         for (; chassis[page_choice_1][page_choice_2].gears - 1 > p; p++) {
-            local_8 = abs(local_4_l - chassis[page_choice_1][page_choice_2].gear_ratio[p]);
-            if (local_8 < local_c_g) {
-                local_c_g = local_8;
+            distance_j = abs(mouse_ratio - chassis[page_choice_1][page_choice_2].gear_ratio[p]);
+            if (distance_j < least_distance_2) {
+                least_distance_2 = distance_j;
                 page_choice_3 = p;
             }
         }
@@ -61,12 +61,12 @@ LAB_00456044:
             send_gear_ratios(page_choice_1, page_choice_2);
         }
     }
-    if (page_choice_3 > 0 && chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3 - 1] + 5 > local_4_l) {
-        local_4_l = chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3 - 1] + 5;
+    if (page_choice_3 > 0 && chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3 - 1] + 5 > mouse_ratio) {
+        mouse_ratio = chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3 - 1] + 5;
     }
-    if (chassis[page_choice_1][page_choice_2].gears - 2 > page_choice_3 && chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3 + 1] - 5 < local_4_l) {
-        local_4_l = chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3 + 1] - 5;
+    if (chassis[page_choice_1][page_choice_2].gears - 2 > page_choice_3 && chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3 + 1] - 5 < mouse_ratio) {
+        mouse_ratio = chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3 + 1] - 5;
     }
-    chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3] = local_4_l;
+    chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3] = mouse_ratio;
     draw_gear_ratios(1);
 }

@@ -19,61 +19,58 @@ void sort_cars_by_race_time(void)
     int the_car;
     int car;
     int swap;
-    int local_1f8_a;
-    int local_1f4_a[1];
-    int local_1f0[38];
+    int the_minutes;
+    int the_order[39];
     int count;
-    int local_154[1];
-    int local_150_l[38];
+    int total_times_5[39];
     int car_2;
-    int local_b4_h;
+    int this_time_behind;
     int swap_a;
-    int local_ac_g;
+    int fraction_5;
     int unread_h;
     int unread_8;
-    int local_a0_h[1];
-    int local_9c_p[38];
-    int local_4_l;
+    int the_car_laps[39];
+    int extra_seconds_4;
 
     car = 0;
     unread_8 = 0;
     count = 0;
     for (car = 0; car < 0x27; car++) {
-        local_1f4_a[car] = car;
+        the_order[car] = car;
         if (!(cars[car].status == 5 || cars[car].status == 0x19 ? 1 : 0)) {
-            local_154[car] = -3;
-            local_a0_h[car] = -3;
+            total_times_5[car] = -3;
+            the_car_laps[car] = -3;
         }
         else {
             count++;
-            local_154[car] = (race_times[car].minutes + 0) * 0x1770 + (race_times[car].seconds + 0) * 0x64 + race_times[car].hours * 0x57e40 + race_times[car].fraction / 0x64;
-            local_a0_h[car] = race_times[car].laps;
+            total_times_5[car] = (race_times[car].minutes + 0) * 0x1770 + (race_times[car].seconds + 0) * 0x64 + race_times[car].hours * 0x57e40 + race_times[car].fraction / 0x64;
+            the_car_laps[car] = race_times[car].laps;
         }
     }
     for (car = 0; car < 0x26; car++) {
         for (i = 0; i < 0x26; i++) {
-            if (local_9c_p[i] > local_a0_h[i]) {
-                swap = local_150_l[i];
-                local_150_l[i] = local_154[i];
-                local_154[i] = swap;
-                swap_a = local_9c_p[i];
-                local_9c_p[i] = local_a0_h[i];
-                local_a0_h[i] = swap_a;
-                swap_a = local_1f0[i];
-                local_1f0[i] = local_1f4_a[i];
-                local_1f4_a[i] = swap_a;
+            if (the_car_laps[i + 1] > the_car_laps[i]) {
+                swap = total_times_5[i + 1];
+                total_times_5[i + 1] = total_times_5[i];
+                total_times_5[i] = swap;
+                swap_a = the_car_laps[i + 1];
+                the_car_laps[i + 1] = the_car_laps[i];
+                the_car_laps[i] = swap_a;
+                swap_a = the_order[i + 1];
+                the_order[i + 1] = the_order[i];
+                the_order[i] = swap_a;
                 continue;
             }
-            if (local_9c_p[i] == local_a0_h[i] && local_150_l[i] < local_154[i]) {
-                swap = local_150_l[i];
-                local_150_l[i] = local_154[i];
-                local_154[i] = swap;
-                swap_a = local_9c_p[i];
-                local_9c_p[i] = local_a0_h[i];
-                local_a0_h[i] = swap_a;
-                swap_a = local_1f0[i];
-                local_1f0[i] = local_1f4_a[i];
-                local_1f4_a[i] = swap_a;
+            if (the_car_laps[i + 1] == the_car_laps[i] && total_times_5[i + 1] < total_times_5[i]) {
+                swap = total_times_5[i + 1];
+                total_times_5[i + 1] = total_times_5[i];
+                total_times_5[i] = swap;
+                swap_a = the_car_laps[i + 1];
+                the_car_laps[i + 1] = the_car_laps[i];
+                the_car_laps[i] = swap_a;
+                swap_a = the_order[i + 1];
+                the_order[i + 1] = the_order[i];
+                the_order[i] = swap_a;
                 continue;
             }
         }
@@ -84,33 +81,33 @@ void sort_cars_by_race_time(void)
         cars[the_car].position = 0x1a;
     }
     for (the_car = 0; roll_length > the_car; the_car++) {
-        car_2 = local_1f4_a[the_car];
+        car_2 = the_order[the_car];
         cars[car_2].position = the_car;
         race_times[car_2].driver = cars[car_2].driver;
         race_times[car_2].team = cars[car_2].team;
         if (race_times[first_finisher].laps - 1 <= race_times[car_2].laps && the_car != 0) {
-            local_b4_h = distance_ahead(car_2, first_finisher) * time_per_point;
-            *(unsigned int *)&local_b4_h >>= 1;
-            local_1f8_a = (unsigned int)local_b4_h / 0x8ca0;
-            local_b4_h -= local_1f8_a * 0x8ca0;
-            local_4_l = (unsigned int)local_b4_h / 0x258;
-            local_b4_h -= local_4_l * 0x258;
-            local_ac_g = local_b4_h;
+            this_time_behind = distance_ahead(car_2, first_finisher) * time_per_point;
+            *(unsigned int *)&this_time_behind >>= 1;
+            the_minutes = (unsigned int)this_time_behind / 0x8ca0;
+            this_time_behind -= the_minutes * 0x8ca0;
+            extra_seconds_4 = (unsigned int)this_time_behind / 0x258;
+            this_time_behind -= extra_seconds_4 * 0x258;
+            fraction_5 = this_time_behind;
             race_times[car_2].fraction = race_times[first_finisher].fraction;
             race_times[car_2].seconds = race_times[first_finisher].seconds;
             race_times[car_2].minutes = race_times[first_finisher].minutes;
             race_times[car_2].hours = race_times[first_finisher].hours;
-            race_times[car_2].fraction = race_times[car_2].fraction + local_ac_g;
+            race_times[car_2].fraction = race_times[car_2].fraction + fraction_5;
             if (race_times[car_2].fraction >= 0x3e8) {
                 race_times[car_2].fraction = race_times[car_2].fraction - 0x3e8;
                 race_times[car_2].seconds++;
             }
-            race_times[car_2].seconds = race_times[car_2].seconds + local_4_l;
+            race_times[car_2].seconds = race_times[car_2].seconds + extra_seconds_4;
             if (race_times[car_2].seconds >= 0x3c) {
                 race_times[car_2].seconds = race_times[car_2].seconds - 0x3c;
                 race_times[car_2].minutes++;
             }
-            race_times[car_2].minutes = race_times[car_2].minutes + local_1f8_a;
+            race_times[car_2].minutes = race_times[car_2].minutes + the_minutes;
             if (race_times[car_2].minutes >= 0x3c) {
                 race_times[car_2].minutes = race_times[car_2].minutes - 0x3c;
                 race_times[car_2].hours++;

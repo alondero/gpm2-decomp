@@ -8,32 +8,33 @@ extern short player_team;
 
 unsigned int helmet_number(int driver)
 {
-    unsigned int local_3c [14];
+    unsigned int own_helmets[13];
+    unsigned int helmet;
 
-    local_3c[0xd] = (unsigned int)drivers[driver].helmet;
-    if (local_3c[0xd] == 99) {
-        local_3c[0] = 6;
-        local_3c[1] = 10;
-        local_3c[2] = 0xe;
-        local_3c[3] = 0x11;
-        local_3c[4] = 0x12;
-        local_3c[5] = 0x20;
-        local_3c[6] = 0x21;
-        local_3c[7] = 0x22;
-        local_3c[8] = 0x23;
-        local_3c[9] = 0x24;
-        local_3c[10] = 0x25;
-        local_3c[0xb] = 0x2b;
-        local_3c[0xc] = 0x2c;
+    helmet = (unsigned int)drivers[driver].helmet;
+    if (helmet == 99) {
+        own_helmets[0] = 6;
+        own_helmets[1] = 10;
+        own_helmets[2] = 0xe;
+        own_helmets[3] = 0x11;
+        own_helmets[4] = 0x12;
+        own_helmets[5] = 0x20;
+        own_helmets[6] = 0x21;
+        own_helmets[7] = 0x22;
+        own_helmets[8] = 0x23;
+        own_helmets[9] = 0x24;
+        own_helmets[10] = 0x25;
+        own_helmets[11] = 0x2b;
+        own_helmets[12] = 0x2c;
         if ((drivers[driver].team < 0xd) &&
             (teams[(unsigned int)drivers[driver].team].control != 2)) {
-            local_3c[0xd] =
+            helmet =
                 (unsigned int)teams[(unsigned int)drivers[driver].team].livery;
         }
         else {
-            local_3c[0xd] = (unsigned int)teams[player_team].livery;
+            helmet = (unsigned int)teams[player_team].livery;
         }
-        local_3c[0xd] = local_3c[local_3c[0xd]];
+        helmet = own_helmets[helmet];
     }
-    return local_3c[0xd];
+    return helmet;
 }

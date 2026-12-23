@@ -89,7 +89,7 @@ These facts were proven with small probe files and are built into `tools/match_d
 - **`rep stosd`, or `lea eax, x; mov [eax], 0; mov [eax+4], 0`** is `memset` with `#pragma intrinsic(memset)`.
 - **`cmp ah, 5`** is the `HIBYTE` macro: `(unsigned char)(((unsigned short)(x) >> 8) & 0xff)`.
 - **`lea eax, [global]`** is an address with a non-zero offset (`table + 4`); a plain global gives `mov eax, offset`.
-- **Stack slots come from the variable's name.** The compiler's symbol table has 16 buckets: `h = 4*h + (h >> 7) + character` over the name, bucket `h & 15` (checked on 440 names). Locals get slots in bucket order, starting next to `ebp`; within a bucket the one declared last comes first. `match_decomp.bucket(name)` computes it, so a frame never needs a search.
+- **Stack slots come from the variable's name.** The compiler's symbol table has 16 buckets: `h = 4*h + (h >> 7) + character` in unsigned 32-bit arithmetic over the name, bucket `h & 15` (checked on 500 names, 60 of them long). Locals get slots in bucket order, starting next to `ebp`; within a bucket the one declared last comes first. `match_decomp.bucket(name)` computes it, so a frame never needs a search.
 - **Operand order comes from the declaration order.** Of two locals (or two globals) the compiler loads the one declared last, however the expression is written. Between a local, a parameter and a global the written order decides. Name and declaration order are independent, so any layout can be combined with any operand order.
 - **Two `jmp`s to the end in a row** come from `return; break;` in a switch that ends the function. The compiler drops the second of two `return`s. `case N: break;` after another `break` also leaves a second jump.
 - **Three-factor products** `a * b * c` are sorted together by that same ranking. `(int)((unsigned int)a * b) * c` keeps `c` apart, so it always comes last. Pins such as `(&a)[0]` do nothing here. The ranking is the symbol's position in the compiler's memory, which also depends on what was compiled earlier in the same file: a probe that puts many functions in one file can show orders that a file with one function never gives, so test a candidate in its own file.
@@ -238,6 +238,7 @@ The same holds for a copy of a whole structure through a pointer, `rules = *(str
 | `locals` | `int a[3]` that only constants index: separate locals, some of them hidden slots |
 | `buffers` | `char text; char unused_1[196];`: one `char text[200]` |
 | `rectangles` | `struct rect` from `rect.h` for the loose integers that `GetWindowRect` and its kind write to |
+| `doubles` | `char a[4]` with an `int` above it, where the pair is read as `*(double *)a`: one `double` |
 
 **Hidden slots.** This compiler keeps the value of a comma expression, a conditional expression, a `switch`, `n++` or a structure that a function returns in a stack slot of its own. Hidden slots lie below every named local, in the order of use. `hidden` therefore starts from the bottom of the frame and stops at the first local that must be real; everything above that one is real too. When it prints `ADDRESS: NAME stays`, look at what NAME holds: either it is an ordinary local and the file is finished, or it is a kind of hidden value that the tool does not know yet. It recognises:
 
@@ -255,12 +256,29 @@ When a rewrite makes a frame structure shorter, look for `((char *)&_f)[n * 0x64
 
 **Sizes that the byte check cannot see.** A buffer declared as its first element gives the same bytes, but a port would write past it. `buffers` and `rectangles` repair these, and `tests/test_match_shapes.py` refuses a new one.
 
+**Tables that were cut into columns or variables.** These took reading, not a pass:
+
+- `int a[1], b[1], c[115]` with the index `n * 3` is one table of records, `struct lap_time times[39]`. A test refuses a new array of one element that a variable indexes.
+- An array whose first or last cell is only used with a constant index is that array and a separate variable (`keys[20]`, `x`, `y`). Declare the parts so that they keep the order of the addresses.
+- A table that `compare_unsigned` sorts is `struct sort_entry` from `sort.h`.
+- Rows such as `char bars[10][6] = {{0x81, 0}, ...}`: the compiler stores one byte for every value in the list, also a written 0, and clears the rest of the row with wider stores. That shows how long each list was. A string literal is copied from the data section instead.
+- `90.0` tested first and then assigned from the same long expression is `min` and `max` around that expression, with every double temporary hidden.
+
 **Naming variables.** `variables` (`tools/match_variables.py`) works out what each variable holds: the table it indexes, the parameter it is passed to, the member or call it is set from. Meanings spread through calls in both directions. The best way to help it is a row in `src/match/signatures.tsv`, which says what a function's parameters are; one row can name variables in a hundred files.
 
 ```powershell
 python tools/match_variables.py --missing    # called functions with unnamed parameters, most called first
 python tools/match_variables.py 0x4c17b0     # the votes behind each name in one function
 ```
+
+When no rule can know a name, read the function and give the names yourself. `rename` keeps every stack slot: it tries the words in turn, then longer forms of them, and moves neighbours such as `text_3` to another spelling to make room.
+
+```powershell
+python tools/match_read.py rename 0x4108b0 local_c4=points/total local_bc=thresholds
+python tools/match_read.py rename "@names.txt"    # lines of: ADDRESS name=word/word name=word
+```
+
+If it answers "not exact with these names", give one name at a time: the operand order can depend on a single name.
 
 - A parameter, or a member of an invented `_f` structure, can take any name.
 - A plain local's name decides its stack slot (`match_decomp.bucket`). `rename_locals` therefore tries several spellings (`team`, `the_team`, `team_index`, `team_2`) and takes the best set that leaves every slot alone. That is why a lone local may be called `the_text`.

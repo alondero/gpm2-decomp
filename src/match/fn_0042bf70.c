@@ -44,83 +44,27 @@ void prepare_game_data(void)
 {
     int j;
     int i;
-    int local_120;
-    int unread_h[30] = {0xa, 5, 5, 5, 0xa, 0xa, 5, 5, 5, 0xa, 0xa, 0xa, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
-    int local_a4_h;
-    int cost_3;
-    int local_9c_p;
-    int unread_8[20] = {1, 2, 2, 2, 1, 4, 2, 3, 4, 3, 2, 3};
-    char text_9[4];
-    char local_44_b[4];
-    int local_40_b;
-    char local_3c_p[8];
-    int local_34_b;
-    char local_30_b[8];
-    char local_28_b[4];
-    char local_24_b[4];
-    char local_20_b[4];
-    char local_1c_a[4];
-    char local_18_b[4];
-    char local_14_b[4];
-    char local_10_f[4];
-    char local_c_g[4];
-    char local_8[4];
-    char local_4_l[4];
+    int extra_cost;
+    int unread_m[30] = {0xa, 5, 5, 5, 0xa, 0xa, 5, 5, 5, 0xa, 0xa, 0xa, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
+    int last_multiple;
+    int the_cost;
+    int cost_step;
+    int unread_9[20] = {1, 2, 2, 2, 1, 4, 2, 3, 4, 3, 2, 3};
+    char whole_bar[6] = {0x80, 0x80, 0x80, 0x80, 0x80, 0};
+    int this_parts_in_step;
+    char half_bars[10][6] = {
+        {0x81, 0},
+        {0x80, 0},
+        {0x80, 0x81, 0},
+        {0x80, 0x80, 0},
+        {0x80, 0x80, 0x81, 0},
+        {0x80, 0x80, 0x80, 0},
+        {0x80, 0x80, 0x80, 0x81, 0},
+        {0x80, 0x80, 0x80, 0x80, 0},
+        {0x80, 0x80, 0x80, 0x80, 0x81, 0},
+        {0x80, 0x80, 0x80, 0x80, 0x80, 0},
+    };
 
-    *(char *)text_9 = 0x80;
-    *(char *)((text_9 + 1)) = 0x80;
-    *(char *)((text_9 + 2)) = 0x80;
-    *(char *)((text_9 + 3)) = 0x80;
-    *(char *)local_44_b = 0x80;
-    *(char *)((local_44_b + 1)) = 0;
-    *(char *)local_3c_p = 0x81;
-    *(char *)((local_3c_p + 1)) = 0;
-    *(int *)((local_3c_p + 2)) = 0;
-    *(char *)((local_3c_p + 6)) = 0x80;
-    *(char *)((local_3c_p + 7)) = 0;
-    local_34_b = 0;
-    *(char *)local_30_b = 0x80;
-    *(char *)((local_30_b + 1)) = 0x81;
-    *(char *)((local_30_b + 2)) = 0;
-    memset(((local_30_b + 3)), 0, 3);
-    *(char *)((local_30_b + 6)) = 0x80;
-    *(char *)((local_30_b + 7)) = 0x80;
-    *(char *)local_28_b = 0;
-    memset(((local_28_b + 1)), 0, 3);
-    *(char *)local_24_b = 0x80;
-    *(char *)((local_24_b + 1)) = 0x80;
-    *(char *)((local_24_b + 2)) = 0x81;
-    *(char *)((local_24_b + 3)) = 0;
-    *(short *)local_20_b = 0;
-    *(char *)((local_20_b + 2)) = 0x80;
-    *(char *)((local_20_b + 3)) = 0x80;
-    *(char *)local_1c_a = 0x80;
-    *(char *)((local_1c_a + 1)) = 0;
-    *(short *)((local_1c_a + 2)) = 0;
-    *(char *)local_18_b = 0x80;
-    *(char *)((local_18_b + 1)) = 0x80;
-    *(char *)((local_18_b + 2)) = 0x80;
-    *(char *)((local_18_b + 3)) = 0x81;
-    *(char *)local_14_b = 0;
-    *(char *)((local_14_b + 1)) = 0;
-    *(char *)((local_14_b + 2)) = 0x80;
-    *(char *)((local_14_b + 3)) = 0x80;
-    *(char *)local_10_f = 0x80;
-    *(char *)((local_10_f + 1)) = 0x80;
-    *(char *)((local_10_f + 2)) = 0;
-    *(char *)((local_10_f + 3)) = 0;
-    *(char *)local_c_g = 0x80;
-    *(char *)((local_c_g + 1)) = 0x80;
-    *(char *)((local_c_g + 2)) = 0x80;
-    *(char *)((local_c_g + 3)) = 0x80;
-    *(char *)local_8 = 0x81;
-    *(char *)((local_8 + 1)) = 0;
-    *(char *)((local_8 + 2)) = 0x80;
-    *(char *)((local_8 + 3)) = 0x80;
-    *(char *)local_4_l = 0x80;
-    *(char *)((local_4_l + 1)) = 0x80;
-    *(char *)((local_4_l + 2)) = 0x80;
-    *(char *)((local_4_l + 3)) = 0;
     player_team = 0;
     load_file("tickcros.edy", (int)tick_cross_pictures, 0x10e0);
     load_names_file();
@@ -136,12 +80,12 @@ void prepare_game_data(void)
         trim_name((int)(original_manager_names + i * 0x14), (int)(original_manager_names + i * 0x14));
     }
     for (i = 0; i < 5; i++) {
-        strcpy(*(int *)(short_rating_bars + i * 4), (int)text_9);
+        strcpy(*(int *)(short_rating_bars + i * 4), (int)whole_bar);
         *(char *)(*(int *)(short_rating_bars + i * 4) + i + 1) = 0;
         strcpy(*(int *)(morale_names + i * 4), *(int *)(short_rating_bars + i * 4));
     }
     for (i = 0; i < 0xa; i++) {
-        strcpy(*(int *)(rating_bars + i * 4), (int)(local_3c_p + i * 6));
+        strcpy(*(int *)(rating_bars + i * 4), (int)half_bars[i]);
         strcpy(*(int *)(ability_names + i * 4), *(int *)(rating_bars + i * 4));
         strcpy(*(int *)(supplier_bars + i * 4), *(int *)(rating_bars + i * 4));
         strcpy(*(int *)(long_rating_bars + i * 4), *(int *)(rating_bars + i * 4));
@@ -151,119 +95,119 @@ void prepare_game_data(void)
     }
     name_suppliers();
     for (j = 0; j < 0x13; j++) {
-        local_40_b = 3;
-        local_a4_h = 2;
+        this_parts_in_step = 3;
+        last_multiple = 2;
         switch (j) {
         case 0:
-            cost_3 = 0x1f4;
-            local_9c_p = 0xc8;
-            local_120 = 0x3e8;
-            local_40_b = 4;
+            the_cost = 0x1f4;
+            cost_step = 0xc8;
+            extra_cost = 0x3e8;
+            this_parts_in_step = 4;
             break;
         case 1:
-            cost_3 = 0xfa;
-            local_9c_p = 0x32;
-            local_120 = 0x32;
-            local_40_b = 2;
+            the_cost = 0xfa;
+            cost_step = 0x32;
+            extra_cost = 0x32;
+            this_parts_in_step = 2;
             break;
         case 2:
-            cost_3 = 0x1388;
-            local_9c_p = 0x3e8;
-            local_120 = 0x3e8;
+            the_cost = 0x1388;
+            cost_step = 0x3e8;
+            extra_cost = 0x3e8;
             break;
         case 3:
-            cost_3 = 0x3e8;
-            local_9c_p = 0x1f4;
-            local_120 = 0xfa;
+            the_cost = 0x3e8;
+            cost_step = 0x1f4;
+            extra_cost = 0xfa;
             break;
         case 4:
-            cost_3 = 0x1f4;
-            local_9c_p = 0x96;
-            local_120 = 0x64;
+            the_cost = 0x1f4;
+            cost_step = 0x96;
+            extra_cost = 0x64;
             break;
         case 5:
-            cost_3 = 0x3e8;
-            local_9c_p = 0x9c4;
-            local_120 = 0x7d0;
-            local_40_b = 4;
+            the_cost = 0x3e8;
+            cost_step = 0x9c4;
+            extra_cost = 0x7d0;
+            this_parts_in_step = 4;
             break;
         case 6:
-            cost_3 = 0x2ee;
-            local_9c_p = 0x64;
-            local_120 = 0x64;
-            local_40_b = 4;
+            the_cost = 0x2ee;
+            cost_step = 0x64;
+            extra_cost = 0x64;
+            this_parts_in_step = 4;
             break;
         case 8:
-            cost_3 = 0xfa;
-            local_9c_p = 0x64;
-            local_120 = 0xfa;
-            local_40_b = 4;
+            the_cost = 0xfa;
+            cost_step = 0x64;
+            extra_cost = 0xfa;
+            this_parts_in_step = 4;
             break;
         case 7:
-            cost_3 = 0x1f4;
-            local_9c_p = 0x64;
-            local_120 = 0x3e8;
+            the_cost = 0x1f4;
+            cost_step = 0x64;
+            extra_cost = 0x3e8;
             break;
         case 9:
-            cost_3 = 0x1f4;
-            local_9c_p = 0xfa;
-            local_120 = 0xc8;
+            the_cost = 0x1f4;
+            cost_step = 0xfa;
+            extra_cost = 0xc8;
             break;
         case 0xa:
-            cost_3 = 0xbb8;
-            local_9c_p = -0x64;
-            local_120 = 0;
+            the_cost = 0xbb8;
+            cost_step = -0x64;
+            extra_cost = 0;
             break;
         case 0xb:
-            cost_3 = 0x1f4;
-            local_9c_p = 0xa0;
-            local_120 = 0;
+            the_cost = 0x1f4;
+            cost_step = 0xa0;
+            extra_cost = 0;
             break;
         case 0xc:
-            cost_3 = 0xfa;
-            local_9c_p = 0x32;
-            local_120 = 0x64;
+            the_cost = 0xfa;
+            cost_step = 0x32;
+            extra_cost = 0x64;
             break;
         case 0xd:
         case 0xe:
-            cost_3 = 0x157c;
-            local_9c_p = 0x7d0;
-            local_120 = 0;
-            local_a4_h = 1;
+            the_cost = 0x157c;
+            cost_step = 0x7d0;
+            extra_cost = 0;
+            last_multiple = 1;
             break;
         case 0xf:
-            cost_3 = 0xfa;
-            local_9c_p = 0xfa;
-            local_120 = 0;
-            local_a4_h = 1;
+            the_cost = 0xfa;
+            cost_step = 0xfa;
+            extra_cost = 0;
+            last_multiple = 1;
             break;
         case 0x10:
-            cost_3 = 0;
-            local_9c_p = 0x4e20;
-            local_120 = 0;
-            local_a4_h = 1;
+            the_cost = 0;
+            cost_step = 0x4e20;
+            extra_cost = 0;
+            last_multiple = 1;
             break;
         case 0x11:
-            cost_3 = 0;
-            local_9c_p = 0x5dc;
-            local_120 = 0;
-            local_a4_h = 1;
+            the_cost = 0;
+            cost_step = 0x5dc;
+            extra_cost = 0;
+            last_multiple = 1;
             break;
         case 0x12:
-            cost_3 = 0x1388;
-            local_9c_p = 0x1f4;
-            local_120 = 0;
-            local_a4_h = 1;
+            the_cost = 0x1388;
+            cost_step = 0x1f4;
+            extra_cost = 0;
+            last_multiple = 1;
             break;
         }
-        parts[j * 16].cost = cost_3;
+        parts[j * 16].cost = the_cost;
         for (i = 1; i < 0xf; i++) {
-            parts[(j << 4) + i].cost = parts[((j << 4) + i) - 1].cost + local_9c_p;
-            if (i % local_40_b == 0) {
-                parts[(j << 4) + i].cost += local_120;
+            parts[(j << 4) + i].cost = parts[((j << 4) + i) - 1].cost + cost_step;
+            if (i % this_parts_in_step == 0) {
+                parts[(j << 4) + i].cost += extra_cost;
             }
         }
-        parts[j * 16 + 15].cost = parts[j * 16 + 14].cost * local_a4_h;
+        parts[j * 16 + 15].cost = parts[j * 16 + 14].cost * last_multiple;
     }
     parts[(&part_count)[15] + 239].cost = 0;
     set_part_scores();

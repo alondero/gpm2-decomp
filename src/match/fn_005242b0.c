@@ -11,73 +11,65 @@ extern int pit_course_from_picture();
 
 void course_from_picture(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_2c;
-        int i;
-        int local_24;
-        int local_20;
-        int local_1c;
-        int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int direction;
+    int n;
+    int pixel_4;
+    int side_flag;
+    int speed;
+    int speed_steps[5];
+    int path;
 
-    _f.local_4 = (int)(track_path + 4);
-    _f.local_18 = 0x55f0;
-    _f.local_14 = 0x4a38;
-    _f.local_10 = 0x3e80;
-    _f.local_c = 0x32c8;
-    _f.local_8 = 0x2710;
-    _f.i = 0;
-    _f.local_20 = 1;
-    _f.local_1c = _f.local_18;
-    _f.local_2c = 0;
+    path = (int)(track_path + 4);
+    speed_steps[0] = 0x55f0;
+    speed_steps[1] = 0x4a38;
+    speed_steps[2] = 0x3e80;
+    speed_steps[3] = 0x32c8;
+    speed_steps[4] = 0x2710;
+    n = 0;
+    side_flag = 1;
+    speed = speed_steps[0];
+    direction = 0;
     if (show_message(main_window, "Are you sure. This clear out all information in the data file?", "Track Edit", 1) == 2) {
     }
     else {
-        for (; ; _f.i++) {
-            if (*(short *)(_f.local_4) == 0) {
-                course.point_count = _f.i;
+        for (; ; n++) {
+            if (*(short *)(path) == 0) {
+                course.point_count = n;
                 return;
             }
-            course.points[_f.i].x = *(short *)(_f.local_4);
-            _f.local_4 += 2;
-            course.points[_f.i].y = *(short *)(_f.local_4);
-            _f.local_4 += 2;
-            course.points[_f.i].marker = 0;
-            _f.local_24 = *(unsigned char *)(course.points[_f.i].y * 0x280 + course.points[_f.i].x + track_picture);
-            if (_f.local_24 >= 0x61 && _f.local_24 <= 0x68) {
-                _f.local_2c = _f.local_24 - 0x61;
+            course.points[n].x = *(short *)(path);
+            path += 2;
+            course.points[n].y = *(short *)(path);
+            path += 2;
+            course.points[n].marker = 0;
+            pixel_4 = *(unsigned char *)(course.points[n].y * 0x280 + course.points[n].x + track_picture);
+            if (pixel_4 >= 0x61 && pixel_4 <= 0x68) {
+                direction = pixel_4 - 0x61;
             }
             else {
-                if (_f.local_24 >= 0x69 && _f.local_24 <= 0x6d) {
-                    _f.local_1c = *(int *)((char *)(((char *)&_f - 0x190)) + _f.local_24 * 4);
+                if (pixel_4 >= 0x69 && pixel_4 <= 0x6d) {
+                    speed = speed_steps[pixel_4 - 0x69];
                 }
                 else {
-                    if (_f.local_24 == 0x70) {
-                        course.pit_entry = _f.i;
+                    if (pixel_4 == 0x70) {
+                        course.pit_entry = n;
                         pit_course_from_picture();
                     }
                     else {
-                        if (_f.local_24 >= 0x71 && _f.local_24 <= 0x73) {
-                            course.points[_f.i].marker = _f.local_24;
+                        if (pixel_4 >= 0x71 && pixel_4 <= 0x73) {
+                            course.points[n].marker = pixel_4;
                         }
                         else {
-                            if (_f.local_24 == 0x75) {
-                                _f.local_20 = 1 - _f.local_20;
+                            if (pixel_4 == 0x75) {
+                                side_flag = 1 - side_flag;
                             }
                         }
                     }
                 }
             }
-            course.points[_f.i].field_0a = _f.local_20;
-            course.points[_f.i].speed = _f.local_1c;
-            course.points[_f.i].heading = _f.local_2c;
+            course.points[n].field_0a = side_flag;
+            course.points[n].speed = speed;
+            course.points[n].heading = direction;
         }
     }
 }

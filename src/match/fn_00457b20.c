@@ -31,12 +31,10 @@ void draw_tyre_pressure(int page_kind, int redraw)
     int m;
     int k;
     int y_j;
-    char local_2[4];
-    int local_1;
+    double hand_y;
     int x;
-    int local_14;
-    char cosine_9[4];
-    int local_8;
+    int pressure_text;
+    double cosine_9;
     int the_old_object;
     int tyre_pressure_p;
 
@@ -58,21 +56,21 @@ void draw_tyre_pressure(int page_kind, int redraw)
         m = 0x147;
         shade_area(k, m, 0x55, 0x14, 0x700);
         draw_bevel(k, m, k + 0x54, m + 0x13, 0xb, 0xa, 0);
-        *(short *)&local_14 = tyre_pressure_string(tyre_pressure_step(tyre_pressure_p));
+        *(short *)&pressure_text = tyre_pressure_string(tyre_pressure_step(tyre_pressure_p));
         text_colour = 0xb;
-        draw_text(load_text(local_14 & 0xffff), k + 4, m + 2, 0);
+        draw_text(load_text(pressure_text & 0xffff), k + 4, m + 2, 0);
         if (redraw != 0) {
             show_area(k, m, 0x55, 0x14);
         }
     }
-    *(double *)cosine_9 = (double)tyre_pressure_p * 6.28318509 / 360.0;
-    *(double *)cosine_9 = cos(*(int *)cosine_9, local_8);
-    *(double *)cosine_9 = *(double *)cosine_9 * 37.0;
-    *(double *)local_2 = (double)tyre_pressure_p * 6.28318509 / 360.0;
-    *(double *)local_2 = -sin(*(int *)local_2, local_1);
-    *(double *)local_2 = *(double *)local_2 * 37.0;
+    cosine_9 = (double)tyre_pressure_p * 6.28318509 / 360.0;
+    cosine_9 = cos(cosine_9);
+    cosine_9 = cosine_9 * 37.0;
+    hand_y = (double)tyre_pressure_p * 6.28318509 / 360.0;
+    hand_y = -sin(hand_y);
+    hand_y = hand_y * 37.0;
     MoveToEx(memory_dc, x, y_j, 0);
-    LineTo(memory_dc, x + (int)*(double *)cosine_9, y_j + (int)*(double *)local_2);
+    LineTo(memory_dc, x + (int)cosine_9, y_j + (int)hand_y);
     DeleteObject(SelectObject(memory_dc, the_old_object));
     if (redraw != 0) {
         show_area(x - 0x2e, y_j - 0x2e, 0x5e, 0x5e);

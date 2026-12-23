@@ -1568,7 +1568,7 @@ def bucket(name):
     """Bucket of a symbol in the compiler's 16-entry table; locals get their stack slots in bucket order."""
     value = 0
     for character in name:
-        value = value * 4 + (value >> 7) + ord(character)
+        value = value * 4 + (value >> 7) + ord(character) & 0xffffffff
     return value & 15
 
 

@@ -7,7 +7,7 @@ extern int rand();
 
 void roll_sponsor_wealth(void)
 {
-    int local_5_8[5] = {6, 5, 4, 5, 6};
+    int group_sizes[5] = {6, 5, 4, 5, 6};
     int roll_8;
     int roll;
     int roll_3;
@@ -16,8 +16,8 @@ void roll_sponsor_wealth(void)
     for (n = 0; n < 0x1a; n++) {
         do {
             roll_8 = rand() * 5 / 0x7fff;
-        } while (local_5_8[roll_8] == 0);
-        local_5_8[roll_8]--;
+        } while (group_sizes[roll_8] == 0);
+        group_sizes[roll_8]--;
         roll = rand() * 3 / 0x7fff - 1;
         roll_3 = rand() * 3 / 0x7fff - 1;
         switch (roll_8) {

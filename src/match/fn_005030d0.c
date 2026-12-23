@@ -27,8 +27,8 @@ extern int strcpy();
 
 int connect_to_player(int as_guest)
 {
-    struct link_choice link_choice_j;
-    int local_28;
+    struct link_choice this_link_choice;
+    int never_set;
     struct {
         char player;
         char pad_3[1];
@@ -39,23 +39,23 @@ int connect_to_player(int as_guest)
         char buffer[19];
     } the_packet;
     struct {
-        short local_c;
-        short local_a;
+        short speed;
+        short port;
     } the_record;
     char buffer_2[8];
 
-    link_choice_j = *(struct link_choice *)link_choice;
+    this_link_choice = *(struct link_choice *)link_choice;
     record_2.player = 1;
     record_2.flag = 0;
     the_packet.text_2 = *"";
     memset(the_packet.buffer, 0, 0x13);
-    the_record.local_c = 0x4b00;
-    the_record.local_a = 2;
+    the_record.speed = 0x4b00;
+    the_record.port = 2;
     memset(buffer_2, 0, 6);
-    link_choice_j.serial_port = serial_port_choice;
-    link_choice_j.field_1c = 5;
-    link_choice_j.field_1c = 0;
-    link_choice_j.service = page_choice_1;
+    this_link_choice.serial_port = serial_port_choice;
+    this_link_choice.field_1c = 5;
+    this_link_choice.field_1c = 0;
+    this_link_choice.service = page_choice_1;
     strcpy((int)&the_packet.text_2, (int)team_names);
     if (as_guest == 0) {
         record_2.player = 0;
@@ -63,14 +63,14 @@ int connect_to_player(int as_guest)
         strcpy((int)&the_packet.text_2, (int)(team_names + 0x14));
     }
     else {
-        if (local_28 == 2) {
+        if (never_set == 2) {
             return 0;
         }
     }
     if (join_link_players((int)&record_2.player) == -1) {
         return 0;
     }
-    if (connection_is_made((int)&link_choice_j.service) == 0) {
+    if (connection_is_made((int)&this_link_choice.service) == 0) {
         MessageBoxA(link_window, load_text(0x3b5c), link_title, 0x30);
         return 0;
     }
@@ -78,7 +78,7 @@ int connect_to_player(int as_guest)
         if (page_choice_1 != 0x63 && join_link_players((int)&record_2.player) == -1) {
             return 0;
         }
-        *(int *)link_choice = link_choice_j.service;
+        *(int *)link_choice = this_link_choice.service;
         FUN_005072c0();
         use_game_link_handlers();
         create_chat_window();

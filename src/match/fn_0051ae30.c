@@ -24,39 +24,37 @@ void draw_qualifying_list(void)
     int j;
     int this_car;
     int this_other_car;
-    int the_swap;
-    int local_1[1];
-    int local_174[38];
+    int swap_k;
+    int car_order[39];
     int h;
-    int local_d8[1];
-    int local_9[38];
+    int best_times[39];
     int a;
     int swap_2;
     char text_11[52];
 
     for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
-        local_1[this_other_car] = this_other_car;
+        car_order[this_other_car] = this_other_car;
         if ((cars[this_other_car].status == session_type || cars[this_other_car].status == session_type + 0x14) == 0) {
-            local_d8[this_other_car] = 0x7fffffff;
+            best_times[this_other_car] = 0x7fffffff;
         }
         else {
             if (cars[this_other_car].lap < 2 || cars[this_other_car].best_minutes > 5) {
-                local_d8[this_other_car] = 0xffffff;
+                best_times[this_other_car] = 0xffffff;
             }
             else {
-                local_d8[this_other_car] = cars[this_other_car].best_minutes * 0xea60 + cars[this_other_car].best_seconds * 0x3e8 + cars[this_other_car].best_fraction;
+                best_times[this_other_car] = cars[this_other_car].best_minutes * 0xea60 + cars[this_other_car].best_seconds * 0x3e8 + cars[this_other_car].best_fraction;
             }
         }
     }
     for (this_other_car = 0; this_other_car < 0x26; this_other_car++) {
         for (j = 0; j < 0x26; j++) {
-            if (local_9[j] < local_d8[j]) {
-                the_swap = local_9[j];
-                local_9[j] = local_d8[j];
-                local_d8[j] = the_swap;
-                swap_2 = local_174[j];
-                local_174[j] = local_1[j];
-                local_1[j] = swap_2;
+            if (best_times[j + 1] < best_times[j]) {
+                swap_k = best_times[j + 1];
+                best_times[j + 1] = best_times[j];
+                best_times[j] = swap_k;
+                swap_2 = car_order[j + 1];
+                car_order[j + 1] = car_order[j];
+                car_order[j] = swap_2;
                 continue;
             }
         }
@@ -87,7 +85,7 @@ void draw_qualifying_list(void)
             a = 7;
         }
         h = (this_other_car >= 0xd ? this_other_car - 0xd << 4 : this_other_car << 4) + 0x98;
-        this_car = local_1[this_other_car];
+        this_car = car_order[this_other_car];
         if ((race_flags & 8) != 0 && (this_car < 0 || this_car > 0xb)) {
             continue;
         }
