@@ -28,9 +28,9 @@ int fit_new_tyres();
 void send_out_qualifiers(void)
 {
     struct {
-        unsigned int data;
+        unsigned int page;
         unsigned int qualifiers;
-    } this_packet;
+    } page_packet;
     int car;
 
     race_view_on = 0;
@@ -71,8 +71,8 @@ void send_out_qualifiers(void)
     show_qualifying_times_page(1);
     start_race_clock();
     if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
-        this_packet.data = 8;
-        this_packet.qualifiers = 0;
-        send_packet(0x1d, 0, 0xfd, 0, &this_packet.data, 8);
+        page_packet.page = 8;
+        page_packet.qualifiers = 0;
+        send_packet(0x1d, 0, 0xfd, 0, &page_packet.page, 8);
     }
 }

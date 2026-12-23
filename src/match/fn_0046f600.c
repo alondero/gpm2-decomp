@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046f600.
 
+#include "text_field.h"
 #include "control.h"
 
-extern unsigned int text_field_cursor;
 extern unsigned char page_text;
 extern unsigned int control_count;
 int add_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
@@ -26,5 +26,5 @@ void add_text_field(int left, int top, int right, int bottom, int text_y, unsign
         page_controls[control_count - 1].picture = text_y;
     }
     draw_page_text_field(control_count - 1, text_x, text, length);
-    text_field_cursor = 0;
+    text_field.cursor = 0;
 }

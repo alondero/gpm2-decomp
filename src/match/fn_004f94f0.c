@@ -13,10 +13,7 @@ extern int memset();
 
 int __stdcall debug_options_dialog(int handle, int message, int wparam, int the_lparam)
 {
-    struct {
-        char lparam[199];
-        char kinds;
-    } the_packet;
+    char the_line[200];
     int item_handle;
     int the_dc;
     int n;
@@ -67,9 +64,9 @@ int __stdcall debug_options_dialog(int handle, int message, int wparam, int the_
                     debug_kinds &= ~(1 << (char)n);
                 }
             }
-            memset((int)the_packet.lparam, 0x2d, 0xc8);
-            the_packet.kinds = 0;
-            SendMessageA(debug_list, 0x181, -1, (int)the_packet.lparam);
+            memset((int)the_line, 0x2d, 0xc8);
+            the_line[199] = 0;
+            SendMessageA(debug_list, 0x181, -1, (int)the_line);
         case 0x401:
             EndDialog(handle, 0);
             return 1;

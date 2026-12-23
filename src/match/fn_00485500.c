@@ -22,9 +22,9 @@ void pick_car_with_mouse(void)
 {
     int the_index;
     struct {
-        int the_packettype;
-        int this_packetzero;
-    } packet_5;
+        int page;
+        int value;
+    } page_packet;
 
     switch (active_control) {
     case 1:
@@ -50,9 +50,9 @@ void pick_car_with_mouse(void)
     default:
         picking_car_on_track = 0;
         if (network.mode != 0) {
-            packet_5.the_packettype = 6;
-            packet_5.this_packetzero = 0;
-            send_packet(0x1d, 0, 0xfe, 0, &packet_5.the_packettype, 8);
+            page_packet.page = 6;
+            page_packet.value = 0;
+            send_packet(0x1d, 0, 0xfe, 0, &page_packet.page, 8);
         }
         show_race_page();
         restore_window(0);

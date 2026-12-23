@@ -40,7 +40,7 @@ void draw_page_background(char background)
     int old_colour_6;
     int text_layout_3;
     int m;
-    int work_percent;
+    unsigned short work_percent;
     struct rect shown_area;
     int x;
     int this_flag;
@@ -600,10 +600,10 @@ void draw_page_background(char background)
             draw_icon_bar();
             break;
         case 0x43:
-            *(short *)&work_percent = teams[player_team].chassis_percent;
+            work_percent = teams[player_team].chassis_percent;
             shown_area.left = 0;
             shown_area.top = 0;
-            shown_area.right = (work_percent & 0xffff) * 0x1fc / 0x64 + 0x28;
+            shown_area.right = work_percent * 0x1fc / 0x64 + 0x28;
             shown_area.bottom = 0x1cc;
             shade_page_area(0xe, 0x30, 0xb4, 0x91, 0x700);
             load_page_picture_area("cars\\10.pcx", (int)&shown_area, 0x14);

@@ -200,6 +200,20 @@ def test_members_that_a_structure_copy_covers_stay_together():
     assert [part.inside for part in frame.slots if part.inside] == [["text", "kind", "pad_1"]]
 
 
+@pytest.mark.parametrize("call", ["load_file(name, (int)saved.text, %s);", "load_file(name, &saved.text[0], %s);", "memcpy((int)saved.text, there, %s);"])
+def test_a_file_read_past_the_end_of_a_structure_overruns_it(call):
+    """fn_0040f100.c read 118 bytes into the 88 of its structure; the rest lay in an array called unused_3."""
+    text = "void f(int name)\n{\n    struct {\n        char kind;\n        char text[87];\n    } saved;\n    char spare[32];\n\n    %s\n}\n" % call
+    assert match_split.overruns(text % "0x76") == {"saved": 119}
+    assert match_split.overruns(text % "87") == {}
+
+
+def test_a_file_read_past_the_end_of_an_array_overruns_it():
+    text = "void f(int name)\n{\n    char text[20];\n    char spare[32];\n\n    load_file(name, (int)text, %s);\n}\n"
+    assert match_split.overruns(text % "0x18") == {"text": 24}
+    assert match_split.overruns(text % "20") == {}
+
+
 def test_no_function_sends_more_than_the_local_it_names():
     """The bytes agree either way, but the values behind the first local would look like dead code."""
     found = {path.name: match_split.overruns(path.read_text(encoding="utf-8")) for path in match.source_files()}

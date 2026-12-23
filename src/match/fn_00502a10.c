@@ -48,9 +48,9 @@ void answer_player_question(int question, int answer)
 {
     int unread_o;
     struct {
-        int this_data;
-        int team_chosen;
-    } the_packet;
+        int player;
+        int team;
+    } packet;
     char unused_1[4];
     char this_name[200];
     int i;
@@ -100,9 +100,9 @@ void answer_player_question(int question, int answer)
         if (link_players[network.player].is_host == 1) {
             teams[*(int *)(question)].control = 1;
             *(int *)(player_random_seeds + *(int *)(question + 4) * 4) = *(int *)(question);
-            the_packet.team_chosen = *(int *)(question);
-            the_packet.this_data = *(int *)(question + 4);
-            send_packet(0x5e, 0, 0xfb, 0, (int)&the_packet.this_data, 8);
+            packet.team = *(int *)(question);
+            packet.player = *(int *)(question + 4);
+            send_packet(0x5e, 0, 0xfb, 0, (int)&packet.player, 8);
             players_connected++;
             if (network.players == players_connected) {
                 close_notice();

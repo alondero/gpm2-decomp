@@ -50,7 +50,7 @@ void draw_lap_times_page(void)
         short fraction;
         char unread;
         char unread_2;
-    } record_9;
+    } the_total;
     char text_j[52];
     int columns[4] = {0x32, 0xc8, 0x15e, 0x1f4};
     int rows_in_column[4] = {0x17, 0x17, 0x14, 0x14};
@@ -62,9 +62,9 @@ void draw_lap_times_page(void)
     record_j.count_3 = 0;
     record_i.count_4 = 0;
     record_i.count_5 = 0;
-    record_9.fraction = 0;
-    record_9.unread = 0;
-    record_9.unread_2 = 0;
+    the_total.fraction = 0;
+    the_total.unread = 0;
+    the_total.unread_2 = 0;
     lap_time_6.unknown_00 = 0;
     lap_time_6.hours = 0x270f;
     lap_time_6.minutes = 0x270f;
@@ -137,9 +137,9 @@ void draw_lap_times_page(void)
                     draw_text((int)text_3, x_j + 0x5a, j, 0);
                 }
             }
-            record_9.fraction = lap->fraction + record_9.fraction;
-            while (record_9.fraction >= 0x3e8) {
-                record_9.fraction = record_9.fraction - 0x3e8;
+            the_total.fraction = lap->fraction + the_total.fraction;
+            while (the_total.fraction >= 0x3e8) {
+                the_total.fraction = the_total.fraction - 0x3e8;
                 record_i.count_5++;
             }
             record_i.count_5 = lap->seconds + record_i.count_5;
@@ -168,12 +168,12 @@ void draw_lap_times_page(void)
         }
     }
     if (cars[car_n].lap <= 1) {
-        record_9.fraction = 0;
-        record_i.count_5 = record_9.fraction;
+        the_total.fraction = 0;
+        record_i.count_5 = the_total.fraction;
         record_i.count_4 = record_i.count_5;
         record_j.count_3 = record_i.count_4;
     }
     text_colour = 0xb;
-    sprintf((int)text_j, load_text(0x2765), record_j.count_3, record_i.count_4, record_i.count_5, record_9.fraction);
+    sprintf((int)text_j, load_text(0x2765), record_j.count_3, record_i.count_4, record_i.count_5, the_total.fraction);
     draw_text((int)text_j, 0x1bc, 0x186, 0);
 }

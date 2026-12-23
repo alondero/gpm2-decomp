@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00514fd0.
 
+#include "place.h"
 #include "network_state.h"
 #include "text.h"
 #include "window.h"
@@ -54,7 +55,7 @@ extern int show_pit_repair_panel();
 extern int show_driver_orders_panel();
 extern int add_system_menu();
 extern int raise_stop_counter();
-extern int pit_stop_time();
+extern struct pit_stop pit_stop_time();
 extern int record_pit_time();
 extern int pit_time_to_ticks();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -66,23 +67,20 @@ extern int strcpy();
 
 void pit_stops_page_action(void)
 {
+    int the_laps_of_fuel;
     struct {
         int control;
-        int page_choice_3;
-        int stop_time_now;
+        int car;
+        int whole_stop_time;
         int lap;
         int stop_counter;
         int stop_time;
-    } packet_3;
-    char text_12[200];
-    struct {
-        char stop_time[2];
-        short repair;
-    } record_8;
+    } stop_packet;
     int car_5;
-    int unread_8;
     unsigned char *pit_lap_7;
-    int the_laps_of_fuel;
+    char text_12[200];
+    struct pit_stop the_stop;
+    int unread_8;
 
     unread_8 = 0;
     switch (active_control) {
@@ -100,8 +98,8 @@ void pit_stops_page_action(void)
             show_message(main_window, load_text(0x92e), load_title(0x1cb6), 0);
             return;
         }
-        *(int *)record_8.stop_time = pit_stop_time(cars[page_choice_3].driver, cars[page_choice_3].tyre_set - tyre_set_before_stop == 0 ? 0 : 1, cars[page_choice_3].fuel_to_add);
-        cars[page_choice_3].stop_time = *(short *)record_8.stop_time;
+        the_stop = pit_stop_time(cars[page_choice_3].driver, cars[page_choice_3].tyre_set - tyre_set_before_stop == 0 ? 0 : 1, cars[page_choice_3].fuel_to_add);
+        cars[page_choice_3].stop_time = the_stop.time;
         if (pit_repair_changed != 0) {
             cars[page_choice_3].stop_time = cars[page_choice_3].stop_time + (pit_repair_time * 0x64 & 0xffff);
         }
@@ -114,12 +112,12 @@ void pit_stops_page_action(void)
         }
         sprintf((int)text_12, load_text(0x1cb7), cars[page_choice_3].stop_time / 0x3e8, cars[page_choice_3].stop_time % 0x3e8 / 0x64);
         if (active_control == 1 && session_started != 0 && session_type == 5) {
-            if (record_8.repair != 0) {
+            if (the_stop.problem != 0) {
                 strcat((int)text_12, "\n");
-                strcat((int)text_12, load_text(record_8.repair + 0x92f));
+                strcat((int)text_12, load_text(the_stop.problem + 0x92f));
             }
             if (active_control == 1) {
-                record_pit_time(page_choice_3, *(short *)record_8.stop_time);
+                record_pit_time(page_choice_3, the_stop.time);
             }
             show_message_box(main_window, (int)text_12, load_text(0x1cb8), 0);
         }
@@ -130,13 +128,13 @@ void pit_stops_page_action(void)
         cars[page_choice_3].stop_time = 0;
         raise_stop_counter(page_choice_3);
         if (network.mode != 0 && session_type == 5 && network.player != 0) {
-            packet_3.control = active_control;
-            packet_3.page_choice_3 = page_choice_3;
-            packet_3.stop_time_now = *(short *)record_8.stop_time;
-            packet_3.lap = cars[page_choice_3].lap;
-            packet_3.stop_counter = cars[page_choice_3].stop_counter;
-            packet_3.stop_time = cars[page_choice_3].stop_time;
-            send_packet(0x74, 0, 0xfc, 0, (int)&packet_3.control, 0x18);
+            stop_packet.control = active_control;
+            stop_packet.car = page_choice_3;
+            stop_packet.whole_stop_time = the_stop.time;
+            stop_packet.lap = cars[page_choice_3].lap;
+            stop_packet.stop_counter = cars[page_choice_3].stop_counter;
+            stop_packet.stop_time = cars[page_choice_3].stop_time;
+            send_packet(0x74, 0, 0xfc, 0, (int)&stop_packet.control, 0x18);
         }
         if (network.mode != 0) {
             add_system_menu();

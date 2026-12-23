@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0048b350.
 
+#include "place.h"
 #include "network_state.h"
 #include "text.h"
 #include "course.h"
@@ -15,8 +16,6 @@
 #include "team.h"
 
 extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern char no_key_action[];
 extern char draw_race_page[];
 extern char cars_off_track;
@@ -120,7 +119,7 @@ extern int update_positions();
 extern int car_in_place();
 extern int record_lap_speed();
 extern int draw_lap_time_bar();
-extern int point_beside_car();
+extern struct map_point point_beside_car();
 extern int team_car();
 extern int hide_and_fade();
 extern int end_qualifying();
@@ -209,10 +208,7 @@ void race_step(void)
     int roll_8;
     int y_distance_2;
     int j;
-    struct {
-        char place[2];
-        short place_y;
-    } record_2;
+    struct map_point this_beside;
     int speed_3;
     short *y_address;
     int the_path_y;
@@ -224,6 +220,7 @@ void race_step(void)
     int roll;
     int steps_left_a;
     int n;
+    int unread_b_2;
     int unused_16[126];
     int this_swap;
     int path_x_3;
@@ -240,7 +237,6 @@ void race_step(void)
     int other_x_6;
     int bottom_2;
     int k;
-    int unread_b_2;
     int the_old_track_positions[39];
 
     this_other_car = 0;
@@ -610,21 +606,21 @@ LAB_0048b44c:
                     said_formation_driver = 1;
                 }
                 if (cars[this_other_car].track_position > 0x2bc && cars[this_other_car].laps_since_pit > 0 && rand() * 0xb / 0x7fff == 1) {
-                    *(int *)record_2.place = point_beside_car(this_other_car, 4);
+                    this_beside = point_beside_car(this_other_car, 4);
                     flag_4 = 1;
-                    this_lane_marker = ((unsigned char (*)[640])(*(short *)record_2.place + 3))[record_2.place_y + 3][track_picture];
+                    this_lane_marker = ((unsigned char (*)[640])(this_beside.x + 3))[this_beside.y + 3][track_picture];
                     if (this_lane_marker < 0x60 || this_lane_marker > 0x75) {
                         flag_4 = 0;
                     }
-                    this_lane_marker = ((unsigned char (*)[640])(*(short *)record_2.place - 3))[record_2.place_y - 3][track_picture];
+                    this_lane_marker = ((unsigned char (*)[640])(this_beside.x - 3))[this_beside.y - 3][track_picture];
                     if (this_lane_marker < 0x60 || this_lane_marker > 0x75) {
                         flag_4 = 0;
                     }
                     if (flag_4 == 0) {
-                        *(int *)record_2.place = point_beside_car(this_other_car, -4);
+                        this_beside = point_beside_car(this_other_car, -4);
                     }
-                    cars[this_other_car].x = *(short *)record_2.place;
-                    cars[this_other_car].y = record_2.place_y;
+                    cars[this_other_car].x = this_beside.x;
+                    cars[this_other_car].y = this_beside.y;
                     cars[this_other_car].lane_marker = 0x73;
                     if (said_formation_first == 0 && rand() * 0x2f / 0x7fff == 0 && wanted_music == 0) {
                         play_commentary(0x48, 0, 8, 0, 0, 0, 0);
@@ -699,11 +695,11 @@ LAB_0048b44c:
                 }
                 this_swap = cars[this_other_car].heading;
                 cars[this_other_car].heading = cars[this_other_car].lane_offset;
-                *(int *)record_2.place = point_beside_car(this_other_car, 1);
+                this_beside = point_beside_car(this_other_car, 1);
                 cars[this_other_car].heading = this_swap;
                 cars[this_other_car].spin_ticks++;
-                the_moved_car->x = *(short *)record_2.place;
-                *y_address = record_2.place_y;
+                the_moved_car->x = this_beside.x;
+                *y_address = this_beside.y;
                 if (*y_address < 5 || *y_address > 0x1c2 || the_moved_car->x < 5 || the_moved_car->x > 0x276 || *(unsigned char *)((*y_address + 3) * 0x280 + (int)((unsigned int)the_moved_car->x + 3) + track_picture) < 0x60 || *(unsigned char *)((*y_address - 3) * 0x280 + (int)((unsigned int)the_moved_car->x - 3) + track_picture) > 0x75 || cars[this_other_car].spin_ticks >= 0x14) {
                     cars[this_other_car].state = 0x8c;
                     cars[this_other_car].lane_offset = 0;
@@ -970,9 +966,9 @@ LAB_0048b44c:
                                 }
                                 switch (cars[this_other_car].lane_marker) {
                                 case 0x71:
-                                    *(int *)record_2.place = point_beside_car(this_other_car, 9);
-                                    cars[this_other_car].x = *(short *)record_2.place;
-                                    cars[this_other_car].y = record_2.place_y;
+                                    this_beside = point_beside_car(this_other_car, 9);
+                                    cars[this_other_car].x = this_beside.x;
+                                    cars[this_other_car].y = this_beside.y;
                                     cars[this_other_car].lane_marker = 0x3e8;
                                     cars_off_track++;
                                     cars[this_other_car].speed_step = 0;
@@ -1013,9 +1009,9 @@ LAB_0048b44c:
                                     }
                                     break;
                                 case 0x72:
-                                    *(int *)record_2.place = point_beside_car(this_other_car, -9);
-                                    cars[this_other_car].x = *(short *)record_2.place;
-                                    cars[this_other_car].y = record_2.place_y;
+                                    this_beside = point_beside_car(this_other_car, -9);
+                                    cars[this_other_car].x = this_beside.x;
+                                    cars[this_other_car].y = this_beside.y;
                                     cars[this_other_car].lane_marker = 0x3e8;
                                     cars_off_track++;
                                     cars[this_other_car].speed_step = 0;

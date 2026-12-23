@@ -120,3 +120,32 @@ def test_an_address_may_be_taken_right_after_a_case_label(headers):
 def test_a_store_through_the_pointer_is_not_a_new_address(headers):
     assert pointed(headers, "unsigned char *row;", "row = wagons[team][seat].part;", "*row = 3;", "x = *(short *)(row + 6);")[1:] == [
         "row = &wagons[team][seat];", "row->part[0] = 3;", "x = row->gear[0];"]
+
+
+def told(headers, text, **types):
+    return match_rows.told_versions(headers, text, types)[0]
+
+
+def test_a_reader_can_say_what_an_address_from_a_call_points_at(headers):
+    text = source("int row;", "row = find_wagon(team);", "x = *(short *)(row + 6 + i * 2);", "*(unsigned char *)(row) = 0;")
+    new = told(headers, text, row="wagon")
+    assert "struct wagon *row;" in new and "row = find_wagon(team);" in new
+    assert "x = row->gear[i];" in new and "row->part[0] = 0;" in new
+
+
+def test_a_reader_can_say_what_a_parameter_points_at(headers):
+    text = source("int row;", "x = *(short *)(team + 0x12);", "strcpy(team + 6, x);").replace('#include "wagon.h"\n', "")
+    new = told(headers, text, team="wagon")
+    assert "int f(struct wagon *team, int seat, int i)" in new and "x = team->wheels[0].heat;" in new
+    assert "strcpy(team->gear, x);" in new and new.lstrip().startswith('#include "wagon.h"')
+
+
+def test_a_cast_to_an_integer_goes_when_the_reader_names_the_type(headers):
+    text = source("char *row;", "row = (int)&wagons[team][seat];", "x = *(int *)(row + 0xc);", "row = row + 0x19;")
+    new = told(headers, text, row="wagon")
+    assert "row = &wagons[team][seat];" in new and "x = row->faults;" in new and "row++;" in new.replace("row = row + 1;", "row++;")
+
+
+def test_a_type_that_does_not_fit_is_refused(headers):
+    text = source("int row;", "row = find_wagon(team);", "x = *(int *)(row + 0x40);")
+    assert match_rows.told_versions(headers, text, {"row": "wagon"}) == []

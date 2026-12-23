@@ -43,18 +43,18 @@ void receive_link_packet(int packet)
     char unused_16[200];
     int team_3;
     struct {
-        char data;
+        char kind;
         char player;
         char difficulty_choice;
         char pad_3[5];
-    } packet_3;
+    } the_difficulty_packet;
     struct {
-        int buffer;
+        int cursor;
         char text[200];
-    } packet_2;
+    } reading;
     int result_2;
 
-    packet_2.buffer = packet;
+    reading.cursor = packet;
     switch (*(unsigned char *)(packet)) {
     case 1:
         return;
@@ -63,17 +63,17 @@ void receive_link_packet(int packet)
         release_input();
         result_2 = read_session_details();
         if (result_2 >= 0) {
-            sprintf((int)packet_2.text, load_text(0x3e98), *(int *)(session_details + 0x30));
-            show_message(main_window, (int)packet_2.text, app_title, 0);
+            sprintf((int)reading.text, load_text(0x3e98), *(int *)(session_details + 0x30));
+            show_message(main_window, (int)reading.text, app_title, 0);
         }
         stop_link_play();
         return;
     case 4:
-        packet_2.buffer++;
-        this_player = *(unsigned char *)(packet_2.buffer);
-        packet_2.buffer++;
-        team_3 = *(unsigned char *)(packet_2.buffer);
-        packet_2.buffer++;
+        reading.cursor++;
+        this_player = *(unsigned char *)(reading.cursor);
+        reading.cursor++;
+        team_3 = *(unsigned char *)(reading.cursor);
+        reading.cursor++;
         if (*(unsigned char *)(link_team_player + team_3) >= 0x64) {
             *(char *)(link_team_player + team_3) = (char)this_player;
             *(char *)(link_team_player + link_players[this_player].team) = 0x64;
@@ -87,60 +87,60 @@ void receive_link_packet(int packet)
         list_link_teams(GetDlgItem(link_dialog, 0x3f5));
         return;
     case 2:
-        packet_2.buffer++;
-        network.players = *(unsigned char *)(packet_2.buffer);
-        packet_2.buffer++;
-        memcpy((int)link_team_player, packet_2.buffer, 0xe);
+        reading.cursor++;
+        network.players = *(unsigned char *)(reading.cursor);
+        reading.cursor++;
+        memcpy((int)link_team_player, reading.cursor, 0xe);
         list_link_teams(GetDlgItem(link_teams_dialog_handle, 0x3f5));
-        sprintf((int)packet_2.text, "dplay data: num=%d", network.players);
-        no_action((int)packet_2.text);
+        sprintf((int)reading.text, "dplay data: num=%d", network.players);
+        no_action((int)reading.text);
         return;
     case 7:
-        packet_2.buffer++;
-        team_3 = *(unsigned char *)(packet_2.buffer);
-        packet_2.buffer++;
+        reading.cursor++;
+        team_3 = *(unsigned char *)(reading.cursor);
+        reading.cursor++;
         if ((network.player) > team_3) {
             network.player--;
             link_players[network.player] = link_players[network.player + 1];
         }
-        memcpy((int)link_team_player, packet_2.buffer, 0xe);
+        memcpy((int)link_team_player, reading.cursor, 0xe);
         list_link_teams(GetDlgItem(link_teams_dialog_handle, 0x3f5));
         return;
     case 3:
-        packet_2.buffer++;
-        team_3 = *(unsigned char *)(packet_2.buffer);
-        packet_2.buffer++;
-        network.player = *(unsigned char *)(packet_2.buffer);
-        packet_2.buffer++;
-        sprintf((int)packet_2.text, "num=%d", network.players);
-        no_action((int)packet_2.text);
+        reading.cursor++;
+        team_3 = *(unsigned char *)(reading.cursor);
+        reading.cursor++;
+        network.player = *(unsigned char *)(reading.cursor);
+        reading.cursor++;
+        sprintf((int)reading.text, "num=%d", network.players);
+        no_action((int)reading.text);
         link_players[network.player].team = (char)team_3;
         link_players[network.player].difficulty = difficulty_choice;
         link_players[network.player].connection = own_direct_play_player;
         link_players[network.player].is_host = 0;
-        sprintf((int)packet_2.text, "index=%d\tid=%ld", network.player, own_direct_play_player);
-        no_action((int)packet_2.text);
-        memcpy((int)link_team_player, packet_2.buffer, 0xe);
-        packet_2.buffer += 0xe;
-        link_players[0].connection = *(int *)(packet_2.buffer);
+        sprintf((int)reading.text, "index=%d\tid=%ld", network.player, own_direct_play_player);
+        no_action((int)reading.text);
+        memcpy((int)link_team_player, reading.cursor, 0xe);
+        reading.cursor += 0xe;
+        link_players[0].connection = *(int *)(reading.cursor);
         release_input();
         set_cursor(0x7f00);
-        packet_3.data = 6;
-        packet_3.player = (char)network.player;
-        packet_3.difficulty_choice = difficulty_choice;
-        send_link_packet(0xfc, (int)&packet_3.data, 3);
+        the_difficulty_packet.kind = 6;
+        the_difficulty_packet.player = (char)network.player;
+        the_difficulty_packet.difficulty_choice = difficulty_choice;
+        send_link_packet(0xfc, (int)&the_difficulty_packet.kind, 3);
         show_link_teams_dialog();
         return;
     case 8:
         no_action("DP_MSG_NET_MACHINE rcv'd");
-        packet_2.buffer++;
-        network.players = *(unsigned char *)(packet_2.buffer);
-        packet_2.buffer++;
-        sprintf((int)packet_2.text, "num=%d", network.players);
-        no_action((int)packet_2.text);
-        team_3 = *(unsigned char *)(packet_2.buffer);
-        packet_2.buffer++;
-        memcpy((int)link_players, packet_2.buffer, 0x88);
+        reading.cursor++;
+        network.players = *(unsigned char *)(reading.cursor);
+        reading.cursor++;
+        sprintf((int)reading.text, "num=%d", network.players);
+        no_action((int)reading.text);
+        team_3 = *(unsigned char *)(reading.cursor);
+        reading.cursor++;
+        memcpy((int)link_players, reading.cursor, 0x88);
         PostMessageA(link_teams_dialog_handle, 0x10, 0, 0);
         create_chat_window();
         enough_players = 1;
@@ -149,16 +149,16 @@ void receive_link_packet(int packet)
         }
         return;
     case 6:
-        packet_2.buffer++;
-        team_3 = *(unsigned char *)(packet_2.buffer);
-        packet_2.buffer++;
-        link_players[team_3].difficulty = *(char *)(packet_2.buffer);
-        packet_2.buffer++;
+        reading.cursor++;
+        team_3 = *(unsigned char *)(reading.cursor);
+        reading.cursor++;
+        link_players[team_3].difficulty = *(char *)(reading.cursor);
+        reading.cursor++;
         no_action("Diff rcv");
         return;
     default:
-        packet_2.buffer++;
-        link_event(packet_2.buffer, packet_2.buffer + 0x12);
+        reading.cursor++;
+        link_event(reading.cursor, reading.cursor + 0x12);
         return;
     }
 }

@@ -1,12 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a1b80.
 
+#include "place.h"
 #include "car.h"
 
-unsigned int point_beside_car(int car, int offset)
+struct map_point point_beside_car(int car, int offset)
 {
     int h;
-    short this_result[2];
+    struct map_point point;
     int i;
 
     h = (int)cars[car].x;
@@ -53,7 +54,7 @@ unsigned int point_beside_car(int car, int offset)
     if (i >= 0x1b8) {
         i = 0x1b7;
     }
-    this_result[0] = (short)h;
-    this_result[1] = (short)i;
-    return *(unsigned int *)this_result;
+    point.x = h;
+    point.y = i;
+    return point;
 }

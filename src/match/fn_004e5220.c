@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "text.h"
+#include "score.h"
 
-extern char high_scores;
 extern short page_context;
 extern char text_buffer[];
 extern int main_window;

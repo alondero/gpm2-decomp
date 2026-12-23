@@ -1,5 +1,4 @@
 // MATCH: exact
-// STUCK: while-test cmp order - equality canonicalisation fixes operand order independent of spelling; written as subtraction (99.0%) since it at least preserves oracle load order, but oracle emits cmp not sub
 // Oracle function at virtual address 0x004b28a0.
 
 #define WIN32_LEAN_AND_MEAN
@@ -11,7 +10,7 @@ unsigned int expand_block(void);
 
 unsigned int expand_file(LPCSTR name, LPCSTR other_name)
 {
-    unsigned int buffer_9;
+    unsigned short buffer_9;
     UINT size_a;
     int the_file;
     unsigned short amount_read;
@@ -38,7 +37,7 @@ unsigned int expand_file(LPCSTR name, LPCSTR other_name)
             }
             else if (the_buffer[0] == 'X') {
                 _lread(the_file, &buffer_9, 2);
-                *(unsigned short *)&amount_read = (unsigned short)_lread(the_file, &file_input_buffer, buffer_9 & 0xffff);
+                amount_read = _lread(the_file, &file_input_buffer, buffer_9);
                 size_a = expand_block();
                 if (50000 < (int)size_a) {
                     size_a = 50000;
@@ -51,7 +50,7 @@ unsigned int expand_file(LPCSTR name, LPCSTR other_name)
                 _lclose(the_file);
                 return 1;
             }
-        } while ((((&buffer_9)[0] + 0) & 0xffff) == (amount_read & 0xffff));
+        } while (buffer_9 == amount_read);
         _lclose(file_2);
         _lclose(the_file);
         return 1;

@@ -6,13 +6,13 @@ int send_packet();
 void send_view_10(int value)
 {
     struct {
-        int data;
-        int the_player;
-    } this_packet;
+        int page;
+        int player;
+    } page_packet;
 
     if (network.mode != 0) {
-        this_packet.data = 10;
-        this_packet.the_player = value;
-        send_packet(0x1d, 0, 0xfb, 0, &this_packet.data, 8);
+        page_packet.page = 10;
+        page_packet.player = value;
+        send_packet(0x1d, 0, 0xfb, 0, &page_packet.page, 8);
     }
 }

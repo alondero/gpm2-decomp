@@ -186,6 +186,7 @@ python tools/match_order.py --functions --padding 17   # an order of the declara
 python tools/match_order.py --why 0x4fceb0   # what the code asks of the declarations, and what no order gives
 python tools/match_excerpt.py --functions 0x51c460   # the same for files with a long search: only the statements that care
 python tools/match_rows.py               # a local with the address of a table row becomes a pointer to the structure
+python tools/match_rows.py 0x4c33b0 --as finisher=finisher other=finisher   # the same where a reader knows what a parameter or the result of a call points at
 python tools/match_read.py variables     # parameters and locals named after what they hold
 python tools/match_split.py              # frame structures become ordinary locals
 python tools/match_split.py --join       # one structure for locals that one call sends together
@@ -232,7 +233,13 @@ The byte check proves offsets inside a record, never the number of records. `tes
 
 **The sum of a race time is an array.** `hours * 360000 + minutes * 6000 + seconds * 100 + fraction / 100` needed marks in eight files. The written order of the terms changes nothing, and with four separate members the original load orders never appeared under any of 16 placings. With `short time[4]` in `struct race_result`, indexed by `HOURS`, `MINUTES`, `SECONDS` and `FRACTION`, one plain spelling gives every order the program uses; only the sum in `fn_0050ffe0.c` still has marks. So when a group of members needs marks in many files, test it as an array before testing more spellings. `struct finisher` holds the same four values, but its functions are exact both ways, so nothing proves an array there.
 
-**A pointer to a table row.** `row = (int)(chassis[team][seat].part)` followed by `*(short *)(row + 0x7c)` takes the same instructions as `row = &chassis[team][seat]` and `row->corner_penalty`. `tools/match_rows.py` rewrites a local when every value it takes is an address in a table and every read through it lands on a member. It leaves a local alone when code does other arithmetic on it. Name the pointer afterwards with `match_read.py rename`.
+**A pointer to a table row.** `row = (int)(chassis[team][seat].part)` followed by `*(short *)(row + 0x7c)` takes the same instructions as `row = &chassis[team][seat]` and `row->corner_penalty`. `tools/match_rows.py` rewrites a local when every value it takes is an address in a table and every read through it lands on a member. It leaves a local alone when code does other arithmetic on it. Name the pointer afterwards with `match_read.py rename`. The tool cannot know what a parameter or the result of a call points at. Tell it with `--as NAME=STRUCTURE`: every read through the name becomes a member, the file gets the header, and a distance that lands on no member is refused.
+
+**Separate variable or member?** Three signs in the exact code decide it, and each needs one look:
+
+- The address of an array inside a structure takes `mov eax, base` and `add eax, offset`; the address of a separate array is one `push`. `text_field_text` is therefore a variable of its own, although it follows `struct text_field` directly.
+- A variable loads before a member in a comparison. `page_choice_1`, `page_choice_2` and `page_choice_3` load first against a parameter in `fn_00459df0.c`, `fn_0045ee00.c` and `fn_0052b560.c`, so they are three variables and not an array.
+- Marks that only push a global to the second place, as `message_text_right` had, point at a structure. `message_text` is a `struct rect`, and with it the marks went.
 
 **An address inside an array.** `DAT_0071d33c` is `component_names + 3 * 4`: a symbol plus an offset gives the same bytes as a symbol of its own. Give the base array the type the code reads, so that the element is `part_count[14]` and not a cast. If the file stops matching, try `unused_N` padding (`match_read.shifted`).
 
@@ -246,7 +253,11 @@ The same holds for a copy of a whole structure through a pointer, `rules = *(str
 
 A structure or union inside the frame becomes one local, so put the bytes of one packet in a structure of their own to keep them together at any length. Windows calls that fill or read a structure of a fixed size (`CreateBrushIndirect`, `mciSendCommandA`) count at that size. `tests/test_match_split.py` checks every source for a call that reads more bytes than its local has. It found five such locals that the byte check had accepted.
 
-**Functions that return a structure.** The caller keeps a hidden copy in its lowest stack slot and then copies it to the variable. `gap_between_cars` and `slowest_allowed_time` are written that way: `slowest = slowest_allowed_time();`.
+**Functions that return a structure.** The caller keeps a hidden copy in its lowest stack slot and then copies it to the variable. `gap_between_cars` and `slowest_allowed_time` are written that way: `slowest = slowest_allowed_time();`. A structure of four bytes comes back in one register instead, so the caller looks as if it took an `int` apart: `*(int *)place = point_beside_car(...)`. `struct map_point` and `struct pit_stop` in `place.h` and `struct wing_error` in `chassis.h` are the three known ones.
+
+**A `short` read as an `int`.** `*(short *)&price = ...` followed by `price & 0xffff` is `unsigned short price`: the compiler reads all four bytes of the slot and masks them. In `expand_file` two such locals also explained marks that no order could remove.
+
+**A new structure in a header moves its users.** The type itself takes room in the symbol table, so new structures in `car.h` and `chassis.h` broke 55 files although no declaration changed. Put a small type that few files need in a header of its own (`place.h`, `packet.h`, `score.h`), or work out the padding again and run `check`.
 
 **Locals that the original never had.** `tools/match_shapes.py` gives loose locals their original shape. Name a pass, addresses, or both; `--show` prints the first proposal.
 

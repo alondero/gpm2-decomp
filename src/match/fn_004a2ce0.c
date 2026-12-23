@@ -1,48 +1,45 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a2ce0.
 
-#include "car.h"
+#include "place.h"
 #include "control.h"
+#include "car.h"
 
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int panel_control;
 extern short track_points;
+extern int show_page();
+extern short focus_car;
+extern int start_session();
+extern int panel_control;
 extern char ui_mode;
 extern int mouse_y;
+extern char track_path_y[];
+extern int active_control;
+extern char track_path[];
 extern short car_count;
 extern char grid_slots[];
-extern char track_path_y[];
-extern short focus_car;
-extern char track_path[];
-extern int active_control;
 extern int mouse_x;
-extern int show_page();
-extern int start_session();
-extern int point_beside_car();
+extern struct map_point point_beside_car();
 extern int save_or_load_grid();
 
 void grid_editor_page_action(void)
 {
+    int flag_a;
+    int unread_9;
+    int car;
     int track_position_2;
     int unread;
-    int car;
-    char place[4];
-    int unread_9;
-    int place_x;
-    int flag_a;
+    struct map_point place;
     int count;
+    int place_x;
 
     flag_a = 0;
-    *(int *)place = point_beside_car(focus_car, cars[focus_car].lane_offset);
-    place_x = *(short *)place;
-    unread_9 = *(short *)((place + 2));
+    place = point_beside_car(focus_car, cars[focus_car].lane_offset);
+    place_x = place.x;
+    unread_9 = place.y;
     switch (chosen_value()) {
     case 3:
         start_session(4);
@@ -205,9 +202,9 @@ void grid_editor_page_action(void)
     if (flag_a != 0) {
         cars[focus_car].x = *(short *)(track_path + cars[focus_car].track_position * 2);
         cars[focus_car].y = *(short *)(track_path_y + cars[focus_car].track_position * 2);
-        *(int *)place = point_beside_car(focus_car, cars[focus_car].lane_offset);
-        cars[focus_car].x = *(short *)place;
-        cars[focus_car].y = *(short *)((place + 2));
+        place = point_beside_car(focus_car, cars[focus_car].lane_offset);
+        cars[focus_car].x = place.x;
+        cars[focus_car].y = place.y;
     }
     show_page(0);
 }

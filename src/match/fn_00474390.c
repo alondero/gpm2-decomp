@@ -42,10 +42,7 @@ void loan_amount_panel_action(void)
     char this_text[200];
     int loan_remaining_9;
     int avail_6;
-    struct {
-        unsigned short result;
-        unsigned short result_pad;
-    } the_record;
+    unsigned short the_chosen_answer;
 
     lowest_a = atol((char *)&panel_text + 0x64);
     if (panel_control < 2) {
@@ -83,8 +80,8 @@ void loan_amount_panel_action(void)
                 else {
                     sprintf(this_text, (char *)load_text(0x2265), money_text(loan_remaining_9));
                 }
-                the_record.result = show_message(main_window, this_text, (char *)load_title(0x2264), 4);
-                if (the_record.result == 7) {
+                the_chosen_answer = show_message(main_window, this_text, (char *)load_title(0x2264), 4);
+                if (the_chosen_answer == 7) {
                     close_panel(0);
                     teams[player_team].loan_borrow = lowest_a;
                     teams[player_team].loan =
@@ -126,8 +123,8 @@ void loan_amount_panel_action(void)
                 sprintf(this_text, (char *)load_text(0x226b), money_text(teams[player_team].loan_remaining),
                     teams[player_team].loan_races_left,
                     money_text_2(teams[player_team].loan_instalment));
-                the_record.result = show_message(main_window, this_text, (char *)load_title(0x2264), 4);
-                if (the_record.result == 7) {
+                the_chosen_answer = show_message(main_window, this_text, (char *)load_title(0x2264), 4);
+                if (the_chosen_answer == 7) {
                     teams[player_team].loan_repay = lowest_a;
                     teams[player_team].loan =
                         teams[player_team].loan - lowest_a;

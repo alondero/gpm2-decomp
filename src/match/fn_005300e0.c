@@ -24,7 +24,7 @@ void draw_fastest_pit_times_page(void)
 {
     int the_row;
     int f;
-    char *the_record;
+    struct finisher *stop;
     char this_text[100];
     int e;
 
@@ -44,22 +44,22 @@ void draw_fastest_pit_times_page(void)
     draw_text(load_text(0x1b9c), 0x125, 0x88, 0);
     draw_text(load_text(0x1b9c), 0x263, 0x88, 0);
     text_colour = 0xb;
-    the_record = &fastest_pit_times;
+    stop = &fastest_pit_times;
     text_colour = 0xb;
     for (the_row = 0; the_row < fastest_pit_times.count; the_row = the_row + 1) {
         e = the_row < 0xd ? 7 : 0x145;
         f = (the_row < 0xd ? the_row << 4 : (the_row - 0xd) << 4) + 0x98;
         sprintf(this_text, "%d.", the_row + 1);
         draw_text(this_text, e, f, 0);
-        draw_text(driver_name((int)*(short *)(the_record + 2)), e + 0x16, f, 0);
+        draw_text(driver_name((int)stop->driver), e + 0x16, f, 0);
         draw_text(&team_names +
-            (unsigned int)teams[*(short *)(the_record + 4)].name * 0x14,
+            (unsigned int)teams[stop->team].name * 0x14,
             e + 0x87, f, 0);
-        sprintf(this_text, "%d.%d", (int)*(short *)(the_record + 10), (int)*(short *)(the_record + 0xc));
+        sprintf(this_text, "%d.%d", (int)stop->seconds, (int)stop->fraction);
         draw_text(this_text, e + 0xdf, f, 0);
-        sprintf(this_text, "%d", (int)*(short *)(the_record + 0xe));
+        sprintf(this_text, "%d", (int)stop->laps);
         draw_text(this_text, e + 0x11f, f, 0);
-        the_record = the_record + 0x1a;
+        stop = stop + 1;
     }
 
 row_done:

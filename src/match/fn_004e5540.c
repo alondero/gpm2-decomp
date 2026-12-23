@@ -7,32 +7,31 @@
 #include <windows.h>
 #undef memmove
 #undef qsort
+#include "score.h"
 
-extern char high_scores;
-extern short high_score_count;
 unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
 unsigned int compare_high_scores();
 int memmove();
 int qsort();
 
-void insert_high_score(int data)
+void insert_high_score(struct high_score *data)
 {
     int index;
 
-    if ((int)(&high_scores) + 0x384 != data) {
-        memmove((int)(&high_scores) + 0x384, data, 0x3c);
+    if (&high_scores.rows[15] != data) {
+        memmove(&high_scores.rows[15], data, sizeof(struct high_score));
     }
-    qsort(&high_scores, 0x10, 0x3c, compare_high_scores);
-    data = (int)&high_scores;
+    qsort(high_scores.rows, 0x10, sizeof(struct high_score), compare_high_scores);
+    data = high_scores.rows;
     for (index = 0; index < 0xf; index = index + 1) {
-        if ((unsigned int)(unsigned char)*(char *)(data + 0x3a) != 0) {
-            *(char *)(data + 0x3a) = 0;
-            if ((int)high_score_count < 0xf) {
-                ++high_score_count;
+        if (data->is_new != 0) {
+            data->is_new = 0;
+            if (high_scores.count < 0xf) {
+                ++high_scores.count;
             }
         }
         else {
-            data = data + 0x3c;
+            data = data + 1;
         }
     }
     save_file("records.dat", &high_scores, 0x3c2);

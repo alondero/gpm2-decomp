@@ -33,13 +33,10 @@ int sprintf();
 
 void fuel_contract_page_action(void)
 {
-    struct {
-        char unread;
-        unsigned char _pad1[3];
-    } record_8;
+    char unread;
     char text_9[152];
 
-    record_8.unread = 0;
+    unread = 0;
     switch (active_control) {
     case 0:
         if (page_context == 10) {

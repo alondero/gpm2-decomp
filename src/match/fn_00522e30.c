@@ -7,7 +7,7 @@ extern int finisher_is_ahead();
 extern int append_result();
 extern int memcpy();
 
-int insert_result(int times, int buffer)
+int insert_result(struct finisher_list *times, struct finisher *result)
 {
     int k;
     int goes_first_4;
@@ -16,50 +16,50 @@ int insert_result(int times, int buffer)
 
     k = 0;
     this_flag = 0;
-    if (*(short *)(times + 0x30c) == 0) {
-        append_result(times, buffer);
+    if (times->count == 0) {
+        append_result(times, result);
     }
     else {
-        *(short *)(*(short *)(times + 0x30c) * 0x1a + times + 0xe) = *(short *)(buffer + 0xe);
-        *(short *)(*(short *)(times + 0x30c) * 0x1a + times + 6) = 0x270f;
-        for (; *(short *)(times + 0x30c) >= k; k++) {
-            if ((*(short *)(k * 0x1a + times + 0xe) == *(short *)(buffer + 0xe) && finisher_is_ahead(buffer, k * 0x1a + times) != 0) || *(short *)(k * 0x1a + times + 0xe) < *(short *)(buffer + 0xe)) {
+        times->rows[times->count].laps = result->laps;
+        times->rows[times->count].hours = 0x270f;
+        for (; times->count >= k; k++) {
+            if ((times->rows[k].laps == result->laps && finisher_is_ahead(result, &times->rows[k]) != 0) || times->rows[k].laps < result->laps) {
                 goes_first_4 = 1;
             }
             else {
                 goes_first_4 = 0;
             }
-            if (times == (int)&fastest_pit_times) {
-                goes_first_4 = finisher_is_ahead(buffer, k * 0x1a + times);
+            if (times == &fastest_pit_times) {
+                goes_first_4 = finisher_is_ahead(result, &times->rows[k]);
             }
             if (goes_first_4 != 0) {
-                for (j = *(short *)(times + 0x30c); j >= k; j--) {
-                    memcpy((j + 1) * 0x1a + times, j * 0x1a + times, 0x1a);
+                for (j = times->count; j >= k; j--) {
+                    memcpy(&times->rows[j + 1], &times->rows[j], sizeof(struct finisher));
                 }
-                memcpy(k * 0x1a + times, buffer, 0x1a);
-                if (times == (int)&qualifying_times) {
-                    *(short *)(k * 0x1a + times + 0x10) = 1;
+                memcpy(&times->rows[k], result, sizeof(struct finisher));
+                if (times == &qualifying_times) {
+                    times->rows[k].field_10 = 1;
                 }
-                (*(short *)(times + 0x30c))++;
+                times->count++;
                 break;
             }
             else {
-                if (*(short *)(k * 0x1a + times + 2) == *(short *)(buffer + 2)) {
+                if (times->rows[k].driver == result->driver) {
                     return 0;
                 }
             }
         }
     }
-    for (k = 0; *(short *)(times + 0x30c) > k; k++) {
-        if (*(short *)(k * 0x1a + times + 2) == *(short *)(buffer + 2)) {
+    for (k = 0; times->count > k; k++) {
+        if (times->rows[k].driver == result->driver) {
             if (this_flag == 0) {
                 this_flag = 1;
             }
             else {
-                for (j = k; *(short *)(times + 0x30c) > j; j++) {
-                    memcpy(j * 0x1a + times, (j + 1) * 0x1a + times, 0x1a);
+                for (j = k; times->count > j; j++) {
+                    memcpy(&times->rows[j], &times->rows[j + 1], sizeof(struct finisher));
                 }
-                (*(short *)(times + 0x30c))--;
+                times->count--;
                 break;
             }
         }

@@ -14,7 +14,7 @@ int technology_cost(int team, int line)
     int step_costs_2[9] = {0x1f4, 0x1f4, 0x1f4, 0xa, 5, 0x32, 0x32, 0xa, 0x19};
     short the_unread;
     struct week_work week_work;
-    int price;
+    unsigned short price;
     short engineers_available;
 
     week_work = work_on_line(team, line);
@@ -22,8 +22,8 @@ int technology_cost(int team, int line)
     engineers_available = week_work.engineering + 1;
     the_unread = week_work.mechanics + 1;
     if (teams[team].line_progress[line] != 0) {
-        *(short *)&price = teams[team].line_progress[line] / 0xa * step_costs_2[line] + basic_costs[line];
-        the_result_a = (price & 0xffff) * 0x64;
+        price = teams[team].line_progress[line] / 0xa * step_costs_2[line] + basic_costs[line];
+        the_result_a = price * 0x64;
     }
     else {
         the_result_a = 0x3e8;

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00508590.
 
+#include "packet.h"
 #include "network_state.h"
 
 extern char outgoing_packet[];
@@ -8,7 +9,6 @@ extern unsigned char outgoing_packet_kind;
 extern char packet_buffer[];
 extern int serial_transfer_wanted;
 extern unsigned char serial_send_is_running;
-struct block_18 { char bytes[18]; };
 extern int notice_is_open();
 extern int wait_for_network();
 extern int give_up_on_packets();
@@ -21,17 +21,7 @@ char send_serial_packet(char kind)
 {
     unsigned char start_mark;
     int question;
-#pragma pack(push, 1)
-    struct {
-        char kind;
-        char pad_1[1];
-        int header_size;
-        char pad_2[4];
-        int flag;
-        int data_size;
-        char pad_3[2];
-    } record_4;
-#pragma pack(pop)
+    struct packet_header report;
     int this_port;
     int the_count;
 
@@ -113,17 +103,17 @@ LAB_00508617:
             send_file_over_serial();
         }
         if (network.packet_handler != 0) {
-            *(struct block_18 *)&record_4.kind = *(struct block_18 *)(outgoing_packet + 5);
-            record_4.data_size = record_4.header_size;
-            record_4.header_size = 0xc;
-            record_4.kind = 1;
+            report = *(struct packet_header *)(outgoing_packet + 5);
+            report.value = report.type;
+            report.type = 0xc;
+            report.mark = 1;
             if (network.player == 0) {
-                record_4.flag = 1;
+                report.player = 1;
             }
             else {
-                record_4.flag = 0;
+                report.player = 0;
             }
-            network.packet_handler((int)&record_4.kind, (int)(outgoing_packet + 5));
+            network.packet_handler(&report, (int)(outgoing_packet + 5));
         }
         break;
     }

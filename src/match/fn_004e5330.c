@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e5330.
 
+#include "score.h"
 #include "network_state.h"
 #include "team.h"
 
-extern int high_scores;
 extern unsigned char team_names;
 extern unsigned short current_year;
 extern unsigned char *manager_names;
@@ -16,29 +16,20 @@ int strcpy();
 
 void add_high_score(int other_team)
 {
-    struct Record {
-        unsigned short id;
-        char name[20];
-        char team[20];
-        unsigned short value1;
-        unsigned short value2;
-        unsigned short value3;
-        char date[10];
-        unsigned char valid;
-    } *record;
+    struct high_score *score;
 
     load_high_scores();
-    record = (struct Record *)&high_scores + 15;
-    record->id = current_year;
-    strcpy(record->name, &team_names + (unsigned int)teams[other_team].name * 0x14);
-    strcpy(record->team, (&manager_names)[teams[other_team].manager]);
-    record->value1 = (unsigned short)teams[other_team].position;
-    record->value2 = teams[other_team].points;
-    record->value3 = (unsigned short)teams[other_team].season_wins;
-    record->valid = 1;
-    _strdate(record->date);
+    score = &high_scores.rows[15];
+    score->year = current_year;
+    strcpy(score->team, &team_names + (unsigned int)teams[other_team].name * 0x14);
+    strcpy(score->manager, (&manager_names)[teams[other_team].manager]);
+    score->position = teams[other_team].position;
+    score->points = teams[other_team].points;
+    score->wins = teams[other_team].season_wins;
+    score->is_new = 1;
+    _strdate(score->date);
     if (network.mode != 0) {
-        send_packet(0x69, 0, 0xfe, 0, record, 0x3c);
+        send_packet(0x69, 0, 0xfe, 0, score, 0x3c);
     }
-    insert_high_score(record);
+    insert_high_score(score);
 }

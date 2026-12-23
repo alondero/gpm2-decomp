@@ -64,7 +64,7 @@ void wind_tunnel_page_action(void)
     struct {
         short front_wing;
         short rear_wing;
-    } record_8;
+    } the_wings;
     int wing_angle_7;
 
     switch (active_control) {
@@ -89,37 +89,37 @@ void wind_tunnel_page_action(void)
             current_track.wing_angle = 1;
             wing_angle_7 = wing_angle_for_weather();
             wing_angle_8 = wing_reference_angle();
-            record_8.front_wing = chassis[player_team][page_choice_2].front_wing;
-            record_8.rear_wing = chassis[player_team][page_choice_2].rear_wing;
+            the_wings.front_wing = chassis[player_team][page_choice_2].front_wing;
+            the_wings.rear_wing = chassis[player_team][page_choice_2].rear_wing;
             chassis[player_team][page_choice_2].front_wing = 0;
             chassis[player_team][page_choice_2].rear_wing = 0;
             work_out_performance(0);
-            chassis[player_team][page_choice_2].front_wing = record_8.front_wing;
-            chassis[player_team][page_choice_2].rear_wing = record_8.rear_wing;
+            chassis[player_team][page_choice_2].front_wing = the_wings.front_wing;
+            chassis[player_team][page_choice_2].rear_wing = the_wings.rear_wing;
             current_track.wing_angle = this_old_wing_angle;
             top_speed_7 = (chassis[player_team][page_choice_2].top_speed / 0x64 + 0x32) * 0x64;
-            if (record_8.front_wing != wing_angle_7) {
-                if (record_8.front_wing > wing_angle_7) {
-                    record_8.front_wing = record_8.front_wing - wing_angle_7 >> 1;
+            if (the_wings.front_wing != wing_angle_7) {
+                if (the_wings.front_wing > wing_angle_7) {
+                    the_wings.front_wing = the_wings.front_wing - wing_angle_7 >> 1;
                 }
                 else {
-                    record_8.front_wing = wing_angle_7 - record_8.front_wing >> 1;
+                    the_wings.front_wing = wing_angle_7 - the_wings.front_wing >> 1;
                 }
             }
-            if (record_8.rear_wing != wing_angle_8) {
-                if (record_8.rear_wing > wing_angle_8) {
-                    record_8.rear_wing = record_8.rear_wing - wing_angle_8 >> 1;
+            if (the_wings.rear_wing != wing_angle_8) {
+                if (the_wings.rear_wing > wing_angle_8) {
+                    the_wings.rear_wing = the_wings.rear_wing - wing_angle_8 >> 1;
                 }
                 else {
-                    record_8.rear_wing = wing_angle_8 - record_8.rear_wing >> 1;
+                    the_wings.rear_wing = wing_angle_8 - the_wings.rear_wing >> 1;
                 }
-                record_8.front_wing = record_8.rear_wing + record_8.front_wing;
+                the_wings.front_wing = the_wings.rear_wing + the_wings.front_wing;
             }
-            if (record_8.front_wing < 0xa) {
-                top_speed_7 -= record_8.front_wing * 0x50;
+            if (the_wings.front_wing < 0xa) {
+                top_speed_7 -= the_wings.front_wing * 0x50;
             }
             else {
-                top_speed_7 -= record_8.front_wing * 0x3c;
+                top_speed_7 -= the_wings.front_wing * 0x3c;
             }
             straight_speeds[player_team][page_choice_2].speed[0] = top_speed_7 / 0x64;
             corner_speeds[player_team][page_choice_2].speed[0] = ((0xb4 - chassis[player_team][page_choice_2].front_wing) + chassis[player_team][page_choice_2].rear_wing >> 1) + chassis[player_team][page_choice_2].corner_penalty / 0x64 + 0x28;

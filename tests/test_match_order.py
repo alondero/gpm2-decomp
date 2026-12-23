@@ -189,6 +189,28 @@ def test_the_compiler_loads_a_char_before_a_short_unless_the_short_is_a_member(f
 
 
 @compiler
+def test_the_address_of_an_array_inside_a_structure_takes_an_addition(folder):
+    """text_field_text is pushed in one instruction, so it is no member of text_field, which ends just before it."""
+    def actions(declaration, use):
+        text = declaration + "extern int f();\nvoid FUN_00401000(void)\n{\n    f(%s);\n}\n" % use
+        data, = match_order.compiled([("fn_00401000", text)], folder, ("/Zi",))
+        found = [action for action, _, _ in match_order.instructions(data)]
+        return found[:found.index("call")]
+    assert "add" not in actions("extern char text[52];\n", "text")
+    assert "add" in actions("struct field { int cursor; char text[52]; };\nextern struct field field;\n", "field.text")
+
+
+@compiler
+def test_a_structure_of_four_bytes_comes_back_like_an_integer(folder):
+    """point_beside_car, pit_stop_time and wing_error return one; their callers used to unpack an int."""
+    head = "struct point { short x; short y; };\nextern int seen;\n"
+    body = "void FUN_00401000(void)\n{\n    struct point place;\n    %s\n    seen = place.y;\n}\n"
+    texts = [head + "extern struct point f();\n" + body % "place = f();", head + "extern int f();\n" + body % "*(int *)&place = f();"]
+    one, other = [match_order.instructions(data) for data in match_order.compiled([("fn_00401000", text) for text in texts], folder, ("/Zi",))]
+    assert one == other
+
+
+@compiler
 @oracle
 def test_a_scrambled_function_is_solved_again(folder):
     """The declarations of this function decide six operands; it had order marks until they stood in the right places."""

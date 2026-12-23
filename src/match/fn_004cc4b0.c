@@ -15,7 +15,7 @@ void count_down_driver_contracts(void)
     int team_9;
     unsigned int is_leaving[78];
     int driver_number_3;
-    int contract_9;
+    struct contract *contract_9;
     int role_2;
     unsigned int is_signed[78];
     int the_driver;
@@ -64,12 +64,12 @@ void count_down_driver_contracts(void)
                     if (drivers[the_other_driver].team == 14) {
                         drivers[the_other_driver].team = (unsigned char)team_9;
                         drivers[the_other_driver].seat = (unsigned char)role_2;
-                        drivers[the_other_driver].salary = *(unsigned int *)(contract_9 + 2);
-                        drivers[the_other_driver].race_bonus = *(unsigned int *)(contract_9 + 8);
-                        drivers[the_other_driver].championship_bonus = *(unsigned int *)(contract_9 + 0xc);
-                        drivers[the_other_driver].contract_races = *(unsigned char *)(contract_9 + 6);
+                        drivers[the_other_driver].salary = contract_9->salary;
+                        drivers[the_other_driver].race_bonus = contract_9->race_bonus;
+                        drivers[the_other_driver].championship_bonus = contract_9->championship_bonus;
+                        drivers[the_other_driver].contract_races = contract_9->races;
                         drivers[the_other_driver].contract_races_left = drivers[the_other_driver].contract_races;
-                        *(unsigned char *)(contract_9 + 0x30) = 0;
+                        contract_9->is_signed = 0;
                         goto inner_continue;
                     }
                 }

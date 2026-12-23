@@ -14,24 +14,24 @@ int send_car_action(int must_be_kept, int car, int action, unsigned int param_4,
 void send_running_cars(void)
 {
     unsigned char *ptr;
-    int the_car;
+    int this_car;
     struct {
         unsigned char count;
-        unsigned char values [39];
-    } the_packet;
+        unsigned char cars [39];
+    } packet;
 
-    ptr = the_packet.values;
+    ptr = packet.cars;
     if ((((network.mode != 0) && (network.player == 0)) && ((network.mode == 99 || (network.mode == 1)))
         ) && (race_view_on == 0)) {
-        the_packet.count = 0;
-        for (the_car = 0; the_car < 0x27; the_car = the_car + 1) {
-            if (car_is_running(the_car) != 0) {
-                *ptr = (unsigned char)the_car;
+        packet.count = 0;
+        for (this_car = 0; this_car < 0x27; this_car = this_car + 1) {
+            if (car_is_running(this_car) != 0) {
+                *ptr = (unsigned char)this_car;
                 ptr = ptr + 1;
-                the_packet.count++;
+                packet.count++;
             }
         }
-        send_packet(0x61, 0, 0xfd, 0, &the_packet.count, (int)ptr - (int)&the_packet.count);
+        send_packet(0x61, 0, 0xfd, 0, &packet.count, (int)ptr - (int)&packet.count);
     }
     if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
         send_car_action(1, 0, 0x66, (int)target_weather, (int)weather_now);

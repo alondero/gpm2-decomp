@@ -5,6 +5,7 @@
 #define memset memset_hidden
 #include <windows.h>
 #undef memset
+#include "place.h"
 #include "network_state.h"
 #include "result.h"
 #include "course.h"
@@ -45,7 +46,7 @@ unsigned int car_cannot_start(int car);
 int clear_split_times(void);
 int load_race_track(void);
 int limit_fuel(int car);
-unsigned int point_beside_car(int car, int offset);
+struct map_point point_beside_car(int car, int offset);
 int reset_tyre_pressure(int car);
 int choose_race_drivers(void);
 int memset();
@@ -53,20 +54,20 @@ int memset();
 void place_cars(int keep_qualifying)
 {
     int this_row;
-    int the_coordinate_pair;
-    unsigned int this_total_time;
+    struct map_point beside;
+    unsigned int total_time_6;
     int the_inner;
-    int this_initial_seed;
+    int initial_seed;
 
     this_row = 0;
-    this_initial_seed = (int)car_count;
+    initial_seed = (int)car_count;
     load_race_track();
     track_step_length = (unsigned short)(((unsigned int)session_track.lap_length * 100) / (unsigned int)(int)track_path);
-    this_total_time = (unsigned int)session_track.fastest_lap_minutes * 60000;
-    this_total_time += (unsigned int)session_track.fastest_lap_seconds * 1000 + 5000;
-    this_total_time += (unsigned int)session_track.fastest_lap_fraction;
-    this_total_time = this_total_time / (unsigned int)(int)track_path;
-    time_per_point = this_total_time;
+    total_time_6 = (unsigned int)session_track.fastest_lap_minutes * 60000;
+    total_time_6 += (unsigned int)session_track.fastest_lap_seconds * 1000 + 5000;
+    total_time_6 += (unsigned int)session_track.fastest_lap_fraction;
+    total_time_6 = total_time_6 / (unsigned int)(int)track_path;
+    time_per_point = total_time_6;
     for (this_row = 0; (int)this_row < 0x10; this_row = this_row + 1) {
         (&pit_is_busy)[this_row] = 0;
     }
@@ -137,9 +138,9 @@ void place_cars(int keep_qualifying)
                 cars[this_row].lane_offset = 0xfffc;
                 cars[this_row].lane_target = 0xfffc;
             }
-            the_coordinate_pair = (int)point_beside_car(this_row, (int)cars[this_row].lane_target);
-            cars[this_row].x = *(unsigned short *)&the_coordinate_pair;
-            cars[this_row].y = *(unsigned short *)((int)&the_coordinate_pair + 2);
+            beside = point_beside_car(this_row, (int)cars[this_row].lane_target);
+            cars[this_row].x = beside.x;
+            cars[this_row].y = beside.y;
         }
         cars[this_row].pace = 0x17;
         cars[this_row].fuel_mix = 0x17;

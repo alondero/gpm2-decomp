@@ -32,41 +32,38 @@ int connect_to_player(int as_guest)
         char player;
         char pad_3[1];
         short flag;
-    } record_2;
-    struct {
-        char text_2;
-        char buffer[19];
-    } the_packet;
+    } player_kind;
+    char team_name[20];
     struct {
         short speed;
         short port;
-    } the_record;
+    } serial_settings;
     char buffer_2[8];
 
     this_link_choice = *(struct link_choice *)link_choice;
-    record_2.player = 1;
-    record_2.flag = 0;
-    the_packet.text_2 = *"";
-    memset(the_packet.buffer, 0, 0x13);
-    the_record.speed = 0x4b00;
-    the_record.port = 2;
+    player_kind.player = 1;
+    player_kind.flag = 0;
+    team_name[0] = *"";
+    memset(&team_name[1], 0, 0x13);
+    serial_settings.speed = 0x4b00;
+    serial_settings.port = 2;
     memset(buffer_2, 0, 6);
     this_link_choice.serial_port = serial_port_choice;
     this_link_choice.field_1c = 5;
     this_link_choice.field_1c = 0;
     this_link_choice.service = page_choice_1;
-    strcpy((int)&the_packet.text_2, (int)team_names);
+    strcpy((int)team_name, (int)team_names);
     if (as_guest == 0) {
-        record_2.player = 0;
-        record_2.flag = 1;
-        strcpy((int)&the_packet.text_2, (int)(team_names + 0x14));
+        player_kind.player = 0;
+        player_kind.flag = 1;
+        strcpy((int)team_name, (int)(team_names + 0x14));
     }
     else {
         if (never_set == 2) {
             return 0;
         }
     }
-    if (join_link_players((int)&record_2.player) == -1) {
+    if (join_link_players((int)&player_kind.player) == -1) {
         return 0;
     }
     if (connection_is_made((int)&this_link_choice.service) == 0) {
@@ -74,7 +71,7 @@ int connect_to_player(int as_guest)
         return 0;
     }
     else {
-        if (page_choice_1 != 0x63 && join_link_players((int)&record_2.player) == -1) {
+        if (page_choice_1 != 0x63 && join_link_players((int)&player_kind.player) == -1) {
             return 0;
         }
         *(int *)link_choice = this_link_choice.service;

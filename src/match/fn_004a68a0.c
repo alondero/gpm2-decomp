@@ -49,9 +49,9 @@ void transport_page_action(void)
 {
     int sponsor_interest_5;
     struct {
-        short data;
-        char buffer[14];
-    } packet_2;
+        short team;
+        char wanted[14];
+    } packet;
     int driver_2;
     int the_taken;
 
@@ -164,9 +164,9 @@ void transport_page_action(void)
         }
         transport_plans[page_choice_1].hospitality = team_transport[page_choice_1].hospitality;
         if (network.mode != 0 && network.player != 0) {
-            packet_2.data = page_choice_1;
-            memcpy((int)packet_2.buffer, (int)(transport_plans[page_choice_1].wanted), 0xe);
-            send_packet(0x8b, 0, 0xfc, 0, (int)&packet_2.data, 0x10);
+            packet.team = page_choice_1;
+            memcpy((int)packet.wanted, (int)(transport_plans[page_choice_1].wanted), 0xe);
+            send_packet(0x8b, 0, 0xfc, 0, (int)&packet.team, 0x10);
             wait_for_network(0x5dc);
         }
         if (team_transport[page_choice_1].taken[3] == 3 && rand() * 7 / 0x7fff == 0) {

@@ -17,13 +17,13 @@ void send_lap_times(void)
     struct {
         unsigned char count;
         unsigned char values[351];
-    } packet;
+    } laps_packet_4;
     unsigned char *packet_end;
     int the_place;
 
-    packet_end = packet.values;
+    packet_end = laps_packet_4.values;
     if (((network.mode != 0) && (network.player == 0)) && (session_type == 5)) {
-        packet.count = 0;
+        laps_packet_4.count = 0;
         for (the_place = 0; the_place < 0x1a; the_place = the_place + 1) {
             car = car_in_place(the_place);
             if (cars[car].position == the_place) {
@@ -53,7 +53,7 @@ void send_lap_times(void)
                 packet_end = packet_end + 1;
                 *packet_end = (char)(the_lap->fraction >> 8);
                 packet_end = packet_end + 1;
-                packet.count++;
+                laps_packet_4.count++;
             }
             else {
                 goto first_scan_done;
@@ -62,7 +62,7 @@ void send_lap_times(void)
     first_scan_done:
         for (the_place = 1; network.players > the_place; the_place = the_place + 1) {
             if ((((unsigned int)lap_time_watchers) & (1 << *(&the_place))) != 0) {
-                send_packet(0x43, 0, the_place, 0, &packet.count, (int)packet_end - (int)&packet.count);
+                send_packet(0x43, 0, the_place, 0, &laps_packet_4.count, (int)packet_end - (int)&laps_packet_4.count);
             }
         }
     }

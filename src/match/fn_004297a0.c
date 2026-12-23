@@ -16,29 +16,29 @@ int memcpy();
 void sign_next_contract(void)
 {
     struct {
-        char *record;
-        int second;
-    } packet_2;
-    int this_first;
+        struct contract *contract;
+        int place;
+    } signed_contract;
+    int team;
     struct {
-        char packet[2];
-        char copy[54];
-    } the_packet;
+        char team_and_place[2];
+        char contract[54];
+    } contract_packet;
 
-    this_first = (unsigned int)drivers[replaced_driver].team;
-    packet_2.second = (unsigned int)drivers[replaced_driver].seat;
-    packet_2.record = &teams[this_first].contracts[packet_2.second + 4];
-    packet_2.record[0x30] = 1;
-    *packet_2.record = offered_driver;
-    packet_2.record[6] = (char)atoi(&page_text + 100);
-    *(long *)(packet_2.record + 2) = atol(&page_text + 0x32);
-    *(long *)(packet_2.record + 8) = atol(&page_text + 0x96);
-    *(long *)(packet_2.record + 0xc) = atol(&page_text + 200);
-    *(unsigned short *)(packet_2.record + 0x32) = (unsigned short)drivers[replaced_driver].contract_races_left;
+    team = (unsigned int)drivers[replaced_driver].team;
+    signed_contract.place = (unsigned int)drivers[replaced_driver].seat;
+    signed_contract.contract = &teams[team].contracts[signed_contract.place + 4];
+    signed_contract.contract->is_signed = 1;
+    signed_contract.contract->person = offered_driver;
+    signed_contract.contract->races = atoi(&page_text + 100);
+    signed_contract.contract->salary = atol(&page_text + 0x32);
+    signed_contract.contract->race_bonus = atol(&page_text + 0x96);
+    signed_contract.contract->championship_bonus = atol(&page_text + 200);
+    signed_contract.contract->races_until_start = drivers[replaced_driver].contract_races_left;
     if (network.mode != 0) {
-        memcpy(the_packet.copy, packet_2.record, 0x34);
-        the_packet.packet[0] = (char)this_first;
-        the_packet.packet[1] = (char)(packet_2.second + 4);
-        send_packet(0x4a, 0, 0xfe, 0, the_packet.packet, 0x36);
+        memcpy(contract_packet.contract, signed_contract.contract, 0x34);
+        contract_packet.team_and_place[0] = (char)team;
+        contract_packet.team_and_place[1] = (char)(signed_contract.place + 4);
+        send_packet(0x4a, 0, 0xfe, 0, contract_packet.team_and_place, 0x36);
     }
 }

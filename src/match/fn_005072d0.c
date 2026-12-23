@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005072d0.
 
+#include "packet.h"
 #include "network_state.h"
 
 extern int unused_0;
@@ -16,7 +17,6 @@ extern int unused_9;
 extern int unused_10;
 extern int unused_11;
 extern int unused_12;
-extern int unused_13;
 extern char kept_packet_flags[];
 extern char player_question[];
 extern char transfer_answers[];
@@ -39,7 +39,7 @@ __declspec(dllimport) int __stdcall BringWindowToTop(int);
 __declspec(dllimport) int __stdcall MessageBeep(int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-void link_event(int event, int lparam)
+void link_event(struct packet_header *event, int lparam)
 {
     int this_lparam;
     int wparam_l;
@@ -56,11 +56,11 @@ void link_event(int event, int lparam)
     lparam_5 = lparam;
     lparam_4 = lparam_2;
     this_lparam = lparam_2;
-    switch (*(int *)(event + 2)) {
+    switch (event->type) {
     case 0:
         wparam_l = SendMessageA(network.log_list, 0x180, 0, lparam);
         SendMessageA(network.log_list, 0x186, wparam_l, 0);
-        if (network.player != *(int *)(event + 0xa)) {
+        if (network.player != event->player) {
             if (chat_to_top_on_message != 0) {
                 MessageBeep(0);
             }
@@ -73,7 +73,7 @@ void link_event(int event, int lparam)
         }
         return;
     case 8:
-        *(char *)(kept_packet_answered + *(int *)(event + 0xa) + *(int *)(lparam) * 0x32) = 1;
+        *(char *)(kept_packet_answered + event->player + *(int *)(lparam) * 0x32) = 1;
         (*(int *)(kept_packet_waiting + *(int *)(lparam) * 0x32))--;
         if (*(int *)(kept_packet_waiting + *(int *)(lparam) * 0x32) == 0) {
             release_kept_packet(*(int *)(lparam));
@@ -83,7 +83,7 @@ void link_event(int event, int lparam)
         }
         return;
     case 0xa:
-        send_packet(9, 0, *(int *)(event + 0xa), 0, *(int *)(lparam));
+        send_packet(9, 0, event->player, 0, *(int *)(lparam));
         return;
     case 9:
         return;
@@ -93,12 +93,12 @@ void link_event(int event, int lparam)
         if (network.event_handler != 0) {
             network.event_handler(lparam_2, (int)data);
         }
-        send_packet(4, 0, *(int *)(event + 0xa), 0, (int)data);
+        send_packet(4, 0, event->player, 0, (int)data);
         return;
     case 4:
         *(int *)(this_lparam + 0x14) = 1;
         *(int *)(this_lparam + 0x10) = *(int *)((char *)transfer_header + 0x10);
-        *(struct block_24 *)(transfer_answers + *(int *)(event + 0xa) * 0x18) = *(struct block_24 *)(this_lparam);
+        *(struct block_24 *)(transfer_answers + event->player * 0x18) = *(struct block_24 *)(this_lparam);
         transfer_packets_done++;
         if (transfer_packets_done >= transfer_packets_sent && transfer_finished_call != 0 && transfer_packets_sent != 0) {
             (*(int (*)())transfer_finished_call)((int)transfer_header);
@@ -108,7 +108,7 @@ void link_event(int event, int lparam)
         if (network.extra_handler != 0) {
             network.extra_handler(event, lparam_5 + 4, (int)data);
         }
-        send_packet(6, 0, *(int *)(event + 0xa), 0, this_data, data[0]);
+        send_packet(6, 0, event->player, 0, this_data, data[0]);
         return;
     case 6:
         if (*(int *)player_question != 0) {

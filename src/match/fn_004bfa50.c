@@ -38,7 +38,7 @@ void plan_computer_contracts(void)
     int count_3;
     int entry_3;
     int contract_m;
-    unsigned char *other_contract_9;
+    struct contract *next_contract_5;
     int count_2;
     int the_count;
     unsigned int this_driver;
@@ -110,8 +110,8 @@ void plan_computer_contracts(void)
         if (teams[team_n].control != 0) continue;
         {
             for (contract_m = 0; contract_m < 4; contract_m = contract_m + 1) {
-                other_contract_9 = &teams[team_n].contracts[contract_m];
-                person_6 = (unsigned int)(unsigned char)*other_contract_9;
+                next_contract_5 = &teams[team_n].contracts[contract_m];
+                person_6 = (unsigned int)(unsigned char)next_contract_5->person;
                 if ((person_6 == 0x21) &&
                     ((race_index == 0xd || ((rand() * 2) / 0x7fff == 0)))) {
                     switch(contract_m) {
@@ -186,43 +186,43 @@ void plan_computer_contracts(void)
                     if (0x20 < (int)person_6) {
                         person_6 = 0x1c;
                     }
-                    *other_contract_9 = (unsigned char)person_6;
-                    other_contract_9[6] = (unsigned char)entry_3;
+                    next_contract_5->person = (unsigned char)person_6;
+                    next_contract_5->races = (unsigned char)entry_3;
                     switch(contract_m) {
                     case 0:
-                        *(int *)(other_contract_9 + 2) = (designers[person_6].salary * 0x69) / 100;
-                        *(unsigned int *)(other_contract_9 + 8) = designers[person_6].race_bonus;
-                        *(unsigned int *)(other_contract_9 + 0xc) = designers[person_6].championship_bonus;
-                        other_contract_9[0x10] = designers[person_6].age;
-                        other_contract_9[0x11] = designers[person_6].ability;
-                        strcpy((char *)(other_contract_9 + 0x12),
+                        next_contract_5->salary = (designers[person_6].salary * 0x69) / 100;
+                        next_contract_5->race_bonus = designers[person_6].race_bonus;
+                        next_contract_5->championship_bonus = designers[person_6].championship_bonus;
+                        next_contract_5->age = designers[person_6].age;
+                        next_contract_5->ability = designers[person_6].ability;
+                        strcpy(next_contract_5->name,
                             &designer_names + designers[person_6].id * 0x14);
                         break;
                     case 1:
-                        *(int *)(other_contract_9 + 2) = (engineers[person_6].salary * 0x69) / 100;
-                        *(unsigned int *)(other_contract_9 + 8) = engineers[person_6].race_bonus;
-                        *(unsigned int *)(other_contract_9 + 0xc) = engineers[person_6].championship_bonus;
-                        other_contract_9[0x10] = engineers[person_6].age;
-                        other_contract_9[0x11] = engineers[person_6].ability;
-                        strcpy((char *)(other_contract_9 + 0x12),
+                        next_contract_5->salary = (engineers[person_6].salary * 0x69) / 100;
+                        next_contract_5->race_bonus = engineers[person_6].race_bonus;
+                        next_contract_5->championship_bonus = engineers[person_6].championship_bonus;
+                        next_contract_5->age = engineers[person_6].age;
+                        next_contract_5->ability = engineers[person_6].ability;
+                        strcpy(next_contract_5->name,
                             &engineer_names + engineers[person_6].id * 0x14);
                         break;
                     case 2:
-                        *(int *)(other_contract_9 + 2) = (mechanics[person_6].salary * 0x69) / 100;
-                        *(unsigned int *)(other_contract_9 + 8) = mechanics[person_6].race_bonus;
-                        *(unsigned int *)(other_contract_9 + 0xc) = mechanics[person_6].championship_bonus;
-                        other_contract_9[0x10] = mechanics[person_6].age;
-                        other_contract_9[0x11] = mechanics[person_6].ability;
-                        strcpy((char *)(other_contract_9 + 0x12),
+                        next_contract_5->salary = (mechanics[person_6].salary * 0x69) / 100;
+                        next_contract_5->race_bonus = mechanics[person_6].race_bonus;
+                        next_contract_5->championship_bonus = mechanics[person_6].championship_bonus;
+                        next_contract_5->age = mechanics[person_6].age;
+                        next_contract_5->ability = mechanics[person_6].ability;
+                        strcpy(next_contract_5->name,
                             &mechanic_names + mechanics[person_6].id * 0x14);
                         break;
                     case 3:
-                        *(int *)(other_contract_9 + 2) = (commercial_managers[person_6].salary * 0x69) / 100;
-                        *(unsigned int *)(other_contract_9 + 8) = commercial_managers[person_6].race_bonus;
-                        *(unsigned int *)(other_contract_9 + 0xc) = commercial_managers[person_6].championship_bonus;
-                        other_contract_9[0x10] = commercial_managers[person_6].age;
-                        other_contract_9[0x11] = commercial_managers[person_6].ability;
-                        strcpy((char *)(other_contract_9 + 0x12),
+                        next_contract_5->salary = (commercial_managers[person_6].salary * 0x69) / 100;
+                        next_contract_5->race_bonus = commercial_managers[person_6].race_bonus;
+                        next_contract_5->championship_bonus = commercial_managers[person_6].championship_bonus;
+                        next_contract_5->age = commercial_managers[person_6].age;
+                        next_contract_5->ability = commercial_managers[person_6].ability;
+                        strcpy(next_contract_5->name,
                             &commercial_manager_names + commercial_managers[person_6].id * 0x14);
                     default:
                         break;
@@ -278,15 +278,15 @@ void plan_computer_contracts(void)
                     else {
                         entry_3 = 0x20;
                     }
-                    other_contract_9 = (unsigned char *)next_contract(team_n, drivers[other_driver_2].seat);
-                    *other_contract_9 = (unsigned char)this_driver;
-                    *(unsigned int *)(other_contract_9 + 2) = (unsigned int)(drivers[this_driver].salary * 0x69) / 100;
-                    other_contract_9[0x30] = 1;
-                    other_contract_9[6] = (unsigned char)entry_3;
-                    *(unsigned int *)(other_contract_9 + 8) = (unsigned int)(drivers[this_driver].race_bonus * 0x69) / 100;
-                    *(unsigned int *)(other_contract_9 + 0xc) = (unsigned int)(drivers[this_driver].championship_bonus * 0x69) / 100
+                    next_contract_5 = next_contract(team_n, drivers[other_driver_2].seat);
+                    next_contract_5->person = (unsigned char)this_driver;
+                    next_contract_5->salary = (unsigned int)(drivers[this_driver].salary * 0x69) / 100;
+                    next_contract_5->is_signed = 1;
+                    next_contract_5->races = (unsigned char)entry_3;
+                    next_contract_5->race_bonus = (unsigned int)(drivers[this_driver].race_bonus * 0x69) / 100;
+                    next_contract_5->championship_bonus = (unsigned int)(drivers[this_driver].championship_bonus * 0x69) / 100
                         ;
-                    *(unsigned short *)(other_contract_9 + 0x32) = (unsigned short)drivers[other_driver_2].contract_races_left;
+                    next_contract_5->races_until_start = (unsigned short)drivers[other_driver_2].contract_races_left;
                     if (teams[(unsigned int)drivers[this_driver].team].control == 1) {
                         add_news(0x34, this_driver, drivers[this_driver].team);
                     }

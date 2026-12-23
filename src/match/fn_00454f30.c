@@ -52,16 +52,12 @@ void draw_component(int component)
     int scan_2;
     int signwidth_a;
     int savedcolor_8;
-    struct {
-        char sign;
-        char signnul;
-        unsigned char pad_sign[2];
-    } the_record;
+    char the_sign_text[2];
     int otherrank_2;
     int the_zero;
 
-    the_record.sign = 0;
-    the_record.signnul = 0;
+    the_sign_text[0] = 0;
+    the_sign_text[1] = 0;
     unused15 = 0xf;
     if (component < 0xb) {
         row_l = component + 5;
@@ -119,25 +115,25 @@ void draw_component(int component)
             first_k = part_rating((int)player_team, component, the_rank);
             the_second = part_rating(page_choice_1, component, otherrank_2);
             if (first_k == the_second) {
-                the_record.sign = 0x3d;
+                the_sign_text[0] = 0x3d;
             }
             else if (first_k < the_second) {
-                the_record.sign = 0x2b;
+                the_sign_text[0] = 0x2b;
             }
             else if (the_second < first_k) {
-                the_record.sign = 0x2d;
+                the_sign_text[0] = 0x2d;
             }
-            signwidth_a = text_width((int)&the_record.sign, the_zero);
+            signwidth_a = text_width((int)the_sign_text, the_zero);
             text_colour = 10;
-            draw_text(&the_record.sign,
+            draw_text(the_sign_text,
                 ((page_controls[row_l].left + 0x1e) - (signwidth_a + this_halfwidth + 2)) + 1,
                 the_yrow, the_zero);
-            draw_text(&the_record.sign, page_controls[row_l].left + this_halfwidth + 0x21, the_yrow, the_zero);
+            draw_text(the_sign_text, page_controls[row_l].left + this_halfwidth + 0x21, the_yrow, the_zero);
             text_colour = 0xdc;
-            draw_text(&the_record.sign,
+            draw_text(the_sign_text,
                 (page_controls[row_l].left + 0x1e) - (signwidth_a + this_halfwidth + 2),
                 the_yrow - 1, the_zero);
-            draw_text(&the_record.sign, page_controls[row_l].left + this_halfwidth + 0x20, the_yrow - 1, the_zero);
+            draw_text(the_sign_text, page_controls[row_l].left + this_halfwidth + 0x20, the_yrow - 1, the_zero);
             text_colour = (char)savedcolor_8;
         }
         draw_text(this_text, (page_controls[row_l].left + 0x1e) - this_halfwidth,

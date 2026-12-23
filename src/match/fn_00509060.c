@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00509060.
 
+#include "packet.h"
 #include "network_state.h"
 
 extern char outgoing_packet[];
@@ -9,8 +10,7 @@ extern char outgoing_blocks[];
 extern int packet_source;
 extern int packet_write_point;
 extern char file_being_sent[];
-extern char outgoing_event[];
-extern int outgoing_event_size;
+extern struct packet_header outgoing_event;
 extern char link_packet[];
 extern int baton_text;
 extern char file_send_requested;
@@ -52,9 +52,9 @@ void write_link_packet(char kind, int size)
             break;
         case 2:
             (*(int (__fastcall *)(int))*(int *)(port + 0x54))(port);
-            memcpy((int)link_packet, (int)outgoing_event, 0x12);
-            memcpy((int)(link_packet + 0x12), outgoing_data, outgoing_event_size);
-            the_size = outgoing_event_size + 0x12;
+            memcpy((int)link_packet, (int)&outgoing_event, 0x12);
+            memcpy((int)(link_packet + 0x12), outgoing_data, outgoing_event.size);
+            the_size = outgoing_event.size + 0x12;
             packet_source = (int)link_packet;
             break;
         case 3:

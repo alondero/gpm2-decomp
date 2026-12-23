@@ -1,10 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d2240.
 
+#include "text_field.h"
 #include "control.h"
 
-extern unsigned int text_field_right;
-extern unsigned int text_field_bottom;
 extern unsigned char page_text;
 extern unsigned char unread_developer_flag;
 extern unsigned int page_choice_1;
@@ -88,8 +87,8 @@ void show_developer_page(void)
     if (page_choice_1 == 0) {
         this_saved1 = mouse_x;
         this_saved2 = mouse_y;
-        mouse_x = text_field_right;
-        mouse_y = text_field_bottom;
+        mouse_x = text_field.right;
+        mouse_y = text_field.bottom;
         ui_mode = 0xc;
         place_text_cursor();
         edit_page_text_field(1);

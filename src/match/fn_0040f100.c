@@ -4,22 +4,22 @@
 #include "text.h"
 #include "control.h"
 
-extern char title_buffer[];
-extern int toolbar_first_control;
-extern char toolbar_is_old_style;
-extern char toolbar_choices[];
-extern int app_instance;
-extern int page_choice_1;
-extern unsigned char icons_on_toolbar;
-extern int mouse_y;
-extern char text_buffer[];
-extern char toolbar_choice_is_on[];
-extern char ui_mode;
-extern int main_window;
-extern char icon_bar_icons[];
-extern int panel_control;
-extern char toolbar_old_style_choice;
 extern int active_control;
+extern char toolbar_old_style_choice;
+extern int panel_control;
+extern char icon_bar_icons[];
+extern int main_window;
+extern char ui_mode;
+extern char toolbar_choice_is_on[];
+extern char text_buffer[];
+extern int mouse_y;
+extern unsigned char icons_on_toolbar;
+extern int page_choice_1;
+extern int app_instance;
+extern char toolbar_choices[];
+extern char toolbar_is_old_style;
+extern int toolbar_first_control;
+extern char title_buffer[];
 extern int load_file();
 extern int show_main_page();
 extern int draw_toolbar_icon_row();
@@ -35,12 +35,16 @@ extern int memset();
 void toolbar_options_page_action(void)
 {
     unsigned char this_count;
-    char unused_3[32];
     char buffer_2[48];
     struct {
-        char buffer[87];
-        char old_style;
-    } this_record;
+        char main_picture_file[14];
+        char unread_0e[58];
+        char icon_bar_icons[12];
+        short game_options;
+        char stages_to_play;
+        char toolbar_is_old_style;
+        char unread_58[30];
+    } saved_settings;
     int count;
     int i;
 
@@ -50,7 +54,7 @@ void toolbar_options_page_action(void)
         show_main_page();
         return;
     case 0xb:
-        load_file("scr_cfg.scg", (int)this_record.buffer, 0x76);
+        load_file("scr_cfg.scg", (int)&saved_settings, 0x76);
         icons_on_toolbar = 0;
         for (i = 0; i < 0x30; i++) {
             *(char *)(toolbar_choice_is_on + i * 2) = 0;
@@ -65,7 +69,7 @@ void toolbar_options_page_action(void)
                 count++;
             }
         }
-        toolbar_old_style_choice = this_record.old_style;
+        toolbar_old_style_choice = saved_settings.toolbar_is_old_style;
         show_page_busy(0);
         return;
     case 2:

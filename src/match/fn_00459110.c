@@ -39,11 +39,7 @@ void draw_driver_aids_page(void)
     int aid_x[9] = {0x87, 0x12c, 0x1d1, 0x87, 0x12c, 0x1d1, 0x87, 0x12c, 0x1d1};
     int line_progress_d;
     int line_progress_4;
-    struct {
-        char text_3;
-        char text_end;
-        char pad_2[2];
-    } the_record;
+    char sign_6[2];
     int value_n;
     int control_n;
     int i;
@@ -52,8 +48,8 @@ void draw_driver_aids_page(void)
     char picture_2;
     int row_y[10] = {0x78, 0x78, 0x78, 0xd7, 0xd7, 0xd7, 0x136, 0x136, 0x136, 0};
 
-    the_record.text_3 = 0;
-    the_record.text_end = 0;
+    sign_6[0] = 0;
+    sign_6[1] = 0;
     draw_page_background(0xa);
     draw_page_title();
     text_colour = 0xe0;
@@ -74,26 +70,26 @@ void draw_driver_aids_page(void)
             line_progress_d = teams[page_choice_1].line_progress[m];
             line_progress_4 = teams[player_team].line_progress[m];
             if (line_progress_4 == line_progress_d) {
-                the_record.text_3 = 0x3d;
+                sign_6[0] = 0x3d;
             }
             else {
                 if (line_progress_4 < line_progress_d) {
-                    the_record.text_3 = 0x2b;
+                    sign_6[0] = 0x2b;
                 }
                 else {
                     if (line_progress_4 > line_progress_d) {
-                        the_record.text_3 = 0x2d;
+                        sign_6[0] = 0x2d;
                     }
                 }
             }
-            width_9 = text_width((int)&the_record.text_3, font_9);
+            width_9 = text_width((int)sign_6, font_9);
             old_colour_9 = text_colour;
             text_colour = 0xa;
-            draw_text((int)&the_record.text_3, (x_p - 0x28 - (width_9 + 2)) + 1, i, font_9);
-            draw_text((int)&the_record.text_3, x_p + 0x2b, i, font_9);
+            draw_text((int)sign_6, (x_p - 0x28 - (width_9 + 2)) + 1, i, font_9);
+            draw_text((int)sign_6, x_p + 0x2b, i, font_9);
             text_colour = 0xe0;
-            draw_text((int)&the_record.text_3, x_p - 0x28 - (width_9 + 2), i - 1, font_9);
-            draw_text((int)&the_record.text_3, x_p + 0x2a, i - 1, font_9);
+            draw_text((int)sign_6, x_p - 0x28 - (width_9 + 2), i - 1, font_9);
+            draw_text((int)sign_6, x_p + 0x2a, i - 1, font_9);
             text_colour = (char)old_colour_9;
         }
         draw_bar(x_p - 0x24, row_y[m] + 0x2f, 0x46, 0xc, value_n, 0x64, 4);

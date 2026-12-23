@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "text.h"
+#include "packet.h"
 #include "network.h"
 
 extern char app_title[];
@@ -85,12 +86,12 @@ int __stdcall dde_callback(int type, int format, int lparam, int topic, int item
     int this_machine;
 #pragma pack(push, 1)
     struct {
-        char joiner[11];
-        int machine;
-        char pad_1[9];
-    } the_record;
+        char machine;
+        struct packet_header header;
+        char data[3];
+    } request;
 #pragma pack(pop)
-    int the_machine;
+    int machine_4;
     char title_4[200];
     char text[200];
     int f;
@@ -199,8 +200,8 @@ int __stdcall dde_callback(int type, int format, int lparam, int topic, int item
             return 0;
         }
         if (DdeCmpStringHandles(item, can_send_string) == 0) {
-            DdeGetData(data, (int)&the_machine, 2, 0);
-            send_next_dde_packet(the_machine);
+            DdeGetData(data, (int)&machine_4, 2, 0);
+            send_next_dde_packet(machine_4);
             return 0x8000;
         }
         this_wparam = DdeGetData(data, 0, 0, 0);
@@ -261,8 +262,8 @@ int __stdcall dde_callback(int type, int format, int lparam, int topic, int item
                             }
                             else {
                                 PostMessageA(connection_window, 0x466, this_wparam, this_lparam);
-                                DdeGetData(data, (int)the_record.joiner, 0x16, 0);
-                                this_machine = the_record.machine;
+                                DdeGetData(data, (int)&request, 0x16, 0);
+                                this_machine = request.header.player;
                                 send_next_dde_packet(this_machine);
                                 receive_dde_packet(data);
                             }

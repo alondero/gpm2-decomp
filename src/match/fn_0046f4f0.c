@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046f4f0.
 
+#include "text_field.h"
 #include "control.h"
 
-extern unsigned int text_field_cursor;
 extern unsigned int panel_y;
 extern unsigned char panel_text;
 extern unsigned int panel_control_count;
@@ -28,5 +28,5 @@ void add_panel_text_field(int left, int top, int right, int bottom, int text_y, 
     panel_controls[panel_control_count - 1].picture =
         panel_controls[panel_control_count - 1].picture + panel_y;
     draw_panel_text_field(panel_control_count - 1, text_x, text, length);
-    text_field_cursor = 0;
+    text_field.cursor = 0;
 }

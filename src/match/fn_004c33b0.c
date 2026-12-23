@@ -1,33 +1,35 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c33b0.
 
-unsigned int finisher_is_ahead(int buffer, int finisher)
+#include "result.h"
+
+unsigned int finisher_is_ahead(struct finisher *other, struct finisher *finisher)
 {
-    if (*(short *)(finisher + 6) > *(short *)(buffer + 6)) {
+    if (finisher->hours > other->hours) {
         return 1;
     }
     else {
-        if (*(short *)(finisher + 6) < *(short *)(buffer + 6)) {
+        if (finisher->hours < other->hours) {
             return 0;
         }
     }
-    if (*(short *)(finisher + 8) > *(short *)(buffer + 8)) {
+    if (finisher->minutes > other->minutes) {
         return 1;
     }
     else {
-        if (*(short *)(finisher + 8) < *(short *)(buffer + 8)) {
+        if (finisher->minutes < other->minutes) {
             return 0;
         }
     }
-    if (*(short *)(finisher + 10) > *(short *)(buffer + 10)) {
+    if (finisher->seconds > other->seconds) {
         return 1;
     }
     else {
-        if (*(short *)(finisher + 10) < *(short *)(buffer + 10)) {
+        if (finisher->seconds < other->seconds) {
             return 0;
         }
     }
-    if (*(short *)(finisher + 0xc) > *(short *)(buffer + 0xc)) {
+    if (finisher->fraction > other->fraction) {
         return 1;
     }
     return 0;

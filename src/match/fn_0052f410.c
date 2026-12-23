@@ -46,14 +46,14 @@ void send_watched_car_out(void)
     char message_j[52];
     char this_text[200];
     struct {
-        unsigned char first;
-        unsigned char second;
+        unsigned char seat;
+        unsigned char team;
     } packet_2;
 
     if ((network.mode != 0) && (network.player != 0)) {
-        packet_2.first = (unsigned char)race_seat;
-        packet_2.second = (unsigned char)race_team;
-        send_packet(0x39, 0, 0xfc, 0, &packet_2.first, 2);  }
+        packet_2.seat = (unsigned char)race_seat;
+        packet_2.team = (unsigned char)race_team;
+        send_packet(0x39, 0, 0xfc, 0, &packet_2.seat, 2);  }
     else {
         if (session_type != 5) {
             if ((session_type == 2) && (car_passes_check((int)focus_car, 0x3b6e) == 0)) {

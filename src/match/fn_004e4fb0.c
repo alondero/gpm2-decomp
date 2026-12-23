@@ -4,6 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "text.h"
+#include "score.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -15,9 +16,6 @@ extern int unused_6;
 extern int unused_7;
 extern int unused_8;
 extern int unused_9;
-extern int unused_10;
-extern char high_scores;
-extern short high_score_count;
 extern short page_context;
 extern char text_buffer[];
 extern char text_colour;
@@ -32,7 +30,7 @@ int draw_title_text(unsigned int text);
 void draw_high_scores_page(void)
 {
     int i;
-    short *high_score;
+    struct high_score *high_score;
     int columns[7];
     int line_y;
     int lowest_k;
@@ -58,22 +56,22 @@ void draw_high_scores_page(void)
     for (j = 0; j < 7; j = j + 1) {
         draw_text(load_text(j + 0x3b74), columns[j], line_y, 0);
     }
-    high_score = &high_scores;
+    high_score = high_scores.rows;
     text_colour = 0xb;
     load_file("records.dat", &high_scores, 0x3c2);
-    lowest_k = (int)high_score_count;
+    lowest_k = high_scores.count;
     if (0xf < lowest_k) {
         lowest_k = 0xf;
     }
     for (j = 0; j < lowest_k; j = j + 1) {
         line_y = line_y + 0x11;
-        draw_number((int)*high_score, columns[0], line_y, 0);
-        draw_text(high_score + 1, columns[1], line_y, 0);
-        draw_text(high_score + 0xb, columns[2], line_y, 0);
-        draw_number(high_score[0x15] + 1, columns[3], line_y, 0);
-        draw_number((int)high_score[0x16], columns[4], line_y, 0);
-        draw_number((int)high_score[0x17], columns[5], line_y, 0);
-        draw_text(high_score + 0x18, columns[6], line_y, 0);
-        high_score = high_score + 0x1e;
+        draw_number(high_score->year, columns[0], line_y, 0);
+        draw_text(high_score->team, columns[1], line_y, 0);
+        draw_text(high_score->manager, columns[2], line_y, 0);
+        draw_number(high_score->position + 1, columns[3], line_y, 0);
+        draw_number(high_score->points, columns[4], line_y, 0);
+        draw_number(high_score->wins, columns[5], line_y, 0);
+        draw_text(high_score->date, columns[6], line_y, 0);
+        high_score = high_score + 1;
     }
 }

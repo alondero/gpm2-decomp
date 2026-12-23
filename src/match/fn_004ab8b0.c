@@ -1,24 +1,22 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ab8b0.
 
+#include "place.h"
 #include "course.h"
 #include "car.h"
 
-extern char car_pictures[];
 extern int track_picture;
+extern char car_pictures[];
 extern int draw_picture();
-extern int point_beside_car();
+extern struct map_point point_beside_car();
 
 void draw_course_points(void)
 {
-    struct course_point *the_course_point;
-    int k;
-    struct {
-        char place[2];
-        short y;
-    } this_record;
     int x_j;
     int the_marker;
+    int k;
+    struct map_point the_place;
+    struct course_point *the_course_point;
     int pixel_4;
     int y_k;
 
@@ -40,14 +38,14 @@ void draw_course_points(void)
         cars[0].heading = the_course_point->heading;
         switch (the_marker) {
         case 0x71:
-            *(int *)this_record.place = point_beside_car(0, 9);
-            x_j = *(short *)this_record.place;
-            y_k = this_record.y;
+            the_place = point_beside_car(0, 9);
+            x_j = the_place.x;
+            y_k = the_place.y;
             break;
         case 0x72:
-            *(int *)this_record.place = point_beside_car(0, -9);
-            x_j = *(short *)this_record.place;
-            y_k = this_record.y;
+            the_place = point_beside_car(0, -9);
+            x_j = the_place.x;
+            y_k = the_place.y;
             break;
         }
         draw_picture(the_course_point->heading, x_j - 4, y_k - 4, 8, 8, (int)car_pictures);

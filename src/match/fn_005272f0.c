@@ -43,8 +43,8 @@ void share_waiting_cars(void)
     int team_2;
     struct {
         unsigned char count;
-        char records [523];
-    } packet;
+        char cars [523];
+    } cars_packet;
 
     the_cars_waiting = cars_out_waiting();
     if (((the_cars_waiting == 0) || (race_view_on == 0))) goto function_end;
@@ -54,10 +54,10 @@ void share_waiting_cars(void)
             for (team_2 = 1; team_2 < network.players; team_2 = team_2 + 1) {
                 j = 0;
                 the_size = 0xc;
-                place = packet.records;
+                place = cars_packet.cars;
                 the_count = 0;
-                packet.count = (unsigned char)the_cars_waiting;
-                for (j = 0; j < (int)(unsigned int)packet.count; j = j + 1) {
+                cars_packet.count = (unsigned char)the_cars_waiting;
+                for (j = 0; j < (int)(unsigned int)cars_packet.count; j = j + 1) {
                     if (cars[cars_out[j].car].team ==
                         team_2) {
                         memcpy(place, &cars_out[j], the_size);
@@ -68,7 +68,7 @@ void share_waiting_cars(void)
                 strcpy(place, &car_out_text);
                 place = place + strlen(&car_out_text) + 1;
                 if (the_count != 0) {
-                    send_packet(0x3c, 0, 0xfd, 0, &packet.count, (int)place - (int)&packet.count);
+                    send_packet(0x3c, 0, 0xfd, 0, &cars_packet.count, (int)place - (int)&cars_packet.count);
                 }
             }
         }

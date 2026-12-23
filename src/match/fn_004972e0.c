@@ -84,7 +84,7 @@ char finish_lap(int car)
     char this_text[100];
     int this_other_car;
     char text_d[100];
-    unsigned char *lap;
+    struct lap_time *lap;
     char text_4[100];
     struct lap_time *the_lap;
     int k;
@@ -328,10 +328,10 @@ char finish_lap(int car)
             cars[car].position;
     }
     record_split_time(car, 0);
-    *(unsigned short *)(lap + 2) = cars[car].race_hours;
-    *(unsigned short *)(lap + 4) = cars[car].race_minutes;
-    *(unsigned short *)(lap + 6) = cars[car].race_seconds;
-    *(unsigned short *)(lap + 8) = cars[car].race_fraction;
+    lap->hours = cars[car].race_hours;
+    lap->minutes = cars[car].race_minutes;
+    lap->seconds = cars[car].race_seconds;
+    lap->fraction = cars[car].race_fraction;
     the_lap->minutes = cars[car].lap_minutes;
     the_lap->seconds = cars[car].lap_seconds;
     the_lap->fraction = cars[car].lap_fraction;

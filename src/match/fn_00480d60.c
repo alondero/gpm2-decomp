@@ -24,33 +24,33 @@ void race_page_key(void)
     int car_2;
     int other_car_7;
     struct {
-        int this_data;
+        int car;
         int action;
         int race_speed;
-    } the_packet;
+    } speed_packet;
     struct {
-        int data_2;
+        int car;
         int action;
         int race_speed;
-    } packet_2;
+    } slower_packet;
 
     if (page_draw == (int)draw_race_page && current_window == 0) {
         switch (pressed_key) {
         case 0x25:
             race_speed = race_speed - 8 > 8 ? race_speed - 8 : 8;
             update_race_panel(0x20, 1);
-            packet_2.data_2 = 0;
-            packet_2.action = 0x6d;
-            packet_2.race_speed = race_speed;
-            send_packet(0x33, 0, 0xfe, 0, (int)&packet_2.data_2, 0xc);
+            slower_packet.car = 0;
+            slower_packet.action = 0x6d;
+            slower_packet.race_speed = race_speed;
+            send_packet(0x33, 0, 0xfe, 0, (int)&slower_packet.car, 0xc);
             break;
         case 0x27:
             race_speed = race_speed + 8 < 0x38 ? race_speed + 8 : 0x38;
             update_race_panel(0x20, 1);
-            the_packet.this_data = 0;
-            the_packet.action = 0x6d;
-            the_packet.race_speed = race_speed;
-            send_packet(0x33, 0, 0xfe, 0, (int)&the_packet.this_data, 0xc);
+            speed_packet.car = 0;
+            speed_packet.action = 0x6d;
+            speed_packet.race_speed = race_speed;
+            send_packet(0x33, 0, 0xfe, 0, (int)&speed_packet.car, 0xc);
             break;
         }
     }

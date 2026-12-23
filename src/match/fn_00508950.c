@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00508950.
 
+#include "packet.h"
 #include "network_state.h"
 #include "text.h"
 
@@ -50,18 +51,11 @@ void read_serial_link(void)
     int try_count;
     int received;
     struct {
-        char data;
+        char player;
         char difficulty_choice;
         char pad_1[2];
     } this_packet;
-#pragma pack(push, 1)
-    struct {
-        char header[2];
-        int type;
-        int data_size;
-        char pad_2[10];
-    } the_record;
-#pragma pack(pop)
+    struct packet_header the_fast_header;
     int this_port;
     int the_size_read;
 
@@ -185,9 +179,9 @@ LAB_005089ce:
                                 link_is_blocked = 1;
                                 set_baton_times(0x64, 0x64);
                                 if (network.player != 0) {
-                                    this_packet.data = (char)network.player;
+                                    this_packet.player = (char)network.player;
                                     this_packet.difficulty_choice = difficulty_choice;
-                                    send_packet(0x72, 0, 0xfc, 0, (int)&this_packet.data, 2);
+                                    send_packet(0x72, 0, 0xfc, 0, (int)&this_packet.player, 2);
                                 }
                             }
                             else {
@@ -227,9 +221,9 @@ LAB_005089ce:
                         if (this_size > 0x78) {
                             this_size = 0x78;
                         }
-                        the_record.type = *(unsigned char *)incoming_packet_data;
-                        the_record.data_size = this_size - 1;
-                        network.packet_handler((int)the_record.header, (int)(incoming_packet + 6));
+                        the_fast_header.type = *(unsigned char *)incoming_packet_data;
+                        the_fast_header.size = this_size - 1;
+                        network.packet_handler(&the_fast_header, (int)(incoming_packet + 6));
                         return;
                     }
                 }

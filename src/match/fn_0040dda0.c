@@ -3,15 +3,12 @@
 
 #include "network_state.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern unsigned char session_type;
 extern unsigned char stages_to_play;
-extern int panel_control;
-extern int draw_panel_control();
 extern int close_panel();
+extern int draw_panel_control();
+extern unsigned char session_type;
 extern int toggle_control();
+extern int panel_control;
 extern int enable_race_menus();
 extern int show_race_windows();
 extern int send_race_action();

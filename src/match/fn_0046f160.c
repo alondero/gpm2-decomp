@@ -22,20 +22,20 @@ unsigned int send_packet(int type, int send_options, int target, unsigned int fl
 void send_gear_ratios(int team, int seat)
 {
     struct {
-        unsigned char first;
-        unsigned char second;
-        unsigned char third;
-        unsigned char values[7];
-    } the_packet;
-    unsigned char the_counter;
+        unsigned char team;
+        unsigned char seat;
+        unsigned char gears;
+        unsigned char ratios[7];
+    } packet_2;
+    unsigned char this_counter;
 
     if (network.mode != 0) {
-        the_packet.first = (unsigned char)team;
-        the_packet.second = (unsigned char)seat;
-        the_packet.third = chassis[team][seat].gears;
-        for (the_counter = 0; the_counter < 7; the_counter++) {
-            the_packet.values[the_counter] = chassis[team][seat].gear_ratio[the_counter];
+        packet_2.team = (unsigned char)team;
+        packet_2.seat = (unsigned char)seat;
+        packet_2.gears = chassis[team][seat].gears;
+        for (this_counter = 0; this_counter < 7; this_counter++) {
+            packet_2.ratios[this_counter] = chassis[team][seat].gear_ratio[this_counter];
         }
-        send_packet(0x6d, 0, 0xfe, 0, &the_packet.first, 10);
+        send_packet(0x6d, 0, 0xfe, 0, &packet_2.team, 10);
     }
 }

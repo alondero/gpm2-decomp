@@ -85,7 +85,7 @@ void update_positions(void)
     int swap;
     int car_7;
     int car_6;
-    int split_record_2;
+    struct lap_time *split_j;
     int this_other_car;
     int y;
     char text_9[32];
@@ -380,8 +380,8 @@ void update_positions(void)
                         strcpy((int)text_9, load_text(0x2672));
                     }
                     else {
-                        split_record_2 = split_time(the_car, j);
-                        sprintf((int)text_9, "%d:%.2d:%.2d.%.3d", *(short *)(split_record_2 + 2), *(short *)(split_record_2 + 4), *(short *)(split_record_2 + 6), *(short *)(split_record_2 + 8));
+                        split_j = split_time(the_car, j);
+                        sprintf((int)text_9, "%d:%.2d:%.2d.%.3d", split_j->hours, split_j->minutes, split_j->seconds, split_j->fraction);
                     }
                 }
             }

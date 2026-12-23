@@ -106,7 +106,7 @@ void race_page_action(void)
     int unread_9;
     int car_3;
     struct {
-        int data;
+        int car;
         int action;
         int race_speed;
     } packet_2;
@@ -192,10 +192,10 @@ void race_page_action(void)
         race_speed = race_speed > 8 ? race_speed : 8;
         update_race_panel(0x20, 1);
         if (network.mode != 0 && !((flag_is_set(4)) != 0)) {
-            packet_2.data = 0;
+            packet_2.car = 0;
             packet_2.action = 0x6d;
             packet_2.race_speed = race_speed;
-            send_packet(0x33, 0, 0xfe, 0, (int)&packet_2.data, 0xc);
+            send_packet(0x33, 0, 0xfe, 0, (int)&packet_2.car, 0xc);
         }
         break;
     case 0xa:

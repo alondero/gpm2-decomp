@@ -24,7 +24,7 @@ int strcpy();
 void draw_test_results_summary(int redraw)
 {
     int row_8;
-    struct test_run *the_record;
+    struct test_run *run;
     int the_box_x;
     int time_x_2;
     char this_text[200];
@@ -47,15 +47,15 @@ void draw_test_results_summary(int redraw)
     c = c + 0x12;
     text_colour = 0xb;
     for (row_8 = 0; row_8 < teams[player_team].test_count; row_8 = row_8 + 1) {
-        the_record = teams[player_team].tests + row_8;
+        run = teams[player_team].tests + row_8;
         draw_number(row_8 + 1, left_x_2, c, 0);
-        draw_text(driver_name(the_record->driver), right_x_8, c, 0);
-        if ((*(unsigned short *)&the_record->was_completed == 0) || (the_record->time.minutes == 9999)) {
+        draw_text(driver_name(run->driver), right_x_8, c, 0);
+        if ((*(unsigned short *)&run->was_completed == 0) || (run->time.minutes == 9999)) {
             strcpy(this_text, load_text(0x272b));
         }
         else {
-            sprintf(this_text, "%d:%.2d:%.3d", the_record->time.minutes,
-                the_record->time.seconds, the_record->time.fraction);
+            sprintf(this_text, "%d:%.2d:%.3d", run->time.minutes,
+                run->time.seconds, run->time.fraction);
         }
         draw_text(this_text, time_x_2, c, 0);
         c = c + 0xf;

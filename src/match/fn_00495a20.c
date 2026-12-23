@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "place.h"
 #include "network_state.h"
 #include "course.h"
 #include "track.h"
@@ -32,7 +33,7 @@ unsigned int compound_for_weather(void);
 unsigned int finish_lap(int car);
 char find_car_in_front(int car, int other_x, int other_y);
 int update_positions(void);
-unsigned int point_beside_car(int car, int offset);
+struct map_point point_beside_car(int car, int offset);
 int play_commentary(int kind, unsigned int flags, int phrase, int value_1, int value_2, int value_3, int value_4);
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int report_car_incident(int car, unsigned int other_car, unsigned int incident, int component);
@@ -42,7 +43,7 @@ int queue_tv_event(int car, int other_car, int event);
 int find_course_point(int x, int y);
 int raise_stop_counter(int car);
 int report_incident(unsigned int incident, int car, int other_car);
-unsigned int pit_stop_time(int driver, int change_tyres, int fuel_to_add);
+struct pit_stop pit_stop_time(int driver, int change_tyres, int fuel_to_add);
 int record_pit_time(int car, int milliseconds);
 int pit_time_to_ticks(int value);
 int show_network_message(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
@@ -59,14 +60,10 @@ void pit_stop_step(int car)
     char *name_format;
     int old_value;
     int new_y;
-    union {
- unsigned int dword; short word[2];
-    } the_time_needed;
+    struct pit_stop this_pit_stop;
     struct tyre_set *the_tyre_set;
     char data[2];
-    union {
- unsigned int dword; unsigned short word[2];
-    } the_pit_point;
+    struct map_point beside;
     int the_reliability;
     char text_9[152];
 
@@ -213,11 +210,11 @@ LAB_00495e91:
                     send_packet(0x6b, 0, 0xfe, 0, &data, 2);
                 }
             }
-            the_pit_point.dword = point_beside_car(car, (int)session_track.pit_box_side_step);
-            cars[car].pit_x = the_pit_point.word[0];
+            beside = point_beside_car(car, (int)session_track.pit_box_side_step);
+            cars[car].pit_x = beside.x;
             cars[car].x =
                 cars[car].pit_x;
-            cars[car].pit_y = the_pit_point.word[1];
+            cars[car].pit_y = beside.y;
             cars[car].y =
                 cars[car].pit_y;
             if (teams[cars[car].team].control == 1) {
@@ -254,14 +251,14 @@ LAB_00495e91:
                     old_value = (int)cars[car].fuel_laps;
                     drop_passed_pit_lap(car);
                     refuel_computer_car(car);
-                    the_time_needed.dword = pit_stop_time((int)cars[car].driver, 1,
+                    this_pit_stop = pit_stop_time((int)cars[car].driver, 1,
                         cars[car].fuel_laps - old_value);
-                    cars[car].stop_time = the_time_needed.word[0];
+                    cars[car].stop_time = this_pit_stop.time;
                     cars[car].stop_counter =
-                        (unsigned short)pit_time_to_ticks((int)the_time_needed.word[0]);
+                        (unsigned short)pit_time_to_ticks(this_pit_stop.time);
                     raise_stop_counter(car);
                     if (cars[car].pit_request != 3) {
-                        record_pit_time(car, (int)the_time_needed.word[0]);
+                        record_pit_time(car, this_pit_stop.time);
                     }
                 }
                 else {

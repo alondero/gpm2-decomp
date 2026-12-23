@@ -1,29 +1,31 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e5610.
 
-unsigned int compare_high_scores(int first, int second)
-{
-    int the_first;
-    int the_second;
+#include "score.h"
 
-    the_first = first;
-    the_second = second;
-    if (*(short *)(the_second + 0x2a) > (*(short *)(the_first + 0x2a))) {
+unsigned int compare_high_scores(struct high_score *first, struct high_score *second)
+{
+    struct high_score *one;
+    struct high_score *other;
+
+    one = first;
+    other = second;
+    if (other->position > one->position) {
         return 0xffffffff;
     }
-    if (*(short *)(the_second + 0x2a) < (*(short *)(the_first + 0x2a))) {
+    if (other->position < one->position) {
         return 1;
     }
-    if (*(short *)(the_second + 0x2c) < (*(short *)(the_first + 0x2c))) {
+    if (other->points < one->points) {
         return 0xffffffff;
     }
-    if (*(short *)(the_second + 0x2c) > (*(short *)(the_first + 0x2c))) {
+    if (other->points > one->points) {
         return 1;
     }
-    if (*(short *)(the_second + 0x2e) < (*(short *)(the_first + 0x2e))) {
+    if (other->wins < one->wins) {
         return 0xffffffff;
     }
-    if (*(short *)(the_second + 0x2e) > (*(short *)(the_first + 0x2e))) {
+    if (other->wins > one->wins) {
         return 1;
     }
     return 0;

@@ -10,30 +10,30 @@ void send_acquired_part(int team, char other_team, int component, char is_bought
 {
     int i;
     struct {
-        char data;
+        char is_bought;
         char team;
         char component;
-        char line_progress[17];
-    } the_packet;
+        char values[17];
+    } part_packet;
 
     i = 0;
     if (network.mode == 0) {
     }
     else {
-        the_packet.data = is_bought;
+        part_packet.is_bought = is_bought;
         if (component >= 0x13) {
-            the_packet.team = other_team;
-            the_packet.component = component - 0x13;
-            the_packet.line_progress[0] = teams[team].line_progress[component - 0x13];
-            send_packet(0x65, 0, 0xfe, 0, (int)&the_packet.data, 4);
+            part_packet.team = other_team;
+            part_packet.component = component - 0x13;
+            part_packet.values[0] = teams[team].line_progress[component - 0x13];
+            send_packet(0x65, 0, 0xfe, 0, (int)&part_packet.is_bought, 4);
         }
         else {
-            the_packet.team = other_team;
-            the_packet.component = (char)component;
+            part_packet.team = other_team;
+            part_packet.component = (char)component;
             for (i = 0; i < 0x10; i++) {
-                *(char *)((char *)the_packet.line_progress + i) = teams[team].part_owned[component][i];
+                *(char *)((char *)part_packet.values + i) = teams[team].part_owned[component][i];
             }
-            send_packet(0x66, 0, 0xfe, 0, (int)&the_packet.data, 0x13);
+            send_packet(0x66, 0, 0xfe, 0, (int)&part_packet.is_bought, 0x13);
         }
     }
 }

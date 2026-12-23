@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049aa90.
 
+#include "place.h"
 #include "network_state.h"
 #include "course.h"
 #include "text.h"
@@ -10,8 +11,6 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
-extern int unused_3;
-extern int unused_4;
 extern char car_incident[];
 extern short track_points;
 extern short car_count;
@@ -26,7 +25,7 @@ extern int app_instance;
 extern int points_are_close();
 extern int driver_name();
 extern int finish_lap();
-extern int point_beside_car();
+extern struct map_point point_beside_car();
 extern int play_commentary();
 extern int report_incident();
 extern int show_network_message();
@@ -37,10 +36,7 @@ extern int sprintf();
 
 int car_is_blocked(int car, int other_x, int other_y)
 {
-    struct {
-        char place[2];
-        short y;
-    } this_record;
+    struct map_point the_place;
     int track_position_3;
     char flag;
     int this_flag;
@@ -119,24 +115,24 @@ int car_is_blocked(int car, int other_x, int other_y)
                         }
                     }
                     if (this_flag != 0) {
-                        *(int *)this_record.place = point_beside_car(car_a, 7);
+                        the_place = point_beside_car(car_a, 7);
                         flag = 1;
-                        track_position_3 = ((unsigned char (*)[640])(*(short *)this_record.place + 3))[this_record.y + 3][track_picture];
+                        track_position_3 = ((unsigned char (*)[640])(the_place.x + 3))[the_place.y + 3][track_picture];
                         if (track_position_3 < 0x60 || track_position_3 > 0x75) {
                             flag = 0;
                         }
-                        track_position_3 = ((unsigned char (*)[640])(*(short *)this_record.place - 3))[this_record.y - 3][track_picture];
+                        track_position_3 = ((unsigned char (*)[640])(the_place.x - 3))[the_place.y - 3][track_picture];
                         if (track_position_3 < 0x60 || track_position_3 > 0x75) {
                             flag = 0;
                         }
                         if (flag == 0) {
-                            *(int *)this_record.place = point_beside_car(car_a, -7);
+                            the_place = point_beside_car(car_a, -7);
                             flag = 1;
-                            track_position_3 = ((unsigned char (*)[640])(*(short *)this_record.place + 3))[this_record.y + 3][track_picture];
+                            track_position_3 = ((unsigned char (*)[640])(the_place.x + 3))[the_place.y + 3][track_picture];
                             if (track_position_3 < 0x60 || track_position_3 > 0x75) {
                                 flag = 0;
                             }
-                            track_position_3 = ((unsigned char (*)[640])(*(short *)this_record.place - 3))[this_record.y - 3][track_picture];
+                            track_position_3 = ((unsigned char (*)[640])(the_place.x - 3))[the_place.y - 3][track_picture];
                             if (track_position_3 < 0x60 || track_position_3 > 0x75) {
                                 flag = 0;
                             }
@@ -163,8 +159,8 @@ int car_is_blocked(int car, int other_x, int other_y)
                             }
                             return 1;
                         }
-                        cars[car_a].x = *(short *)this_record.place;
-                        cars[car_a].y = this_record.y;
+                        cars[car_a].x = the_place.x;
+                        cars[car_a].y = the_place.y;
                         cars[car_a].lane_marker = 0x73;
                         if (cars[car_a].gear > 0) {
                             cars[car_a].gear--;

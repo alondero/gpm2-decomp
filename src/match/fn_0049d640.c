@@ -1,24 +1,19 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049d640.
-// Local names chosen from the VC2 slot-ordering palette (pp mm jj ww gg tt)
-// so hash-bucket allocation matches the oracle layout.
 
-struct pair49d640
-{
-    short first;
-    short second;
-};
+#include "chassis.h"
 
 extern int unused_0;
+extern int unused_1;
 int wing_angle_for_weather(void);
 int wing_reference_angle(void);
 
-struct pair49d640 wing_error(int unused, int x, int y)
+struct wing_error wing_error(int unused, int x, int y)
 {
     int wing_angle_7;
     int step_3;
     int wing_angle_9;
-    struct pair49d640 result_4;
+    struct wing_error result_4;
     int first_error;
     int rear_error;
 
@@ -74,7 +69,7 @@ struct pair49d640 wing_error(int unused, int x, int y)
     {
         first_error -= step_3 - 0xa;
     }
-    result_4.first = (short)first_error;
-    result_4.second = (short)rear_error;
+    result_4.top_speed = first_error;
+    result_4.cornering = rear_error;
     return result_4;
 }

@@ -9,23 +9,23 @@ unsigned int send_packet(int type, int send_options, int target, unsigned int fl
 void send_driver_teams(void)
 {
     struct {
-        unsigned char type;
-        unsigned char six;
-        unsigned char zero;
-        unsigned char payload[81];
-    } packet_2;
-    int the_index;
-    unsigned char *this_cursor;
+        unsigned char team;
+        unsigned char change;
+        unsigned char unread;
+        unsigned char seats[81];
+    } seats_packet;
+    int index;
+    unsigned char *cursor_2;
 
     if (network.mode != 0) {
-        this_cursor = packet_2.payload;
-        packet_2.type = 0;
-        packet_2.six = 6;
-        packet_2.zero = 0;
-        for (the_index = 0; the_index < 0x4e; the_index = the_index + 1) {
-            *this_cursor = drivers[the_index].team << 2 | drivers[the_index].seat;
-            this_cursor = this_cursor + 1;
+        cursor_2 = seats_packet.seats;
+        seats_packet.team = 0;
+        seats_packet.change = 6;
+        seats_packet.unread = 0;
+        for (index = 0; index < 0x4e; index = index + 1) {
+            *cursor_2 = drivers[index].team << 2 | drivers[index].seat;
+            cursor_2 = cursor_2 + 1;
         }
-        send_packet(0x50, 0, 0xfe, 0, &packet_2.type, 0x53);
+        send_packet(0x50, 0, 0xfe, 0, &seats_packet.team, 0x53);
     }
 }

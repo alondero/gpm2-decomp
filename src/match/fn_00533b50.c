@@ -8,13 +8,13 @@ int send_packet();
 void send_link_lobby_packet()
 {
     struct {
-        int data;
-        int kind;
-    } this_packet;
+        int page;
+        int value;
+    } page_packet;
 
     if (network.mode != 0) {
-        this_packet.data = 6;
-        this_packet.kind = 0;
-        send_packet(0x1d, 0, 0xfe, 0, &this_packet.data, 8);
+        page_packet.page = 6;
+        page_packet.value = 0;
+        send_packet(0x1d, 0, 0xfe, 0, &page_packet.page, 8);
     }
 }

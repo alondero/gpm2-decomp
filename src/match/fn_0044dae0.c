@@ -14,12 +14,12 @@ void set_system_colours(int colours, int count_2)
     struct {
         unsigned short version;
         unsigned short count;
-    } this_record;
+    } header;
     HDC the_dc;
     int remaining_a;
 
-    this_record.version = 0x300;
-    this_record.count = 0x100;
+    header.version = 0x300;
+    header.count = 0x100;
     memset(the_palette, 0, 0x400);
     the_dc = GetDC((HWND)0);
     if (GetSystemPaletteUse(the_dc) == 2) {
@@ -70,7 +70,7 @@ void set_system_colours(int colours, int count_2)
         }
     }
     ReleaseDC((HWND)0, the_dc);
-    CreatePalette((LOGPALETTE *)&this_record.version);
+    CreatePalette((LOGPALETTE *)&header.version);
     goto palette_done;
 palette_done:
     ;

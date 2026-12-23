@@ -79,7 +79,7 @@ def size_of(words, stars, dimensions, structures):
 
 
 # Functions whose last argument says how many bytes they read or write at an address.
-COUNTED = re.compile(r"\b(?:send_packet|send_link_packet|memcpy|memset|memmove|_lread|_lwrite|strncpy)\s*\(")
+COUNTED = re.compile(r"\b(?:send_packet|send_link_packet|memcpy|memset|memmove|_lread|_lwrite|strncpy|load_file|save_file)\s*\(")
 ADDRESS = r"(?:\((?:unsigned )?(?:int|char|short|void|DWORD|DWORD_PTR|LPARAM)\s*\**\)\s*|\()*&?\s*%s\s*\.\s*(\w+)(?:\[0\])?\)*"
 
 
@@ -99,7 +99,8 @@ def addressed(code):
     for call in COUNTED.finditer(code):
         arguments = [item.strip() for item in match_variables.split_list(code[call.end():match_variables.closing(code, call.end() - 1) - 1])]
         if arguments:
-            found.append((arguments[:-1], arguments[-1]))
+            names_a_file = call[0].startswith(("load_file", "save_file"))
+            found.append((arguments[1:-1] if names_a_file else arguments[:-1], arguments[-1]))
     for call in SIZED_CALL.finditer(code):
         arguments = [item.strip() for item in match_variables.split_list(code[call.end():match_variables.closing(code, call.end() - 1) - 1])]
         if call[1] == "mciSendCommandA":
@@ -108,7 +109,7 @@ def addressed(code):
             place, size = SIZED[call[1]]
         if size and place < len(arguments):
             found.append(([arguments[place]], str(size)))
-    for call in re.finditer(r"\bsend_fast_packet\s*\(", code):
+    for call in re.finditer(r"\b(?:send_fast_packet|DdeGetData)\s*\(", code):
         arguments = [item.strip() for item in match_variables.split_list(code[call.end():match_variables.closing(code, call.end() - 1) - 1])]
         if len(arguments) == 4:
             found.append(([arguments[1]], arguments[2]))
@@ -187,21 +188,61 @@ def frame_order(text):
     return slots, function.body
 
 
+IN_PLACE = re.compile(r"(?:#pragma pack\(push, (\d)\)\s*)?\bstruct(?: \w+)? \{([^{}]*)\} (\w+);")
+
+
+def layouts(text):
+    """{local: (bytes, {member: offset}, names of the arrays)} of the structures that a function declares in place."""
+    known, found = structures(), {}
+    for item in IN_PLACE.finditer(text):
+        offset, widest, limit, places, arrays = 0, 1, int(item[1] or 8), {}, set()
+        for row in item[2].split(";")[:-1]:
+            parts = MEMBER.match(row.replace("\n", " "))
+            sizes = parts and size_of(parts[1], parts[2], parts[4], known)
+            if not sizes:
+                break
+            align = min(sizes[1], limit, 4)
+            offset += -offset % align
+            places[parts[3]] = offset
+            if parts[4]:
+                arrays.add(parts[3])
+            offset, widest = offset + sizes[0], max(widest, align)
+        else:
+            found[item[3]] = (offset + -offset % widest, places, arrays)
+    return found
+
+
+PASSED = re.compile(r"(?:\([\w\s*]+\)\s*|\()*(&?)\s*(\w+)(?:\.(\w+))?(\[0\])?\)*")
+
+
 def overruns(text):
-    """{local: bytes} where a call sends or copies more bytes from &local than the local has."""
-    if not COUNTED.search(text) and not SIZED_CALL.search(text) and "send_fast_packet" not in text and not COPIED.search(text):
+    """{local: bytes} where a call reads, sends or copies more bytes from a local on than the local has."""
+    if not COUNTED.search(text) and not SIZED_CALL.search(text) and not re.search("send_fast_packet|DdeGetData", text) and not COPIED.search(text):
         return {}
     slots, code = frame_order(text)
     sizes, found = {name: size for name, _, size in slots if size}, {}
+    indexed, inside = {name for name, declaration, _ in slots if "[" in declaration}, layouts(code)
     for arguments, last in addressed(code):
         length = match_records.number(last)
         if length is None and re.fullmatch(r"\w+", last):
             given = re.findall(r"\b%s = (0x[0-9a-f]+|\d+);" % last, code)
             length = max((int(value, 0) for value in given), default=None)
         for argument in arguments:
-            place = re.fullmatch(r"(?:\([\w\s*]+\)\s*|\()*&\s*(\w+)(?:\[0\])?\)*", argument)
-            if place and length and place[1] in sizes and length > sizes[place[1]] + -sizes[place[1]] % 4:
-                found[place[1]] = max(found.get(place[1], 0), length)
+            place = PASSED.fullmatch(argument)
+            if not place or not length:
+                continue
+            address, name, member, first = place.groups()
+            if member and name in inside and member in inside[name][1]:
+                size, places, arrays = inside[name]
+                last_byte = places[member] + length
+                is_address = bool(address) or member in arrays and not first
+            elif not member and (name in sizes or name in inside):
+                size, last_byte = sizes.get(name) or inside[name][0], length
+                is_address = bool(address) or name in indexed and not first
+            else:
+                continue
+            if is_address and last_byte > size + -size % 4:
+                found[name] = max(found.get(name, 0), last_byte)
     head = text[:match_variables.Function(text).found.start()] if slots else ""
     arrays = {name for name, declaration, _ in slots if "[" in declaration}
     for name, length in copies(head + code, arrays):

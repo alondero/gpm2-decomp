@@ -42,14 +42,11 @@ int open_pit_stops_page(int team, int seat, int context);
 
 void internals_page_action(void)
 {
-    struct {
-        unsigned char bvar;
-        unsigned char _pad1[3];
-    } record_2;
+    unsigned char unread;
     int the_valid;
     int the_result;
 
-    record_2.bvar = 0;
+    unread = 0;
     the_result = 0;
     the_valid = 1;
     switch(active_control) {

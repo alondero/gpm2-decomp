@@ -26,9 +26,9 @@ void direct_play_system_message(int other_message)
     char unused_1[4];
     int the_message;
     struct {
-        char data;
-        char counter;
-        char buffer[14];
+        char kind;
+        char player;
+        char teams[14];
     } this_packet;
     int other_message_4;
     char data[204];
@@ -72,10 +72,10 @@ void direct_play_system_message(int other_message)
                     for (n = 0; network.players > n; n++) {
                         if (link_players[n].connection == *(int *)(other_message_4 + 8)) {
                             *(char *)(link_team_player + link_players[n].team) = 0x64;
-                            this_packet.data = 7;
-                            this_packet.counter = (char)n;
-                            memcpy((int)this_packet.buffer, (int)link_team_player, 0xe);
-                            send_link_packet(0xfb, (int)&this_packet.data, 0x10);
+                            this_packet.kind = 7;
+                            this_packet.player = (char)n;
+                            memcpy((int)this_packet.teams, (int)link_team_player, 0xe);
+                            send_link_packet(0xfb, (int)&this_packet.kind, 0x10);
                             network.players--;
                             for (; (network.players - 1) > n; n++) {
                                 link_players[n] = link_players[n + 1];

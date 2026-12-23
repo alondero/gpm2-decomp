@@ -1032,11 +1032,6 @@ connection_window	0x005424ec	link_window, kept by the DDE code
 invented_names	0x006b3940	20 bytes each: drivers whose id is negative
 track_picture	0x0067d820	screen memory of the track, 640 bytes a row; cars read its colours
 team_logo	0x006daf00	0x400 bytes from compicon.edy (load_team_logo)
-text_field_left	0x006803a0	the text field being edited (FUN_0046f310)
-text_field_top	0x006803a4	the same
-text_field_right	0x006803a8	the same
-text_field_bottom	0x006803ac	the same
-text_field_flags	0x006803c4	4 editing, 0x10 on a page or panel (FUN_00470100)
 text_field_text	0x006803d0	the text itself; strlen in FUN_0046f960
 wanted_music	0x007191ec	the tune wanted next (FUN_004b2e70)
 cars_on_track	0x0067d82c	counts cars that have left the pits
@@ -1103,14 +1098,7 @@ dde_queue_length	0x0054cb58	the game's own debug text prints it as q_dde_ptr; it
 dde_queue	0x00548900	items waiting to be sent, dde_queue_length of them (FUN_00534cb0)
 test_seat	0x0058a5fc	seat of the car at the test circuit; team_car(test_seat, test_team) is testing_car
 test_team	0x0058a600	team at the test circuit (next_test_car)
-text_field_cursor	0x0068039c	letters before the cursor; the arrow keys, Home and End move it (FUN_0046f960)
-text_field_text_x	0x006803b0	where the text of the field in use is drawn
-text_field_text_y	0x006803b4	where the text of the field in use is drawn
-text_field_target	0x006803b8	where the finished text is copied (FUN_00470270)
-text_field_length	0x006803bc	most letters the field takes (FUN_0046f960)
-text_field_control	0x006803c0	control the text field belongs to; becomes active_control when it is finished
-text_field_overtype	0x006803c8	1 when the Insert key has turned on typing over letters
-text_field_is_fresh	0x006803c9	1 until the first key; a letter then replaces the whole text
+text_field	0x0068039c	struct text_field in text_field.h
 last_text_field	0x00717ca4	control that next_page_text_field starts from
 menu_row	0x0069c93e	highlighted row of the open drop-down or toolbar menu; -1 is none
 menu_left	0x0069c944	left edge of the open drop-down or toolbar menu
@@ -2107,8 +2095,7 @@ movie_loops	0x005b03ec	play_looping_movie; movie_step goes back to the start
 supplier_kind	0x005b0220	1 tyres, 2 fuel, 3 spares, 4 security (draw_approximate_price)
 drivers_by_points	0x005b0b10	pointers (sort_drivers_by_points)
 teams_by_points	0x005b0bd0	pointers (sort_teams_by_points)
-high_scores	0x005be7c0	16 records of 0x3c bytes in records.dat
-high_score_count	0x005beb80	at most 15
+high_scores	0x005be7c0	struct high_score_table in score.h; records.dat
 movie_script	0x005b03e8	file with the sounds of the movie
 movie_dc	0x005b03e0	WinG picture of 320 by 200
 movie_script_frame	0x005b08d8	frame of the next line in movie_script
@@ -3326,7 +3313,6 @@ arriving_answer_came	0x0056c6e4	answer_arrived_packets
 modal_dialog_is_open	0x0056c744	show_modal_message; nothing sets it to 1
 packet_reply	0x0056c820	read_serial_link: 0xa1, then the reason
 outgoing_event	0x0057b2a0	send_packet: the 18 byte header of the packet
-outgoing_event_size	0x0057b2a6	write_link_packet
 dde_answer_was_empty	0x005498b0	dde_callback; result of wait_for_messages
 dde_wait_is_over	0x005498b8	message_wait_is_over
 question_data	0x00589fcc	answer_player_question returns its address
@@ -3334,20 +3320,14 @@ modal_text_left	0x00541e70	rectangle of modal_message_proc
 modal_text_top	0x00541e74	rectangle of modal_message_proc
 modal_text_right	0x00541e78	rectangle of modal_message_proc
 modal_text_bottom	0x00541e7c	rectangle of modal_message_proc
-message_text_left	0x0053e878	rectangle that message_window_proc draws the text in
-message_text_top	0x0053e87c	rectangle that message_window_proc draws the text in
-message_text_right	0x0053e880	rectangle that message_window_proc draws the text in
-message_text_bottom	0x0053e884	rectangle that message_window_proc draws the text in
+message_text	0x0053e878	struct rect that message_window_proc draws the text in
 message_letter_width	0x0053ecb8	message_window_proc, width of "O"
 message_letter_height	0x00542308	message_window_proc, height of "O"
 message_text_width	0x0053ecc0	message_window_proc, GetTextExtentPoint32A
 message_button_width	0x00541e98	message_window_proc
 message_text_height	0x00542304	message_window_proc, DrawTextA
 message_first_rectangle	0x005423e8	0, 0, 400, 200 before the text is measured
-message_button_left	0x005423f8	GetWindowRect of message_window_button
-message_button_top	0x005423fc	GetWindowRect of message_window_button
-message_button_right	0x00542400	GetWindowRect of message_window_button
-message_button_bottom	0x00542404	GetWindowRect of message_window_button
+message_button	0x005423f8	struct rect, GetWindowRect of message_window_button
 kept_car_x	0x00645d10	receive_car_places and show_race_page; four bytes for each car, never read
 kept_car_y	0x00645d11	the same record
 kept_car_heading	0x00645d12	the same record

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004fceb0.
 
+#include "packet.h"
 #include "network_state.h"
 #include "text.h"
 #include "event.h"
@@ -17,6 +18,19 @@
 
 extern int unused_0;
 extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_12;
+extern int unused_13;
+extern int unused_14;
 extern char app_title[];
 extern char no_key_action[];
 extern char draw_team_drivers_page[];
@@ -105,7 +119,6 @@ extern int network_load_is_expected;
 extern int race_page_is_opened_by_packet;
 extern int link_is_blocked;
 extern int pit_stops_expected;
-struct block_18 { char bytes[18]; };
 extern int show_panel();
 extern int close_panel();
 extern int show_main_page();
@@ -235,70 +248,58 @@ extern int strcpy();
 #include "coverage.h"
 #include "lap.h"
 
-void receive_game_packet(int packet, int name)
+void receive_game_packet(struct packet_header *packet, int name)
 {
     int kind_8;
     struct lap_time *lap_5;
-#pragma pack(push, 1)
-    struct {
-        char packet_2[2];
-        int sender;
-        char pad_3[14];
-    } packet_3;
-#pragma pack(pop)
-    int speech_flags_2;
-    int value_m;
-    int flag;
+    struct packet_header header_5;
     int the_action;
-    int the_file;
-    int other_team_7;
+    int value_m;
     int data_2;
-    int this_other_car;
+    int flag;
+    int the_data;
+    int the_file;
+    char other_name[200];
+    int other_team_7;
+    int car_4;
+    int data_a;
     int this_value;
     int file_4;
-    int buffer_i;
-    int flag_9;
-    int buffer_j;
-    int text_18;
-    int page_choice_b;
-    char other_name[200];
-    int the_data;
-    int kept_focus_car;
-    int phrase_6;
     int data_4;
-    char buffer_9[200];
-    int car_4;
-    int player_l;
-#pragma pack(push, 1)
-    struct {
-        char packet[2];
-        int packet_type;
-        char pad_1[14];
-    } packet_4;
-#pragma pack(pop)
-    int value;
-    int data_a;
-    unsigned char the_player_byte;
     int buffer_3;
-    char this_name[200];
-    int action;
+    int buffer_i;
     int redraw_4;
+    int page_choice_b;
+    int this_other_car;
+    int flag_9;
     int flag_3;
+    int kept_focus_car;
     int buffer;
-    int value_n;
+    int player_l;
+    int text_18;
     int team_2;
-    int the_size;
-    int the_car_index;
+    struct packet_header copied_header_3;
+    unsigned char the_player_byte;
     char byte_a;
-    char text[200];
+    char buffer_9[200];
+    int buffer_j;
+    char this_name[200];
+    int speech_flags_2;
+    int value;
+    int the_size;
+    int action;
+    int phrase_6;
+    int value_n;
+    int the_car_index;
     int flag_2;
+    char text[200];
     int this_action;
 
     data_2 = name;
     buffer = name;
     buffer_3 = name;
-    data_a = *(int *)(packet + 2);
-    the_size = *(int *)(packet + 6);
+    data_a = packet->type;
+    the_size = packet->size;
     flag_3 = 0;
     flag_2 = 0;
     if ((int)file_being_sent != 0) {
@@ -328,13 +329,13 @@ void receive_game_packet(int packet, int name)
             no_action("SM_MSG_LOAD_NET_FILE->NET_LOAD_AS_GIVEN");
         case 3:
             no_action("SM_MSG_LOAD_NET_FILE->NET_LOAD_FILE_FROM_MSG");
-            *(struct block_18 *)packet_3.packet_2 = *(struct block_18 *)(packet);
+            header_5 = *packet;
             if (network_load_is_possible != 0) {
-                *(struct block_18 *)packet_4.packet = *(struct block_18 *)(packet);
-                packet_4.packet_type = *(unsigned char *)(data_2 + 1);
+                copied_header_3 = *packet;
+                copied_header_3.type = *(unsigned char *)(data_2 + 1);
                 sprintf((int)other_name, "%s%s", (int)(link_choice + 0x34), data_2 + 2);
                 the_player_byte = 0x80;
-                receive_game_packet((int)packet_4.packet, (int)other_name);
+                receive_game_packet(&copied_header_3, (int)other_name);
                 if (page_draw != (int)draw_transport_page) {
                     close_notice();
                 }
@@ -350,7 +351,7 @@ void receive_game_packet(int packet, int name)
                     file_4 = _lopen((int)other_name, 1);
                     _llseek(file_4, 0, 2);
                 }
-                _hwrite(file_4, data_2 + 3, *(int *)(packet + 6) - 3);
+                _hwrite(file_4, data_2 + 3, packet->size - 3);
                 _lclose(file_4);
                 Sleep(0x14);
             }
@@ -374,8 +375,8 @@ void receive_game_packet(int packet, int name)
                     }
                     break;
                 default:
-                    packet_3.sender = *(unsigned char *)(data_2 + 1);
-                    receive_game_packet((int)packet_3.packet_2, (int)other_name);
+                    header_5.type = *(unsigned char *)(data_2 + 1);
+                    receive_game_packet(&header_5, (int)other_name);
                     if ((network.mode == 0x63 || network.mode == 1) && page_draw != (int)draw_transport_page) {
                         close_notice();
                     }
@@ -578,11 +579,11 @@ void receive_game_packet(int packet, int name)
         send_and_start_events();
         return;
     case 0x16:
-        network.player = *(unsigned char *)(packet + 0xe);
-        network.players = (unsigned int)*(unsigned short *)(packet + 0xe) >> 8 & 0xff;
+        network.player = (unsigned char)packet->value;
+        network.players = (unsigned int)(unsigned short)packet->value >> 8 & 0xff;
         network.mode = 2;
         link_players[network.player].is_host = 0;
-        link_players[network.player].number = *(unsigned char *)(packet + 0xe);
+        link_players[network.player].number = (unsigned char)packet->value;
         return;
     case 0x67:
         text_18 = data_2;
@@ -595,8 +596,8 @@ void receive_game_packet(int packet, int name)
         log_link_text((int)buffer_9);
         return;
     case 0xc:
-        if (*(unsigned char *)(packet) != 0) {
-            switch (*(int *)(packet + 0xe)) {
+        if (packet->mark != 0) {
+            switch (packet->value) {
             case 0x86:
                 stop_link_timer();
                 leave_network_game();
@@ -738,7 +739,7 @@ void receive_game_packet(int packet, int name)
         return;
     case 0x12:
     case 0x13:
-        team_2 = *(int *)(packet + 0xa);
+        team_2 = packet->player;
         { goto LAB_004fe386; }
         goto LAB_004fe386;
     LAB_004fe386:
@@ -895,7 +896,7 @@ void receive_game_packet(int packet, int name)
         }
         return;
     case 0x4f:
-        if (*(int *)(packet + 0xa) != 0) {
+        if (packet->player != 0) {
             if (network.mode == 0x63 || network.mode == 1) {
                 load_team_file((int)this_name);
             }
@@ -1067,7 +1068,7 @@ void receive_game_packet(int packet, int name)
             buffer += 4;
             the_car_index = *(int *)(buffer);
             buffer += 4;
-            send_race_panel(*(int *)(packet + 0xa), team_2, the_car_index);
+            send_race_panel(packet->player, team_2, the_car_index);
             break;
         case 9:
             if (network.player == 0) {
@@ -1802,7 +1803,7 @@ void receive_game_packet(int packet, int name)
         KillTimer(main_window, 0x1e);
         return;
     case 0x7f:
-        *(char *)(player_at_announcement + *(int *)(packet + 0xa)) = 1;
+        *(char *)(player_at_announcement + packet->player) = 1;
         players_at_announcement++;
         if (players_at_announcement == network.players) {
             enable_control(1, 1);

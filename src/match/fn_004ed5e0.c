@@ -23,10 +23,7 @@ void read_movie_palette(short *chunk)
 {
     short *sp_a;
     int j;
-    struct {
-        short count;
-        unsigned char _pad1[2];
-    } record_2;
+    short blocks_left_5;
     unsigned char *i;
     int this_dummy;
     int the_acc;
@@ -36,9 +33,9 @@ void read_movie_palette(short *chunk)
     i = (unsigned char *)chunk;
     sp_a = (short *)i;
     this_dummy = 0;
-    record_2.count = *sp_a;
+    blocks_left_5 = *sp_a;
     i = i + 2;
-    while (--record_2.count >= 0) {
+    while (--blocks_left_5 >= 0) {
         the_acc += *i;
         i = i + 1;
         run_2 = (unsigned int)*i;

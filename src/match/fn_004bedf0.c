@@ -22,10 +22,7 @@ void renew_computer_teams(void)
 {
     unsigned char *this_cursor;
     int this_outer;
-    struct {
-        unsigned char car;
-        unsigned char car_padding[3];
-    } the_record;
+    unsigned char the_team;
     int random_row_2;
     int this_count;
     int the_random_rear;
@@ -49,29 +46,29 @@ void renew_computer_teams(void)
     memset(the_flags, 0, 0xd);
     this_count = order_computer_teams(this_cursor);
     for (this_outer = 0; this_outer <= this_count; this_outer = this_outer + 1) {
-        the_record.car = *this_cursor;
+        the_team = *this_cursor;
         this_cursor = this_cursor + 1;
-        set_line_shares(the_record.car, this_outer);
-        chassis[(unsigned int)the_record.car][0].season_built = (unsigned short)season_number;
-        chassis[(unsigned int)the_record.car][1].season_built = (unsigned short)season_number;
-        chassis[(unsigned int)the_record.car][2].season_built = (unsigned short)season_number;
-        name_chassis(the_record.car, 0);
-        name_chassis(the_record.car, 1);
-        name_chassis(the_record.car, 2);
-        for (selector_2 = 0; selector_2 < (int)(9 - (unsigned int)teams[(unsigned int)the_record.car].quality);
+        set_line_shares(the_team, this_outer);
+        chassis[the_team][0].season_built = (unsigned short)season_number;
+        chassis[the_team][1].season_built = (unsigned short)season_number;
+        chassis[the_team][2].season_built = (unsigned short)season_number;
+        name_chassis(the_team, 0);
+        name_chassis(the_team, 1);
+        name_chassis(the_team, 2);
+        for (selector_2 = 0; selector_2 < (int)(9 - (unsigned int)teams[the_team].quality);
             selector_2 = selector_2 + 1) {
             random_row_2 = rand() * 0x13 / 0x7fff;
-            position_8 = (int)newest_part(the_record.car, random_row_2);
+            position_8 = (int)newest_part(the_team, random_row_2);
             if (position_8 < (int)((unsigned char)(&part_count)[random_row_2] - 1)) {
                 position_8 = position_8 + 1;
-                teams[the_record.car].part_owned[random_row_2][position_8] = (unsigned char)position_8;
+                teams[the_team].part_owned[random_row_2][position_8] = (unsigned char)position_8;
             }
         }
         for (selector_2 = 0; selector_2 < 0x4e; selector_2 = selector_2 + 1) {
-            if (((drivers[selector_2].team == the_record.car) &&
+            if (((drivers[selector_2].team == the_team) &&
                 (drivers[selector_2].seat < 2)) &&
                 (0x27 < drivers[selector_2].age)) {
-                the_flags[the_record.car] = ((drivers[selector_2].seat + 1)) | the_flags[the_record.car];
+                the_flags[the_team] = ((drivers[selector_2].seat + 1)) | the_flags[the_team];
             }
         }
     }

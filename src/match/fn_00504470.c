@@ -9,6 +9,7 @@
 #undef memcpy
 #undef sprintf
 #undef strcmp
+#include "packet.h"
 #include "network_state.h"
 #include "network.h"
 #include "team.h"
@@ -38,21 +39,12 @@ void start_network_game(int mode)
 {
     char this_name[200];
     unsigned int m;
-#pragma pack(push, 1)
-    struct {
-        unsigned char packet_kind[2];
-        unsigned int field_1;
-        unsigned int field_2;
-        unsigned int field_3;
-        unsigned int player_numbers;
-        unsigned char pad[2];
-    } this_packet;
-#pragma pack(pop)
+    struct packet_header header;
     int the_team;
     int n;
     struct {
-        unsigned char data;
-        unsigned char buffer[199];
+        unsigned char machine;
+        unsigned char message[199];
     } packet;
     int player_count;
 
@@ -111,15 +103,15 @@ void start_network_game(int mode)
         m = m + 1;
     send_test:
         if (player_count > (int)m) {
-            this_packet.packet_kind[0] = 0x1f;
-            this_packet.packet_kind[1] = 0;
-            this_packet.field_1 = 0x16;
-            this_packet.field_2 = 0;
-            this_packet.field_3 = 0;
-            this_packet.player_numbers = player_count << 8 | m;
-            packet.data = (unsigned char)m;
-            memcpy(packet.buffer, &this_packet.packet_kind[0], 0x12);
-            send_dde_packet(m, &packet.data, 0x13);
+            header.mark = 0x1f;
+            header.unknown_01 = 0;
+            header.type = 0x16;
+            header.size = 0;
+            header.player = 0;
+            header.value = player_count << 8 | m;
+            packet.machine = (unsigned char)m;
+            memcpy(packet.message, &header, 0x12);
+            send_dde_packet(m, &packet.machine, 0x13);
             goto send_increment;
         }
     send_done:

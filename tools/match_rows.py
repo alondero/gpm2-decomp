@@ -12,6 +12,7 @@ stays EXACT.
 Usage:
     python tools/match_rows.py [ADDRESS ...]        all files, or some functions
     python tools/match_rows.py --show [ADDRESS ...] print the boldest version
+    python tools/match_rows.py ADDRESS --as row=finisher    what a reader knows, for a parameter or the result of a call
 """
 import argparse
 import re
@@ -20,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools import match, match_read  # noqa: E402
-from tools.match_records import SCALAR_WORDS, SIZES, Finder, Headers, Sum, plain, scalar, split_terms, walk  # noqa: E402
+from tools.match_records import SCALAR_WORDS, SIZES, Finder, Headers, Sum, plain, scalar, split_terms, walk, with_header  # noqa: E402
 
 SPELLINGS = 3       # the member, the member cast to the type read, the member's bytes read as that type
 LOCAL = re.compile(r"(?m)^(?P<indent>[ \t]+)(?P<type>(?:unsigned |signed )?(?:int|char|short)) (?P<star>\*?)(?P<name>\w+);$")
@@ -325,9 +326,74 @@ def versions(headers, text):
     return [new for new in dict.fromkeys(found) if new != text]
 
 
+PARAMETER = r"(?m)^[a-z_][^;{}()\n]*\([^;{}]*?(?P<type>(?:(?:unsigned |signed )?(?:int|char|short|void)|struct \w+) ?)(?P<star>\*?)(?P<name>%s)(?=[,)])[^;{}]*\)\s*\{"
+
+
+def home_of(structure):
+    """The project header that declares a structure."""
+    return next((path.name for path in sorted(match.SRC.glob("*.h")) if re.search(r"(?m)^struct %s \{" % structure, path.read_text(encoding="utf-8"))), None)
+
+
+def told_pointer(headers, text, name, target, spelling):
+    """The text with a local or parameter declared as a pointer to a structure that a reader chose, or None."""
+    local = next((found for found in LOCAL.finditer(text) if found["name"] == name), None) or re.search(PARAMETER % re.escape(name), text)
+    if not local:
+        return None
+    width = plain(local["type"].strip())
+    unit = scalar(width).size if local["star"] and width != "void" else 1
+    changes = [(local.start("type"), local.end("name"), "struct %s *%s" % (target.name.split()[-1], name))]
+    uses, moved, _ = reads(text, name, unit, bool(local["star"]))
+    for start, end, total, read_as in uses:
+        read_as = read_as or width
+        found = member(name, target, total, read_as)
+        if found is None:
+            return None
+        changes.append((start, end, spelled(found[0], found[1], read_as, stored_at(text, start, end), spelling)))
+    for start, end, sign, distance in moved:
+        if distance % target.size:
+            return None
+        changes.append((start, end, "%s%s %d" % (name, sign, distance // target.size) if sign[0] == " " else "%s %s= %d" % (name, sign, distance // target.size)))
+    body, taken = match_read.code_only(text), [(start, end) for start, end, _ in changes]
+
+    def free(start, end):
+        return all(end <= a or b <= start for a, b in taken)
+    for found in re.finditer(r"(?<![\w.>*])%s = ([^;]*);" % re.escape(name), body):
+        cast = re.match(r"\((?:int|char \*|unsigned char \*|short \*)\)\s*", body[found.start(1):found.end(1)])
+        if cast and free(found.start(1), found.end(1)):
+            changes.append((found.start(1), found.start(1) + cast.end(), ""))
+    # What is left is the address of a member that the code passes on.
+    for found in re.finditer(r"(?:\((?:int|char \*|unsigned char \*)\))?(?P<open>\()?(?<![\w.>])%s \+ (0x[0-9a-fA-F]+|\d+)(?(open)\))(?= ?[,)])" % re.escape(name), body):
+        if not free(found.start(), found.end()):
+            continue
+        inner = inner_places("*" + name, target, int(found[2], 0) * unit)
+        if not inner:
+            return None
+        changes.append((found.start(), found.end(), inner[0][0].replace("*%s." % name, name + "->")))
+    if any(a[0] < b[1] and b[0] < a[1] for i, a in enumerate(changes) for b in changes[:i]):
+        return None
+    for start, end, new in sorted(changes, reverse=True):
+        text = text[:start] + new + text[end:]
+    return text
+
+
+def told_versions(headers, text, types):
+    """The text in each spelling with every {name: structure} that a reader gave, or [] when one does not fit."""
+    found = []
+    for spelling in range(SPELLINGS):
+        new = text
+        for name, structure in types.items():
+            new = new and told_pointer(headers, new, name, headers.structures[structure], spelling)
+        if new:
+            found.append(with_header(new, sorted({home_of(structure) for structure in types.values()})))
+    return list(dict.fromkeys(found))
+
+
 def proposals(headers, text):
     """Each version as it is, then under other amounts of padding."""
-    found = versions(headers, text)
+    return padded(versions(headers, text))
+
+
+def padded(found):
     bare = [match_read.unpadded(new) for new in found]
     return list(dict.fromkeys(found + [match_read.shifted(new, count) for count in range(16) for new in bare]))
 
@@ -336,12 +402,22 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("addresses", nargs="*")
     parser.add_argument("--show", action="store_true", help="print the boldest version instead of writing")
+    parser.add_argument("--as", dest="types", nargs="+", metavar="NAME=STRUCTURE", help="what a local or parameter of the one function given points at")
     arguments = parser.parse_args(argv)
     headers = Headers()
     paths = [match.find_source(int(address, 16)) for address in arguments.addresses] or list(match.source_files())
     offered = {}
     for path in paths:
         text = path.read_text(encoding="utf-8")
+        if arguments.types:
+            texts = told_versions(headers, text, dict(item.split("=") for item in arguments.types))
+            if arguments.show:
+                print((texts or ["%s: does not fit\n" % path.name])[0])
+            elif texts:
+                offered[path] = padded(texts)
+            else:
+                print("%s: does not fit" % path.name)
+            continue
         if arguments.show:
             print((versions(headers, text) or ["%s: nothing to change\n" % path.name])[0])
             continue

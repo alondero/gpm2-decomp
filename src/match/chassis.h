@@ -9,6 +9,11 @@
 
 #pragma pack(push, 1)
 
+struct wing_error {
+    short top_speed;                    /* +0x00 0 or less; also counts wings that differ by more than 20 */
+    short cornering;                    /* +0x02 0 or less */
+};                                      /* wing_error returns one by value */
+
 struct chassis {
     unsigned char part[19];             /* +0x00 part number fitted, by component */
     char unknown_13;                    /* +0x13 */
@@ -47,6 +52,6 @@ extern struct chassis chassis[14][3];
  * including it leaves operand order alone. `python tools/match_read.py padding` works out how many. */
 extern int chassis_padding_0, chassis_padding_1, chassis_padding_2, chassis_padding_3, chassis_padding_4,
     chassis_padding_5, chassis_padding_6, chassis_padding_7, chassis_padding_8, chassis_padding_9,
-    chassis_padding_10, chassis_padding_11, chassis_padding_12, chassis_padding_13, chassis_padding_14;
+    chassis_padding_10, chassis_padding_11, chassis_padding_12, chassis_padding_13;
 
 #endif

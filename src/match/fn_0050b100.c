@@ -52,11 +52,11 @@ void show_start_lights_page(void)
     int car_2;
     char other_name[12];
     char the_buffer[8];
-    unsigned char this_session_type;
+    unsigned char session_type_2;
     struct {
-        int the_data;
+        int page;
         int session_type;
-    } packet_4;
+    } page_packet;
 
     race_view_on = 1;
     session_over_ticks = 0;
@@ -77,9 +77,9 @@ void show_start_lights_page(void)
             play_music(0x2f, 0);
         }
         if (network.mode != 0 && network.player == 0 && (race_flags & 8) == 0) {
-            packet_4.the_data = 4;
-            packet_4.session_type = session_type;
-            send_packet(0x1d, 0, 0xfe, 0, (int)&packet_4.the_data, 8);
+            page_packet.page = 4;
+            page_packet.session_type = session_type;
+            send_packet(0x1d, 0, 0xfe, 0, (int)&page_packet.page, 8);
         }
         control_pictures = page_button_pictures;
         race_page_was_shown = 0;
@@ -109,9 +109,9 @@ void show_start_lights_page(void)
                 session_type--;
             }
             set_session_started(0);
-            this_session_type = (char)session_type;
+            session_type_2 = (char)session_type;
             session_type++;
-            if (this_session_type >= 5) {
+            if (session_type_2 >= 5) {
                 show_after_session();
             }
             else {

@@ -34,7 +34,7 @@ void draw_race_order(void)
     int d;
     int split_j;
     int swap_k;
-    int the_time_fields;
+    struct lap_time *gap_a;
     int car_m;
     int car_2;
     int this_shown_minutes;
@@ -42,7 +42,7 @@ void draw_race_order(void)
     int car_4;
     int this_position;
     int this_swap;
-    int split_record_9;
+    struct lap_time *split;
     int other_car_m;
     int driver_2;
     int this_fraction;
@@ -52,7 +52,7 @@ void draw_race_order(void)
     int sort_times[39];
     int the_shown_seconds;
 
-    the_time_fields = (int)&lap_time_2.unknown_00;
+    gap_a = &lap_time_2;
     if ((race_flags & 8) != 0 || session_type != 5) {
         draw_positions_window();
         return;
@@ -127,7 +127,7 @@ void draw_race_order(void)
         if (j == 0) {
             other_car_m = car_4;
             split_j = last_split_passed(other_car_m);
-            split_record_9 = split_time(other_car_m, split_j);
+            split = split_time(other_car_m, split_j);
         }
         draw_text(driver_name(driver_2), 0x2e, d, 0);
         sprintf((int)text_j, "%d", cars[car_4].lap);
@@ -161,9 +161,9 @@ void draw_race_order(void)
                             strcpy((int)text_j, load_text(0x2672));
                         }
                         else {
-                            this_shown_minutes = *(short *)(the_time_fields + 4);
-                            the_shown_seconds = *(short *)(the_time_fields + 6);
-                            this_fraction = *(short *)(the_time_fields + 8);
+                            this_shown_minutes = gap_a->minutes;
+                            the_shown_seconds = gap_a->seconds;
+                            this_fraction = gap_a->fraction;
                             draw_text("+", 0xd2, d, 0);
                             sprintf((int)text_j, "%.2d:%.2d.%.3d", this_shown_minutes, the_shown_seconds, this_fraction);
                         }
@@ -182,10 +182,10 @@ void draw_race_order(void)
         }
         else {
             if (session_type == 5) {
-                sprintf((int)text_j, "%d.%.2d:%.2d.%.3d", *(short *)(split_record_9 + 2), *(short *)(split_record_9 + 4), *(short *)(split_record_9 + 6), *(short *)(split_record_9 + 8));
+                sprintf((int)text_j, "%d.%.2d:%.2d.%.3d", split->hours, split->minutes, split->seconds, split->fraction);
             }
             else {
-                sprintf((int)text_j, "%.2d:%.2d.%.3d", *(short *)(split_record_9 + 4), *(short *)(split_record_9 + 6), *(short *)(split_record_9 + 8));
+                sprintf((int)text_j, "%.2d:%.2d.%.3d", split->minutes, split->seconds, split->fraction);
             }
         }
     }

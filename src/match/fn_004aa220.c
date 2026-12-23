@@ -43,9 +43,9 @@ void draw_failed_to_qualify_page(void)
     char *this_cursor;
     int x1_4;
     struct {
-        short delta_hour;
-        short delta_minute;
-    } record_8;
+        short minutes;
+        short seconds;
+    } difference_m;
     int total_count_8;
     int f;
     short delta_millis_2;
@@ -139,22 +139,22 @@ void draw_failed_to_qualify_page(void)
                 (int)qualifying_times.rows[this_index].seconds,
                 (int)qualifying_times.rows[this_index].fraction);
             draw_text(this_text, x4_4, f, 0);
-            record_8.delta_hour = qualifying_times.rows[this_index].minutes - the_slowest.minutes;
-            record_8.delta_minute = qualifying_times.rows[this_index].seconds - the_slowest.seconds;
+            difference_m.minutes = qualifying_times.rows[this_index].minutes - the_slowest.minutes;
+            difference_m.seconds = qualifying_times.rows[this_index].seconds - the_slowest.seconds;
             delta_millis_2 = qualifying_times.rows[this_index].fraction - the_slowest.fraction;
             if (delta_millis_2 < 0) {
                 delta_millis_2 = delta_millis_2 + 1000;
-                record_8.delta_minute--;
+                difference_m.seconds--;
             }
-            if (record_8.delta_minute < 0) {
-                record_8.delta_minute = record_8.delta_minute + 0x3c;
-                record_8.delta_hour--;
+            if (difference_m.seconds < 0) {
+                difference_m.seconds = difference_m.seconds + 0x3c;
+                difference_m.minutes--;
             }
-            if (record_8.delta_hour < 0) {
+            if (difference_m.minutes < 0) {
                 draw_text(load_text(0x26d4), the_right, f, 0);
             }
             else {
-                sprintf(this_text, "%.2d:%.2d.%.3d", (int)record_8.delta_hour, (int)record_8.delta_minute,
+                sprintf(this_text, "%.2d:%.2d.%.3d", (int)difference_m.minutes, (int)difference_m.seconds,
                     (int)delta_millis_2);
                 draw_text(this_text, the_right, f, 0);
             }
@@ -162,8 +162,8 @@ void draw_failed_to_qualify_page(void)
                 this_cursor[0] = cars[driver_2].driver;
                 this_cursor[1] = cars[driver_2].team;
                 this_cursor[3] = text_colour;
-                this_cursor[4] = (unsigned char)record_8.delta_hour;
-                this_cursor[5] = (unsigned char)record_8.delta_minute;
+                this_cursor[4] = (unsigned char)difference_m.minutes;
+                this_cursor[5] = (unsigned char)difference_m.seconds;
                 *(short *)(this_cursor + 6) = delta_millis_2;
                 this_cursor = this_cursor + 8;
                 this_cursor[4] = qualifying_times.rows[this_index].minutes;

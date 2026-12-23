@@ -34,28 +34,28 @@ void sign_contract(void)
     struct {
         unsigned char driver;
         unsigned char kind;
-        unsigned char buffer_2[174];
-    } the_packet;
+        unsigned char record[174];
+    } driver_packet;
     struct {
         unsigned char team;
-        unsigned char role;
-        unsigned char buffer[52];
+        unsigned char place;
+        unsigned char contract[52];
         unsigned char unread_bytes[2];
-    } this_packet;
+    } contract_packet;
 
     if (staff_kind == 8) {
         the_other_driver = put_driver_in_seat(page_choice_1, (int)player_team, page_choice_3,
             atol(&page_text + 0x32), atoi(&page_text + 0x64),
             atol(&page_text + 0x96), atol(&page_text + 0xc8));
         if (network.mode != 0) {
-            memcpy(the_packet.buffer_2, &drivers[page_choice_1], 0xae);
-            the_packet.driver = (unsigned char)page_choice_1;
-            the_packet.kind = 0;
-            send_packet(0x4b, 0, 0xfb, 0, &the_packet.driver, 0xb0);
+            memcpy(driver_packet.record, &drivers[page_choice_1], 0xae);
+            driver_packet.driver = (unsigned char)page_choice_1;
+            driver_packet.kind = 0;
+            send_packet(0x4b, 0, 0xfb, 0, &driver_packet.driver, 0xb0);
             if (the_other_driver != -1) {
-                the_packet.driver = (unsigned char)the_other_driver;
-                memcpy(the_packet.buffer_2, &drivers[the_other_driver], 0xae);
-                send_packet(0x4b, 0, 0xfb, 0, &the_packet.driver, 0xb0);
+                driver_packet.driver = (unsigned char)the_other_driver;
+                memcpy(driver_packet.record, &drivers[the_other_driver], 0xae);
+                send_packet(0x4b, 0, 0xfb, 0, &driver_packet.driver, 0xb0);
             }
             send_driver_teams();
         }
@@ -101,10 +101,10 @@ void sign_contract(void)
             break;
         }
         if (network.mode != 0) {
-            memcpy(this_packet.buffer, &teams[player_team].contracts[staff_kind - 4], 0x34);
-            this_packet.team = (unsigned char)player_team;
-            this_packet.role = staff_kind - 4;
-            send_packet(0x48, 0, 0xfb, 0, &this_packet.team, 0x36);
+            memcpy(contract_packet.contract, &teams[player_team].contracts[staff_kind - 4], 0x34);
+            contract_packet.team = (unsigned char)player_team;
+            contract_packet.place = staff_kind - 4;
+            send_packet(0x48, 0, 0xfb, 0, &contract_packet.team, 0x36);
         }
         letter_staff_kind = (int)staff_kind;
         page_choice_1 = (int)player_team;

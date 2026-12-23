@@ -16,7 +16,7 @@ extern int find_driver();
 extern int fitted_part();
 extern int tyre_pressure_step();
 extern int ideal_centre_of_gravity();
-extern int wing_error();
+extern struct wing_error wing_error();
 extern int part_can_be_changed();
 extern int ideal_suspension();
 extern int ideal_tyre_pressure();
@@ -29,7 +29,7 @@ void work_out_performance(int for_race)
     int speed_2;
     int the_part;
     int brake_balance_8;
-    char wing_error_8[4];
+    struct wing_error wing_error_8;
     int top_speed_6;
     int the_other_score;
     int part_p;
@@ -238,9 +238,9 @@ void work_out_performance(int for_race)
                         }
                     }
                 }
-                *(int *)wing_error_8 = wing_error(0, car_chassis_j->front_wing, car_chassis_j->rear_wing);
-                penalty_7 -= *(short *)((wing_error_8 + 2)) * 0x2d;
-                top_speed_6 += *(short *)wing_error_8 * 0x3c;
+                wing_error_8 = wing_error(0, car_chassis_j->front_wing, car_chassis_j->rear_wing);
+                penalty_7 -= wing_error_8.cornering * 0x2d;
+                top_speed_6 += wing_error_8.top_speed * 0x3c;
                 the_part = top_gear_is_wrong(team_4, seat);
                 if (the_part > 0) {
                     top_speed_6 -= the_part * 0x3e8;

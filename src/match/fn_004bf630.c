@@ -37,9 +37,9 @@ void improve_engines(void)
         unsigned short unread_2;
     } record_a;
     struct {
-        unsigned char gap_5c[6];
+        unsigned char unread_00[6];
         unsigned short unread;
-    } the_record;
+    } unread_values;
     unsigned char gap[4];
     unsigned int unread_8;
     int other_engine;
@@ -49,7 +49,7 @@ void improve_engines(void)
     strcpy(text_2, "img63.pcx");
     record_a.unread = 0x139;
     record_a.unread_2 = 0x96;
-    the_record.unread = 0x29;
+    unread_values.unread = 0x29;
     unread_8 = 0;
     for (other_engine = 0; other_engine < 0x10; other_engine = other_engine + 1) {
         if (((rand() * 3) / 0x7fff == 0) && (buffer_j[engines[other_engine].manufacturer] == 0))

@@ -11,12 +11,12 @@ extern int send_packet();
 void move_tag_player(int player, int key)
 {
     struct {
-        int this_data;
-        int player_2;
+        int has_moved;
+        int player;
         int x;
         int y;
         char unused_1[4];
-    } the_packet;
+    } packet;
     int old_y;
     int speed;
     int x_5;
@@ -28,8 +28,8 @@ void move_tag_player(int player, int key)
     old_x = x_5;
     y = tag_players[player].y;
     old_y = y;
-    the_packet.this_data = 0;
-    the_packet.player_2 = player;
+    packet.has_moved = 0;
+    packet.player = player;
     switch (key) {
     case 0x23:
     case 0x24:
@@ -39,7 +39,7 @@ void move_tag_player(int player, int key)
     case 0x67:
         if (x_5 > speed) {
             x_5 -= speed;
-            the_packet.this_data = 1;
+            packet.has_moved = 1;
         }
         break;
     case 0x21:
@@ -50,7 +50,7 @@ void move_tag_player(int player, int key)
     case 0x69:
         if (x_5 + speed < 0x26c) {
             x_5 += speed;
-            the_packet.this_data = 1;
+            packet.has_moved = 1;
         }
         break;
     }
@@ -63,10 +63,10 @@ void move_tag_player(int player, int key)
     case 0x69:
         if (y > speed) {
             y -= speed;
-            the_packet.this_data = 1;
+            packet.has_moved = 1;
         }
         else {
-            the_packet.this_data = 0;
+            packet.has_moved = 0;
         }
         break;
     case 0x22:
@@ -77,24 +77,24 @@ void move_tag_player(int player, int key)
     case 0x63:
         if (y + speed < 0x17c) {
             y += speed;
-            the_packet.this_data = 1;
+            packet.has_moved = 1;
         }
         else {
-            the_packet.this_data = 0;
+            packet.has_moved = 0;
         }
         break;
     }
     tag_players[player].x = x_5;
     tag_players[player].y = y;
-    if (the_packet.this_data == 1 && tag_player_touches(player) != 6) {
+    if (packet.has_moved == 1 && tag_player_touches(player) != 6) {
         tag_players[player].x = old_x;
         tag_players[player].y = old_y;
-        the_packet.x = x_5;
-        the_packet.y = y;
+        packet.x = x_5;
+        packet.y = y;
         player = tag_player_it;
         pass_tag();
-        if (player == tag_player_it && the_packet.this_data == 1) {
-            send_packet(0xfe, 0, 0xfb, 0, (int)&the_packet.this_data, 0x14);
+        if (player == tag_player_it && packet.has_moved == 1) {
+            send_packet(0xfe, 0, 0xfb, 0, (int)&packet.has_moved, 0x14);
         }
     }
     else {

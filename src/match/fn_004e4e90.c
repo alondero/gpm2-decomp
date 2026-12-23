@@ -3,8 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "score.h"
 
-extern short high_score_count;
 extern short page_context;
 extern int control_pictures;
 extern short player_team;
@@ -36,7 +36,7 @@ void show_high_scores_page(void)
     open_page((void *)draw_high_scores_page, (void *)high_scores_page_action, (void *)no_key_action);
     add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     add_control(0, "", 500, 0x199, 0, 0x401b, 0, 3, 0);
-    if (high_score_count == 0) {
+    if (high_scores.count == 0) {
         disable_control(control_count - 1);
     }
     if (page_context == 0) {

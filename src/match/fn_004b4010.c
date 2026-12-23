@@ -62,14 +62,14 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
 {
     int the_roll;
     struct {
-        int kind_6;
-        int flags_2;
-        int this_number;
-        int number_8;
-        int number_7;
-        int number_6;
-        int the_number;
-    } packet_2;
+        int kind;
+        int flags;
+        int number;
+        int number_2;
+        int number_3;
+        int number_4;
+        int number_5;
+    } packet;
 
     if ((flags & 1) == 0 && wanted_music != 0) {
     }
@@ -1062,14 +1062,14 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
         }
         if (network.mode != 0 && (flags & 4) == 0) {
             if (network.player == 0) {
-                packet_2.kind_6 = kind;
-                packet_2.flags_2 = flags;
-                packet_2.this_number = number;
-                packet_2.number_8 = number_2;
-                packet_2.number_7 = number_3;
-                packet_2.number_6 = number_4;
-                packet_2.the_number = number_5;
-                send_packet(0x52, 0, 0xfe, 0, (int)&packet_2.kind_6, 0x1c);
+                packet.kind = kind;
+                packet.flags = flags;
+                packet.number = number;
+                packet.number_2 = number_2;
+                packet.number_3 = number_3;
+                packet.number_4 = number_4;
+                packet.number_5 = number_5;
+                send_packet(0x52, 0, 0xfe, 0, (int)&packet.kind, 0x1c);
             }
             else {
                 if ((flags & 2) == 0) {

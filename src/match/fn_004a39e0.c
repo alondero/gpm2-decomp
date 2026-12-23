@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "place.h"
 #include "car.h"
 
 extern char grid_slots;
@@ -18,7 +19,7 @@ unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
 int ask_file_name(void);
 int show_page(unsigned int flags);
-unsigned int point_beside_car(int car, int offset);
+struct map_point point_beside_car(int car, int offset);
 int sprintf();
 int strcpy();
 
@@ -29,7 +30,7 @@ void save_or_load_grid(int choice)
     char text_5[40];
     int the_unpack_index;
     int row_o;
-    int the_helper_result;
+    struct map_point unread_place;
     int the_count;
 
     row_o = 0;
@@ -44,7 +45,7 @@ void save_or_load_grid(int choice)
     }
     the_unpack_index = the_packed_index;
     for (; row_o < the_count; row_o = row_o + 1) {
-        the_helper_result = point_beside_car(row_o, (int)cars[row_o].lane_offset);
+        unread_place = point_beside_car(row_o, (int)cars[row_o].lane_offset);
         *(unsigned short *)(&grid_slots + the_packed_index * 2) =
             cars[row_o].track_position;
         the_packed_index = the_packed_index + 1;

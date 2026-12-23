@@ -21,11 +21,11 @@ void start_link_game(unsigned char is_starting)
     unsigned int index_2;
     int this_machine;
     struct {
-        unsigned char ac;
-        unsigned char ab;
+        unsigned char kind;
+        unsigned char players;
         unsigned char is_starting;
-        unsigned char buffer[136];
-    } the_packet;
+        unsigned char link_players[136];
+    } lobby_packet;
     unsigned int this_length;
     int counter_9;
     char unused_13[16];
@@ -54,10 +54,10 @@ void start_link_game(unsigned char is_starting)
     teams[11].control = 2;
     set_up_new_game();
     no_action("sending DP_MSG_NET_MACHINE");
-    the_packet.ac = 8;
-    the_packet.ab = (unsigned char)network.players;
-    the_packet.is_starting = is_starting;
-    memcpy(the_packet.buffer, &link_players[0], 0x88);
-    send_link_packet(0xfb, &the_packet.ac, 0x8b);
+    lobby_packet.kind = 8;
+    lobby_packet.players = (unsigned char)network.players;
+    lobby_packet.is_starting = is_starting;
+    memcpy(lobby_packet.link_players, &link_players[0], 0x88);
+    send_link_packet(0xfb, &lobby_packet.kind, 0x8b);
     log_players();
 }
