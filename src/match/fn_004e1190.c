@@ -21,9 +21,9 @@ extern char text_buffer[];
 extern short player_team;
 extern int app_instance;
 extern int has_setup_ideas;
-extern char component_names[];
-extern char sponsor_names[];
-extern char research_line_names[];
+extern int component_names[];
+extern int sponsor_names[];
+extern int research_line_names[];
 extern int part_name();
 extern int trim_name();
 extern int sponsor_is_available();
@@ -208,7 +208,7 @@ void write_setup_advice(int format)
             }
         }
         if (condition_o < 0x14) {
-            sprintf((int)this_text, load_text(0x23bc), *(int *)(component_names + other_component_8 * 4));
+            sprintf((int)this_text, load_text(0x23bc), component_names[other_component_8]);
             strcat((int)text_file_buffer, (int)this_text);
             advice_was_written = 1;
         }
@@ -220,7 +220,7 @@ void write_setup_advice(int format)
                         name_number_a = ((unsigned char (*)[16])(&teams[player_team].part_owned[0][part_j]))[component_o][0];
                         if (name_number_a != 0x10 && name_number_a > other_part && rules.newest_legal_part[component_o] >= name_number_a) {
                             name_m = part_name(player_team, reported_car, component_o, name_number_a, (int)&other_part);
-                            part_name_4 = *(int *)(component_names + component_o * 4);
+                            part_name_4 = component_names[component_o];
                             part_j = 0;
                         }
                     }
@@ -247,14 +247,14 @@ void write_setup_advice(int format)
         for (component_o = 0; component_o < 0x1a; component_o++) {
             if (sponsor_is_available(player_team, component_o, 0x10) != 0) {
                 if (sponsors[component_o].team != player_team) {
-                    sprintf((int)this_text, load_text(0x22bd), *(int *)(sponsor_names + component_o * 4));
+                    sprintf((int)this_text, load_text(0x22bd), sponsor_names[component_o]);
                     strcpy((int)text_file_buffer, (int)this_text);
                     break;
                 }
             }
             else {
                 if (sponsors[component_o].team == player_team) {
-                    sprintf((int)this_text, load_text(0x22be), *(int *)(sponsor_names + component_o * 4));
+                    sprintf((int)this_text, load_text(0x22be), sponsor_names[component_o]);
                     strcpy((int)text_file_buffer, (int)this_text);
                     break;
                 }
@@ -271,7 +271,7 @@ void write_setup_advice(int format)
                     }
                 }
                 if (this_counter > -1) {
-                    sprintf((int)this_text, load_text(0x22c0), trim_name(*(int *)(sponsor_names + this_counter * 4), (int)trimmed_6));
+                    sprintf((int)this_text, load_text(0x22c0), trim_name(sponsor_names[this_counter], (int)trimmed_6));
                     strcpy((int)text_file_buffer, (int)this_text);
                     return;
                 }
@@ -290,7 +290,7 @@ void write_setup_advice(int format)
         for (component_o = 0; component_o < 9; component_o++) {
             if ((1 << component_o & rules.banned_driver_aids) != 0) {
                 roll_o++;
-                strcat((int)this_text, *(int *)(research_line_names + component_o * 4));
+                strcat((int)this_text, research_line_names[component_o]);
                 strcat((int)this_text, ", ");
                 if (roll_o % 3 == 0) {
                     strcat((int)this_text, "~");
@@ -305,10 +305,10 @@ void write_setup_advice(int format)
         for (k = 0; k < 9; k++) {
             line_progress_n = teams[player_team].line_progress[k] / 0xa * step_work[k] + this_first_work[k];
             if (teams[player_team].line_done[k].design >= line_progress_n >> 1) {
-                strcat((int)text_a, *(int *)(research_line_names + k * 4));
+                strcat((int)text_a, research_line_names[k]);
                 strcat((int)text_a, ",");
                 if (teams[player_team].line_done[k].engineering >= line_progress_n >> 1) {
-                    strcat((int)text, *(int *)(research_line_names + k * 4));
+                    strcat((int)text, research_line_names[k]);
                     strcat((int)text, ",");
                 }
             }

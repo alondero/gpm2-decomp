@@ -6,6 +6,7 @@
 #include "car.h"
 #include "chassis.h"
 #include "result.h"
+#include "message_type.h"
 
 extern char lap_positions[];
 extern char player_focus_cars[];
@@ -16,7 +17,7 @@ extern int send_packet();
 extern int choose_race_drivers();
 extern int memcpy();
 
-void send_race_panel(int target, int team, int car_4)
+void send_race_panel(int target, int page, int car_4)
 {
     int the_data;
     int lap_4;
@@ -42,7 +43,7 @@ void send_race_panel(int target, int team, int car_4)
         if (target == target_7) {
             this_car = car_4;
         }
-        switch (team) {
+        switch (page) {
         case 0:
             packet_2.lap = laps_to_run;
             packet_2.count = 0x27;
@@ -210,11 +211,11 @@ void send_race_panel(int target, int team, int car_4)
             lap_4 = 2;
         }
         if (packet_2.target == 0x78) {
-            send_packet(team + 0x22, 0, target, 0, the_data, lap_4);
+            send_packet(page + MSG_RACE_ORDER, 0, target, 0, the_data, lap_4);
             return;
         }
         else {
-            send_packet(team + 0x22, 0, target_7, 0, the_data, lap_4);
+            send_packet(page + MSG_RACE_ORDER, 0, target_7, 0, the_data, lap_4);
         }
     }
 }

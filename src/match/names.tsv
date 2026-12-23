@@ -1025,7 +1025,7 @@ send_link_packet	0x005397a0	(target, data, size) send_direct_play to the host (0
 send_link_lobby_packet	0x00533b50	packet 0x1d
 draw_split	0x00411410	(x, width) shaded gap between two windows
 page_background	0x00715080	the background draw_page_background drew last; 0xff makes it draw again
-link_choice	0x0054e6c0	the way to play on the link play panel; 1 modem, 2 network
+link_settings	0x0054e6c0	one block of 0x13a bytes; layout in link_settings.h (read_link_settings)
 asking_price	0x006b7414	salary or contract value under negotiation
 laps_to_run	0x0066d252	laps of the session
 connection_window	0x005424ec	link_window, kept by the DDE code
@@ -2604,12 +2604,6 @@ race_list_timer_id	0x0054e128	SetTimer in start_race_list_timer
 pit_repair_time	0x0054e12c	pit_repair_panel_action sets it from repair_times; added to the stop time
 orders_before	0x0054e130	show_driver_orders_panel keeps cars[].orders
 stalled_grid_car	0x0054e134	stall_cars keeps the car it picks
-serial_port_choice	0x0054e6c4	radio buttons Com 1 to Com 4
-serial_speed	0x0054e6c8	9600, 14400 and so on from the Baud Rate buttons
-serial_speed_choice	0x0054e6cc	radio buttons of the Baud Rate box
-serial_parity	0x0054e6d0	start_link sets it to N
-serial_data_bits	0x0054e6d4	start_link sets it to 8
-serial_stop_bits	0x0054e6d8	start_link sets it to 1
 sent_file_name	0x0054e800	send_file keeps its name; send_file_over_serial sends that file
 outgoing_data	0x0054e8c8	send_packet keeps its data; write_link_packet copies it
 modal_text	0x0054e8d0	drawn in dialog 0x88
@@ -2633,7 +2627,7 @@ arriving_transfer	0x0056c6b0	struct network_transfer in question.h; send_packet 
 modal_dialog_proc	0x0056c740	DialogBoxParamA of dialog 0x88
 modal_title	0x0057b300	SetWindowTextA of dialog 0x88
 baton_hold_ticks	0x0057b3c8	set_baton_times, a tenth of its first parameter
-message_window	0x0057b3d0	show_message_window; the text follows the handle
+message_window	0x0057b3d0	the window and its text; layout in message_window.h
 link_packet	0x0057b4a0	write_link_packet joins the header and the data here
 players_at_announcement	0x00589fa2	receive_game_packet 0x7f enables the button when it equals network_players
 loading_link_game	0x00589fa8	load_saved_game sets it while read_link_game runs
@@ -3285,8 +3279,6 @@ serial_send_is_running	0x0071b9e4	send_serial_packet
 serial_poll_is_running	0x0071b9e8	poll_serial_link
 tv_report_is_closing	0x0071be94	tv_report_panel_action
 link_machine_size	0x0071c8c0	0x46; dde_callback reads four records of it
-link_service_kind	0x0054e7f2	0 modem, 1 serial, 2 IPX, 3 TCP
-file_block_size	0x0054e7f6	send_file; 30000 or what DirectPlay allows
 outgoing_blocks	0x0054e9b0	write_link_packet, 0x78 bytes each
 incoming_blocks	0x0055dc40	read_serial_link, 0x78 bytes each
 packet_source	0x0055d410	write_link_packet: what add_packet_bytes copies
@@ -3336,7 +3328,6 @@ GetSaveFileNameA	0x00539b40	import thunk, COMDLG32
 kept_assistants	0x0053e018	keep_or_restore_assistants, five people
 kept_assistant_salaries	0x0053e030	keep_or_restore_assistants, five salaries
 known_machine_count	0x0054cb88	dde_callback counts link_machines up as each one answers
-network_load_is_possible	0x0054e6f4	receive_game_packet: "NET_LOAD_FILE_FROM_MSG"
 unread_packet_bytes	0x0054e9a0	send_packet clears its 16 bytes; never read
 unread_team_panel_flag	0x0055d418	receive_game_packet clears it when the team choice opens; never read
 shared_random_seed	0x00589fb4	answer_player_question: the seed of the first player

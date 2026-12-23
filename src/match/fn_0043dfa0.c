@@ -7,7 +7,7 @@
 #undef sprintf
 #include "text.h"
 
-extern char points_for_place;
+extern short points_for_place[];
 extern short points_for_fastest_lap;
 extern short points_for_pole;
 extern int panel_y;
@@ -37,15 +37,15 @@ void show_winning_points_panel(void)
     panel_y = 0x22;
     add_customise_buttons(2);
     for (i = 0; i < 0x16; i = i + 1) {
-        *scratch_buffer_4 = (int)*(short *)(&points_for_place + i * 2);
+        *scratch_buffer_4 = points_for_place[i];
         scratch_buffer_4 = scratch_buffer_4 + 1;
     }
     for (i = 0; i < 10; i = i + 1) {
-        sprintf(the_text, "%d", (int)*(short *)(&points_for_place + i * 2));
+        sprintf(the_text, "%d", points_for_place[i]);
         add_panel_text_field(0x46, i * 0x12 + 0x36, 0x69, i * 0x12 + 0x46, 0, 2, the_text, 0);
     }
     for (i = 0; i < 10; i = i + 1) {
-        sprintf(the_text, "%d", (int)*(short *)(&(&points_for_place)[20] + i * 2));
+        sprintf(the_text, "%d", points_for_place[i + 10]);
         add_panel_text_field(0xe6, i * 0x12 + 0x36, 0x109, i * 0x12 + 0x46, 0, 2, the_text, 0);
     }
     sprintf(the_text, "%d", (int)points_for_fastest_lap);

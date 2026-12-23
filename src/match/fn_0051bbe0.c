@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x0051bbe0.
 
 #include "network_state.h"
+#include "message_type.h"
 
 extern int active_control;
 extern int live_results_context;
@@ -30,7 +31,7 @@ void live_results_page_action(void)
 {
     if (active_control != 0) {
         if (network.mode != 0 && live_results_context != 0xc && network.player == race_list_owner) {
-            send_packet(0x64, 0, 0xfe, 0, player_team, 1);
+            send_packet(MSG_BACK_TO_RACE, 0, TO_OTHERS, 0, player_team, 1);
         }
         stop_page_timer();
         load_file("tinycars.edy", scratch_buffer, 0x5a68);

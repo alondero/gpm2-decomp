@@ -4,7 +4,7 @@
 #include "car.h"
 #include "team.h"
 
-extern char focus_choices;
+extern short focus_choices[];
 extern short focus_choice;
 extern char team_names;
 extern int panel_y;
@@ -24,7 +24,7 @@ void draw_focus_car_row(int row, int redraw)
     char the_text[8];
     int i;
 
-    this_carid = (int)*(short *)(&focus_choices + row * 2);
+    this_carid = (int)focus_choices[row];
     if (row >= 0xd) {
         i = 0xf0;
     }

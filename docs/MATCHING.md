@@ -25,6 +25,8 @@ Confirmed on 2026-12-09: Microsoft Visual C++ 2.0 (`CL.EXE` reports "32-bit C/C+
 
 The compiler lives at `toolchain/msvc20/` (`BIN`, `INCLUDE`, `LIB`), ignored by Git and copied into worktrees. To install it on another machine, download `MSVC20.ISO` from the Internet Archive item `ms-vc20` (SHA-1 `4677c80c31500c1bd08ee5e14e433afa617e9771`) and extract the folders `MSVC20\BIN`, `MSVC20\INCLUDE` and `MSVC20\LIB` into `toolchain/msvc20/`. The `GPM2_MSVC20` environment variable can point at a different folder.
 
+**The original build used `/Zp2`**: structure members are aligned to two bytes at most. The flag is in `tools/match_config.json`, so no source needs `#pragma pack`, and a test refuses one. The evidence: all functions stay exact with the flag and without a pragma; 45 integers in the headers lie at 4n + 2, where the default would never put them, and no `short` or `int` lies at an odd place. So a `char` in front of a wider member has a byte of padding behind it. Do not give that byte a name unless some function writes it. A port must set the same packing, because saved games and network messages are copies of these structures.
+
 Without the compiler, `tools/match.py` falls back to modern Visual Studio. That fallback cannot reach EXACT and exists only so the tool still runs; install the real compiler before matching.
 
 On Linux the original compiler runs through 32-bit Wine. `tools/match.py` converts its include and library paths with `winepath` and invokes `CL.EXE` directly, so the Wine binfmt handler must be registered. MinGW-w64 is only a portability fallback for the behavioral shim/boot/native-test binaries; it cannot prove byte equality.
@@ -192,6 +194,8 @@ python tools/match_pointers.py --structures   # the ones whose reads lie at fixe
 python tools/match_read.py variables     # parameters and locals named after what they hold
 python tools/match_split.py              # frame structures become ordinary locals
 python tools/match_split.py --join       # one structure for locals that one call sends together
+python tools/match_reach.py              # calls that reach past the local they are given
+python tools/match_reach.py 0x502a10     # how many bytes a function touches behind each parameter
 python tools/match_shapes.py hidden 004b82a0   # one pass on some files; without arguments every pass on every file (minutes)
 python tools/match.py check              # everything still exact
 ```
@@ -239,7 +243,9 @@ The byte check proves offsets inside a record, never the number of records. `tes
 
 **An address in an int.** `tools/match_pointers.py` declares such a local or parameter as a pointer to the type that most reads use, turns `buffer += 4` into `buffer++`, and keeps a cast only where the exact code needs it. Try `--as "data=unsigned char"` when a reader knows better. It leaves two kinds alone: an index that is added to a table (`*(char *)(pixel + framebuffer)`), and an address read at three or more fixed distances, which is a structure.
 
-**A record split into locals.** When a callee takes the address of a record, the caller must hold all of it in one local. `start_network_transfer` copies 24 bytes, yet five callers kept the kind of the question in a local of its own; `create_window` had a rectangle in four integers. The bytes agree, but the kind looks like a value that nothing reads. `SIZED` in `tools/match_split.py` lists what such functions take. **After giving a parameter a structure, add the function there** and run `tests/test_match_split.py`: it names every caller with a local that is too small.
+**A record split into locals.** When a callee takes the address of a record, the caller must hold all of it in one local. `start_network_transfer` copies 24 bytes, yet five callers kept the kind of the question in a local of its own; `create_window` had a rectangle in four integers. The bytes agree, but the kind looks like a value that nothing reads. `tools/match_reach.py` finds every such caller from the oracle's instructions: it works out how many bytes each function, or anything that it calls, touches behind an address it is given, and compares that with the caller's local. `tests/test_match_reach.py` keeps the list empty. It follows direct calls only, so a function that is called through a pointer belongs in `SIZED` in `tools/match_split.py`, and so does a Windows call with a structure. Places that depend on an index give no size; the tool prints those callers when the local is one plain value.
+
+**An initialiser that was taken apart.** `a = 1; text[0] = *""; memset(&text[1], 0, 19); b = 2; memset(rest, 0, 6);` at the top of a function is `struct link_player player = {1, 0, "", 19200, 2};`. The bytes that it skips are padding.
 
 **Clean names in a crowded frame.** `rename` keeps the order of the declarations. In `receive_game_packet` (38 locals) that left names such as `data_a`. There all 240 orders tried were exact while `first`, `second_word` and `index` kept their places, so most declarations may move. Work out which names have the right `bucket` for a place, choose from those, and order the declarations inside each bucket to suit.
 
@@ -264,6 +270,8 @@ A structure or union inside the frame becomes one local, so put the bytes of one
 **Functions that return a structure.** The caller keeps a hidden copy in its lowest stack slot and then copies it to the variable. `gap_between_cars` and `slowest_allowed_time` are written that way: `slowest = slowest_allowed_time();`. A structure of four bytes comes back in one register instead, so the caller looks as if it took an `int` apart: `*(int *)place = point_beside_car(...)`. `struct map_point` and `struct pit_stop` in `place.h` and `struct wing_error` in `chassis.h` are the three known ones.
 
 **A `short` read as an `int`.** `*(short *)&price = ...` followed by `price & 0xffff` is `unsigned short price`: the compiler reads all four bytes of the slot and masks them. In `expand_file` two such locals also explained marks that no order could remove.
+
+**Numbers of messages.** `message_type.h` names the types of the network messages (`MSG_...`, or `SM_MSG_...` where the program still holds the developers' name) and the targets of `send_packet` (`TO_HOST`, `TO_OTHERS`). They are macros: an `enum` takes room in the symbol table. `tests/test_message_types.py` refuses a message that is sent by number.
 
 **A new structure in a header moves its users.** The type itself takes room in the symbol table, so new structures in `car.h` and `chassis.h` broke 55 files although no declaration changed. Put a small type that few files need in a header of its own (`place.h`, `packet.h`, `score.h`), or work out the padding again and run `check`.
 

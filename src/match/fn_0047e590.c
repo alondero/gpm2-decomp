@@ -4,8 +4,8 @@
 #include "sponsor.h"
 #include "team.h"
 
-extern char interest_wanted;
-extern char zone_class;
+extern int interest_wanted[];
+extern int zone_class[];
 
 unsigned int sponsor_offer(int team, int sponsor, int zone)
 {
@@ -17,17 +17,17 @@ unsigned int sponsor_offer(int team, int sponsor, int zone)
 
     this_zero = 0;
     this_dead = 0;
-    the_value = (unsigned int)(the_weights[*(int *)(&zone_class + zone * 4)] *
+    the_value = (unsigned int)(the_weights[zone_class[zone]] *
         sponsors[sponsor].budget) / 100;
     if (sponsors[sponsor].money_left < the_value) {
         the_value = 0;
     }
-    if (*(int *)(&interest_wanted + sponsors[sponsor].wealth * 4) == 0) {
+    if (interest_wanted[sponsors[sponsor].wealth] == 0) {
         the_percent = 100;
     }
     else {
         the_percent = ((unsigned int)teams[team].sponsor_interest[sponsor] * 100) /
-            *(unsigned int *)(&interest_wanted + sponsors[sponsor].wealth * 4);
+            interest_wanted[sponsors[sponsor].wealth];
         the_percent = the_percent < 100 ? the_percent : 100;
     }
     if ((teams[this_zero].scenario == 3) && (the_percent < 10)) {

@@ -6,7 +6,7 @@
 #include "network_state.h"
 
 extern unsigned short qualifying_is_over;
-extern unsigned char shown_grid_slots;
+extern unsigned int shown_grid_slots[];
 extern unsigned int common_button_pictures;
 extern unsigned int control_pictures;
 extern unsigned int main_window;
@@ -35,7 +35,7 @@ void show_qualifying_times_page(int busy)
     }
     load_backdrop("dumgame.pcx", 0x104);
     for (i = 0; i < 0x27; i = i + 1) {
-        *(unsigned int *)(&shown_grid_slots + i * 4) = 0;
+        shown_grid_slots[i] = 0;
     }
     control_pictures = common_button_pictures;
     if ((network.mode != 0) && (network.player != 0)) {

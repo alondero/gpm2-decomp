@@ -9,8 +9,8 @@
 
 extern unsigned int credits_page;
 extern unsigned int credits_pages;
-extern unsigned char credits_page_lines;
-extern unsigned char credits_page_first;
+extern int credits_page_lines[];
+extern int credits_page_first[];
 extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 extern unsigned int credits_countdown;
@@ -32,8 +32,8 @@ void find_credits_pages(void)
     do {
         strncpy(text_9, load_text(count_j + 5000), 3);
         if (text_9[0] == '-') {
-            *(int *)(&credits_page_first + count_k * 4) = start;
-            *(int *)(&credits_page_lines + count_k * 4) = count_j - start;
+            credits_page_first[count_k] = start;
+            credits_page_lines[count_k] = count_j - start;
             count_k = count_k + 1;
             start = count_j + 1;
         }

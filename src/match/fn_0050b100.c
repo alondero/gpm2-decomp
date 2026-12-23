@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "car.h"
+#include "message_type.h"
 
 extern char no_key_action[];
 extern char draw_start_lights_page[];
@@ -79,7 +80,7 @@ void show_start_lights_page(void)
         if (network.mode != 0 && network.player == 0 && (race_flags & 8) == 0) {
             page_packet.page = 4;
             page_packet.session_type = session_type;
-            send_packet(0x1d, 0, 0xfe, 0, (int)&page_packet.page, 8);
+            send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, (int)&page_packet.page, 8);
         }
         control_pictures = page_button_pictures;
         race_page_was_shown = 0;

@@ -14,7 +14,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern char seat_page_drivers;
+extern int seat_page_drivers[];
 extern int page_choice_1;
 extern char tick_cross_pictures;
 extern char text_buffer[];
@@ -108,7 +108,7 @@ void draw_seat_and_car_page(void)
             the_rowcopy = row_n;
             draw_picture(the_rowcopy, m, 0xfd, 0x21, 0x21, scratch_buffer);
             for (this_scan = 0; this_scan < 3; this_scan = this_scan + 1) {
-                if (*(int *)(&seat_page_drivers + this_scan * 4) == the_driver) break;
+                if (seat_page_drivers[this_scan] == the_driver) break;
             }
             draw_picture(this_scan, iconx_5, 0xdd, 0x40, 0x40, graphics_buffer);
             if (drivers[the_driver].absence_races != 0) {

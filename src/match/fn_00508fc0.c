@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00508fc0.
 
 #include "network_state.h"
+#include "message_type.h"
 
 extern char link_packet[];
 int memcpy();
@@ -19,6 +20,6 @@ void send_fast_packet(int type, int data, int size, int to_all)
             write_link_packet(5, size + 1);
         }
     } else {
-        send_packet(type, 0, 0xfe, 0, data, size);
+        send_packet(type, 0, TO_OTHERS, 0, data, size);
     }
 }

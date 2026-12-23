@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x004b4010.
 
 #include "network_state.h"
+#include "message_type.h"
 
 extern int current_music;
 extern char commentary_has_number;
@@ -1069,7 +1070,7 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
                 packet.number_3 = number_3;
                 packet.number_4 = number_4;
                 packet.number_5 = number_5;
-                send_packet(0x52, 0, 0xfe, 0, (int)&packet.kind, 0x1c);
+                send_packet(MSG_COMMENTARY, 0, TO_OTHERS, 0, (int)&packet.kind, 0x1c);
             }
             else {
                 if ((flags & 2) == 0) {

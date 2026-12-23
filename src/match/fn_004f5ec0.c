@@ -7,7 +7,7 @@
 
 typedef int code();
 
-extern char window_draw_calls;
+extern int (*window_draw_calls[])();
 extern int window_handle;
 extern int current_window;
 int show_page(unsigned int flags);
@@ -23,8 +23,8 @@ void redraw_current_window(void)
     }
     else {
         if ((windows[current_window].flags & 1) == 1) {
-            if (*(int *)(&window_draw_calls + current_window * 4) != 0) {
-                (**(code **)(&window_draw_calls + current_window * 4))();
+            if (window_draw_calls[current_window] != 0) {
+                window_draw_calls[current_window]();
             }
             if ((windows[current_window].flags & 8) == 8) {
                 paint_window(current_window, 0, 0, rect.right - rect.left, rect.bottom - rect.top,

@@ -12,7 +12,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern char mail_count[];
+extern short mail_count[];
 extern char session_type;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -24,7 +24,7 @@ extern char season_number;
 extern char driver_names[];
 extern char numbered_part_names[];
 extern char numbered_part_values[];
-extern char points_for_place[];
+extern short points_for_place[];
 extern char part_count[];
 extern short current_year;
 extern int advice_seen;
@@ -222,7 +222,7 @@ void reset_game_data(void)
     }
     restore_original_names();
     for (i_18 = 0; i_18 < 0x16; i_18++) {
-        *(short *)(points_for_place + i_18 * 2) = points_l[i_18];
+        points_for_place[i_18] = points_l[i_18];
     }
     for (i_18 = 0; i_18 < 0x20; i_18++) {
         designers[i_18].id = (char)i_18;
@@ -442,7 +442,7 @@ void reset_game_data(void)
         teams[i_18].season_thirds = 0;
         teams[i_18].successive_wins = 0;
         teams[i_18].field_9e6 = 0x61a8;
-        *(short *)(mail_count + i_18 * 2) = 0;
+        mail_count[i_18] = 0;
         fill_memory((int)(teams[i_18].sponsor), 0xff, 0x1e);
         fill_memory((int)(teams[i_18].sponsor_value), 0, 0x78);
         fill_memory((int)(teams[i_18].sponsor_races_left), 0x10, 0x1e);

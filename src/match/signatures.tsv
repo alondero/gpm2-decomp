@@ -643,7 +643,7 @@ spares_contract_length_ok	-	team unused_supplier races	never read
 security_contract_length_ok	-	team unused_supplier races	never read
 register_debug_window_class	-	instance	how the function uses them
 debug_kind_name	-	kind	how the function uses them
-send_race_panel	-	target team car	how the function uses them
+send_race_panel	-	target page car	page 0 to 11 of the race list, added to MSG_RACE_ORDER
 join_link_players	-	player	how the function uses them
 register_chat_classes	-	instance	how the function uses them
 read_link_settings	-	settings	how the function uses them
@@ -721,7 +721,7 @@ draw_team_drivers_row	-	team highlighted	how the function uses them
 show_difficulty_panel	-	kind	how the function uses them
 draw_drop_down_button	-	control line	how the function uses them
 show_team_to_play_panel	-	kind	how the function uses them
-connect_to_player	-	as_guest	0 becomes player 0, the host
+connect_to_player	-	as_host	1 becomes player 0 with is_host set
 open_direct_play	-	session_name is_joining	how the function uses them
 draw_tinted_picture	-	picture x y width height picture_data shade	how the function uses them
 show_control_pressed	-	control pressed	how the function uses them

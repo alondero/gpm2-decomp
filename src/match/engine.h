@@ -8,11 +8,8 @@
 #ifndef ENGINE_H
 #define ENGINE_H
 
-#pragma pack(push, 1)
-
 struct engine {
     char name;                          /* +0x00 index in engine_names */
-    char unknown_01;                    /* +0x01 */
     short horsepower;                   /* +0x02 "Horsepower" */
     short weight;                       /* +0x04 "Weight" in kilograms */
     int price;                          /* +0x06 "Each engine will cost"; 0 is free of charge */
@@ -23,13 +20,10 @@ struct engine {
     char team;                          /* +0x10 FUN_005032e0 swaps it when two teams change places */
     char quality;                       /* +0x11 0 to 9; FUN_00440850 shows it as a word such as Fair */
     char fuel_supplier;                 /* +0x12 FUN_004cbd90 gives it to teams the computer runs */
-    char unknown_13;                    /* +0x13 */
     short contract_type;                /* +0x14 2 asks the most of a team, 0 the least (FUN_004523e0) */
     short acceleration;                 /* +0x16 1000 to 1500; FUN_0045c0a0 starts cars[].acceleration from it */
     char unknown_18[8];                 /* +0x18 */
 };
-
-#pragma pack(pop)
 
 extern struct engine engines[16];
 

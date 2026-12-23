@@ -7,6 +7,7 @@
 #include "course.h"
 #include "control.h"
 #include "car.h"
+#include "message_type.h"
 
 extern char next_session[];
 extern int prefers_two_cars_page;
@@ -14,7 +15,7 @@ extern int current_music;
 extern char music_is_paused;
 extern int sound_is_playing;
 extern int restart_sound;
-extern char grid_slots[];
+extern short grid_slots[];
 extern short race_team;
 extern int race_clock_stopped;
 extern short focus_car;
@@ -135,15 +136,15 @@ void race_page_action(void)
         if ((race_flags & 8) != 0 && cars[0].laps_since_pit > 0 && (race_flags & 0x80) != 0) {
             slot = 0x82;
             for (car_3 = 0; car_count > car_3; car_3++) {
-                cars[car_3].track_position = *(short *)(grid_slots + slot * 2);
+                cars[car_3].track_position = grid_slots[slot];
                 slot++;
-                cars[car_3].x = *(short *)(grid_slots + slot * 2);
+                cars[car_3].x = grid_slots[slot];
                 slot++;
-                cars[car_3].y = *(short *)(grid_slots + slot * 2);
+                cars[car_3].y = grid_slots[slot];
                 slot++;
-                cars[car_3].heading = *(short *)(grid_slots + slot * 2);
+                cars[car_3].heading = grid_slots[slot];
                 slot++;
-                cars[car_3].lane_target = *(short *)(grid_slots + slot * 2);
+                cars[car_3].lane_target = grid_slots[slot];
                 slot++;
                 cars[car_3].lane_offset = cars[car_3].lane_target;
             }
@@ -195,7 +196,7 @@ void race_page_action(void)
             packet_2.car = 0;
             packet_2.action = 0x6d;
             packet_2.race_speed = race_speed;
-            send_packet(0x33, 0, 0xfe, 0, (int)&packet_2.car, 0xc);
+            send_packet(MSG_CAR_ACTION, 0, TO_OTHERS, 0, (int)&packet_2.car, 0xc);
         }
         break;
     case 0xa:

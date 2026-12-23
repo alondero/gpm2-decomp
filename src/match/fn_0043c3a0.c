@@ -5,9 +5,9 @@
 #include "sponsor.h"
 #include "team.h"
 
-extern unsigned char mail_count;
+extern unsigned short mail_count[];
 extern unsigned char game_difficulty;
-extern unsigned char zone_class;
+extern int zone_class[];
 int load_team_logo(void);
 int reset_sponsors(void);
 int set_up_player_teams(void);
@@ -83,7 +83,7 @@ void set_up_new_game(void)
         teams[the_row].difficulty = game_difficulty;
     }
     for (; the_row < 0xd; the_row = the_row + 1) {
-        *(unsigned short *)(&mail_count + the_row * 2) = 0;
+        mail_count[the_row] = 0;
         if (teams[the_row].difficulty == 0) {
             teams[the_row].cash = 20000000;
         }
@@ -126,7 +126,7 @@ void set_up_new_game(void)
         } while (sponsors[the_countdown].wealth != 0);
         teams[0].sponsor_interest[the_countdown] = 31000;
         for (the_row = 0; the_row < 0x1e; the_row = the_row + 1) {
-            if (*(int *)(&zone_class + the_row * 4) == 0) {
+            if (zone_class[the_row] == 0) {
                 teams[0].sponsor[the_row] = (unsigned char)the_countdown;
                 teams[0].sponsor_value[the_row] = 1000000;
                 teams[0].sponsor_races_left[the_row] = 0x11;

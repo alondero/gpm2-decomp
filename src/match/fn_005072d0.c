@@ -4,6 +4,7 @@
 #include "packet.h"
 #include "network_state.h"
 #include "question.h"
+#include "message_type.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -49,7 +50,7 @@ void link_event(struct packet_header *packet, int *data)
     unread_data = question;
     their_answer = (struct network_answer *)question;
     switch (packet->type) {
-    case 0:
+    case MSG_CHAT_LINE:
         line = SendMessageA(network.log_list, 0x180, 0, data);
         SendMessageA(network.log_list, 0x186, line, 0);
         if (network.player != packet->player) {
@@ -64,7 +65,7 @@ void link_event(struct packet_header *packet, int *data)
             }
         }
         return;
-    case 8:
+    case MSG_KEPT_PACKET_ANSWERED:
         *(char *)(kept_packet_answered + packet->player + *data * 0x32) = 1;
         (*(int *)(kept_packet_waiting + *data * 0x32))--;
         if (*(int *)(kept_packet_waiting + *data * 0x32) == 0) {
@@ -81,13 +82,13 @@ void link_event(struct packet_header *packet, int *data)
         return;
     case 1:
         return;
-    case 3:
+    case MSG_QUESTION:
         if (network.event_handler != 0) {
             network.event_handler(question, (int)&this_answer);
         }
-        send_packet(4, 0, packet->player, 0, (int)&this_answer);
+        send_packet(MSG_ANSWER, 0, packet->player, 0, (int)&this_answer);
         return;
-    case 4:
+    case MSG_ANSWER:
         their_answer->came = 1;
         their_answer->kind = outgoing_transfer.question.kind;
         outgoing_transfer.answers[packet->player] = *their_answer;
@@ -96,18 +97,18 @@ void link_event(struct packet_header *packet, int *data)
             (*(int (*)())outgoing_transfer.finished)((int)&outgoing_transfer);
         }
         return;
-    case 5:
+    case MSG_PLAYER_QUESTION:
         if (network.extra_handler != 0) {
             network.extra_handler(packet, &asked->question, (int)&this_answer);
         }
-        send_packet(6, 0, packet->player, 0, this_answer.data, this_answer.value);
+        send_packet(MSG_PLAYER_ANSWER, 0, packet->player, 0, this_answer.data, this_answer.value);
         return;
-    case 6:
+    case MSG_PLAYER_ANSWER:
         if (player_question.answered != 0) {
             (*(int (*)())player_question.answered)(packet, (int)&player_question.question, data);
         }
         return;
-    case 7:
+    case MSG_REQUEST:
         if (network.event_handler != 0) {
             network.event_handler(question, (int)&this_answer);
         }

@@ -6,7 +6,7 @@
 #include "result.h"
 #include "car.h"
 
-extern char shown_grid_slots;
+extern unsigned int shown_grid_slots[];
 struct finisher slowest_allowed_time(void);
 unsigned int time_is_longer(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
 int car_is_running(int car);
@@ -25,24 +25,24 @@ void mark_qualifiers(void)
     }
     for (the_grid_slot = 0; the_grid_slot < 0x1a; the_grid_slot = the_grid_slot + 1) {
         for (car_2 = 0; car_2 < 0x27; car_2 = car_2 + 1) {
-            *(unsigned int *)(&shown_grid_slots + car_2 * 4) = 0;
+            shown_grid_slots[car_2] = 0;
         }
     }
     for (the_grid_slot = 0; the_grid_slot < 0x1a; the_grid_slot = the_grid_slot + 1) {
         for (car_2 = 0; car_2 < 0x27; car_2 = car_2 + 1) {
             if (((cars[car_2].grid_slot == the_grid_slot) &&
-                (*(int *)(&shown_grid_slots + car_2 * 4) == 0)) &&
+                (shown_grid_slots[car_2] == 0)) &&
                 (cars[car_2].status < 8)) {
-                *(unsigned int *)(&shown_grid_slots + car_2 * 4) = 1;
+                shown_grid_slots[car_2] = 1;
                 break;
             }
         }
         if (car_2 >= 39) {
             for (car_2 = 0; car_2 < 0x27; car_2 = car_2 + 1) {
-                if (((*(int *)(&shown_grid_slots + car_2 * 4) == 0) &&
+                if (((shown_grid_slots[car_2] == 0) &&
                     car_is_running(car_2) != 0) &&
                     (cars[car_2].status < 8)) {
-                    *(unsigned int *)(&shown_grid_slots + car_2 * 4) = 1;
+                    shown_grid_slots[car_2] = 1;
                     break;
                 }
             }

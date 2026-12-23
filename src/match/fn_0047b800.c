@@ -22,10 +22,10 @@ extern unsigned char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-extern char sponsor_zone_x;
-extern char sponsor_zone_y;
-extern char sponsor_zone_width;
-extern char sponsor_zone_height;
+extern unsigned int sponsor_zone_x[];
+extern unsigned int sponsor_zone_y[];
+extern unsigned int sponsor_zone_width[];
+extern unsigned int sponsor_zone_height[];
 void close_panel(int flags);
 void refresh_panel();
 int find_commercial_manager(int team);
@@ -56,10 +56,10 @@ void sponsor_offers_panel_action(void)
                 *(unsigned int *)(&offer_amounts + (unsigned int)chosen_offer * 4),
                 (&offer_races)[chosen_offer]);
             unsaved_changes = 1;
-            restore_area(*(unsigned int *)(&sponsor_zone_x + page_choice_3 * 4),
-                *(unsigned int *)(&sponsor_zone_y + page_choice_3 * 4),
-                *(unsigned int *)(&sponsor_zone_width + page_choice_3 * 4),
-                *(unsigned int *)(&sponsor_zone_height + page_choice_3 * 4));
+            restore_area(sponsor_zone_x[page_choice_3],
+                sponsor_zone_y[page_choice_3],
+                sponsor_zone_width[page_choice_3],
+                sponsor_zone_height[page_choice_3]);
             redraw_chosen_zone();
         }
         else {

@@ -7,6 +7,7 @@
 #include "text.h"
 #include "car.h"
 #include "driver.h"
+#include "message_type.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -149,7 +150,7 @@ int car_is_blocked(int car, int other_x, int other_y)
                                 report_incident(0xa, car_a, -1);
                                 sprintf((int)text_3, load_text(0x230a), driver_name(cars[car_a].driver));
                                 if (network.mode != 0) {
-                                    send_race_text(1, 0xfb, main_window, (int)text_3, load_text(0x2308), 0);
+                                    send_race_text(1, TO_EVERYONE, main_window, (int)text_3, load_text(0x2308), 0);
                                 }
                                 else {
                                     if (race_view_on != 0) {

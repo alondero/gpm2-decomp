@@ -13,6 +13,7 @@
 #undef strlen
 #include "network_state.h"
 #include "text.h"
+#include "message_type.h"
 
 extern unsigned char text_buffer[];
 extern int app_instance;
@@ -41,5 +42,5 @@ void send_player_list(void)
     }
     memset(this_text, 0x2d, 0xc6);
     log_link_text(this_text);
-    send_packet(0x67, 0, 0xfe, 0, data_9, this_length);
+    send_packet(MSG_PLAYER_NAMES, 0, TO_OTHERS, 0, data_9, this_length);
 }

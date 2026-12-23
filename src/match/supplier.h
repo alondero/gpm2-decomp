@@ -7,15 +7,11 @@
 #ifndef SUPPLIER_H
 #define SUPPLIER_H
 
-#pragma pack(push, 1)
-
 struct supplier {
     char name[30];                      /* +0x00 */
     short quality;                      /* +0x1e the contract pages list the highest first */
     int price;                          /* +0x20 */
 };
-
-#pragma pack(pop)
 
 extern struct supplier tyre_suppliers[5];
 extern struct supplier parts_suppliers[5];

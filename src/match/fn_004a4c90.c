@@ -26,6 +26,7 @@ int send_race_action(int must_be_kept, int car, int action, int param_4, int par
 
 // Below the declarations, because above them it would change the operand order.
 #include "rules.h"
+#include "message_type.h"
 
 void race_announcement_page_action(void)
 {
@@ -79,7 +80,7 @@ void race_announcement_page_action(void)
             the_data[3] = (unsigned int)session_type;
             for (target = 1; target < network.players; target = target + 1) {
                 if ((&player_at_announcement)[target] != 0) {
-                    send_packet(0x33, 0, target, 0, the_data, 0x20);
+                    send_packet(MSG_CAR_ACTION, 0, target, 0, the_data, 0x20);
                 }
             }
         }

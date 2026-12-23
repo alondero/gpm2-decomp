@@ -7,8 +7,6 @@
 #ifndef TRACK_H
 #define TRACK_H
 
-#pragma pack(push, 1)
-
 struct track {
     char name[20];                      /* +0x00 "Circuit Name" */
     short country;                      /* +0x14 index in country_names */
@@ -29,12 +27,10 @@ struct track {
     unsigned char pit_lap[4];           /* +0x79 planned stops, copied to each car by FUN_0048a090 */
     unsigned char pole_minutes;         /* +0x7d pole position time of the last race */
     unsigned char pole_seconds;         /* +0x7e */
-    char unknown_7f;                    /* +0x7f */
     unsigned short pole_fraction;       /* +0x80 */
     unsigned char race_hours;           /* +0x82 winner's time in the last race */
     unsigned char race_minutes;         /* +0x83 */
     unsigned char race_seconds;         /* +0x84 */
-    char unknown_85;                    /* +0x85 */
     unsigned short race_fraction;       /* +0x86 */
     short field_88;                     /* +0x88 */
     unsigned short lap_length;          /* +0x8a FUN_00488930 divides it by the number of track points */
@@ -46,8 +42,6 @@ struct track {
     unsigned char rain_likely;          /* +0x92 not zero raises the chance of rain (FUN_00480090) */
     unsigned char suspension;           /* +0x93 best suspension setting (FUN_004d1cb0) */
 };
-
-#pragma pack(pop)
 
 extern struct track tracks[20];
 extern struct track current_track;

@@ -10,8 +10,6 @@
 #ifndef CAR_H
 #define CAR_H
 
-#pragma pack(push, 1)
-
 struct tyre_set {
     unsigned char compound;             /* +0x00 */
     unsigned char laps;                 /* +0x01 laps used */
@@ -38,7 +36,6 @@ struct car {
     unsigned char orders;               /* +0x016 driver orders, listed above */
     char unknown_017;                   /* +0x017 */
     unsigned char hidden;               /* +0x018 1 on the covered stretch of tracks 5 and 15; other cars ignore it */
-    char unknown_019;                   /* +0x019 */
     short laps_since_pit;               /* +0x01a -1 on entering the pits */
     short laps_left;                    /* +0x01c */
     short lap_target;                   /* +0x01e laps in the session */
@@ -47,10 +44,8 @@ struct car {
     short driver;                       /* +0x022 index in drivers */
     short team;                         /* +0x024 index in teams */
     unsigned char seat;                 /* +0x026 */
-    char unknown_027;                   /* +0x027 */
     short speed_class;                  /* +0x028 */
     unsigned char field_02a;            /* +0x02a */
-    char unknown_02b;                   /* +0x02b */
     short field_02c;                    /* +0x02c */
     short straight_speed[6];            /* +0x02e from straight_speeds (speed.h) */
     short corner_speed[6];              /* +0x03a from corner_speeds */
@@ -62,7 +57,6 @@ struct car {
     short lane_target;                  /* +0x066 */
     short blocked_ticks;                /* +0x068 held up behind another car, 5 at most */
     unsigned char spin_ticks;           /* +0x06a the spin ends after 11 */
-    char unknown_06b;                   /* +0x06b */
     short lane_marker;                  /* +0x06c last overtaking marker on the track */
     short pace;                         /* +0x06e "Alter The Car's Speed", the first race slider; 23 is neutral */
     short fuel_mix;                     /* +0x070 23 is neutral; higher burns more fuel */
@@ -110,7 +104,6 @@ struct car {
     unsigned char status;               /* +0x514 taking part or why not; docs/DRIVER-SEASON-END.md */
     char unknown_515[2];                /* +0x515 */
     struct tyre_set tyres[8];           /* +0x517 the last one is compound 6, which is always there to fit (fit_new_tyres) */
-    char unknown_52f;                   /* +0x52f */
     short speed;                        /* +0x530 */
     short score;                        /* +0x532 */
     unsigned char gear;                 /* +0x534 0 is first */
@@ -139,8 +132,6 @@ struct car {
     char unknown_5b6[2];                /* +0x5b6 */
     short told_beaten_by[39];           /* +0x5b8 by car; 1 once string 0x2703 has been shown */
 };
-
-#pragma pack(pop)
 
 extern struct car *cars;
 

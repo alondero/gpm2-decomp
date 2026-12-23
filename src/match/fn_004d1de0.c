@@ -3,6 +3,7 @@
 
 #include "chassis.h"
 #include "team.h"
+#include "message_type.h"
 
 extern unsigned char season_number;
 extern short current_year;
@@ -39,5 +40,5 @@ void send_team_details(unsigned int target, int team)
         *out_2 = (int)*(short *)&((unsigned char (*)[0x90])(&chassis[team][0].season_built))[i][0];
         out_2 = out_2 + 1;
     }
-    send_packet(0x56, 0, target, 0, packet_2, 0x54);
+    send_packet(MSG_TEAM_DETAILS, 0, target, 0, packet_2, 0x54);
 }

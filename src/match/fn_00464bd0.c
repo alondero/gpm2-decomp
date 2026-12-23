@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "team.h"
+#include "message_type.h"
 
 extern int send_packet();
 
@@ -25,7 +26,7 @@ void send_acquired_part(int team, char other_team, int component, char is_bought
             part_packet.team = other_team;
             part_packet.component = component - 0x13;
             part_packet.values[0] = teams[team].line_progress[component - 0x13];
-            send_packet(0x65, 0, 0xfe, 0, (int)&part_packet.is_bought, 4);
+            send_packet(MSG_LINE_PROGRESS, 0, TO_OTHERS, 0, (int)&part_packet.is_bought, 4);
         }
         else {
             part_packet.team = other_team;
@@ -33,7 +34,7 @@ void send_acquired_part(int team, char other_team, int component, char is_bought
             for (i = 0; i < 0x10; i++) {
                 *(char *)((char *)part_packet.values + i) = teams[team].part_owned[component][i];
             }
-            send_packet(0x66, 0, 0xfe, 0, (int)&part_packet.is_bought, 0x13);
+            send_packet(MSG_NEW_PARTS, 0, TO_OTHERS, 0, (int)&part_packet.is_bought, 0x13);
         }
     }
 }

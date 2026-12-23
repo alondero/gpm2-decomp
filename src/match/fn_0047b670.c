@@ -10,7 +10,7 @@
 extern unsigned char offer_races;
 extern unsigned char chosen_offer;
 extern unsigned char offer_sponsors;
-extern unsigned char offer_amounts;
+extern unsigned int offer_amounts[];
 extern unsigned int panel_y;
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
@@ -43,7 +43,7 @@ void draw_sponsor_offers_panel(void)
             draw_panel_text((&sponsor_names)[(unsigned char)(&offer_sponsors)[i]], 0x14,
                 i * 0x12 + 0x32, 0, colour_2);
             text_colour = colour_2;
-            draw_money("", *(unsigned int *)(&offer_amounts + i * 4), panel_x + 0x82,
+            draw_money("", offer_amounts[i], panel_x + 0x82,
                 i * 0x12 + 0x33 - 1 + panel_y, 0);
             sprintf(text, load_text(0x18a8), (unsigned int)(unsigned char)(&offer_races)[i]);
             draw_panel_text(text, 0xdc, i * 0x12 + 0x32, 0, colour_2);

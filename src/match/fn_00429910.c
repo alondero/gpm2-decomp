@@ -5,6 +5,7 @@
 #include "team.h"
 #include "staff.h"
 #include "driver.h"
+#include "message_type.h"
 
 extern char page_text;
 extern int page_choice_1;
@@ -51,11 +52,11 @@ void sign_contract(void)
             memcpy(driver_packet.record, &drivers[page_choice_1], 0xae);
             driver_packet.driver = (unsigned char)page_choice_1;
             driver_packet.kind = 0;
-            send_packet(0x4b, 0, 0xfb, 0, &driver_packet.driver, 0xb0);
+            send_packet(MSG_CONTRACT_AND_DRIVER, 0, TO_EVERYONE, 0, &driver_packet.driver, 0xb0);
             if (the_other_driver != -1) {
                 driver_packet.driver = (unsigned char)the_other_driver;
                 memcpy(driver_packet.record, &drivers[the_other_driver], 0xae);
-                send_packet(0x4b, 0, 0xfb, 0, &driver_packet.driver, 0xb0);
+                send_packet(MSG_CONTRACT_AND_DRIVER, 0, TO_EVERYONE, 0, &driver_packet.driver, 0xb0);
             }
             send_driver_teams();
         }
@@ -104,7 +105,7 @@ void sign_contract(void)
             memcpy(contract_packet.contract, &teams[player_team].contracts[staff_kind - 4], 0x34);
             contract_packet.team = (unsigned char)player_team;
             contract_packet.place = staff_kind - 4;
-            send_packet(0x48, 0, 0xfb, 0, &contract_packet.team, 0x36);
+            send_packet(MSG_CONTRACT_OFFER, 0, TO_EVERYONE, 0, &contract_packet.team, 0x36);
         }
         letter_staff_kind = (int)staff_kind;
         page_choice_1 = (int)player_team;

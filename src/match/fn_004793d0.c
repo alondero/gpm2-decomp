@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "question.h"
+#include "message_type.h"
 
 int show_sponsor_zones_page(int transfer_came);
 int finish_network_transfer();
@@ -16,7 +17,7 @@ void open_sponsor_zones_page(void)
     if (network.mode != 0) {
         wait_for_other_players();
         question.kind = 0x4d;
-        start_network_transfer(0xfe, 0, &question, finish_network_transfer);
+        start_network_transfer(TO_OTHERS, 0, &question, finish_network_transfer);
         goto prompt_done;
     }
     else {

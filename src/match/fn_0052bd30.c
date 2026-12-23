@@ -15,7 +15,7 @@ typedef int code();
 extern short race_screen;
 extern short race_team;
 extern short race_view_on;
-extern char shown_cars;
+extern short shown_cars[];
 extern short two_cars_view_on;
 extern int control_pictures;
 extern short player_team;
@@ -64,7 +64,7 @@ void show_two_cars_page(void)
     pit_stops_expected = 0;
     for (i = 0; i < 3; i = i + 1) {
         player_team = race_team;
-        *(short *)(&shown_cars + i * 2) =
+        shown_cars[i] =
             (short)teams[player_team].race_driver[i];
     }
     if (*(short *)((char *)&shown_cars + 0x2) == -1) {
@@ -108,7 +108,7 @@ void show_two_cars_page(void)
     }
     this_consty = 0x164;
     for (i = 0; i < 2; i = i + 1) {
-        if (*(short *)(&shown_cars + i * 2) != -1) {
+        if (shown_cars[i] != -1) {
             if (i == 0) {
                 the_xpos = 0x11e;
             }
@@ -117,11 +117,11 @@ void show_two_cars_page(void)
             }
             for (stop_index = 0; stop_index < 4; stop_index = stop_index + 1) {
                 sprintf(this_text, "%d",
-                    (unsigned int)cars[*(short *)(&shown_cars + i * 2)].pit_lap[stop_index]);
+                    (unsigned int)cars[shown_cars[i]].pit_lap[stop_index]);
                 add_text_field(the_xpos, this_consty, the_xpos + 0x19, this_consty + 0x10, this_consty, 2, this_text, 0x580);
                 page_controls[control_count - 1].value = i * 5 + stop_index + 0x28;
-                if ((car_is_running((int)*(short *)(&shown_cars + i * 2)) == 0) ||
-                    (cars[*(short *)(&shown_cars + i * 2)].pit_lap[stop_index] == 0xff)) {
+                if ((car_is_running((int)shown_cars[i]) == 0) ||
+                    (cars[shown_cars[i]].pit_lap[stop_index] == 0xff)) {
                     disable_control(control_count - 1);
                 }
                 the_xpos = the_xpos + 0x27;
@@ -135,8 +135,8 @@ void show_two_cars_page(void)
             for (stop_index = 0; stop_index < 4; stop_index = stop_index + 1) {
                 add_hotspot(i * 5 + stop_index + 0x32, the_xpos, this_consty, 0x14, 0x10);
                 page_controls[control_count - 1].refresh_right = the_xpos + 0x14;
-                if ((car_is_running((int)*(short *)(&shown_cars + i * 2)) == 0) ||
-                    (cars[*(short *)(&shown_cars + i * 2)].pit_lap[stop_index] != 0xff)) {
+                if ((car_is_running((int)shown_cars[i]) == 0) ||
+                    (cars[shown_cars[i]].pit_lap[stop_index] != 0xff)) {
                     disable_control(control_count - 1);
                 }
                 the_xpos = the_xpos + 0x27;
@@ -156,7 +156,7 @@ void show_two_cars_page(void)
 LAB_0052c2f7:
     this_consty = 0x146;
     for (i = 0; i < 2; i = i + 1) {
-        if (*(short *)(&shown_cars + i * 2) != -1) {
+        if (shown_cars[i] != -1) {
             the_xpos = ((unsigned int)i < 1 ? 252 : 450) - 1;
             add_press_hotspot(i + 0x3c, the_xpos, this_consty, 0x32, 0x1e);
             add_press_hotspot(i + 0x3e, the_xpos + 0x3c, this_consty, 0x32, 0x1e);

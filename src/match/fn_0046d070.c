@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x0046d070.
 
 #include "network_state.h"
+#include "message_type.h"
 
 int pack_car_setup();
 int send_packet();
@@ -19,5 +20,5 @@ void send_car_setup(int target, int team, int seat)
         *(int *)&data[12] = seat;
         the_data = pack_car_setup(&data[16], team, seat);
     }
-    send_packet(0x33, 0, target, 0, data, 0x80);
+    send_packet(MSG_CAR_ACTION, 0, target, 0, data, 0x80);
 }

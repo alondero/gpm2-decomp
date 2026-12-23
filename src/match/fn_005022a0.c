@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005022a0.
 
+#include "message_type.h"
+
 void send_packet();
 
 void send_three_numbers(int first, int second, int third)
@@ -10,5 +12,5 @@ void send_three_numbers(int first, int second, int third)
     data[0] = first;
     data[1] = second;
     data[2] = third;
-    send_packet(0x35, 0, 0xfc, 0, data, 0xc);
+    send_packet(MSG_DRIVER_ATTRIBUTE, 0, TO_HOST, 0, data, 0xc);
 }

@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "coverage.h"
+#include "message_type.h"
 
 extern int coverage_queue_length[];
 void send_packet();
@@ -25,6 +26,6 @@ void send_tv_events(void)
             *out_2 = tv_events[the_counter].other_car;
             out_2 += 1;
         }
-        send_packet(0x42, 0, 0xfd, 0, the_buffer, (out_2 - the_buffer) * sizeof(int));
+        send_packet(MSG_TV_EVENTS, 0, TO_GUESTS, 0, the_buffer, (out_2 - the_buffer) * sizeof(int));
     }
 }

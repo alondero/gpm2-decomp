@@ -59,7 +59,7 @@ def layout(body, packed):
             return None
         size, one = sizes
         if not packed:
-            offset += -offset % (4 if found[1].startswith("struct") else min(one, 4))
+            offset += -offset % (match_records.PACKING if found[1].startswith("struct") else min(one, match_records.PACKING))
         rows.append((found[3], offset, size, one, found[1] + found[2], found[4]))
         offset += size
     return rows

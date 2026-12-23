@@ -3,10 +3,10 @@
 
 #include "control.h"
 #include "text.h"
+#include "link_settings.h"
 
 extern int page_choice_1;
-extern char link_service_ids[];
-extern int link_choice;
+extern int link_service_ids[];
 extern int panel_y;
 extern char link_service_names[];
 extern char text_buffer[];
@@ -14,8 +14,6 @@ extern char app_title[];
 extern int panel_control;
 extern char chosen_game_identifier[];
 extern char window_title_prefix[];
-extern int file_block_size;
-extern int link_service_kind;
 extern int main_window;
 extern int link_service_count;
 extern char ui_mode;
@@ -65,32 +63,32 @@ void link_play_panel_action(void)
     }
     else {
         if (panel_control >= 0 && panel_control <= 2) {
-            if (panel_control != 0 && *(int *)(link_service_ids + page_choice_1 * 4) != 0) {
-                *(struct block_16 *)chosen_game_identifier = *(struct block_16 *)(*(int *)(link_service_ids + page_choice_1 * 4));
+            if (panel_control != 0 && link_service_ids[page_choice_1] != 0) {
+                *(struct block_16 *)chosen_game_identifier = *(struct block_16 *)(link_service_ids[page_choice_1]);
                 game_identifier = (int)chosen_game_identifier;
-                link_choice = page_choice_1;
+                link_settings.kind = page_choice_1;
                 if (_strnicmp((int)(link_service_names + page_choice_1 * 0x32), "Modem", 3) == 0) {
-                    link_service_kind = 0;
+                    link_settings.service_kind = 0;
                 }
                 else {
                     if (_strnicmp((int)(link_service_names + page_choice_1 * 0x32), "Serial", 3) == 0) {
-                        link_service_kind = 1;
+                        link_settings.service_kind = 1;
                     }
                     else {
                         if (_strnicmp((int)(link_service_names + page_choice_1 * 0x32), "IPX", 3) == 0) {
-                            link_service_kind = 2;
+                            link_settings.service_kind = 2;
                         }
                         else {
                             if (strstr((int)(link_service_names + page_choice_1 * 0x32), "TCP", 3) != 0) {
-                                link_service_kind = 3;
+                                link_settings.service_kind = 3;
                             }
                         }
                     }
                 }
-                file_block_size = 0x7530;
+                link_settings.file_block_size = 0x7530;
             }
             for (p = 0; p < link_service_count; p++) {
-                free(*(int *)(link_service_ids + p * 4));
+                free(link_service_ids[p]);
             }
         }
         switch (panel_control) {
@@ -106,8 +104,8 @@ void link_play_panel_action(void)
                 packet_limit_6 = direct_play_packet_limit();
                 packet_limit_6 -= 0x12;
                 packet_limit_6 -= 0xa;
-                if ((unsigned int)file_block_size > packet_limit_6) {
-                    file_block_size = packet_limit_6;
+                if ((unsigned int)link_settings.file_block_size > packet_limit_6) {
+                    link_settings.file_block_size = packet_limit_6;
                 }
                 set_cursor(0x7f02);
                 if (open_direct_play("", 0) != 0) {
@@ -139,8 +137,8 @@ void link_play_panel_action(void)
                 packet_limit_6 = direct_play_packet_limit();
                 packet_limit_6 -= 0x12;
                 packet_limit_6 -= 0xa;
-                if ((unsigned int)file_block_size > packet_limit_6) {
-                    file_block_size = packet_limit_6;
+                if ((unsigned int)link_settings.file_block_size > packet_limit_6) {
+                    link_settings.file_block_size = packet_limit_6;
                 }
                 if (open_direct_play((int)text_9, 1) != 0) {
                     use_game_link_handlers();

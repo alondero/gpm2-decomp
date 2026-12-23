@@ -3,6 +3,7 @@
 
 #include "sponsor.h"
 #include "team.h"
+#include "message_type.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -29,6 +30,6 @@ void sign_sponsor(int sponsor, int team, int slot, int amount, unsigned int race
     sponsors[sponsor].money_left = sponsors[sponsor].money_left - amount;
     data[0] = (unsigned char)sponsor;
     memcpy(data + 2, &sponsors[sponsor], 0x1a);
-    send_packet(0x4e, 0, 0xfe, 0, data, 0x1c);
+    send_packet(MSG_SPONSOR, 0, TO_OTHERS, 0, data, 0x1c);
     send_mail(team, 0, 3, sponsor, slot, amount, races);
 }

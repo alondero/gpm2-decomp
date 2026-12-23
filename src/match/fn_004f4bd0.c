@@ -5,7 +5,7 @@
 #include "window_place.h"
 
 extern char child_class_name[];
-extern char window_draw_calls[];
+extern int window_draw_calls[];
 extern int main_window_x;
 extern int main_window_y;
 extern int main_window_width;
@@ -116,7 +116,7 @@ int create_window(int window, int kind, struct place *place, int flags, int titl
         }
         windows[window].handle = CreateWindowExA(0, child_class_name, title, style, window_x, window_y, row_or_width, the_height, main_window, 0, class_instance, 0);
         windows[window].previous = current_window;
-        *(int *)(window_draw_calls + window * 4) = draw;
+        window_draw_calls[window] = draw;
     }
     if (windows[window].handle != 0) {
         windows[window].kind = kind;

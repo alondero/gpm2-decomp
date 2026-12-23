@@ -2,11 +2,10 @@
 // Oracle function at virtual address 0x005068a0.
 
 #include "network_state.h"
+#include "link_settings.h"
+#include "message_type.h"
 
 extern char packet_buffer[];
-extern char link_choice[];
-extern int link_service_kind;
-extern int file_block_size;
 extern char sent_file_name[];
 extern char file_send_is_stored;
 extern char file_being_sent[];
@@ -64,21 +63,21 @@ LAB_00506937:
     else {
         name_9 = name;
     }
-    sprintf((int)this_text, "%sTempFile.Pl%d", (int)(link_choice + 0x34), network.player);
+    sprintf((int)this_text, "%sTempFile.Pl%d", (int)link_settings.folder, network.player);
     copy_file(name, (int)this_text);
     *(char *)packet_buffer = 2;
     packet_buffer[1] = (char)kind;
     sprintf((int)(packet_buffer + 2), "TempFile.Pl%d", network.player);
-    send_packet(0x17, 0, target, 0, (int)packet_buffer, 0x80);
+    send_packet(SM_MSG_LOAD_NET_FILE, 0, target, 0, (int)packet_buffer, 0x80);
     return;
 LAB_005069e7:
     ;
     the_file = _lopen(name, 0x10);
     unread_8 = _llseek(the_file, 0, 2);
-    file_block_size_6 = file_block_size;
-    this_data = (char *)malloc(file_block_size + 3);
+    file_block_size_6 = link_settings.file_block_size;
+    this_data = (char *)malloc(link_settings.file_block_size + 3);
     if (this_data != 0) {
-        send_packet(0x63, 0, target, 0, (int)&count_9, 1);
+        send_packet(SM_MSG_LOAD_FILE_PROMPT, 0, target, 0, (int)&count_9, 1);
         wait_for_network(0x7d0);
         count_9 = 0;
         *this_data = 3;
@@ -90,9 +89,9 @@ LAB_005069e7:
             if (file_block_size_6 != bytes_read) {
                 this_data[2] = (unsigned char)this_data[2] | 0x80;
             }
-            send_packet(0x17, 0, target, 0, this_data, bytes_read + 3);
+            send_packet(SM_MSG_LOAD_NET_FILE, 0, target, 0, this_data, bytes_read + 3);
             count_9++;
-            if (link_service_kind == 2) {
+            if (link_settings.service_kind == 2) {
                 Sleep(0x14);
             }
         } while (file_block_size_6 == bytes_read);

@@ -15,7 +15,7 @@ extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern char part_count[];
-extern char component_names[];
+extern int component_names[];
 extern int load_file_block();
 extern int show_message();
 extern int show_message_box();
@@ -51,13 +51,13 @@ int fit_part(int team, int seat, int component, int other_part, int show_picture
         return 0;
     }
     if (rules.newest_legal_part[component] < part_index && teams[team].control == 1) {
-        sprintf((int)other_name, load_text(0x1a50), *(int *)(component_names + component * 4));
+        sprintf((int)other_name, load_text(0x1a50), component_names[component]);
         if (show_message(main_window, (int)other_name, load_title(0x1a51), 0x104) == 7) {
             return 0;
         }
     }
     if (take_spare_parts(team, other_part) == 0) {
-        sprintf((int)other_name, load_text(0x3bb1), *(int *)(component_names + component * 4));
+        sprintf((int)other_name, load_text(0x3bb1), component_names[component]);
         show_message_box(main_window, (int)other_name, load_title(0x1a51), 0);
         return 0;
     }

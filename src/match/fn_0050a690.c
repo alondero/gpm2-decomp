@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "question.h"
+#include "message_type.h"
 
 extern unsigned char session_type;
 int answer_arrived_packets();
@@ -17,7 +18,7 @@ void __stdcall notice_timer(int window, int message, int timer, int time)
     if (network.mode != 0) {
         if (session_type != 0) {
             header.kind = 0x75;
-            start_network_transfer(0xfe, 0, &header, finish_network_transfer);
+            start_network_transfer(TO_OTHERS, 0, &header, finish_network_transfer);
         } else {
             close_notice();
             answer_arrived_packets();

@@ -14,7 +14,7 @@ extern char engine_names[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char component_names[];
+extern int component_names[];
 extern int draw_text();
 extern int driver_name();
 extern int load_backdrop();
@@ -130,7 +130,7 @@ void draw_car_out_panel(void)
                 }
                 break;
             }
-            sprintf(strchr((int)text_j, 0), load_text(0x26dd), *(int *)(component_names + the_component * 4));
+            sprintf(strchr((int)text_j, 0), load_text(0x26dd), component_names[the_component]);
             break;
         }
     }

@@ -17,8 +17,8 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-extern char facility_build_costs;
-extern char facility_sale_values;
+extern unsigned int facility_build_costs[];
+extern unsigned int facility_sale_values[];
 int advance_game(char key);
 unsigned int show_message(unsigned int handle, char *text, int *title, unsigned int flags);
 int show_page(unsigned int flags);
@@ -63,14 +63,14 @@ void facilities_page_action(void)
                 the_facility = page_controls[active_control].value;
             }
             if (teams[player_team].facility_state[the_facility] == 0) {
-                if (*(unsigned int *)(&facility_build_costs + the_facility * 4) >
+                if (facility_build_costs[the_facility] >
                     teams[player_team].cash) {
                     show_message(main_window, load_text(0x2419), load_title(0x2264), 0);
                 }
                 else {
-                    sprintf(this_text, load_text(0x1cd5), load_title(the_facility + 0x1cca), money_text(*(unsigned int *)(&facility_build_costs + the_facility * 4)), &title_buffer);
+                    sprintf(this_text, load_text(0x1cd5), load_title(the_facility + 0x1cca), money_text(facility_build_costs[the_facility]), &title_buffer);
                     if (show_message(main_window, this_text, load_text(0x1cd4), 4) == 6) {
-                        book_payment((int)player_team, 0x1b, *(unsigned int *)(&facility_build_costs + the_facility * 4));
+                        book_payment((int)player_team, 0x1b, facility_build_costs[the_facility]);
                         if (teams[player_team].cash != 0) {
                             teams[player_team].facility_state[the_facility] = 1;
                             teams[player_team].facility_races_left[the_facility] = 0x10;
@@ -81,9 +81,9 @@ void facilities_page_action(void)
                 }
             }
             else if (teams[player_team].facility_state[the_facility] == 2) {
-                sprintf(this_text, load_text(0x1cdb), load_title(the_facility + 0x1cca), money_text(*(unsigned int *)(&facility_sale_values + the_facility * 4)));
+                sprintf(this_text, load_text(0x1cdb), load_title(the_facility + 0x1cca), money_text(facility_sale_values[the_facility]));
                 if (show_message(main_window, this_text, load_text(0x1cd4), 4) == 6) {
-                    book_payment((int)player_team, 0x1c, *(unsigned int *)(&facility_sale_values + the_facility * 4));
+                    book_payment((int)player_team, 0x1c, facility_sale_values[the_facility]);
                     teams[player_team].facility_state[the_facility] = 0;
                     set_controls_on(active_control, active_control, 0, 0);
                     enable_control(active_control, 0);

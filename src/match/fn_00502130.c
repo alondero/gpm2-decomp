@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "text.h"
+#include "message_type.h"
 
 extern char app_title[];
 extern short player_team;
@@ -29,21 +30,21 @@ void finish_link_wait(int command)
     load_team_logo();
     close_notice();
     switch (command) {
-    case 0x58:
+    case MSG_LOAD_BEFORE_RACE:
         next_event();
-    case 0x59:
+    case MSG_LOAD_AFTER_RACE:
         close_notice();
         break;
-    case 0x6f:
+    case MSG_LOAD_AND_GO_ON:
         break;
-    case 0x20:
+    case MSG_HOST_LOADED_GAME:
         if (network.player != 0) {
             show_message(main_window, load_text(0x3b5e), app_title, 0);
         }
         page_background = 0xff;
         resume_saved_session();
         break;
-    case 0x70:
+    case MSG_LOAD_AFTER_SEASON:
         close_notice();
         if (find_ended_team() != -1) {
             end_careers();

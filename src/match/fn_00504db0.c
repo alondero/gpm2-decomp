@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "network_state.h"
+#include "message_window.h"
 
-extern unsigned int message_window;
 extern unsigned int class_instance;
 extern unsigned int main_window;
 extern char message_class_name[];
@@ -52,7 +52,7 @@ unsigned int register_chat_classes(HINSTANCE instance)
     the_window_class.cbWndExtra = 0;
     the_window_class.cbClsExtra = 0;
     RegisterClassA(&the_window_class);
-    message_window = 0;
+    message_window.window = 0;
     the_window_class.hIcon = (HICON)GetClassLongA(network.window, -0xe);
     the_window_class.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_WAIT);
     the_window_class.lpszMenuName = (LPCSTR)0x0;

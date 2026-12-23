@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "car.h"
+#include "message_type.h"
 
 typedef int code();
 
@@ -44,7 +45,7 @@ void open_race_page(void)
                 the_values[3] = (int)cars[this_loop * 3 + 2].position;
                 the_values[4] = (unsigned int)session_type;
                 if (race_page_is_opened_by_packet == 0) {
-                    send_packet(0x1d, 0, this_loop, 0, the_values, 0x14);
+                    send_packet(MSG_SHOW_PAGE, 0, this_loop, 0, the_values, 0x14);
                 }
             }
         }

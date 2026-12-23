@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x005025b0.
 
 #include "question.h"
+#include "message_type.h"
 
 extern int player_team;
 void finish_network_transfer();
@@ -26,5 +27,5 @@ void answer_arrived_packets()
         finish_network_transfer(&arriving_transfer);
         count++;
     }
-    send_packet(0x78, 0, 0xfe, 0, &player_team, 2);
+    send_packet(MSG_PACKETS_ANSWERED, 0, TO_OTHERS, 0, &player_team, 2);
 }

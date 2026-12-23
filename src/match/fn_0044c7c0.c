@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044c7c0.
 
+#include "message_type.h"
+
 void send_packet();
 
 void FUN_0044c7c0(int param_1)
@@ -8,6 +10,6 @@ void FUN_0044c7c0(int param_1)
     int data;
 
     if (param_1 == 0) {
-        send_packet(0xf, 0, 0xfe, 0, &data, 1);
+        send_packet(MSG_HOST_RESTARTS, 0, TO_OTHERS, 0, &data, 1);
     }
 }

@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x004d66d0.
 
 #include "popup.h"
+#include "message_type.h"
 
 extern int tag_player_it;
 extern int tag_player_touches();
@@ -94,7 +95,7 @@ void move_tag_player(int player, int key)
         player = tag_player_it;
         pass_tag();
         if (player == tag_player_it && packet.has_moved == 1) {
-            send_packet(0xfe, 0, 0xfb, 0, (int)&packet.has_moved, 0x14);
+            send_packet(MSG_TAG_PLAYERS, 0, TO_EVERYONE, 0, (int)&packet.has_moved, 0x14);
         }
     }
     else {

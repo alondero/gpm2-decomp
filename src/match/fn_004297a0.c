@@ -4,6 +4,7 @@
 #include "network_state.h"
 #include "driver.h"
 #include "team.h"
+#include "message_type.h"
 
 extern unsigned char page_text;
 extern unsigned char offered_driver;
@@ -39,6 +40,6 @@ void sign_next_contract(void)
         memcpy(contract_packet.contract, signed_contract.contract, 0x34);
         contract_packet.team_and_place[0] = (char)team;
         contract_packet.team_and_place[1] = (char)(signed_contract.place + 4);
-        send_packet(0x4a, 0, 0xfe, 0, contract_packet.team_and_place, 0x36);
+        send_packet(MSG_CONTRACT, 0, TO_OTHERS, 0, contract_packet.team_and_place, 0x36);
     }
 }

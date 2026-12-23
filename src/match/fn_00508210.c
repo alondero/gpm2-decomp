@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00508210.
 
 #include "question.h"
+#include "message_type.h"
 
 extern int connecting_timer_proc;
 extern int connecting_timer_id;
@@ -16,6 +17,6 @@ void __stdcall repeat_connection_question(int window, int message, int timer, in
 
     KillTimer(0, connecting_timer_id);
     question.kind = 1;
-    ask_other_players(0xfe, 0, &question, connection_question_answered);
+    ask_other_players(TO_OTHERS, 0, &question, connection_question_answered);
     connecting_timer_id = SetTimer(0, 1, 0x7d0, connecting_timer_proc);
 }

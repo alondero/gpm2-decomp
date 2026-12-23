@@ -12,7 +12,7 @@ extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern char component_names[];
-extern char research_line_names[];
+extern int research_line_names[];
 extern int draw_text();
 extern int draw_page_background();
 extern int part_name();
@@ -154,10 +154,10 @@ void draw_fia_notice_page(void)
             if ((rule_changes & 1 << (char)n) != 0) {
                 if (n < 9) {
                     if ((rules.banned_driver_aids & 1 << (char)n) != 0) {
-                        sprintf((int)trimmed, load_text(0x1b35), *(int *)(research_line_names + n * 4));
+                        sprintf((int)trimmed, load_text(0x1b35), research_line_names[n]);
                     }
                     else {
-                        sprintf((int)trimmed, load_text(0x1b36), *(int *)(research_line_names + n * 4));
+                        sprintf((int)trimmed, load_text(0x1b36), research_line_names[n]);
                     }
                     m += 0x10;
                     draw_text((int)trimmed, x, m, 0);

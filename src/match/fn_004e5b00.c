@@ -16,8 +16,8 @@ extern char manufacturer_names[];
 extern char text_buffer[];
 extern int app_instance;
 extern short current_year;
-extern char manager_names[];
-extern char component_names[];
+extern int manager_names[];
+extern int component_names[];
 extern int driver_name();
 extern int trim_name();
 extern int money_text();
@@ -54,7 +54,7 @@ void write_news_story(int list, int story, int driver, int team)
     if (other_team < 0xd) {
         trim_name((int)(team_names + teams[other_team].name * 0x14), (int)trimmed_4);
         this_trimmed = (int)trimmed_4;
-        trim_name(*(int *)(manager_names + teams[other_team].manager * 4), (int)trimmed_6);
+        trim_name(manager_names[teams[other_team].manager], (int)trimmed_6);
     }
     if (team < 0xd) {
         trim_name((int)(team_names + teams[team].name * 0x14), (int)trimmed_5);
@@ -282,7 +282,7 @@ void write_news_story(int list, int story, int driver, int team)
         strcpy((int)picture_7, "img12519.pcx");
         break;
     case 0x2c:
-        sprintf((int)this_text, load_text(0x271e), this_trimmed, *(int *)(component_names + team * 4));
+        sprintf((int)this_text, load_text(0x271e), this_trimmed, component_names[team]);
         strcpy((int)picture_7, "img12519.pcx");
         break;
     case 0x21:

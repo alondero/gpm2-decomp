@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d7f60.
 
-extern char mail_count;
+extern short mail_count[];
 extern unsigned int page_choice_2;
 extern int page_choice_3;
 extern short player_team;
@@ -19,12 +19,12 @@ int new_mail_page_action(void);
 
 void show_new_mail_page(void)
 {
-    if (*(short *)(&mail_count + player_team * 2) >= 1) {
-        page_choice_2 = (int)*(short *)(&mail_count + player_team * 2) | page_choice_3 << 8;
+    if (mail_count[player_team] >= 1) {
+        page_choice_2 = (int)mail_count[player_team] | page_choice_3 << 8;
         open_page(draw_mail_message_page, new_mail_page_action, no_key_action);
         add_control(1, "", 500, 0x199, 0, 0x4027, 0, 5, 0);
         add_control(2, "", 0x1ae, 0x199, 0, 0x4025, 0, 3, 0);
-        if (*(short *)(&mail_count + player_team * 2) < 2) {
+        if (mail_count[player_team] < 2) {
             disable_control(control_count - 1);
             disable_control(control_count - 2);
         }
@@ -32,7 +32,7 @@ void show_new_mail_page(void)
             if (page_choice_3 <= 0) {
                 dim_control(2, 0);
             }
-            if (*(short *)(&mail_count + player_team * 2) - 1 <= page_choice_3) {
+            if (mail_count[player_team] - 1 <= page_choice_3) {
                 dim_control(1, 0);
             }
         }

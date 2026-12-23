@@ -3,8 +3,8 @@
 
 extern int credits_page;
 extern int credits_pages;
-extern char credits_page_lines[];
-extern char credits_page_first[];
+extern int credits_page_lines[];
+extern int credits_page_first[];
 extern int panel_y;
 extern char text_buffer[];
 extern char text_colour;
@@ -29,11 +29,11 @@ void draw_credits_text(int flags)
     else {
         show_panel(4);
     }
-    string_id_5 += *(int *)(credits_page_first + credits_page * 4);
+    string_id_5 += credits_page_first[credits_page];
     y = panel_y + 0x28;
-    y += (0xc - *(int *)(credits_page_lines + credits_page * 4)) / 2 << 4;
+    y += (0xc - credits_page_lines[credits_page]) / 2 << 4;
     line = 0;
-    for (; *(int *)(credits_page_lines + credits_page * 4) > line; line++, string_id_5++) {
+    for (; credits_page_lines[credits_page] > line; line++, string_id_5++) {
         LoadStringA(app_instance, string_id_5, (int)text_buffer, 0xff);
         the_text = text_buffer;
         if (*the_text == 0x2a) {

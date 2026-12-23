@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "text.h"
+#include "message_type.h"
 
 extern char last_custom_file_name[];
 extern char app_title[];
@@ -240,7 +241,7 @@ int save_or_load(int mode, char *name)
             choose_track();
         }
         if (network.mode != 0 && network.player == 0) {
-            send_packet(0x76, 0, 0xfe, 0, (int)session_type, 1);
+            send_packet(MSG_LOAD_IS_COMING, 0, TO_OTHERS, 0, (int)session_type, 1);
         }
         resume_saved_session();
         if (network.mode != 0 && network.mode == 2 && *(unsigned char *)session_type != 0 && two_cars_view_on != 0) {
@@ -252,7 +253,7 @@ int save_or_load(int mode, char *name)
     }
     if (mode == 1 || mode == 4 || mode == 0x80 || mode == 0) {
         if (network.mode != 0 && network.player == 0 && network.mode == 2 && the_result == 0 && show_errors != 0) {
-            send_save_choice(0xfe, 1, 0, 0);
+            send_save_choice(TO_OTHERS, 1, 0, 0);
         }
         restart_timers();
     }

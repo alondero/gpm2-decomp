@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "car.h"
+#include "message_type.h"
 
 extern short car_count;
 extern char picking_car_on_track;
@@ -52,7 +53,7 @@ void pick_car_with_mouse(void)
         if (network.mode != 0) {
             page_packet.page = 6;
             page_packet.value = 0;
-            send_packet(0x1d, 0, 0xfe, 0, &page_packet.page, 8);
+            send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, &page_packet.page, 8);
         }
         show_race_page();
         restore_window(0);

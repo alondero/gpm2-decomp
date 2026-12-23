@@ -4,6 +4,7 @@
 #include "network_state.h"
 #include "text.h"
 #include "network.h"
+#include "message_type.h"
 
 extern char app_title[];
 extern char enough_players;
@@ -128,7 +129,7 @@ void receive_link_packet(unsigned char *packet)
         the_difficulty_packet.kind = 6;
         the_difficulty_packet.player = (char)network.player;
         the_difficulty_packet.difficulty_choice = difficulty_choice;
-        send_link_packet(0xfc, (int)&the_difficulty_packet.kind, 3);
+        send_link_packet(TO_HOST, (int)&the_difficulty_packet.kind, 3);
         show_link_teams_dialog();
         return;
     case 8:

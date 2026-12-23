@@ -13,8 +13,8 @@ extern short player_team;
 extern char text_colour;
 extern char title_buffer[];
 extern int app_instance;
-extern char component_names[];
-extern char research_line_names[];
+extern int component_names[];
+extern int research_line_names[];
 extern int draw_text();
 extern int draw_coloured_panel_text();
 extern int find_designer();
@@ -53,7 +53,7 @@ void draw_designer_mail(int team)
         draw_text((int)text_9, 0x78, a, 0);
         break;
     case 0:
-        sprintf((int)text_9, load_text(0xbb9), *(int *)(research_line_names + mail[team][page_choice_3].values[1] * 4));
+        sprintf((int)text_9, load_text(0xbb9), research_line_names[mail[team][page_choice_3].values[1]]);
         draw_text((int)text_9, 0x78, a, 0);
         a += 0x10;
         string_id_l = mail[team][page_choice_3].values[2];
@@ -161,7 +161,7 @@ void draw_designer_mail(int team)
         draw_text(load_text(0x20d4), 0x78, a, 0);
         break;
     case 4:
-        sprintf((int)text_9, load_text(0x2359), *(int *)(component_names + mail[team][page_choice_3].values[1] * 4));
+        sprintf((int)text_9, load_text(0x2359), component_names[mail[team][page_choice_3].values[1]]);
         draw_text((int)text_9, 0x78, a, 0);
         break;
     }

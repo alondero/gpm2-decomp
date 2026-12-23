@@ -3,6 +3,7 @@
 
 #include "window.h"
 #include "car.h"
+#include "message_type.h"
 
 extern char draw_race_page[];
 extern short focus_car;
@@ -42,7 +43,7 @@ void race_page_key(void)
             slower_packet.car = 0;
             slower_packet.action = 0x6d;
             slower_packet.race_speed = race_speed;
-            send_packet(0x33, 0, 0xfe, 0, (int)&slower_packet.car, 0xc);
+            send_packet(MSG_CAR_ACTION, 0, TO_OTHERS, 0, (int)&slower_packet.car, 0xc);
             break;
         case 0x27:
             race_speed = race_speed + 8 < 0x38 ? race_speed + 8 : 0x38;
@@ -50,7 +51,7 @@ void race_page_key(void)
             speed_packet.car = 0;
             speed_packet.action = 0x6d;
             speed_packet.race_speed = race_speed;
-            send_packet(0x33, 0, 0xfe, 0, (int)&speed_packet.car, 0xc);
+            send_packet(MSG_CAR_ACTION, 0, TO_OTHERS, 0, (int)&speed_packet.car, 0xc);
             break;
         }
     }

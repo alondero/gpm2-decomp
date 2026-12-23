@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "team.h"
+#include "message_type.h"
 
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 
@@ -34,7 +35,7 @@ void send_event(unsigned char type, unsigned char team, unsigned char value_2, i
         } while (the_value != -1 && (unsigned int)the_counter < 10);
         cursor_4 = 0;
         if (network.mode != 0) {
-            send_packet(0x53, 0, team, 0, &event_packet.type, 0x2c);
+            send_packet(MSG_EVENT, 0, team, 0, &event_packet.type, 0x2c);
         }
     }
 }

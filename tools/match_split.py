@@ -40,6 +40,7 @@ MEMBER = re.compile(r"\s*((?:unsigned |signed )?(?:char|short|int|long|float|dou
 WINDOWS = {"HDC": 4, "HWND": 4, "HANDLE": 4, "HMENU": 4, "HGDIOBJ": 4, "UINT": 4, "DWORD": 4, "LPARAM": 4, "WPARAM": 4,
            "HFILE": 4, "HBRUSH": 4, "HSZ": 4, "CHAR": 1, "size_t": 4, "va_list": 4, "WNDCLASSA": 40, "TEXTMETRICA": 56,
            "RECT": 16, "POINT": 8, "MSG": 28, "PAINTSTRUCT": 64, "BYTE": 1, "LONG": 4, "PALETTEENTRY": 4, "MCIERROR": 4,
+           "HPALETTE": 4, "HBITMAP": 4, "HCURSOR": 4, "INT_PTR": 4, "UINT_PTR": 4, "RGBQUAD": 4, "BITMAP": 24,
            "MCI_OPEN_PARMSA": 20, "MCI_PLAY_PARMS": 12, "LOGBRUSH": 12}
 PLACEHOLDER = re.compile(r"(?:local_\w+|[a-z]{1,4}Var\d+|unused\w*|pad\w*)$")
 
@@ -89,7 +90,9 @@ SIZED = {"start_network_transfer": (2, 24), "request_transfer": (2, 24), "ask_ot
          "event_handler": (1, 24), "extra_handler": (2, 24), "packet_handler": (0, 18),
          "create_window": (2, 16), "remember_window_place": (1, 16),
          "BeginPaint": (1, 64), "ClientToScreen": (1, 8), "CreateBrushIndirect": (0, 12), "DispatchMessageA": (0, 28),
-         "DrawTextA": (3, 16), "EndPaint": (1, 64), "FillRect": (1, 16), "FrameRect": (1, 16), "GetClientRect": (1, 16),
+         "CreateBitmapIndirect": (0, 24), "DrawTextA": (3, 16), "ExtTextOutA": (4, 16),
+         "GetClassInfoA": (2, 40), "GetComputerNameA": (1, 4), "GetTextExtentPoint32A": (3, 8), "WinGCreateBitmap": (1, 40),
+         "WinGRecommendDIBFormat": (0, 40), "EndPaint": (1, 64), "FillRect": (1, 16), "FrameRect": (1, 16), "GetClientRect": (1, 16),
          "GetCursorPos": (0, 8), "GetMessageA": (0, 28), "GetTextMetricsA": (1, 56), "GetUpdateRect": (1, 16),
          "GetWindowRect": (1, 16), "InvalidateRect": (1, 16), "IsDialogMessageA": (1, 28), "PeekMessageA": (0, 28),
          "RegisterClassA": (0, 40), "ScreenToClient": (1, 8), "TranslateMessage": (0, 28)}
@@ -192,14 +195,14 @@ def frame_order(text):
     return slots, function.body
 
 
-IN_PLACE = re.compile(r"(?:#pragma pack\(push, (\d)\)\s*)?\bstruct(?: \w+)? \{([^{}]*)\} (\w+);")
+IN_PLACE = re.compile(r"(?:#pragma pack\(push, (\d)\)\s*)?\bstruct(?: \w+)? \{([^{}]*)\} (\w+)((?:\[\w+\])*);")
 
 
 def layouts(text):
     """{local: (bytes, {member: offset}, names of the arrays)} of the structures that a function declares in place."""
     known, found = structures(), {}
     for item in IN_PLACE.finditer(text):
-        offset, widest, limit, places, arrays = 0, 1, int(item[1] or 8), {}, set()
+        offset, widest, limit, places, arrays = 0, 1, int(item[1] or match_records.PACKING), {}, set()
         for row in item[2].split(";")[:-1]:
             parts = MEMBER.match(row.replace("\n", " "))
             sizes = parts and size_of(parts[1], parts[2], parts[4], known)
@@ -212,7 +215,10 @@ def layouts(text):
                 arrays.add(parts[3])
             offset, widest = offset + sizes[0], max(widest, align)
         else:
-            found[item[3]] = (offset + -offset % widest, places, arrays)
+            total = offset + -offset % widest
+            for count in re.findall(r"\[(\w+)\]", item[4]):
+                total *= int(count, 0)
+            found[item[3]] = (total, places, arrays)
     return found
 
 
@@ -324,7 +330,7 @@ def inner(found, packed, structures):
         if not sizes:
             return None
         size, one = sizes
-        step = min(one, 4)
+        step = min(one, match_records.PACKING)
         widest = max(widest, step)
         if kind == "union":
             end = natural = max(end, size)
@@ -378,10 +384,10 @@ def segments(body, packed, structures, lengths=None):
             return None
         size, one = sizes
         if not packed:
-            step = min(one, 4) if not words.startswith("struct") else 4
+            step = min(one, match_records.PACKING) if not words.startswith("struct") else match_records.PACKING
             offset += -offset % step
         padding = bool(re.match(r"pad", name)) and words.endswith("char")
-        members.append((name, "%s %s%s%s" % (words, stars, name, dimensions), offset, size, min(one, 4), padding))
+        members.append((name, "%s %s%s%s" % (words, stars, name, dimensions), offset, size, min(one, match_records.PACKING), padding))
         offset += size
     spans = [(place, place + (lengths or {})[name]) for name, _, place, _, _, _ in members if name in (lengths or {})]
     groups = []
@@ -440,7 +446,7 @@ def known_structures(text):
     """The structures of the headers and the ones that this file declares itself."""
     known = dict(structures())
     for found in re.finditer(r"(?m)^(?:#pragma pack\(push, (\d)\)\n)?struct (\w+) \{([^{}]*)\};", text):
-        offset, widest, limit = 0, 1, int(found[1] or 8)
+        offset, widest, limit = 0, 1, int(found[1] or match_records.PACKING)
         for item in found[3].split(";")[:-1]:
             parts = MEMBER.match(item.replace("\n", " "))
             sizes = parts and size_of(parts[1], parts[2], parts[4], known)

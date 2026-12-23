@@ -51,6 +51,12 @@ def test_the_excerpt_agrees_with_the_whole_function(folder):
     assert good == 0 and bad > 0
 
 
+def test_the_lowest_named_local_ends_the_slots_that_the_compiler_made():
+    """race_step keeps the old value of this_swap++ in such a slot, and its place depends on the whole function."""
+    text = "void f()\n{\n    struct {\n        int x;\n        short y;\n    } rows[3];\n    int i;\n\n    i = 0;\n}\n"
+    assert match_excerpt.lowest_local(text) == -(3 * 6 + 2 + 4)     # six bytes a row, packed to two; every local ends on a word
+
+
 @oracle
 def test_a_statement_that_no_order_gives_gets_its_mark_back(folder):
     """player_team is a widened short, so the compiler loads it before any plain index (show_insurance_page)."""

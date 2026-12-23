@@ -4,11 +4,9 @@
 #include "network_state.h"
 
 
-#pragma pack(push, 1)
 struct player_record {
     char data[34];
 };
-#pragma pack(pop)
 
 extern struct player_record link_players[];
 

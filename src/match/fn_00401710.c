@@ -5,6 +5,7 @@
 #include "rect.h"
 #include "text.h"
 #include "window.h"
+#include "message_type.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -188,7 +189,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
                 load_backdrop((int)file_2, 0);
                 if (page_draw == (int)draw_tag_page) {
                     save_screen();
-                    send_file(0xfe, (int)file_2, 0xfd);
+                    send_file(TO_OTHERS, (int)file_2, MSG_BACKDROP);
                 }
                 else {
                     save_screen();

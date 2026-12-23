@@ -5,6 +5,7 @@
 #include "text.h"
 #include "staff.h"
 #include "team.h"
+#include "message_type.h"
 
 extern char mechanic_names[];
 extern short race_index;
@@ -195,7 +196,7 @@ void reassign_staff(void)
                 the_lists.count++;
             }
             if (network.mode != 0 && the_lists.team >= 0) {
-                send_packet(0x54, 0, the_lists.team, 0, (int)&the_lists.count, 0x84);
+                send_packet(MSG_ENDED_CONTRACTS, 0, the_lists.team, 0, (int)&the_lists.count, 0x84);
             }
         }
     }

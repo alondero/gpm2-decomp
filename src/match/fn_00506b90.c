@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00506b90.
 
 #include "question.h"
+#include "message_type.h"
 
 int send_packet();
 
@@ -18,9 +19,9 @@ void start_network_transfer(int target, int flags, struct network_question *ques
     }
     outgoing_transfer.question = *question;
     if (mode == 0) {
-        this_type = 7;
+        this_type = MSG_REQUEST;
     } else {
-        this_type = 3;
+        this_type = MSG_QUESTION;
         flags |= 2;
     }
     send_packet(this_type, 1, target, flags, &outgoing_transfer, 0x84);

@@ -3,7 +3,7 @@
 
 #include "control.h"
 
-extern char mail_count;
+extern short mail_count[];
 extern short page_context;
 extern int control_pictures;
 extern short player_team;
@@ -49,7 +49,7 @@ void main_page_action(void)
     case 0xc:
         next_player_team();
         start_time_limit();
-        if (*(short *)(&mail_count + player_team * 2) != 0) {
+        if (mail_count[player_team] != 0) {
             page_controls[10].pressed_picture = 0xfffffffd;
             page_controls[10].picture = 0xfffffffc;
         }

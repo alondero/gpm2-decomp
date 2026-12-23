@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "network.h"
+#include "message_type.h"
 
 extern int chat_to_back_after_sending;
 extern int chat_ping_after_sending;
@@ -30,7 +31,7 @@ void send_chat_line(void)
     buf_2[the_len] = 0;
     for (target = 0; !(target >= network.players); target++) {
         if (target == network.player || ((1 << target) & chat_targets) != 0) {
-            send_packet(0, 1, target, 0, (int)buf_2);
+            send_packet(MSG_CHAT_LINE, 1, target, 0, (int)buf_2);
         }
     }
     if (chat_ping_after_sending != 0) {

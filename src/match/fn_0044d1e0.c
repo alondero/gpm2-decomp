@@ -2,10 +2,11 @@
 // Oracle function at virtual address 0x0044d1e0.
 
 #include "network_state.h"
+#include "link_settings.h"
+#include "message_type.h"
 
 extern char window_title_prefix[];
 extern int session_details;
-extern char link_choice[];
 extern int link_teams_dialog_handle;
 extern int main_window;
 extern int run_timer();
@@ -48,7 +49,7 @@ int __stdcall link_teams_dialog(int handle, int param_2, int timer, int param_4)
             SetWindowTextA(dialog_item, *(int *)(session_details + 0x30));
         }
         the_length = strlen(window_title_prefix);
-        strcpy((int)(link_choice + 0xfc), *(int *)(session_details + 0x30) + the_length);
+        strcpy((int)link_settings.master_computer, *(int *)(session_details + 0x30) + the_length);
         return 1;
     case 0x113:
         run_timer(timer);
@@ -62,7 +63,7 @@ int __stdcall link_teams_dialog(int handle, int param_2, int timer, int param_4)
                 packet_n.player = network.player;
                 packet_n.wparam = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
                 packet_n.wparam = SendDlgItemMessageA(handle, 0x3f5, 0x150, packet_n.wparam, 0);
-                send_link_packet(0xfc, (int)&packet_n.data, 3);
+                send_link_packet(TO_HOST, (int)&packet_n.data, 3);
                 break;
             }
             return 1;

@@ -12,6 +12,7 @@
 #include "result.h"
 #include "car.h"
 #include "driver.h"
+#include "message_type.h"
 
 extern unsigned int car_is_stalled_on_grid;
 extern unsigned int stalled_grid_car;
@@ -78,7 +79,7 @@ void stall_cars(void)
             }
             report_incident(0xc, loop_4, 0xffffffff);
             if (network.mode != 0) {
-                send_race_text(1, 0xfb, main_window, text_9, load_text(0x2347), 0);
+                send_race_text(1, TO_EVERYONE, main_window, text_9, load_text(0x2347), 0);
             }
             else if (race_view_on != 0) {
                 show_network_message(main_window, text_9, load_text(0x2347), 0);

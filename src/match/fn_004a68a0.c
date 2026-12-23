@@ -7,6 +7,7 @@
 #include "driver.h"
 #include "sponsor.h"
 #include "transport.h"
+#include "message_type.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -166,7 +167,7 @@ void transport_page_action(void)
         if (network.mode != 0 && network.player != 0) {
             packet.team = page_choice_1;
             memcpy((int)packet.wanted, (int)(transport_plans[page_choice_1].wanted), 0xe);
-            send_packet(0x8b, 0, 0xfc, 0, (int)&packet.team, 0x10);
+            send_packet(MSG_TRANSPORT_PLAN, 0, TO_HOST, 0, (int)&packet.team, 0x10);
             wait_for_network(0x5dc);
         }
         if (team_transport[page_choice_1].taken[3] == 3 && rand() * 7 / 0x7fff == 0) {

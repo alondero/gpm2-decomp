@@ -4,7 +4,7 @@
 #include "control.h"
 #include "team.h"
 
-extern char chosen_value[];
+extern int chosen_value;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int mouse_x;
@@ -31,10 +31,10 @@ void team_logo_panel_action(void)
     int logos_top;
 
     logo_column = (mouse_x - panel_controls[2].left) / 0x26;
-    picture_4 = *(int *)chosen_value;
+    picture_4 = chosen_value;
     switch (panel_control) {
     case 0:
-        teams[page_choice_1].logo = *(char *)chosen_value;
+        teams[page_choice_1].logo = (char)chosen_value;
     case 1:
         close_panel(4);
         if (page_choice_2 == 0) {
@@ -52,47 +52,47 @@ void team_logo_panel_action(void)
         }
         return;
     case 2:
-        *(int *)chosen_value = logo_column;
+        chosen_value = logo_column;
         break;
     case 3:
-        *(int *)chosen_value = logo_column + 8;
+        chosen_value = logo_column + 8;
         break;
     case 4:
-        *(int *)chosen_value = logo_column + 0x10;
+        chosen_value = logo_column + 0x10;
         break;
     case 5:
-        *(int *)chosen_value = logo_column + 0x18;
+        chosen_value = logo_column + 0x18;
         break;
     case 6:
-        *(int *)chosen_value = logo_column + 0x20;
+        chosen_value = logo_column + 0x20;
         break;
     case 7:
-        if (*(int *)chosen_value % 8 != 0) {
-            (*(int *)chosen_value)--;
+        if (chosen_value % 8 != 0) {
+            chosen_value--;
         }
         else {
             panel_control = 0;
         }
         break;
     case 8:
-        if (*(int *)chosen_value % 8 != 7) {
-            (*(int *)chosen_value)++;
+        if (chosen_value % 8 != 7) {
+            chosen_value++;
         }
         else {
             panel_control = 0;
         }
         break;
     case 9:
-        if (*(int *)chosen_value > 7) {
-            *(int *)chosen_value -= 8;
+        if (chosen_value > 7) {
+            chosen_value -= 8;
         }
         else {
             panel_control = 0;
         }
         break;
     case 0xa:
-        if (*(int *)chosen_value < 0x20) {
-            *(int *)chosen_value += 8;
+        if (chosen_value < 0x20) {
+            chosen_value += 8;
         }
         else {
             panel_control = 0;
@@ -106,8 +106,8 @@ void team_logo_panel_action(void)
         n = picture_4 / 8 * 0x26 + logos_top;
         shade_box(k - 2, n - 2, 0x24, 0x24, 0x700);
         draw_picture(picture_4, k, n, 0x20, 0x20, graphics_buffer);
-        k = *(int *)chosen_value % 8 * 0x26 + first_x;
-        n = *(int *)chosen_value / 8 * 0x26 + logos_top;
+        k = chosen_value % 8 * 0x26 + first_x;
+        n = chosen_value / 8 * 0x26 + logos_top;
         draw_outline(k - 2, n - 2, 0x24, 0x24, 0xb);
         refresh_panel();
     }

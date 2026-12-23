@@ -22,9 +22,9 @@ extern short player_team;
 extern char text_colour;
 extern char staff_kind;
 extern int app_instance;
-extern char manager_names[];
+extern int manager_names[];
 extern char component_names[];
-extern char research_line_names[];
+extern int research_line_names[];
 extern int draw_text();
 extern int driver_name();
 extern int draw_page_background();
@@ -60,7 +60,7 @@ void draw_illegal_car_letter_page(void)
     this_count = 0;
     draw_page_background(0x20);
     text_colour = 0xb;
-    sprintf((int)letter_text_6, load_text(0x1996), *(int *)(manager_names + teams[player_team].manager * 4));
+    sprintf((int)letter_text_6, load_text(0x1996), manager_names[teams[player_team].manager]);
     draw_text((int)letter_text_6, 0x91, 0x5e, 0);
     a += 0xf;
     switch (illegal_letter_number) {
@@ -78,7 +78,7 @@ void draw_illegal_car_letter_page(void)
             if ((illegal_parts & 1 << (char)c) != 0) {
                 if (c < 9) {
                     a += 0xf;
-                    draw_text(*(int *)(research_line_names + c * 4), p, a, 0);
+                    draw_text(research_line_names[c], p, a, 0);
                 }
                 else {
                     a += 0xf;
@@ -113,10 +113,10 @@ void draw_illegal_car_letter_page(void)
     case 0x4c:
         strcpy((int)letter_text_6, load_text(0x199e));
         if (staff_kind == 8) {
-            text_9 = *(int *)(manager_names + teams[drivers[letter_subject].team].manager * 4);
+            text_9 = manager_names[teams[drivers[letter_subject].team].manager];
         }
         else {
-            text_9 = *(int *)(manager_names + teams[letter_subject].manager * 4);
+            text_9 = manager_names[teams[letter_subject].manager];
         }
         sprintf(strchr((int)letter_text_6, 0), " %s", text_9);
         trim_name((int)letter_text_6, (int)letter_text_6);
@@ -172,7 +172,7 @@ void draw_illegal_car_letter_page(void)
         sprintf((int)letter_text_6, load_text(0x2436), drivers[offered_driver].contract_races_left, driver_name(offered_driver));
         a += 0x1e;
         draw_text((int)letter_text_6, 0x91, a, 0);
-        text_9 = *(int *)(manager_names + teams[drivers[offered_driver].team].manager * 4);
+        text_9 = manager_names[teams[drivers[offered_driver].team].manager];
         a += 0x2d;
         draw_coloured_panel_text(text_9, 0x91, a, 0xb);
         a += 0xf;

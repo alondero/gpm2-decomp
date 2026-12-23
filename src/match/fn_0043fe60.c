@@ -7,7 +7,7 @@ extern int panel_y;
 extern char text_colour;
 extern int panel_x;
 extern int graphics_buffer;
-extern char country_names[];
+extern int country_names[];
 extern int draw_centred_text();
 extern int draw_bevel();
 extern int draw_picture();
@@ -35,7 +35,7 @@ void draw_nationality(int picture, int redraw)
     else {
         text_colour = 0xb;
     }
-    draw_centred_text(*(int *)(country_names + picture * 4), x + 0x20, y + 0x23, 0);
+    draw_centred_text(country_names[picture], x + 0x20, y + 0x23, 0);
     if (redraw != 0) {
         show_area(x - 3, y - 3, 0x46, 0x34);
     }

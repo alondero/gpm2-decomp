@@ -15,7 +15,6 @@ struct high_score {
     short wins;                         /* +0x2e */
     char date[10];                      /* +0x30 from _strdate */
     unsigned char is_new;               /* +0x3a insert_high_score counts the row and clears this */
-    char unknown_3b;                    /* +0x3b */
 };
 
 struct high_score_table {

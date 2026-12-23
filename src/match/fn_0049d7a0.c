@@ -3,7 +3,7 @@
 
 extern short track_points;
 extern short track_path;
-extern char track_path_y;
+extern short track_path_y[];
 
 int find_track_point(int x, int y)
 {
@@ -11,7 +11,7 @@ int find_track_point(int x, int y)
 
     for (index = 0; index < (int)track_points; index = index + 2) {
         if (((int)(&track_path)[index] == x) &&
-            ((int)*(short *)(&track_path_y + index * 2) == y)) {
+            ((int)track_path_y[index] == y)) {
             return index;
         }
     }

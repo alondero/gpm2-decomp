@@ -34,6 +34,9 @@ CAST = r"\(\s*(?P<type>(?:(?:unsigned|signed)\s+)?(?:char|short|int|long)(?:\s+i
 # Types, read from the headers
 # --------------------------------------------------------------------------
 
+PACKING = 2  # the original build used /Zp2 (docs/MATCHING.md): no member is aligned to more than two bytes
+
+
 class Type:
     """A C type: scalar (name), pointer (to), array (of, count) or structure (name, members)."""
 
@@ -70,7 +73,7 @@ class Headers:
         return kind
 
     def alignment(self, kind):
-        """The multiple at which the compiler puts a member when nothing packs the structure."""
+        """The multiple at which the compiler would put a member if no packing limited it."""
         if kind.kind == "array":
             return self.alignment(kind.of)
         if kind.kind == "struct":
@@ -79,7 +82,8 @@ class Headers:
 
     def read(self, path):
         text = re.sub(r"/\*.*?\*/|//[^\n]*", "", path.read_text(encoding="utf-8"), flags=re.S)
-        packed = "#pragma pack(push, 1)" in text
+        pragma = re.search(r"#pragma pack\(push, (\d+)\)", text)
+        packing = int(pragma[1]) if pragma else PACKING
         text = re.sub(r"\s+", " ", text)  # aligned columns make the patterns below backtrack
         text = re.sub(r"\(\*(\w+)\)\([^();]*\);", r"*\1;", text)  # to a layout, a function pointer is a pointer
         for found in re.finditer(r"struct (\w+) \{(.*?)\};|extern ([^;]*?)(\*?)\s*(\w+)((?:\[\w*\])*);", text, re.S):
@@ -87,10 +91,10 @@ class Headers:
                 members, offset = [], 0
                 for words, stars, name, dimensions in re.findall(r"([\w ]+?)\s*(\*?)\s*(\w+)((?:\[\w+\])*);", found[2]):
                     kind = self.declarator(words, stars, dimensions)
-                    offset += 0 if packed else -offset % self.alignment(kind)
+                    offset += -offset % min(self.alignment(kind), packing)
                     members.append((offset, name, kind))
                     offset += kind.size
-                offset += 0 if packed else -offset % max([self.alignment(kind) for _, _, kind in members] or [1])
+                offset += -offset % min(max([self.alignment(kind) for _, _, kind in members] or [1]), packing)
                 self.structures[found[1]] = Type("struct", "struct " + found[1], offset, members=members)
             elif "_padding_" not in found[0]:
                 va = match.symbol_va(found[5])

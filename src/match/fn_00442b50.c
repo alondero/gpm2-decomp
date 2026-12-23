@@ -12,7 +12,7 @@ extern short player_team;
 extern char text_colour;
 extern int app_instance;
 extern char testing_costs[];
-extern char country_names[];
+extern int country_names[];
 extern int cost_of_testing();
 extern int draw_shaded_text();
 extern int show_area();
@@ -44,7 +44,7 @@ void draw_circuit_details(int redraw)
     k += 0x20;
     draw_shaded_text((int)(tracks[the_track].name), 0x1f4, k, 0x6a, 0x700);
     k += 0x20;
-    draw_shaded_text(*(int *)(country_names + tracks[the_track].country * 4), 0x1f4, k, 0x6a, 0x700);
+    draw_shaded_text(country_names[tracks[the_track].country], 0x1f4, k, 0x6a, 0x700);
     k += 0x20;
     draw_shaded_text((int)(tracks[the_track].last_winner), 0x1f4, k, 0x6a, 0x700);
     if (strncmp((int)(tracks[the_track].qualifying_record_driver), load_text(0x384), 0xa) != 0) {

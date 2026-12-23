@@ -10,7 +10,7 @@
 #include "car.h"
 
 extern short view_car;
-extern char focus_choices;
+extern unsigned short focus_choices[];
 extern short focus_choice_count;
 extern short focus_choice;
 extern short car_count;
@@ -46,7 +46,7 @@ void show_pick_focus_car_panel(void)
     }
     qsort(ranking, count, 6, (void *)compare_unsigned);
     for (the_car = 0; the_car < (int)count; the_car = the_car + 1) {
-        *(unsigned short *)(&focus_choices + the_car * 2) = (unsigned short)ranking[the_car].item;
+        focus_choices[the_car] = (unsigned short)ranking[the_car].item;
         if (ranking[the_car].item == view_car) {
             focus_choice = (unsigned short)the_car;
         }

@@ -9,22 +9,22 @@ extern char tick_cross_pictures[];
 extern short player_team;
 extern char menu_mode;
 extern unsigned char part_count;
-extern char short_rating_bars[];
-extern char rating_bars[];
-extern char long_rating_bars[];
-extern char ability_names[];
-extern char morale_names[];
-extern char supplier_bars[];
-extern char manager_names[];
-extern char side_pod_names[];
-extern char front_wing_names[];
-extern char rear_wing_names[];
-extern char stepped_bottom_names[];
-extern char skirt_names[];
-extern char vane_names[];
-extern char fuel_tank_names[];
-extern char nose_cone_names[];
-extern char sponsor_names[];
+extern int short_rating_bars[];
+extern int rating_bars[];
+extern int long_rating_bars[];
+extern int ability_names[];
+extern int morale_names[];
+extern int supplier_bars[];
+extern int manager_names[];
+extern int side_pod_names[];
+extern int front_wing_names[];
+extern int rear_wing_names[];
+extern int stepped_bottom_names[];
+extern int skirt_names[];
+extern int vane_names[];
+extern int fuel_tank_names[];
+extern int nose_cone_names[];
+extern int sponsor_names[];
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 extern int load_file();
@@ -73,24 +73,24 @@ void prepare_game_data(void)
         trim_name((int)(invented_names + i * 0x14), (int)(invented_names + i * 0x14));
     }
     for (i = 0; i < 0x1a; i++) {
-        trim_name(*(int *)(sponsor_names + i * 4), *(int *)(sponsor_names + i * 4));
+        trim_name(sponsor_names[i], sponsor_names[i]);
     }
     for (i = 0; i < 0xd; i++) {
-        trim_name(*(int *)(manager_names + i * 4), *(int *)(manager_names + i * 4));
+        trim_name(manager_names[i], manager_names[i]);
         trim_name((int)(original_manager_names + i * 0x14), (int)(original_manager_names + i * 0x14));
     }
     for (i = 0; i < 5; i++) {
-        strcpy(*(int *)(short_rating_bars + i * 4), (int)whole_bar);
-        *(char *)(*(int *)(short_rating_bars + i * 4) + i + 1) = 0;
-        strcpy(*(int *)(morale_names + i * 4), *(int *)(short_rating_bars + i * 4));
+        strcpy(short_rating_bars[i], (int)whole_bar);
+        *(char *)(short_rating_bars[i] + i + 1) = 0;
+        strcpy(morale_names[i], short_rating_bars[i]);
     }
     for (i = 0; i < 0xa; i++) {
-        strcpy(*(int *)(rating_bars + i * 4), (int)half_bars[i]);
-        strcpy(*(int *)(ability_names + i * 4), *(int *)(rating_bars + i * 4));
-        strcpy(*(int *)(supplier_bars + i * 4), *(int *)(rating_bars + i * 4));
-        strcpy(*(int *)(long_rating_bars + i * 4), *(int *)(rating_bars + i * 4));
-        for (j = 0; strlen(*(int *)(rating_bars + i * 4)) > j; j++) {
-            *(char *)(*(int *)(long_rating_bars + i * 4) + j) = *(char *)(*(int *)(long_rating_bars + i * 4) + j) + 2;
+        strcpy(rating_bars[i], (int)half_bars[i]);
+        strcpy(ability_names[i], rating_bars[i]);
+        strcpy(supplier_bars[i], rating_bars[i]);
+        strcpy(long_rating_bars[i], rating_bars[i]);
+        for (j = 0; strlen(rating_bars[i]) > j; j++) {
+            *(char *)(long_rating_bars[i] + j) = *(char *)(long_rating_bars[i] + j) + 2;
         }
     }
     name_suppliers();
@@ -212,35 +212,35 @@ void prepare_game_data(void)
     parts[(&part_count)[15] + 239].cost = 0;
     set_part_scores();
     for (i = 0; i < 0x10; i++) {
-        if (*(char *)(*(int *)(side_pod_names + i * 4)) == 0x2d) {
+        if (*(char *)(side_pod_names[i]) == 0x2d) {
             parts[i + 176].score = 0xffff;
             parts[i + 176].cost = -1;
         }
-        if (*(char *)(*(int *)(front_wing_names + i * 4)) == 0x2d) {
+        if (*(char *)(front_wing_names[i]) == 0x2d) {
             parts[i + 208].score = 0xffff;
             parts[i + 208].cost = -1;
         }
-        if (*(char *)(*(int *)(rear_wing_names + i * 4)) == 0x2d) {
+        if (*(char *)(rear_wing_names[i]) == 0x2d) {
             parts[i + 224].score = 0xffff;
             parts[i + 224].cost = -1;
         }
-        if (*(char *)(*(int *)(vane_names + i * 4)) == 0x2d) {
+        if (*(char *)(vane_names[i]) == 0x2d) {
             parts[i + 272].score = 0xffff;
             parts[i + 272].cost = -1;
         }
-        if (*(char *)(*(int *)(skirt_names + i * 4)) == 0x2d) {
+        if (*(char *)(skirt_names[i]) == 0x2d) {
             parts[i + 256].score = 0xffff;
             parts[i + 256].cost = -1;
         }
-        if (*(char *)(*(int *)(stepped_bottom_names + i * 4)) == 0x2d) {
+        if (*(char *)(stepped_bottom_names[i]) == 0x2d) {
             parts[i + 240].score = 0xffff;
             parts[i + 240].cost = -1;
         }
-        if (*(char *)(*(int *)(nose_cone_names + i * 4)) == 0x2d) {
+        if (*(char *)(nose_cone_names[i]) == 0x2d) {
             parts[i + 288].score = 0xffff;
             parts[i + 288].cost = -1;
         }
-        if (*(char *)(*(int *)(fuel_tank_names + i * 4)) == 0x2d) {
+        if (*(char *)(fuel_tank_names[i]) == 0x2d) {
             parts[i + 160].score = 0xffff;
             parts[i + 160].cost = -1;
         }

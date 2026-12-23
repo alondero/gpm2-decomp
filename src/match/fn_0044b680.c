@@ -3,8 +3,8 @@
 
 #include "network_state.h"
 #include "control.h"
+#include "link_settings.h"
 
-extern int link_choice;
 extern int players_connected;
 extern int page_choice_1;
 extern int panel_y;
@@ -40,7 +40,7 @@ void old_link_play_panel_action(void)
             case 1:
             case 2:
                 players_connected = 0;
-                link_choice = 1;
+                link_settings.kind = 1;
                 if (connect_to_player(panel_control == 2 ? 1 : 0) != 0) {
                     close_panel(4);
                     network.players = 2;
@@ -82,7 +82,7 @@ void old_link_play_panel_action(void)
         players_connected = 0;
         switch (page_choice_1) {
         case 1:
-            link_choice = 1;
+            link_settings.kind = 1;
             if (connect_to_player(0) != 0) {
                 network.players = 2;
                 show_link_team_selection_panel();
@@ -92,7 +92,7 @@ void old_link_play_panel_action(void)
             }
             break;
         case 2:
-            link_choice = 2;
+            link_settings.kind = 2;
             use_game_link_handlers();
             answer = ask_master_or_slave();
             switch (answer) {

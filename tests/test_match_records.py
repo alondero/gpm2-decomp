@@ -46,12 +46,12 @@ def first(headers, expression, declarations="extern char DAT_00600000[];\n"):
     return (text[:start] + new + text[end:]).split("{\n    ")[1].split(";\n}")[0]
 
 
-def test_a_header_without_pack_is_aligned_like_the_compiler_does_it(tmp_path):
+def test_a_header_without_pack_is_aligned_like_the_original_build(tmp_path):
     body = "struct shape { char kind; short size; char name[3]; int value; char last; };\n"
     (tmp_path / "one.h").write_text(body, encoding="utf-8")
     (tmp_path / "two.h").write_text("#pragma pack(push, 1)\n" + body.replace("shape", "tight") + "#pragma pack(pop)\n", encoding="utf-8")
     found = match_records.Headers(tmp_path).structures
-    assert [offset for offset, _, _ in found["shape"].members] == [0, 2, 4, 8, 12] and found["shape"].size == 16
+    assert [offset for offset, _, _ in found["shape"].members] == [0, 2, 4, 8, 12] and found["shape"].size == 14
     assert [offset for offset, _, _ in found["tight"].members] == [0, 1, 3, 6, 10] and found["tight"].size == 11
 
 
@@ -258,3 +258,33 @@ def test_no_table_reaches_over_another_named_global():
     blocks = {name: (va, va + kind.size) for name, (va, kind) in tables.items() if kind.kind != "pointer"}
     inside = [(name, named[va]) for name, (start, end) in blocks.items() for va in named if start < va < end]
     assert inside == []
+
+
+def test_the_original_build_packed_structures_to_two_bytes():
+    """45 integers of the game's tables lie at 4n + 2, and no short or int at an odd place: that is /Zp2."""
+    assert "/Zp%d" % match_records.PACKING in match.load_config()["original"]["flags"]
+    structures, halfway, odd = match_records.Headers().structures, [], []
+
+    for name, kind in structures.items():
+        for offset, member, inside in kind.members:
+            element = inside.of if inside.kind == "array" else inside
+            size = element.size if element.kind in ("scalar", "pointer") else 0
+            halfway += [(name, member)] * (size == 4 and offset % 4 == 2)
+            odd += [(name, member)] * (size > 1 and offset % 2)
+    assert len(halfway) >= 45 and odd == []
+
+
+def test_no_source_packs_its_structures_by_hand():
+    texts = {path.name: path.read_text(encoding="utf-8") for path in list(match.source_files()) + sorted(match.SRC.glob("*.h"))}
+    assert [name for name, text in texts.items() if "#pragma pack" in text] == []
+
+
+def test_no_header_names_a_padding_byte():
+    """A char at an odd place in front of a wider member is padding. The one that is listed is written by name."""
+    found = []
+    for name, kind in match_records.Headers().structures.items():
+        for (offset, member, inside), (_, _, following) in zip(kind.members, kind.members[1:]):
+            wide = following.of if following.kind == "array" else following
+            if member.startswith("unknown") and inside.size == 1 and offset % 2 and wide.kind != "struct" and wide.size > 1:
+                found.append((name, member))
+    assert found == [("packet_header", "unknown_01")]

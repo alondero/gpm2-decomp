@@ -10,9 +10,9 @@
 #include "place.h"
 #include "car.h"
 
-extern char grid_slots;
+extern unsigned short grid_slots[];
 extern short track_path;
-extern char track_path_y;
+extern unsigned short track_path_y[];
 extern char file_name_buffer;
 extern short track_number;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
@@ -46,19 +46,19 @@ void save_or_load_grid(int choice)
     the_unpack_index = the_packed_index;
     for (; row_o < the_count; row_o = row_o + 1) {
         unread_place = point_beside_car(row_o, (int)cars[row_o].lane_offset);
-        *(unsigned short *)(&grid_slots + the_packed_index * 2) =
+        grid_slots[the_packed_index] =
             cars[row_o].track_position;
         the_packed_index = the_packed_index + 1;
-        *(unsigned short *)(&grid_slots + the_packed_index * 2) =
+        grid_slots[the_packed_index] =
             cars[row_o].x;
         the_packed_index = the_packed_index + 1;
-        *(unsigned short *)(&grid_slots + the_packed_index * 2) =
+        grid_slots[the_packed_index] =
             cars[row_o].y;
         the_packed_index = the_packed_index + 1;
-        *(unsigned short *)(&grid_slots + the_packed_index * 2) =
+        grid_slots[the_packed_index] =
             cars[row_o].heading;
         the_packed_index = the_packed_index + 1;
-        *(unsigned short *)(&grid_slots + the_packed_index * 2) =
+        grid_slots[the_packed_index] =
             cars[row_o].lane_offset;
         the_packed_index = the_packed_index + 1;
     }
@@ -73,18 +73,18 @@ void save_or_load_grid(int choice)
     if ((choice == 1) || (choice == 3)) {
         for (row_o = 0; row_o < the_count; row_o = row_o + 1) {
             cars[row_o].track_position =
-                *(unsigned short *)(&grid_slots + the_unpack_index * 2);
+                grid_slots[the_unpack_index];
             the_unpack_index = the_unpack_index + 1;
             cars[row_o].x =
                 (&track_path)[cars[row_o].track_position];
             cars[row_o].y =
-                *(unsigned short *)(&track_path_y + cars[row_o].track_position * 2);
+                track_path_y[cars[row_o].track_position];
             the_unpack_index = the_unpack_index + 2;
             cars[row_o].heading =
-                *(unsigned short *)(&grid_slots + the_unpack_index * 2);
+                grid_slots[the_unpack_index];
             the_unpack_index = the_unpack_index + 1;
             cars[row_o].lane_offset =
-                *(unsigned short *)(&grid_slots + the_unpack_index * 2);
+                grid_slots[the_unpack_index];
             the_unpack_index = the_unpack_index + 1;
         }
     }

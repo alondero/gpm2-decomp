@@ -20,6 +20,7 @@
 #include "car.h"
 #include "text.h"
 #include "team.h"
+#include "message_type.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -258,7 +259,7 @@ char finish_lap(int car)
                     sprintf(this_text, load_text(0x2309),
                         driver_name((int)cars[this_car].driver));
                     if (network.mode != 0) {
-                        send_race_text(1, 0xfb, main_window, this_text, load_text(0x2308), 0);
+                        send_race_text(1, TO_EVERYONE, main_window, this_text, load_text(0x2308), 0);
                     }
                     else {
                         if (race_view_on != 0) {
@@ -462,7 +463,7 @@ lap_valid_done:
                     (int)cars[car].best_fraction);
             }
             if (network.mode != 0) {
-                send_race_text(1, 0xfb, main_window, text_4, load_text(0x23ad), 0);
+                send_race_text(1, TO_EVERYONE, main_window, text_4, load_text(0x23ad), 0);
             }
             else {
                 if (race_view_on != 0) {
@@ -508,7 +509,7 @@ lap_valid_done:
             }
             lap_record_broken = 1;
             if (network.mode != 0) {
-                send_race_text(1, 0xfb, main_window, text_d, load_text(0x23ad), 0);
+                send_race_text(1, TO_EVERYONE, main_window, text_d, load_text(0x23ad), 0);
             }
             else {
                 if (race_view_on != 0) {

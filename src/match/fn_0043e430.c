@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043e430.
 
-extern char points_for_place[];
+extern short points_for_place[];
 extern char panel_text[];
 extern int scratch_buffer;
 extern int panel_control;
@@ -31,7 +31,7 @@ void winning_points_panel_action(void)
         return;
     case 1:
         for (k = 0; k < 0x15; k++) {
-            *(short *)(points_for_place + k * 2) = *this_scratch_buffer;
+            points_for_place[k] = *this_scratch_buffer;
             this_scratch_buffer++;
         }
     case 0:
@@ -42,8 +42,8 @@ void winning_points_panel_action(void)
         changed_place = panel_control - 2;
         entered = atoi((int)(panel_text + panel_control * 0x32));
         entered = entered < 0x55 ? entered : 0x55;
-        *(short *)(points_for_place + changed_place * 2) = entered;
-        sprintf((int)(panel_text + panel_control * 0x32), "%d", *(short *)(points_for_place + changed_place * 2));
+        points_for_place[changed_place] = entered;
+        sprintf((int)(panel_text + panel_control * 0x32), "%d", points_for_place[changed_place]);
         draw_panel_control(panel_control, 0);
         refresh_panel();
         return;

@@ -10,6 +10,7 @@
 #include "network_state.h"
 #include "text.h"
 #include "car.h"
+#include "message_type.h"
 
 extern short grid_slots;
 extern short race_team;
@@ -53,7 +54,7 @@ void send_watched_car_out(void)
     if ((network.mode != 0) && (network.player != 0)) {
         packet_2.seat = (unsigned char)race_seat;
         packet_2.team = (unsigned char)race_team;
-        send_packet(0x39, 0, 0xfc, 0, &packet_2.seat, 2);  }
+        send_packet(MSG_WATCHED_CAR_OUT, 0, TO_HOST, 0, &packet_2.seat, 2);  }
     else {
         if (session_type != 5) {
             if ((session_type == 2) && (car_passes_check((int)focus_car, 0x3b6e) == 0)) {

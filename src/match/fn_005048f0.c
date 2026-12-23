@@ -8,15 +8,10 @@
 #undef calloc
 #undef strcpy
 #include "network_state.h"
+#include "link_settings.h"
 
-extern unsigned char link_choice;
-extern int serial_port_choice;
 extern unsigned char kept_packet_is_used;
 extern int main_window;
-extern int serial_speed;
-extern int serial_parity;
-extern int serial_data_bits;
-extern int serial_stop_bits;
 int read_link_settings(int *settings);
 int register_chat_classes(HINSTANCE instance);
 int calloc();
@@ -75,13 +70,13 @@ int start_link(unsigned int instance, unsigned int handle, unsigned int title)
         CloseHandle(*(HANDLE *)((int)new_link + 0x88e));
         return 0;
     }
-    serial_port_choice = 1;
-    serial_speed = 0x4b00;
-    serial_parity = 0x4e;
-    serial_data_bits = 8;
-    serial_stop_bits = 1;
-    strcpy(&(&link_choice)[0x20], "");
-    read_link_settings(&link_choice);
+    link_settings.serial_port = 1;
+    link_settings.serial_speed = 0x4b00;
+    link_settings.serial_parity = 0x4e;
+    link_settings.serial_data_bits = 8;
+    link_settings.serial_stop_bits = 1;
+    strcpy(link_settings.phone, "");
+    read_link_settings(&link_settings);
     for (n = 0; n < 5; n = n + 1) {
         *(unsigned int *)(&kept_packet_is_used + n * 0x32) = 0;
     }

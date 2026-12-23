@@ -4,6 +4,7 @@
 #include "packet.h"
 #include "network_state.h"
 #include "text.h"
+#include "message_type.h"
 
 extern char app_title[];
 extern int app_instance;
@@ -181,7 +182,7 @@ LAB_005089ce:
                                 if (network.player != 0) {
                                     this_packet.player = (char)network.player;
                                     this_packet.difficulty_choice = difficulty_choice;
-                                    send_packet(0x72, 0, 0xfc, 0, (int)&this_packet.player, 2);
+                                    send_packet(MSG_DIFFICULTY, 0, TO_HOST, 0, (int)&this_packet.player, 2);
                                 }
                             }
                             else {

@@ -13,8 +13,8 @@ extern char text_colour;
 extern int page_subject;
 extern char staff_kind;
 extern int app_instance;
-extern char rating_bars[];
-extern char morale_names[];
+extern int rating_bars[];
+extern int morale_names[];
 extern int draw_number();
 extern int draw_grouped_number();
 extern int draw_text();
@@ -98,13 +98,13 @@ void draw_staff_page(void)
         draw_grouped_number(designers[page_subject].championship_bonus, 0xdc, 0xc9, 0);
         draw_grouped_number(designers[page_subject].salary, 0x54, 0x9b, 0);
         draw_number(designers[page_subject].age, x_4 + 5, 0x83, 0);
-        draw_text(*(int *)(rating_bars + designers[page_subject].ability * 4), x_5 + 5, 0x83, 0);
+        draw_text(rating_bars[designers[page_subject].ability], x_5 + 5, 0x83, 0);
         draw_text((int)(designer_names + designers[page_subject].id * 0x14), x_3 + 5, 0x69, 0);
         draw_text(load_text(0x1928), x_2 + 5, 0x76, 0);
         draw_text(load_text(0x3af7), x_6, 0x4b, 6);
         text_colour = 0xb;
         i = draw_text(load_text(0x192a), x, 0x178, 0);
-        draw_text(*(int *)(morale_names + designers[page_subject].morale * 4), i + 5, 0x177, 0);
+        draw_text(morale_names[designers[page_subject].morale], i + 5, 0x177, 0);
         break;
     case 5:
         draw_offer_bar(0x105, 0x9b, 0x18, 0xe, engineers[page_subject].contract_length, 0x24, 0);
@@ -117,13 +117,13 @@ void draw_staff_page(void)
         draw_grouped_number(engineers[page_subject].championship_bonus, 0xdc, 0xc9, 0);
         draw_grouped_number(engineers[page_subject].salary, 0x54, 0x9b, 0);
         draw_number(engineers[page_subject].age, x_4 + 5, 0x83, 0);
-        draw_text(*(int *)(rating_bars + engineers[page_subject].ability * 4), x_5 + 5, 0x83, 0);
+        draw_text(rating_bars[engineers[page_subject].ability], x_5 + 5, 0x83, 0);
         draw_text((int)(engineer_names + engineers[page_subject].id * 0x14), x_3 + 5, 0x69, 0);
         draw_text(load_text(0x192b), x_2 + 5, 0x76, 0);
         draw_text(load_text(0x3af9), x_6, 0x4b, 6);
         text_colour = 0xb;
         i = draw_text(load_text(0x192a), x, 0x178, 0);
-        draw_text(*(int *)(morale_names + engineers[page_subject].morale * 4), i + 5, 0x177, 0);
+        draw_text(morale_names[engineers[page_subject].morale], i + 5, 0x177, 0);
         break;
     case 7:
         draw_offer_bar(0x105, 0x9b, 0x18, 0xe, commercial_managers[page_subject].contract_length, 0x24, 0);
@@ -134,13 +134,13 @@ void draw_staff_page(void)
         draw_grouped_number(commercial_managers[page_subject].commission, 0xdc, 0xb5, 0);
         draw_grouped_number(commercial_managers[page_subject].salary, 0x54, 0x9b, 0);
         draw_number(commercial_managers[page_subject].age, x_4 + 5, 0x83, 0);
-        draw_text(*(int *)(rating_bars + commercial_managers[page_subject].ability * 4), x_5 + 5, 0x83, 0);
+        draw_text(rating_bars[commercial_managers[page_subject].ability], x_5 + 5, 0x83, 0);
         draw_text((int)(commercial_manager_names + commercial_managers[page_subject].id * 0x14), x_3 + 5, 0x69, 0);
         draw_text(load_text(0x192e), x_2 + 5, 0x76, 0);
         draw_text(load_text(0x3afa), x_6, 0x4b, 6);
         text_colour = 0xb;
         i = draw_text(load_text(0x192a), x, 0x178, 0);
-        draw_text(*(int *)(morale_names + commercial_managers[page_subject].morale * 4), i + 5, 0x177, 0);
+        draw_text(morale_names[commercial_managers[page_subject].morale], i + 5, 0x177, 0);
         break;
     case 6:
         draw_offer_bar(0x105, 0x9b, 0x18, 0xe, mechanics[page_subject].contract_length, 0x24, 0);
@@ -153,13 +153,13 @@ void draw_staff_page(void)
         draw_grouped_number(mechanics[page_subject].championship_bonus, 0xdc, 0xc9, 0);
         draw_grouped_number(mechanics[page_subject].salary, 0x54, 0x9b, 0);
         draw_number(mechanics[page_subject].age, x_4 + 5, 0x83, 0);
-        draw_text(*(int *)(rating_bars + mechanics[page_subject].ability * 4), x_5 + 5, 0x83, 0);
+        draw_text(rating_bars[mechanics[page_subject].ability], x_5 + 5, 0x83, 0);
         draw_text((int)(mechanic_names + mechanics[page_subject].id * 0x14), x_3 + 5, 0x69, 0);
         draw_text(load_text(0x1931), x_2 + 5, 0x76, 0);
         draw_text(load_text(0x3af8), x_6, 0x4b, 6);
         text_colour = 0xb;
         i = draw_text(load_text(0x192a), x, 0x178, 0);
-        draw_text(*(int *)(morale_names + mechanics[page_subject].morale * 4), i + 5, 0x177, 0);
+        draw_text(morale_names[mechanics[page_subject].morale], i + 5, 0x177, 0);
         break;
     }
     draw_negotiation_strip();

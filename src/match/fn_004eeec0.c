@@ -10,8 +10,8 @@ extern int credits_page;
 extern char credits_line;
 extern int credits_pages;
 extern int title_credits_wait;
-extern char credits_page_lines;
-extern char credits_page_first;
+extern int credits_page_lines[];
+extern int credits_page_first[];
 extern short roll_y;
 extern char text_buffer;
 extern char text_colour;
@@ -51,10 +51,10 @@ void next_title_picture(void)
         if (0x14 < title_picture_number) {
             title_picture_number = 1;
         }
-        i = i + *(int *)(&credits_page_first + credits_page * 4);
+        i = i + credits_page_first[credits_page];
         f = 0x14;
-        f = f + ((0xe - *(int *)(&credits_page_lines + credits_page * 4)) / 2) * 0x17;
-        for (j = 0; j < *(int *)(&credits_page_lines + credits_page * 4); j = j + 1, i = i + 1) {
+        f = f + ((0xe - credits_page_lines[credits_page]) / 2) * 0x17;
+        for (j = 0; j < credits_page_lines[credits_page]; j = j + 1, i = i + 1) {
             LoadStringA(app_instance, i, &text_buffer, 0xff);
             the_cursor = &text_buffer;
             if (*the_cursor == '*') {

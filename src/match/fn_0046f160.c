@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "network_state.h"
 #include "chassis.h"
+#include "message_type.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -36,6 +37,6 @@ void send_gear_ratios(int team, int seat)
         for (this_counter = 0; this_counter < 7; this_counter++) {
             packet_2.ratios[this_counter] = chassis[team][seat].gear_ratio[this_counter];
         }
-        send_packet(0x6d, 0, 0xfe, 0, &packet_2.team, 10);
+        send_packet(MSG_GEAR_RATIOS, 0, TO_OTHERS, 0, &packet_2.team, 10);
     }
 }

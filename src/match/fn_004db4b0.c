@@ -7,7 +7,7 @@ extern char designer_names[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char component_names[];
+extern int component_names[];
 extern int draw_text();
 extern int driver_name();
 extern int draw_coloured_panel_text();
@@ -65,7 +65,7 @@ void draw_worn_parts_mail(int team)
             for (b = 0; b < 0x11 && count_8 < 3; b++) {
                 if ((mail[team][page_choice_3].values[seat_4] & 1 << b) != 0) {
                     y_2 += 0x10;
-                    draw_text(*(int *)(component_names + b * 4), a, y_2, 0);
+                    draw_text(component_names[b], a, y_2, 0);
                     count_8++;
                 }
             }

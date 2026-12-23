@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x004d6660.
 
 #include "network_state.h"
+#include "message_type.h"
 
 extern int pressed_key;
 int move_tag_player();
@@ -17,6 +18,6 @@ void tag_page_key()
         data[0] = 3;
         data[1] = network.player;
         data[2] = pressed_key;
-        send_packet(0xfc, 0, 0xfc, 0, data, 0xc);
+        send_packet(MSG_TAG_INPUT, 0, TO_HOST, 0, data, 0xc);
     }
 }

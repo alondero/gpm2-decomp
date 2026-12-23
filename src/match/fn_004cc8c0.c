@@ -12,6 +12,7 @@
 #include "rules.h"
 #include "driver.h"
 #include "team.h"
+#include "message_type.h"
 
 extern unsigned char text_buffer[];
 extern unsigned char DAT_0069cf0c;
@@ -98,7 +99,7 @@ void fill_empty_seats(int team, int other_team)
             }
             if ((network.mode != 0) && (network.player == 0)) {
                 if ((row_2 >= 0) && (network.players > row_2)) {
-                    send_packet(0x55, 0, row_2, 0, &packet_a.count_7, 0x1c);
+                    send_packet(MSG_STAND_IN_DRIVERS, 0, row_2, 0, &packet_a.count_7, 0x1c);
                 }
             }
         outer_bottom:

@@ -8,22 +8,17 @@
 #ifndef TEAM_H
 #define TEAM_H
 
-#pragma pack(push, 1)
-
 /* A signed deal for next season. FUN_00429910 fills it from the offer screen. */
 struct contract {
     unsigned char person;               /* +0x00 index in the staff or driver table; 0x21 is nobody */
-    char unknown_01;                    /* +0x01 */
     int salary;                         /* +0x02 */
     unsigned char races;                /* +0x06 */
-    char unknown_07;                    /* +0x07 */
     int race_bonus;                     /* +0x08 a commercial manager's commission */
     int championship_bonus;             /* +0x0c */
     unsigned char age;                  /* +0x10 of a chief; invent_department_head makes up 20 to 40 */
     unsigned char ability;              /* +0x11 copied from the person's record */
     char name[30];                      /* +0x12 */
     unsigned char is_signed;            /* +0x30 the deal counts only when this is not zero */
-    char unknown_31;                    /* +0x31 */
     short races_until_start;            /* +0x32 races left in the contract of the driver being replaced */
 };
 
@@ -84,7 +79,6 @@ struct test_run {
     short driver;                       /* +0x00 index in drivers */
     char setup_name[10];                /* +0x02 file name of the set-up, without folder and extension */
     unsigned char remark_count;         /* +0x0c */
-    char unknown_0d;                    /* +0x0d */
     struct run_time time;               /* +0x0e from last_lap_times when the run ends */
     struct test_remark remarks[4];      /* +0x1a */
     short was_completed;                /* +0x2a */
@@ -120,7 +114,6 @@ struct team {
     unsigned char security_adviser;     /* +0x020 5 is none */
     unsigned char security_races;       /* +0x021 */
     unsigned char security_races_left;  /* +0x022 */
-    char unknown_023;                   /* +0x023 */
     int security_cost;                  /* +0x024 per race */
     unsigned char home_circuit;         /* +0x028 "Home Site"; drivers and engine makers have one too */
     unsigned char home_country;         /* +0x029 */
@@ -144,7 +137,6 @@ struct team {
     unsigned char technology_enquiries; /* +0x0e0 string 0x1edd: more only after the next race */
     unsigned char test_benefits;        /* +0x0e1 one bit for each test programme, strings 0x234b to 0x2350 */
     unsigned char test_went_wrong;      /* +0x0e2 1 when a car left the track; adds "not" to the post-test report */
-    char unknown_0e3;                   /* +0x0e3 */
     unsigned int insurance_premium[3];  /* +0x0e4 by seat; docs/FINANCE.md */
     int insurance_policy[3];            /* +0x0f0 by seat, bits */
     int insurance_cost;                 /* +0x0fc */
@@ -166,7 +158,6 @@ struct team {
     struct line_share line_share[3];    /* +0x36c designer, engineer, mechanic */
     struct contract contracts[7];       /* +0x3b4 four chiefs, then three drivers */
     unsigned char line_progress[9];     /* +0x520 percent */
-    char unknown_529;                   /* +0x529 */
     struct line_work line_done[9];      /* +0x52a */
     struct line_work line_needed[9];    /* +0x596 */
     struct department mechanics;        /* +0x602 */
@@ -212,7 +203,6 @@ struct team {
     int cash_last_season;               /* +0x9d8 */
     int quarter_opening_cash;           /* +0x9dc a quarter of the opening balance */
     unsigned char loan_rate;            /* +0x9e0 percent */
-    char unknown_9e1;                   /* +0x9e1 */
     int transport_cost;                 /* +0x9e2 */
     int field_9e6;                      /* +0x9e6 */
     int race_ledger[32];                /* +0x9ea by category; docs/FINANCE.md */
@@ -244,8 +234,6 @@ struct team {
     unsigned char difficulty;           /* +0xe5a */
     char unknown_e5b[29];               /* +0xe5b */
 };
-
-#pragma pack(pop)
 
 extern struct team teams[14];
 

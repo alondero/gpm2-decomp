@@ -4,6 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "network_state.h"
+#include "message_type.h"
 
 extern int live_results_context;
 extern int race_list_owner;
@@ -44,7 +45,7 @@ void show_live_results_page(int context)
         send_team_cars(1);
         wait_for_messages(0x4b0);
         data = 1;
-        send_packet(0x1d, 0, 0xfe, 0, &data, 4);
+        send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, &data, 4);
     }
     live_results_context = context;
     roll_row = 0;

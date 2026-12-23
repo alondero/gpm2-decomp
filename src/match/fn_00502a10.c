@@ -7,6 +7,7 @@
 #include "window.h"
 #include "team.h"
 #include "question.h"
+#include "message_type.h"
 
 extern char app_title[];
 extern char draw_driver_offer_page[];
@@ -15,7 +16,7 @@ extern char draw_sponsor_zones_page[];
 extern char draw_race_page[];
 extern char draw_race_announcement_page[];
 extern char draw_transport_page[];
-extern char player_random_seeds[];
+extern int player_random_seeds[];
 extern int shared_random_seed;
 extern int players_connected;
 extern char question_data[];
@@ -61,11 +62,11 @@ void answer_player_question(struct network_question *question, struct network_an
         return;
     case 0x1f:
         wait_for_network(0x3e8);
-        send_team_file(0xfc, player_team, 0x21);
+        send_team_file(TO_HOST, player_team, MSG_TEAM_FILE);
         wait_for_network(0x3e8);
         return;
     case 0x19:
-        send_team_file(0xfc, player_team, 0x10);
+        send_team_file(TO_HOST, player_team, MSG_TEAM_TO_SAVE);
         wait_for_network(0x3e8);
         return;
     case 2:
@@ -98,25 +99,25 @@ void answer_player_question(struct network_question *question, struct network_an
     case 3:
         if (link_players[network.player].is_host == 1) {
             teams[question->value].control = 1;
-            *(int *)(player_random_seeds + question->player * 4) = question->value;
+            player_random_seeds[question->player] = question->value;
             packet.team = question->value;
             packet.player = question->player;
-            send_packet(0x5e, 0, 0xfb, 0, (int)&packet.player, 8);
+            send_packet(MSG_TEAM_CHOICE, 0, TO_EVERYONE, 0, (int)&packet.player, 8);
             players_connected++;
             if (network.players == players_connected) {
                 close_notice();
                 for (i = 0; network.players > i; i++) {
-                    swap_player_teams(*(int *)(player_random_seeds + i * 4), i);
+                    swap_player_teams(player_random_seeds[i], i);
                     if (shared_random_seed == 0) {
-                        shared_random_seed = *(int *)player_random_seeds;
+                        shared_random_seed = player_random_seeds[0];
                     }
                 }
                 set_up_new_game();
                 next_question.kind = 4;
-                start_network_transfer(0xfe, 0, (int)&next_question, 0);
+                start_network_transfer(TO_OTHERS, 0, (int)&next_question, 0);
                 sprintf((int)the_file_name, "%s\\%s", (int)game_folder, "GpGame.mod");
                 save_or_load(1, (int)the_file_name);
-                send_file(0xfb, "GpGame.mod", 0x46);
+                send_file(TO_EVERYONE, "GpGame.mod", MSG_LOAD_GAME);
             }
         }
         return;

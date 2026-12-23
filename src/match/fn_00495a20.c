@@ -14,6 +14,7 @@
 #include "car.h"
 #include "driver.h"
 #include "team.h"
+#include "message_type.h"
 
 extern short focus_car;
 extern short car_ahead;
@@ -207,7 +208,7 @@ LAB_00495e91:
                 if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
                     data[0] = (char)car;
                     data[1] = 0x8d;
-                    send_packet(0x6b, 0, 0xfe, 0, &data, 2);
+                    send_packet(MSG_CAR_STATE, 0, TO_OTHERS, 0, &data, 2);
                 }
             }
             beside = point_beside_car(car, (int)session_track.pit_box_side_step);
@@ -320,7 +321,7 @@ LAB_00495e91:
                 if (network.mode != 0) {
                     LoadStringA(app_instance, 0x2308, &text_buffer, 0xff);
                     race_text_3 = &text_buffer;
-                    send_race_text(1, 0xfb, main_window, text_9, race_text_3, 0);
+                    send_race_text(1, TO_EVERYONE, main_window, text_9, race_text_3, 0);
                 }
                 else if (race_view_on != 0) {
                     LoadStringA(app_instance, 0x2308, &text_buffer, 0xff);

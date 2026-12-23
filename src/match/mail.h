@@ -6,14 +6,10 @@
 #ifndef MAIL_H
 #define MAIL_H
 
-#pragma pack(push, 1)
-
 struct mail_message {
     short kind;                         /* +0x00 negative once the player marks it for deletion */
     int values[10];                     /* +0x02 depend on kind; -1 ends them */
 };
-
-#pragma pack(pop)
 
 extern struct mail_message mail[13][70];
 

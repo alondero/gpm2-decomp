@@ -15,8 +15,8 @@ extern char text_buffer[];
 extern char text_colour;
 extern char title_buffer[];
 extern int app_instance;
-extern char component_names[];
-extern char tyre_names[];
+extern int component_names[];
+extern int tyre_names[];
 extern int draw_number();
 extern int draw_text();
 extern int draw_centred_text();
@@ -135,7 +135,7 @@ void draw_car_data_page(void)
     text_colour = 0xdc;
     x_5 = draw_text(load_text(0x2752), x, y, 0);
     text_colour = 0xb;
-    x_5 = draw_text(*(int *)(tyre_names + this_fitted_tyres->compound * 4), x_5 + 3, y, 0);
+    x_5 = draw_text(tyre_names[this_fitted_tyres->compound], x_5 + 3, y, 0);
     text_colour = 0xdc;
     x_5 = draw_text(load_text(0x2755), x_2, y, 0);
     text_colour = 0xb;
@@ -197,7 +197,7 @@ void draw_car_data_page(void)
     i = the_count;
     for (component = 0; component <= 7; component++) {
         if (component_has_choice(component) != 0) {
-            x_6 = draw_text(*(int *)(component_names + component * 4), x, (the_count << 4) + y, 0);
+            x_6 = draw_text(component_names[component], x, (the_count << 4) + y, 0);
             if (x_6 > i) {
                 i = x_6;
             }
@@ -229,7 +229,7 @@ void draw_car_data_page(void)
     i = the_count;
     for (component = 0xb; component < 0x13; component++) {
         if (component_has_choice(component) != 0) {
-            x_6 = draw_text(*(int *)(component_names + component * 4), 0x154, (the_count << 4) + y, 0);
+            x_6 = draw_text(component_names[component], 0x154, (the_count << 4) + y, 0);
             if (x_6 > i) {
                 i = x_6;
             }

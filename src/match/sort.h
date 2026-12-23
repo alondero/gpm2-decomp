@@ -4,14 +4,10 @@
 #ifndef SORT_H
 #define SORT_H
 
-#pragma pack(push, 1)
-
 struct sort_entry {
     unsigned int score;                 /* +0x00 */
     unsigned char item;                 /* +0x04 what is sorted: a car, team, driver or person */
     unsigned char unused;               /* +0x05 */
 };
-
-#pragma pack(pop)
 
 #endif

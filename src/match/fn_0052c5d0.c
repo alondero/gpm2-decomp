@@ -13,10 +13,10 @@ extern short focus_car;
 extern short cars_finished;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern char shown_cars[];
+extern short shown_cars[];
 extern short two_cars_view_on;
 extern short two_cars_first_place;
-extern char two_cars_row_cars[];
+extern short two_cars_row_cars[];
 extern char slider_pictures[];
 extern int page_draw;
 extern char team_names[];
@@ -71,7 +71,7 @@ void draw_two_cars_panel(int mask, int now)
         }
         else {
             for (j = 0; j < 2; j++) {
-                this_car = *(short *)(shown_cars + j * 2);
+                this_car = shown_cars[j];
                 if (this_car != -1) {
                     focus_car = this_car;
                     if (focus_car >= 0 && car_is_running(focus_car) != 0) {
@@ -220,7 +220,7 @@ void draw_two_cars_panel(int mask, int now)
                         break;
                     }
                     driver_4 = cars[other_car].driver;
-                    *(short *)(two_cars_row_cars + list_place_3 * 2) = other_car;
+                    two_cars_row_cars[list_place_3] = other_car;
                     if (teams[drivers[driver_4].team].control == 1) {
                         text_colour = 0xdc;
                     }

@@ -4,7 +4,7 @@
 #include "text.h"
 #include "team.h"
 
-extern char chosen_engine[];
+extern int chosen_engine;
 extern int page_choice_1;
 extern char text_buffer[];
 extern char title_buffer[];
@@ -28,17 +28,17 @@ void choose_engine_panel_action(void)
     other_engine_2 = teams[page_choice_1].engine;
     switch (panel_control) {
     case 0:
-        if (count_engine_teams(*(int *)chosen_engine) >= 5 && other_engine_2 != *(int *)chosen_engine) {
+        if (count_engine_teams(chosen_engine) >= 5 && other_engine_2 != chosen_engine) {
             if (show_message(main_window, load_text(0x1216), load_title(0x1217), 0x34) == 6) {
-                *(int *)chosen_engine = teams[page_choice_1].engine;
+                chosen_engine = teams[page_choice_1].engine;
                 show_panel(0);
                 return;
             }
         }
         else {
             the_unread = -1;
-            if (other_engine_2 != *(int *)chosen_engine) {
-                teams[page_choice_1].engine = *(char *)chosen_engine;
+            if (other_engine_2 != chosen_engine) {
+                teams[page_choice_1].engine = (char)chosen_engine;
             }
         }
     case 1:
@@ -46,11 +46,11 @@ void choose_engine_panel_action(void)
         return_to_teams_panel();
         return;
     default:
-        engine_index = *(int *)chosen_engine;
-        *(int *)chosen_engine = panel_control - 2;
-        if (engine_index != *(int *)chosen_engine) {
+        engine_index = chosen_engine;
+        chosen_engine = panel_control - 2;
+        if (engine_index != chosen_engine) {
             draw_choose_engine_row(engine_index, 1);
-            draw_choose_engine_row(*(int *)chosen_engine, 1);
+            draw_choose_engine_row(chosen_engine, 1);
         }
         return;
     }

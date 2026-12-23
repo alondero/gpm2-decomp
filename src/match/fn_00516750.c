@@ -7,13 +7,11 @@ int team_car(int, int);
 int compare_unsigned(unsigned int *, unsigned int *);
 void qsort(void *base, int count, int size, int (*compare)());
 
-#pragma pack(push, 1)
 struct session_order_entry {
     int score;
     unsigned char value;
     unsigned char unused;
 };
-#pragma pack(pop)
 
 void sort_pit_laps(int team)
 {

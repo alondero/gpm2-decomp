@@ -12,7 +12,7 @@ extern unsigned char session_type;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
-extern char component_names[];
+extern int component_names[];
 extern int driver_name();
 extern int add_race_message();
 extern int last_name();
@@ -108,7 +108,7 @@ void report_car_incident(int car, int other_car, int incident, int component)
         sprintf((int)text_9, load_text(0x2319), number_p);
         break;
     case 0x74:
-        sprintf((int)text_9, load_text(0x231a), number_p, *(int *)(component_names + component * 4));
+        sprintf((int)text_9, load_text(0x231a), number_p, component_names[component]);
         break;
     case 0x75:
         sprintf((int)text_9, load_text(0x25e8), number_p);

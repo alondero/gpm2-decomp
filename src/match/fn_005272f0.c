@@ -13,6 +13,7 @@
 #include "popup.h"
 #include "window.h"
 #include "car.h"
+#include "message_type.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -68,7 +69,7 @@ void share_waiting_cars(void)
                 strcpy(place, &car_out_text);
                 place = place + strlen(&car_out_text) + 1;
                 if (the_count != 0) {
-                    send_packet(0x3c, 0, 0xfd, 0, &cars_packet.count, (int)place - (int)&cars_packet.count);
+                    send_packet(MSG_WAITING_CARS, 0, TO_GUESTS, 0, &cars_packet.count, (int)place - (int)&cars_packet.count);
                 }
             }
         }

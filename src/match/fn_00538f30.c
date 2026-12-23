@@ -4,6 +4,7 @@
 #include "network_state.h"
 #include "network.h"
 #include "direct_play.h"
+#include "message_type.h"
 
 extern int direct_play_host_left;
 extern unsigned char enough_players;
@@ -76,7 +77,7 @@ void direct_play_system_message(struct direct_play_message *message)
                             this_packet.kind = 7;
                             this_packet.player = (char)n;
                             memcpy((int)this_packet.teams, (int)link_team_player, 0xe);
-                            send_link_packet(0xfb, (int)&this_packet.kind, 0x10);
+                            send_link_packet(TO_EVERYONE, (int)&this_packet.kind, 0x10);
                             network.players--;
                             for (; (network.players - 1) > n; n++) {
                                 link_players[n] = link_players[n + 1];

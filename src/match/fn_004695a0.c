@@ -6,7 +6,7 @@
 #include "text.h"
 #include "team.h"
 
-extern char seat_page_drivers;
+extern int seat_page_drivers[];
 extern int page_choice_1;
 extern char text_buffer[];
 extern int control_pictures;
@@ -55,7 +55,7 @@ void show_seat_and_car_page(void)
         result_2 = find_driver((int)player_team, the_index);
         if (result_2 != 0) {
             result_2 = result_2 - 1;
-            *(int *)(&seat_page_drivers + the_index * 4) = result_2;
+            seat_page_drivers[the_index] = result_2;
             load_file_block("helm1.edy", this_graphics, 0x1000, helmet_number(result_2));
             this_graphics = this_graphics + 0x1000;
         }

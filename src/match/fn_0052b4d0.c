@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x0052b4d0.
 
 #include "network_state.h"
+#include "message_type.h"
 
 extern short focus_car;
 extern int page_choice_1;
@@ -20,7 +21,7 @@ void show_lap_times_of(int car)
         data[0] = 7;
         data[1] = 0xb;
         data[2] = (unsigned char)focus_car;
-        send_packet(0x1d, 0, 0xfc, 0, data, 0xc);
+        send_packet(MSG_SHOW_PAGE, 0, TO_HOST, 0, data, 0xc);
     } else {
         show_page(0);
     }

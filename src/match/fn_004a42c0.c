@@ -15,7 +15,7 @@ extern short race_index;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char country_names[];
+extern int country_names[];
 extern int load_file_block(int, int, int, short);
 extern int draw_text();
 extern int draw_panel_text();
@@ -70,7 +70,7 @@ void draw_race_announcement_page(void)
     draw_two_colour_text(load_text(0x1c12), (int)current_track.name, 0xdc, 0xb, 0x24, r, 0);
     strcpy((int)last_grand_prix, (int)current_track.name);
     r += 0x12;
-    draw_two_colour_text(load_text(0x1c13), *(int *)(country_names + current_track.country * 4), 0xdc, 0xb, 0x24, r, 0);
+    draw_two_colour_text(load_text(0x1c13), country_names[current_track.country], 0xdc, 0xb, 0x24, r, 0);
     r += 0x12;
     if (strncmp((int)(current_track.qualifying_record_driver), load_text(0x384), 0xa) != 0 && current_track.qualifying_record_minutes != 0x270f) {
         sprintf((int)text_9, "%.2d:%.2d:%.3d", current_track.qualifying_record_minutes, current_track.qualifying_record_seconds, current_track.qualifying_record_fraction);

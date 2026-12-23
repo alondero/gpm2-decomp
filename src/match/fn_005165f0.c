@@ -3,6 +3,7 @@
 
 #include "text.h"
 #include "car.h"
+#include "message_type.h"
 
 extern short race_team;
 extern short focus_car;
@@ -27,6 +28,6 @@ void wait_to_enter_race(void)
     dim_control(1, 1);
     open_notice(load_text(0x3b21), 1, 0);
     stop_notice_timer();
-    send_packet(0x37, 0, 0xfc, 0, &focus_car, 2);
+    send_packet(MSG_ON_RESULTS, 0, TO_HOST, 0, &focus_car, 2);
     return;
 }

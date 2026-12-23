@@ -19,7 +19,7 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-extern char facility_build_costs;
+extern int facility_build_costs[];
 void show_panel(int flags);
 void close_panel(int flags);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
@@ -51,14 +51,14 @@ void build_facility_panel_action(void)
         break;
     case 1:
         if (teams[player_team].cash <
-            *(unsigned int *)(&facility_build_costs + page_choice_1 * 4)) {
+            facility_build_costs[page_choice_1]) {
             show_message(main_window, load_text(0x2419), load_title(0x2264), 0);
         }
         else {
             sprintf(this_text, load_text(0x1cd5), load_title(page_choice_1 + 0x1cca),
-                money_text(*(int *)(&facility_build_costs + page_choice_1 * 4)), &title_buffer);
+                money_text(facility_build_costs[page_choice_1]), &title_buffer);
             if (show_message(main_window, this_text, load_text(0x1cd4), 4) == 6) {
-                book_payment((int)player_team, 0x1b, *(int *)(&facility_build_costs + page_choice_1 * 4));
+                book_payment((int)player_team, 0x1b, facility_build_costs[page_choice_1]);
                 if (teams[player_team].cash != 0) {
                     teams[player_team].facility_state[page_choice_1] = 1;
                     teams[player_team].facility_races_left[page_choice_1] = 0x10;

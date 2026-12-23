@@ -14,7 +14,7 @@ extern char panel_text[];
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-extern char manager_names[];
+extern int manager_names[];
 extern int close_panel();
 extern int show_main_page();
 extern int name_every_chassis();
@@ -103,7 +103,7 @@ void customise_teams_panel_action(void)
     default:
         d = panel_control - 1 | 1;
         strcpy((int)(team_names + teams[d - 5 >> 1].name * 0x14), (int)(panel_text + d * 0x32));
-        strcpy(*(int *)(manager_names + teams[d - 5 >> 1].manager * 4), (int)(panel_text + (d + 1) * 0x32));
+        strcpy(manager_names[teams[d - 5 >> 1].manager], (int)(panel_text + (d + 1) * 0x32));
         return;
     }
 }

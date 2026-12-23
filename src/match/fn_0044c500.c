@@ -7,6 +7,7 @@
 #undef sprintf
 #include "network_state.h"
 #include "question.h"
+#include "message_type.h"
 
 extern unsigned int page_choice_1;
 extern unsigned char game_folder;
@@ -32,7 +33,7 @@ void link_team_selection_panel_action(void)
         show_waiting_notice();
         question.kind = 2;
         question.value = page_choice_1;
-        start_network_transfer(0xfc, 0, &question, (void *)team_choice_answered);
+        start_network_transfer(TO_HOST, 0, &question, (void *)team_choice_answered);
         break;
     case 1:
         close_panel(4);
@@ -43,7 +44,7 @@ void link_team_selection_panel_action(void)
         if (((save_or_load(8, "") == 0) && (network.mode != 0)) && (network.player == 0)) {
             sprintf(this_text, "%s\\SaveGame.GPS", &game_folder);
             save_or_load(1, this_text);
-            send_file(0xfe, this_text, 0x20);
+            send_file(TO_OTHERS, this_text, MSG_HOST_LOADED_GAME);
         }
         break;
     default:

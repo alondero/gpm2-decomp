@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "network_state.h"
 #include "question.h"
+#include "message_type.h"
 
 extern unsigned int going_to_race;
 extern unsigned int go_to_race_timer_number;
@@ -24,7 +25,7 @@ void go_to_race(void)
         go_to_race_timer_number = SetTimer((HWND)0, 0, 5000, going_to_race);
         wait_for_other_players();
         question.kind = 0x32;
-        start_network_transfer(0xfc, 0, &question, (void *)finish_network_transfer);
+        start_network_transfer(TO_HOST, 0, &question, (void *)finish_network_transfer);
     }
     else {
         show_race_announcement_page();

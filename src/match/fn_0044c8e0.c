@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #include "network_state.h"
+#include "message_type.h"
 
 typedef int INT_PTR;
 #undef sprintf
@@ -84,12 +85,12 @@ void wait_for_link_players(void)
     players_ready = 0;
     waiting_for_link_players = 1;
     no_action("sending SM_MSG_LOADED_GAME_START");
-    send_packet(0x82,0,0xfc,0,&data,1);
+    send_packet(SM_MSG_LOADED_GAME_START,0,TO_HOST,0,&data,1);
     no_action("sending FILE");
     if (data == 1) {
       show_main_page();
     }
-    send_file(0xfe,name,0x62);
+    send_file(TO_OTHERS,name,SM_MSG_LOAD_START_FILE);
     show_waiting_notice();
   }
 }

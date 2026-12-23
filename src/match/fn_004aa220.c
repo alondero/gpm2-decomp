@@ -13,6 +13,7 @@
 #include "car.h"
 #include "driver.h"
 #include "team.h"
+#include "message_type.h"
 
 extern char team_names;
 extern char text_buffer[];
@@ -188,7 +189,7 @@ void draw_failed_to_qualify_page(void)
         entries_3[12] = qualifying_times.rows[0].minutes;
         entries_3[13] = qualifying_times.rows[0].seconds;
         *(short *)(entries_3 + 14) = qualifying_times.rows[0].fraction;
-        send_packet(0x1c, 0, 0xfe, 0, (int)entries_3, (((this_cursor - entries_3) >> 2) >> 1) << 3);
+        send_packet(MSG_FAILED_TO_QUALIFY, 0, TO_OTHERS, 0, (int)entries_3, (((this_cursor - entries_3) >> 2) >> 1) << 3);
     }
     if (network.mode != 0) {} else {
         if (1 < the_first_three) {

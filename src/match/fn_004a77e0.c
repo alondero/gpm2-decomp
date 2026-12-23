@@ -7,6 +7,7 @@
 #include "result.h"
 #include "car.h"
 #include "team.h"
+#include "message_type.h"
 
 typedef int code();
 
@@ -91,7 +92,7 @@ void show_scrutineering_page(void)
                 the_packet[2] = 5;
             }
         }
-        send_packet(0x52, 0, loop_j, 0, the_packet, 0x1c);
+        send_packet(MSG_COMMENTARY, 0, loop_j, 0, the_packet, 0x1c);
     }
     else {
         if (teams[cars[the_first].team].control == 1) {
@@ -117,7 +118,7 @@ void show_scrutineering_page(void)
             tail_2[1] = (int)race_finishers.rows[0].car;
             tail_2[2] = (int)race_finishers.rows[1].car;
             tail_2[3] = (int)race_finishers.rows[2].car;
-            send_packet(0x1d, 0, 0xfe, 0, tail_2, 0x10);
+            send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, tail_2, 0x10);
             send_packet_251();
             active_control = 1;
             call_after((void *)scrutineering_page_action, 5000);

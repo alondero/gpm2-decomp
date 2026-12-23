@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "car.h"
+#include "message_type.h"
 
 extern unsigned char session_type;
 extern unsigned short race_flags;
@@ -65,7 +66,7 @@ void send_pit_stops(int target, unsigned int seat, unsigned int stops)
         if ((sending_all_pit_stops == 0) && (pit_stops_expected != 0)) {
         }
         else {
-            send_packet(0x1d, 0, target, 0, &packet.page, 0x40);
+            send_packet(MSG_SHOW_PAGE, 0, target, 0, &packet.page, 0x40);
         }
         goto done;
         show_pit_stops(target, seat, 1);

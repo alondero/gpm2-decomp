@@ -30,7 +30,7 @@ extern unsigned char picking_car_on_track;
 extern short track_points;
 extern unsigned char session_type;
 extern short track_path;
-extern unsigned char track_path_y;
+extern short track_path_y[];
 extern unsigned short cars_on_track;
 extern unsigned int time_per_point;
 extern unsigned short unread_race_number_2;
@@ -127,7 +127,7 @@ void place_cars(int keep_qualifying)
             cars[this_row].x =
                 (&track_path)[cars[this_row].track_position] - 4;
             cars[this_row].y =
-                *(short *)(&track_path_y + cars[this_row].track_position * 2) - 4;
+                track_path_y[cars[this_row].track_position] - 4;
             cars[this_row].heading =
                 course.points[(int)cars[this_row].track_position >> 1].heading;
             if ((this_row & 1) != 0) {

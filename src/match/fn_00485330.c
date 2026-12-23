@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "control.h"
+#include "message_type.h"
 
 extern int race_list_owner;
 extern unsigned char picking_car_on_track;
@@ -32,7 +33,7 @@ void pick_car_on_track_page_action(void)
     switch (active_control) {
     case 1:
         if ((network.mode != 0) && (network.player == race_list_owner)) {
-            send_packet(100, 0, 0xfe, 0, &player_team, 1);
+            send_packet(MSG_BACK_TO_RACE, 0, TO_OTHERS, 0, &player_team, 1);
         }
         picking_car_on_track = 0;
         send_link_lobby_packet();

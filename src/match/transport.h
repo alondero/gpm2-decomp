@@ -10,8 +10,6 @@
 #ifndef TRANSPORT_H
 #define TRANSPORT_H
 
-#pragma pack(push, 1)
-
 struct transport {
     short taken[6];                     /* +0x00 */
     short available[6];                 /* +0x0c */
@@ -32,8 +30,6 @@ struct transport_plan {
     short wanted[6];                    /* +0x00 */
     short hospitality;                  /* +0x0c */
 };
-
-#pragma pack(pop)
 
 extern struct transport team_transport[14];
 extern struct transport_plan transport_plans[13];

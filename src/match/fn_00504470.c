@@ -13,10 +13,11 @@
 #include "network_state.h"
 #include "network.h"
 #include "team.h"
+#include "link_settings.h"
+#include "message_type.h"
 
 extern unsigned char dde_queue_place;
 extern unsigned char dde_queue_length;
-extern unsigned int link_choice;
 extern unsigned int loading_link_game;
 extern unsigned char players_ready;
 extern unsigned char difficulty_choice;
@@ -50,7 +51,7 @@ void start_network_game(int mode)
 
     m = 0;
     network.mode = 2;
-    link_choice = 2;
+    link_settings.kind = 2;
     if (dde_game_started != 0) {
         dde_queue_length = 0;
         dde_queue_place = dde_queue_length;
@@ -105,7 +106,7 @@ void start_network_game(int mode)
         if (player_count > (int)m) {
             header.mark = 0x1f;
             header.unknown_01 = 0;
-            header.type = 0x16;
+            header.type = MSG_PLAYER_NUMBER;
             header.size = 0;
             header.player = 0;
             header.value = player_count << 8 | m;
@@ -125,7 +126,7 @@ void start_network_game(int mode)
         waiting_for_link_players = 1;
         sprintf(this_name, "%s\\SaveGame.Net", &game_folder);
         save_or_load(1, this_name);
-        send_file(0xfb, this_name, 0x62);
+        send_file(TO_EVERYONE, this_name, SM_MSG_LOAD_START_FILE);
         show_waiting_notice();
         loading_link_game = 0;
     }

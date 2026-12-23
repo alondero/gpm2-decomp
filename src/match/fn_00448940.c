@@ -11,7 +11,7 @@ extern char text_colour;
 extern char panel_pictures;
 extern char ui_mode;
 extern int app_instance;
-extern char drop_down_menu_strings;
+extern int drop_down_menu_strings[];
 extern unsigned char *country_names;
 extern unsigned char *short_rating_bars;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -48,11 +48,11 @@ void draw_drop_down_button(int control, int line)
     i += 0x20;
     draw_shadowed_picture(0xe, i, j, 0x20, 0x20, &panel_pictures);
     text_colour = 0xb;
-    this_string_id = *(int *)(&drop_down_menu_strings + the_control_value * 4) + line;
+    this_string_id = drop_down_menu_strings[the_control_value] + line;
     if (the_control_value == 0xf) {
         draw_text((&country_names)[line], x_9 + 0x2a, j + 6, 0);
     }
-    else if (*(int *)(&drop_down_menu_strings + the_control_value * 4) == 0) {
+    else if (drop_down_menu_strings[the_control_value] == 0) {
         draw_text((&short_rating_bars)[line], x_9 + 0x2a, j + 6, 0);
     }
     else {

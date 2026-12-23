@@ -4,6 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "network_state.h"
+#include "message_type.h"
 
 extern unsigned char menus_are_on;
 extern int link_timer_procedure;
@@ -21,10 +22,10 @@ void leave_link_game(int is_leaving_program)
     if ((network.mode == 2) && (network.players >= 2)) {
         packet[0] = (unsigned char)network.player;
         packet[1] = (unsigned char)is_leaving_program;
-        send_packet(0x83, 0, 0xfc, 0, &packet[0], 2);
+        send_packet(MSG_WANTS_TO_LEAVE, 0, TO_HOST, 0, &packet[0], 2);
     }
     else {
-        send_packet(0x13, 0, 0xfe, 0, &menus_are_on, 1);
+        send_packet(MSG_PLAYER_LEAVES, 0, TO_OTHERS, 0, &menus_are_on, 1);
     }
     set_cursor(0x7f02);
     hold_input();

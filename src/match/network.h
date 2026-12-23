@@ -6,13 +6,12 @@
 #ifndef NETWORK_H
 #define NETWORK_H
 
-#pragma pack(push, 1)
-
 struct link_player {
     unsigned char is_host;              /* +0x00 1 for the player who set up the game */
-    char unknown_01;                    /* +0x01 */
     short number;                       /* +0x02 its index in this table */
-    char name[24];                      /* +0x04 computer name, then team name once the game starts */
+    char name[20];                      /* +0x04 computer name, then team name once the game starts */
+    short serial_speed;                 /* +0x18 connect_to_player sets it to 19200; nothing reads it */
+    short serial_port;                  /* +0x1a the same with 2 */
     int connection;                     /* +0x1c DirectPlay player id */
     unsigned char difficulty;           /* +0x20 copied to teams[].difficulty */
     unsigned char team;                 /* +0x21 index in teams */
@@ -23,12 +22,9 @@ struct link_machine {
     int conversation;                   /* +0x14 Windows DDE (dynamic data exchange) conversation */
     char team_name[40];                 /* +0x18 compared with team_names */
     unsigned char player;               /* +0x40 becomes network_player on that computer */
-    char unknown_41;                    /* +0x41 */
     short difficulty;                   /* +0x42 copied to teams[].difficulty */
     short team;                         /* +0x44 index in teams */
 };
-
-#pragma pack(pop)
 
 extern struct link_player link_players[4];
 extern struct link_machine link_machines[4];

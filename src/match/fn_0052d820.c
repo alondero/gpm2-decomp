@@ -11,7 +11,7 @@ extern short race_team;
 extern short focus_car;
 extern short page_context;
 extern short leader_lap;
-extern char shown_cars[];
+extern short shown_cars[];
 extern short two_cars_view_on;
 extern char session_started;
 extern char page_text[];
@@ -80,7 +80,7 @@ void two_cars_page_action(void)
                 panel_side = 1;
             }
         }
-        the_car = *(short *)(shown_cars + panel_side * 2);
+        the_car = shown_cars[panel_side];
         focus_car = the_car;
     }
     else {

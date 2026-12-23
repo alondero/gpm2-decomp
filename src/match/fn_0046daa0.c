@@ -4,6 +4,7 @@
 #include "network_state.h"
 #include "chassis.h"
 #include "team.h"
+#include "message_type.h"
 
 extern int fitted_part();
 extern int send_packet();
@@ -29,6 +30,6 @@ void send_fitted_parts(int team, int seat)
             data_2++;
         }
         *(int *)data_2 = teams[team].cash;
-        send_packet(0x68, 0, 0xfe, 0, (int)the_data, 0x2c);
+        send_packet(MSG_FITTED_PARTS, 0, TO_OTHERS, 0, (int)the_data, 0x2c);
     }
 }

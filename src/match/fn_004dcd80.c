@@ -11,7 +11,7 @@ extern char text_buffer[];
 extern char text_colour;
 extern char title_buffer[];
 extern int app_instance;
-extern char security_adviser_names[];
+extern int security_adviser_names[];
 extern int draw_text();
 extern int draw_coloured_panel_text();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -56,7 +56,7 @@ void draw_security_mail(int team)
         draw_text(load_text(0x101a), 0x78, c, 0);
         c += 0x10;
         draw_text(load_text(0x101b), 0x78, c, 0);
-        title_a = *(int *)(security_adviser_names + teams[team].security_adviser * 4);
+        title_a = security_adviser_names[teams[team].security_adviser];
         sprintf((int)text_10, load_text(0x101c), title_a);
         draw_text((int)text_10, 0x78, 0x57, 0);
         break;

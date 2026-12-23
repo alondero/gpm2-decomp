@@ -6,17 +6,13 @@
 #ifndef PACKET_H
 #define PACKET_H
 
-#pragma pack(push, 1)
-
 struct packet_header {
     unsigned char mark;                 /* +0x00 0x1f in what is sent, 1 in the note with type 12 */
-    char unknown_01;                    /* +0x01 */
+    char unknown_01;                    /* +0x01 start_network_game sets it to 0; nothing reads it */
     int type;                           /* +0x02 the number given to send_packet; 12 notes that a packet has gone out */
     int size;                           /* +0x06 bytes of data behind the header */
     int player;                         /* +0x0a who sent it */
     int value;                          /* +0x0e type 12: the type that went out; type 0x16: player and players << 8 */
 };
-
-#pragma pack(pop)
 
 #endif

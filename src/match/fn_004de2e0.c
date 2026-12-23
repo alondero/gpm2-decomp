@@ -5,7 +5,7 @@
 #include "mail.h"
 #include "team.h"
 
-extern char mail_count[];
+extern short mail_count[];
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
@@ -22,7 +22,7 @@ int send_mail(int team, int param_2, int kind, int first_value)
     int argument_value_3;
 
     count = 0;
-    if (*(short *)(mail_count + team * 2) == 0x46) {
+    if (mail_count[team] == 0x46) {
         return 1;
     }
     if (teams[team].control != 1 && teams[team].control != 5) {
@@ -32,15 +32,15 @@ int send_mail(int team, int param_2, int kind, int first_value)
     do {
         next_argument_5++;
         argument_value_3 = next_argument_5[-1];
-        ((int *)(mail[team][*(short *)(mail_count + team * 2)].values))[count] = argument_value_3;
+        ((int *)(mail[team][mail_count[team]].values))[count] = argument_value_3;
         count++;
     } while (argument_value_3 != -1 && (unsigned int)count < 0xa);
 LAB_004de3c6:
     ;
     next_argument_5 = 0;
-    mail[team][*(short *)(mail_count + team * 2)].kind = kind;
-    (*(short *)(mail_count + team * 2))++;
-    if (*(short *)(mail_count + team * 2) == 0x46) {
+    mail[team][mail_count[team]].kind = kind;
+    (mail_count[team])++;
+    if (mail_count[team] == 0x46) {
         if (show_message(main_window, load_text(0x101d), load_title(0x101e), 0x34) == 6) {
             this_count = 0;
             goto LAB_004de4bb;

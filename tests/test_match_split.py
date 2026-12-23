@@ -252,7 +252,7 @@ struct range {
     struct part_condition parts[2];
 };
 """)
-    assert known["part_condition"].size == 6 and known["range"].size == 20
+    assert known["part_condition"].size == 6 and known["range"].size == 18
 
 
 NESTED = """void f(int team)

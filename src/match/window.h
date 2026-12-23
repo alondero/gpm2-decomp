@@ -11,8 +11,6 @@
 
 #include "control.h"
 
-#pragma pack(push, 1)
-
 struct window {
     int kind;                           /* +0x0000 which window this is; FUN_004f58c0 looks it up */
     int field_04;                       /* +0x0004 */
@@ -50,8 +48,6 @@ struct window {
     int width;                          /* +0x5552 */
     int height;                         /* +0x5556 */
 };
-
-#pragma pack(pop)
 
 extern struct window windows[7];
 

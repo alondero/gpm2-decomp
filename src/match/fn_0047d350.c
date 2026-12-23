@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern short race_index;
-extern unsigned char goods_values;
+extern int goods_values[];
 extern unsigned char goods_flags;
 
 unsigned int licence_value(int team, int goods, int races)
@@ -29,7 +29,7 @@ unsigned int licence_value(int team, int goods, int races)
     percent_for_place[0xe] = 0x5a;
     percent_for_place[0xf] = 0x5a;
     percent_for_place[0x10] = 0x5a;
-    result = *(int *)(&goods_values + goods * 4) * races * 1000;
+    result = goods_values[goods] * races * 1000;
     if (5 < race_index) {
         if (((&goods_flags)[goods] & 8) != 0) {
             result = percent_for_place[0x10 - (unsigned int)teams[team].position] * result;

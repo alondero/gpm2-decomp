@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "team.h"
+#include "message_type.h"
 
 extern int unused_0;
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
@@ -19,6 +20,6 @@ void send_setup_known(unsigned int team, unsigned int seat)
         for (j = 0; j < 6; j = j + 1) {
             the_packet[j + 2] = teams[team].setup_is_known[j][seat];
         }
-        send_packet(0x77, 0, team, 0, the_packet, 10);
+        send_packet(MSG_SETUP_KNOWN, 0, team, 0, the_packet, 10);
     }
 }

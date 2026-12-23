@@ -7,19 +7,14 @@
 #ifndef TESTING_H
 #define TESTING_H
 
-#pragma pack(push, 1)
-
 struct test_result {
     unsigned char team;                 /* +0x00 */
     unsigned char programme;            /* +0x01 one bit for each thing worked on (strings 0x234b to 0x2350) */
     unsigned char driver;               /* +0x02 */
-    char unknown_03;                    /* +0x03 */
     unsigned short minutes;             /* +0x04 9999 until there is a time */
     unsigned short seconds;             /* +0x06 */
     unsigned short fraction;            /* +0x08 thousandths */
 };
-
-#pragma pack(pop)
 
 extern struct test_result test_results[4];
 

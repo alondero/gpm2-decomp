@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00531b70.
 
 #include "network_state.h"
+#include "message_type.h"
 
 extern unsigned short race_flags;
 int send_packet();
@@ -18,6 +19,6 @@ void send_race_text(int type, int target, int unused, char *first, char *second,
         packet[1] = extra;
         strcpy(packet + 2, first);
         strcpy(strchr(packet + 2, 0) + 1, second);
-        send_packet(0x34, 0, target, 0, packet, strlen(second) + strlen(first) + 4);
+        send_packet(MSG_RACE_TEXT, 0, target, 0, packet, strlen(second) + strlen(first) + 4);
     }
 }

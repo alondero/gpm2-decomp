@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00502f50.
 
 #include "question.h"
+#include "message_type.h"
 
 int enter_race_answered();
 int ask_other_players();
@@ -12,5 +13,5 @@ void ask_to_enter_race()
 
     question.kind = 1;
     question.value = 2;
-    ask_other_players(0xfc, 0, &question, enter_race_answered);
+    ask_other_players(TO_HOST, 0, &question, enter_race_answered);
 }

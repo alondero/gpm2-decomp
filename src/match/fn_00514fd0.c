@@ -7,6 +7,7 @@
 #include "window.h"
 #include "control.h"
 #include "car.h"
+#include "message_type.h"
 
 extern int tyre_set_before_stop;
 extern int pit_repair_time;
@@ -134,7 +135,7 @@ void pit_stops_page_action(void)
             stop_packet.lap = cars[page_choice_3].lap;
             stop_packet.stop_counter = cars[page_choice_3].stop_counter;
             stop_packet.stop_time = cars[page_choice_3].stop_time;
-            send_packet(0x74, 0, 0xfc, 0, (int)&stop_packet.control, 0x18);
+            send_packet(MSG_PIT_STOP, 0, TO_HOST, 0, (int)&stop_packet.control, 0x18);
         }
         if (network.mode != 0) {
             add_system_menu();

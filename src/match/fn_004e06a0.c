@@ -11,7 +11,7 @@ extern int panel_y;
 extern char text_buffer[];
 extern short player_team;
 extern int app_instance;
-extern char advice_seen[];
+extern int advice_seen[];
 extern int open_panel();
 extern int add_panel_buttons();
 extern int show_panel();
@@ -36,7 +36,7 @@ void show_advice_panel(int advice)
         if ((game_options & 8) == 0) {
             return;
         }
-        if ((*(int *)(advice_seen + player_team * 4) & 1 << advice - 0x14) != 0) {
+        if ((advice_seen[player_team] & 1 << advice - 0x14) != 0) {
             return;
         }
     case 0x25:

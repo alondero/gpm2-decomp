@@ -4,6 +4,7 @@
 #include "network_state.h"
 #include "network.h"
 #include "team.h"
+#include "message_type.h"
 
 extern unsigned char team_names;
 extern int network_game;
@@ -58,6 +59,6 @@ void start_link_game(unsigned char is_starting)
     lobby_packet.players = (unsigned char)network.players;
     lobby_packet.is_starting = is_starting;
     memcpy(lobby_packet.link_players, &link_players[0], 0x88);
-    send_link_packet(0xfb, &lobby_packet.kind, 0x8b);
+    send_link_packet(TO_EVERYONE, &lobby_packet.kind, 0x8b);
     log_players();
 }

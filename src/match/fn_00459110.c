@@ -14,7 +14,7 @@ extern char text_colour;
 extern int app_instance;
 extern int large_buttons;
 extern unsigned char developer_mode;
-extern char research_line_names[];
+extern int research_line_names[];
 extern int draw_text();
 extern int text_width();
 extern int draw_picture();
@@ -58,7 +58,7 @@ void draw_driver_aids_page(void)
     for (; m < 9; m++) {
         text_colour = 0xb;
         x_p = aid_x[m] + 0x1e;
-        draw_text(*(int *)(research_line_names + m * 4), x_p - (text_width(*(int *)(research_line_names + m * 4), 0) >> 1), row_y[m] - 0x12, 0);
+        draw_text(research_line_names[m], x_p - (text_width(research_line_names[m], 0) >> 1), row_y[m] - 0x12, 0);
         if (player_team == page_choice_1 || developer_mode != 0 || page_context == 6) {
             value_n = teams[page_choice_1].line_progress[m];
             sprintf((int)text, load_text(0x23a4), value_n / 0xa);

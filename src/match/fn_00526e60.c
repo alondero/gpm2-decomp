@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "network_state.h"
 #include "team.h"
+#include "message_type.h"
 
 extern short focus_car;
 int team_car(int seat, int team);
@@ -53,7 +54,7 @@ void choose_race_drivers(void)
                 *this_data = teams[team].race_driver[2];
                 this_data = this_data + 1;
             }
-            send_fast_packet(0x3b, data, 0x2a, 0);
+            send_fast_packet(MSG_RACE_DRIVERS, data, 0x2a, 0);
             wait_for_network(0x5dc);
         }
         focus_car = (short)car_2;

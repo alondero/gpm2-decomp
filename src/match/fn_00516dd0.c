@@ -9,7 +9,7 @@ extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern char damaged_components[];
-extern char repair_times[];
+extern unsigned short repair_times[];
 extern int chosen_repair;
 extern char component_names[];
 extern int draw_panel_text();
@@ -34,16 +34,16 @@ void draw_pit_repair_panel(void)
         strcpy((int)this_text, load_text(0x899));
         break;
     case 1:
-        repair_time = *(unsigned short *)(repair_times + chosen_repair * 2) * rand() / 0x7fff;
+        repair_time = repair_times[chosen_repair] * rand() / 0x7fff;
         break;
     case 2:
-        repair_time = *(unsigned short *)(repair_times + chosen_repair * 2) - 0x64 + rand() * 0xc8 / 0x7fff;
+        repair_time = repair_times[chosen_repair] - 0x64 + rand() * 0xc8 / 0x7fff;
         break;
     case 3:
-        repair_time = *(unsigned short *)(repair_times + chosen_repair * 2) - 0x32 + rand() * 0x64 / 0x7fff;
+        repair_time = repair_times[chosen_repair] - 0x32 + rand() * 0x64 / 0x7fff;
         break;
     default:
-        repair_time = *(unsigned short *)(repair_times + chosen_repair * 2);
+        repair_time = repair_times[chosen_repair];
         break;
     }
     if (repair_time <= 0) {

@@ -4,6 +4,7 @@
 #include "network_state.h"
 #include "result.h"
 #include "car.h"
+#include "message_type.h"
 
 extern int send_packet();
 
@@ -21,14 +22,14 @@ void send_car_action(int to_one, int car, int action, int value, int value_2)
     } action_packet;
     char unused_1[8];
 
-    this_type = 0x33;
+    this_type = MSG_CAR_ACTION;
     size = 0x10;
     action_packet.car = car;
     action_packet.action = action;
     action_packet.value = value;
     action_packet.value_2 = value_2;
     if (to_one != 0) {
-        this_type = 0x89;
+        this_type = MSG_KEPT_CAR_ACTION;
     }
     switch (action) {
     case 0x6a:
@@ -71,14 +72,14 @@ void send_car_action(int to_one, int car, int action, int value, int value_2)
         break;
     }
     if (action >= 0xc8) {
-        send_packet(this_type, 0, 0xfe, 0, (int)&action_packet.car, size);
+        send_packet(this_type, 0, TO_OTHERS, 0, (int)&action_packet.car, size);
     }
     if (action >= 0x64 && network.player == 0) {
-        send_packet(this_type, 0, 0xfd, 0, (int)&action_packet.car, size);
+        send_packet(this_type, 0, TO_GUESTS, 0, (int)&action_packet.car, size);
     }
     else {
         if (action < 0x64) {
-            send_packet(this_type, 0, 0xfc, 0, (int)&action_packet.car, size);
+            send_packet(this_type, 0, TO_HOST, 0, (int)&action_packet.car, size);
         }
     }
 }

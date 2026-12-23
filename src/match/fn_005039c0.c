@@ -2,12 +2,9 @@
 // Oracle function at virtual address 0x005039c0.
 
 #include "text.h"
+#include "link_settings.h"
 
 extern int serial_dialog_kind;
-extern char link_choice[];
-extern int serial_port_choice;
-extern int serial_speed;
-extern int serial_speed_choice;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
@@ -34,7 +31,7 @@ int __stdcall serial_settings_dialog(int handle, int message, int wparam, int lp
         serial_dialog_kind = lparam;
         switch (lparam) {
         case 0x63:
-            SetWindowTextA(GetDlgItem(handle, 0x3e8), (int)(link_choice + 0x20));
+            SetWindowTextA(GetDlgItem(handle, 0x3e8), (int)link_settings.phone);
             break;
         case 1:
             SetWindowTextA(handle, load_text(0x3aa4));
@@ -42,8 +39,8 @@ int __stdcall serial_settings_dialog(int handle, int message, int wparam, int lp
             ShowWindow(GetDlgItem(handle, 0x3e8), 0);
             break;
         }
-        CheckRadioButton(handle, 0x3eb, 0x3ee, serial_port_choice + 0x3eb);
-        CheckRadioButton(handle, 0x3ef, 0x3f3, serial_speed_choice + 0x3ef);
+        CheckRadioButton(handle, 0x3eb, 0x3ee, link_settings.serial_port + 0x3eb);
+        CheckRadioButton(handle, 0x3ef, 0x3f3, link_settings.serial_speed_choice + 0x3ef);
         return 1;
     case 0xf:
         dc_2 = GetDC(handle);
@@ -65,28 +62,28 @@ int __stdcall serial_settings_dialog(int handle, int message, int wparam, int lp
             break;
         case 5:
             if (serial_dialog_kind == 0x63) {
-                GetWindowTextA(GetDlgItem(handle, 0x3e8), (int)(link_choice + 0x20), 0x14);
+                GetWindowTextA(GetDlgItem(handle, 0x3e8), (int)link_settings.phone, 0x14);
             }
             for (j = 0; j < 4; j++) {
                 if (IsDlgButtonChecked(handle, j + 0x3eb) != 0) {
-                    serial_port_choice = j;
+                    link_settings.serial_port = j;
                 }
             }
             for (j = 0; j < 4; j++) {
                 if (IsDlgButtonChecked(handle, j + 0x3ef) != 0) {
-                    serial_speed_choice = j;
+                    link_settings.serial_speed_choice = j;
                     switch (j) {
                     case 0:
-                        serial_speed = 0x2580;
+                        link_settings.serial_speed = 0x2580;
                         break;
                     case 1:
-                        serial_speed = 0x3840;
+                        link_settings.serial_speed = 0x3840;
                         break;
                     case 2:
-                        serial_speed = 0x4b00;
+                        link_settings.serial_speed = 0x4b00;
                         break;
                     case 3:
-                        serial_speed = 0x7080;
+                        link_settings.serial_speed = 0x7080;
                         break;
                     }
                 }

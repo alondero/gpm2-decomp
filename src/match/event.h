@@ -10,7 +10,6 @@ struct event {
     unsigned char kind;                 /* +0x00 next_event has a case for each */
     unsigned char team;                 /* +0x01 index in teams; becomes player_team */
     unsigned char next;                 /* +0x02 of the last record: 0 main page, 1 race announcement or career end */
-    char unknown_03;                    /* +0x03 */
     int values[10];                     /* +0x04 depend on kind; -1 ends them */
 };
 

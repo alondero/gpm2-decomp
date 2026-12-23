@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "network_state.h"
 #include "event.h"
+#include "message_type.h"
 
 extern unsigned int events_to_run;
 int start_events(void);
@@ -14,11 +15,11 @@ void send_and_start_events(void)
 {
     if ((network.mode != 0) && (network.player == 0)) {
         if (network.mode == 2) {
-            send_numbered_block(0xfe, 0x40, events_to_run, &events[0], 0xdc0);
+            send_numbered_block(TO_OTHERS, MSG_EVENTS, events_to_run, &events[0], 0xdc0);
             start_events();
         }
         else {
-            send_numbered_block(0xfb, 0x40, events_to_run, &events[0], 0xdc0);
+            send_numbered_block(TO_EVERYONE, MSG_EVENTS, events_to_run, &events[0], 0xdc0);
         }
     }
     else {

@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "result.h"
+#include "message_type.h"
 
 extern char weather_now;
 extern char lap_record_broken;
@@ -58,6 +59,6 @@ void send_qualifying_times(void)
         times_packet.minutes = (char)slowest_6.minutes;
         times_packet.seconds = (char)slowest_6.seconds;
         times_packet.fraction = slowest_6.fraction;
-        send_packet(0x1a, 0, 0xfe, 0, (int)&times_packet, (qualifying_times.count + 1) * 8);
+        send_packet(MSG_QUALIFYING_TIMES, 0, TO_OTHERS, 0, (int)&times_packet, (qualifying_times.count + 1) * 8);
     }
 }

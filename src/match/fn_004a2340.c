@@ -7,11 +7,11 @@
 #include "text.h"
 #include "car.h"
 
-extern char grid_slots;
+extern unsigned short grid_slots[];
 extern short car_count;
 extern short track_points;
 extern short track_path;
-extern char track_path_y;
+extern short track_path_y[];
 extern char text_buffer[];
 extern int control_pictures;
 extern int page_button_pictures;
@@ -45,7 +45,7 @@ void show_grid_editor_page(void)
             cars[car].x =
                 (&track_path)[cars[car].track_position] - 4;
             cars[car].y =
-                *(short *)(&track_path_y + cars[car].track_position * 2) - 0xd;
+                track_path_y[cars[car].track_position] - 0xd;
             cars[car].heading = 4;
             if ((car & 1) != 0) {
                 cars[car].lane_offset = 4;
@@ -64,19 +64,19 @@ void show_grid_editor_page(void)
         this_count = 0;
         for (; (int)car < (int)car_count; car = car + 1) {
             cars[car].track_position =
-                *(unsigned short *)(&grid_slots + this_count * 2);
+                grid_slots[this_count];
             this_count = this_count + 1;
             cars[car].x =
-                *(unsigned short *)(&grid_slots + this_count * 2);
+                grid_slots[this_count];
             this_count = this_count + 1;
             cars[car].y =
-                *(unsigned short *)(&grid_slots + this_count * 2);
+                grid_slots[this_count];
             this_count = this_count + 1;
             cars[car].heading =
-                *(unsigned short *)(&grid_slots + this_count * 2);
+                grid_slots[this_count];
             this_count = this_count + 1;
             cars[car].lane_target =
-                *(unsigned short *)(&grid_slots + this_count * 2);
+                grid_slots[this_count];
             this_count = this_count + 1;
             cars[car].lane_offset =
                 cars[car].lane_target;
@@ -84,19 +84,19 @@ void show_grid_editor_page(void)
         this_count = 0x82;
         for (; (int)car < 3; car = car + 1) {
             cars[car].track_position =
-                *(unsigned short *)(&grid_slots + this_count * 2);
+                grid_slots[this_count];
             this_count = this_count + 1;
             cars[car].x =
-                *(unsigned short *)(&grid_slots + this_count * 2);
+                grid_slots[this_count];
             this_count = this_count + 1;
             cars[car].y =
-                *(unsigned short *)(&grid_slots + this_count * 2);
+                grid_slots[this_count];
             this_count = this_count + 1;
             cars[car].heading =
-                *(unsigned short *)(&grid_slots + this_count * 2);
+                grid_slots[this_count];
             this_count = this_count + 1;
             cars[car].lane_target =
-                *(unsigned short *)(&grid_slots + this_count * 2);
+                grid_slots[this_count];
             this_count = this_count + 1;
             cars[car].lane_offset =
                 cars[car].lane_target;

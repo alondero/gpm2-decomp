@@ -15,11 +15,11 @@ extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern int app_instance;
 extern unsigned int pressed_key;
-extern unsigned char sponsor_zone_x;
-extern unsigned char sponsor_zone_y;
-extern unsigned char sponsor_zone_width;
-extern unsigned char sponsor_zone_height;
-extern unsigned char zone_class;
+extern int sponsor_zone_x[];
+extern int sponsor_zone_y[];
+extern int sponsor_zone_width[];
+extern int sponsor_zone_height[];
+extern int zone_class[];
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int open_page(int draw, int handler, int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -77,12 +77,12 @@ void show_sponsor_zones_page(int transfer_came)
         open_page((void *)draw_sponsor_zones_page, (void *)sponsor_zones_page_action, (void *)sponsor_zones_page_key);
         add_control(99, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
         for (a = 0; a < 0x16; a = a + 1) {
-            if (((&zone_class_is_open)[*(int *)(&zone_class + a * 4)] == 1) &&
+            if (((&zone_class_is_open)[zone_class[a]] == 1) &&
                 (teams[player_team].sponsor[a] == 0xff)) {
-                the_left = (*(int *)(&sponsor_zone_width + a * 4) >> 1) +
-                    *(int *)(&sponsor_zone_x + a * 4) - 10;
-                top = (*(int *)(&sponsor_zone_height + a * 4) >> 1) +
-                    *(int *)(&sponsor_zone_y + a * 4) - 10;
+                the_left = (sponsor_zone_width[a] >> 1) +
+                    sponsor_zone_x[a] - 10;
+                top = (sponsor_zone_height[a] >> 1) +
+                    sponsor_zone_y[a] - 10;
                 add_control(a + 0x14, "", the_left, top, 1, 0, 0, a * 2 + 0x5d, 0x8000);
                 this_count = this_count + 1;
             }

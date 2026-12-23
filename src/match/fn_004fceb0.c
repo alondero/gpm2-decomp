@@ -48,8 +48,6 @@ extern char draw_start_lights_page[];
 extern char draw_live_results_page[];
 extern char draw_two_cars_page[];
 extern char pit_choices_fixed;
-extern char link_choice[];
-extern char network_load_is_possible;
 extern int unread_team_panel_flag;
 extern char file_being_sent[];
 extern int packet_count;
@@ -233,6 +231,8 @@ extern int strcpy();
 // Below the declarations, because above them it would change the operand order.
 #include "coverage.h"
 #include "lap.h"
+#include "link_settings.h"
+#include "message_type.h"
 
 // The data of a packet is read in one of two ways: message_bytes takes bytes, message_words takes integers.
 // first, second_word and index hold its first three values; index also counts the loops.
@@ -295,15 +295,15 @@ void receive_game_packet(struct packet_header *packet, char *data)
         }
     }
     switch (type_of_packet) {
-    case 0:
+    case MSG_CHAT_LINE:
         return;
-    case 0x63:
+    case SM_MSG_LOAD_FILE_PROMPT:
         no_action("SM_MSG_LOAD_FILE_PROMPT");
         if (network.player != 0 && notice_is_open() == 0) {
             show_waiting_notice();
         }
         return;
-    case 0x17:
+    case SM_MSG_LOAD_NET_FILE:
         switch (*message_bytes) {
         case 0:
         case 1:
@@ -312,10 +312,10 @@ void receive_game_packet(struct packet_header *packet, char *data)
         case 3:
             no_action("SM_MSG_LOAD_NET_FILE->NET_LOAD_FILE_FROM_MSG");
             packet_for_file = *packet;
-            if (network_load_is_possible != 0) {
+            if (link_settings.folder[0] != 0) {
                 packet_copy = *packet;
                 packet_copy.type = message_bytes[1];
-                sprintf((int)full_path, "%s%s", (int)(link_choice + 0x34), message_bytes + 2);
+                sprintf((int)full_path, "%s%s", (int)link_settings.folder, message_bytes + 2);
                 part_received = 0x80;
                 receive_game_packet(&packet_copy, (int)full_path);
                 if (page_draw != (int)draw_transport_page) {
@@ -353,7 +353,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
                     load_team_logo();
                     resume_saved_session();
                     if (network.mode == 2) {
-                        send_packet(0x82, 0, 0xfc, 0, (int)&player_team, 2);
+                        send_packet(SM_MSG_LOADED_GAME_START, 0, TO_HOST, 0, (int)&player_team, 2);
                     }
                     break;
                 default:
@@ -367,7 +367,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             break;
         }
         return;
-    case 0x62:
+    case SM_MSG_LOAD_START_FILE:
         no_action("SM_MSG_LOAD_START_FILE");
         save_or_load(0x400, message_bytes);
         player_team = network.player;
@@ -377,27 +377,27 @@ void receive_game_packet(struct packet_header *packet, char *data)
         resume_saved_session();
         clear_icon_bar();
         log_players();
-        send_packet(0x82, 0, 0xfc, 0, (int)&player_team, 2);
+        send_packet(SM_MSG_LOADED_GAME_START, 0, TO_HOST, 0, (int)&player_team, 2);
         return;
-    case 0x79:
-    case 0x7a:
-    case 0x7b:
-    case 0x7c:
-    case 0x82:
+    case SM_MSG_LOADED_GAME:
+    case SM_MSG_LOADED_GAME_MODAL:
+    case SM_MSG_LOADED_GAME_QUEUE:
+    case SM_MSG_LOADED_GAME_TYPE:
+    case SM_MSG_LOADED_GAME_START:
         switch (type_of_packet) {
-        case 0x79:
+        case SM_MSG_LOADED_GAME:
             no_action("SM_MSG_LOADED_GAME");
             break;
-        case 0x82:
+        case SM_MSG_LOADED_GAME_START:
             no_action("SM_MSG_LOADED_GAME_START");
             break;
-        case 0x7a:
+        case SM_MSG_LOADED_GAME_MODAL:
             no_action("SM_MSG_LOADED_GAME_MODAL");
             break;
-        case 0x7b:
+        case SM_MSG_LOADED_GAME_QUEUE:
             no_action("SM_MSG_LOADED_GAME_QUEUE");
             break;
-        case 0x7c:
+        case SM_MSG_LOADED_GAME_TYPE:
             no_action("SM_MSG_LOADED_GAME_TYPE");
             break;
         }
@@ -406,22 +406,22 @@ void receive_game_packet(struct packet_header *packet, char *data)
             send_packet_250();
             close_notice();
             switch (type_of_packet) {
-            case 0x79:
-                send_save_choice(0xfe, 2, 0, 0);
+            case SM_MSG_LOADED_GAME:
+                send_save_choice(TO_OTHERS, 2, 0, 0);
                 break;
-            case 0x7a:
-            case 0x82:
+            case SM_MSG_LOADED_GAME_MODAL:
+            case SM_MSG_LOADED_GAME_START:
                 send_link_lobby_packet();
                 break;
-            case 0x7b:
-                send_packet(0x7e, 0, 0xfe, 0, (int)&player_team, 2);
+            case SM_MSG_LOADED_GAME_QUEUE:
+                send_packet(MSG_ALL_LOADED_QUEUE, 0, TO_OTHERS, 0, (int)&player_team, 2);
                 close_notice();
                 player_team = network.player;
                 load_team_logo();
                 next_event();
                 break;
-            case 0x7c:
-                send_packet(0x7d, 0, 0xfb, 0, message_bytes, 1);
+            case SM_MSG_LOADED_GAME_TYPE:
+                send_packet(MSG_ALL_LOADED_TYPE, 0, TO_EVERYONE, 0, message_bytes, 1);
                 close_notice();
                 break;
             }
@@ -430,17 +430,17 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
         }
         return;
-    case 0x83:
+    case MSG_WANTS_TO_LEAVE:
         players_leaving = 1;
-        send_packet(0x84, 0, 0xfd, 0, message_bytes, 2);
+        send_packet(MSG_PLAYER_IS_LEAVING, 0, TO_GUESTS, 0, message_bytes, 2);
         return;
-    case 0x84:
+    case MSG_PLAYER_IS_LEAVING:
         if (network.player != 0) {
             if (*message_bytes == network.player && message_bytes[1] == 1) {
-                send_packet(0x86, 0, 0xfc, 0, message_bytes, 2);
+                send_packet(MSG_LEFT_PROGRAM, 0, TO_HOST, 0, message_bytes, 2);
             }
             else {
-                send_packet(0x85, 0, 0xfc, 0, message_bytes, 2);
+                send_packet(MSG_LEFT_FOR_MENU, 0, TO_HOST, 0, message_bytes, 2);
             }
             if (*message_bytes != network.player) {
                 if (*message_bytes != 0) {
@@ -452,8 +452,8 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
         }
         return;
-    case 0x85:
-    case 0x86:
+    case MSG_LEFT_FOR_MENU:
+    case MSG_LEFT_PROGRAM:
         players_leaving++;
         if (players_leaving == network.players) {
             leave_network_game();
@@ -476,10 +476,10 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
         }
         return;
-    case 0x7d:
+    case MSG_ALL_LOADED_TYPE:
         finish_link_wait(*message_bytes);
         return;
-    case 0x5e:
+    case MSG_TEAM_CHOICE:
         if (panel_draw == (int)draw_link_team_selection_panel) {
             sending_player = *message_words;
             message_words++;
@@ -489,7 +489,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
         }
         return;
-    case 0x5f:
+    case MSG_TEAM_CHOICE_TURN:
         if (*message_words == 0x64) {
             close_notice();
             unread_team_panel_flag = 0;
@@ -501,11 +501,11 @@ void receive_game_packet(struct packet_header *packet, char *data)
             else {
                 if (network.player == *message_words) {
                     no_change = 0xc8;
-                    send_packet(0x5f, 0, 0xfe, 0, (int)&no_change, 4);
+                    send_packet(MSG_TEAM_CHOICE_TURN, 0, TO_OTHERS, 0, (int)&no_change, 4);
                 }
                 else {
                     next_choice = 0x64;
-                    send_packet(0x5f, 0, 0xfe, 0, (int)&next_choice, 4);
+                    send_packet(MSG_TEAM_CHOICE_TURN, 0, TO_OTHERS, 0, (int)&next_choice, 4);
                     close_notice();
                     unread_team_panel_flag = 0;
                     show_link_team_selection_panel();
@@ -513,7 +513,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
         }
         return;
-    case 0x61:
+    case MSG_RUNNING_CARS:
         first = *message_bytes;
         message_bytes++;
         for (index = 0; index < first; index++) {
@@ -529,7 +529,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             show_area(0, 0, 0x280, 0x1cc);
         }
         return;
-    case 0x60:
+    case MSG_LOAD_NOTICE:
         message_number = *message_words;
         message_words++;
         unread_result = *message_words;
@@ -555,19 +555,19 @@ void receive_game_packet(struct packet_header *packet, char *data)
         }
         show_message(main_window, (int)warning_text, app_title, 0);
         return;
-    case 0x7e:
+    case MSG_ALL_LOADED_QUEUE:
         set_cursor(0x7f00);
         close_notice();
         send_and_start_events();
         return;
-    case 0x16:
+    case MSG_PLAYER_NUMBER:
         network.player = (unsigned char)packet->value;
         network.players = (unsigned int)(unsigned short)packet->value >> 8 & 0xff;
         network.mode = 2;
         link_players[network.player].is_host = 0;
         link_players[network.player].number = (unsigned char)packet->value;
         return;
-    case 0x67:
+    case MSG_PLAYER_NAMES:
         computer_names = (int)message_bytes;
         log_link_text(load_text(0x3b93));
         for (index = 0; network.players > index; index++) {
@@ -577,15 +577,15 @@ void receive_game_packet(struct packet_header *packet, char *data)
         memset((int)line_of_dashes, 0x2d, 0xc6);
         log_link_text((int)line_of_dashes);
         return;
-    case 0xc:
+    case MSG_PACKET_SENT:
         if (packet->mark != 0) {
             switch (packet->value) {
-            case 0x86:
+            case MSG_LEFT_PROGRAM:
                 stop_link_timer();
                 leave_network_game();
                 DestroyWindow(network.window);
                 break;
-            case 0x85:
+            case MSG_LEFT_FOR_MENU:
                 stop_link_timer();
                 leave_network_game();
                 if (palette_is_black() != 0) {
@@ -593,18 +593,18 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 }
                 show_career_options_page();
                 break;
-            case 0x15:
+            case MSG_HOST_LEFT_PROGRAM:
                 leave_network_game();
                 DestroyWindow(network.window);
                 break;
-            case 0x14:
+            case MSG_HOST_LEFT:
                 leave_network_game();
                 if (palette_is_black() != 0) {
                     fade_to_black((int)no_key_action);
                 }
                 show_career_options_page();
                 break;
-            case 0x13:
+            case MSG_PLAYER_LEAVES:
                 stop_link_timer();
                 hold_input();
                 wait_for_network(0xbb8);
@@ -613,7 +613,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 wait_for_network(0x7d0);
                 DestroyWindow(main_window);
                 break;
-            case 0xf:
+            case MSG_HOST_RESTARTS:
                 leave_network_game();
                 if (palette_is_black() != 0) {
                     fade_to_black((int)no_key_action);
@@ -624,17 +624,17 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 leave_network_game();
                 DestroyWindow(network.window);
                 break;
-            case 0x12:
+            case MSG_PLAYER_LEFT:
                 leave_network_game();
                 break;
-            case 0x5f:
+            case MSG_TEAM_CHOICE_TURN:
                 break;
-            case 0x6e:
-            case 0x73:
-            case 0x81:
+            case MSG_CAREER_END:
+            case MSG_LOAD_FAILED:
+            case MSG_CAREERS_ENDED:
                 leave_network_game();
                 break;
-            case 0x70:
+            case MSG_LOAD_AFTER_SEASON:
                 if (network.player == 0) {
                     close_notice();
                     if (find_ended_team() != -1) {
@@ -648,14 +648,14 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
         }
         return;
-    case 0x46:
+    case MSG_LOAD_GAME:
         close_notice();
         save_or_load(0x400, (int)arrived_file);
         player_team = network.player;
         load_team_logo();
         show_main_page();
         return;
-    case 0x48:
+    case MSG_CONTRACT_OFFER:
         memcpy((int)(&teams[*message_bytes].contracts[message_bytes[1]]), message_bytes + 2, 4);
         if (ui_mode == 0xb) {
             if (page_draw == (int)draw_personnel_summary_page) {
@@ -668,10 +668,10 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
         }
         return;
-    case 0x4a:
+    case MSG_CONTRACT:
         memcpy((int)(&teams[*message_bytes].contracts[message_bytes[1]]), message_bytes + 2, 0x34);
-    case 0x4b:
-        if (type_of_packet == 0x4b) {
+    case MSG_CONTRACT_AND_DRIVER:
+        if (type_of_packet == MSG_CONTRACT_AND_DRIVER) {
             memcpy((int)(&drivers[*message_bytes]), message_bytes + 2, 0x34);
         }
         if (ui_mode == 0xb) {
@@ -685,11 +685,11 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
         }
         return;
-    case 0x4e:
+    case MSG_SPONSOR:
         memcpy((int)(&sponsors[*message_bytes]), message_bytes + 2, 0x1a);
         return;
-    case 0x4c:
-    case 0x8a:
+    case MSG_CAR_PLACES:
+    case MSG_KEPT_CAR_PLACES:
         if (race_page_open != 0 && network_load_is_expected == 0) {
             restore = 0;
             if (race_page_on_main == 0 && push_window(0) != -1) {
@@ -701,8 +701,8 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
         }
         return;
-    case 0xf:
-    case 0x73:
+    case MSG_HOST_RESTARTS:
+    case MSG_LOAD_FAILED:
         show_message(main_window, load_text(0x3b1d), app_title, 0);
         tell_players_leaving();
         if (palette_is_black() != 0) {
@@ -710,8 +710,8 @@ void receive_game_packet(struct packet_header *packet, char *data)
         }
         show_career_options_page();
         return;
-    case 0x14:
-    case 0x15:
+    case MSG_HOST_LEFT:
+    case MSG_HOST_LEFT_PROGRAM:
         show_message(main_window, load_text(0x3b52), app_title, 0);
         leave_network_game();
         if (palette_is_black() != 0) {
@@ -719,8 +719,8 @@ void receive_game_packet(struct packet_header *packet, char *data)
         }
         show_career_options_page();
         return;
-    case 0x12:
-    case 0x13:
+    case MSG_PLAYER_LEFT:
+    case MSG_PLAYER_LEAVES:
         first = packet->player;
         { goto LAB_004fe386; }
         goto LAB_004fe386;
@@ -738,7 +738,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
         }
         show_career_options_page();
         return;
-    case 0x10:
+    case MSG_TEAM_TO_SAVE:
         if (network.mode == 0x63 || network.mode == 1) {
             load_team_file((int)arrived_file);
         }
@@ -751,12 +751,12 @@ void receive_game_packet(struct packet_header *packet, char *data)
             send_link_lobby_packet();
             close_notice();
             if (save_or_load(shared_save_kind, "") == 0) {
-                send_save_choice(0xfd, 1, 0, 0);
+                send_save_choice(TO_GUESTS, 1, 0, 0);
             }
             wait_for_network(0x1f4);
         }
         return;
-    case 0x40:
+    case MSG_EVENTS:
         if (network.player != 0) {
             if (network.mode == 0x63 || network.mode == 1) {
                 event_file_handle = _lopen((int)arrived_file, 0);
@@ -777,7 +777,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
         }
         close_notice();
         return;
-    case 0x41:
+    case MSG_LOAD_BEFORE_EVENTS:
         if (network.player != 0) {
             if (network.mode == 0x63 || network.mode == 1) {
                 strcpy((int)full_path, (int)arrived_file);
@@ -791,7 +791,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             players_ready = 0;
             release_input();
             if (network.mode == 2) {
-                send_packet(0x7b, 0, 0xfc, 0, (int)&player_team, 2);
+                send_packet(SM_MSG_LOADED_GAME_QUEUE, 0, TO_HOST, 0, (int)&player_team, 2);
             }
             else {
                 set_cursor(0x7f00);
@@ -811,7 +811,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
         }
         return;
-    case 0x65:
+    case MSG_LINE_PROGRESS:
         message_bytes++;
         first = *message_bytes;
         message_bytes++;
@@ -820,7 +820,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
         teams[first].line_progress[index] = *message_bytes;
         message_bytes++;
         return;
-    case 0x66:
+    case MSG_NEW_PARTS:
         silent = *message_bytes;
         message_bytes++;
         first = *message_bytes;
@@ -847,12 +847,12 @@ void receive_game_packet(struct packet_header *packet, char *data)
             show_message(main_window, load_text(0x3b85), app_title, 0);
         }
         return;
-    case 0x11:
-    case 0x20:
-    case 0x58:
-    case 0x59:
-    case 0x6f:
-    case 0x70:
+    case MSG_LOAD_AND_RESUME:
+    case MSG_HOST_LOADED_GAME:
+    case MSG_LOAD_BEFORE_RACE:
+    case MSG_LOAD_AFTER_RACE:
+    case MSG_LOAD_AND_GO_ON:
+    case MSG_LOAD_AFTER_SEASON:
         if (network.mode == 0x63 || network.mode == 1) {
             strcpy((int)full_path, (int)arrived_file);
         }
@@ -863,13 +863,13 @@ void receive_game_packet(struct packet_header *packet, char *data)
         if (network.mode == 2) {
             players_ready = 0;
             open_notice(load_text(0x3b24), 1, 0);
-            send_packet(0x7c, 0, 0xfc, 0, (int)&type_of_packet, 4);
+            send_packet(SM_MSG_LOADED_GAME_TYPE, 0, TO_HOST, 0, (int)&type_of_packet, 4);
         }
         else {
             finish_link_wait(type_of_packet);
         }
         return;
-    case 0x21:
+    case MSG_TEAM_FILE:
         if (network.mode == 0x63 || network.mode == 1) {
             load_team_file((int)arrived_file);
         }
@@ -877,7 +877,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             load_team_file(message_bytes);
         }
         return;
-    case 0x4f:
+    case MSG_TEAM_BEFORE_RACE:
         if (packet->player != 0) {
             if (network.mode == 0x63 || network.mode == 1) {
                 load_team_file((int)arrived_file);
@@ -892,18 +892,18 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 focus_on_team(index);
                 *(char *)(player_focus_cars + index) = *(char *)&focus_car;
             }
-            send_packet(0x18, 0, 0xfb, 0, (int)&player_team, 2);
+            send_packet(MSG_START_SESSION, 0, TO_EVERYONE, 0, (int)&player_team, 2);
         }
         return;
-    case 0x1b:
+    case MSG_STAGES_TO_PLAY:
         stages_to_play = *data;
         return;
-    case 0x18:
+    case MSG_START_SESSION:
         set_baton_times(0x5a, 0xa);
         close_notice();
         start_session(4);
         return;
-    case 0x1d:
+    case MSG_SHOW_PAGE:
         if (network_load_is_expected != 0) {
             return;
         }
@@ -1069,12 +1069,12 @@ void receive_game_packet(struct packet_header *packet, char *data)
             start_race_clock();
         }
         return;
-    case 0x1e:
+    case MSG_CAR_SETUP:
         car = (int)&cars[*message_bytes];
         message_bytes++;
         read_car_setup_bytes(car, message_bytes);
         return;
-    case 0x50:
+    case MSG_SUPPLIER_OR_DRIVERS:
         first = *message_bytes;
         message_bytes++;
         second_word = *message_bytes;
@@ -1155,7 +1155,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             show_panel(0);
         }
         return;
-    case 0x74:
+    case MSG_PIT_STOP:
         index = *message_words;
         message_words++;
         first = *message_words;
@@ -1172,7 +1172,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
         cars[first].stop_time = *message_words;
         message_words++;
         return;
-    case 0x1a:
+    case MSG_QUALIFYING_TIMES:
         if (palette_is_black() != 0) {
             first = 1;
             fade_to_black((int)no_key_action);
@@ -1190,27 +1190,27 @@ void receive_game_packet(struct packet_header *packet, char *data)
             load_backdrop("dumgame.pcx", 0x104);
         }
         return;
-    case 0x1c:
+    case MSG_FAILED_TO_QUALIFY:
         show_received_failures(data);
         return;
-    case 0x22:
-    case 0x23:
-    case 0x24:
-    case 0x25:
-    case 0x26:
-    case 0x27:
-    case 0x28:
-    case 0x29:
-    case 0x2a:
-    case 0x2b:
-    case 0x2c:
-    case 0x2d:
+    case MSG_RACE_ORDER:
+    case MSG_RETIREMENTS:
+    case MSG_LIVE_RESULTS:
+    case MSG_QUALIFYING_LIST:
+    case MSG_CAR_LAP_TIMES:
+    case MSG_LAP_CHART:
+    case MSG_CAR_DATA:
+    case MSG_CARS_ON_TRACK:
+    case MSG_CAR_POSITIONS:
+    case MSG_FASTEST_PIT_TIMES:
+    case MSG_COVERAGE_LIST:
+    case MSG_NEW_LAP_TIMES:
         kept_focus_car = focus_car;
         stop_race_list_timer();
         close_notice();
         race_list_owner = (char)*message_bytes;
         message_bytes++;
-        if (type_of_packet == 0x2d) {
+        if (type_of_packet == MSG_NEW_LAP_TIMES) {
             message_bytes++;
         }
         else {
@@ -1218,7 +1218,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             message_bytes++;
         }
         switch (type_of_packet) {
-        case 0x22:
+        case MSG_RACE_ORDER:
             laps_to_run = *message_bytes;
             message_bytes++;
             message_bytes++;
@@ -1237,7 +1237,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 message_bytes++;
             }
             break;
-        case 0x23:
+        case MSG_RETIREMENTS:
             laps_to_run = *message_bytes;
             message_bytes++;
             message_bytes++;
@@ -1263,10 +1263,10 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 race_times[index].driver = cars[index].driver;
             }
             break;
-        case 0x24:
+        case MSG_LIVE_RESULTS:
             unread_info = *message_bytes;
             break;
-        case 0x25:
+        case MSG_QUALIFYING_LIST:
             for (index = 0; index < 0x27; index++) {
                 cars[index].status = *message_bytes;
                 message_bytes++;
@@ -1288,12 +1288,12 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 }
             }
             break;
-        case 0x26:
-        case 0x2d:
+        case MSG_CAR_LAP_TIMES:
+        case MSG_NEW_LAP_TIMES:
             cars[focus_car].lap = *message_bytes;
             message_bytes++;
             memcpy((int)(lap_times[focus_car]), message_bytes, bytes_sent - 3);
-            if (type_of_packet == 0x2d) {
+            if (type_of_packet == MSG_NEW_LAP_TIMES) {
                 page_choice_before = page_choice_1;
                 page_choice_1 = focus_car;
                 show_page(0);
@@ -1302,12 +1302,12 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 return;
             }
             break;
-        case 0x27:
+        case MSG_LAP_CHART:
             cars[focus_car].lap = *message_bytes;
             message_bytes++;
             memcpy((int)(lap_positions + focus_car * 0x5a), message_bytes, bytes_sent - 3);
             break;
-        case 0x28:
+        case MSG_CAR_DATA:
             focus_car = *message_bytes;
             message_bytes++;
             cars[focus_car].status = *message_bytes;
@@ -1340,7 +1340,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             cars[focus_car].seat = focus_car % 3;
             memcpy((int)(chassis[cars[focus_car].team][cars[focus_car].seat].condition), message_bytes, 0x28);
             break;
-        case 0x2a:
+        case MSG_CAR_POSITIONS:
             for (index = 0; index < 0x27; index++) {
                 cars[index].state = *message_bytes;
                 message_bytes++;
@@ -1349,7 +1349,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
             update_race_panel(0x40, 1);
             return;
-        case 0x29:
+        case MSG_CARS_ON_TRACK:
             for (index = 0; index < 0x27; index++) {
                 cars[index].state = *message_bytes;
                 message_bytes++;
@@ -1368,10 +1368,10 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 show_pick_car_on_track_page();
             }
             return;
-        case 0x2b:
+        case MSG_FASTEST_PIT_TIMES:
             memcpy((int)&fastest_pit_times, message_bytes, 0x30e);
             break;
-        case 0x2c:
+        case MSG_COVERAGE_LIST:
             memcpy((int)coverage_flags, message_bytes - 2, 0x27);
             break;
         }
@@ -1380,20 +1380,20 @@ void receive_game_packet(struct packet_header *packet, char *data)
         }
         cars[focus_car].team = focus_car / 3;
         cars[focus_car].seat = focus_car % 3;
-        page_choice_1 = type_of_packet - 0x22;
+        page_choice_1 = type_of_packet - MSG_RACE_ORDER;
         show_race_list_page();
         focus_car = kept_focus_car;
         return;
-    case 0x33:
-    case 0x89:
+    case MSG_CAR_ACTION:
+    case MSG_KEPT_CAR_ACTION:
         if (network_load_is_expected == 0) {
             run_race_action(message_words);
         }
         return;
-    case 0x3d:
+    case MSG_COVERAGE:
         memcpy((int)coverage_flags, message_bytes, 0x27);
         return;
-    case 0x3e:
+    case MSG_TEAM_CARS:
         if ((int)&cars[0] != 0 && network_load_is_expected == 0) {
             setup_team = *message_bytes;
             message_bytes++;
@@ -1402,14 +1402,14 @@ void receive_game_packet(struct packet_header *packet, char *data)
             message_bytes = (unsigned char *)read_car_setup_bytes((int)&cars[setup_team * 3 + 2], message_bytes);
         }
         return;
-    case 0x3f:
+    case MSG_ALL_POSITIONS:
         for (index = 0; index < 0x1a; index++) {
             cars[*message_bytes].position = index;
             message_bytes++;
         }
         update_race_panel(0x40, 1);
         return;
-    case 0x5b:
+    case MSG_POSITIONS:
         first = *message_bytes;
         message_bytes++;
         for (index = 0; index < first; index++) {
@@ -1420,7 +1420,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
         }
         update_race_panel(0x40, 1);
         return;
-    case 0x34:
+    case MSG_RACE_TEXT:
         first = *message_bytes;
         switch (first) {
         case 0:
@@ -1433,7 +1433,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
         }
         show_message(main_window, message_bytes + 2, strchr(message_bytes + 2, 0) + 1, message_bytes[1]);
         return;
-    case 0x35:
+    case MSG_DRIVER_ATTRIBUTE:
         first = *message_words;
         message_words++;
         second_word = *message_words;
@@ -1458,10 +1458,10 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
         }
         return;
-    case 0x36:
+    case MSG_RACE_MESSAGE:
         add_race_message(message_bytes);
         return;
-    case 0x3b:
+    case MSG_RACE_DRIVERS:
         for (index = 0; index < 0xe; index++) {
             teams[index].race_driver[0] = *message_bytes;
             message_bytes++;
@@ -1471,17 +1471,17 @@ void receive_game_packet(struct packet_header *packet, char *data)
             message_bytes++;
         }
         return;
-    case 0x37:
+    case MSG_ON_RESULTS:
         players_on_results++;
         if (players_on_results >= network.players) {
-            send_packet(0x38, 0, 0xfb, 0, (int)&player_team, 2);
+            send_packet(MSG_ALL_ON_RESULTS, 0, TO_EVERYONE, 0, (int)&player_team, 2);
         }
         return;
-    case 0x38:
+    case MSG_ALL_ON_RESULTS:
         close_notice();
         begin_session(0);
         return;
-    case 0x39:
+    case MSG_WATCHED_CAR_OUT:
         first = race_seat;
         second_word = race_team;
         index = focus_car;
@@ -1495,7 +1495,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
         race_team = second_word;
         race_seat = first;
         return;
-    case 0x42:
+    case MSG_TV_EVENTS:
         if (race_page_open != 0) {
             coverage_queue_length = *message_words;
             message_words++;
@@ -1510,7 +1510,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             show_tv_report_panel();
         }
         return;
-    case 0x3c:
+    case MSG_WAITING_CARS:
         if (race_page_open != 0) {
             window_stored = 0;
             first = 0xc;
@@ -1529,7 +1529,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
         }
         return;
-    case 0x43:
+    case MSG_LAP_TIMES:
         if (network_load_is_expected == 0) {
             for (index = 0; index < 0x27; index++) {
                 cars[index].position = 0x27;
@@ -1568,7 +1568,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             show_two_cars_page();
         }
         return;
-    case 0x51:
+    case MSG_NEWS:
         first = *message_words;
         message_words++;
         second_word = *message_words;
@@ -1581,24 +1581,24 @@ void receive_game_packet(struct packet_header *packet, char *data)
             show_all_news(page_choice_1);
         }
         return;
-    case 0x52:
+    case MSG_COMMENTARY:
         for (first = 0; first < 7; first++) {
             commentary[first] = *message_words;
             message_words++;
         }
         play_commentary(commentary[0], commentary[1] | 6, commentary[2], commentary[3], commentary[4], commentary[5], commentary[6]);
         return;
-    case 0x53:
+    case MSG_EVENT:
         receive_event(message_words);
         return;
-    case 0x54:
+    case MSG_ENDED_CONTRACTS:
         keep_ended_contracts(message_words, bytes_sent);
         return;
-    case 0x55:
+    case MSG_STAND_IN_DRIVERS:
         keep_stand_in_drivers(message_words, bytes_sent);
         show_contract_changes();
         return;
-    case 0x56:
+    case MSG_TEAM_DETAILS:
         first = *message_words;
         message_words++;
         current_year = *message_words;
@@ -1624,34 +1624,34 @@ void receive_game_packet(struct packet_header *packet, char *data)
             message_words++;
         }
         return;
-    case 0x57:
+    case MSG_READY_FOR_RACE:
         players_before_race++;
         if (network.players == players_before_race) {
             close_notice();
             sprintf((int)full_path, "%s\\SaveGame.GPS", (int)game_folder);
             save_or_load(1, (int)full_path);
-            send_file(0xfb, (int)full_path, 0x58);
+            send_file(TO_EVERYONE, (int)full_path, MSG_LOAD_BEFORE_RACE);
         }
         return;
-    case 0x5a:
+    case MSG_READY_AFTER_RACE:
         players_after_race++;
         if (network.players == players_after_race) {
             close_notice();
             sprintf((int)full_path, "%s\\SaveGame.GPS", (int)game_folder);
             save_or_load(1, (int)full_path);
-            send_file(0xfb, (int)full_path, 0x59);
+            send_file(TO_EVERYONE, (int)full_path, MSG_LOAD_AFTER_RACE);
         }
         return;
-    case 0x71:
+    case MSG_READY_AFTER_SEASON:
         players_after_race++;
         if (network.players == players_after_race) {
             close_notice();
             sprintf((int)full_path, "%s\\SaveGame.GPS", (int)game_folder);
             save_or_load(1, (int)full_path);
-            send_file(0xfb, (int)full_path, 0x70);
+            send_file(TO_EVERYONE, (int)full_path, MSG_LOAD_AFTER_SEASON);
         }
         return;
-    case 0x68:
+    case MSG_FITTED_PARTS:
         first = *message_bytes;
         message_bytes++;
         second_word = *message_bytes;
@@ -1674,7 +1674,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             show_page(0);
         }
         return;
-    case 0x64:
+    case MSG_BACK_TO_RACE:
         set_window_title(0);
         race_page_is_opened_by_packet = 1;
         if (page_draw == (int)draw_live_results_page) {
@@ -1694,14 +1694,14 @@ void receive_game_packet(struct packet_header *packet, char *data)
         }
         race_page_is_opened_by_packet = 0;
         return;
-    case 0x69:
+    case MSG_HIGH_SCORE:
         load_high_scores();
         insert_high_score(message_bytes);
         if (page_draw == (int)draw_high_scores_page) {
             show_page(0);
         }
         return;
-    case 0x6a:
+    case MSG_WING_ANGLES:
         first = *message_bytes;
         message_bytes++;
         second_word = *message_bytes;
@@ -1715,14 +1715,14 @@ void receive_game_packet(struct packet_header *packet, char *data)
             show_page(0);
         }
         return;
-    case 0x6b:
+    case MSG_CAR_STATE:
         first = *message_bytes;
         message_bytes++;
         second_word = *message_bytes;
         message_bytes++;
         cars[first].state = second_word;
         return;
-    case 0x6c:
+    case MSG_TYRE_PRESSURE:
         first = *message_words;
         message_words++;
         second_word = *message_words;
@@ -1734,7 +1734,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             show_page(0);
         }
         return;
-    case 0x6d:
+    case MSG_GEAR_RATIOS:
         first = *message_bytes;
         message_bytes++;
         second_word = *message_bytes;
@@ -1750,19 +1750,19 @@ void receive_game_packet(struct packet_header *packet, char *data)
             show_page(0);
         }
         return;
-    case 0x6e:
+    case MSG_CAREER_END:
         show_own_career_end(message_words);
         return;
-    case 0x72:
+    case MSG_DIFFICULTY:
         first = *message_bytes;
         message_bytes++;
         teams[first].difficulty = *message_bytes;
         message_bytes++;
         return;
-    case 0x76:
+    case MSG_LOAD_IS_COMING:
         network_load_is_expected = 1;
         return;
-    case 0x77:
+    case MSG_SETUP_KNOWN:
         first = *message_bytes;
         message_bytes++;
         second_word = *message_bytes;
@@ -1772,19 +1772,19 @@ void receive_game_packet(struct packet_header *packet, char *data)
             message_bytes++;
         }
         return;
-    case 0x78:
+    case MSG_PACKETS_ANSWERED:
         packet_count = 0;
         close_notice();
         return;
-    case 0xfa:
+    case MSG_START_TIMER:
         if (network.mode == 2 && network.player != 0) {
             SetTimer(main_window, 0x1e, 0xfa0, 0);
         }
         return;
-    case 0xfb:
+    case MSG_STOP_TIMER:
         KillTimer(main_window, 0x1e);
         return;
-    case 0x7f:
+    case MSG_AT_ANNOUNCEMENT:
         *(char *)(player_at_announcement + packet->player) = 1;
         players_at_announcement++;
         if (players_at_announcement == network.players) {
@@ -1792,26 +1792,26 @@ void receive_game_packet(struct packet_header *packet, char *data)
             store_window(0, main_window);
         }
         return;
-    case 0x81:
+    case MSG_CAREERS_ENDED:
         leave_network_game();
         show_career_end_page();
         return;
-    case 0x88:
+    case MSG_SESSION_STARTED:
         session_started = *message_words;
         if (session_started != 0 && page_draw == (int)draw_start_lights_page) {
             open_race_page();
         }
         return;
-    case 0x8b:
+    case MSG_TRANSPORT_PLAN:
         first = *unread_numbers;
         unread_numbers++;
         memcpy((int)(transport_plans[first].wanted), unread_numbers, 0xe);
         return;
-    case 0xfc:
-    case 0xfe:
+    case MSG_TAG_INPUT:
+    case MSG_TAG_PLAYERS:
         receive_tag_packet(message_words);
         return;
-    case 0xfd:
+    case MSG_BACKDROP:
         if (network.mode == 0x63 || network.mode == 1) {
             load_backdrop((int)arrived_file, 0);
         }

@@ -7,7 +7,7 @@
 
 extern unsigned char chosen_circuit;
 extern char chosen_country;
-extern char edited_calendar[];
+extern int edited_calendar[];
 extern int calendar_race;
 extern char ui_mode;
 extern char page_background;
@@ -33,7 +33,7 @@ void race_calendar_page_action(void)
         return;
     case 2:
         for (i = 0; i < 0x10; i++) {
-            rules.season_tracks[i] = *(int *)(edited_calendar + i * 4);
+            rules.season_tracks[i] = edited_calendar[i];
         }
     case 1:
         current_track = tracks[rules.season_tracks[0]];

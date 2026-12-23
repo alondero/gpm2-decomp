@@ -2,13 +2,11 @@
 // Oracle function at virtual address 0x00506790.
 
 
-#pragma pack(push, 1)
 #include "network_state.h"
 
 struct player_record {
     char data[34];
 };
-#pragma pack(pop)
 
 extern struct player_record link_players[];
 

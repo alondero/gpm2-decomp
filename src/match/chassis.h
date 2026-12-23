@@ -7,8 +7,6 @@
 #ifndef CHASSIS_H
 #define CHASSIS_H
 
-#pragma pack(push, 1)
-
 struct wing_error {
     short top_speed;                    /* +0x00 0 or less; also counts wings that differ by more than 20 */
     short cornering;                    /* +0x02 0 or less */
@@ -16,7 +14,6 @@ struct wing_error {
 
 struct chassis {
     unsigned char part[19];             /* +0x00 part number fitted, by component */
-    char unknown_13;                    /* +0x13 */
     unsigned short driver_aids;         /* +0x14 bits */
     short front_wing;                   /* +0x16 0 to 90 */
     short rear_wing;                    /* +0x18 0 to 90 */
@@ -43,8 +40,6 @@ struct chassis {
     unsigned char suspension_error;     /* +0x8d steps away from the ideal setting, all four added up (work_out_performance) */
     char unknown_8e[2];                 /* +0x8e */
 };
-
-#pragma pack(pop)
 
 extern struct chassis chassis[14][3];
 

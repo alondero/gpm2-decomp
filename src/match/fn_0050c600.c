@@ -4,6 +4,7 @@
 #include "network_state.h"
 #include "car.h"
 #include "team.h"
+#include "message_type.h"
 
 typedef int code();
 
@@ -73,6 +74,6 @@ void send_out_qualifiers(void)
     if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
         page_packet.page = 8;
         page_packet.qualifiers = 0;
-        send_packet(0x1d, 0, 0xfd, 0, &page_packet.page, 8);
+        send_packet(MSG_SHOW_PAGE, 0, TO_GUESTS, 0, &page_packet.page, 8);
     }
 }

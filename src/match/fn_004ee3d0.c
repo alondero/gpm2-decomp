@@ -11,12 +11,12 @@
 #undef strlen
 
 extern int movie_script;
-extern unsigned char movie_caption_starts;
+extern int movie_caption_starts[];
 extern int movie_caption_lines;
 extern int movie_script_frame;
 extern unsigned char movie_caption_text;
-extern unsigned char movie_caption_ends;
-extern unsigned char movie_caption_colours;
+extern int movie_caption_ends[];
+extern int movie_caption_colours[];
 int atoi();
 int fgets();
 int strlen();
@@ -41,11 +41,11 @@ parse_header:
         the_length = strlen(&movie_caption_text + i * 0x50);
         *(unsigned char *)(the_length + (int)&movie_caption_text - 1 + i * 0x50) = 0;
         fgets(the_text, 0x62, movie_script);
-        *(int *)(&movie_caption_starts + i * 4) = atoi(the_text);
+        movie_caption_starts[i] = atoi(the_text);
         fgets(the_text, 0x62, movie_script);
-        *(int *)(&movie_caption_ends + i * 4) = atoi(the_text);
+        movie_caption_ends[i] = atoi(the_text);
         fgets(the_text, 0x62, movie_script);
-        *(int *)(&movie_caption_colours + i * 4) = atoi(the_text);
+        movie_caption_colours[i] = atoi(the_text);
     }
 function_end:
     ;

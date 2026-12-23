@@ -4,10 +4,10 @@
 #include "team.h"
 
 extern unsigned char sponsor_zone_picture;
-extern unsigned char sponsor_zone_x;
-extern unsigned char sponsor_zone_y;
-extern unsigned char sponsor_zone_width;
-extern unsigned char sponsor_zone_height;
+extern int sponsor_zone_x[];
+extern unsigned int sponsor_zone_y[];
+extern unsigned int sponsor_zone_width[];
+extern unsigned int sponsor_zone_height[];
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int load_zone_picture(int position, unsigned int block, unsigned int buffer);
@@ -26,7 +26,7 @@ void draw_car_sponsor(unsigned int team, int seat, int position, unsigned int sp
     if (the_sponsor == 0xff) {
     }
     else {
-        x = *(int *)(&sponsor_zone_x + position * 4);
+        x = sponsor_zone_x[position];
         switch (seat) {
         case 0:
             break;
@@ -38,13 +38,13 @@ void draw_car_sponsor(unsigned int team, int seat, int position, unsigned int sp
             break;
         }
         load_zone_picture(position, the_sponsor, &sponsor_zone_picture);
-        draw_picture(0, x, *(unsigned int *)(&sponsor_zone_y + position * 4),
-            *(unsigned int *)(&sponsor_zone_width + position * 4),
-            *(unsigned int *)(&sponsor_zone_height + position * 4), &sponsor_zone_picture);
+        draw_picture(0, x, sponsor_zone_y[position],
+            sponsor_zone_width[position],
+            sponsor_zone_height[position], &sponsor_zone_picture);
         if (redraw != 0) {
-            show_area(x, *(unsigned int *)(&sponsor_zone_y + position * 4),
-                *(unsigned int *)(&sponsor_zone_width + position * 4),
-                *(unsigned int *)(&sponsor_zone_height + position * 4));
+            show_area(x, sponsor_zone_y[position],
+                sponsor_zone_width[position],
+                sponsor_zone_height[position]);
         }
     }
 }

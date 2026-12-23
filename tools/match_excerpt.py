@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import match, match_debug, match_order, match_read, match_split  # noqa: E402
+from tools import match, match_debug, match_order, match_reach, match_read, match_split  # noqa: E402
 
 STRING = re.compile(r'"(?:\\.|[^"\\])*"')
 
@@ -90,9 +90,18 @@ def linked(session, data):
     return address, code, sorted(match_debug.line_table(data, symbol["name"]))
 
 
-def code_by_line(session, data):
-    """{source line: [instructions]}. Jumps lose their target, and so do addresses of literals: those depend on the
-    rest of the function."""
+def lowest_local(text):
+    """Frame place of the lowest local that has a name; the slots that the compiler made for itself lie below it."""
+    places = match_reach.places(text)
+    return places[-1][0] if places else None
+
+
+def code_by_line(session, data, lowest=None):
+    """{source line: [instructions]}. Jumps lose their target, and so do addresses of literals and of the slots below
+    the lowest local, where the compiler keeps the old value of n++: those depend on the rest of the function."""
+    def slot(place):
+        return "[hidden]" if lowest is not None and -int(place[1], 0) < lowest else place[0]
+
     address, code, rows = linked(session, data)
     ends, found = [offset for offset, _ in rows[1:]] + [len(code)], collections.defaultdict(list)
     for (start, line), end in zip(rows, ends):
@@ -100,6 +109,7 @@ def code_by_line(session, data):
         for item in match.disassemble(code[start:end], address + start):
             text = re.sub(r"^(j\w+|call) .*", r"\1", item[2])
             text = re.sub(r"(?<!\[)\b0x[4-7][0-9a-f]{5}$", "address", text)
+            text = re.sub(r"\[ebp - (0x[0-9a-f]+|\d+)\]", slot, text)
             if text != "jmp":
                 found[line].append(text)
             elif "*4" in item[2]:
@@ -117,7 +127,7 @@ class Excerpt:
     def __init__(self, session, name, text, exact, folder, samples=20, seed=0):
         self.session, self.name, self.text, self.folder = session, name, text, folder
         self.lines, first, chooser = text.split("\n"), first_statement(text), random.Random(seed)
-        texts = []
+        texts, self.lowest = [], lowest_local(text)
         for number in range(samples):
             layout = match_order.Layout(match_read.shifted(text, (0, 3, 7, 11, 14)[number % 5]))
             state = layout.start()
@@ -128,13 +138,13 @@ class Excerpt:
         for sample, data in zip(texts, self.compiled(texts)):
             if data:
                 shift = first_statement(sample) - first
-                for line, code in code_by_line(session, data).items():
+                for line, code in code_by_line(session, data, self.lowest).items():
                     seen[line - shift].add(tuple(code))
         wanted = self.compiled([exact])[0]
         if not seen or not wanted or len(exact.split("\n")) - first_statement(exact) != len(self.lines) - first:
             raise ValueError("the statements of the new text and the EXACT one do not agree")
         shift = first_statement(exact) - first
-        wanted = {line - shift: code for line, code in code_by_line(session, wanted).items()}
+        wanted = {line - shift: code for line, code in code_by_line(session, wanted, lowest_local(exact)).items()}
         self.places = [line for line, codes in sorted(seen.items())
                        if first <= line <= len(self.lines) and statement(self.lines[line - 1])
                        and (len(codes) > 1 or list(codes)[0] != tuple(wanted.get(line, ())))]
@@ -152,7 +162,7 @@ class Excerpt:
             if not data:
                 costs.append(match_order.BROKEN)
                 continue
-            code, first = code_by_line(self.session, data), first_statement(text)
+            code, first = code_by_line(self.session, data, self.lowest), first_statement(text)
             costs.append(sum(code.get(first + at, []) != wanted for at, wanted in enumerate(self.wanted)))
         return costs
 

@@ -10,13 +10,10 @@
 #ifndef NETWORK_STATE_H
 #define NETWORK_STATE_H
 
-#pragma pack(push, 1)
-
 struct network_state {
     int window;                         /* +0x00 owns the link play dialogs (FUN_005048f0) */
     int instance;                       /* +0x04 application instance for the dialogs */
     char unread_flag;                   /* +0x08 set and cleared by functions nothing calls */
-    char unknown_09;                    /* +0x09 */
     int app;                            /* +0x0a structure of the network library */
     int title;                          /* +0x0e title of the chat window and the dialogs */
     int chat_window;                    /* +0x12 class ChatClass (create_chat_window) */
@@ -32,8 +29,6 @@ struct network_state {
     int (*extra_handler)();             /* +0x3a third function of set_link_handlers */
     unsigned char packet_length;        /* +0x3e add_packet_byte adds one; write_link_packet */
 };
-
-#pragma pack(pop)
 
 extern struct network_state network;
 

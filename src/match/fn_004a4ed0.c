@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "team.h"
+#include "message_type.h"
 
 int no_key_action(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -30,7 +31,7 @@ void show_banned_teams_page(void)
         if (count == 0) {
             data = 0xb;
         }
-        send_packet(0x1d, 0, 0xfe, 0, &data, 4);
+        send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, &data, 4);
     }
     if (count == 0) {
         show_transport_page();

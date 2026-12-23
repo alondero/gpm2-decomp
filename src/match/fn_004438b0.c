@@ -7,7 +7,7 @@
 
 extern unsigned char chosen_circuit;
 extern unsigned char chosen_country;
-extern unsigned char edited_calendar;
+extern int edited_calendar[];
 extern unsigned int calendar_race;
 extern unsigned int control_pictures;
 extern int page_button_pictures;
@@ -29,9 +29,9 @@ void show_race_calendar_page(void)
     load_file("contcanc.edy", control_pictures, 0x2940);
     calendar_race = 0;
     for (i = 0; i < 0x10; i = i + 1) {
-        *(int *)(&edited_calendar + i * 4) = (int)rules.season_tracks[i];
+        edited_calendar[i] = rules.season_tracks[i];
     }
-    chosen_country = (&edited_calendar)[calendar_race * 4];
+    chosen_country = (unsigned char)edited_calendar[calendar_race];
     chosen_circuit = chosen_country;
     open_page(draw_race_calendar_page, race_calendar_page_action, no_key_action);
     add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);

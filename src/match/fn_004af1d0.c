@@ -8,6 +8,7 @@
 #include "network_state.h"
 #include "team.h"
 #include "network.h"
+#include "message_type.h"
 
 extern char loaded_file_header[];
 extern int loading_link_game;
@@ -118,7 +119,7 @@ int read_link_game(int file)
             if (show_message(main_window, load_text(0x3b1c), load_title(0x3b17), 4) == 7) {
                 return 0;
             }
-            send_packet(0x73, 0, 0xfe, 0, (int)&data_p, 2);
+            send_packet(MSG_LOAD_FAILED, 0, TO_OTHERS, 0, (int)&data_p, 2);
         }
         _lread(file, (int)teams, 0xca90);
         _lread(file, (int)drivers, 0x3504);

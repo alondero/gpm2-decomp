@@ -9,7 +9,7 @@
 
 extern char weather_now;
 extern unsigned char session_type;
-extern char shown_grid_slots[];
+extern int shown_grid_slots[];
 extern char team_names[];
 extern char text_buffer[];
 extern char text_colour;
@@ -54,7 +54,7 @@ void draw_session_times_page(void)
     draw_qualifying_times_page();
     for (grid_slot_4 = 0; grid_slot_4 < 0x1a; grid_slot_4++) {
         for (car_2 = 0; car_2 < 0x27; car_2++) {
-            *(int *)(shown_grid_slots + car_2 * 4) = 0;
+            shown_grid_slots[car_2] = 0;
         }
     }
     this_count = 0;
@@ -67,17 +67,17 @@ void draw_session_times_page(void)
         }
         y = (this_count >= 0xd ? this_count - 0xd << 4 : this_count << 4) + 0x98;
         for (car_2 = 0; car_2 < 0x27; car_2++) {
-            if (cars[car_2].grid_slot == grid_slot_4 && *(int *)(shown_grid_slots + car_2 * 4) == 0) {
+            if (cars[car_2].grid_slot == grid_slot_4 && shown_grid_slots[car_2] == 0) {
                 if ((cars[car_2].status == 2 || cars[car_2].status == 0x16) != 0) {
-                    *(int *)(shown_grid_slots + car_2 * 4) = 1;
+                    shown_grid_slots[car_2] = 1;
                     break;
                 }
             }
         }
         if (car_2 >= 0x27) {
             for (car_2 = 0; car_2 < 0x27; car_2++) {
-                if (*(int *)(shown_grid_slots + car_2 * 4) == 0 && car_is_running(car_2) != 0 && cars[car_2].status < 8) {
-                    *(int *)(shown_grid_slots + car_2 * 4) = 1;
+                if (shown_grid_slots[car_2] == 0 && car_is_running(car_2) != 0 && cars[car_2].status < 8) {
+                    shown_grid_slots[car_2] = 1;
                     break;
                 }
             }

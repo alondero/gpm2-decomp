@@ -17,13 +17,11 @@ int find_mechanic();
 int compare_unsigned();
 void qsort(void *base, int count, int size, int (*compare)());
 
-#pragma pack(push, 1)
 struct team_order_entry {
     int score;
     unsigned char value;
     unsigned char unused;
 };
-#pragma pack(pop)
 
 void rank_mechanics(int unused, char *out)
 {

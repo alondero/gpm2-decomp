@@ -4,6 +4,7 @@
 #include "network_state.h"
 #include "control.h"
 #include "car.h"
+#include "message_type.h"
 
 extern short view_follows_focus;
 extern char coverage_flags[];
@@ -38,7 +39,7 @@ void tv_coverage_page_action(void)
     case 1:
         send_link_lobby_packet();
         if (network.mode != 0) {
-            send_packet(0x3d, 0, 0xfc, 0, (int)coverage_flags, 0x27);
+            send_packet(MSG_COVERAGE, 0, TO_HOST, 0, (int)coverage_flags, 0x27);
             dim_control(1, 1);
             set_cursor(0x7f02);
         }

@@ -11,9 +11,9 @@ extern short player_team;
 extern unsigned char text_colour;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
-extern unsigned char facility_build_costs;
-extern unsigned char facility_sale_values;
-extern unsigned char facility_running_costs;
+extern unsigned int facility_build_costs[];
+extern unsigned int facility_sale_values[];
+extern unsigned int facility_running_costs[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -58,9 +58,9 @@ void draw_facilities_page(void)
     for (; row_3 < 6; row_3 = row_3 + 1) {
         b = row_3 * 0x14 + 0x5c;
         draw_text(load_text(the_id++), 0x23, b, 0);
-        draw_money("", *(unsigned int *)(&facility_build_costs + row_3 * 4), 0xf0, b, 0);
-        draw_money("", *(unsigned int *)(&facility_sale_values + row_3 * 4), 0x136, b, 0);
-        draw_money("", *(unsigned int *)(&facility_running_costs + row_3 * 4), 0x17c, b, 0);
+        draw_money("", facility_build_costs[row_3], 0xf0, b, 0);
+        draw_money("", facility_sale_values[row_3], 0x136, b, 0);
+        draw_money("", facility_running_costs[row_3], 0x17c, b, 0);
         state_3 = (unsigned int)teams[player_team].facility_state[row_3];
         if (state_3 == 1) {
             draw_picture(0, 0xd2, row_3 * 0x14 + 0x5c, 0x14, 0x14, graphics_buffer + 0xc60c);

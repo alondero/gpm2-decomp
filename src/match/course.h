@@ -6,8 +6,6 @@
 #ifndef COURSE_H
 #define COURSE_H
 
-#pragma pack(push, 1)
-
 struct course_point {
     short x;                            /* +0x00 pixels on the track picture */
     short y;                            /* +0x02 */
@@ -26,8 +24,6 @@ struct course {
     struct course_point pit_points[500]; /* +0xdaca */
     short pit_places[14];               /* +0xf622 index in pit_points, by team */
 };
-
-#pragma pack(pop)
 
 extern struct course course;
 

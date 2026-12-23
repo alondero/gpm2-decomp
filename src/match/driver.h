@@ -7,13 +7,10 @@
 #ifndef DRIVER_H
 #define DRIVER_H
 
-#pragma pack(push, 1)
-
 struct driver {
     char id;                            /* +0x00 */
     unsigned char team;                 /* +0x01 14 is a free agent */
     unsigned char seat;                 /* +0x02 */
-    char unknown_03;                    /* +0x03 */
     int salary;                         /* +0x04 */
     unsigned char contract_races;       /* +0x08 "Contract length" */
     unsigned char contract_races_left;  /* +0x09 */
@@ -30,7 +27,6 @@ struct driver {
     char experience;                    /* +0x14 */
     char overtaking;                    /* +0x15 */
     char morale;                        /* +0x16 */
-    char unknown_17;                    /* +0x17 */
     int race_bonus;                     /* +0x18 */
     int championship_bonus;             /* +0x1c */
     unsigned short races;               /* +0x20 career totals */
@@ -49,14 +45,12 @@ struct driver {
     unsigned char field_36;             /* +0x36 */
     unsigned char season_wins;          /* +0x37 */
     unsigned char position;             /* +0x38 in the championship, 0 leads */
-    char unknown_39;                    /* +0x39 */
     unsigned short season_points;       /* +0x3a */
     unsigned char result[17];           /* +0x3c by race; 0xff is none */
     unsigned char race_points[17];      /* +0x4d by race; championship points */
     unsigned char latest_points;        /* +0x5e points from the latest race */
     unsigned char latest_position;      /* +0x5f in the latest race; 0 won, 0xff is none */
     unsigned char last_position;        /* +0x60 championship position in the previous season */
-    char unknown_61;                    /* +0x61 */
     unsigned short last_season_points;  /* +0x62 */
     unsigned char championships;        /* +0x64 */
     unsigned char fame;                 /* +0x65 "Fame rating" in the developers' driver dialog */
@@ -70,8 +64,6 @@ struct driver {
     unsigned char retired;              /* +0x6e */
     char unknown_6f[63];                /* +0x6f */
 };
-
-#pragma pack(pop)
 
 extern struct driver drivers[78];
 

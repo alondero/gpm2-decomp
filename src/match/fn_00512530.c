@@ -5,6 +5,7 @@
 
 #include "network_state.h"
 #include "text.h"
+#include "message_type.h"
 
 extern short race_view_on;
 extern unsigned char text_colour;
@@ -32,7 +33,7 @@ void show_race_message(int kind, int string_id)
     } else {
         strcpy(buf_2, &race_message_texts[string_id * 151]);
         if (network.mode != 0 && network.player == 0 && (race_flags & 8) == 0) {
-            send_packet(0x36, 2, 0xfd, 0, buf_2, strlen(buf_2) + 1);
+            send_packet(MSG_RACE_MESSAGE, 2, TO_GUESTS, 0, buf_2, strlen(buf_2) + 1);
         }
     }
     draw_race_message(buf_2);

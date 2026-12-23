@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00531520.
 
 #include "car.h"
+#include "message_type.h"
 
 int write_car_setup_bytes();
 void send_fast_packet(int type, int data, int size, int param_4);
@@ -20,5 +21,5 @@ void send_team_cars(int record)
         the_pos = (int)&cars[record * 3 + the_seat];
         out_2 = (unsigned char *)write_car_setup_bytes(the_pos, out_2);
     }
-    send_fast_packet(0x3e, the_buffer, (int)out_2 - (int)the_buffer, 1);
+    send_fast_packet(MSG_TEAM_CARS, the_buffer, (int)out_2 - (int)the_buffer, 1);
 }

@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00519670.
 
 #include "network_state.h"
+#include "message_type.h"
 
 extern int race_list_owner;
 extern short page_context;
@@ -25,7 +26,7 @@ void race_list_page_action(void)
         break;
     case 1:
         if (network.mode != 0 && network.player == race_list_owner) {
-            send_packet(0x64, 0, 0xfe, 0, &player_team, 1);
+            send_packet(MSG_BACK_TO_RACE, 0, TO_OTHERS, 0, &player_team, 1);
             dim_control(1, 1);
             set_cursor(0x7f02);
         }

@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "mail.h"
 
-extern unsigned char mail_count;
+extern short mail_count[];
 
 int count_mail_of_kind(int team, int kind)
 {
@@ -14,7 +14,7 @@ int count_mail_of_kind(int team, int kind)
 
     count = 0;
     this_count = 0;
-    while (this_count < *(short *)(&mail_count + team * 2)) {
+    while (this_count < mail_count[team]) {
         if (mail[team][this_count++].kind == kind) {
             count = count + 1;
         }

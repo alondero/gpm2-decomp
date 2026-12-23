@@ -4,6 +4,7 @@
 #include "network_state.h"
 #include "event.h"
 #include "team.h"
+#include "message_type.h"
 
 extern int players_after_race;
 extern unsigned char event_count;
@@ -117,7 +118,7 @@ void next_event(void)
                 }
                 if (network.mode != 0) {
                     show_waiting_notice();
-                    send_packet(0x71, 0, 0xfc, 0, (int)&race_index, 1);
+                    send_packet(MSG_READY_AFTER_SEASON, 0, TO_HOST, 0, (int)&race_index, 1);
                     if (network.mode == 2 && network.player != 0) {
                         KillTimer(main_window, 0x1e);
                     }
@@ -165,7 +166,7 @@ void next_event(void)
                 if (network.mode != 0 && network.player == 0) {
                     sprintf((int)the_name, "%s\\SaveGame.GPS", (int)game_folder);
                     save_or_load(1, (int)the_name);
-                    send_file(0xfb, (int)the_name, 0x41);
+                    send_file(TO_EVERYONE, (int)the_name, MSG_LOAD_BEFORE_EVENTS);
                     flag_a = 0;
                     players_before_race = 0;
                     players_after_race = 0;
@@ -361,7 +362,7 @@ void next_event(void)
             if (network.mode != 0) {
                 show_waiting_notice();
                 send_packet_251();
-                send_packet(0x57, 0, 0xfc, 0, (int)&race_index, 1);
+                send_packet(MSG_READY_FOR_RACE, 0, TO_HOST, 0, (int)&race_index, 1);
             }
             else {
                 flag_a = 1;

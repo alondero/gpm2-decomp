@@ -4,6 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "network_state.h"
+#include "message_type.h"
 
 extern unsigned int loading_link_game;
 extern unsigned char players_ready;
@@ -38,7 +39,7 @@ void load_saved_game(unsigned char *name)
             if ((network.mode != 0) && (network.player == 0)) {
                 players_ready = 1;
                 wait_for_network(2000);
-                send_saved_game(0x20);
+                send_saved_game(MSG_HOST_LOADED_GAME);
                 if (network.mode == 2) {
                     wait_for_network(2000);
                     show_waiting_notice();

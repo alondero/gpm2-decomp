@@ -4,6 +4,7 @@
 #include "network_state.h"
 #include "lap.h"
 #include "car.h"
+#include "message_type.h"
 
 extern unsigned char lap_time_watchers;
 extern unsigned char session_type;
@@ -62,7 +63,7 @@ void send_lap_times(void)
     first_scan_done:
         for (the_place = 1; network.players > the_place; the_place = the_place + 1) {
             if ((((unsigned int)lap_time_watchers) & (1 << *(&the_place))) != 0) {
-                send_packet(0x43, 0, the_place, 0, &laps_packet_4.count, (int)packet_end - (int)&laps_packet_4.count);
+                send_packet(MSG_LAP_TIMES, 0, the_place, 0, &laps_packet_4.count, (int)packet_end - (int)&laps_packet_4.count);
             }
         }
     }

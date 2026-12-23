@@ -6,8 +6,6 @@
 #ifndef SPONSOR_H
 #define SPONSOR_H
 
-#pragma pack(push, 1)
-
 struct sponsor {
     short id;                           /* +0x00 index in the table of names at 0x0071e380 */
     short country;                      /* +0x02 index in country_names */
@@ -25,8 +23,6 @@ struct wealth_group {
     int first;                          /* +0x00 place in sponsor_order */
     int last;                           /* +0x04 */
 };
-
-#pragma pack(pop)
 
 extern struct sponsor sponsors[26];
 extern struct wealth_group wealth_groups[5]; /* 0x005ca150, by sponsors[].wealth (FUN_004bbf50) */

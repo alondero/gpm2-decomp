@@ -5,14 +5,15 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "window_place.h"
 
 extern unsigned char kept_button_x;
 extern unsigned char kept_button_y;
 extern unsigned char main_picture_file_before;
 extern unsigned int page_choice_1;
 extern unsigned char main_picture_file;
-extern unsigned char main_button_x;
-extern unsigned char main_button_y;
+extern unsigned short main_button_x[];
+extern unsigned short main_button_y[];
 extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
 extern unsigned int main_window;
@@ -34,16 +35,13 @@ int strcpy();
 
 void show_main_picture_page(void)
 {
-    int unread_8;
-    int unread_9;
-    int below;
     int k;
-    int the_place;
+    struct place place;
     RECT this_rect;
 
     for (k = 0; k < 0xb; k = k + 1) {
-        *(unsigned short *)(&kept_button_x + k * 4) = *(unsigned short *)(&main_button_x + k * 2);
-        *(unsigned short *)(&kept_button_y + k * 4) = *(unsigned short *)(&main_button_y + k * 2);
+        *(unsigned short *)(&kept_button_x + k * 4) = main_button_x[k];
+        *(unsigned short *)(&kept_button_y + k * 4) = main_button_y[k];
     }
     strcpy(&main_picture_file_before, &main_picture_file);
     control_pictures = page_button_pictures;
@@ -56,16 +54,15 @@ void show_main_picture_page(void)
     GetWindowRect(GetDesktopWindow(), &this_rect);
     if (0x280 < this_rect.right) {
         GetWindowRect(main_window, &this_rect);
-        below = this_rect.bottom + 2;
-        the_place = ((this_rect.right - this_rect.left) - 0x23a >> 1) + this_rect.left;
+        place.y = this_rect.bottom + 2;
+        place.x = ((this_rect.right - this_rect.left) - 0x23a >> 1) + this_rect.left;
     }
     else {
-        below = 0;
-        the_place = below;
+        place.x = place.y = 0;
     }
-    unread_9 = 0x232;
-    unread_8 = 0x35;
-    if (open_window(10, &the_place, 0, 0xd4, load_main_picture_page, main_picture_page_choice, no_key_action) != 0) {
+    place.width = 0x232;
+    place.height = 0x35;
+    if (open_window(10, &place, 0, 0xd4, load_main_picture_page, main_picture_page_choice, no_key_action) != 0) {
         disable_control(0);
         add_control(0, "", 5, 5, 0, 0x20, 0, 0xd, 0x81);
         add_control(0, "", 0x4b, 5, 0, 0x31, 0, 3, 0x81);

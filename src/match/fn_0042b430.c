@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "driver.h"
+#include "message_type.h"
 
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 
@@ -26,6 +27,6 @@ void send_driver_teams(void)
             *cursor_2 = drivers[index].team << 2 | drivers[index].seat;
             cursor_2 = cursor_2 + 1;
         }
-        send_packet(0x50, 0, 0xfe, 0, &seats_packet.team, 0x53);
+        send_packet(MSG_SUPPLIER_OR_DRIVERS, 0, TO_OTHERS, 0, &seats_packet.team, 0x53);
     }
 }

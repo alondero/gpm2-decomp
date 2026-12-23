@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00504890.
 
 #include "network_state.h"
+#include "message_type.h"
 
 extern char unsaved_changes;
 int send_packet();
@@ -16,6 +17,6 @@ void send_staff_change(int team, int department, int value_1, int races)
         data[1] = department;
         data[2] = value_1;
         data[3] = races;
-        send_packet(0x50, 0, 0xfe, 0, data, 4);
+        send_packet(MSG_SUPPLIER_OR_DRIVERS, 0, TO_OTHERS, 0, data, 4);
     }
 }

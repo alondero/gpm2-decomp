@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005037c0.
 
-extern int link_choice;
+#include "link_settings.h"
+
 extern int main_window;
 void centre_window(int handle, int other_handle);
 unsigned int strlen(char *text);
@@ -20,7 +21,7 @@ int __stdcall network_folder_dialog(int dialog, int message, int wparam, int lpa
     switch (message) {
     case 0x110:
         centre_window(dialog, main_window);
-        SetWindowTextA(GetDlgItem(dialog, 0x3e8), (char *)&link_choice + 0x34);
+        SetWindowTextA(GetDlgItem(dialog, 0x3e8), link_settings.folder);
         return 1;
     case 0xf:
         dc = GetDC(dialog);
@@ -29,9 +30,9 @@ int __stdcall network_folder_dialog(int dialog, int message, int wparam, int lpa
     case 0x111:
         switch (wparam) {
         case 1:
-            GetWindowTextA(GetDlgItem(dialog, 0x3e8), (char *)&link_choice + 0x34, 0xc8);
-            if (strlen((char *)&link_choice + 0x34) > 1 && ((char *)&link_choice)[strlen((char *)&link_choice + 0x34) + 0x33] != 0x5c) {
-                strcat((char *)&link_choice + 0x34, "\\");
+            GetWindowTextA(GetDlgItem(dialog, 0x3e8), link_settings.folder, 0xc8);
+            if (strlen(link_settings.folder) > 1 && link_settings.folder[strlen(link_settings.folder) - 1] != 0x5c) {
+                strcat(link_settings.folder, "\\");
             }
         case 2:
             EndDialog(dialog, 1);

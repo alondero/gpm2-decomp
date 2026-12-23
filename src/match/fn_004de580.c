@@ -3,7 +3,7 @@
 
 #include "mail.h"
 
-extern unsigned char mail_count;
+extern short mail_count[];
 int abs();
 
 int next_mail_of_kind(int team, int kind, int start, int step)
@@ -13,7 +13,7 @@ int next_mail_of_kind(int team, int kind, int start, int step)
 
     last = 0;
     if (step == 1) {
-        last = *(short *)(&mail_count + team * 2) - 1;
+        last = mail_count[team] - 1;
     }
     if (last == start) {
         return -1;

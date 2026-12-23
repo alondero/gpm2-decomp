@@ -27,7 +27,6 @@ int add_customise_buttons(unsigned char buttons);
 unsigned int compare_unsigned();
 int qsort();
 
-#pragma pack(push, 1)
 struct frame {
     int ff;
     struct sort_entry entries[13];
@@ -35,7 +34,6 @@ struct frame {
     int team;
     unsigned char pay_place[8];
 };
-#pragma pack(pop)
 
 void show_team_selection_panel(void)
 {

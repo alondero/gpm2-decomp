@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "question.h"
+#include "message_type.h"
 
 extern int page_choice_1;
 extern char staff_kind;
@@ -25,7 +26,7 @@ void open_driver_offer()
         header.kind = 0x47;
         header.value = staff_kind;
         header.person = page_choice_1;
-        start_network_transfer(0xfe, 0, &header, finish_network_transfer);
+        start_network_transfer(TO_OTHERS, 0, &header, finish_network_transfer);
     } else {
         show_driver_offer_page();
     }

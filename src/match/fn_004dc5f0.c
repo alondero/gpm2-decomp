@@ -10,7 +10,7 @@ extern char text_buffer[];
 extern char text_colour;
 extern char title_buffer[];
 extern int app_instance;
-extern char manager_names[];
+extern int manager_names[];
 extern int draw_text();
 extern int draw_coloured_panel_text();
 extern int trim_name();
@@ -27,7 +27,7 @@ void draw_bank_mail(int team)
     char text_9[200];
 
     p = 0x7c;
-    sprintf((int)text_9, load_text(0xfe8), trim_name(*(int *)(manager_names + teams[team].manager * 4), (int)trimmed_2));
+    sprintf((int)text_9, load_text(0xfe8), trim_name(manager_names[teams[team].manager], (int)trimmed_2));
     draw_text((int)text_9, 0x78, p, 0);
     p += 0x10;
     switch (mail[team][page_choice_3].values[0]) {

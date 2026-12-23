@@ -7,7 +7,7 @@
 extern int difficulty_panel_kind;
 extern char new_game_is_open;
 extern int difficulty_choice;
-extern char page_choice_1[];
+extern int page_choice_1;
 extern int panel_control;
 extern short game_difficulty;
 extern int close_panel();
@@ -24,8 +24,8 @@ void difficulty_panel_action(void)
 
     switch (panel_control) {
     case 0:
-        game_difficulty = *(int *)page_choice_1;
-        teams[0].difficulty = *(char *)page_choice_1;
+        game_difficulty = page_choice_1;
+        teams[0].difficulty = (char)page_choice_1;
         switch (difficulty_panel_kind) {
         case 0:
             new_game_is_open = 0;
@@ -38,7 +38,7 @@ void difficulty_panel_action(void)
             show_scenarios_panel();
             break;
         case 3:
-            difficulty_choice = *(int *)page_choice_1;
+            difficulty_choice = page_choice_1;
             show_link_play_panel();
             break;
         }
@@ -48,7 +48,7 @@ void difficulty_panel_action(void)
         show_career_options_page();
         return;
     case 7:
-        panel_control = *(int *)page_choice_1 + 2;
+        panel_control = page_choice_1 + 2;
         panel_control++;
         if (panel_control > 6) {
             panel_control = 2;
@@ -56,11 +56,11 @@ void difficulty_panel_action(void)
         difficulty_panel_action();
         return;
     default:
-        text_number = *(int *)page_choice_1;
-        *(int *)page_choice_1 = panel_control - 2;
-        if (*(int *)page_choice_1 != text_number) {
+        text_number = page_choice_1;
+        page_choice_1 = panel_control - 2;
+        if (page_choice_1 != text_number) {
             draw_wide_button(panel_controls[text_number + 2].left, panel_controls[text_number + 2].top, 4, 0, 0x1cbb, text_number, 1);
-            draw_wide_button(panel_controls[*(int *)page_choice_1 + 2].left, panel_controls[*(int *)page_choice_1 + 2].top, 4, 1, 0x1cbb, *(int *)page_choice_1, 1);
+            draw_wide_button(panel_controls[page_choice_1 + 2].left, panel_controls[page_choice_1 + 2].top, 4, 1, 0x1cbb, page_choice_1, 1);
         }
         return;
     }

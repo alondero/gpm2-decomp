@@ -5,6 +5,7 @@
 #include "network_state.h"
 #include "network.h"
 #include "question.h"
+#include "message_type.h"
 
 extern int outgoing_data;
 extern char unread_packet_bytes[];
@@ -81,20 +82,20 @@ LAB_00506c8e:
     }
     transfer_was_cancelled = 0;
     switch (target) {
-    case 0xfb:
-    case 0xfe:
+    case TO_EVERYONE:
+    case TO_OTHERS:
         the_other_player = 0;
         the_player = network.players - 1;
         break;
-    case 0xfd:
+    case TO_GUESTS:
         the_other_player = 1;
         the_player = network.players - 1;
         break;
-    case 0xfc:
+    case TO_HOST:
         the_player = 0;
         the_other_player = the_player;
         break;
-    case 0xff:
+    case TO_SELF:
         the_player = network.player;
         the_other_player = the_player;
         break;
@@ -110,7 +111,7 @@ LAB_00506c8e:
     this_header.type = type;
     this_header.player = network.player;
     switch (type) {
-    case 0:
+    case MSG_CHAT_LINE:
         next_argument_3++;
         text_9 = next_argument_3[-1];
         this_lparam = text_9;
@@ -130,31 +131,31 @@ LAB_00506c8e:
         this_lparam = next_argument_3[-1];
         this_header.size = 0;
         break;
-    case 8:
+    case MSG_KEPT_PACKET_ANSWERED:
         next_argument_3++;
         value = next_argument_3[-1];
         this_lparam = (int)&value;
         this_header.size = 4;
         break;
-    case 3:
-    case 7:
+    case MSG_QUESTION:
+    case MSG_REQUEST:
         next_argument_3++;
         transfer = (struct network_transfer *)next_argument_3[-1];
         this_lparam = (int)transfer;
         this_header.size = 0x84;
         break;
-    case 4:
+    case MSG_ANSWER:
         next_argument_3++;
         packet_data = next_argument_3[-1];
         this_lparam = packet_data;
         this_header.size = 0x18;
         break;
-    case 5:
+    case MSG_PLAYER_QUESTION:
         next_argument_3++;
         this_lparam = next_argument_3[-1];
         this_header.size = 0x1c;
         break;
-    case 6:
+    case MSG_PLAYER_ANSWER:
         next_argument_3++;
         this_lparam = next_argument_3[-1];
         next_argument_3++;
@@ -169,9 +170,9 @@ LAB_00506c8e:
     }
     outgoing_event = this_header;
     outgoing_data = this_lparam;
-    if (type == 3) {
+    if (type == MSG_QUESTION) {
         for (p = the_other_player; the_player >= p; p++) {
-            if ((network.player == p && target != 0xfe) || network.player != p) {
+            if ((network.player == p && target != TO_OTHERS) || network.player != p) {
                 transfer->sent++;
                 if (transfer != &outgoing_transfer) {
                     outgoing_transfer.sent++;
@@ -187,7 +188,7 @@ LAB_00506c8e:
     memset((int)unread_packet_bytes, 0, 0x10);
     for (p = the_other_player; the_player >= p; p++) {
         if (network.player == p) {
-            if (target != 0xfe) {
+            if (target != TO_OTHERS) {
                 no_action("Self-Process msg:");
                 link_event((int)&this_header, this_lparam);
             }
@@ -200,7 +201,7 @@ LAB_00506c8e:
             *(char *)outgoing_blocks = 0;
             memcpy((int)(outgoing_blocks + 1), (int)&this_header, 0x12);
             memcpy((int)(outgoing_blocks + 0x13), outgoing_data, this_header.size);
-            if (this_header.type == 0x17) {
+            if (this_header.type == SM_MSG_LOAD_NET_FILE) {
                 no_action("Send SM_MSG_LOAD_NET_FILE");
             }
             result_o = send_direct_play(link_players[network.player].connection, link_players[p].connection, 1, (int)outgoing_blocks, this_header.size + 0x13);
@@ -211,7 +212,7 @@ LAB_00506c8e:
             if (result_o >= 0) {
                 report = *(struct packet_header *)(outgoing_blocks + 1);
                 report.value = report.type;
-                report.type = 0xc;
+                report.type = MSG_PACKET_SENT;
                 report.mark = 1;
                 if (network.player == 0) {
                     report.player = 1;

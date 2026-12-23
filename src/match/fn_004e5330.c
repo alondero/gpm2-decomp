@@ -4,6 +4,7 @@
 #include "score.h"
 #include "network_state.h"
 #include "team.h"
+#include "message_type.h"
 
 extern unsigned char team_names;
 extern unsigned short current_year;
@@ -29,7 +30,7 @@ void add_high_score(int other_team)
     score->is_new = 1;
     _strdate(score->date);
     if (network.mode != 0) {
-        send_packet(0x69, 0, 0xfe, 0, score, 0x3c);
+        send_packet(MSG_HIGH_SCORE, 0, TO_OTHERS, 0, score, 0x3c);
     }
     insert_high_score(score);
 }

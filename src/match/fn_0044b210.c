@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "text.h"
+#include "link_settings.h"
 
-extern unsigned int link_choice;
 extern unsigned int link_service_count;
 extern unsigned int page_choice_1;
 extern unsigned int panel_y;
@@ -36,7 +36,7 @@ void show_link_play_panel(void)
 
     the_zero = 0;
     tell_players_leaving();
-    page_choice_1 = link_choice;
+    page_choice_1 = link_settings.kind;
     control_pictures = page_button_pictures;
     load_file("callcanc.edy", control_pictures, 0x5280);
     open_panel(load_text(15000), 0x120, 0xe0, 0, draw_link_play_panel, link_play_panel_action);

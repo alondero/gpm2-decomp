@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "chassis.h"
+#include "message_type.h"
 
 int send_packet();
 
@@ -14,6 +15,6 @@ void send_tyre_pressure(int team, int seat)
         data[0] = team;
         data[1] = seat;
         data[2] = *(short *)((char *)&chassis[team][0].tyre_pressure + seat * 144);
-        send_packet(0x6c, 0, 0xfe, 0, data, 0xc);
+        send_packet(MSG_TYRE_PRESSURE, 0, TO_OTHERS, 0, data, 0xc);
     }
 }

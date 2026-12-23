@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern char mail_count;
+extern short mail_count[];
 extern short player_team;
 extern char letter_font;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
@@ -32,7 +32,7 @@ void show_mail_list_page(void)
     for (; i < 0xf; i = i + 1) {
         add_hotspot(0, 0x48, i * 0x10 + 0x50, 0x181, 0x10);
     }
-    if (*(short *)(&mail_count + player_team * 2) == 0) {
+    if (mail_count[player_team] == 0) {
         disable_control(1);
     }
     add_icon_bar();

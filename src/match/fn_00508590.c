@@ -3,6 +3,7 @@
 
 #include "packet.h"
 #include "network_state.h"
+#include "message_type.h"
 
 extern char outgoing_packet[];
 extern unsigned char outgoing_packet_kind;
@@ -105,7 +106,7 @@ LAB_00508617:
         if (network.packet_handler != 0) {
             report = *(struct packet_header *)(outgoing_packet + 5);
             report.value = report.type;
-            report.type = 0xc;
+            report.type = MSG_PACKET_SENT;
             report.mark = 1;
             if (network.player == 0) {
                 report.player = 1;

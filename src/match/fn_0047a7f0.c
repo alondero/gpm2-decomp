@@ -7,7 +7,7 @@
 
 #include "team.h"
 
-extern char mail_count;
+extern short mail_count[];
 extern short page_context;
 extern unsigned char offered_sponsor;
 extern unsigned int deal_amount;
@@ -37,10 +37,10 @@ void sponsor_deal_page_action(void)
         break;
     case 1:
         if (show_message(main_window, load_text(0x241a), load_title(0x69), 4) == 6) {
-            mail_waiting = *(short *)(&mail_count + player_team * 2);
-            *(short *)(&mail_count + player_team * 2) = (short)page_choice_3;
+            mail_waiting = mail_count[player_team];
+            mail_count[player_team] = (short)page_choice_3;
             sign_sponsor(offered_sponsor, (int)player_team, offered_zone, deal_amount, deal_races);
-            *(unsigned short *)(&mail_count + player_team * 2) = mail_waiting;
+            mail_count[player_team] = mail_waiting;
             teams[player_team].sponsor_is_one_off[offered_zone] = 1;
             if (page_context == 10) {
                 show_new_mail_page();
@@ -51,10 +51,10 @@ void sponsor_deal_page_action(void)
         }
         break;
     case 2:
-        mail_waiting = *(short *)(&mail_count + player_team * 2);
-        *(short *)(&mail_count + player_team * 2) = (short)page_choice_3;
+        mail_waiting = mail_count[player_team];
+        mail_count[player_team] = (short)page_choice_3;
         send_mail((int)player_team, 0, 4, 1, 0, 0xffffffff);
-        *(unsigned short *)(&mail_count + player_team * 2) = mail_waiting;
+        mail_count[player_team] = mail_waiting;
         if (page_context == 10) {
             show_new_mail_page();
         }

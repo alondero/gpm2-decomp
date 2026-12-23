@@ -5,7 +5,7 @@
 
 extern char goods_wanted;
 extern short player_team;
-extern char goods_values;
+extern unsigned int goods_values[];
 extern char goods_waiting_races;
 extern unsigned char goods_flags;
 int licence_is_not_needed(int team, int goods);
@@ -19,7 +19,7 @@ void find_wanted_goods(void)
         if ((((&goods_flags)[i] & 4) != 0) &&
             (teams[player_team].goods_state[i] == 0xff)) {
             if ((0x10 - teams[player_team].last_position <=
-                *(unsigned int *)(&goods_values + i * 4)) ||
+                goods_values[i]) ||
                 ((unsigned int)teams[player_team].last_position + (unsigned int)(unsigned char)(&goods_waiting_races)[i] +
                 0xb > teams[player_team].last_merchandising_time) ||
                 (licence_is_not_needed((int)player_team, i) == 1)) {

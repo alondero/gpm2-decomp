@@ -6,7 +6,7 @@
 #include "text.h"
 #include "control.h"
 
-extern char mail_count;
+extern unsigned short mail_count[];
 extern short page_context;
 extern unsigned int page_choice_1;
 extern int page_choice_2;
@@ -41,7 +41,7 @@ void mail_list_page_action(void)
     case 1:
         if (show_message(main_window, load_text(0x23a3), load_title(0x9f9), 0x34) == 6) {
             unsaved_changes = 1;
-            *(unsigned short *)(&mail_count + player_team * 2) = 0;
+            mail_count[player_team] = 0;
             show_mail_list_page();
         }
         break;

@@ -21,8 +21,6 @@
 #define SECONDS 2
 #define FRACTION 3                      /* thousandths of a second */
 
-#pragma pack(push, 1)
-
 struct race_result {
     short driver;                       /* +0x00 index in drivers */
     short team;                         /* +0x02 index in teams; -1 ends the list */
@@ -48,8 +46,6 @@ struct finisher_list {
     struct finisher rows[30];           /* +0x000 */
     short count;                        /* +0x30c rows in use */
 };
-
-#pragma pack(pop)
 
 extern struct race_result race_results[39];
 extern struct finisher_list race_finishers;

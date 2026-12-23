@@ -22,7 +22,7 @@ extern int unused_9;
 extern int unused_10;
 extern int unused_11;
 extern int unused_12;
-extern char mail_count[];
+extern short mail_count[];
 extern char raced_track;
 extern char car_was_punished[];
 extern char finished_track[];
@@ -43,7 +43,7 @@ extern unsigned char DAT_0069cf0c;
 extern short player_team;
 extern char part_count[];
 extern short current_year;
-extern char facility_running_costs[];
+extern int facility_running_costs[];
 extern char goods_interest[];
 extern int has_setup_ideas;
 extern int change_cash();
@@ -148,7 +148,7 @@ void finish_race(void)
     raced_track = rules.season_tracks[race_index];
     for (the_index = 0; the_index < 0xd; the_index++) {
         add_to_ledger(the_index, 2, 0);
-        *(short *)(mail_count + player_team * 2) = 0;
+        mail_count[player_team] = 0;
         teams[the_index].enquiries = 0;
     }
     clear_events();
@@ -192,7 +192,7 @@ void finish_race(void)
         if (teams[player_team].control == 2) {
             continue;
         }
-        *(short *)(mail_count + player_team * 2) = 0;
+        mail_count[player_team] = 0;
         for (facility_l = 0; facility_l < 6; facility_l++) {
             if (teams[player_team].facility_state[facility_l] == 1) {
                 teams[player_team].facility_races_left[facility_l]--;
@@ -370,7 +370,7 @@ void finish_race(void)
         for (the_index = 0; the_index < 6; the_index++) {
             team_2 = teams[player_team].facility_state[the_index];
             if (team_2 != 0) {
-                facility_costs_4 += *(int *)(facility_running_costs + team_2 * 4);
+                facility_costs_4 += facility_running_costs[team_2];
             }
         }
         amount += facility_costs_4;

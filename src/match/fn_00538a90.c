@@ -3,13 +3,13 @@
 
 #include "network_state.h"
 #include "text.h"
+#include "link_settings.h"
 
 extern char window_title_prefix[];
 extern char add_session_to_list[];
 extern int chosen_session_row;
 extern int session_list_box;
 extern char chosen_session[];
-extern char link_choice[];
 extern char text_buffer[];
 extern int app_instance;
 extern int centre_window();
@@ -45,7 +45,7 @@ int __stdcall sessions_dialog(int handle, int message, int wparam, int lparam)
         session_count = SendMessageA(session_list_box, 0x18b, 0, 0);
         chosen_session_row = 0;
         if (session_count != 0) {
-            sprintf((int)this_lparam, "%s%s", window_title_prefix, (int)(link_choice + 0xfc));
+            sprintf((int)this_lparam, "%s%s", window_title_prefix, (int)link_settings.master_computer);
             chosen_session_row = SendMessageA(session_list_box, 0x18c, -1, (int)this_lparam);
             if (chosen_session_row == -1) {
                 chosen_session_row = 0;

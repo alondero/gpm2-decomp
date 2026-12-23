@@ -4,7 +4,7 @@
 #include "sponsor.h"
 #include "team.h"
 
-extern char interest_wanted[];
+extern int interest_wanted[];
 extern int sponsor_offer();
 
 int sponsor_is_available(int team, int sponsor)
@@ -34,7 +34,7 @@ int sponsor_is_available(int team, int sponsor)
     if (sponsors[sponsor].wealth != 4 && 0xe - (4 - sponsors[sponsor].wealth) * 2 <= teams[team].last_position) {
         return 0;
     }
-    *(short *)&needed = *(int *)(interest_wanted + sponsors[sponsor].wealth * 4);
+    *(short *)&needed = interest_wanted[sponsors[sponsor].wealth];
     if (teams[team].sponsor_interest[sponsor] <= (unsigned short)needed >> 1) {
         return 0;
     }

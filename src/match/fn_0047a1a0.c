@@ -6,8 +6,8 @@
 #include <windows.h>
 #undef strcpy
 
-extern unsigned char sponsor_zone_width;
-extern unsigned char sponsor_zone_height;
+extern int sponsor_zone_width[];
+extern int sponsor_zone_height[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int strcpy();
 
@@ -74,6 +74,6 @@ void load_zone_picture(int position, unsigned int block, unsigned int buffer)
         break;
     }
     load_file_block(name, buffer,
-        *(int *)(&sponsor_zone_height + position * 4) * *(int *)(&sponsor_zone_width + position * 4) &
+        sponsor_zone_height[position] * sponsor_zone_width[position] &
         0xffff, block);
 }

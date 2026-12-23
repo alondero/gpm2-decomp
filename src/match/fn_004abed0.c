@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern unsigned char cars_by_laps;
+extern short cars_by_laps[];
 extern unsigned char session_type;
 
 void sort_cars_by_laps(void)
@@ -45,6 +45,6 @@ void sort_cars_by_laps(void)
         }
     }
     for (the_outer = 0; the_outer < 0x1a; the_outer = the_outer + 1) {
-        *(short *)(&cars_by_laps + the_outer * 2) = (short)the_order[the_outer];
+        cars_by_laps[the_outer] = (short)the_order[the_outer];
     }
 }

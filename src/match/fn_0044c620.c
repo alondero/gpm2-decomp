@@ -10,6 +10,7 @@
 #include "network.h"
 #include "team.h"
 #include "question.h"
+#include "message_type.h"
 
 extern unsigned int page_choice_1;
 extern unsigned char team_names;
@@ -58,7 +59,7 @@ void team_choice_answered(struct network_transfer *transfer)
             question.player = network.player;
             strcpy(link_players[network.player].name,
                 &team_names + (unsigned int)teams[page_choice_1].name * 0x14);
-            start_network_transfer(0xfc, 0, &question, 0);
+            start_network_transfer(TO_HOST, 0, &question, 0);
         }
         break;
     }

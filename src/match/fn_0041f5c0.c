@@ -5,6 +5,7 @@
 #include "text.h"
 #include "control.h"
 #include "question.h"
+#include "message_type.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -97,7 +98,7 @@ void recruitment_panel_action(void)
             header.kind = 0x47;
             header.value = staff_kind;
             header.person = person;
-            start_network_transfer(0xfe, 0, (int)&header, (int)finish_network_transfer);
+            start_network_transfer(TO_OTHERS, 0, (int)&header, (int)finish_network_transfer);
             return;
         }
         if (person <= 0x20) {

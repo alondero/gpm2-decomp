@@ -7,6 +7,7 @@
 #undef memset
 #include "network_state.h"
 #include "text.h"
+#include "message_type.h"
 
 extern unsigned char players_at_announcement;
 extern unsigned char teams_received;
@@ -76,7 +77,7 @@ void show_race_announcement_page(void)
     }
     if (((network.mode != 0) && (network.player != 0)) && (page_choice_1 == 0)) {
         show_page(0);
-        send_packet(0x7f, 0, 0xfc, 0, &page_choice_1, 1);
+        send_packet(MSG_AT_ANNOUNCEMENT, 0, TO_HOST, 0, &page_choice_1, 1);
     }
     else {
         add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 5, 0);

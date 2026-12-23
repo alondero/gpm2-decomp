@@ -8,6 +8,7 @@
 #include "car.h"
 #include "team.h"
 #include "lap.h"
+#include "message_type.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -27,7 +28,7 @@ extern char cars_off_track;
 extern short race_team;
 extern short focus_car;
 extern short first_finisher;
-extern char car_order[];
+extern short car_order[];
 extern short car_count;
 extern short race_view_on;
 extern short race_seat;
@@ -172,7 +173,7 @@ void update_positions(void)
         }
         for (this_other_car = 0; this_other_car < 0x1a; this_other_car++) {
             cars[sorted_cars_n[this_other_car]].position = this_other_car;
-            *(short *)(car_order + this_other_car * 2) = sorted_cars_n[this_other_car];
+            car_order[this_other_car] = sorted_cars_n[this_other_car];
             *(int *)((char *)car_2 + this_other_car * 4) = sorted_cars_n[this_other_car];
         }
         if (network.mode != 0 && network.player == 0 && race_view_on != 0) {
@@ -188,7 +189,7 @@ void update_positions(void)
                 }
             }
             if (this_packet.count != 0) {
-                send_packet(0x5b, 0, 0xfe, 0, (int)&this_packet.count, packet_end_2 - (int)&this_packet.count);
+                send_packet(MSG_POSITIONS, 0, TO_OTHERS, 0, (int)&this_packet.count, packet_end_2 - (int)&this_packet.count);
             }
         }
     }

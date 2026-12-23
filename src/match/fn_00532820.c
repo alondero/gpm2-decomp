@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00532820.
 
 #include "network_state.h"
+#include "message_type.h"
 
 extern int race_list_owner;
 extern short focus_car;
@@ -22,7 +23,7 @@ void request_race_list_page()
         data[1] = page_choice_1;
         data[2] = focus_car;
         data[3] = network.player;
-        send_packet(0x1d, 0, 0xfc, 0, data, 0x10);
+        send_packet(MSG_SHOW_PAGE, 0, TO_HOST, 0, data, 0x10);
         if (network.player != 0 && network.mode == 2) {
             start_race_list_timer(page_choice_1);
         }

@@ -6,6 +6,7 @@
 #include "control.h"
 #include "driver.h"
 #include "team.h"
+#include "message_type.h"
 
 extern int page_choice_1;
 extern int page_choice_2;
@@ -150,7 +151,7 @@ void driver_options_panel_action(void)
                     memcpy((int)contract_packet.contract, (int)(&teams[player_team].contracts[page_choice_2 + 4]), 0x34);
                     contract_packet.team = *(char *)&player_team;
                     contract_packet.seat = page_choice_2 + 4;
-                    send_packet(0x4a, 0, 0xfe, 0, (int)&contract_packet.team, 0x36);
+                    send_packet(MSG_CONTRACT, 0, TO_OTHERS, 0, (int)&contract_packet.team, 0x36);
                 }
                 close_panel(4);
                 draw_team_bar(1);

@@ -6,14 +6,10 @@
 #ifndef PART_H
 #define PART_H
 
-#pragma pack(push, 1)
-
 struct part {
     int cost;                           /* +0x00 -1 when the part does not exist */
     short score;                        /* +0x04 what the part adds to the car; -1 when it does not exist */
 };
-
-#pragma pack(pop)
 
 extern struct part parts[304];
 

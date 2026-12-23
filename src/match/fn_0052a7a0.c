@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x0052a7a0.
 
 #include "network_state.h"
+#include "message_type.h"
 
 extern short two_cars_view_on;
 extern int active_control;
@@ -17,7 +18,7 @@ void car_data_page_action()
         if (network.mode != 0) {
             data[0] = 6;
             data[1] = 0;
-            send_packet(0x1d, 0, 0xfe, 0, data, 8);
+            send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, data, 8);
         }
         if (two_cars_view_on != 0) {
             if (network.mode != 0 && network.player != 0) {

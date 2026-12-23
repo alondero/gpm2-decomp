@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "network_state.h"
 #include "car.h"
+#include "message_type.h"
 
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int send_fast_packet(unsigned int type, void *data, size_t size, int param_4);
@@ -51,12 +52,12 @@ void send_car_places(int kind, unsigned int target)
         }
     }
     if ((network.mode == 99) || (network.mode == 1)) {
-        send_fast_packet(0x4c, &this_packet.count, (int)out - (int)&this_packet.count, 1);
+        send_fast_packet(MSG_CAR_PLACES, &this_packet.count, (int)out - (int)&this_packet.count, 1);
     }
     else if (kind == 2) {
-        send_packet(0x8a, 0, target, 0, &this_packet.count, (int)out - (int)&this_packet.count);
+        send_packet(MSG_KEPT_CAR_PLACES, 0, target, 0, &this_packet.count, (int)out - (int)&this_packet.count);
     }
     else {
-        send_packet(0x4c, 0, target, 0, &this_packet.count, (int)out - (int)&this_packet.count);
+        send_packet(MSG_CAR_PLACES, 0, target, 0, &this_packet.count, (int)out - (int)&this_packet.count);
     }
 }

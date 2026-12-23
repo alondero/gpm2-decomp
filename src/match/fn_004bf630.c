@@ -29,40 +29,29 @@ int strcpy();
 
 void improve_engines(void)
 {
-    unsigned char buffer_j[16];
-    char the_text[200];
-    char text_2[20];
-    struct {
-        unsigned short unread;
-        unsigned short unread_2;
-    } record_a;
-    struct {
-        unsigned char unread_00[6];
-        unsigned short unread;
-    } unread_values;
-    unsigned char gap[4];
-    unsigned int unread_8;
+    unsigned char manufacturer_done[16];
+    struct news_story story;
     int other_engine;
     unsigned char trimmed_2[72];
 
-    memset(buffer_j, 0, 0x10);
-    strcpy(text_2, "img63.pcx");
-    record_a.unread = 0x139;
-    record_a.unread_2 = 0x96;
-    unread_values.unread = 0x29;
-    unread_8 = 0;
+    memset(manufacturer_done, 0, 0x10);
+    strcpy(story.picture, "img63.pcx");
+    story.field_dc = 0x139;
+    story.field_de = 0x96;
+    story.kind = 0x29;
+    story.flags = 0;
     for (other_engine = 0; other_engine < 0x10; other_engine = other_engine + 1) {
-        if (((rand() * 3) / 0x7fff == 0) && (buffer_j[engines[other_engine].manufacturer] == 0))
+        if (((rand() * 3) / 0x7fff == 0) && (manufacturer_done[engines[other_engine].manufacturer] == 0))
         {
             engines[other_engine].horsepower = engines[other_engine].horsepower + 10
                 ;
             engines[other_engine].age = 0;
             if ((season_number != 9) || (race_index != 0)) {
                 trim_name(&manufacturer_names + engines[other_engine].name * 0x14, trimmed_2);
-                sprintf(the_text, load_text(0x25f7), trimmed_2);
-                add_story(latest_news.stories, the_text);
+                sprintf(story.text, load_text(0x25f7), trimmed_2);
+                add_story(&latest_news, &story);
             }
         }
-        buffer_j[engines[other_engine].manufacturer] = 1;
+        manufacturer_done[engines[other_engine].manufacturer] = 1;
     }
 }

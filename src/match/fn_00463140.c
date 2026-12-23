@@ -14,7 +14,7 @@ extern int page_draw;
 extern int panel_control_count;
 extern char text_buffer[];
 extern unsigned char acquire_kind;
-extern char component_names[];
+extern int component_names[];
 extern int app_instance;
 extern char draw_driver_aids_page[];
 extern short player_team;
@@ -59,11 +59,11 @@ void draw_acquire_part_panel(void)
     }
     if (page_choice_3 != -1) {
         if (page_choice_3 >= 0x13) {
-            sprintf((int)text_9, load_text(0x1f3e), *(int *)(component_names + page_choice_3 * 4), teams[page_choice_1].line_progress[page_choice_3 - 0x13] / 0xa);
+            sprintf((int)text_9, load_text(0x1f3e), component_names[page_choice_3], teams[page_choice_1].line_progress[page_choice_3 - 0x13] / 0xa);
             draw_panel_text((int)text_9, x_a, 0xe6, 0, 0x64);
         }
         else {
-            sprintf((int)text_9, load_text(0x1f36), *(int *)(component_names + page_choice_3 * 4));
+            sprintf((int)text_9, load_text(0x1f36), component_names[page_choice_3]);
             draw_panel_text((int)text_9, a, 0xe6, 0, 0x64);
             other_part_m = newest_part(page_choice_1, page_choice_3);
             draw_shadowed_picture((page_choice_3 - first_listed_component) * 2 + 1, x_a + panel_x, panel_y + 0xe8, 0x3c, 0x2c, page_button_pictures);
@@ -122,7 +122,7 @@ void draw_acquire_part_panel(void)
             this_amount = parts[(*(unsigned char *)(part_count + c) + (c << 4)) - 2].cost >> 3;
         }
         if ((first_listed_component != 0x13 || teams[page_choice_1].line_progress[c - first_listed_component] != 0) && c != 0x12 && c != 0x10) {
-            draw_panel_text(*(int *)(component_names + c * 4), x_a, other_part_m * 0x12 + 0x32, 0, the_colour);
+            draw_panel_text(component_names[c], x_a, other_part_m * 0x12 + 0x32, 0, the_colour);
             this_count++;
             if (acquire_kind == 1) {
                 sprintf((int)text_9, load_text(0x1f37), prefixed_money_text("", this_amount));

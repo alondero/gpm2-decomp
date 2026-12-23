@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x0050b040.
 
 #include "network_state.h"
+#include "message_type.h"
 
 extern unsigned short race_flags;
 extern char session_started;
@@ -13,7 +14,7 @@ void set_session_started(int started)
 
     if (network.mode != 0 && network.player == 0 && session_started != started && (race_flags & 8) == 0) {
         data = started;
-        send_packet(0x88, 0, 0xfe, 0, &data, 4);
+        send_packet(MSG_SESSION_STARTED, 0, TO_OTHERS, 0, &data, 4);
     }
     session_started = started;
 }

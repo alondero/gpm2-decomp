@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x004a5140.
 
 #include "network_state.h"
+#include "message_type.h"
 
 extern int active_control;
 int show_transport_page();
@@ -13,7 +14,7 @@ void banned_teams_page_action()
 
     if (network.mode != 0 && network.player == 0) {
         data = 0xb;
-        send_packet(0x1d, 0, 0xfe, 0, &data, 4);
+        send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, &data, 4);
     }
     if (active_control != 0) {
         show_transport_page();

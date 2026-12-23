@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "network_state.h"
 #include "text.h"
+#include "window_place.h"
 
 extern unsigned char text_buffer[];
 extern unsigned int app_instance;
@@ -18,16 +19,13 @@ int send_race_action(unsigned int must_be_kept, unsigned int car, unsigned int a
 
 void open_top_cars_window(void)
 {
-    unsigned int height;
-    unsigned int left;
-    unsigned int width;
-    unsigned int place_5;
+    struct place place;
 
-    place_5 = 0x80000000;
-    left = 0x80000000;
-    width = 0x13a;
-    height = 0xe2;
-    if (open_window(6, &place_5, load_text(0x25f2), 0x24, draw_top_cars_window, no_key_action, 0) != 0) {
+    place.x = 0x80000000;
+    place.y = 0x80000000;
+    place.width = 0x13a;
+    place.height = 0xe2;
+    if (open_window(6, &place, load_text(0x25f2), 0x24, draw_top_cars_window, no_key_action, 0) != 0) {
         send_race_action(0, 0, 0xc, 2, network.player);
         load_page_picture("racepan.pcx", 0, 0, 0x280, 0x1cc, 0x14);
         save_screen();

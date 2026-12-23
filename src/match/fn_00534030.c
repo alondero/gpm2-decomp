@@ -9,7 +9,7 @@
 extern char app_title[];
 extern int connection_window;
 extern char received_machines[];
-extern char dde_queue[];
+extern int dde_queue[];
 extern int game_is_hosted;
 extern int dde_teams_data;
 extern int dde_answer_was_empty;
@@ -23,7 +23,7 @@ extern int dde_queue_place;
 extern int slave_leaving_string;
 extern int dde_topic;
 extern int team_names_used_string;
-extern char dde_queue_machine[];
+extern int dde_queue_machine[];
 extern int team_name_string;
 extern int player_ready_team;
 extern int teams_topic;
@@ -84,13 +84,7 @@ int __stdcall dde_callback(int type, int format, int lparam, int topic, int item
 {
     int this_result;
     int this_machine;
-#pragma pack(push, 1)
-    struct {
-        char machine;
-        struct packet_header header;
-        char data[3];
-    } request;
-#pragma pack(pop)
+    char request[0x16];
     int machine_4;
     char title_4[200];
     char text[200];
@@ -262,8 +256,8 @@ int __stdcall dde_callback(int type, int format, int lparam, int topic, int item
                             }
                             else {
                                 PostMessageA(connection_window, 0x466, this_wparam, this_lparam);
-                                DdeGetData(data, (int)&request, 0x16, 0);
-                                this_machine = request.header.player;
+                                DdeGetData(data, (int)request, 0x16, 0);
+                                this_machine = ((struct packet_header *)(request + 1))->player;
                                 send_next_dde_packet(this_machine);
                                 receive_dde_packet(data);
                             }
@@ -282,10 +276,10 @@ int __stdcall dde_callback(int type, int format, int lparam, int topic, int item
             if (lparam == 0) {
                 break;
             }
-            if (link_machines[*(int *)(dde_queue_machine + dde_queue_place * 4)].conversation == lparam) {
+            if (link_machines[dde_queue_machine[dde_queue_place]].conversation == lparam) {
                 f = dde_queue_place;
-                if (dde_is_ready != 0 && *(int *)(dde_queue + f * 4) != 0) {
-                    this_result = *(int *)(dde_queue + f * 4);
+                if (dde_is_ready != 0 && dde_queue[f] != 0) {
+                    this_result = dde_queue[f];
                     dde_is_ready = 0;
                     return this_result;
                 }
