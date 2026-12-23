@@ -11,15 +11,15 @@ void show_editor_speeds();
 
 void mark_editor_point(int right_side)
 {
-    int pp;
+    int clicked_point;
     int the_editor_left_position;
 
-    pp = find_course_point(mouse_x, mouse_y);
-    if (pp != -1) {
+    clicked_point = find_course_point(mouse_x, mouse_y);
+    if (clicked_point != -1) {
         if (right_side == 0) {
-            editor_left_position = pp;
+            editor_left_position = clicked_point;
         } else {
-            editor_right_position = pp;
+            editor_right_position = clicked_point;
         }
         if (editor_right_position < editor_left_position) {
             the_editor_left_position = editor_left_position;

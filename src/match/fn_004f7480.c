@@ -18,16 +18,16 @@ int send_race_action(unsigned int must_be_kept, unsigned int car, unsigned int a
 
 void open_positions_window(void)
 {
-    unsigned int local_8;
-    unsigned int local_2;
-    unsigned int local_1;
-    unsigned int the_place;
+    unsigned int height;
+    unsigned int left;
+    unsigned int width;
+    unsigned int place_5;
 
-    the_place = 0x80000000;
-    local_2 = 0x80000000;
-    local_1 = 0x13a;
-    local_8 = 0xe2;
-    if (open_window(5, &the_place, load_text(0x25f1), 0x24, draw_positions_window, no_key_action, 0) != 0) {
+    place_5 = 0x80000000;
+    left = 0x80000000;
+    width = 0x13a;
+    height = 0xe2;
+    if (open_window(5, &place_5, load_text(0x25f1), 0x24, draw_positions_window, no_key_action, 0) != 0) {
         send_race_action(0, 0, 0xc, 3, network_player);
         load_page_picture("racepan.pcx", 0, 0, 0x280, 0x1cc, 0x14);
         save_screen();

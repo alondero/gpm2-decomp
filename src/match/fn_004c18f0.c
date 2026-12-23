@@ -5,15 +5,15 @@
 
 void take_designers_away(int team, int rank, int count)
 {
-    int iVar1;
+    int work;
 
-    iVar1 = (rank + 1) * count * 0x14;
+    work = (rank + 1) * count * 0x14;
     teams[team].design.output =
         teams[team].design.output -
-        (teams[team].line_share[0].overall * iVar1) / 100;
+        (teams[team].line_share[0].overall * work) / 100;
     teams[team].design.available =
         teams[team].design.available -
-        ((100 - teams[team].line_share[0].overall) * iVar1) / 100;
+        ((100 - teams[team].line_share[0].overall) * work) / 100;
     if (teams[team].design.output < 0) {
         teams[team].design.output = 0;
     }

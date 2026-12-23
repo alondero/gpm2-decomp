@@ -15,7 +15,7 @@ void pit_course_from_picture(void)
 {
     int x_2;
     int count_8;
-    int local_2;
+    int last_heading;
     int this_count;
     int the_y;
     int flag_j;
@@ -24,15 +24,15 @@ void pit_course_from_picture(void)
     int count;
     int g;
     int j;
-    int uVar2;
+    int this_track_colour;
 
-    local_2 = 0;
+    last_heading = 0;
     flag_j = 0;
     count_8 = 0;
     count = 0;
     g = (int)course.points[course.pit_entry].x;
     j = (int)course.points[course.pit_entry].y;
-    local_2 = course.points[course.pit_entry].heading;
+    last_heading = course.points[course.pit_entry].heading;
     this_count = 0;
     glyph_index = 0xdc;
     do {
@@ -45,21 +45,21 @@ void pit_course_from_picture(void)
                 if ((a == x_2) && (b == the_y)) {
                     continue;
                 }
-                uVar2 = (unsigned short)*(unsigned char *)(b * 0x280 + a + track_picture);
-                if (((uVar2 == 0x6e) || (uVar2 == 0x69)) || ((uVar2 >= 0x61 && (uVar2 <= 0x68)))) {
+                this_track_colour = (unsigned short)*(unsigned char *)(b * 0x280 + a + track_picture);
+                if (((this_track_colour == 0x6e) || (this_track_colour == 0x69)) || ((this_track_colour >= 0x61 && (this_track_colour <= 0x68)))) {
                     flag_j = 0;
-                    if ((uVar2 >= 0x61) && (uVar2 <= 0x68)) {
-                        local_2 = uVar2 - 0x61;
+                    if ((this_track_colour >= 0x61) && (this_track_colour <= 0x68)) {
+                        last_heading = this_track_colour - 0x61;
                     }
                     else {
-                        if ((uVar2 == 0x69) && (count_8 < 0xf)) {
+                        if ((this_track_colour == 0x69) && (count_8 < 0xf)) {
                             course.pit_places[count_8] = (short)this_count;
                             count_8 = count_8 + 1;
                         }
                     }
                     course.pit_points[this_count].x = (short)a;
                     course.pit_points[this_count].y = (short)b;
-                    course.pit_points[this_count].heading = local_2;
+                    course.pit_points[this_count].heading = last_heading;
                     course.pit_points[this_count].speed = 0x46;
                     course.pit_points[this_count].field_0a = 0;
                     this_count = this_count + 1;
@@ -73,7 +73,7 @@ void pit_course_from_picture(void)
                     count = count + 1;
                     break;
                 }
-                if ((uVar2 == 0x73) || (uVar2 == 0x60)) {
+                if ((this_track_colour == 0x73) || (this_track_colour == 0x60)) {
                     course.pit_point_count = count;
                 }
             }

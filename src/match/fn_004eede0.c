@@ -19,25 +19,25 @@ int strncpy();
 void find_credits_pages(void)
 {
 
-    int local_15;
+    int start;
     int count_j;
     int count_k;
     int this_flag;
-    char this_text [4];
+    char text_9 [4];
 
     count_j = 0;
     count_k = 0;
-    local_15 = 0;
+    start = 0;
     this_flag = 0;
     do {
-        strncpy(this_text, load_text(count_j + 5000), 3);
-        if (this_text[0] == '-') {
-            *(int *)(&credits_page_first + count_k * 4) = local_15;
-            *(int *)(&credits_page_lines + count_k * 4) = count_j - local_15;
+        strncpy(text_9, load_text(count_j + 5000), 3);
+        if (text_9[0] == '-') {
+            *(int *)(&credits_page_first + count_k * 4) = start;
+            *(int *)(&credits_page_lines + count_k * 4) = count_j - start;
             count_k = count_k + 1;
-            local_15 = count_j + 1;
+            start = count_j + 1;
         }
-        else if (this_text[0] == '!') {
+        else if (text_9[0] == '!') {
             this_flag = 1;
         }
         count_j = count_j + 1;

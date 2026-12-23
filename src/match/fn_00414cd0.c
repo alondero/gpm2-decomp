@@ -49,7 +49,7 @@ void driver_options_panel_action(void)
 {
     struct {
         char data;
-        char local_df;
+        char seat;
         char buffer[54];
     } packet_3;
     int this_amount;
@@ -149,7 +149,7 @@ void driver_options_panel_action(void)
                 if (network_mode != 0) {
                     memcpy((int)packet_3.buffer, (int)(&teams[*(short *)player_team].contracts[page_choice_2 + 4]), 0x34);
                     packet_3.data = *(char *)player_team;
-                    packet_3.local_df = page_choice_2 + 4;
+                    packet_3.seat = page_choice_2 + 4;
                     send_packet(0x4a, 0, 0xfe, 0, (int)&packet_3.data, 0x36);
                 }
                 close_panel(4);

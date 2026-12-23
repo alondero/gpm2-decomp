@@ -6,17 +6,17 @@ __declspec(dllimport) int __stdcall EndDialog(int, int);
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-int __stdcall ask_amount_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall ask_amount_dialog(int handle, int message, int wparam, int lparam)
 {
     int item_handle;
 
-    switch (param_2 & 0xffff) {
+    switch (message & 0xffff) {
     case 0x110:
         item_handle = GetDlgItem(handle, 0x3e8);
         SendMessageA(item_handle, 0xc, 0, (int)grouped_text);
         return 1;
     case 0x111:
-        switch (param_3 & 0xffff) {
+        switch (wparam & 0xffff) {
         case 1:
             item_handle = GetDlgItem(handle, 0x3e8);
             SendMessageA(item_handle, 0xd, 0x13, (int)grouped_text);

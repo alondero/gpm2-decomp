@@ -19,8 +19,8 @@ void design_spending_page_action(void)
 {
     int unread_8;
     int unread_9;
-    int local_4;
-    int the_percent_left;
+    int row;
+    int percent_left_5;
     int this_line;
     int line;
 
@@ -97,14 +97,14 @@ void design_spending_page_action(void)
     case 0x1d:
     case 0x20:
         line = mouse_x - (page_controls[active_control].left + 0xa);
-        the_percent_left = unshared_line_percent(player_team, page_choice_1);
+        percent_left_5 = unshared_line_percent(player_team, page_choice_1);
         this_line = teams[player_team].line_share[page_choice_1].line[(active_control - 8) / 3];
-        local_4 = (active_control - 8) / 3;
+        row = (active_control - 8) / 3;
         unread_9 = 0x82;
-        unread_8 = local_4 * 0x14 + 0x82;
+        unread_8 = row * 0x14 + 0x82;
         line = line > 0 ? line : 0;
-        if (line - this_line > the_percent_left) {
-            line = this_line + the_percent_left;
+        if (line - this_line > percent_left_5) {
+            line = this_line + percent_left_5;
         }
         teams[player_team].line_share[page_choice_1].line[(active_control - 8) / 3] = line;
         return;

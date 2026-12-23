@@ -48,7 +48,7 @@ int strcpy();
 
 void draw_personnel_summary_page(void)
 {
-    int local_2;
+    int the_head;
     unsigned int unread_2;
     int this_loopj;
     int switchi_2;
@@ -106,18 +106,18 @@ void draw_personnel_summary_page(void)
             draw_text(trimmed_3, 0x169, 0x5a, 0);
             break;
         case 2:
-            local_2 = find_designer(page_choice_1);
-            strcpy(trimmed_3, &designer_names + designers[local_2].id * 0x14);
-            if (0 < designers[local_2].contract_left) {
-                local_2 = (unsigned int)teams[page_choice_1].contracts[0].person;
-                if (local_2 == 0x21) {
+            the_head = find_designer(page_choice_1);
+            strcpy(trimmed_3, &designer_names + designers[the_head].id * 0x14);
+            if (0 < designers[the_head].contract_left) {
+                the_head = (unsigned int)teams[page_choice_1].contracts[0].person;
+                if (the_head == 0x21) {
                     strcpy(trimmed_2, load_text(0x21ff));
                 }
-                else if (local_2 == 0x20) {
+                else if (the_head == 0x20) {
                     strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x3c6);
                 }
                 else {
-                    strcpy(trimmed_2, &designer_names + designers[local_2].id * 0x14);
+                    strcpy(trimmed_2, &designer_names + designers[the_head].id * 0x14);
                 }
             }
             else {
@@ -127,18 +127,18 @@ void draw_personnel_summary_page(void)
             draw_text(trimmed_2, 0x14d, 0x8e, 0);
             break;
         case 3:
-            local_2 = find_engineer(page_choice_1);
-            strcpy(trimmed_3, &engineer_names + engineers[local_2].id * 0x14);
-            if (0 < engineers[local_2].contract_left) {
-                local_2 = (unsigned int)teams[page_choice_1].contracts[1].person;
-                if (local_2 == 0x21) {
+            the_head = find_engineer(page_choice_1);
+            strcpy(trimmed_3, &engineer_names + engineers[the_head].id * 0x14);
+            if (0 < engineers[the_head].contract_left) {
+                the_head = (unsigned int)teams[page_choice_1].contracts[1].person;
+                if (the_head == 0x21) {
                     strcpy(trimmed_2, load_text(0x21ff));
                 }
-                else if (local_2 == 0x20) {
+                else if (the_head == 0x20) {
                     strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x3fa);
                 }
                 else {
-                    strcpy(trimmed_2, &engineer_names + engineers[local_2].id * 0x14);
+                    strcpy(trimmed_2, &engineer_names + engineers[the_head].id * 0x14);
                 }
             }
             else {
@@ -148,18 +148,18 @@ void draw_personnel_summary_page(void)
             draw_text(trimmed_2, 0x14d, 0xa2, 0);
             break;
         case 4:
-            local_2 = find_mechanic(page_choice_1);
-            strcpy(trimmed_3, &mechanic_names + designers[local_2].id * 0x14);
-            if (0 < mechanics[local_2].contract_left) {
-                local_2 = (unsigned int)teams[page_choice_1].contracts[2].person;
-                if (local_2 == 0x21) {
+            the_head = find_mechanic(page_choice_1);
+            strcpy(trimmed_3, &mechanic_names + designers[the_head].id * 0x14);
+            if (0 < mechanics[the_head].contract_left) {
+                the_head = (unsigned int)teams[page_choice_1].contracts[2].person;
+                if (the_head == 0x21) {
                     strcpy(trimmed_2, load_text(0x21ff));
                 }
-                else if (local_2 == 0x20) {
+                else if (the_head == 0x20) {
                     strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x42e);
                 }
                 else {
-                    strcpy(trimmed_2, &mechanic_names + mechanics[local_2].id * 0x14);
+                    strcpy(trimmed_2, &mechanic_names + mechanics[the_head].id * 0x14);
                 }
             }
             else {
@@ -169,18 +169,18 @@ void draw_personnel_summary_page(void)
             draw_text(trimmed_2, 0x14d, 0xb6, 0);
             break;
         case 5:
-            local_2 = find_commercial_manager(page_choice_1);
-            strcpy(trimmed_3, &commercial_manager_names + designers[local_2].id * 0x14);
-            if (0 < commercial_managers[local_2].contract_left) {
-                local_2 = (unsigned int)teams[page_choice_1].contracts[3].person;
-                if (local_2 == 0x21) {
+            the_head = find_commercial_manager(page_choice_1);
+            strcpy(trimmed_3, &commercial_manager_names + designers[the_head].id * 0x14);
+            if (0 < commercial_managers[the_head].contract_left) {
+                the_head = (unsigned int)teams[page_choice_1].contracts[3].person;
+                if (the_head == 0x21) {
                     strcpy(trimmed_2, load_text(0x21ff));
                 }
-                else if (local_2 == 0x20) {
+                else if (the_head == 0x20) {
                     strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x462);
                 }
                 else {
-                    strcpy(trimmed_2, &commercial_manager_names + commercial_managers[local_2].id * 0x14);
+                    strcpy(trimmed_2, &commercial_manager_names + commercial_managers[the_head].id * 0x14);
                 }
             }
             else {
@@ -213,16 +213,16 @@ void draw_personnel_summary_page(void)
         case 7:
         case 8:
         case 9:
-            local_2 = find_driver(page_choice_1, switchi_2 - 7) - 1;
-            if (local_2 < 0) break;
-            sprintf(trimmed_3, load_text(0x22c8), driver_name(local_2),
-                (unsigned int)drivers[local_2].contract_races_left);
+            the_head = find_driver(page_choice_1, switchi_2 - 7) - 1;
+            if (the_head < 0) break;
+            sprintf(trimmed_3, load_text(0x22c8), driver_name(the_head),
+                (unsigned int)drivers[the_head].contract_races_left);
             draw_text(trimmed_3, 0x7c, (switchi_2 - 7) * 0x14 + 0x10c, 0);
             the_contract = (unsigned char *)next_contract(page_choice_1, switchi_2 - 7);
             if (the_contract[0x30] != 0) {
-                local_2 = (unsigned int)*the_contract;
-                if (local_2 < 0x4e) {
-                    sprintf(trimmed_3, load_text(0x22c8), driver_name(local_2), (unsigned int)the_contract[6]);
+                the_head = (unsigned int)*the_contract;
+                if (the_head < 0x4e) {
+                    sprintf(trimmed_3, load_text(0x22c8), driver_name(the_head), (unsigned int)the_contract[6]);
                     draw_text(trimmed_3, 0x143, (switchi_2 - 7) * 0x14 + 0x10c, 0);
                 }
             }

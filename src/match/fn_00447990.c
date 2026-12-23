@@ -9,19 +9,19 @@ unsigned int fuel_price(int supplier, int races);
 void set_computer_fuel(void)
 {
     int team;
-    int local_1c [5];
+    int the_plan_uses [5];
     int count;
 
-    local_1c[0] = 0;
-    local_1c[1] = 0;
-    local_1c[2] = 0;
-    local_1c[3] = 0;
-    local_1c[4] = 0;
+    the_plan_uses[0] = 0;
+    the_plan_uses[1] = 0;
+    the_plan_uses[2] = 0;
+    the_plan_uses[3] = 0;
+    the_plan_uses[4] = 0;
     for (team = 0; team < 0xd; team = team + 1) {
         if ((teams[team].control == 0) || (teams[team].difficulty == 0))
         {
             count = (int)(unsigned int)teams[team].quality >> 1;
-            while (local_1c[count] >= 4) {
+            while (the_plan_uses[count] >= 4) {
                 if (count == 4) {
                     count = 0;
                 }
@@ -39,7 +39,7 @@ void set_computer_fuel(void)
             teams[team].fuel_races_left = 0x10;
             teams[team].fuel_races = teams[team].fuel_races_left;
             teams[team].fuel_cost = fuel_price(teams[team].fuel_supplier, teams[team].fuel_races);
-            local_1c[count] = local_1c[count] + 1;
+            the_plan_uses[count] = the_plan_uses[count] + 1;
         }
     }
 }

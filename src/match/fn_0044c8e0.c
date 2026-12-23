@@ -67,12 +67,12 @@ void wait_for_link_players(void)
 
 {
   INT_PTR data;
-  code *local_d0;
+  code *dialog_procedure;
   char name [200];
   
   allow_timer_calls();
-  local_d0 = (void *)waiting_players_dialog;
-  data = DialogBoxParamA(link_instance,(LPSTR)0x67,link_window,(void *)local_d0,0);
+  dialog_procedure = (void *)waiting_players_dialog;
+  data = DialogBoxParamA(link_instance,(LPSTR)0x67,link_window,(void *)dialog_procedure,0);
   if (data == 1) {
   }
   else if (data == 2) {

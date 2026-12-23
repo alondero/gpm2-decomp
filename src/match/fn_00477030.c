@@ -16,9 +16,9 @@ void draw_technology_teams(void)
 {
     int other_team;
     int i;
-    int local_10;
+    int lines_drawn;
 
-    for (other_team = 0, local_10 = 0; other_team < 0xd; other_team = other_team + 1) {
+    for (other_team = 0, lines_drawn = 0; other_team < 0xd; other_team = other_team + 1) {
         if ((other_team != player_team) && (teams[other_team].control != 2)) {
             if (team_has_no_parts(other_team) == 0) {
                 if (other_team == page_choice_1[0]) {
@@ -27,8 +27,8 @@ void draw_technology_teams(void)
                 else {
                     text_colour = 0xb;
                 }
-                i = local_10 * 0x10 + 0x6e;
-                local_10 = local_10 + 1;
+                i = lines_drawn * 0x10 + 0x6e;
+                lines_drawn = lines_drawn + 1;
                 draw_text(&team_names + (unsigned int)teams[other_team].name * 0x14, 0x32, i,
                     0);
                 draw_text((&manager_names)[teams[other_team].manager], 0xa0,

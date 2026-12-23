@@ -9,9 +9,9 @@ __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 int show_sessions_dialog()
 {
     int result_a;
-    int mm;
+    int dialog_procedure;
 
-    mm = (int)sessions_dialog;
-    result_a = DialogBoxParamA(class_instance, 0x8c, link_window, mm, 0);
+    dialog_procedure = (int)sessions_dialog;
+    result_a = DialogBoxParamA(class_instance, 0x8c, link_window, dialog_procedure, 0);
     return result_a;
 }

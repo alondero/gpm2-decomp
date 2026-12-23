@@ -26,7 +26,7 @@ extern int draw_page_text_field();
 
 void draw_control(int control, int flags)
 {
-    int local_18;
+    int the_control_width;
     int h;
     int flag_2;
     int the_tiles;
@@ -34,7 +34,7 @@ void draw_control(int control, int flags)
     int flag_a;
     int top_9;
     int left_8;
-    int local_1;
+    int height;
     int f;
     int x_2;
     int j;
@@ -51,8 +51,8 @@ void draw_control(int control, int flags)
         if (page_controls[control].type != 4 && page_controls[control].type != 9 && page_controls[control].type != 0xa) {
             left_8 = page_controls[control].left;
             top_9 = page_controls[control].top;
-            local_18 = page_controls[control].right - left_8;
-            local_1 = page_controls[control].bottom - top_9;
+            the_control_width = page_controls[control].right - left_8;
+            height = page_controls[control].bottom - top_9;
             if ((flags & 0x40) != 0) {
                 picture_6 = page_controls[control].pressed_picture;
                 flag_a = 1;
@@ -161,8 +161,8 @@ void draw_control(int control, int flags)
                 if (focused_control == control) {
                     left_8 -= 5;
                     top_9 -= 5;
-                    local_18 += 0xa;
-                    local_1 += 0xa;
+                    the_control_width += 0xa;
+                    height += 0xa;
                     draw_red_button(control, flags, 0);
                 }
             }

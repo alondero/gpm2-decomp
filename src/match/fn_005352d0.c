@@ -17,16 +17,16 @@ void clear_machines();
 
 int close_dde()
 {
-    int pp;
+    int service_name;
 
     if (network_player != 0) {
         DdeClientTransaction(0, 0, dde_conversation, packet_topic, 1, 0x8040, -1, 0);
     }
     DdeDisconnect(dde_conversation);
     free_dde_strings(dde_instance);
-    pp = DdeCreateStringHandleA(dde_instance, app_title, 0);
-    DdeNameService(dde_instance, pp, 0, 2);
-    DdeFreeStringHandle(dde_instance, pp);
+    service_name = DdeCreateStringHandleA(dde_instance, app_title, 0);
+    DdeNameService(dde_instance, service_name, 0, 2);
+    DdeFreeStringHandle(dde_instance, service_name);
     clear_machines();
     game_is_hosted = 0;
     return 0;

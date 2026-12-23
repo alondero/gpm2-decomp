@@ -8,7 +8,7 @@ void connection_question_answered(int, int *);
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
-void __stdcall repeat_connection_question(int param_1, int param_2, int param_3, int param_4)
+void __stdcall repeat_connection_question(int window, int message, int timer, int time)
 {
     int question[6];
 

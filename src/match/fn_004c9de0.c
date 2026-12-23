@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c9de0.
 
-int compare_second_number(int *param_1, int *param_2)
+int compare_second_number(int *first, int *second)
 {
-    return param_1[1] - param_2[1];
+    return first[1] - second[1];
 }

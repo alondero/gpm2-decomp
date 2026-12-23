@@ -25,28 +25,28 @@ __declspec(dllimport) int __stdcall IsDlgButtonChecked(int, int);
 __declspec(dllimport) int __stdcall ReleaseDC(int, int);
 __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 
-int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall chat_options_dialog(int handle, int message, int wparam, int lparam)
 {
 #pragma pack(push, 1)
     struct {
         int team;
-        int local_2c[9];
-        char local_8;
+        int check_boxes[9];
+        char targets;
         char pad_1[3];
         int dc;
     } _f;
 #pragma pack(pop)
 
-    _f.local_2c[0] = 0x40b;
-    _f.local_2c[1] = 0x40c;
-    _f.local_2c[2] = 0x40d;
-    _f.local_2c[3] = 0x40e;
-    _f.local_2c[4] = 0x40f;
-    _f.local_2c[5] = 0x410;
-    _f.local_2c[6] = 0x411;
-    _f.local_2c[7] = 0x3f2;
-    _f.local_2c[8] = 0x3f6;
-    switch (param_2) {
+    _f.check_boxes[0] = 0x40b;
+    _f.check_boxes[1] = 0x40c;
+    _f.check_boxes[2] = 0x40d;
+    _f.check_boxes[3] = 0x40e;
+    _f.check_boxes[4] = 0x40f;
+    _f.check_boxes[5] = 0x410;
+    _f.check_boxes[6] = 0x411;
+    _f.check_boxes[7] = 0x3f2;
+    _f.check_boxes[8] = 0x3f6;
+    switch (message) {
     case 0x110:
         centre_window(handle, main_window);
         for (_f.team = 0; _f.team < 4; _f.team++) {
@@ -84,7 +84,7 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
             CheckDlgButton(handle, 0x3f8, 1);
         }
         for (_f.team = 0; _f.team < 9; _f.team++) {
-            CheckDlgButton(handle, _f.local_2c[_f.team], 0);
+            CheckDlgButton(handle, _f.check_boxes[_f.team], 0);
         }
         if (chat_key_is_on != 0) {
             CheckDlgButton(handle, *(int *)((char *)(((char *)&_f - 0x1cc)) + chat_key * 4), 1);
@@ -98,27 +98,27 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
         ReleaseDC(handle, _f.dc);
         return 0;
     case 0x111:
-        switch ((unsigned int)param_3) {
+        switch ((unsigned int)wparam) {
         case 0x405:
         case 0x406:
         case 0x407:
         case 0x408:
-            if (((&network_player)[0] + 0) == param_3 - 0x405) {
+            if (((&network_player)[0] + 0) == wparam - 0x405) {
                 return 0;
             }
-            if (((&network_players)[0] + 0u) <= param_3 - 0x405) {
+            if (((&network_players)[0] + 0u) <= wparam - 0x405) {
                 return 0;
             }
-            CheckDlgButton(handle, param_3, IsDlgButtonChecked(handle, param_3) == 0 ? 1 : 0);
+            CheckDlgButton(handle, wparam, IsDlgButtonChecked(handle, wparam) == 0 ? 1 : 0);
             break;
         case 1:
-            _f.local_8 = 0;
+            _f.targets = 0;
             for (_f.team = 0; ((&network_players)[0] + 0) > _f.team; _f.team++) {
                 if (IsDlgButtonChecked(handle, _f.team + 0x405) != 0) {
-                    _f.local_8 = (unsigned char)_f.local_8 | 1 << _f.team;
+                    _f.targets = (unsigned char)_f.targets | 1 << _f.team;
                 }
             }
-            chat_targets = _f.local_8;
+            chat_targets = _f.targets;
             if (IsDlgButtonChecked(handle, 0x3f3) != 0) {
                 chat_to_top_on_message = 1;
             }
@@ -157,7 +157,7 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
             }
             chat_key_is_on = 1;
             for (_f.team = 0; _f.team < 9; _f.team++) {
-                if (IsDlgButtonChecked(handle, _f.local_2c[_f.team]) != 0) {
+                if (IsDlgButtonChecked(handle, _f.check_boxes[_f.team]) != 0) {
                     if (_f.team == 8) {
                         chat_key_is_on = 0;
                     }

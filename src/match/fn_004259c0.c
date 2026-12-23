@@ -42,7 +42,7 @@ extern int strcpy();
 
 void draw_illegal_car_letter_page(void)
 {
-    int local_15;
+    int illegal_parts;
     char trimmed_5[132];
     int the_person;
     int c;
@@ -50,7 +50,7 @@ void draw_illegal_car_letter_page(void)
     int a;
     int morale_j;
     int p;
-    char local_8[300];
+    char letter_text_6[300];
     int text_9;
     int driver_a;
     int this_count;
@@ -60,22 +60,22 @@ void draw_illegal_car_letter_page(void)
     this_count = 0;
     draw_page_background(0x20);
     text_colour = 0xb;
-    sprintf((int)local_8, load_text(0x1996), *(int *)(manager_names + teams[player_team].manager * 4));
-    draw_text((int)local_8, 0x91, 0x5e, 0);
+    sprintf((int)letter_text_6, load_text(0x1996), *(int *)(manager_names + teams[player_team].manager * 4));
+    draw_text((int)letter_text_6, 0x91, 0x5e, 0);
     a += 0xf;
     switch (illegal_letter_number) {
     case 0xa:
         driver_a = find_driver(player_team, events[event_index].values[1]) - 1;
         trim_name(driver_name(driver_a), (int)trimmed_5);
-        sprintf((int)local_8, load_text(0x1997), (int)trimmed_5);
+        sprintf((int)letter_text_6, load_text(0x1997), (int)trimmed_5);
         a += 0xf;
-        draw_text((int)local_8, 0x91, a, 0);
+        draw_text((int)letter_text_6, 0x91, a, 0);
         a += 0xf;
         draw_text(load_text(0x1998), 0x91, a, 0);
-        local_15 = events[event_index].values[2];
+        illegal_parts = events[event_index].values[2];
         for (c = 0; c < 0x1c && a < 0x104 && this_count < 3; c++) {
             p = 0x91;
-            if ((local_15 & 1 << (char)c) != 0) {
+            if ((illegal_parts & 1 << (char)c) != 0) {
                 if (c < 9) {
                     a += 0xf;
                     draw_text(*(int *)(research_line_names + c * 4), p, a, 0);
@@ -92,7 +92,7 @@ void draw_illegal_car_letter_page(void)
             draw_text(load_text(0x1999), 0x91, a, 0);
         }
         else {
-            if ((local_15 & 1 << (char)c) != 0) {
+            if ((illegal_parts & 1 << (char)c) != 0) {
                 a += 0xf;
                 draw_text(load_text(0x199a), 0x91, a, 0);
                 a += 0xf;
@@ -111,24 +111,24 @@ void draw_illegal_car_letter_page(void)
         return;
     case 0x48:
     case 0x4c:
-        strcpy((int)local_8, load_text(0x199e));
+        strcpy((int)letter_text_6, load_text(0x199e));
         if (staff_kind == 8) {
             text_9 = *(int *)(manager_names + teams[drivers[letter_subject].team].manager * 4);
         }
         else {
             text_9 = *(int *)(manager_names + teams[letter_subject].manager * 4);
         }
-        sprintf(strchr((int)local_8, 0), " %s", text_9);
-        trim_name((int)local_8, (int)local_8);
+        sprintf(strchr((int)letter_text_6, 0), " %s", text_9);
+        trim_name((int)letter_text_6, (int)letter_text_6);
         if (staff_kind == 8) {
-            sprintf(strchr((int)local_8, 0), load_text(0x199f), (int)(team_names + teams[drivers[letter_subject].team].name * 0x14));
+            sprintf(strchr((int)letter_text_6, 0), load_text(0x199f), (int)(team_names + teams[drivers[letter_subject].team].name * 0x14));
         }
         else {
-            sprintf(strchr((int)local_8, 0), load_text(0x199f), (int)(team_names + teams[letter_subject].name * 0x14));
+            sprintf(strchr((int)letter_text_6, 0), load_text(0x199f), (int)(team_names + teams[letter_subject].name * 0x14));
         }
-        trim_name((int)local_8, (int)local_8);
+        trim_name((int)letter_text_6, (int)letter_text_6);
         a += 0xf;
-        draw_text((int)local_8, 0x91, a, 0);
+        draw_text((int)letter_text_6, 0x91, a, 0);
         switch (staff_kind) {
         case 4:
             other_name = (int)(designer_names + designers[letter_subject].id * 0x14);
@@ -147,9 +147,9 @@ void draw_illegal_car_letter_page(void)
             break;
         }
         trim_name(other_name, (int)trimmed_2);
-        sprintf((int)local_8, load_text(0x19a0), (int)trimmed_2);
+        sprintf((int)letter_text_6, load_text(0x19a0), (int)trimmed_2);
         a += 0xf;
-        draw_text((int)local_8, 0x91, a, 0);
+        draw_text((int)letter_text_6, 0x91, a, 0);
         a += 0xf;
         draw_text(load_text(0x19a1), 0x91, a, 0);
         a += 0x1e;
@@ -160,18 +160,18 @@ void draw_illegal_car_letter_page(void)
         draw_text(text_9, 0x91, a, 0);
         return;
     case 0x4a:
-        sprintf((int)local_8, load_text(0x2437), drivers[offered_driver].contract_races_left);
+        sprintf((int)letter_text_6, load_text(0x2437), drivers[offered_driver].contract_races_left);
         a += 0x1e;
-        draw_text((int)local_8, 0x91, a, 0);
+        draw_text((int)letter_text_6, 0x91, a, 0);
         a += 0x37;
         draw_coloured_panel_text(driver_name(offered_driver), 0x91, a, 0xb);
         a += 0xf;
         draw_text(driver_name(offered_driver), 0x91, a, 0);
         return;
     case 0x49:
-        sprintf((int)local_8, load_text(0x2436), drivers[offered_driver].contract_races_left, driver_name(offered_driver));
+        sprintf((int)letter_text_6, load_text(0x2436), drivers[offered_driver].contract_races_left, driver_name(offered_driver));
         a += 0x1e;
-        draw_text((int)local_8, 0x91, a, 0);
+        draw_text((int)letter_text_6, 0x91, a, 0);
         text_9 = *(int *)(manager_names + teams[drivers[offered_driver].team].manager * 4);
         a += 0x2d;
         draw_coloured_panel_text(text_9, 0x91, a, 0xb);

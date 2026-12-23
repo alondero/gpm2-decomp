@@ -19,29 +19,29 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void draw_team_logo_panel(void)
 {
-    int local_8;
+    int logos_left;
     int this_logo;
     int h;
     int the_picture;
     int i;
-    int local_12;
+    int top;
 
     h = 0;
     i = 0;
     the_picture = -1;
-    local_8 = panel_x + 0x19;
-    local_12 = panel_y + 0x37;
+    logos_left = panel_x + 0x19;
+    top = panel_y + 0x37;
     draw_panel_title(0);
     frame_controls(2, 6, 1);
     draw_panel_text(load_text(0x118b), 0x14, 0x23, 0, 0xdc);
     for (; i < 5; i++) {
         for (h = 0; h < 8; h++) {
             the_picture++;
-            draw_picture(the_picture, h * 0x26 + local_8, i * 0x26 + local_12, 0x20, 0x20, graphics_buffer);
+            draw_picture(the_picture, h * 0x26 + logos_left, i * 0x26 + top, 0x20, 0x20, graphics_buffer);
         }
     }
     this_logo = teams[page_choice_1].logo;
-    h = this_logo % 8 * 0x26 + local_8;
-    i = this_logo / 8 * 0x26 + local_12;
+    h = this_logo % 8 * 0x26 + logos_left;
+    i = this_logo / 8 * 0x26 + top;
     draw_outline(h - 2, i - 2, 0x24, 0x24, 0xb);
 }

@@ -14,11 +14,11 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 
 void show_awaiting_data_notice()
 {
-    struct promptlocal aa;
+    struct promptlocal prompt;
 
-    GetClientRect(GetDesktopWindow(), aa.rect);
+    GetClientRect(GetDesktopWindow(), prompt.rect);
     LoadStringA(app_instance, 0x3b58, text_buffer, 0xff);
-    aa.mm = (int)text_buffer;
-    waiting_notice = show_notice(aa.mm, 1, 0);
+    prompt.mm = (int)text_buffer;
+    waiting_notice = show_notice(prompt.mm, 1, 0);
     cursor_before_wait = set_cursor(0x7f02);
 }

@@ -38,32 +38,32 @@ extern int sprintf();
 
 void manufacturing_page_action(void)
 {
-    int local_158;
-    int local_16;
-    int this_control_value;
-    int this_amount;
-    int local_9;
-    int part_allocation_6;
-    int local_13;
-    int local_8;
+    int wanted_time;
+    int time_to_share;
+    int control_value_8;
+    int amount_2;
+    int clicked_button;
+    int part_allocation_9;
+    int change;
+    int kind_of_button;
     int line_share_2;
     int component_4;
     int control_a;
     char text_9[300];
 
-    local_9 = active_control - 5;
-    local_8 = local_9 % 3;
+    clicked_button = active_control - 5;
+    kind_of_button = clicked_button % 3;
     if (ui_mode == 0xa) {
-        this_control_value = panel_controls[panel_control].value;
+        control_value_8 = panel_controls[panel_control].value;
     }
     else {
-        this_control_value = page_controls[active_control].value;
+        control_value_8 = page_controls[active_control].value;
     }
-    component_4 = this_control_value + page_choice_1;
-    part_allocation_6 = (int)(&teams[player_team].part_allocation[component_4]);
+    component_4 = control_value_8 + page_choice_1;
+    part_allocation_9 = (int)(&teams[player_team].part_allocation[component_4]);
     line_share_2 = (int)(&teams[player_team].line_share[1]);
-    local_13 = 0;
-    this_amount = 0;
+    change = 0;
+    amount_2 = 0;
     control_a = active_control;
     switch (active_control) {
     case 0:
@@ -115,73 +115,73 @@ void manufacturing_page_action(void)
                 }
             }
             if (teams[player_team].part_facility_hired[component_4] == 1) {
-                local_13 = 1;
+                change = 1;
             }
             else {
                 if (component_4 <= 7) {
                     if (teams[player_team].facility_state[4] != 2) {
-                        local_13 = 2;
+                        change = 2;
                     }
                     else {
-                        local_13 = 1;
+                        change = 1;
                     }
                 }
                 else {
                     if (teams[player_team].facility_state[2] != 2) {
-                        local_13 = 2;
+                        change = 2;
                     }
                     else {
-                        local_13 = 1;
+                        change = 1;
                     }
                 }
             }
-            if (local_13 == 2) {
-                this_amount = parts[(*(unsigned char *)(part_count + component_4) + (component_4 << 4)) - 1].cost * 2;
-                if ((unsigned int)this_amount < 0x3e8) {
-                    this_amount = 0x3e8;
+            if (change == 2) {
+                amount_2 = parts[(*(unsigned char *)(part_count + component_4) + (component_4 << 4)) - 1].cost * 2;
+                if ((unsigned int)amount_2 < 0x3e8) {
+                    amount_2 = 0x3e8;
                 }
-                sprintf((int)text_9, load_text(0x1d27), money_text(this_amount));
+                sprintf((int)text_9, load_text(0x1d27), money_text(amount_2));
                 control_a = active_control;
                 release_control();
                 active_control = 0x270f;
                 if (show_message(main_window, (int)text_9, load_text(0x1d28), 4) == 6) {
-                    book_payment(player_team, 0xf, this_amount);
+                    book_payment(player_team, 0xf, amount_2);
                     teams[player_team].part_facility_hired[component_4] = 1;
                     draw_team_bar(1);
                     active_control = control_a;
                     speed_up_control_repeat();
                 }
                 else {
-                    local_13 = 0;
+                    change = 0;
                     release_control();
                 }
             }
-            if (local_13 != 0) {
+            if (change != 0) {
                 unsaved_changes = 1;
-                if (local_8 == 2) {
-                    local_158 = (mouse_x - page_controls[active_control].left) - 0x19;
-                    local_16 = engineers_free_time(player_team) + *(unsigned char *)(part_allocation_6);
-                    local_158 = (local_16 < local_158 ? local_16 : local_158) > 0 ? (local_16 < local_158 ? local_16 : local_158) : 0;
-                    if (local_16 - local_158 > 0) {
-                        *(char *)(part_allocation_6) = (char)local_158;
+                if (kind_of_button == 2) {
+                    wanted_time = (mouse_x - page_controls[active_control].left) - 0x19;
+                    time_to_share = engineers_free_time(player_team) + *(unsigned char *)(part_allocation_9);
+                    wanted_time = (time_to_share < wanted_time ? time_to_share : wanted_time) > 0 ? (time_to_share < wanted_time ? time_to_share : wanted_time) : 0;
+                    if (time_to_share - wanted_time > 0) {
+                        *(char *)(part_allocation_9) = (char)wanted_time;
                     }
                     else {
-                        *(char *)(part_allocation_6) = (char)local_16;
+                        *(char *)(part_allocation_9) = (char)time_to_share;
                     }
                 }
                 else {
-                    if (local_8 == 0 && engineers_free_time(player_team) > 0) {
-                        (*(char *)(part_allocation_6))++;
+                    if (kind_of_button == 0 && engineers_free_time(player_team) > 0) {
+                        (*(char *)(part_allocation_9))++;
                     }
                     else {
-                        if (local_8 == 1 && *(unsigned char *)(part_allocation_6) > 0) {
-                            (*(char *)(part_allocation_6))--;
+                        if (kind_of_button == 1 && *(unsigned char *)(part_allocation_9) > 0) {
+                            (*(char *)(part_allocation_9))--;
                         }
                     }
                 }
-                draw_manufacturing_row(this_control_value, 1);
+                draw_manufacturing_row(control_value_8, 1);
                 draw_engineers_free_time(1);
-                if (local_13 == 2) {
+                if (change == 2) {
                     release_control();
                 }
             }

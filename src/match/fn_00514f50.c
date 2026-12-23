@@ -3,7 +3,7 @@
 
 int tyre_name_string(int compound)
 {
-    int aa[12] = {5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4};
+    int names[12] = {5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4};
 
-    return aa[compound] + 0x1dc4;
+    return names[compound] + 0x1dc4;
 }

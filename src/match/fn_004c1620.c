@@ -5,15 +5,15 @@
 
 void take_mechanics_away(int team, int rank, int count)
 {
-    int iVar1;
+    int work;
 
-    iVar1 = (rank + 1) * count * 0x14;
+    work = (rank + 1) * count * 0x14;
     teams[team].mechanics.output =
         teams[team].mechanics.output -
-        (teams[team].line_share[2].overall * iVar1) / 100;
+        (teams[team].line_share[2].overall * work) / 100;
     teams[team].mechanics.available =
         teams[team].mechanics.available -
-        ((100 - teams[team].line_share[2].overall) * iVar1) / 100;
+        ((100 - teams[team].line_share[2].overall) * work) / 100;
     if (teams[team].mechanics.output < 0) {
         teams[team].mechanics.output = 0;
     }

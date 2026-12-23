@@ -10,9 +10,9 @@ __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 
 void show_debug_options_dialog()
 {
-    int pp;
+    int instance;
 
-    pp = GetWindowLongA(main_window, -6);
+    instance = GetWindowLongA(main_window, -6);
     debug_options_proc = (int)debug_options_dialog;
-    DialogBoxParamA(pp, 0x6f, debug_window, debug_options_proc, 0);
+    DialogBoxParamA(instance, 0x6f, debug_window, debug_options_proc, 0);
 }

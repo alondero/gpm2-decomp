@@ -20,15 +20,15 @@ int driver_reply(int team, int driver, int salary, int races, int race_bonus, in
     int this_position;
     int contract_races_left_2;
     int the_team;
-    int local_18_b;
-    int local_14_b;
+    int chance;
+    int races_left;
     int championship_bonus;
-    int local_c_g;
+    int wanted_salary;
     int salary_p;
     int this_morale;
     int driver_talks_n;
 
-    if (contract_is_signed(team, role) != 0 && (local_14_b = contract_races_to_come(player_team, role)) != 0 && local_14_b < races) {
+    if (contract_is_signed(team, role) != 0 && (races_left = contract_races_to_come(player_team, role)) != 0 && races_left < races) {
         return 0x4b;
     }
     driver_talks_n = (int)(&teams[team].driver_talks[(&driver)[0]]);
@@ -60,17 +60,17 @@ int driver_reply(int team, int driver, int salary, int races, int race_bonus, in
     }
     if ((the_team + 0) == team) {
         if (salary_p < salary) {
-            local_18_b = (teams[the_team].position - teams[the_team].last_position) + 1;
-            if (local_18_b > 0 && (local_18_b * 5 + 0x64) * salary_p / 0x64 > salary) {
+            chance = (teams[the_team].position - teams[the_team].last_position) + 1;
+            if (chance > 0 && (chance * 5 + 0x64) * salary_p / 0x64 > salary) {
                 return 2;
             }
             if (contract_races_left_2 > races) {
                 return 0xd;
             }
             if (contract_races_left_2 < races) {
-                local_c_g = salary_p + salary_p * 5 / 0x64;
-                local_c_g += (races >> 4) * salary_p * 5 / 0x64;
-                if ((salary + 0) < local_c_g) {
+                wanted_salary = salary_p + salary_p * 5 / 0x64;
+                wanted_salary += (races >> 4) * salary_p * 5 / 0x64;
+                if ((salary + 0) < wanted_salary) {
                     return 9;
                 }
             }
@@ -126,40 +126,40 @@ int driver_reply(int team, int driver, int salary, int races, int race_bonus, in
     }
     switch (this_morale) {
     case 0:
-        local_18_b = 0x32;
+        chance = 0x32;
         break;
     case 1:
-        local_18_b = 0x64;
+        chance = 0x64;
         break;
     case 2:
-        local_18_b = 0x69;
+        chance = 0x69;
         break;
     case 3:
-        local_18_b = 0x6e;
+        chance = 0x6e;
         break;
     case 4:
-        local_18_b = 0x7d;
+        chance = 0x7d;
         break;
     }
     if (drivers[driver].seat == 2) {
-        local_18_b -= 5;
+        chance -= 5;
     }
     if (teams[the_team].position < teams[team].position) {
         this_position = teams[team].position - teams[the_team].position;
-        local_18_b += this_position * 0xa;
+        chance += this_position * 0xa;
         if (teams[team].position - teams[the_team].position >= 7 - drivers[driver].ambition) {
             return 0x11;
         }
     }
-    this_position = local_18_b > 0 ? local_18_b : 0;
+    this_position = chance > 0 ? chance : 0;
     if (teams[team].home_circuit == drivers[driver].country) {
-        local_18_b -= 5;
+        chance -= 5;
     }
     if (engines[teams[team].engine].country == drivers[driver].country) {
-        local_18_b -= 5;
+        chance -= 5;
     }
-    local_18_b = local_18_b > 0 ? local_18_b : 0;
-    if (salary_p * local_18_b / 0x64 > salary && this_morale > 2) {
+    chance = chance > 0 ? chance : 0;
+    if (salary_p * chance / 0x64 > salary && this_morale > 2) {
         return 9;
     }
     if (salary_p * this_position / 0x64 > salary) {

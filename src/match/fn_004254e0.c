@@ -19,37 +19,37 @@ extern int unused_10;
 int promote_assistant(int role, int person)
 {
     int seasons_without_team;
-    int local_c_g;
+    int candidate_3;
     int assistant_8;
     int person_index;
 
-    local_c_g = 4;
+    candidate_3 = 4;
     seasons_without_team = 0;
     person_index = person;
-    for (; local_c_g >= 0; local_c_g--) {
+    for (; candidate_3 >= 0; candidate_3--) {
         switch (role) {
         case 4:
-            if (designers[person_index].assistants[(&local_c_g)[0]] > 0) {
-                assistant_8 = local_c_g;
-                local_c_g = -1;
+            if (designers[person_index].assistants[(&candidate_3)[0]] > 0) {
+                assistant_8 = candidate_3;
+                candidate_3 = -1;
             }
             break;
         case 5:
-            if (engineers[person_index].assistants[(&local_c_g)[0]] > 0) {
-                assistant_8 = local_c_g;
-                local_c_g = -1;
+            if (engineers[person_index].assistants[(&candidate_3)[0]] > 0) {
+                assistant_8 = candidate_3;
+                candidate_3 = -1;
             }
             break;
         case 6:
-            if (mechanics[person_index].assistants[(&local_c_g)[0]] > 0) {
-                assistant_8 = local_c_g;
-                local_c_g = -1;
+            if (mechanics[person_index].assistants[(&candidate_3)[0]] > 0) {
+                assistant_8 = candidate_3;
+                candidate_3 = -1;
             }
             break;
         case 7:
-            if (commercial_managers[person_index].assistants[local_c_g] > 0) {
-                assistant_8 = local_c_g;
-                local_c_g = -1;
+            if (commercial_managers[person_index].assistants[candidate_3] > 0) {
+                assistant_8 = candidate_3;
+                candidate_3 = -1;
             }
             break;
         }
@@ -59,10 +59,10 @@ int promote_assistant(int role, int person)
         assistant_8 = 0;
         seasons_without_team = 0;
         designers[person_index].assistants[assistant_8]--;
-        for (local_c_g = 0; local_c_g < 0x20; local_c_g++) {
-            if ((char)designers[local_c_g].team == 0xd && designers[local_c_g].seasons_without_team >= seasons_without_team) {
-                assistant_8 = local_c_g;
-                seasons_without_team = designers[local_c_g].seasons_without_team;
+        for (candidate_3 = 0; candidate_3 < 0x20; candidate_3++) {
+            if ((char)designers[candidate_3].team == 0xd && designers[candidate_3].seasons_without_team >= seasons_without_team) {
+                assistant_8 = candidate_3;
+                seasons_without_team = designers[candidate_3].seasons_without_team;
             }
         }
         return assistant_8;
@@ -70,10 +70,10 @@ int promote_assistant(int role, int person)
         assistant_8 = 0;
         seasons_without_team = 0;
         engineers[person_index].assistants[assistant_8]--;
-        for (local_c_g = 0; local_c_g < 0x20; local_c_g++) {
-            if ((char)engineers[local_c_g].team == 0xd && engineers[local_c_g].seasons_without_team >= seasons_without_team) {
-                assistant_8 = local_c_g;
-                seasons_without_team = engineers[local_c_g].seasons_without_team;
+        for (candidate_3 = 0; candidate_3 < 0x20; candidate_3++) {
+            if ((char)engineers[candidate_3].team == 0xd && engineers[candidate_3].seasons_without_team >= seasons_without_team) {
+                assistant_8 = candidate_3;
+                seasons_without_team = engineers[candidate_3].seasons_without_team;
             }
         }
         return assistant_8;
@@ -81,10 +81,10 @@ int promote_assistant(int role, int person)
         assistant_8 = 0;
         seasons_without_team = 0;
         mechanics[person_index].assistants[assistant_8]--;
-        for (local_c_g = 0; local_c_g < 0x20; local_c_g++) {
-            if ((char)mechanics[local_c_g].team == 0xd && mechanics[local_c_g].seasons_without_team >= seasons_without_team) {
-                assistant_8 = local_c_g;
-                seasons_without_team = mechanics[local_c_g].seasons_without_team;
+        for (candidate_3 = 0; candidate_3 < 0x20; candidate_3++) {
+            if ((char)mechanics[candidate_3].team == 0xd && mechanics[candidate_3].seasons_without_team >= seasons_without_team) {
+                assistant_8 = candidate_3;
+                seasons_without_team = mechanics[candidate_3].seasons_without_team;
             }
         }
         return assistant_8;
@@ -92,10 +92,10 @@ int promote_assistant(int role, int person)
         assistant_8 = 0;
         seasons_without_team = 0;
         commercial_managers[person_index].assistants[assistant_8]--;
-        for (local_c_g = 0; local_c_g < 0x20; local_c_g++) {
-            if ((char)commercial_managers[local_c_g].team == 0xd && commercial_managers[local_c_g].seasons_without_team >= seasons_without_team) {
-                assistant_8 = local_c_g;
-                seasons_without_team = commercial_managers[local_c_g].seasons_without_team;
+        for (candidate_3 = 0; candidate_3 < 0x20; candidate_3++) {
+            if ((char)commercial_managers[candidate_3].team == 0xd && commercial_managers[candidate_3].seasons_without_team >= seasons_without_team) {
+                assistant_8 = candidate_3;
+                seasons_without_team = commercial_managers[candidate_3].seasons_without_team;
             }
         }
         return assistant_8;

@@ -30,7 +30,7 @@ void fit_lowest_rated_parts(int team, int seat, int first_component, int end_com
     int amount_4;
     int the_work;
     int the_part;
-    int local_8[19];
+    int new_parts[19];
     int part_owned_2;
     int this_component;
     int i;
@@ -45,10 +45,10 @@ void fit_lowest_rated_parts(int team, int seat, int first_component, int end_com
                 if (parts[(this_component << 4) + i].score <= score_8) {
                     part_owned_2 = teams[team].part_owned[this_component][i];
                     score_8 = parts[(this_component << 4) + part_owned_2].score;
-                    local_8[this_component] = part_owned_2;
+                    new_parts[this_component] = part_owned_2;
                 }
             }
-            amount_4 += parts[local_8[this_component] + (this_component << 4)].cost;
+            amount_4 += parts[new_parts[this_component] + (this_component << 4)].cost;
             the_work += 0xa;
         }
     }
@@ -56,7 +56,7 @@ void fit_lowest_rated_parts(int team, int seat, int first_component, int end_com
         sprintf((int)this_text, load_text(0x2718), money_text(amount_4));
         if (show_message(main_window, (int)this_text, load_title(0x26fa), 1) == 1) {
             for (this_component = first_component; end_component > this_component; this_component++) {
-                if (part_can_be_chosen(team, seat, this_component) != 0 && fit_part(team, seat, this_component, local_8[this_component], 0) == 0 && take_spare_parts(team, teams[team].part_owned[this_component][i]) != 0) {
+                if (part_can_be_chosen(team, seat, this_component) != 0 && fit_part(team, seat, this_component, new_parts[this_component], 0) == 0 && take_spare_parts(team, teams[team].part_owned[this_component][i]) != 0) {
                     fit_part(team, seat, this_component, ((unsigned char (*)[16])(&teams[team].part_owned[0][lowest_rated_part(team, this_component)]))[this_component][0], 0);
                 }
             }

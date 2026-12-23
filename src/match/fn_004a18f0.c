@@ -14,7 +14,7 @@ int memset();
 
 void keep_best_lap(int car)
 {
-    int sVar1;
+    int warm_up_laps;
     unsigned int faster_6;
 
     faster_6 = time_is_faster(0, (int)cars[car].lap_minutes,
@@ -24,12 +24,12 @@ void keep_best_lap(int car)
         (int)cars[car].best_seconds,
         (int)cars[car].best_fraction);
     if (session_type == 5) {
-        sVar1 = 2;
+        warm_up_laps = 2;
     }
     else {
-        sVar1 = 0;
+        warm_up_laps = 0;
     }
-    if (cars[car].laps_since_pit <= sVar1) {
+    if (cars[car].laps_since_pit <= warm_up_laps) {
         faster_6 = 0;
     }
     if (faster_6 == 1) {

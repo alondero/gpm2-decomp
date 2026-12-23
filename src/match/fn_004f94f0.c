@@ -11,17 +11,17 @@ __declspec(dllimport) int __stdcall ReleaseDC(int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 extern int memset();
 
-int __stdcall debug_options_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall debug_options_dialog(int handle, int message, int wparam, int the_lparam)
 {
     struct {
         char lparam[199];
-        char local_1;
+        char kinds;
     } the_packet;
     int item_handle;
     int the_dc;
     int n;
 
-    switch (param_2 & 0xffff) {
+    switch (message & 0xffff) {
     case 0xf:
         the_dc = GetDC(handle);
         ReleaseDC(handle, the_dc);
@@ -47,7 +47,7 @@ int __stdcall debug_options_dialog(int handle, int param_2, int param_3, int par
         }
         return 1;
     case 0x111:
-        switch (param_3 & 0xffff) {
+        switch (wparam & 0xffff) {
         case 0x400:
             for (n = 0; n < 5; n++) {
                 item_handle = GetDlgItem(handle, n + 0x3f1);
@@ -68,7 +68,7 @@ int __stdcall debug_options_dialog(int handle, int param_2, int param_3, int par
                 }
             }
             memset((int)the_packet.lparam, 0x2d, 0xc8);
-            the_packet.local_1 = 0;
+            the_packet.kinds = 0;
             SendMessageA(debug_list, 0x181, -1, (int)the_packet.lparam);
         case 0x401:
             EndDialog(handle, 0);

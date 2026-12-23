@@ -33,20 +33,20 @@ struct block_63 { char bytes[63]; };
 
 int read_save_file(int name, int mode, int show_errors)
 {
-    int local_9;
+    int was_read;
     char the_buffer[100];
     int the_file;
     char text[64];
 
     *(struct block_63 *)text = *(struct block_63 *)"GPM: Written by Steven Goodwin - (C) 1995 Edcom Ltd/Microprose";
-    local_9 = 0;
+    was_read = 0;
     the_file = _lopen(name, 0x10);
     if (the_file == -1) {
         return 1;
     }
     if (mode == 8) {
-        local_9 = read_link_game(the_file);
-        if (local_9 == 1) {
+        was_read = read_link_game(the_file);
+        if (was_read == 1) {
             read_game_data(the_file);
             _lread(the_file, (int)the_buffer, 3);
             if (strncmp((int)the_buffer, (int)text, 3) == 0) {
@@ -63,26 +63,26 @@ int read_save_file(int name, int mode, int show_errors)
     }
     else {
         if (mode == 0x10) {
-            local_9 = read_game(the_file);
-            if (local_9 != 0 && show_errors != 0) {
+            was_read = read_game(the_file);
+            if (was_read != 0 && show_errors != 0) {
                 strcpy(last_custom_file_name, name);
             }
         }
         else {
             if (mode == 0x20) {
-                local_9 = read_best_lap(the_file);
+                was_read = read_best_lap(the_file);
             }
             else {
                 if (mode == 0x200) {
-                    local_9 = read_car_setup(the_file);
-                    if (local_9 != 0) {
+                    was_read = read_car_setup(the_file);
+                    if (was_read != 0) {
                         strcpy((int)(teams[player_team].setup_name[page_choice_2]), name);
                     }
                 }
             }
         }
     }
-    if (local_9 == 0) {
+    if (was_read == 0) {
         _lclose(the_file);
         return 2;
     }

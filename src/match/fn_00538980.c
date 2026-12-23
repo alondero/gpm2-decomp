@@ -8,7 +8,7 @@ __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
 void start_link_poll_timer(int fast)
 {
-    int pp;
+    int unread;
 
     stop_link_poll_timer();
     if (fast == 1) {

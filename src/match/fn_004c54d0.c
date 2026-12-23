@@ -27,8 +27,8 @@ extern int sprintf();
 void fia_notice_page_action(void)
 {
     char text[300];
-    int local_16;
-    int local_15;
+    int story;
+    int kept_value;
     int this_amount;
     int amount;
     int roll_2;
@@ -36,7 +36,7 @@ void fia_notice_page_action(void)
 
     this_amount = events[event_index].values[3];
     amount = events[event_index].values[4];
-    local_15 = events[event_index].values[5];
+    kept_value = events[event_index].values[5];
     switch (active_control) {
         return;
     case 1:
@@ -57,8 +57,8 @@ void fia_notice_page_action(void)
                 switch (roll_2) {
                 case 0:
                     show_message(main_window, load_text(0x219a), load_title(0x2199), 0);
-                    local_15 = 0;
-                    this_amount = local_15;
+                    kept_value = 0;
+                    this_amount = kept_value;
                     amount = this_amount;
                     break;
                 case 1:
@@ -86,22 +86,22 @@ void fia_notice_page_action(void)
         if (amount != 0) {
             teams[player_team].absent = (char)amount;
         }
-        if (local_15 != 0) {
+        if (kept_value != 0) {
             disqualify_team(player_team);
         }
-        local_16 = -1;
-        if (local_15 != 0) {
+        story = -1;
+        if (kept_value != 0) {
             disqualify_team(player_team);
-            local_16 = 1;
+            story = 1;
         }
         if (this_amount != 0) {
-            local_16 = 0;
+            story = 0;
         }
         if (amount != 0) {
-            local_16 = 2;
+            story = 2;
         }
-        if (local_16 != -1) {
-            add_news(0x10, player_team, rand() * 0xa / 0x7fff << 2 | local_16);
+        if (story != -1) {
+            add_news(0x10, player_team, rand() * 0xa / 0x7fff << 2 | story);
         }
         if (page_context == 0xa) {
             next_event();

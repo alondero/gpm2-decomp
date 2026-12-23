@@ -39,11 +39,11 @@ __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 extern int sprintf();
 extern int strcpy();
 
-int __stdcall host_game_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall host_game_dialog(int handle, int message, int wparam, int lparam)
 {
-    int local_1;
+    int never_set;
 
-    switch (param_2) {
+    switch (message) {
     case 0x110:
         centre_window(handle, connection_window);
         dde_request = 3;
@@ -57,13 +57,13 @@ int __stdcall host_game_dialog(int handle, int param_2, int param_3, int param_4
         SetWindowTextA(handle, load_text(0x3e92));
         return 1;
     case 0x111:
-        switch ((unsigned int)param_3) {
+        switch ((unsigned int)wparam) {
         case 0x3f5:
-            switch ((unsigned int)param_4 >> 0x10 & 0xffff) {
+            switch ((unsigned int)lparam >> 0x10 & 0xffff) {
             case 1:
                 chosen_team_row = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
                 chosen_team_row = SendDlgItemMessageA(handle, 0x3f5, 0x150, chosen_team_row, 0);
-                FUN_00536cd0(local_1);
+                FUN_00536cd0(never_set);
                 strcpy((int)(link_machines[0].team_name), (int)(short_team_names + chosen_team_row * 0xa));
                 DdePostAdvise(dde_instance, dde_topic, teams_topic);
                 break;
@@ -86,7 +86,7 @@ int __stdcall host_game_dialog(int handle, int param_2, int param_3, int param_4
                 DdePostAdvise(dde_instance, dde_topic, here_we_go_topic);
                 wait_for_messages(0x7d0);
                 EndDialog(handle, 0);
-                if (param_3 == 3) {
+                if (wparam == 3) {
                     dde_dialog_result = 2;
                 }
                 else {

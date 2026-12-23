@@ -13,40 +13,40 @@ extern int points_are_close();
 char find_car_in_front(int car, int other_x, int other_y)
 {
     int the_car;
-    int local_1;
+    int reach;
 
-    local_1 = 3;
+    reach = 3;
     if (cars[car].state == 0x8c || cars[car].state == 0x80) {
         return 0;
     }
     switch (cars[car].heading) {
     case 2:
-        other_x -= local_1;
+        other_x -= reach;
     case 0:
     case 1:
     case 0xf:
-        other_y += local_1;
+        other_y += reach;
         break;
     case 6:
-        other_x -= local_1;
+        other_x -= reach;
     case 7:
     case 8:
     case 9:
-        other_y -= local_1;
+        other_y -= reach;
         break;
     case 0xa:
-        other_y -= local_1;
+        other_y -= reach;
     case 3:
     case 4:
     case 5:
-        other_x -= local_1;
+        other_x -= reach;
         break;
     case 0xe:
-        other_y += local_1;
+        other_y += reach;
     case 0xb:
     case 0xc:
     case 0xd:
-        other_x += local_1;
+        other_x += reach;
         break;
     }
     if (other_x < 0) {

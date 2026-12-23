@@ -18,7 +18,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void draw_credits_text(int flags)
 {
-    int local_1;
+    int line;
     int string_id_5;
     int y;
     int the_text;
@@ -32,8 +32,8 @@ void draw_credits_text(int flags)
     string_id_5 += *(int *)(credits_page_first + credits_page * 4);
     y = panel_y + 0x28;
     y += (0xc - *(int *)(credits_page_lines + credits_page * 4)) / 2 << 4;
-    local_1 = 0;
-    for (; *(int *)(credits_page_lines + credits_page * 4) > local_1; local_1++, string_id_5++) {
+    line = 0;
+    for (; *(int *)(credits_page_lines + credits_page * 4) > line; line++, string_id_5++) {
         LoadStringA(app_instance, string_id_5, (int)text_buffer, 0xff);
         the_text = (int)text_buffer;
         if (*(char *)(the_text) == 0x2a) {

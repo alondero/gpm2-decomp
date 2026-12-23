@@ -27,19 +27,19 @@ int strcpy();
 void set_default_options(void)
 {
     int i;
-    unsigned int local_2c [10];
+    unsigned int default_icons [10];
 
     i = 0;
-    local_2c[0] = 0;
-    local_2c[1] = 1;
-    local_2c[2] = 2;
-    local_2c[3] = 0xd;
-    local_2c[4] = 0xe;
-    local_2c[5] = 0xf;
-    local_2c[6] = 0x1a;
-    local_2c[7] = 0x1d;
-    local_2c[8] = 0x23;
-    local_2c[9] = 0x29;
+    default_icons[0] = 0;
+    default_icons[1] = 1;
+    default_icons[2] = 2;
+    default_icons[3] = 0xd;
+    default_icons[4] = 0xe;
+    default_icons[5] = 0xf;
+    default_icons[6] = 0x1a;
+    default_icons[7] = 0x1d;
+    default_icons[8] = 0x23;
+    default_icons[9] = 0x29;
     load_menu_strip();
     load_car_pictures();
     load_mixer();
@@ -61,7 +61,7 @@ void set_default_options(void)
         (&icon_bar_icons)[i] = 0xfa;
     }
     for (i = 0; i < 10; i = i + 1) {
-        (&icon_bar_icons)[i] = *(unsigned char *)(local_2c + i);
+        (&icon_bar_icons)[i] = *(unsigned char *)(default_icons + i);
     }
     toolbar_is_old_style = 1;
     load_file("scr_cfg.scg", &main_picture_file, 0x76);

@@ -3,17 +3,17 @@
 
 unsigned int label_letter_width(unsigned char letter)
 {
-    unsigned int local_8;
+    unsigned int width;
 
-    local_8 = 0;
+    width = 0;
     switch(letter) {
     case 0x80:
     case 0x82:
-        local_8 = 0xf;
+        width = 0xf;
         break;
     case 0x81:
     case 0x83:
-        local_8 = 8;
+        width = 8;
         break;
     case 0x21:
     case 0x27:
@@ -25,7 +25,7 @@ unsigned int label_letter_width(unsigned char letter)
     case 0x6c:
     case 0xa1:
     case 0xa6:
-        local_8 = 3;
+        width = 3;
         break;
     case 0x28:
     case 0x29:
@@ -35,7 +35,7 @@ unsigned int label_letter_width(unsigned char letter)
     case 0xb4:
     case 0xb7:
     case 0xb9:
-        local_8 = 4;
+        width = 4;
         break;
     case 0x20:
     case 0x31:
@@ -62,7 +62,7 @@ unsigned int label_letter_width(unsigned char letter)
     case 0xed:
     case 0xee:
     case 0xef:
-        local_8 = 5;
+        width = 5;
         break;
     case 0x2d:
     case 0x6b:
@@ -71,7 +71,7 @@ unsigned int label_letter_width(unsigned char letter)
     case 0xce:
     case 0xcf:
     case 0xdf:
-        local_8 = 6;
+        width = 6;
         break;
     case 0x26:
     case 0x42:
@@ -91,7 +91,7 @@ unsigned int label_letter_width(unsigned char letter)
     case 0xbb:
     case 0xc7:
     case 0xd1:
-        local_8 = 8;
+        width = 8;
         break;
     case 0x23:
     case 0x41:
@@ -109,7 +109,7 @@ unsigned int label_letter_width(unsigned char letter)
     case 0xdb:
     case 0xdc:
     case 0xdd:
-        local_8 = 9;
+        width = 9;
         break;
     case 0xa5:
     case 0xc4:
@@ -119,7 +119,7 @@ unsigned int label_letter_width(unsigned char letter)
     case 0xd4:
     case 0xd5:
     case 0xd6:
-        local_8 = 0xa;
+        width = 0xa;
         break;
     case 0x77:
     case 0xae:
@@ -133,19 +133,19 @@ unsigned int label_letter_width(unsigned char letter)
     case 0xc5:
     case 0xc6:
     case 0xf7:
-        local_8 = 0xb;
+        width = 0xb;
         break;
     case 0x25:
     case 0xa9:
     case 0xe6:
-        local_8 = 0xc;
+        width = 0xc;
         break;
     case 0x57:
-        local_8 = 0xd;
+        width = 0xd;
         break;
     default:
-        local_8 = 7;
+        width = 7;
         break;
     }
-    return local_8 - 1;
+    return width - 1;
 }

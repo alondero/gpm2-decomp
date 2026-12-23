@@ -26,13 +26,13 @@ int sprintf();
 
 void draw_sponsor_contracts_page(void)
 {
-    int local_2;
+    int line;
     unsigned int j;
     int i;
     char the_text[232];
     unsigned int this_amount;
 
-    local_2 = 0;
+    line = 0;
     j = page_choice_2;
     this_amount = 0;
     draw_page_background(0x46);
@@ -43,8 +43,8 @@ void draw_sponsor_contracts_page(void)
     draw_text(load_text(0x1fac), 200, 0x86, 0);
     draw_text(load_text(0x1fad), 0x129, 0x86, 0);
     draw_text(load_text(0x1fae), 0x18d, 0x86, 0);
-    for (; (local_2 < 10 && (j < 0x16)); local_2 = local_2 + 1, j = j + 1) {
-        i = local_2 * 0x14 + 0x9b;
+    for (; (line < 10 && (j < 0x16)); line = line + 1, j = j + 1) {
+        i = line * 0x14 + 0x9b;
         if (teams[player_team].sponsor[j] == 0xff) {
             text_colour = 0xb;
             draw_text(load_text(8000), 100, i, 0);

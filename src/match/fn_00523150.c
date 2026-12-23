@@ -14,15 +14,15 @@ __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, cha
 void add_system_menu(void)
 {
     int menu_8;
-    int mm;
+    int submenu;
 
     menu_8 = GetSystemMenu(main_window, 1);
     menu_8 = GetSystemMenu(main_window, 0);
     InsertMenuA(menu_8, 6, 0xc00, 0, "");
-    mm = LoadMenuA(app_instance, 0x84);
-    InsertMenuA(menu_8, 6, 0x410, mm, load_text(0x2524));
-    mm = LoadMenuA(app_instance, 0x81);
-    InsertMenuA(menu_8, 6, 0x410, mm, load_text(0x2523));
-    mm = LoadMenuA(app_instance, 0x83);
-    InsertMenuA(menu_8, 6, 0x410, mm, load_text(0x2522));
+    submenu = LoadMenuA(app_instance, 0x84);
+    InsertMenuA(menu_8, 6, 0x410, submenu, load_text(0x2524));
+    submenu = LoadMenuA(app_instance, 0x81);
+    InsertMenuA(menu_8, 6, 0x410, submenu, load_text(0x2523));
+    submenu = LoadMenuA(app_instance, 0x83);
+    InsertMenuA(menu_8, 6, 0x410, submenu, load_text(0x2522));
 }

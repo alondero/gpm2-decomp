@@ -5,15 +5,15 @@
 
 void take_engineers_away(int team, int rank, int count)
 {
-    int iVar1;
+    int work;
 
-    iVar1 = (rank + 1) * count * 0x14;
+    work = (rank + 1) * count * 0x14;
     teams[team].engineering.output =
         teams[team].engineering.output -
-        (teams[team].line_share[1].overall * iVar1) / 100;
+        (teams[team].line_share[1].overall * work) / 100;
     teams[team].engineering.available =
         teams[team].engineering.available -
-        ((100 - teams[team].line_share[1].overall) * iVar1) / 100;
+        ((100 - teams[team].line_share[1].overall) * work) / 100;
     if (teams[team].engineering.output < 0) {
         teams[team].engineering.output = 0;
     }

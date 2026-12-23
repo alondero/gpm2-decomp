@@ -19,11 +19,11 @@ void mark_qualifiers(void)
 {
     unsigned char this_result[28];
     int grid_slot_4;
-    unsigned int local_1[2];
+    unsigned int slowest_time[2];
     struct {
         short other_minutes;
         short other_seconds;
-    } the_record;
+    } record_9;
     struct {
         short other_fraction;
         unsigned char _pad1[14];
@@ -34,7 +34,7 @@ void mark_qualifiers(void)
     grid_slot_4 = 0;
     unread_8 = 0;
     if (qualifying_count != 0) {
-        *(_copy_26 *)(local_1) = *(_copy_26 *)((unsigned int *)slowest_allowed_time(this_result));
+        *(_copy_26 *)(slowest_time) = *(_copy_26 *)((unsigned int *)slowest_allowed_time(this_result));
     }
     for (grid_slot_4 = 0; grid_slot_4 < 0x1a; grid_slot_4 = grid_slot_4 + 1) {
         for (car_2 = 0; car_2 < 0x27; car_2 = car_2 + 1) {
@@ -64,8 +64,8 @@ void mark_qualifiers(void)
             if (cars[car_2].qualifying_minutes != 9999) {
                 if (time_is_longer(0, (int)qualifying_times[grid_slot_4].minutes,
                     (int)qualifying_times[grid_slot_4].seconds,
-                    (int)qualifying_times[grid_slot_4].fraction, 0, (int)the_record.other_minutes,
-                    (int)the_record.other_seconds, (int)record_8.other_fraction) != 0) {
+                    (int)qualifying_times[grid_slot_4].fraction, 0, (int)record_9.other_minutes,
+                    (int)record_9.other_seconds, (int)record_8.other_fraction) != 0) {
                     qualifying_times[grid_slot_4].qualified = 2;
                 }
                 else {

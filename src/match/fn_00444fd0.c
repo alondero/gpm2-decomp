@@ -25,13 +25,13 @@ void drag_main_button(void)
     int counter_k;
     int b;
     int y_a;
-    int local_18_c;
+    int area_bottom_5;
     int x_p;
-    int local_c_g;
+    int area_right_5;
     int this_y;
-    int local_20;
-    int local_4_l;
-    int local_14_c;
+    int the_button_y;
+    int this_start_x;
+    int the_button_x;
 
     if (flag_is_set(1)) {
         unread = 0x270f;
@@ -48,24 +48,24 @@ void drag_main_button(void)
     }
     if (page_choice_1 != -1) {
         this_y = *(short *)(main_button_y + page_choice_1 * 2);
-        local_4_l = *(short *)(main_button_x + page_choice_1 * 2);
-        restore_area(local_4_l, this_y, 0x3c, 0x2c);
-        local_14_c = mouse_x - page_choice_2;
-        local_20 = mouse_y - page_choice_3;
-        local_14_c = (local_14_c < 0x242 ? local_14_c : 0x242) > 0 ? (local_14_c < 0x242 ? local_14_c : 0x242) : 0;
-        local_20 = (local_20 < 0x19c ? local_20 : 0x19c) > 0x16 ? (local_20 < 0x19c ? local_20 : 0x19c) : 0x16;
-        *(short *)(main_button_x + page_choice_1 * 2) = local_14_c;
-        *(short *)(main_button_y + page_choice_1 * 2) = local_20;
-        x_p = local_14_c < local_4_l ? local_14_c : local_4_l;
-        y_a = local_20 < this_y ? local_20 : this_y;
-        local_c_g = (local_14_c > local_4_l ? local_14_c : local_4_l) + 0x3c;
-        local_18_c = (local_20 > this_y ? local_20 : this_y) + 0x2c;
+        this_start_x = *(short *)(main_button_x + page_choice_1 * 2);
+        restore_area(this_start_x, this_y, 0x3c, 0x2c);
+        the_button_x = mouse_x - page_choice_2;
+        the_button_y = mouse_y - page_choice_3;
+        the_button_x = (the_button_x < 0x242 ? the_button_x : 0x242) > 0 ? (the_button_x < 0x242 ? the_button_x : 0x242) : 0;
+        the_button_y = (the_button_y < 0x19c ? the_button_y : 0x19c) > 0x16 ? (the_button_y < 0x19c ? the_button_y : 0x19c) : 0x16;
+        *(short *)(main_button_x + page_choice_1 * 2) = the_button_x;
+        *(short *)(main_button_y + page_choice_1 * 2) = the_button_y;
+        x_p = the_button_x < this_start_x ? the_button_x : this_start_x;
+        y_a = the_button_y < this_y ? the_button_y : this_y;
+        area_right_5 = (the_button_x > this_start_x ? the_button_x : this_start_x) + 0x3c;
+        area_bottom_5 = (the_button_y > this_y ? the_button_y : this_y) + 0x2c;
         for (b = 0; b < 0xb; b++) {
-            if ((*(short *)(main_button_x + b * 2) >= x_p && *(short *)(main_button_x + b * 2) <= local_c_g) || (*(short *)(main_button_y + b * 2) >= y_a && *(short *)(main_button_y + b * 2) <= local_18_c) || (*(short *)(main_button_x + b * 2) + 0x3c >= x_p && *(short *)(main_button_x + b * 2) + 0x3c <= local_c_g) || (*(short *)(main_button_y + b * 2) + 0x2c >= y_a && *(short *)(main_button_y + b * 2) + 0x2c <= local_18_c) || page_choice_1 != b) {
+            if ((*(short *)(main_button_x + b * 2) >= x_p && *(short *)(main_button_x + b * 2) <= area_right_5) || (*(short *)(main_button_y + b * 2) >= y_a && *(short *)(main_button_y + b * 2) <= area_bottom_5) || (*(short *)(main_button_x + b * 2) + 0x3c >= x_p && *(short *)(main_button_x + b * 2) + 0x3c <= area_right_5) || (*(short *)(main_button_y + b * 2) + 0x2c >= y_a && *(short *)(main_button_y + b * 2) + 0x2c <= area_bottom_5) || page_choice_1 != b) {
                 draw_main_button(b);
             }
         }
         draw_main_button(page_choice_1);
-        show_area(x_p, y_a, local_c_g - x_p, local_18_c - y_a);
+        show_area(x_p, y_a, area_right_5 - x_p, area_bottom_5 - y_a);
     }
 }

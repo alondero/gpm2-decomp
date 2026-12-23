@@ -37,7 +37,7 @@ extern int strcpy();
 void customise_driver_panel_action(void)
 {
     int row;
-    char *local_12;
+    char *changed_rating;
     char the_text[200];
     char the_trimmed[200];
     int entered_2;
@@ -106,15 +106,15 @@ void customise_driver_panel_action(void)
         return;
     default:
         row = (panel_control - 2) / 2;
-        local_12 = &drivers[page_choice_2].character + row;
+        changed_rating = &drivers[page_choice_2].character + row;
         if ((panel_control & 1) != 0) {
-            if (*local_12 < 4) {
-                (*local_12)++;
+            if (*changed_rating < 4) {
+                (*changed_rating)++;
             }
         }
         else {
-            if (*local_12 > 0) {
-                (*local_12)--;
+            if (*changed_rating > 0) {
+                (*changed_rating)--;
             }
         }
         draw_driver_rating(row, 1);

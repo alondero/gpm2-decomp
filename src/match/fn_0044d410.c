@@ -25,7 +25,7 @@ char send_link_packet(int target, unsigned int data, unsigned int size);
 int memcpy();
 int strcpy();
 
-void start_link_game(unsigned char param_1)
+void start_link_game(unsigned char is_starting)
 {
     unsigned int network_2[50];
     unsigned int index_2;
@@ -33,7 +33,7 @@ void start_link_game(unsigned char param_1)
     struct {
         unsigned char ac;
         unsigned char ab;
-        unsigned char aa;
+        unsigned char is_starting;
         unsigned char buffer[136];
     } the_packet;
     unsigned int this_length;
@@ -66,7 +66,7 @@ void start_link_game(unsigned char param_1)
     no_action("sending DP_MSG_NET_MACHINE");
     the_packet.ac = 8;
     the_packet.ab = (unsigned char)network_players;
-    the_packet.aa = param_1;
+    the_packet.is_starting = is_starting;
     memcpy(the_packet.buffer, &link_players[0], 0x88);
     send_link_packet(0xfb, &the_packet.ac, 0x8b);
     log_players();

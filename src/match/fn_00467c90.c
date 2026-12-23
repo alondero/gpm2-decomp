@@ -8,13 +8,13 @@ int fill_area(int x, int y, int width, int height, int colour);
 void draw_range_bar(int x, int y, int width, int height, unsigned int colour,
     unsigned int colour_2, int first, int value, int last, int flags)
 {
-    int local_8;
+    int range;
     int the_width;
 
-    local_8 = last - first;
+    range = last - first;
     value = value - first;
-    if (local_8 == 0) {
-        local_8 = 1;
+    if (range == 0) {
+        range = 1;
     }
     if (last == 0) {
         last = 1;
@@ -25,7 +25,7 @@ void draw_range_bar(int x, int y, int width, int height, unsigned int colour,
     else if (last < value) {
         value = last;
     }
-    the_width = (value * width) / local_8;
+    the_width = (value * width) / range;
     if (flags != 0) {
         fill_area(x, y, width, height, colour);
     }

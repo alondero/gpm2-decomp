@@ -7,12 +7,12 @@ extern unsigned int testing_car;
 int draw_test_tyres(int redraw);
 int reset_tyre_pressure(int car);
 
-void test_tyres_chosen(char param_1)
+void test_tyres_chosen(char compound)
 {
-    if (param_1 != -1) {
+    if (compound != -1) {
         cars[testing_car].tyres[0].condition = 100;
         cars[testing_car].tyres[0].laps = 0;
-        if (param_1 == 0) {
+        if (compound == 0) {
             cars[testing_car].tyres[0].compound = 9;
         }
         else {

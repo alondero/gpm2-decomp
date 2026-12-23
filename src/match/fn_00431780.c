@@ -10,25 +10,25 @@ extern int lowest_horsepower;
 
 void find_engine_ranges(void)
 {
-    int local_1;
-    int local_c;
+    int lightest;
+    int highest_weight;
     int n;
-    int local_2;
-    int local_10;
+    int weakest;
+    int most_power;
 
     n = 0;
-    local_2 = 0x2710;
-    local_10 = 0;
-    local_1 = 0x2710;
-    local_c = 0;
+    weakest = 0x2710;
+    most_power = 0;
+    lightest = 0x2710;
+    highest_weight = 0;
     for (; n < 0x10; n++) {
-        local_10 = engines[n].horsepower > local_10 ? engines[n].horsepower : local_10;
-        local_2 = engines[n].horsepower < local_2 ? engines[n].horsepower : local_2;
-        local_c = engines[n].weight > local_c ? engines[n].weight : local_c;
-        local_1 = engines[n].weight < local_1 ? engines[n].weight : local_1;
+        most_power = engines[n].horsepower > most_power ? engines[n].horsepower : most_power;
+        weakest = engines[n].horsepower < weakest ? engines[n].horsepower : weakest;
+        highest_weight = engines[n].weight > highest_weight ? engines[n].weight : highest_weight;
+        lightest = engines[n].weight < lightest ? engines[n].weight : lightest;
     }
-    lowest_horsepower = local_2;
-    horsepower_range = local_10 - local_2;
-    lowest_engine_weight = local_1;
-    engine_weight_range = local_c - local_1;
+    lowest_horsepower = weakest;
+    horsepower_range = most_power - weakest;
+    lowest_engine_weight = lightest;
+    engine_weight_range = highest_weight - lightest;
 }

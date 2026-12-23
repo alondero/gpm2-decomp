@@ -12,18 +12,18 @@ int hire_assistant(unsigned int role, int person);
 int memcpy();
 int strcpy();
 
-void sign_staff_member(unsigned int team, int role, int param_3, int person)
+void sign_staff_member(unsigned int team, int role, int assistant, int person)
 {
     struct contract *contract;
 
     if (person == 0x20) {
-        person = hire_assistant(role, param_3);
+        person = hire_assistant(role, assistant);
     }
     contract = &teams[team].contracts[role - 4];
     switch(role) {
     case 4:
         designers[person].last_team = designers[person].team;
-        memcpy(&designers[person], &designers[param_3], 0x4c);
+        memcpy(&designers[person], &designers[assistant], 0x4c);
         designers[person].salary = contract->salary;
         designers[person].race_bonus = contract->race_bonus;
         designers[person].championship_bonus = contract->championship_bonus;
@@ -40,7 +40,7 @@ void sign_staff_member(unsigned int team, int role, int param_3, int person)
         break;
     case 5:
         engineers[person].last_team = engineers[person].team;
-        memcpy(&engineers[person], &engineers[param_3], 0x4c);
+        memcpy(&engineers[person], &engineers[assistant], 0x4c);
         engineers[person].salary = contract->salary;
         engineers[person].race_bonus = contract->race_bonus;
         engineers[person].championship_bonus = contract->championship_bonus;
@@ -57,7 +57,7 @@ void sign_staff_member(unsigned int team, int role, int param_3, int person)
         break;
     case 6:
         mechanics[person].last_team = mechanics[person].team;
-        memcpy(&mechanics[person], &mechanics[param_3], 0x4c);
+        memcpy(&mechanics[person], &mechanics[assistant], 0x4c);
         mechanics[person].salary = contract->salary;
         mechanics[person].race_bonus = contract->race_bonus;
         mechanics[person].championship_bonus = contract->championship_bonus;
@@ -74,7 +74,7 @@ void sign_staff_member(unsigned int team, int role, int param_3, int person)
         break;
     case 7:
         commercial_managers[person].last_team = commercial_managers[person].team;
-        memcpy(&commercial_managers[person], &commercial_managers[param_3], 0x4e);
+        memcpy(&commercial_managers[person], &commercial_managers[assistant], 0x4e);
         commercial_managers[person].salary = contract->salary;
         commercial_managers[person].commission = contract->race_bonus;
         commercial_managers[person].race_bonus = contract->race_bonus;

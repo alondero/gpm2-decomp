@@ -3,9 +3,9 @@
 
 void close_timed_notice();
 
-void connection_question_answered(int param_1, int *param_2)
+void connection_question_answered(int question, int *answer)
 {
-    if (param_2[4] == 1) {
+    if (answer[4] == 1) {
         close_timed_notice();
     }
 }

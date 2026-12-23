@@ -53,10 +53,10 @@ __declspec(dllimport) int __stdcall lstrlenA(int);
 extern int sprintf();
 extern int strcpy();
 
-int __stdcall ask_master_name_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall ask_master_name_dialog(int handle, int message, int wparam, int lparam)
 {
 
-    switch (param_2) {
+    switch (message) {
     case 0x110:
         centre_window(handle, connection_window);
         master_name_dialog = handle;
@@ -66,7 +66,7 @@ int __stdcall ask_master_name_dialog(int handle, int param_2, int param_3, int p
         SetFocus(GetDlgItem(handle, 0x3f0));
         return 0;
     case 0x111:
-        switch (param_3) {
+        switch (wparam) {
         case 1:
             *(int *)master_name_length = SendDlgItemMessageA(handle, 0x3f0, 0xe, 0, 0) + 1;
             SendDlgItemMessageA(handle, 0x3f0, 0xd, *(unsigned short *)master_name_length, (int)master_computer_name);

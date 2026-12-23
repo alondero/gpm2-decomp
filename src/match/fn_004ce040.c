@@ -11,7 +11,7 @@ unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 
 void offer_home_sponsors(void)
 {
-    int local_8;
+    int amount;
     int h;
     int other_team;
     int i;
@@ -23,11 +23,11 @@ void offer_home_sponsors(void)
                     if (sponsor_is_available(other_team, h, 1) == 1) {
                         for (i = 0; i < 0x16; i = i + 1) {
                             if (teams[other_team].sponsor[i] == 0xff) {
-                                local_8 = sponsor_offer(other_team, h, i) / 0x14;
-                                local_8 = local_8 * 1000;
-                                local_8 = local_8 / 1000;
-                                if (1000 < local_8) {
-                                    send_mail(other_team, 0, 4, 0, h, i, local_8, 1, 0xffffffff);
+                                amount = sponsor_offer(other_team, h, i) / 0x14;
+                                amount = amount * 1000;
+                                amount = amount / 1000;
+                                if (1000 < amount) {
+                                    send_mail(other_team, 0, 4, 0, h, i, amount, 1, 0xffffffff);
                                     i = 0x1e;
                                     h = 0x1a;
                                 }

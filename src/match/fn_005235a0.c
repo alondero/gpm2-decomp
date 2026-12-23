@@ -10,12 +10,12 @@ extern unsigned short race_flags;
 
 void copy_performance_to_cars(void)
 {
-    int local_20[7];
+    int this_gear_ratios[7];
     int part_index;
     int other_car;
-    int the_gear;
+    int this_gear;
     int the_other_gear;
-    int local_1;
+    int speed_above;
 
     other_car = 0;
     if ((network_mode != 0) && (network_player != 0) && ((race_flags & 8) == 0)) {
@@ -31,21 +31,21 @@ void copy_performance_to_cars(void)
             cars[other_car].acceleration =
                 *(unsigned short *)(part_index + 0x80);
             cars[other_car].top_gear = *(unsigned char *)(part_index + 0x2a) - 1;
-            the_gear = (unsigned int)cars[other_car].top_gear;
-            if (6 < the_gear) {
-                the_gear = 4;
+            this_gear = (unsigned int)cars[other_car].top_gear;
+            if (6 < this_gear) {
+                this_gear = 4;
             }
             cars[other_car].speed = 0;
             cars[other_car].gear = 0;
             cars[other_car].revs = 0;
-            local_20[0] = 0;
-            for (the_other_gear = 1; the_other_gear <= (int)the_gear; the_other_gear = the_other_gear + 1) {
-                local_20[the_other_gear] = (int)*(short *)(part_index + the_other_gear * 2 + 0x1c);
+            this_gear_ratios[0] = 0;
+            for (the_other_gear = 1; the_other_gear <= (int)this_gear; the_other_gear = the_other_gear + 1) {
+                this_gear_ratios[the_other_gear] = (int)*(short *)(part_index + the_other_gear * 2 + 0x1c);
             }
-            local_1 = *(short *)(part_index + 0x82) - 7000;
-            for (the_other_gear = 1; the_other_gear <= (int)the_gear; the_other_gear = the_other_gear + 1) {
+            speed_above = *(short *)(part_index + 0x82) - 7000;
+            for (the_other_gear = 1; the_other_gear <= (int)this_gear; the_other_gear = the_other_gear + 1) {
                 cars[other_car].gear_speeds[the_other_gear].fastest =
-                    (local_20[the_other_gear] * local_1) / local_20[the_gear] + 7000;
+                    (this_gear_ratios[the_other_gear] * speed_above) / this_gear_ratios[this_gear] + 7000;
                 if (cars[other_car].gear_speeds[the_other_gear].fastest < 2000) {
                     cars[other_car].gear_speeds[the_other_gear].slowest = 100;
                 }
@@ -54,7 +54,7 @@ void copy_performance_to_cars(void)
                         cars[other_car].gear_speeds[the_other_gear].fastest - 2000;
                 }
             }
-            cars[other_car].gear_speeds[the_gear].fastest =
+            cars[other_car].gear_speeds[this_gear].fastest =
                 (int)*(short *)(part_index + 0x82);
             cars[other_car].gear_speeds[0].fastest = 7000;
             cars[other_car].gear_speeds[0].slowest = 0;

@@ -10,20 +10,20 @@ LRESULT debug_window_message();
 
 unsigned int register_debug_window_class(HINSTANCE instance)
 {
-    WNDCLASSA local_2c;
+    WNDCLASSA window_class;
 
     if (instance == (HINSTANCE)0x0) {
         instance = (HINSTANCE)GetWindowLongA(main_window, -6);
     }
-    local_2c.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_ARROW);
-    local_2c.hIcon = (HICON)GetClassLongA(main_window, -0xe);
-    local_2c.lpszMenuName = MAKEINTRESOURCE(0x6d);
-    local_2c.lpszClassName = debug_class_name;
-    local_2c.hbrBackground = (HBRUSH)0x6;
-    local_2c.hInstance = instance;
-    local_2c.style = 0x1003;
-    local_2c.lpfnWndProc = (void *)debug_window_message;
-    local_2c.cbWndExtra = 0;
-    local_2c.cbClsExtra = 0;
-    return RegisterClassA(&local_2c);
+    window_class.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_ARROW);
+    window_class.hIcon = (HICON)GetClassLongA(main_window, -0xe);
+    window_class.lpszMenuName = MAKEINTRESOURCE(0x6d);
+    window_class.lpszClassName = debug_class_name;
+    window_class.hbrBackground = (HBRUSH)0x6;
+    window_class.hInstance = instance;
+    window_class.style = 0x1003;
+    window_class.lpfnWndProc = (void *)debug_window_message;
+    window_class.cbWndExtra = 0;
+    window_class.cbClsExtra = 0;
+    return RegisterClassA(&window_class);
 }

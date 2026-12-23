@@ -12,16 +12,16 @@ extern int palette;
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
-void show_main_window_area(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4)
+void show_main_window_area(int x, unsigned int y, unsigned int width, unsigned int height)
 {
     HDC dc_8;
-    int mm;
+    int from_y;
     HWND handle;
 
-    mm = param_2;
+    from_y = y;
     handle = windows[0].handle;
     dc_8 = GetDC(handle);
     use_palette(dc_8, palette, 0);
-    WinGBitBlt(dc_8, param_1, param_2, param_3, param_4, main_memory_dc, param_1, mm);
+    WinGBitBlt(dc_8, x, y, width, height, main_memory_dc, x, from_y);
     ReleaseDC(handle, dc_8);
 }

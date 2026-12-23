@@ -62,8 +62,8 @@ void two_cars_page_action(void)
     int control_3;
     int pace_l;
     int the_car;
-    int local_15;
-    int other_control_5;
+    int panel_side;
+    int other_control_6;
 
     if (active_control >= 0) {
         if (ui_mode == 0xa) {
@@ -72,16 +72,16 @@ void two_cars_page_action(void)
         else {
             control_value_2 = page_controls[active_control].value;
         }
-        local_15 = control_value_2 & 1;
+        panel_side = control_value_2 & 1;
         if (control_value_2 >= 0x28 && control_value_2 <= 0x3c) {
             if (control_value_2 % 0xa < 5) {
-                local_15 = 0;
+                panel_side = 0;
             }
             else {
-                local_15 = 1;
+                panel_side = 1;
             }
         }
-        the_car = *(short *)(shown_cars + local_15 * 2);
+        the_car = *(short *)(shown_cars + panel_side * 2);
         focus_car = the_car;
     }
     else {
@@ -126,9 +126,9 @@ void two_cars_page_action(void)
             if (network_mode != 0) {
                 break;
             }
-            other_control_5 = race_team;
+            other_control_6 = race_team;
             watch_next_team();
-            if (race_team != other_control_5) {
+            if (race_team != other_control_6) {
                 open_two_cars_page();
             }
             break;
@@ -148,9 +148,9 @@ void two_cars_page_action(void)
         case 0x38:
         case 0x39:
         case 0x3a:
-            the_control = find_control(local_15 * 5 + 0x28);
+            the_control = find_control(panel_side * 5 + 0x28);
             if (control_value_2 < 0x32) {
-                cars[focus_car].pit_lap[control_value_2 - 0x28 + local_15 * 5] = atoi((int)(page_text + active_control * 0x32));
+                cars[focus_car].pit_lap[control_value_2 - 0x28 + panel_side * 5] = atoi((int)(page_text + active_control * 0x32));
             }
             else {
                 if (cars[focus_car].state == 0x82 || cars[focus_car].status >= 8) {
@@ -172,20 +172,20 @@ void two_cars_page_action(void)
                     }
                 }
             }
-            control_3 = find_control(local_15 * 5 + 0x32);
+            control_3 = find_control(panel_side * 5 + 0x32);
             sort_pit_laps(cars[focus_car].team);
             h = 0;
-            other_control_5 = the_control;
-            for (; h < 4; other_control_5++, h++, control_3++) {
-                sprintf((int)(page_text + other_control_5 * 0x32), "%d", cars[focus_car].pit_lap[h]);
+            other_control_6 = the_control;
+            for (; h < 4; other_control_6++, h++, control_3++) {
+                sprintf((int)(page_text + other_control_6 * 0x32), "%d", cars[focus_car].pit_lap[h]);
                 if (cars[focus_car].pit_lap[h] == 0xff) {
-                    disable_control(other_control_5);
+                    disable_control(other_control_6);
                     enable_control(control_3, 0);
                     restore_control_area(control_3, 0);
                 }
                 else {
                     disable_control(control_3);
-                    enable_control(other_control_5, 0);
+                    enable_control(other_control_6, 0);
                 }
             }
             show_area(page_controls[the_control].left, page_controls[the_control].top, 0x87, 0x14);
@@ -205,13 +205,13 @@ void two_cars_page_action(void)
         case 0x41:
         case 0x50:
             unread_a = 0;
-            other_control_5 = (control_value_2 - 0x3c) / 2;
-            pace_l = (&cars[focus_car].pace)[other_control_5];
+            other_control_6 = (control_value_2 - 0x3c) / 2;
+            pace_l = (&cars[focus_car].pace)[other_control_6];
             the_value = (mouse_x - page_controls[active_control].left) - 2;
             if (network_mode != 0 && network_player != 0) {
-                send_race_action(0, focus_car, other_control_5 + 1, the_value, 0);
+                send_race_action(0, focus_car, other_control_6 + 1, the_value, 0);
             }
-            set_race_slider(other_control_5, the_value);
+            set_race_slider(other_control_6, the_value);
             if (pace_l != the_value) {
                 draw_two_cars_panel(1, 1);
             }

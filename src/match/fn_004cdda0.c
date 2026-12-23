@@ -9,25 +9,25 @@ extern int find_commercial_manager();
 
 void update_sponsor_interest(void)
 {
-    int the_sponsor_interest;
-    int local_8;
+    int sponsor_interest;
+    int effort;
     int other_team;
     int the_manager;
     int i;
 
     for (other_team = 0; other_team < 0xd; other_team++) {
         the_manager = find_commercial_manager(other_team);
-        local_8 = commercial_managers[the_manager].assistants[2] * 3 + commercial_managers[the_manager].assistants[1] * 2 + commercial_managers[the_manager].ability * 2 + commercial_managers[the_manager].assistants[3] * 5 + commercial_managers[the_manager].assistants[4] * 0xa + commercial_managers[the_manager].assistants[0];
-        local_8 = (0x64 - teams[other_team].merchandising_time) * local_8;
-        local_8 = (unsigned int)local_8 / 0x64;
+        effort = commercial_managers[the_manager].assistants[2] * 3 + commercial_managers[the_manager].assistants[1] * 2 + commercial_managers[the_manager].ability * 2 + commercial_managers[the_manager].assistants[3] * 5 + commercial_managers[the_manager].assistants[4] * 0xa + commercial_managers[the_manager].assistants[0];
+        effort = (0x64 - teams[other_team].merchandising_time) * effort;
+        effort = (unsigned int)effort / 0x64;
         for (i = 0; i < 0x1a; i++) {
             if (teams[other_team].sponsor_interest[i] > 0) {
-                the_sponsor_interest = teams[other_team].sponsor_interest[i];
-                the_sponsor_interest = (0x5d - teams[other_team].difficulty) * the_sponsor_interest;
-                the_sponsor_interest = (unsigned int)the_sponsor_interest / 0x64;
-                teams[other_team].sponsor_interest[i] = the_sponsor_interest;
+                sponsor_interest = teams[other_team].sponsor_interest[i];
+                sponsor_interest = (0x5d - teams[other_team].difficulty) * sponsor_interest;
+                sponsor_interest = (unsigned int)sponsor_interest / 0x64;
+                teams[other_team].sponsor_interest[i] = sponsor_interest;
             }
-            teams[other_team].sponsor_interest[i] = (unsigned short)(teams[other_team].sponsor_time[i][0] * local_8) / 0x64 + teams[other_team].sponsor_interest[i];
+            teams[other_team].sponsor_interest[i] = (unsigned short)(teams[other_team].sponsor_time[i][0] * effort) / 0x64 + teams[other_team].sponsor_interest[i];
         }
         teams[other_team].last_merchandising_time = teams[other_team].merchandising_time;
     }

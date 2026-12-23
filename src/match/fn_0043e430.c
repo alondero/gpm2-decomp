@@ -15,12 +15,12 @@ extern int sprintf();
 
 void winning_points_panel_action(void)
 {
-    int entered_2;
+    int entered;
     int this_scratch_buffer;
     int k;
     int unread;
     int the_unread;
-    int local_c;
+    int changed_place;
 
     unread = 0x32;
     the_unread = 0;
@@ -39,11 +39,11 @@ void winning_points_panel_action(void)
         show_customise_game_panel();
         return;
     default:
-        local_c = panel_control - 2;
-        entered_2 = atoi((int)(panel_text + panel_control * 0x32));
-        entered_2 = entered_2 < 0x55 ? entered_2 : 0x55;
-        *(short *)(points_for_place + local_c * 2) = entered_2;
-        sprintf((int)(panel_text + panel_control * 0x32), "%d", *(short *)(points_for_place + local_c * 2));
+        changed_place = panel_control - 2;
+        entered = atoi((int)(panel_text + panel_control * 0x32));
+        entered = entered < 0x55 ? entered : 0x55;
+        *(short *)(points_for_place + changed_place * 2) = entered;
+        sprintf((int)(panel_text + panel_control * 0x32), "%d", *(short *)(points_for_place + changed_place * 2));
         draw_panel_control(panel_control, 0);
         refresh_panel();
         return;

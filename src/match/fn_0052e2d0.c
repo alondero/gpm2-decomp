@@ -15,47 +15,47 @@ unsigned int send_packet(int type, int send_options, int target, unsigned int fl
 void send_lap_times(void)
 {
     struct frame {
-        int local_174;
+        int place;
         unsigned char count;
-        unsigned char local_16f [351];
-        unsigned char *local_10;
+        unsigned char packet [351];
+        unsigned char *packet_end;
         int car;
         struct lap_time *lap;
     } f;
 
-    f.local_10 = f.local_16f;
+    f.packet_end = f.packet;
     if (((network_mode != 0) && (network_player == 0)) && (session_type == 5)) {
         f.count = 0;
-        for (f.local_174 = 0; f.local_174 < 0x1a; f.local_174 = f.local_174 + 1) {
-            f.car = car_in_place(f.local_174);
-            if (cars[f.car].position == f.local_174) {
+        for (f.place = 0; f.place < 0x1a; f.place = f.place + 1) {
+            f.car = car_in_place(f.place);
+            if (cars[f.car].position == f.place) {
                 f.lap = &race_time_at_lap[f.car][cars[f.car].lap - 1];
-                *f.local_10 = (unsigned char)f.car;
-                f.local_10 = f.local_10 + 1;
-                *f.local_10 = cars[f.car].laps_since_pit;
-                f.local_10 = f.local_10 + 1;
-                *f.local_10 = cars[f.car].lap;
-                f.local_10 = f.local_10 + 1;
+                *f.packet_end = (unsigned char)f.car;
+                f.packet_end = f.packet_end + 1;
+                *f.packet_end = cars[f.car].laps_since_pit;
+                f.packet_end = f.packet_end + 1;
+                *f.packet_end = cars[f.car].lap;
+                f.packet_end = f.packet_end + 1;
                 if ((f.lap->minutes == f.lap->seconds) &&
                     ((f.lap->minutes == 0 && (1 < cars[f.car].lap))))
                 {
-                    *f.local_10 = 0x85;
-                    f.local_10 = f.local_10 + 1;
+                    *f.packet_end = 0x85;
+                    f.packet_end = f.packet_end + 1;
                 }
                 else {
-                    *f.local_10 = cars[f.car].state;
-                    f.local_10 = f.local_10 + 1;
+                    *f.packet_end = cars[f.car].state;
+                    f.packet_end = f.packet_end + 1;
                 }
-                *f.local_10 = f.lap->hours;
-                f.local_10 = f.local_10 + 1;
-                *f.local_10 = f.lap->minutes;
-                f.local_10 = f.local_10 + 1;
-                *f.local_10 = f.lap->seconds;
-                f.local_10 = f.local_10 + 1;
-                *f.local_10 = f.lap->fraction;
-                f.local_10 = f.local_10 + 1;
-                *f.local_10 = (char)(f.lap->fraction >> 8);
-                f.local_10 = f.local_10 + 1;
+                *f.packet_end = f.lap->hours;
+                f.packet_end = f.packet_end + 1;
+                *f.packet_end = f.lap->minutes;
+                f.packet_end = f.packet_end + 1;
+                *f.packet_end = f.lap->seconds;
+                f.packet_end = f.packet_end + 1;
+                *f.packet_end = f.lap->fraction;
+                f.packet_end = f.packet_end + 1;
+                *f.packet_end = (char)(f.lap->fraction >> 8);
+                f.packet_end = f.packet_end + 1;
                 f.count++;
             }
             else {
@@ -63,9 +63,9 @@ void send_lap_times(void)
             }
         }
     first_scan_done:
-        for (f.local_174 = 1; (network_players + 0) > f.local_174; f.local_174 = f.local_174 + 1) {
-            if ((((unsigned int)lap_time_watchers + 0) & (1 << *(&f.local_174))) != 0) {
-                send_packet(0x43, 0, f.local_174, 0, &f.count, (int)f.local_10 - (int)&f.count);
+        for (f.place = 1; (network_players + 0) > f.place; f.place = f.place + 1) {
+            if ((((unsigned int)lap_time_watchers + 0) & (1 << *(&f.place))) != 0) {
+                send_packet(0x43, 0, f.place, 0, &f.count, (int)f.packet_end - (int)&f.count);
             }
         }
     }

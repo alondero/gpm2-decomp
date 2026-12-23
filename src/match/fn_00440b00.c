@@ -29,19 +29,19 @@ extern int strcpy();
 
 void customise_engine_panel_action(void)
 {
-    int local_8;
+    int first_control;
     int ability_2;
-    int local_1;
+    int height;
     int person_2;
 
-    local_1 = 0x14;
+    height = 0x14;
     if (page_choice_2 == 5) {
-        local_8 = 0x22;
+        first_control = 0x22;
     }
     else {
-        local_8 = 0x10;
+        first_control = 0x10;
     }
-    page_choice_3 = (mouse_y - 0x4e) / local_1;
+    page_choice_3 = (mouse_y - 0x4e) / height;
     switch (panel_control) {
     case -1:
         if (page_choice_2 == 5) {
@@ -70,7 +70,7 @@ void customise_engine_panel_action(void)
         }
     default:
         if ((ui_mode == 0xa ? panel_controls[panel_control].value : page_controls[active_control].value) == 1 || (ui_mode == 0xa ? panel_controls[panel_control].value : page_controls[active_control].value) == 2) {
-            person_2 = (panel_control - local_8) / 2;
+            person_2 = (panel_control - first_control) / 2;
             switch (page_choice_2) {
             case 1:
                 ability_2 = (int)(&designers[person_2].ability);
@@ -97,9 +97,9 @@ void customise_engine_panel_action(void)
                 }
             }
             person_2 <<= 1;
-            person_2 += local_8;
+            person_2 += first_control;
             shade_area(panel_controls[person_2].left + 0x14, panel_controls[person_2].top, 0x50, 0x14, 0x400);
-            draw_customise_engine_row((person_2 - local_8) / 2, 1);
+            draw_customise_engine_row((person_2 - first_control) / 2, 1);
         }
         else {
             if (page_choice_2 == 5) {

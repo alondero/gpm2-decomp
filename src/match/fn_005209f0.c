@@ -12,7 +12,7 @@ extern int report_incident();
 
 void queue_tv_event(int car, int other_car, int event)
 {
-    int local_8;
+    int player;
     int the_other_driver;
     int other_team;
     int other_team_5;
@@ -36,10 +36,10 @@ void queue_tv_event(int car, int other_car, int event)
         case 5:
         case 6:
             report_incident(5, car, other_car);
-            local_8 = 0;
+            player = 0;
             break;
         case 0x14:
-            local_8 = 0;
+            player = 0;
             report_incident(0xb, -1, -1);
             break;
         default:
@@ -49,21 +49,21 @@ void queue_tv_event(int car, int other_car, int event)
             else {
                 switch (event) {
                 case 7:
-                    local_8 = 1;
+                    player = 1;
                     report_incident(4, car, other_car);
                     break;
                 case 3:
-                    local_8 = 2;
+                    player = 2;
                     break;
                 case 8:
-                    local_8 = 1;
+                    player = 1;
                     break;
                 case 1:
                     report_incident(3, car, other_car);
-                    local_8 = 2;
+                    player = 2;
                     break;
                 case 0xa:
-                    local_8 = 2;
+                    player = 2;
                     break;
                 }
             }
@@ -71,14 +71,14 @@ void queue_tv_event(int car, int other_car, int event)
     }
     else {
         if (event == 0x14) {
-            local_8 = 0;
+            player = 0;
             report_incident(0xb, -1, -1);
         }
         else {
             return;
         }
     }
-    if (((other_car == -1 && (car == -1 || (1 << (char)local_8 & *(unsigned char *)(coverage_flags + car)) != 0)) || (other_car != -1 && (1 << (char)local_8 & *(unsigned char *)(coverage_flags + other_car)) != 0) || event == 0x14) && tv_queue_block != 9 && (tv_queue_block == 0 || tv_queue_block == 1 || tv_queue_block == 0xa || event == 0x14)) {
+    if (((other_car == -1 && (car == -1 || (1 << (char)player & *(unsigned char *)(coverage_flags + car)) != 0)) || (other_car != -1 && (1 << (char)player & *(unsigned char *)(coverage_flags + other_car)) != 0) || event == 0x14) && tv_queue_block != 9 && (tv_queue_block == 0 || tv_queue_block == 1 || tv_queue_block == 0xa || event == 0x14)) {
         if (event_n == 1 || event_n == 0xa) {
             if (cars[car].state == 0x86 || cars[car].state == 0x84 || cars[car].state == 0x85 || cars[car].state == 0x82) {
                 return;

@@ -25,12 +25,12 @@ void race_page_key(void)
     int other_car_7;
     struct {
         int this_data;
-        int local_1;
+        int action;
         int race_speed;
     } the_packet;
     struct {
         int data_2;
-        int local_9;
+        int action;
         int race_speed;
     } packet_2;
 
@@ -40,7 +40,7 @@ void race_page_key(void)
             race_speed = race_speed - 8 > 8 ? race_speed - 8 : 8;
             update_race_panel(0x20, 1);
             packet_2.data_2 = 0;
-            packet_2.local_9 = 0x6d;
+            packet_2.action = 0x6d;
             packet_2.race_speed = race_speed;
             send_packet(0x33, 0, 0xfe, 0, (int)&packet_2.data_2, 0xc);
             break;
@@ -48,7 +48,7 @@ void race_page_key(void)
             race_speed = race_speed + 8 < 0x38 ? race_speed + 8 : 0x38;
             update_race_panel(0x20, 1);
             the_packet.this_data = 0;
-            the_packet.local_1 = 0x6d;
+            the_packet.action = 0x6d;
             the_packet.race_speed = race_speed;
             send_packet(0x33, 0, 0xfe, 0, (int)&the_packet.this_data, 0xc);
             break;

@@ -53,7 +53,7 @@ void draw_drivers_report_page(void)
     int the_driver;
     int count_2;
     int unread_i;
-    int local_fc;
+    int opinion;
     int a;
     int the_bottom;
     int wing_angle_9;
@@ -94,17 +94,17 @@ void draw_drivers_report_page(void)
         strcpy((int)text_9, load_text(0x3ab6));
         switch (d) {
         case 0:
-            local_fc = 0;
+            opinion = 0;
             wing_angle_9 = wing_angle_for_weather();
             if (driver_can_report(page_choice_1, page_choice_2) != 0) {
                 if (*(short *)(this_part + 0x16) < wing_angle_9) {
                     strcpy((int)text_9, load_text(0x2427));
-                    local_fc = 1;
+                    opinion = 1;
                 }
                 else {
                     if (*(short *)(this_part + 0x16) > wing_angle_9) {
                         strcpy((int)text_9, load_text(0x23ba));
-                        local_fc = 1;
+                        opinion = 1;
                     }
                 }
             }
@@ -114,17 +114,17 @@ void draw_drivers_report_page(void)
                 else {
                     if (*(short *)(this_part + 0x16) >= wing_angle_9 - 5 && *(short *)(this_part + 0x16) <= wing_angle_9 + 5) {
                         strcpy((int)text_9, load_text(0x3b94));
-                        local_fc = 2;
+                        opinion = 2;
                     }
                     else {
                         if (*(short *)(this_part + 0x16) < wing_angle_9 - 5) {
                             strcpy((int)text_9, load_text(0x2427));
-                            local_fc = 1;
+                            opinion = 1;
                         }
                         else {
                             if (*(short *)(this_part + 0x16) > wing_angle_9 + 5) {
                                 strcpy((int)text_9, load_text(0x23ba));
-                                local_fc = 1;
+                                opinion = 1;
                             }
                         }
                     }
@@ -134,12 +134,12 @@ void draw_drivers_report_page(void)
             if (driver_can_report(page_choice_1, page_choice_2) != 0) {
                 if (*(short *)(this_part + 0x18) < wing_angle_9) {
                     strcpy((int)text_9, load_text(0x2426));
-                    local_fc = 1;
+                    opinion = 1;
                 }
                 else {
                     if (*(short *)(this_part + 0x18) > wing_angle_9) {
                         strcpy((int)text_9, load_text(0x23bb));
-                        local_fc = 1;
+                        opinion = 1;
                     }
                 }
             }
@@ -147,25 +147,25 @@ void draw_drivers_report_page(void)
                 if (*(short *)(this_part + 0x18) == wing_angle_9) {
                 }
                 else {
-                    if (*(short *)(this_part + 0x18) >= wing_angle_9 - 5 && *(short *)(this_part + 0x18) <= wing_angle_9 + 5 && local_fc != 1) {
+                    if (*(short *)(this_part + 0x18) >= wing_angle_9 - 5 && *(short *)(this_part + 0x18) <= wing_angle_9 + 5 && opinion != 1) {
                         strcpy((int)text_9, load_text(0x3b94));
-                        local_fc = 2;
+                        opinion = 2;
                     }
                     else {
                         if (*(short *)(this_part + 0x18) < wing_angle_9 - 5) {
                             strcpy((int)text_9, load_text(0x2426));
-                            local_fc = 1;
+                            opinion = 1;
                         }
                         else {
                             if (*(short *)(this_part + 0x18) > wing_angle_9 + 5) {
                                 strcpy((int)text_9, load_text(0x23bb));
-                                local_fc = 1;
+                                opinion = 1;
                             }
                         }
                     }
                 }
             }
-            if (local_fc != 0 && weather_now >= 2) {
+            if (opinion != 0 && weather_now >= 2) {
                 strcat((int)text_9, load_text(0x3b69));
             }
             break;

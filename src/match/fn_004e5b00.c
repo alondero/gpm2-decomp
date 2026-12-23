@@ -33,9 +33,9 @@ void write_news_story(int list, int story, int driver, int team)
     int the_trimmed;
     char trimmed[92];
     int other_team;
-    int local_1;
+    int the_never_set;
     int trimmed_8;
-    int local_17;
+    int not_set;
     char trimmed_7[72];
     struct news_story new_story_2;
     char trimmed_6[60];
@@ -362,8 +362,8 @@ void write_news_story(int list, int story, int driver, int team)
     story_4 = (struct news_story *)&new_story_2;
     strcpy((int)story_4->text, (int)this_text);
     strcpy((int)story_4->picture, (int)picture_7);
-    story_4->field_dc = local_17;
-    story_4->field_de = local_1;
+    story_4->field_dc = not_set;
+    story_4->field_de = the_never_set;
     story_4->kind = story;
     story_4->subject = driver;
     story_4->other_subject = team;

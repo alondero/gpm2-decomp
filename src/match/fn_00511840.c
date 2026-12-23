@@ -11,7 +11,7 @@ void set_race_slider(unsigned int setting, int value)
 {
     unsigned char *pit_wish;
     int this_quickness;
-    int local_c;
+    int the_highest;
 
     pit_wish = (unsigned char *)((int)&cars[focus_car].pit_wish);
     this_quickness = 0;
@@ -20,18 +20,18 @@ void set_race_slider(unsigned int setting, int value)
     }
     (&cars[focus_car].pace)[setting] = value;
     if (*pit_wish != 100) {
-        local_c = (int)cars[focus_car].pace;
-        if (local_c < cars[focus_car].fuel_mix) {
-            local_c = (int)cars[focus_car].fuel_mix;
+        the_highest = (int)cars[focus_car].pace;
+        if (the_highest < cars[focus_car].fuel_mix) {
+            the_highest = (int)cars[focus_car].fuel_mix;
         }
-        if (local_c < cars[focus_car].tyre_use) {
-            local_c = (int)cars[focus_car].tyre_use;
+        if (the_highest < cars[focus_car].tyre_use) {
+            the_highest = (int)cars[focus_car].tyre_use;
         }
         this_quickness = (int)drivers[cars[focus_car].driver].experience < (int)drivers[cars[focus_car].driver].quickness ? (int)drivers[cars[focus_car].driver].experience : (int)drivers[cars[focus_car].driver].quickness;
         this_quickness = this_quickness * 3;
         this_quickness = this_quickness + 0x17;
-        if ((this_quickness < local_c) && ((int)(unsigned int)*pit_wish < this_quickness)) {
-            *pit_wish = local_c - this_quickness;
+        if ((this_quickness < the_highest) && ((int)(unsigned int)*pit_wish < this_quickness)) {
+            *pit_wish = the_highest - this_quickness;
         }
     }
     FUN_0049d630((int)focus_car);

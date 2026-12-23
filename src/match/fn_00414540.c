@@ -7,8 +7,8 @@ int load_file_block();
 
 void load_helmet(int driver)
 {
-    int aa;
+    int helmet;
 
-    aa = helmet_number(driver);
-    load_file_block("helm1.edy", scratch_buffer, 0x1000, aa);
+    helmet = helmet_number(driver);
+    load_file_block("helm1.edy", scratch_buffer, 0x1000, helmet);
 }

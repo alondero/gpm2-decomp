@@ -23,15 +23,15 @@ extern int shade_box();
 
 void team_logo_panel_action(void)
 {
-    int local_1;
-    int the_picture;
+    int logo_column;
+    int picture_4;
     int k;
     int n;
-    int local_3;
-    int local_c;
+    int first_x;
+    int logos_top;
 
-    local_1 = (mouse_x - panel_controls[2].left) / 0x26;
-    the_picture = *(int *)chosen_value;
+    logo_column = (mouse_x - panel_controls[2].left) / 0x26;
+    picture_4 = *(int *)chosen_value;
     switch (panel_control) {
     case 0:
         teams[page_choice_1].logo = *(char *)chosen_value;
@@ -52,19 +52,19 @@ void team_logo_panel_action(void)
         }
         return;
     case 2:
-        *(int *)chosen_value = local_1;
+        *(int *)chosen_value = logo_column;
         break;
     case 3:
-        *(int *)chosen_value = local_1 + 8;
+        *(int *)chosen_value = logo_column + 8;
         break;
     case 4:
-        *(int *)chosen_value = local_1 + 0x10;
+        *(int *)chosen_value = logo_column + 0x10;
         break;
     case 5:
-        *(int *)chosen_value = local_1 + 0x18;
+        *(int *)chosen_value = logo_column + 0x18;
         break;
     case 6:
-        *(int *)chosen_value = local_1 + 0x20;
+        *(int *)chosen_value = logo_column + 0x20;
         break;
     case 7:
         if (*(int *)chosen_value % 8 != 0) {
@@ -100,14 +100,14 @@ void team_logo_panel_action(void)
         break;
     }
     if (panel_control != 0) {
-        local_3 = panel_x + 0x19;
-        local_c = panel_y + 0x37;
-        k = the_picture % 8 * 0x26 + local_3;
-        n = the_picture / 8 * 0x26 + local_c;
+        first_x = panel_x + 0x19;
+        logos_top = panel_y + 0x37;
+        k = picture_4 % 8 * 0x26 + first_x;
+        n = picture_4 / 8 * 0x26 + logos_top;
         shade_box(k - 2, n - 2, 0x24, 0x24, 0x700);
-        draw_picture(the_picture, k, n, 0x20, 0x20, graphics_buffer);
-        k = *(int *)chosen_value % 8 * 0x26 + local_3;
-        n = *(int *)chosen_value / 8 * 0x26 + local_c;
+        draw_picture(picture_4, k, n, 0x20, 0x20, graphics_buffer);
+        k = *(int *)chosen_value % 8 * 0x26 + first_x;
+        n = *(int *)chosen_value / 8 * 0x26 + logos_top;
         draw_outline(k - 2, n - 2, 0x24, 0x24, 0xb);
         refresh_panel();
     }

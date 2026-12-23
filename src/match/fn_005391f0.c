@@ -39,13 +39,13 @@ extern int sprintf();
 
 void receive_link_packet(int packet)
 {
-    char unused_17[4];
-    int local_1a8;
+    char the_unused[4];
+    int this_player;
     char unused_16[200];
     int team_3;
     struct {
         char data;
-        char local_d7;
+        char player;
         char difficulty_choice;
         char pad_3[5];
     } packet_3;
@@ -53,7 +53,7 @@ void receive_link_packet(int packet)
         int buffer;
         char text[200];
     } packet_2;
-    int local_8;
+    int result_2;
 
     packet_2.buffer = packet;
     switch (*(unsigned char *)(packet)) {
@@ -62,8 +62,8 @@ void receive_link_packet(int packet)
     case 9:
         set_cursor(0x7f00);
         release_input();
-        local_8 = read_session_details();
-        if (local_8 >= 0) {
+        result_2 = read_session_details();
+        if (result_2 >= 0) {
             sprintf((int)packet_2.text, load_text(0x3e98), *(int *)(session_details + 0x30));
             show_message(main_window, (int)packet_2.text, app_title, 0);
         }
@@ -71,17 +71,17 @@ void receive_link_packet(int packet)
         return;
     case 4:
         packet_2.buffer++;
-        local_1a8 = *(unsigned char *)(packet_2.buffer);
+        this_player = *(unsigned char *)(packet_2.buffer);
         packet_2.buffer++;
         team_3 = *(unsigned char *)(packet_2.buffer);
         packet_2.buffer++;
         if (*(unsigned char *)(link_team_player + team_3) >= 0x64) {
-            *(char *)(link_team_player + team_3) = (char)local_1a8;
-            *(char *)(link_team_player + link_players[local_1a8].team) = 0x64;
-            link_players[local_1a8].team = (char)team_3;
+            *(char *)(link_team_player + team_3) = (char)this_player;
+            *(char *)(link_team_player + link_players[this_player].team) = 0x64;
+            link_players[this_player].team = (char)team_3;
         }
         else {
-            team_3 = link_players[local_1a8].team;
+            team_3 = link_players[this_player].team;
         }
         send_link_teams();
         list_link_players();
@@ -127,7 +127,7 @@ void receive_link_packet(int packet)
         release_input();
         set_cursor(0x7f00);
         packet_3.data = 6;
-        packet_3.local_d7 = *(char *)network_player;
+        packet_3.player = *(char *)network_player;
         packet_3.difficulty_choice = difficulty_choice;
         send_link_packet(0xfc, (int)&packet_3.data, 3);
         show_link_teams_dialog();

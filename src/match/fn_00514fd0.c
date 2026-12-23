@@ -70,7 +70,7 @@ void pit_stops_page_action(void)
     struct {
         int control;
         int page_choice_3;
-        int local_ec;
+        int stop_time_now;
         int lap;
         int stop_counter;
         int stop_time;
@@ -78,12 +78,12 @@ void pit_stops_page_action(void)
     char text_12[200];
     struct {
         char stop_time[2];
-        short local_6;
+        short repair;
     } record_8;
     int car_5;
     int unread_8;
     int pit_lap_7;
-    int local_9;
+    int the_laps_of_fuel;
 
     unread_8 = 0;
     switch (active_control) {
@@ -115,9 +115,9 @@ void pit_stops_page_action(void)
         }
         sprintf((int)text_12, load_text(0x1cb7), cars[page_choice_3].stop_time / 0x3e8, cars[page_choice_3].stop_time % 0x3e8 / 0x64);
         if (active_control == 1 && session_started != 0 && session_type == 5) {
-            if (record_8.local_6 != 0) {
+            if (record_8.repair != 0) {
                 strcat((int)text_12, "\n");
-                strcat((int)text_12, load_text(record_8.local_6 + 0x92f));
+                strcat((int)text_12, load_text(record_8.repair + 0x92f));
             }
             if (active_control == 1) {
                 record_pit_time(page_choice_3, *(short *)record_8.stop_time);
@@ -133,7 +133,7 @@ void pit_stops_page_action(void)
         if (network_mode != 0 && session_type == 5 && network_player != 0) {
             packet_3.control = active_control;
             packet_3.page_choice_3 = page_choice_3;
-            packet_3.local_ec = *(short *)record_8.stop_time;
+            packet_3.stop_time_now = *(short *)record_8.stop_time;
             packet_3.lap = cars[page_choice_3].lap;
             packet_3.stop_counter = cars[page_choice_3].stop_counter;
             packet_3.stop_time = cars[page_choice_3].stop_time;
@@ -157,15 +157,15 @@ void pit_stops_page_action(void)
             show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
         }
         else {
-            local_9 = atoi((int)(page_text + 0x96));
+            the_laps_of_fuel = atoi((int)(page_text + 0x96));
             if (active_control == 4) {
-                local_9++;
+                the_laps_of_fuel++;
             }
             else {
                 if (active_control == 5) {
-                    if (session_type != 5 || session_started == 0 || cars[page_choice_3].fuel_laps < local_9) {
-                        if (session_type == 5 || local_9 != 0) {
-                            local_9--;
+                    if (session_type != 5 || session_started == 0 || cars[page_choice_3].fuel_laps < the_laps_of_fuel) {
+                        if (session_type == 5 || the_laps_of_fuel != 0) {
+                            the_laps_of_fuel--;
                         }
                     }
                     else {
@@ -176,17 +176,17 @@ void pit_stops_page_action(void)
                     }
                 }
                 else {
-                    if (session_type == 5 && session_started != 0 && cars[page_choice_3].fuel_laps > local_9) {
+                    if (session_type == 5 && session_started != 0 && cars[page_choice_3].fuel_laps > the_laps_of_fuel) {
                         show_message(main_window, load_text(0x277d), load_title(0x1cb8), 0);
-                        local_9 = cars[page_choice_3].fuel_laps;
-                        sprintf((int)(page_text + active_control * 0x32), "%d", local_9);
+                        the_laps_of_fuel = cars[page_choice_3].fuel_laps;
+                        sprintf((int)(page_text + active_control * 0x32), "%d", the_laps_of_fuel);
                         strcpy((int)windows[0].text[active_control], (int)(page_text + active_control * 0x32));
                         draw_control(active_control, 0);
                     }
                 }
             }
-            local_9 = cars[page_choice_3].fuel_capacity < local_9 ? cars[page_choice_3].fuel_capacity : local_9;
-            sprintf((int)(page_text + 0x96), "%d", local_9);
+            the_laps_of_fuel = cars[page_choice_3].fuel_capacity < the_laps_of_fuel ? cars[page_choice_3].fuel_capacity : the_laps_of_fuel;
+            sprintf((int)(page_text + 0x96), "%d", the_laps_of_fuel);
             draw_control(3, 0);
         }
         return;

@@ -27,10 +27,10 @@ void track_edit_page_key(void)
 {
     int p;
     int entered_9;
-    int local_74_a;
+    int speed_difference_5;
     char name_9[100];
-    int local_c_g;
-    int local_8;
+    int next_point_5;
+    int points_between_4;
     int counter_9;
 
     if (active_control == -1) {
@@ -43,27 +43,27 @@ void track_edit_page_key(void)
             return;
         case 2:
             entered_9 = course.points[editor_right_position].speed;
-            local_74_a = entered_9 - course.points[editor_left_position].speed;
-            local_c_g = editor_right_position + 1;
-            counter_9 = local_c_g;
-            if (local_74_a >= 0 || entered_9 >= 0x35b60) {
-                while (course.points[local_c_g].speed >= entered_9 && counter_9 != local_c_g) {
-                    local_c_g++;
-                    if (course.point_count <= local_c_g) {
-                        local_c_g = 0;
+            speed_difference_5 = entered_9 - course.points[editor_left_position].speed;
+            next_point_5 = editor_right_position + 1;
+            counter_9 = next_point_5;
+            if (speed_difference_5 >= 0 || entered_9 >= 0x35b60) {
+                while (course.points[next_point_5].speed >= entered_9 && counter_9 != next_point_5) {
+                    next_point_5++;
+                    if (course.point_count <= next_point_5) {
+                        next_point_5 = 0;
                     }
                 }
             }
             else {
-                while (course.points[local_c_g].speed <= entered_9 && counter_9 != local_c_g) {
-                    local_c_g++;
-                    if (course.point_count <= local_c_g) {
-                        local_c_g = 0;
+                while (course.points[next_point_5].speed <= entered_9 && counter_9 != next_point_5) {
+                    next_point_5++;
+                    if (course.point_count <= next_point_5) {
+                        next_point_5 = 0;
                     }
                 }
             }
             editor_left_position = editor_right_position;
-            editor_right_position = local_c_g;
+            editor_right_position = next_point_5;
             draw_editor_course(1);
             show_editor_speeds();
             return;
@@ -79,27 +79,27 @@ void track_edit_page_key(void)
         case 5:
         case 6:
             if (chosen_value() == 5) {
-                local_c_g = editor_left_position;
+                next_point_5 = editor_left_position;
             }
             else {
-                local_c_g = editor_right_position;
+                next_point_5 = editor_right_position;
             }
-            course.points[local_c_g].heading++;
-            if (course.points[local_c_g].heading >= 0x10) {
-                course.points[local_c_g].heading = 0;
+            course.points[next_point_5].heading++;
+            if (course.points[next_point_5].heading >= 0x10) {
+                course.points[next_point_5].heading = 0;
             }
             refresh_editor_positions(1);
             return;
         case 0x19:
         case 0x1a:
             if (chosen_value() == 0x19) {
-                local_c_g = editor_left_position;
+                next_point_5 = editor_left_position;
             }
             else {
-                local_c_g = editor_right_position;
+                next_point_5 = editor_right_position;
             }
-            if (course.points[local_c_g].heading-- == 0) {
-                course.points[local_c_g].heading = 0xf;
+            if (course.points[next_point_5].heading-- == 0) {
+                course.points[next_point_5].heading = 0xf;
             }
             refresh_editor_positions(1);
             return;
@@ -112,30 +112,30 @@ void track_edit_page_key(void)
             course.points[editor_right_position].speed = entered_9;
             return;
         case 9:
-            local_8 = editor_right_position - editor_left_position;
-            local_74_a = atoi((int)(page_text + 0x64)) - atoi((int)(page_text + 0x32));
-            for (p = 0; local_8 >= p; p++) {
-                entered_9 = atoi((int)(page_text + 0x32)) + local_74_a * p / local_8;
+            points_between_4 = editor_right_position - editor_left_position;
+            speed_difference_5 = atoi((int)(page_text + 0x64)) - atoi((int)(page_text + 0x32));
+            for (p = 0; points_between_4 >= p; p++) {
+                entered_9 = atoi((int)(page_text + 0x32)) + speed_difference_5 * p / points_between_4;
                 course.points[editor_left_position + p].speed = entered_9;
             }
             return;
         case 0xa:
         case 0xb:
             if (chosen_value() == 0xa) {
-                local_c_g = editor_left_position;
+                next_point_5 = editor_left_position;
             }
             else {
-                local_c_g = editor_right_position;
+                next_point_5 = editor_right_position;
             }
-            course.points[local_c_g].field_0a = 1 - course.points[local_c_g].field_0a;
+            course.points[next_point_5].field_0a = 1 - course.points[next_point_5].field_0a;
             refresh_editor_positions(1);
             return;
         case 0xc:
-            for (local_c_g = 0; course.pit_point_count > local_c_g; local_c_g++) {
-                course.pit_points[local_c_g].heading <<= 1;
+            for (next_point_5 = 0; course.pit_point_count > next_point_5; next_point_5++) {
+                course.pit_points[next_point_5].heading <<= 1;
             }
-            for (local_c_g = 0; course.point_count > local_c_g; local_c_g++) {
-                course.points[local_c_g].heading <<= 1;
+            for (next_point_5 = 0; course.point_count > next_point_5; next_point_5++) {
+                course.points[next_point_5].heading <<= 1;
             }
             return;
         case 0xe:
@@ -151,8 +151,8 @@ void track_edit_page_key(void)
             else {
                 entered_9 = course.points[editor_right_position].heading;
             }
-            for (local_c_g = editor_left_position; local_c_g <= editor_right_position; local_c_g++) {
-                course.points[local_c_g].heading = entered_9;
+            for (next_point_5 = editor_left_position; next_point_5 <= editor_right_position; next_point_5++) {
+                course.points[next_point_5].heading = entered_9;
             }
             refresh_editor_positions(1);
             return;
@@ -164,8 +164,8 @@ void track_edit_page_key(void)
             else {
                 entered_9 = course.points[editor_right_position].field_0a;
             }
-            for (local_c_g = editor_left_position; local_c_g <= editor_right_position; local_c_g++) {
-                course.points[local_c_g].field_0a = entered_9;
+            for (next_point_5 = editor_left_position; next_point_5 <= editor_right_position; next_point_5++) {
+                course.points[next_point_5].field_0a = entered_9;
             }
             refresh_editor_positions(1);
             return;

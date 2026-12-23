@@ -7,14 +7,14 @@ void free();
 void free_session_list(int handle)
 {
     int wparam;
-    int mm;
-    int pp;
+    int session;
+    int list_length;
 
-    pp = SendMessageA(handle, 0x18b, 0, 0);
-    for (wparam = 0; wparam < pp; wparam++) {
-        mm = SendMessageA(handle, 0x199, wparam, 0);
-        if (mm != 0) {
-            free(mm);
+    list_length = SendMessageA(handle, 0x18b, 0, 0);
+    for (wparam = 0; wparam < list_length; wparam++) {
+        session = SendMessageA(handle, 0x199, wparam, 0);
+        if (session != 0) {
+            free(session);
         }
     }
 }

@@ -26,27 +26,27 @@ int show_advice_panel(int advice);
 void show_driver_aids_page(void)
 {
     int value_n;
-    unsigned int local_4c [18];
+    unsigned int places [18];
 
     value_n = 0;
-    local_4c[9] = 0x87;
-    local_4c[10] = 300;
-    local_4c[0xb] = 0x1d1;
-    local_4c[0xc] = 0x87;
-    local_4c[0xd] = 300;
-    local_4c[0xe] = 0x1d1;
-    local_4c[0xf] = 0x87;
-    local_4c[0x10] = 300;
-    local_4c[0x11] = 0x1d1;
-    local_4c[0] = 0x77;
-    local_4c[1] = 0x77;
-    local_4c[2] = 0x77;
-    local_4c[3] = 0xd7;
-    local_4c[4] = 0xd7;
-    local_4c[5] = 0xd7;
-    local_4c[6] = 0x136;
-    local_4c[7] = 0x136;
-    local_4c[8] = 0x136;
+    places[9] = 0x87;
+    places[10] = 300;
+    places[0xb] = 0x1d1;
+    places[0xc] = 0x87;
+    places[0xd] = 300;
+    places[0xe] = 0x1d1;
+    places[0xf] = 0x87;
+    places[0x10] = 300;
+    places[0x11] = 0x1d1;
+    places[0] = 0x77;
+    places[1] = 0x77;
+    places[2] = 0x77;
+    places[3] = 0xd7;
+    places[4] = 0xd7;
+    places[5] = 0xd7;
+    places[6] = 0x136;
+    places[7] = 0x136;
+    places[8] = 0x136;
     if ((page_context == 5) || (page_context == 7)) {
         open_page(draw_driver_aids_page, driver_aids_page_action, no_key_action);
     }
@@ -72,7 +72,7 @@ void show_driver_aids_page(void)
         disable_control(control_count - 1);
     }
     for (; value_n < 9; value_n = value_n + 1) {
-        add_control(value_n, "", local_4c[value_n + 9], local_4c[value_n], 0, value_n + 0x31,
+        add_control(value_n, "", places[value_n + 9], places[value_n], 0, value_n + 0x31,
             0, value_n * 2 + 1, 0);
         if ((teams[page_choice_1].line_progress[value_n] != 0) && (player_team == page_choice_1)
             ) {

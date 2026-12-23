@@ -17,6 +17,7 @@ names that keep every local in the slot it has now.
 import argparse
 import collections
 import functools
+import itertools
 import re
 import sys
 from pathlib import Path
@@ -572,11 +573,23 @@ def rename_free(names, roles, taken):
     return changes
 
 
-def rename_locals(names, roles, taken, width=400):
+def given_spellings(words):
+    """Names for a variable a reader described with several words: any of the words itself before a longer form of one."""
+    longer = [spellings(word)[1:] for word in words]
+    return list(words) + [name for forms in itertools.zip_longest(*longer) for name in forms if name]
+
+
+NUMBERED = re.compile(r"(?:the|this)_(\w+)|(\w+?)_(?:\d+|[a-p])$")
+
+
+def rename_locals(names, roles, taken, width=400, given=None):
     """{old: new} for plain locals, given in declaration order, that leaves every one in its stack slot.
 
     The compiler hands out slots by bucket(name), and within one bucket the local declared last comes first.
+    given holds {old: [word, ...]} from a reader. To make room for those words, a local that already has
+    a spelling such as text_3 or the_text may take another spelling of the same word.
     """
+    given = given or {}
     order = sorted(range(len(names)), key=lambda place: (bucket(names[place]), -place))
     paths = [(0, -1, -1, ())]
     for place in order:
@@ -585,6 +598,13 @@ def rename_locals(names, roles, taken, width=400):
         if role and PLACEHOLDER.match(old):
             choices = [(new, cost) for cost, new in enumerate(spellings(role)) if new not in taken and new not in KEYWORDS]
             choices.append((old, 60))
+        elif given:
+            same = NUMBERED.fullmatch(old)
+            choices += [(new, 8 + cost) for cost, new in enumerate(spellings(same[1] or same[2])) if new != old and new not in taken and new not in KEYWORDS] if same else []
+        if old in given:
+            count = len(given[old])
+            choices = [(new, cost if cost < count else 20 + cost) for cost, new in enumerate(given_spellings(given[old])) if new not in taken and new not in KEYWORDS]
+            choices.append((old, 200))
         following = []
         for total, last, position, chosen in paths:
             for new, cost in choices:
@@ -679,6 +699,37 @@ def proposals(text, meanings):
         if new != text and new not in versions:
             versions.append(new)
     return versions
+
+
+def named_by_hand(text, given):
+    """(text, {old: new}) with the names a reader chose. given: {name: [word, ...]}, best word first.
+
+    A member of a frame structure is given by its own name, or as _f.name when a local has the same one.
+    """
+    function = Function(text)
+    outside, plain = outside_names(function), [name for name, _ in function.locals]
+    parameters = [name for name in function.parameters if name]
+    members = {"%s.%s" % (variable, name): name for variable, items in function.fields.items() for name, _ in items}
+    wanted = {}
+    for name, words in given.items():
+        full = [name] if name in plain + parameters or name in members else [item for item, short in members.items() if short == name]
+        if len(full) != 1:
+            raise ValueError("%s has %s variable %s" % (function.name, "more than one" if full else "no", name))
+        wanted[full[0]] = words
+
+    def free(names, taken):
+        changes, taken = {}, set(taken)
+        for name in names:
+            if name in wanted:
+                changes[name] = next(new for new in given_spellings(wanted[name]) if new not in taken and new not in KEYWORDS)
+                taken.add(changes[name])
+        return changes
+    changes = free(parameters, outside | set(plain) | set(parameters))
+    changes.update(rename_locals(plain, {}, outside | set(parameters) | set(changes.values()), given={name: words for name, words in wanted.items() if name in plain}))
+    fields = {}
+    for variable, items in function.fields.items():
+        fields.update(free(["%s.%s" % (variable, name) for name, _ in items], {name for name, _ in items}))
+    return replaced(rename_members(text, function, fields), changes), {**changes, **fields}
 
 
 def all_meanings():

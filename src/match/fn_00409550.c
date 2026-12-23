@@ -3,7 +3,7 @@
 
 extern int framebuffer;
 
-void draw_highlighted_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
+void draw_highlighted_picture(int picture, int x, int y, int width, int height, int pictures)
 {
     int screen;
     int this_screen;
@@ -11,35 +11,35 @@ void draw_highlighted_picture(int param_1, int param_2, int param_3, int param_4
     int j;
 
     this_screen = framebuffer;
-    if (param_2 < 0) {
+    if (x < 0) {
     }
     else {
-        if (param_4 + param_2 > 0x27f) {
+        if (width + x > 0x27f) {
         }
         else {
-            if (param_3 < 0) {
+            if (y < 0) {
             }
             else {
-                if (param_5 + param_3 > 0x1cb) {
+                if (height + y > 0x1cb) {
                 }
                 else {
-                    param_6 += param_5 * param_4 * param_1;
-                    this_screen += param_3 * 0x280 + param_2;
+                    pictures += height * width * picture;
+                    this_screen += y * 0x280 + x;
                     screen = this_screen;
-                    for (j = 0; param_5 > j; j++) {
-                        for (i = 0; param_4 > i; i++) {
-                            if (*(unsigned char *)(param_6) == 0xe) {
+                    for (j = 0; height > j; j++) {
+                        for (i = 0; width > i; i++) {
+                            if (*(unsigned char *)(pictures) == 0xe) {
                                 *(char *)(this_screen) = 0xb;
                             }
                             else {
-                                if (*(unsigned char *)(param_6) != 0) {
-                                    *(char *)(this_screen) = *(char *)(param_6);
+                                if (*(unsigned char *)(pictures) != 0) {
+                                    *(char *)(this_screen) = *(char *)(pictures);
                                 }
                             }
-                            param_6++;
+                            pictures++;
                             this_screen++;
                         }
-                        this_screen -= param_4;
+                        this_screen -= width;
                         this_screen += 0x280;
                     }
                 }

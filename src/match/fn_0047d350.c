@@ -10,32 +10,32 @@ extern unsigned char goods_flags;
 unsigned int licence_value(int team, int goods, int races)
 {
     unsigned int result;
-    int local_48 [17];
+    int percent_for_place [17];
 
-    local_48[0] = 0x8c;
-    local_48[1] = 0x87;
-    local_48[2] = 0x82;
-    local_48[3] = 0x7d;
-    local_48[4] = 0x78;
-    local_48[5] = 0x73;
-    local_48[6] = 0x6e;
-    local_48[7] = 0x69;
-    local_48[8] = 100;
-    local_48[9] = 100;
-    local_48[10] = 100;
-    local_48[0xb] = 0x5f;
-    local_48[0xc] = 0x5f;
-    local_48[0xd] = 0x5a;
-    local_48[0xe] = 0x5a;
-    local_48[0xf] = 0x5a;
-    local_48[0x10] = 0x5a;
+    percent_for_place[0] = 0x8c;
+    percent_for_place[1] = 0x87;
+    percent_for_place[2] = 0x82;
+    percent_for_place[3] = 0x7d;
+    percent_for_place[4] = 0x78;
+    percent_for_place[5] = 0x73;
+    percent_for_place[6] = 0x6e;
+    percent_for_place[7] = 0x69;
+    percent_for_place[8] = 100;
+    percent_for_place[9] = 100;
+    percent_for_place[10] = 100;
+    percent_for_place[0xb] = 0x5f;
+    percent_for_place[0xc] = 0x5f;
+    percent_for_place[0xd] = 0x5a;
+    percent_for_place[0xe] = 0x5a;
+    percent_for_place[0xf] = 0x5a;
+    percent_for_place[0x10] = 0x5a;
     result = *(int *)(&goods_values + goods * 4) * races * 1000;
     if (5 < race_index) {
         if (((&goods_flags)[goods] & 8) != 0) {
-            result = local_48[0x10 - (unsigned int)teams[team].position] * result;
+            result = percent_for_place[0x10 - (unsigned int)teams[team].position] * result;
         }
         else {
-            result = local_48[teams[team].position] * result;
+            result = percent_for_place[teams[team].position] * result;
         }
         result = result / 100;
     }

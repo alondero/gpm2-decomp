@@ -20,7 +20,7 @@ void remove_repeated_dde_packets(void)
 {
     int i;
     struct pair {
-        int zz;
+        int repeat;
         int i;
     } pp;
 
@@ -30,11 +30,11 @@ void remove_repeated_dde_packets(void)
         }
         for (i = 0; dde_queue_length[0] > i; i++) {
             if (dde_queue[i] != 0) {
-                pp.zz = i;
+                pp.repeat = i;
                 for (pp.i = i + 1; pp.i < dde_queue_length[0]; pp.i++) {
                     if (dde_queue[0 + i] == dde_queue[pp.i]) {
-                        dde_queue[pp.zz] = 0;
-                        pp.zz = pp.i;
+                        dde_queue[pp.repeat] = 0;
+                        pp.repeat = pp.i;
                     }
                 }
             }

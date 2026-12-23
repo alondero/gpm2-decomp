@@ -32,13 +32,13 @@ void draw_test_report_page(void)
     unsigned int x_3;
     int g;
     unsigned int the_x;
-    unsigned int local_1;
+    unsigned int the_lines_shown;
     int col3_3;
     int col2_3;
     int col1_3;
     char the_text[200];
     int i;
-    struct test_remark *local_2;
+    struct test_remark *shown_remark;
     int k;
     struct test_run *tests_4;
     int m;
@@ -78,21 +78,21 @@ void draw_test_report_page(void)
             sprintf(the_text, "%d:%.2d:%.3d", tests_4->time.minutes,
                 tests_4->time.seconds, tests_4->time.fraction);
             draw_text(the_text, col2_3, i, 0);
-            local_2 = tests_4->remarks;
+            shown_remark = tests_4->remarks;
             if (teams[player_team].test_count - 1 == m) {
-                local_1 = tests_4->remark_count;
+                the_lines_shown = tests_4->remark_count;
                 load_helmet(tests_4->driver);
                 draw_picture(0, 0x21f, 0x20, 0x40, 0x40, scratch_buffer);
                 text_colour = 0xb;
                 draw_text(driver_name(tests_4->driver), 0x212 - text_width(driver_name(tests_4->driver), 0), 0x2d, 0);
             }
             else {
-                local_1 = 1;
+                the_lines_shown = 1;
             }
-            for (g = 0; g < ((int)local_1); g = g + 1) {
-                sprintf(the_text, load_text(local_2->text), (&component_names)[local_2->component]);
+            for (g = 0; g < ((int)the_lines_shown); g = g + 1) {
+                sprintf(the_text, load_text(shown_remark->text), (&component_names)[shown_remark->component]);
                 draw_text(the_text, col3_3, i, 0);
-                local_2 = local_2 + 1;
+                shown_remark = shown_remark + 1;
                 i = i + 0x10;
             }
         }

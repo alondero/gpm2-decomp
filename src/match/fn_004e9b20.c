@@ -6,49 +6,49 @@
 
 void set_team_positions(void)
 {
-    int local_14c;
+    int other_team;
     int the_position;
-    unsigned int auStack_144 [78];
-    int local_c;
+    unsigned int the_auStack [78];
+    int highest;
     int position;
 
-    for (local_14c = 0; local_14c < 0xd; local_14c = local_14c + 1) {
-        auStack_144[local_14c] = (unsigned int)teams[local_14c].points;
+    for (other_team = 0; other_team < 0xd; other_team = other_team + 1) {
+        the_auStack[other_team] = (unsigned int)teams[other_team].points;
     }
     the_position = 0;
     while (the_position < 0xd) {
-        local_c = 0;
-        for (local_14c = 0; local_14c < 0xd; local_14c = local_14c + 1) {
-            if ((int)local_c < (int)auStack_144[local_14c]) {
-                local_c = auStack_144[local_14c];
+        highest = 0;
+        for (other_team = 0; other_team < 0xd; other_team = other_team + 1) {
+            if ((int)highest < (int)the_auStack[other_team]) {
+                highest = the_auStack[other_team];
             }
         }
         position = the_position;
-        for (local_14c = 0; local_14c < 0xd; local_14c = local_14c + 1) {
-            if (auStack_144[local_14c] == local_c) {
-                teams[local_14c].position = (unsigned char)the_position;
-                auStack_144[local_14c] = 0xffffffff;
+        for (other_team = 0; other_team < 0xd; other_team = other_team + 1) {
+            if (the_auStack[other_team] == highest) {
+                teams[other_team].position = (unsigned char)the_position;
+                the_auStack[other_team] = 0xffffffff;
                 position = position + 1;
             }
         }
         the_position = position;
     }
-    for (local_14c = 0; local_14c < 0x4e; local_14c = local_14c + 1) {
-        auStack_144[local_14c] = (unsigned int)drivers[local_14c].season_points;
+    for (other_team = 0; other_team < 0x4e; other_team = other_team + 1) {
+        the_auStack[other_team] = (unsigned int)drivers[other_team].season_points;
     }
     the_position = 0;
     while (the_position < 0x4e) {
-        local_c = 0;
-        for (local_14c = 0; local_14c < 0x4e; local_14c = local_14c + 1) {
-            if ((int)local_c < (int)auStack_144[local_14c]) {
-                local_c = auStack_144[local_14c];
+        highest = 0;
+        for (other_team = 0; other_team < 0x4e; other_team = other_team + 1) {
+            if ((int)highest < (int)the_auStack[other_team]) {
+                highest = the_auStack[other_team];
             }
         }
         position = the_position;
-        for (local_14c = 0; local_14c < 0x4e; local_14c = local_14c + 1) {
-            if (auStack_144[local_14c] == local_c) {
-                drivers[local_14c].position = (unsigned char)the_position;
-                auStack_144[local_14c] = 0xffffffff;
+        for (other_team = 0; other_team < 0x4e; other_team = other_team + 1) {
+            if (the_auStack[other_team] == highest) {
+                drivers[other_team].position = (unsigned char)the_position;
+                the_auStack[other_team] = 0xffffffff;
                 position = position + 1;
             }
         }

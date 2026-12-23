@@ -23,19 +23,19 @@ __declspec(dllimport) int __stdcall MessageBoxA(int, int, int, int);
 __declspec(dllimport) int __stdcall MoveWindow(int, int, int, int, int, int);
 __declspec(dllimport) int __stdcall ReleaseDC(int, int);
 
-int __stdcall debug_window_message(int handle, int param_2, int wparam, int lparam)
+int __stdcall debug_window_message(int handle, int message, int wparam, int lparam)
 {
     int high_word_6;
     int low_word_5;
     int this_metrics[14];
-    int local_4;
-    struct rect area_l;
+    int letter_height;
+    struct rect area_j;
     int dc_2;
     char unread_2;
     char the_paint[64];
 
     unread_2 = 0x41;
-    switch (param_2 & 0xffff) {
+    switch (message & 0xffff) {
     case 0xf:
         dc_2 = BeginPaint(handle, (int)the_paint);
         draw_debug_mouse_position(dc_2);
@@ -45,14 +45,14 @@ int __stdcall debug_window_message(int handle, int param_2, int wparam, int lpar
         dc_2 = GetDC(handle);
         GetTextMetricsA(dc_2, (int)this_metrics);
         ReleaseDC(handle, dc_2);
-        GetClientRect(handle, (int)&area_l);
-        local_4 = this_metrics[0] + 2;
+        GetClientRect(handle, (int)&area_j);
+        letter_height = this_metrics[0] + 2;
         if ((debug_kinds & 0x20) != 0) {
-            area_l.bottom -= local_4;
+            area_j.bottom -= letter_height;
         }
-        area_l.bottom = area_l.bottom / 2;
-        area_l.bottom = 5;
-        new_debug_list = CreateWindowExA(0, "listbox", 0, 0x50a00003, 0, 0, area_l.right - area_l.left, area_l.bottom, handle, 0, GetWindowLongA(handle, -6), 0);
+        area_j.bottom = area_j.bottom / 2;
+        area_j.bottom = 5;
+        new_debug_list = CreateWindowExA(0, "listbox", 0, 0x50a00003, 0, 0, area_j.right - area_j.left, area_j.bottom, handle, 0, GetWindowLongA(handle, -6), 0);
         debug_list = new_debug_list;
         return 0;
     case 5:
@@ -82,5 +82,5 @@ int __stdcall debug_window_message(int handle, int param_2, int wparam, int lpar
         }
         return 0;
     }
-    return DefWindowProcA(handle, param_2 & 0xffff, wparam, lparam);
+    return DefWindowProcA(handle, message & 0xffff, wparam, lparam);
 }

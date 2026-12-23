@@ -46,18 +46,18 @@ void write_setup_advice(int format)
 {
     int found_8;
     int other_part;
-    int local_8;
+    int part_name_4;
     int condition_o;
     int name_m;
     int flag_8;
     char text_a[300];
     int flag_7;
-    int local_12;
+    int end_component;
     int k;
     char trimmed_6[300];
     int part_j;
-    int local_9;
-    int local_2[9];
+    int the_first;
+    int step_work[9];
     int roll_o;
     int this_counter;
     int component_o;
@@ -66,29 +66,29 @@ void write_setup_advice(int format)
     char this_text[300];
     char text_j[5000];
     int name_number_a;
-    int local_1[9];
+    int this_first_work[9];
     int other_component_8;
     int line_progress_n;
 
     flag_7 = 0;
-    local_1[0] = 0x3e8;
-    local_1[1] = 0x3e8;
-    local_1[2] = 0x7d0;
-    local_1[3] = 0x32;
-    local_1[4] = 0xa;
-    local_1[5] = 0xc8;
-    local_1[6] = 0x15e;
-    local_1[7] = 0x64;
-    local_1[8] = 0x1f4;
-    local_2[0] = 0x1f4;
-    local_2[1] = 0x1f4;
-    local_2[2] = 0x1f4;
-    local_2[3] = 0xa;
-    local_2[4] = 5;
-    local_2[5] = 0x32;
-    local_2[6] = 0x32;
-    local_2[7] = 0xa;
-    local_2[8] = 0x19;
+    this_first_work[0] = 0x3e8;
+    this_first_work[1] = 0x3e8;
+    this_first_work[2] = 0x7d0;
+    this_first_work[3] = 0x32;
+    this_first_work[4] = 0xa;
+    this_first_work[5] = 0xc8;
+    this_first_work[6] = 0x15e;
+    this_first_work[7] = 0x64;
+    this_first_work[8] = 0x1f4;
+    step_work[0] = 0x1f4;
+    step_work[1] = 0x1f4;
+    step_work[2] = 0x1f4;
+    step_work[3] = 0xa;
+    step_work[4] = 5;
+    step_work[5] = 0x32;
+    step_work[6] = 0x32;
+    step_work[7] = 0xa;
+    step_work[8] = 0x19;
     name_m = 0;
     flag_8 = 0;
     switch (advice_number) {
@@ -191,17 +191,17 @@ void write_setup_advice(int format)
         }
         roll_o = rand() * 0x14 / 0x7fff;
         if (advice_number == 0x26) {
-            local_9 = 0;
-            local_12 = 7;
+            the_first = 0;
+            end_component = 7;
         }
         else {
             if (advice_number == 0x27) {
-                local_9 = 0xb;
-                local_12 = 0x12;
+                the_first = 0xb;
+                end_component = 0x12;
             }
         }
         condition_o = 0x64;
-        for (component_o = local_9; component_o <= local_12; component_o++) {
+        for (component_o = the_first; component_o <= end_component; component_o++) {
             if (chassis[page_choice_1][page_choice_2].condition[component_o] < condition_o) {
                 condition_o = chassis[page_choice_1][page_choice_2].condition[component_o];
                 other_component_8 = component_o;
@@ -214,19 +214,19 @@ void write_setup_advice(int format)
         }
         else {
             if (roll_o > 5 && roll_o < 0xc) {
-                for (component_o = local_9; component_o < local_12; component_o++) {
+                for (component_o = the_first; component_o < end_component; component_o++) {
                     part_name(player_team, reported_car, component_o, 0, (int)&other_part);
                     for (part_j = rules.newest_legal_part[component_o] - 1; part_j >= 0; part_j--) {
                         name_number_a = ((unsigned char (*)[16])(&teams[player_team].part_owned[0][part_j]))[component_o][0];
                         if (name_number_a != 0x10 && name_number_a > other_part && rules.newest_legal_part[component_o] >= name_number_a) {
                             name_m = part_name(player_team, reported_car, component_o, name_number_a, (int)&other_part);
-                            local_8 = *(int *)(component_names + component_o * 4);
+                            part_name_4 = *(int *)(component_names + component_o * 4);
                             part_j = 0;
                         }
                     }
                 }
-                if (local_8 != 0 && name_m != 0) {
-                    sprintf((int)this_text, load_text(0x22bc), local_8, name_m);
+                if (part_name_4 != 0 && name_m != 0) {
+                    sprintf((int)this_text, load_text(0x22bc), part_name_4, name_m);
                     strcat((int)text_file_buffer, (int)this_text);
                     advice_was_written = 1;
                 }
@@ -303,7 +303,7 @@ void write_setup_advice(int format)
         *(char *)(found_8) = 0;
         text_a[0] = 0;
         for (k = 0; k < 9; k++) {
-            line_progress_n = teams[player_team].line_progress[k] / 0xa * local_2[k] + local_1[k];
+            line_progress_n = teams[player_team].line_progress[k] / 0xa * step_work[k] + this_first_work[k];
             if (teams[player_team].line_done[k].design >= line_progress_n >> 1) {
                 strcat((int)text_a, *(int *)(research_line_names + k * 4));
                 strcat((int)text_a, ",");

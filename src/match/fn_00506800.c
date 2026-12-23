@@ -18,20 +18,20 @@ struct player_record {
 
 extern struct player_record link_players[];
 
-int remove_link_player(int param_1)
+int remove_link_player(int player)
 {
     int i;
 
-    if (network_players[0] <= param_1) {
+    if (network_players[0] <= player) {
         return -1;
     }
-    for (i = param_1; network_players[0] > i; i++) {
+    for (i = player; network_players[0] > i; i++) {
         link_players[i] = link_players[i + 1];
         if (i + 1 == network_player[0]) {
             network_player[0]--;
         }
     }
-    if (param_1 == 0) {
+    if (player == 0) {
         link_players[0].data[0] = 1;
     }
 }

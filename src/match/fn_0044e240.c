@@ -14,18 +14,18 @@ void add_control(int value, int label, int x, int y, int tiles, int key, int key
 {
     int this_flag;
     int unread;
-    int local_6;
+    int middle_width_2;
     int this_label;
-    int local_10;
+    int this_button_height;
 
     this_flag = 0;
-    local_10 = 0x1a;
+    this_button_height = 0x1a;
     unread = 0;
     this_label = label;
     page_controls[control_count].tiles = tiles - 2;
     page_controls[control_count].value = value;
     page_controls[control_count].flags = 0;
-    local_6 = tiles - 2 << 5;
+    middle_width_2 = tiles - 2 << 5;
     tiles <<= 5;
     if (flags == 0x81) {
         this_flag = 1;
@@ -36,19 +36,19 @@ void add_control(int value, int label, int x, int y, int tiles, int key, int key
     }
     else {
         if ((*(int *)((char *)&flags + 1) & 1) != 0) {
-            x = page_width - 0x50 - local_6;
+            x = page_width - 0x50 - middle_width_2;
         }
         else {
             if ((*(int *)((char *)&flags + 1) & 2) != 0) {
-                x = (unsigned int)(page_width - 0x40 - local_6) >> 1;
+                x = (unsigned int)(page_width - 0x40 - middle_width_2) >> 1;
             }
             else {
                 if ((*(int *)((char *)&flags + 1) & 0x10) != 0) {
-                    x = (page_width - 0x50 - local_6) - 0x4a;
+                    x = (page_width - 0x50 - middle_width_2) - 0x4a;
                 }
                 else {
                     if ((*(int *)((char *)&flags + 1) & 0x20) != 0) {
-                        x = (page_width - 0x50 - local_6) - 0x94;
+                        x = (page_width - 0x50 - middle_width_2) - 0x94;
                     }
                     else {
                         if ((*(int *)((char *)&flags + 1) & 4) != 0) {
@@ -74,38 +74,38 @@ void add_control(int value, int label, int x, int y, int tiles, int key, int key
         if (flags == 0x11) {
             page_controls[control_count].type = 0x11;
             tiles = 0x1e;
-            local_10 = 0x1c;
+            this_button_height = 0x1c;
             flags = 0;
         }
         else {
             if ((flags & 2) != 0) {
                 page_controls[control_count].type = 2;
                 tiles = 0x20;
-                local_6 = -0x20;
+                middle_width_2 = -0x20;
             }
             else {
                 if ((flags & 8) != 0) {
                     page_controls[control_count].type = 8;
                     tiles = 0x14;
-                    local_10 = 0x14;
+                    this_button_height = 0x14;
                 }
                 else {
                     if ((flags & 0x10) != 0) {
                         page_controls[control_count].type = 0x10;
                         tiles = 0x14;
-                        local_10 = 0x14;
+                        this_button_height = 0x14;
                     }
                     else {
                         if ((flags & 0x20) != 0) {
                             page_controls[control_count].type = 0x20;
                             tiles = 0x14;
-                            local_10 = 0x14;
+                            this_button_height = 0x14;
                         }
                         else {
                             if ((flags & -0x8000) != 0) {
                                 page_controls[control_count].type = -0x8000;
                                 tiles = (page_controls[control_count].tiles + 2) * 0x14;
-                                local_10 = 0x14;
+                                this_button_height = 0x14;
                             }
                             else {
                                 page_controls[control_count].type = 1;
@@ -119,9 +119,9 @@ void add_control(int value, int label, int x, int y, int tiles, int key, int key
     page_controls[control_count].left = x + page_x;
     page_controls[control_count].top = y + page_y;
     page_controls[control_count].right = page_controls[control_count].left + tiles;
-    page_controls[control_count].bottom = page_controls[control_count].top + local_10;
+    page_controls[control_count].bottom = page_controls[control_count].top + this_button_height;
     if ((flags & 2) != 0) {
-        page_controls[control_count].refresh_right = page_controls[control_count].left + local_6 + 0x40;
+        page_controls[control_count].refresh_right = page_controls[control_count].left + middle_width_2 + 0x40;
     }
     else {
         page_controls[control_count].refresh_right = page_controls[control_count].right;

@@ -5,12 +5,12 @@ int count_spares_teams(char);
 
 int computer_spares_contract_length(char parts_supplier)
 {
-    int pp;
+    int teams_supplied;
 
-    pp = count_spares_teams(parts_supplier);
-    if (pp >= 5) {
+    teams_supplied = count_spares_teams(parts_supplier);
+    if (teams_supplied >= 5) {
         return 0x10;
     } else {
-        return (5 - pp) * 2 + 0x10;
+        return (5 - teams_supplied) * 2 + 0x10;
     }
 }

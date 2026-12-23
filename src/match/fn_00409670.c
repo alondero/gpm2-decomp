@@ -17,7 +17,7 @@ extern int palette_is_black();
 void draw_see_through_picture(int picture, int x, int y, int width, int height, int pictures, int shade)
 {
     int this_unread;
-    int local_7[13];
+    int shade_rows[13];
     int a;
     int p;
     int mixed_picture_n;
@@ -27,24 +27,24 @@ void draw_see_through_picture(int picture, int x, int y, int width, int height, 
     saved_n = saved_screen;
     this_pictures = pictures;
     mixed_picture_n = (int)mixed_picture;
-    local_7[0] = 0;
-    local_7[1] = 0;
-    local_7[2] = 0x100;
-    local_7[3] = 0x400;
-    local_7[4] = 0x500;
-    local_7[5] = 0x600;
-    local_7[6] = 0x700;
-    local_7[7] = 0x800;
-    local_7[8] = 0x900;
-    local_7[9] = 0xc00;
-    local_7[10] = 0xd00;
-    local_7[11] = 0xe00;
-    local_7[12] = 0xf00;
-    this_unread = (int)&local_7[0];
+    shade_rows[0] = 0;
+    shade_rows[1] = 0;
+    shade_rows[2] = 0x100;
+    shade_rows[3] = 0x400;
+    shade_rows[4] = 0x500;
+    shade_rows[5] = 0x600;
+    shade_rows[6] = 0x700;
+    shade_rows[7] = 0x800;
+    shade_rows[8] = 0x900;
+    shade_rows[9] = 0xc00;
+    shade_rows[10] = 0xd00;
+    shade_rows[11] = 0xe00;
+    shade_rows[12] = 0xf00;
+    this_unread = (int)&shade_rows[0];
     saved_n += y * 0x280 + x;
     this_pictures += height * width * picture;
     if (palette_is_black() != 0) {
-        this_unread = (int)&local_7[6];
+        this_unread = (int)&shade_rows[6];
     }
     for (a = 0; a < height; a++) {
         for (p = 0; p < width; p++) {

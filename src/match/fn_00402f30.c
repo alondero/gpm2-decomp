@@ -8,20 +8,20 @@ extern int unused_1;
 void fill_bitmap_row(int *bitmap, int screen, int row, int colour)
 {
     int colour_k;
-    int mm;
+    int rows;
     int b;
-    int ww;
-    int gg;
+    int visible_width;
+    int stride;
 
-    gg = 0x280;
-    ww = 0x27e;
-    mm = bitmap[2];
-    if (mm > 0) {
-        colour_k = (mm - 1 - row) * gg + screen;
+    stride = 0x280;
+    visible_width = 0x27e;
+    rows = bitmap[2];
+    if (rows > 0) {
+        colour_k = (rows - 1 - row) * stride + screen;
     } else {
-        colour_k = row * gg + screen;
+        colour_k = row * stride + screen;
     }
-    for (b = 0; ww > b; b++) {
+    for (b = 0; visible_width > b; b++) {
         *(char *)colour_k = (char)colour;
         colour_k++;
     }

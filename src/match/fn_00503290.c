@@ -5,10 +5,10 @@ void close_timed_notice();
 void show_link_team_selection_panel();
 void show_link_play_panel();
 
-void connection_finished(int param_1)
+void connection_finished(int is_connected)
 {
     close_timed_notice();
-    if (param_1 != 0) {
+    if (is_connected != 0) {
         show_link_team_selection_panel();
     } else {
         show_link_play_panel();

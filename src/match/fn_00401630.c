@@ -11,7 +11,7 @@ int draw_number();
 int fill_rectangle();
 extern int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
-int paint_main_window(int param_1, int param_2)
+int paint_main_window(int window, int device)
 {
     if (memory_dc != 0) {
         if (mouse_readout_is_on == 1) {
@@ -21,7 +21,7 @@ int paint_main_window(int param_1, int param_2)
             draw_number(player_team, 0x20d, 0xdf, 0);
             draw_number(page_subject, 0x20d, 0xf3, 0);
         }
-        WinGBitBlt(param_2, 0, 0, 0x27e, 0x1cb, memory_dc, 0, 0);
+        WinGBitBlt(device, 0, 0, 0x27e, 0x1cb, memory_dc, 0, 0);
     }
     return 1;
 }

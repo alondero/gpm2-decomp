@@ -13,7 +13,7 @@ void start_link_poll_timer();
 
 int start_direct_play()
 {
-    int pp;
+    int result;
 
     enough_players = 0;
     network_players = 0;
@@ -21,8 +21,8 @@ int start_direct_play()
     network_players = 0;
     direct_play_host_left = 0;
     game_identifier = (int)chosen_game_identifier;
-    pp = create_network_game(chosen_game_identifier);
-    if (pp < 0) {
+    result = create_network_game(chosen_game_identifier);
+    if (result < 0) {
         return 0;
     }
     start_link_poll_timer(0);

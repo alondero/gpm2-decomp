@@ -12,7 +12,7 @@ int sponsor_is_available(int team, int sponsor)
     int this_count;
     int unread_8;
     int other_team;
-    int local_1;
+    int needed;
 
     unread_8 = 0;
     other_team = 0;
@@ -34,8 +34,8 @@ int sponsor_is_available(int team, int sponsor)
     if (sponsors[sponsor].wealth != 4 && 0xe - (4 - sponsors[sponsor].wealth) * 2 <= teams[team].last_position) {
         return 0;
     }
-    *(short *)&local_1 = *(int *)(interest_wanted + sponsors[sponsor].wealth * 4);
-    if (teams[team].sponsor_interest[sponsor] <= (unsigned short)local_1 >> 1) {
+    *(short *)&needed = *(int *)(interest_wanted + sponsors[sponsor].wealth * 4);
+    if (teams[team].sponsor_interest[sponsor] <= (unsigned short)needed >> 1) {
         return 0;
     }
     if (sponsors[sponsor].money_left <= 0x3e8) {

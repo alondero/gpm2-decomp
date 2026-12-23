@@ -26,22 +26,22 @@ void show_contract_changes(void)
 {
     struct mid_frame {
         unsigned char trimmed [132];
-        int local_19c;
+        int change;
         UINT string_id;
-        int *local_194;
+        int *entry;
     } mm;
     struct head_frame {
         int driver;
     } ww;
     int c;
     char text_9 [400];
-    mm.local_194 = &ended_contracts + 1;
+    mm.entry = &ended_contracts + 1;
     for (c = 0; c < ended_contracts; c = c + 1) {
-        mm.local_19c = *mm.local_194;
-        mm.local_194 = mm.local_194 + 1;
-        ww.driver = *mm.local_194;
-        mm.local_194 = mm.local_194 + 1;
-        switch(mm.local_19c) {
+        mm.change = *mm.entry;
+        mm.entry = mm.entry + 1;
+        ww.driver = *mm.entry;
+        mm.entry = mm.entry + 1;
+        switch(mm.change) {
         case 0:
             trim_name(&designer_names + ww.driver * 0x14, mm.trimmed);
             mm.string_id = 0x23fd;
@@ -62,13 +62,13 @@ void show_contract_changes(void)
         sprintf(text_9, load_text(mm.string_id), mm.trimmed);
         show_message_box(main_window, text_9, load_title(0x2201), 0);
     }
-    mm.local_194 = &stand_in_drivers + 1;
+    mm.entry = &stand_in_drivers + 1;
     for (c = 0; c < stand_in_drivers; c = c + 1) {
-        mm.local_19c = *mm.local_194;
-        mm.local_194 = mm.local_194 + 1;
-        ww.driver = *mm.local_194;
-        mm.local_194 = mm.local_194 + 1;
-        sprintf(text_9, load_text(0x23a0), load_title(mm.local_19c + 0x134), driver_name(ww.driver));
+        mm.change = *mm.entry;
+        mm.entry = mm.entry + 1;
+        ww.driver = *mm.entry;
+        mm.entry = mm.entry + 1;
+        sprintf(text_9, load_text(0x23a0), load_title(mm.change + 0x134), driver_name(ww.driver));
         show_message_box(main_window, text_9, load_title(0x2201), 0);
     }
     stand_in_drivers = 0;

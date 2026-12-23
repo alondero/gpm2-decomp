@@ -27,7 +27,7 @@ int close_windows(void);
 
 void confirm_restart(void)
 {
-    int iVar1;
+    int was_black;
 
     if (show_message(main_window, load_text(0x12ec), load_title(0x12ed), 0x31) == 1) {
         if (network_mode != 0) {
@@ -36,13 +36,13 @@ void confirm_restart(void)
         else {
             close_windows();
             GetSystemMenu(main_window, 1);
-            iVar1 = palette_is_black();
-            if (iVar1 != 0) {
+            was_black = palette_is_black();
+            if (was_black != 0) {
                 fade_to_black(no_key_action);
             }
             reset_game_data();
             show_career_options_page();
-            if (iVar1 != 0) {
+            if (was_black != 0) {
                 load_backdrop("dumgame.pcx", 0x104);
             }
         }

@@ -17,10 +17,10 @@ void draw_3d_bar(int x, int y, int width, int height, int depth_x, int depth_y,
         HGDIOBJ old_object;
         int y;
         int coord [8];
-        int local_8;
+        int right;
     } f;
 
-    f.local_8 = width + x;
+    f.right = width + x;
     f.y = y;
     GetPaletteEntries(palette, 0, 0x100, f.colours);
     f.brush_first = CreateSolidBrush(RGB(f.colours[front_colour].peRed, f.colours[front_colour].peGreen, f.colours[front_colour].peBlue));

@@ -18,14 +18,14 @@ int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
 unsigned int create_movie_picture(unsigned int colours)
 {
-    unsigned char local_42c [1064];
+    unsigned char bitmap_info [1064];
 
     movie_dc = (HDC)create_movie_dc(0x140, 200);
     if (movie_dc != (HDC)0x0) {
         movie_bitmap = SelectObject(movie_dc, old_bitmap);
         if (movie_bitmap != (HGDIOBJ)0x0) {
             if (SelectObject(movie_dc, movie_bitmap) != (HGDIOBJ)0x0) {
-                movie_pixels = WinGGetDIBPointer(movie_bitmap, local_42c);
+                movie_pixels = WinGGetDIBPointer(movie_bitmap, bitmap_info);
                 if (movie_pixels != 0) {
                     WinGSetDIBColorTable(movie_dc, 0, 0x100, colours);
                     return 1;

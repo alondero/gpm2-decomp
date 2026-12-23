@@ -6,7 +6,7 @@ void release_input();
 void set_cursor();
 void confirm_restart();
 
-void __stdcall ask_to_restart_timer(int param_1, int param_2, int param_3, int param_4)
+void __stdcall ask_to_restart_timer(int window, int message, int timer, int time)
 {
     stop_link_timer();
     release_input();

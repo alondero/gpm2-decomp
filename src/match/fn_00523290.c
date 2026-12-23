@@ -13,8 +13,8 @@ __declspec(dllimport) int __stdcall ModifyMenuA(int, int, int, int, int);
 void rename_options_menu()
 {
     int menu_8;
-    int mm;
+    int menu;
 
     menu_8 = GetSystemMenu(main_window, 0);
-    ModifyMenuA(mm, 7, 0x401, 0, load_text(0x2523));
+    ModifyMenuA(menu, 7, 0x401, 0, load_text(0x2523));
 }

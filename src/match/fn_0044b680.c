@@ -28,7 +28,7 @@ extern int ask_master_or_slave();
 
 void old_link_play_panel_action(void)
 {
-    int local_8;
+    int answer;
 
     if (panel_control < 3) {
         if (page_choice_1 == 1) {
@@ -94,8 +94,8 @@ void old_link_play_panel_action(void)
         case 2:
             link_choice = 2;
             use_game_link_handlers();
-            local_8 = ask_master_or_slave();
-            switch (local_8) {
+            answer = ask_master_or_slave();
+            switch (answer) {
             case 3:
                 tell_players_leaving();
                 show_career_options_page();
@@ -106,10 +106,10 @@ void old_link_play_panel_action(void)
             case 1:
             case 2:
                 create_chat_window();
-                start_network_game(local_8);
+                start_network_game(answer);
                 break;
             }
-            switch (local_8) {
+            switch (answer) {
             case 1:
             case 3:
                 break;
@@ -135,9 +135,9 @@ void old_link_play_panel_action(void)
     case 3:
     case 4:
         if (panel_control - 2 != page_choice_1) {
-            local_8 = page_choice_1;
+            answer = page_choice_1;
             page_choice_1 = panel_control - 2;
-            draw_wide_button(panel_controls[local_8 + 2].left, (local_8 - 1) * 0x1e + panel_y + 0x20, 3, 0, 0x3a9a, local_8 - 1, 1);
+            draw_wide_button(panel_controls[answer + 2].left, (answer - 1) * 0x1e + panel_y + 0x20, 3, 0, 0x3a9a, answer - 1, 1);
             draw_wide_button(panel_controls[page_choice_1 + 2].left, (page_choice_1 - 1) * 0x1e + panel_y + 0x20, 3, 1, 0x3a9a, page_choice_1 - 1, 1);
             FUN_0044b5d0(1);
             set_link_play_buttons(1);

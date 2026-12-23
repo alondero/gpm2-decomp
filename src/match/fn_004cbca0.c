@@ -11,13 +11,13 @@ int invent_replacement(void);
 int rand();
 int strcpy();
 
-void invent_department_head(int team, int param_2)
+void invent_department_head(int team, int role)
 {
     struct contract *pointer;
 
-    staff_kind = (unsigned char)param_2;
+    staff_kind = (unsigned char)role;
     invent_replacement();
-    pointer = &teams[team].contracts[param_2 - 4];
+    pointer = &teams[team].contracts[role - 4];
     pointer->person = 0x20;
     pointer->races = 1;
     pointer->salary = 25000;

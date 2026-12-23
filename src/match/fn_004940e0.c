@@ -14,7 +14,7 @@ unsigned int car_is_running(int car);
 
 unsigned int draw_car_on_track(unsigned int car)
 {
-    int local_c;
+    int car_picture;
     int picture;
 
     if ((car_is_running(car) != 0) && (cars[car].hidden == 0)) {
@@ -22,15 +22,15 @@ unsigned int draw_car_on_track(unsigned int car)
             * 0x10 + (int)cars[car].heading;
         if ((race_flags & 0x10) != 0) {
             if (cars[car].team != race_team) {
-                local_c = 0;
+                car_picture = 0;
                 picture = cars[car].heading + 0x50;
                 if ((network_mode != 0) &&
                     (teams[cars[car].team].control == 1)) {
-                    local_c = 4;
+                    car_picture = 4;
                 }
             }
             else {
-                local_c = cars[car].seat + 1;
+                car_picture = cars[car].seat + 1;
             }
         }
         if ((cars[car].track_position & 3) != 0) {
@@ -42,7 +42,7 @@ unsigned int draw_car_on_track(unsigned int car)
                 (int)cars[car].y, 8, 8, &car_pictures + 0x36b0);
         }
         if ((race_flags & 0x10) != 0) {
-            switch(local_c) {
+            switch(car_picture) {
             case 1:
                 draw_bevel((int)cars[car].x,
                     (int)cars[car].y,

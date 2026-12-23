@@ -21,16 +21,16 @@ extern int __fastcall read_serial_buffer(int, int, int, int);
 
 char send_serial_packet(char kind)
 {
-    unsigned char local_2;
-    int local_1;
+    unsigned char start_mark;
+    int question;
 #pragma pack(push, 1)
     struct {
-        char local_24;
+        char kind;
         char pad_1[1];
-        int local_22;
+        int header_size;
         char pad_2[4];
         int flag;
-        int local_16;
+        int data_size;
         char pad_3[2];
     } record_4;
 #pragma pack(pop)
@@ -42,15 +42,15 @@ char send_serial_packet(char kind)
     if (serial_send_is_running != 0) {
         return 0;
     }
-    local_1 = (int)(outgoing_packet + 0x17);
-    if (outgoing_packet_kind == 2 && (&outgoing_packet_kind)[3] == 3 && notice_is_open() == 0 && *(int *)(local_1 + 0x10) == 0x75) {
+    question = (int)(outgoing_packet + 0x17);
+    if (outgoing_packet_kind == 2 && (&outgoing_packet_kind)[3] == 3 && notice_is_open() == 0 && *(int *)(question + 0x10) == 0x75) {
         return 1;
     }
     serial_send_is_running = 1;
 LAB_00508617:
     ;
-    local_2 = 0xab;
-    (*(int (__fastcall *)(int, int))*(int *)(this_port + 0x24))(this_port, local_2);
+    start_mark = 0xab;
+    (*(int (__fastcall *)(int, int))*(int *)(this_port + 0x24))(this_port, start_mark);
     read_serial_buffer(this_port, (int)packet_buffer, 1, 0xc8);
     if ((unsigned int)*(int *)(this_port + 0x18) > 0) {
         *(char *)(packet_buffer + *(int *)(this_port + 0x18)) = 0;
@@ -115,17 +115,17 @@ LAB_00508617:
             send_file_over_serial();
         }
         if (link_packet_handler != 0) {
-            *(struct block_18 *)&record_4.local_24 = *(struct block_18 *)(outgoing_packet + 5);
-            record_4.local_16 = record_4.local_22;
-            record_4.local_22 = 0xc;
-            record_4.local_24 = 1;
+            *(struct block_18 *)&record_4.kind = *(struct block_18 *)(outgoing_packet + 5);
+            record_4.data_size = record_4.header_size;
+            record_4.header_size = 0xc;
+            record_4.kind = 1;
             if (network_player == 0) {
                 record_4.flag = 1;
             }
             else {
                 record_4.flag = 0;
             }
-            (*(int (*)())link_packet_handler)((int)&record_4.local_24, (int)(outgoing_packet + 5));
+            (*(int (*)())link_packet_handler)((int)&record_4.kind, (int)(outgoing_packet + 5));
         }
         break;
     }

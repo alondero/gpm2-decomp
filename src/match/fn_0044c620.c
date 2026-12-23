@@ -21,7 +21,7 @@ int start_network_transfer(unsigned int target, unsigned int flags, unsigned int
 int close_notice(void);
 int strcpy();
 
-void team_choice_answered(int param_1)
+void team_choice_answered(int message)
 {
     int mode_2;
     int *this_entry;
@@ -31,8 +31,8 @@ void team_choice_answered(int param_1)
 
     the_row = 0;
     this_available = 1;
-    mode_2 = *(int *)(param_1 + 0x10);
-    this_entry = (int *)(param_1 + 0x20);
+    mode_2 = *(int *)(message + 0x10);
+    this_entry = (int *)(message + 0x20);
     for (; the_row < 4; the_row = the_row + 1) {
         if (this_entry[5] != 0) {
             switch (mode_2) {

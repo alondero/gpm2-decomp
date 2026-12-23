@@ -6,7 +6,7 @@ void set_cursor();
 void release_input();
 void confirm_exit();
 
-void __stdcall confirm_exit_timer(int param_1, int param_2, int param_3, int param_4)
+void __stdcall confirm_exit_timer(int window, int message, int timer, int time)
 {
     stop_link_timer();
     set_cursor(0x7f00);

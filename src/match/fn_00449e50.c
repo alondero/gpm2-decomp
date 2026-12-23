@@ -14,25 +14,25 @@ int strcpy();
 
 void play_next_test_movie(void)
 {
-    unsigned char *local_3c[7];
+    unsigned char *movie_names[7];
     char the_text[20];
     char text_2[8];
     int the_flag;
 
-    local_3c[0] = "spin";
-    local_3c[1] = "pits";
-    local_3c[2] = "tens";
-    local_3c[3] = "tyre";
-    local_3c[4] = "cheq";
-    local_3c[5] = "eng";
-    local_3c[6] = "crsh";
+    movie_names[0] = "spin";
+    movie_names[1] = "pits";
+    movie_names[2] = "tens";
+    movie_names[3] = "tyre";
+    movie_names[4] = "cheq";
+    movie_names[5] = "eng";
+    movie_names[6] = "crsh";
     the_flag = 0;
     if (test_movie_team >= 7) {
         text_2[0] = test_movie_team + 0x3a;
         text_2[1] = 0;
     }
     else {
-        strcpy(text_2, local_3c[test_movie_team]);
+        strcpy(text_2, movie_names[test_movie_team]);
     }
     sprintf(the_text, "f:\\gpm2\\flis\\%s%cpal.fli", text_2, test_movie_palette + 0x41);
     fill_area(0, 0, 100, 0x14, 0xb);

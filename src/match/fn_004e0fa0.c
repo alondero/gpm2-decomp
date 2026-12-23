@@ -38,7 +38,7 @@ draw_text_file(LPCSTR name, unsigned int x, unsigned int y, unsigned int font,
     unsigned int colour)
 {
     char the_name [100];
-    char *ww;
+    char *letter;
     UINT bytes_read_6;
     int a;
     HFILE file_2;
@@ -62,18 +62,18 @@ draw_text_file(LPCSTR name, unsigned int x, unsigned int y, unsigned int font,
         }
         bytes_read_6 = _lread(file_2, &text_file_buffer, 5000);
         _lclose(file_2);
-        ww = &text_file_buffer;
+        letter = &text_file_buffer;
         for (a = 0; a < ((int)bytes_read_6); a = a + 1) {
-            if (*ww == '\r') {
-                *ww++ = ' ';
+            if (*letter == '\r') {
+                *letter++ = ' ';
             }
-            else if (*ww == '\n') {
-                *ww++ = '~';
+            else if (*letter == '\n') {
+                *letter++ = '~';
             }
-            else if (*ww == 26) break;
-            else ww++;
+            else if (*letter == 26) break;
+            else letter++;
         }
-        *ww = 0;
+        *letter = 0;
         break;
     }
     switch (advice_number) {

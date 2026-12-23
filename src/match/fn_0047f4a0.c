@@ -31,13 +31,13 @@ extern int show_advice_panel();
 
 void sponsors_time_page_action(void)
 {
-    int local_1c_a;
-    int local_18_b;
-    int row_a;
-    unsigned char local_10_f;
+    int new_time;
+    int clicked_sponsor;
+    int row_2;
+    unsigned char most_time;
     char unread_8;
-    int local_8;
-    int local_4_l;
+    int time_spent;
+    int slider;
 
     sponsors_time_opened = 1;
     switch (active_control) {
@@ -70,15 +70,15 @@ void sponsors_time_page_action(void)
     case 8:
     case 9:
         unsaved_changes = 1;
-        local_8 = (int)(&teams[player_team].merchandising_time);
+        time_spent = (int)(&teams[player_team].merchandising_time);
         if (active_control == 8) {
-            if (*(unsigned char *)(local_8) < 0x64) {
-                (*(char *)(local_8))++;
+            if (*(unsigned char *)(time_spent) < 0x64) {
+                (*(char *)(time_spent))++;
             }
         }
         else {
-            if (*(unsigned char *)(local_8) > 0) {
-                (*(char *)(local_8))--;
+            if (*(unsigned char *)(time_spent) > 0) {
+                (*(char *)(time_spent))--;
             }
         }
         draw_merchandising_time(1);
@@ -89,41 +89,41 @@ void sponsors_time_page_action(void)
         }
         else {
             unsaved_changes = 1;
-            local_4_l = (mouse_x - page_controls[active_control].left) - 0x19;
-            row_a = (active_control - 0xa) / 3;
-            local_18_b = *(int *)(sponsor_order + (page_choice_1 + row_a) * 4);
-            local_8 = (int)(teams[player_team].sponsor_time[local_18_b]);
-            unread_8 = *(char *)(local_8);
+            slider = (mouse_x - page_controls[active_control].left) - 0x19;
+            row_2 = (active_control - 0xa) / 3;
+            clicked_sponsor = *(int *)(sponsor_order + (page_choice_1 + row_2) * 4);
+            time_spent = (int)(teams[player_team].sponsor_time[clicked_sponsor]);
+            unread_8 = *(char *)(time_spent);
             switch (active_control % 3) {
             case 1:
-                if (*(unsigned char *)(local_8) < 0x64) {
-                    local_1c_a = *(unsigned char *)(local_8) + 1;
+                if (*(unsigned char *)(time_spent) < 0x64) {
+                    new_time = *(unsigned char *)(time_spent) + 1;
                 }
                 else {
-                    local_1c_a = 0x64;
+                    new_time = 0x64;
                 }
                 break;
             case 2:
-                if (*(unsigned char *)(local_8) > 0) {
-                    local_1c_a = *(unsigned char *)(local_8) - 1;
+                if (*(unsigned char *)(time_spent) > 0) {
+                    new_time = *(unsigned char *)(time_spent) - 1;
                 }
                 else {
-                    local_1c_a = 0;
+                    new_time = 0;
                 }
                 break;
             case 0:
-                local_1c_a = local_4_l;
+                new_time = slider;
                 break;
             }
-            local_10_f = sponsors_free_time(player_team) + *(unsigned char *)(local_8);
-            local_1c_a = (local_10_f < local_1c_a ? local_10_f : local_1c_a) > 0 ? (local_10_f < local_1c_a ? local_10_f : local_1c_a) : 0;
-            if (local_10_f - local_1c_a > 0) {
-                *(char *)(local_8) = (char)local_1c_a;
+            most_time = sponsors_free_time(player_team) + *(unsigned char *)(time_spent);
+            new_time = (most_time < new_time ? most_time : new_time) > 0 ? (most_time < new_time ? most_time : new_time) : 0;
+            if (most_time - new_time > 0) {
+                *(char *)(time_spent) = (char)new_time;
             }
             else {
-                *(char *)(local_8) = (char)local_10_f;
+                *(char *)(time_spent) = (char)most_time;
             }
-            draw_sponsor_time(row_a, 1);
+            draw_sponsor_time(row_2, 1);
             draw_sponsors_free_time(1);
         }
         return;

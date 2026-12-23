@@ -41,45 +41,45 @@ void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int chose
 {
     int i;
     int unread_a;
-    int tt;
-    int left_2;
-    int ww;
-    int jj;
+    int y;
+    int left_8;
+    int height;
+    int line_width;
     int unread_8;
     int right_9;
 
     i = 0;
-    left_2 = page_controls[control].left;
-    tt = page_controls[control].top;
+    left_8 = page_controls[control].left;
+    y = page_controls[control].top;
     right_9 = page_controls[control].right;
     toolbar_menu_control = control;
     draw_toolbar_button(toolbar_menu_control, 0x42);
     toolbar_menu_width = 0x50;
     for (; i < (int)(unsigned int)(unsigned char)(&toolbar_menu_lines)[menu]; i = i + 1) {
-        jj = text_width(load_text(*(int *)(&toolbar_menu_strings + (unsigned int)menu * 4) + i), 0) + 0x20;
-        if (toolbar_menu_width < jj) {
-            toolbar_menu_width = jj;
+        line_width = text_width(load_text(*(int *)(&toolbar_menu_strings + (unsigned int)menu * 4) + i), 0) + 0x20;
+        if (toolbar_menu_width < line_width) {
+            toolbar_menu_width = line_width;
         }
     }
     toolbar_menu_first_picture = 0;
     for (i = 0; i < (int)(unsigned int)menu; i = i + 1) {
         toolbar_menu_first_picture = toolbar_menu_first_picture + (unsigned int)(unsigned char)(&toolbar_menu_lines)[i] * 2;
     }
-    if (toolbar_menu_width + left_2 > 0x27e) {
-        left_2 = right_9 - toolbar_menu_width;
+    if (toolbar_menu_width + left_8 > 0x27e) {
+        left_8 = right_9 - toolbar_menu_width;
     }
-    if (left_2 < 0) {
-        left_2 = 0;
+    if (left_8 < 0) {
+        left_8 = 0;
     }
-    ww = (unsigned int)(unsigned char)(&toolbar_menu_lines)[menu] * 0x10;
-    if (0x1cb < page_controls[control].bottom + ww) {
-        tt = page_controls[control].top - ww;
+    height = (unsigned int)(unsigned char)(&toolbar_menu_lines)[menu] * 0x10;
+    if (0x1cb < page_controls[control].bottom + height) {
+        y = page_controls[control].top - height;
     }
     else {
-        tt = page_controls[control].bottom;
+        y = page_controls[control].bottom;
     }
-    if (tt < 0x15) {
-        tt = 0x15;
+    if (y < 0x15) {
+        y = 0x15;
     }
     unread_8 = toolbar_menu_width;
     drop_down_is_from_icon = 0;
@@ -94,12 +94,12 @@ void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int chose
     panel_flags = panel_flags | 4;
     panel_x = 0;
     panel_y = 0;
-    menu_left = (unsigned short)left_2;
-    menu_top = (unsigned short)tt;
+    menu_left = (unsigned short)left_8;
+    menu_top = (unsigned short)y;
     for (i = 0; i < (int)(unsigned int)(unsigned char)(&toolbar_menu_lines)[menu]; i = i + 1)
     {
-        add_panel_drag_hotspot(i, menu_left, tt, toolbar_menu_width, 0x10);
-        tt = tt + 0x10;
+        add_panel_drag_hotspot(i, menu_left, y, toolbar_menu_width, 0x10);
+        y = y + 0x10;
     }
     add_panel_drag_hotspot(0xffffffff, 0, 0, 0x280, 0x1cc);
     add_panel_hotspot_key(0x15, 0, 0, 1, 1, 0x4026);

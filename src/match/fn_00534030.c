@@ -79,14 +79,14 @@ extern int memcpy();
 extern int strcpy();
 __declspec(dllimport) int wsprintfA();
 
-int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, int param_5, int data, int param_7, int param_8)
+int __stdcall dde_callback(int type, int format, int lparam, int topic, int item, int data, int data_1, int data_2)
 {
     int this_result;
     int this_machine;
 #pragma pack(push, 1)
     struct {
-        char local_238[11];
-        int local_22d;
+        char joiner[11];
+        int machine;
         char pad_1[9];
     } the_record;
 #pragma pack(pop)
@@ -95,10 +95,10 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
     char text[200];
     int f;
     int this_lparam;
-    char local_8[128];
+    char the_asked_name[128];
     int this_wparam;
 
-    switch ((unsigned int)param_1) {
+    switch ((unsigned int)type) {
     case 0x8080:
         dde_waiting = 0;
         if (data != 0) {
@@ -109,17 +109,17 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
         }
         break;
     case 0x20b0:
-        if (DdeCmpStringHandles(param_5, team_names_used_string) == 0) {
+        if (DdeCmpStringHandles(item, team_names_used_string) == 0) {
             DdePostAdvise(dde_instance, dde_topic, teams_topic);
             return 0;
         }
         return 1;
     case 0x4010:
-        if (param_2 != 1) {
+        if (format != 1) {
             return 0;
         }
         this_wparam = DdeGetData(data, 0, 0, 0);
-        if (DdeCmpStringHandles(param_5, teams_topic) == 0) {
+        if (DdeCmpStringHandles(item, teams_topic) == 0) {
             switch (dde_request) {
             case 4:
                 DdeGetData(data, (int)link_machines, link_machine_size << 2, 0);
@@ -145,7 +145,7 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
             }
         }
         else {
-            if (DdeCmpStringHandles(param_5, here_we_go_topic) == 0) {
+            if (DdeCmpStringHandles(item, here_we_go_topic) == 0) {
                 switch (dde_request) {
                 case 4:
                     DdeClientTransaction(0, 0, dde_conversation, here_we_go_topic, 1, 0x8048, -1, 0);
@@ -182,12 +182,12 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
         if (*(int *)new_machine == 4) {
             return 0;
         }
-        DdeQueryStringA(dde_instance, param_5, (int)local_8, 0x80, 0);
-        if (lstrcmpA((int)local_8, app_title) != 0) {
+        DdeQueryStringA(dde_instance, item, (int)the_asked_name, 0x80, 0);
+        if (lstrcmpA((int)the_asked_name, app_title) != 0) {
             return 0;
         }
-        DdeQueryStringA(dde_instance, param_4, (int)local_8, 0x80, 0);
-        if (lstrcmpA((int)local_8, (int)dde_topic_name) != 0) {
+        DdeQueryStringA(dde_instance, topic, (int)the_asked_name, 0x80, 0);
+        if (lstrcmpA((int)the_asked_name, (int)dde_topic_name) != 0) {
             return 0;
         }
         return 1;
@@ -195,10 +195,10 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
         dde_conversation = lparam;
         return 0;
     case 0x4090:
-        if (param_2 != 1) {
+        if (format != 1) {
             return 0;
         }
-        if (DdeCmpStringHandles(param_5, can_send_string) == 0) {
+        if (DdeCmpStringHandles(item, can_send_string) == 0) {
             DdeGetData(data, (int)&the_machine, 2, 0);
             send_next_dde_packet(the_machine);
             return 0x8000;
@@ -206,7 +206,7 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
         this_wparam = DdeGetData(data, 0, 0, 0);
         if (allocate((int)&this_lparam, this_wparam) == 0) {
             DdeGetData(data, this_lparam, this_wparam, 0);
-            if (DdeCmpStringHandles(param_5, joiner_string) == 0) {
+            if (DdeCmpStringHandles(item, joiner_string) == 0) {
                 *(int *)new_machine = find_free_machine();
                 strcpy((int)(link_machines[*(int *)new_machine].name), this_lparam);
                 link_machines[*(int *)new_machine].conversation = lparam;
@@ -218,7 +218,7 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
                 PostMessageA(connection_window, 0x464, 0, lparam);
             }
             else {
-                if (DdeCmpStringHandles(param_5, team_name_string) == 0) {
+                if (DdeCmpStringHandles(item, team_name_string) == 0) {
                     own_machine = find_machine_by_conversation(lparam);
                     wsprintfA((int)(link_machines[own_machine].team_name), this_lparam);
                     list_machines(host_dialog);
@@ -226,19 +226,19 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
                     DdePostAdvise(dde_instance, dde_topic, teams_topic);
                 }
                 else {
-                    if (DdeCmpStringHandles(param_5, player_ready_string) == 0) {
+                    if (DdeCmpStringHandles(item, player_ready_string) == 0) {
                         own_machine = find_machine(this_lparam);
                         link_machines[own_machine].difficulty = *(int *)(this_lparam + 0x36);
                         link_machines[own_machine].team = *(int *)(this_lparam + 0x32);
                     }
                     else {
-                        if (DdeCmpStringHandles(param_5, test_connection_string) == 0) {
+                        if (DdeCmpStringHandles(item, test_connection_string) == 0) {
                             if (dde_request == 2) {
                                 return 0;
                             }
                         }
                         else {
-                            if (DdeCmpStringHandles(param_5, slave_leaving_string) == 0) {
+                            if (DdeCmpStringHandles(item, slave_leaving_string) == 0) {
                                 own_machine = find_machine(this_lparam);
                                 memcpy((int)received_machines, (int)link_machines, 0x118);
                                 *(int *)known_machine_count = 0;
@@ -261,8 +261,8 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
                             }
                             else {
                                 PostMessageA(connection_window, 0x466, this_wparam, this_lparam);
-                                DdeGetData(data, (int)the_record.local_238, 0x16, 0);
-                                this_machine = the_record.local_22d;
+                                DdeGetData(data, (int)the_record.joiner, 0x16, 0);
+                                this_machine = the_record.machine;
                                 send_next_dde_packet(this_machine);
                                 receive_dde_packet(data);
                             }
@@ -277,7 +277,7 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
     case 0x1030:
         return 1;
     case 0x2022:
-        if (DdeCmpStringHandles(param_5, packet_topic) == 0) {
+        if (DdeCmpStringHandles(item, packet_topic) == 0) {
             if (lparam == 0) {
                 break;
             }
@@ -291,12 +291,12 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
             }
         }
         else {
-            if (DdeCmpStringHandles(param_5, teams_topic) == 0) {
+            if (DdeCmpStringHandles(item, teams_topic) == 0) {
                 dde_teams_data = DdeCreateDataHandle(dde_instance, (int)link_machines, 0x118, 0, teams_topic, 1, 0);
                 return dde_teams_data;
             }
             else {
-                if (DdeCmpStringHandles(param_5, here_we_go_topic) == 0) {
+                if (DdeCmpStringHandles(item, here_we_go_topic) == 0) {
                     dde_teams_data = DdeCreateDataHandle(dde_instance, here_we_go_data, 4, 0, here_we_go_topic, 1, 0);
                     return dde_teams_data;
                 }

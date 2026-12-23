@@ -13,9 +13,9 @@ void link_failed();
 
 void watch_serial_link(void)
 {
-    int pp;
+    int wait_limit;
 
-    pp = baton_wait_ticks;
+    wait_limit = baton_wait_ticks;
     if (connecting_ticks > 0) {
         connecting_ticks++;
         if (connecting_ticks > 0xd3) {
@@ -37,10 +37,10 @@ void watch_serial_link(void)
         return;
     }
     if (network_player == 0) {
-        pp = baton_hold_ticks;
+        wait_limit = baton_hold_ticks;
     }
     ticks_without_baton++;
-    if (ticks_without_baton > pp) {
+    if (ticks_without_baton > wait_limit) {
         write_link_packet(1, 0);
     }
 }

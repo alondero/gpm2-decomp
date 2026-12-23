@@ -18,19 +18,19 @@ extern int car_is_running();
 void draw_cars_on_track(int clear_first, int redraw)
 {
     int y_2;
-    int local_4;
+    int the_right_edge;
     int the_count;
     int x_2;
-    int local_8;
+    int bottom_edge;
     int this_car;
     int j;
     int i;
 
     the_count = 0;
     x_2 = 0x27f;
-    local_4 = 0;
+    the_right_edge = 0;
     y_2 = 0x1cb;
-    local_8 = 0;
+    bottom_edge = 0;
     if (race_view_on == 0 || windows[0].page_draw != (int)draw_race_page) {
     }
     else {
@@ -54,14 +54,14 @@ void draw_cars_on_track(int clear_first, int redraw)
         for (this_car = 0; car_count > this_car; this_car++) {
             if (draw_car_on_track(this_car) != 0) {
                 x_2 = cars[this_car].x < x_2 ? cars[this_car].x : x_2;
-                local_4 = cars[this_car].x + 8 > local_4 ? cars[this_car].x + 8 : local_4;
+                the_right_edge = cars[this_car].x + 8 > the_right_edge ? cars[this_car].x + 8 : the_right_edge;
                 y_2 = cars[this_car].y < y_2 ? cars[this_car].y : y_2;
-                local_8 = cars[this_car].y + 8 > local_8 ? cars[this_car].y + 8 : local_8;
+                bottom_edge = cars[this_car].y + 8 > bottom_edge ? cars[this_car].y + 8 : bottom_edge;
                 the_count++;
             }
         }
         if (redraw != 0) {
-            show_area(x_2, y_2, local_4 - x_2, local_8 - y_2);
+            show_area(x_2, y_2, the_right_edge - x_2, bottom_edge - y_2);
         }
     }
 }

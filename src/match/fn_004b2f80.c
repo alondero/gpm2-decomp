@@ -19,23 +19,23 @@ extern int strcpy();
 
 char load_speech(int tune, int text, int number)
 {
-    int the_mixer_wave;
-    int found_a;
+    int mixer_wave_2;
+    int found;
     char text_5[252];
     char text_6[228];
     int flag_n;
-    int text_3;
+    int this_text;
     int n;
-    int the_speech_wave;
-    unsigned int local_4;
+    int this_speech_wave;
+    unsigned int sample;
     int this_file;
 
     strcpy((int)text_5, text);
     strcpy((int)text_6, text);
-    found_a = strchr((int)text_6, 0x21);
-    if (found_a != 0) {
-        *(char *)(found_a) = 0;
-        text_3 = found_a + 1;
+    found = strchr((int)text_6, 0x21);
+    if (found != 0) {
+        *(char *)(found) = 0;
+        this_text = found + 1;
     }
     set_speech_path((int)text_6);
     this_file = _lopen((int)speech_file_name, 0);
@@ -57,17 +57,17 @@ char load_speech(int tune, int text, int number)
     }
     _hread(this_file, (int)(speech_wave + 0x38), speech_data_length);
     _lclose(this_file);
-    if (text_3 != 0) {
+    if (this_text != 0) {
         flag_n = 0;
         while (flag_n == 0) {
-            text = strchr(text_3, 0x21);
+            text = strchr(this_text, 0x21);
             if (text != 0 && *(char *)(text) != 0) {
-                strcpy((int)text_6, text_3);
-                found_a = strchr((int)text_6, 0x21);
-                if (found_a != 0) {
-                    *(char *)(found_a) = 0;
+                strcpy((int)text_6, this_text);
+                found = strchr((int)text_6, 0x21);
+                if (found != 0) {
+                    *(char *)(found) = 0;
                 }
-                text_3 = found_a + 1;
+                this_text = found + 1;
                 set_speech_path((int)text_6);
                 if ((char)append_speech(tune, (int)speech_file_name, number) == 0) {
                     return 0;
@@ -81,15 +81,15 @@ char load_speech(int tune, int text, int number)
     if (speech_length > 0x27100 || speech_length < 1) {
         return 0;
     }
-    the_speech_wave = (int)speech_wave;
-    the_speech_wave += 0x38;
-    the_mixer_wave = (int)mixer_wave;
+    this_speech_wave = (int)speech_wave;
+    this_speech_wave += 0x38;
+    mixer_wave_2 = (int)mixer_wave;
     for (n = 0; n < speech_length; n++) {
-        local_4 = ((&*(unsigned char *)(the_mixer_wave))[0]) + *(unsigned char *)(the_speech_wave);
-        *(unsigned int *)&local_4 >>= 1;
-        *(char *)(the_speech_wave) = (char)local_4;
-        the_speech_wave++;
-        the_mixer_wave++;
+        sample = ((&*(unsigned char *)(mixer_wave_2))[0]) + *(unsigned char *)(this_speech_wave);
+        *(unsigned int *)&sample >>= 1;
+        *(char *)(this_speech_wave) = (char)sample;
+        this_speech_wave++;
+        mixer_wave_2++;
     }
     append_speech(tune, "fade.wav", number);
     speech_time = (unsigned int)((speech_length - 0x38) * 0xa) / 0x2b11;

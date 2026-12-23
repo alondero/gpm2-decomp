@@ -14,22 +14,22 @@ extern int rand();
 void choose_next_calendar(void)
 {
     int k;
-    int local_8;
+    int added_track;
     int roll_3;
     int j;
     int this_roll;
     int unread_a;
     int roll_2;
     int roll_a;
-    int local_2;
+    int first_track_2;
     int roll_5;
-    int the_roll;
+    int roll_l;
     char buffer_k[80];
 
     roll_a = -2;
     roll_3 = (rand() << 4) / 0x7fff;
     unread_a = 2;
-    local_8 = -2;
+    added_track = -2;
     this_roll = 0;
     roll_5 = -1;
     goto LAB_004c8b94;
@@ -65,11 +65,11 @@ LAB_004c8b94:
 LAB_004c8c0b:
     ;
     do {
-        the_roll = rand() * rules.races_in_season / 0x7fff;
-    } while (the_roll == roll_3);
+        roll_l = rand() * rules.races_in_season / 0x7fff;
+    } while (roll_l == roll_3);
     roll_2 = rand() * 0x14 / 0x7fff;
     for (j = 0; rules.races_in_season > j; j++) {
-        if (rules.season_tracks[j] == roll_2 || roll_5 == roll_2 || rules.season_tracks[roll_3] == roll_2 || rules.season_tracks[the_roll] == roll_2) {
+        if (rules.season_tracks[j] == roll_2 || roll_5 == roll_2 || rules.season_tracks[roll_3] == roll_2 || rules.season_tracks[roll_l] == roll_2) {
             j = 0;
             roll_2++;
             if (roll_2 == 0x14) {
@@ -77,12 +77,12 @@ LAB_004c8c0b:
             }
         }
     }
-    local_2 = rules.season_tracks[roll_3];
+    first_track_2 = rules.season_tracks[roll_3];
     rules.season_tracks[roll_3] = roll_2;
     if (rand() * 0x64 / 0x7fff < 0x1e) {
         roll_a = rand() * 0x14 / 0x7fff;
         for (j = 0; rules.races_in_season > j; j++) {
-            if (rules.season_tracks[j] == roll_a || roll_5 == roll_a || roll_a == roll_2 || local_2 == roll_a || rules.season_tracks[roll_3] == roll_a || rules.season_tracks[the_roll] == roll_a) {
+            if (rules.season_tracks[j] == roll_a || roll_5 == roll_a || roll_a == roll_2 || first_track_2 == roll_a || rules.season_tracks[roll_3] == roll_a || rules.season_tracks[roll_l] == roll_a) {
                 j = 0;
                 roll_a++;
                 if (roll_a == 0x14) {
@@ -90,8 +90,8 @@ LAB_004c8c0b:
                 }
             }
         }
-        local_8 = rules.season_tracks[the_roll];
-        rules.season_tracks[the_roll] = roll_a;
+        added_track = rules.season_tracks[roll_l];
+        rules.season_tracks[roll_l] = roll_a;
     }
     memset((int)buffer_k, 0, 0x50);
     for (j = 0; rules.races_in_season > j; j++) {
@@ -117,6 +117,6 @@ LAB_004c8c0b:
         }
     }
     if (season_number != 9 || (rules.races_in_season) > race_index + 1) {
-        add_event(4, 0, 1, 4, roll_2, local_2, roll_a, local_8, roll_5, -1);
+        add_event(4, 0, 1, 4, roll_2, first_track_2, roll_a, added_track, roll_5, -1);
     }
 }

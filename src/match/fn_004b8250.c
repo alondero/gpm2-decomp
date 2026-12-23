@@ -7,10 +7,10 @@ extern int main_window;
 int sprintf();
 __declspec(dllimport) int __stdcall SetWindowTextA(int, char *);
 
-void show_sound_off_state(int param_1)
+void show_sound_off_state(int index)
 {
     char text[200];
 
-    sprintf(text, "S-OFF:restart_sound=%d    last_music_index=%d  index=%d", restart_sound, current_music, param_1);
+    sprintf(text, "S-OFF:restart_sound=%d    last_music_index=%d  index=%d", restart_sound, current_music, index);
     SetWindowTextA(main_window, text);
 }

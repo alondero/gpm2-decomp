@@ -13,22 +13,22 @@ extern int send_dde_packet();
 __declspec(dllimport) int __stdcall EndDialog(int, int);
 __declspec(dllimport) int __stdcall SendDlgItemMessageA(int, int, int, int, int);
 
-int __stdcall send_to_machine_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall send_to_machine_dialog(int handle, int message, int wparam, int lparam)
 {
-    int local_8;
+    int item;
     int this_lparam;
     int k;
     int the_wparam;
 
-    switch (param_2) {
+    switch (message) {
     case 0x110:
         centre_window(handle, connection_window);
         for (k = 1; dde_connections >= k; k++) {
-            local_8 = SendDlgItemMessageA(handle, 0x3eb, 0x180, 0, (int)(link_machines[k].name));
+            item = SendDlgItemMessageA(handle, 0x3eb, 0x180, 0, (int)(link_machines[k].name));
         }
         return 1;
     case 0x111:
-        switch (param_3) {
+        switch (wparam) {
         case 0x3ec:
             send_list_row = SendDlgItemMessageA(handle, 0x3eb, 0x188, 0, 0);
             send_list_row++;

@@ -23,23 +23,23 @@ struct block_63 { char bytes[63]; };
 
 int write_save_file(int name, int mode, int show_errors)
 {
-    char local_40[64];
-    int local_6;
-    int this_file;
+    char signature[64];
+    int succeeded;
+    int the_file;
 
-    *(struct block_63 *)local_40 = *(struct block_63 *)"GPM: Written by Steven Goodwin - (C) 1995 Edcom Ltd/Microprose";
-    this_file = _lcreat(name, 0);
-    if (this_file == -1) {
+    *(struct block_63 *)signature = *(struct block_63 *)"GPM: Written by Steven Goodwin - (C) 1995 Edcom Ltd/Microprose";
+    the_file = _lcreat(name, 0);
+    if (the_file == -1) {
         return 1;
     }
     if (mode == 0x100) {
-        local_6 = write_car_setup(this_file);
+        succeeded = write_car_setup(the_file);
         strcpy((int)(teams[player_team].setup_name[page_choice_2]), name);
     }
     else {
         if (session_type == 0 && (mode == 1 || mode == 0x80 || mode == 4)) {
-            if (write_link_game(this_file) != 0) {
-                local_6 = write_game_data(this_file);
+            if (write_link_game(the_file) != 0) {
+                succeeded = write_game_data(the_file);
             }
             if (show_errors != 0) {
                 strcpy(last_file_name, name);
@@ -47,34 +47,34 @@ int write_save_file(int name, int mode, int show_errors)
         }
         else {
             if (mode == 2) {
-                local_6 = write_game(this_file);
+                succeeded = write_game(the_file);
                 if (show_errors != 0) {
                     strcpy(last_custom_file_name, name);
                 }
             }
             else {
                 if (mode == 0x40) {
-                    FUN_004b07a0(this_file);
+                    FUN_004b07a0(the_file);
                 }
                 else {
                     if (mode == 0x80 || session_type != 0) {
-                        local_6 = 0;
-                        if (write_link_game(this_file) != 0 && write_game_data(this_file) != 0 && write_race_state(this_file) != 0) {
+                        succeeded = 0;
+                        if (write_link_game(the_file) != 0 && write_game_data(the_file) != 0 && write_race_state(the_file) != 0) {
                             if (show_errors != 0) {
                                 strcpy(last_file_name, name);
                             }
-                            local_6 = 1;
+                            succeeded = 1;
                         }
                     }
                 }
             }
         }
     }
-    if (local_6 == 0 || _lwrite(this_file, (int)local_40, strlen((int)local_40) + 1) == -1) {
-        _lclose(this_file);
+    if (succeeded == 0 || _lwrite(the_file, (int)signature, strlen((int)signature) + 1) == -1) {
+        _lclose(the_file);
         return 2;
     }
-    if (_lclose(this_file) == -1) {
+    if (_lclose(the_file) == -1) {
         return 2;
     }
     return 0;

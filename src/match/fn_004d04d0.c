@@ -34,21 +34,21 @@ void draw_buy_parts_page(void)
     int season_c;
     int season_3;
     int amount_4;
-    int local_1;
+    int sets_affordable;
     int unread_9;
     int x;
-    int local_8;
+    int the_price;
     int y;
 
     x = 0x26;
     y = 0x50;
     unread_9 = current_year;
     season_3 = season_number;
-    local_8 = 0;
+    the_price = 0;
     draw_page_background(0x51);
     for (seat_k = 0; seat_k < 4; seat_k++) {
-        if (teams[player_team].cash > local_8) {
-            local_8 += chassis_cost(player_team, seat_k);
+        if (teams[player_team].cash > the_price) {
+            the_price += chassis_cost(player_team, seat_k);
         }
     }
     count_o = 0;
@@ -57,13 +57,13 @@ void draw_buy_parts_page(void)
             count_o++;
         }
     }
-    if (local_8 == 0) {
-        local_1 = 0;
+    if (the_price == 0) {
+        sets_affordable = 0;
     }
     else {
-        local_1 = teams[player_team].cash / local_8;
+        sets_affordable = teams[player_team].cash / the_price;
     }
-    local_1 = count_o < local_1 ? count_o : local_1;
+    sets_affordable = count_o < sets_affordable ? count_o : sets_affordable;
     text_colour = 0xb;
     if (engines[teams[player_team].engine].price == 0) {
         draw_text(load_text(0x26e7), 0x24, 0x3f, 4);

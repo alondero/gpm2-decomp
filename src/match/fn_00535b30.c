@@ -11,12 +11,12 @@ int __stdcall DdeCreateDataHandle();
 
 int make_dde_data(int machine)
 {
-    int aa[2];
+    int result[2];
 
-    aa[0] = 0;
-    if (allocate(&aa[1], dde_queue_size[machine]) == 0) {
-        aa[0] = DdeCreateDataHandle(dde_instance, dde_queue_data[machine], dde_queue_size[machine], 0, packet_topic, 1, 0);
-        release(&aa[1]);
+    result[0] = 0;
+    if (allocate(&result[1], dde_queue_size[machine]) == 0) {
+        result[0] = DdeCreateDataHandle(dde_instance, dde_queue_data[machine], dde_queue_size[machine], 0, packet_topic, 1, 0);
+        release(&result[1]);
     }
-    return aa[0];
+    return result[0];
 }

@@ -32,8 +32,8 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void research_project_page_action(void)
 {
-    int the_line;
-    int local_18_b;
+    int line;
+    int row;
     int percent_left_n;
     int line_9;
     int unread_h;
@@ -102,17 +102,17 @@ void research_project_page_action(void)
             return;
         }
         role_j = (active_control - 6) / 3;
-        the_line = mouse_x - (page_controls[active_control].left + 4);
+        line = mouse_x - (page_controls[active_control].left + 4);
         percent_left_n = unshared_line_percent(player_team, role_j);
         line_9 = teams[player_team].line_share[role_j].line[page_choice_2];
-        local_18_b = (active_control - 6) / 3;
+        row = (active_control - 6) / 3;
         unread_h = 0x82;
-        unread_8 = local_18_b * 0x14 + 0x82;
-        the_line = the_line > 0 ? the_line : 0;
-        if (the_line - line_9 > percent_left_n) {
-            the_line = line_9 + percent_left_n;
+        unread_8 = row * 0x14 + 0x82;
+        line = line > 0 ? line : 0;
+        if (line - line_9 > percent_left_n) {
+            line = line_9 + percent_left_n;
         }
-        teams[player_team].line_share[role_j].line[page_choice_2] = the_line;
+        teams[player_team].line_share[role_j].line[page_choice_2] = line;
         draw_research_bar(page_choice_2, role_j, 2);
         draw_unallocated_research(role_j, 1);
         unsaved_changes = 1;

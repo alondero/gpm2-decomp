@@ -7,16 +7,16 @@
 
 int cooling_is_good_enough(int team, int seat)
 {
-    int the_part;
-    int local_8;
+    int part;
+    int cooling;
 
-    the_part = (int)(chassis[team][seat].part);
-    local_8 = 0;
-    local_8 += *(unsigned char *)(the_part + 1) * 0xe;
-    local_8 += *(unsigned char *)(the_part + 0x11) * 0xa;
-    local_8 += *(unsigned char *)(the_part + 0xc) * 0x19;
-    local_8 += *(unsigned char *)(the_part + 0xb) * 0x12;
-    if (engines[teams[team].engine].horsepower - 0x258 > local_8) {
+    part = (int)(chassis[team][seat].part);
+    cooling = 0;
+    cooling += *(unsigned char *)(part + 1) * 0xe;
+    cooling += *(unsigned char *)(part + 0x11) * 0xa;
+    cooling += *(unsigned char *)(part + 0xc) * 0x19;
+    cooling += *(unsigned char *)(part + 0xb) * 0x12;
+    if (engines[teams[team].engine].horsepower - 0x258 > cooling) {
         return 0;
     }
     else {

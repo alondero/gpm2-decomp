@@ -41,7 +41,7 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
     int text_size_k[2];
     int the_metrics[14];
     int text_size_9;
-    int local_2;
+    int dialog_handler;
     char rect_2[16];
     int lparam_l;
     int dc_2;
@@ -54,8 +54,8 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
     case 0x112:
         switch (wparam) {
         case 1:
-            local_2 = (int)chat_options_dialog;
-            DialogBoxParamA(app_instance, 0x89, chat_window, local_2, 0);
+            dialog_handler = (int)chat_options_dialog;
+            DialogBoxParamA(app_instance, 0x89, chat_window, dialog_handler, 0);
             break;
         }
         break;

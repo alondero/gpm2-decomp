@@ -203,3 +203,27 @@ def test_renamed_locals_compile_to_the_same_bytes(tmp_path):
     versions = match_variables.proposals(ugly, match_variables.Meanings([ugly]))
     assert not any(name in versions[0] for name in plain)
     assert match_read.settle(match.Session(), {copy: versions}) == {copy: 0}
+
+
+READ_BY_A_PERSON = "int fn(int param_1)\n{\n    struct { int local_18; } _f;\n    int local_8;\n    int team_2;\n    int local_c;\n    _f.local_18 = param_1;\n    local_8 = team_2;\n    local_c = local_8;\n    return local_c;\n}\n"
+
+
+def test_names_given_by_a_reader_replace_any_name_and_keep_every_slot():
+    given = {"local_18": ["share"], "local_8": ["points", "score", "total"], "local_c": ["place", "rank", "standing"], "param_1": ["driver"]}
+    text, changes = match_variables.named_by_hand(READ_BY_A_PERSON, given)
+    before, after = (match_variables.Function(item) for item in (READ_BY_A_PERSON, text))
+    assert after.parameters == ["driver"] and "_f.share = driver;" in text
+    assert "local_" not in text and set(changes) == {"_f.local_18", "local_8", "local_c", "param_1"}
+    assert slots([name for name, _ in before.locals]) == slots([name for name, _ in after.locals])
+
+
+def test_a_synonym_beats_a_number_behind_the_first_choice():
+    text = "int fn(void)\n{\n    int local_8;\n    int local_c;\n    local_8 = local_c;\n    return local_8;\n}\n"
+    words = ["points", "score", "total", "sum", "amount", "result", "tally", "count_so_far"]
+    new, _ = match_variables.named_by_hand(text, {"local_8": words, "local_c": ["start", "origin", "first", "base", "beginning"]})
+    assert not any(part.endswith(("_2", "_3")) for part, _ in match_variables.Function(new).locals)
+
+
+def test_a_name_that_is_not_in_the_function_is_refused():
+    with pytest.raises(ValueError, match="local_99"):
+        match_variables.named_by_hand(READ_BY_A_PERSON, {"local_99": ["points"]})

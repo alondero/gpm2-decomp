@@ -36,10 +36,10 @@ void paint_window(int window, int x, int y, int width, int height, unsigned char
     RECT the_rc;
     RECT rect_2;
     unsigned int flag_k;
-    int local_3;
+    int offset_y;
     HDC dc_2;
 
-    local_3 = 0;
+    offset_y = 0;
     flag_k = 1;
     if (((0 <= window) && (windows[window].handle != 0)) &&
         (windows[window].in_use != 0)) {
@@ -63,10 +63,10 @@ void paint_window(int window, int x, int y, int width, int height, unsigned char
             rect_2.bottom = rect_2.bottom < height ? rect_2.bottom : height;
         }
         if ((flags & 1) == 1) {
-            local_3 = 0x1cc;
+            offset_y = 0x1cc;
         }
-        if (0x5af < rect_2.bottom + local_3) {
-            rect_2.bottom = 0x5af - local_3;
+        if (0x5af < rect_2.bottom + offset_y) {
+            rect_2.bottom = 0x5af - offset_y;
         }
         use_palette(dc_2, palette, 0);
         if ((flags & 2) == 2) {
@@ -75,7 +75,7 @@ void paint_window(int window, int x, int y, int width, int height, unsigned char
         }
         else {
             WinGBitBlt(dc_2, rect_2.left, rect_2.top, rect_2.right, rect_2.bottom, memory_dc,
-                x, local_3 + y);
+                x, offset_y + y);
         }
         ReleaseDC(*(HWND *)((int)&windows[window].handle), dc_2);
         if (flag_k != 0) {

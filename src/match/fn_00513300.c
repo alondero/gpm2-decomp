@@ -14,7 +14,7 @@ int pit_choice_is_fixed(int player, int slot);
 int show_pit_stops(int team, unsigned int seat, int param_3);
 int send_team_cars(int team);
 
-void send_pit_stops(int target, unsigned int seat, unsigned int param_3)
+void send_pit_stops(int target, unsigned int seat, unsigned int stops)
 {
     struct {
         unsigned int data_o;
@@ -42,7 +42,7 @@ void send_pit_stops(int target, unsigned int seat, unsigned int param_3)
     the_packet.is_fixed_2 = 0;
     the_packet.is_fixed_3 = 0;
     the_packet.the_seat = seat;
-    the_packet.local_4 = param_3;
+    the_packet.local_4 = stops;
     the_packet.race_flags = (unsigned int)race_flags;
     the_packet.sending_all_pit_stops = sending_all_pit_stops;
     the_packet.state = 0;

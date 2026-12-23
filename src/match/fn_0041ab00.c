@@ -13,15 +13,15 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 void draw_injured_drivers_page(void)
 {
     int y;
-    int local_1;
+    int label_id;
 
     y = 0x55;
-    local_1 = 0x2207;
+    label_id = 0x2207;
     draw_page_background(0x2c);
-    draw_panel_text(load_text(local_1++), 0x23, 0x3c, 4, 0xb);
-    draw_panel_text(load_text(local_1++), 0x23, y, 0, 0x64);
-    draw_panel_text(load_text(local_1++), 0x9b, y, 0, 0x64);
-    draw_panel_text(load_text(local_1++), 0xfa, y, 0, 0x64);
-    draw_panel_text(load_text(local_1++), 0x154, y, 0, 0x64);
+    draw_panel_text(load_text(label_id++), 0x23, 0x3c, 4, 0xb);
+    draw_panel_text(load_text(label_id++), 0x23, y, 0, 0x64);
+    draw_panel_text(load_text(label_id++), 0x9b, y, 0, 0x64);
+    draw_panel_text(load_text(label_id++), 0xfa, y, 0, 0x64);
+    draw_panel_text(load_text(label_id++), 0x154, y, 0, 0x64);
     draw_injured_driver_rows(0, 0);
 }

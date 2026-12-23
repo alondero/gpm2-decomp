@@ -10,7 +10,7 @@ int stop_waiting_cursor();
 int draw_driver_orders_panel();
 int set_window_title();
 
-void __stdcall show_waiting_cursor(int param_1, int param_2, int param_3, int param_4)
+void __stdcall show_waiting_cursor(int window, int message, int timer, int time)
 {
     stop_waiting_cursor();
     waiting_cursor_shown = 1;

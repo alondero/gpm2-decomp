@@ -20,7 +20,7 @@ int sprintf();
 
 void draw_wind_tunnel_speeds(unsigned char redraw)
 {
-    unsigned int uVar1;
+    unsigned int speed;
     char text [40];
 
     if (redraw != 0) {
@@ -29,11 +29,11 @@ void draw_wind_tunnel_speeds(unsigned char redraw)
     draw_bar(0x50, 0x5d, 0x96, 0x14, wind_tunnel_straight_speed, 0xeb, 0xc);
     draw_bar(0x50, 0x79, 0x96, 0x14, wind_tunnel_corner_speed, 0xeb, 0xc);
     text_colour = 0xb;
-    uVar1 = wind_tunnel_straight_speed;
-    sprintf(text, load_text(0x1a94), uVar1);
+    speed = wind_tunnel_straight_speed;
+    sprintf(text, load_text(0x1a94), speed);
     redraw_text(text, 0xec, 0x62, 0x28, 0);
-    uVar1 = wind_tunnel_corner_speed;
-    sprintf(text, load_text(0x1a94), uVar1);
+    speed = wind_tunnel_corner_speed;
+    sprintf(text, load_text(0x1a94), speed);
     redraw_text(text, 0xec, 0x7e, 0x28, 0);
     if (redraw != 0) {
         show_area(0x50, 0x5a, 0xdc, 0x46);

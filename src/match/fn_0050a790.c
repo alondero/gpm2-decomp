@@ -7,10 +7,10 @@ __declspec(dllimport) int __stdcall CreateWindowExA(int, char *, int, int, int, 
 
 void create_chat_edit(int handle)
 {
-    int pp;
+    int has_new_shell;
 
-    pp = windows_has_new_shell();
-    if (pp != 0) {
+    has_new_shell = windows_has_new_shell();
+    if (has_new_shell != 0) {
         CreateWindowExA(0, "myedit", 0, 0x50800084, 0, 0, 0x80000000, 0x80000000, handle, 0, GetWindowLongA(handle, -6), 0);
         return;
     } else {

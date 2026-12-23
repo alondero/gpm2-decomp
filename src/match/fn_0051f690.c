@@ -12,7 +12,7 @@ void put_car_in_pit();
 void return_stalled_car(void)
 {
     int car;
-    int jj;
+    int slot_field;
 
     car_is_stalled_on_grid = 0;
     for (car = 0; car < 0x27; car++) {
@@ -21,9 +21,9 @@ void return_stalled_car(void)
             stalled_grid_car = car;
             cars[car].state = 0x85;
             cars[car].stop_counter = 0x10e;
-            jj = 0x82;
-            cars[car].track_position = grid_slots[jj];
-            jj++;
+            slot_field = 0x82;
+            cars[car].track_position = grid_slots[slot_field];
+            slot_field++;
             put_car_in_pit(car, 0xa);
             cars[car].laps_since_pit = 1;
             cars[car].lap = 1;

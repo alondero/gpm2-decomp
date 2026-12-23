@@ -36,7 +36,7 @@ void plan_computer_contracts(void)
     unsigned int table_m;
     unsigned char abStack_59c_2[464];
     int count_3;
-    int local_3c8;
+    int entry_3;
     int contract_m;
     unsigned char *other_contract_9;
     int count_2;
@@ -56,54 +56,54 @@ void plan_computer_contracts(void)
     count_5 = 0;
     count_2 = 0;
     count_3 = 0;
-    for (local_3c8 = 0; local_3c8 < 0xe; local_3c8 = local_3c8 + 1) {
-        abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(unsigned int *)((int)&table_m + local_3c8 * 6) = (unsigned int)teams[local_3c8].quality;
+    for (entry_3 = 0; entry_3 < 0xe; entry_3 = entry_3 + 1) {
+        abStack_59c_2[entry_3 * 6] = (unsigned char)entry_3;
+        *(unsigned int *)((int)&table_m + entry_3 * 6) = (unsigned int)teams[entry_3].quality;
     }
     qsort(&table_m, 0xd, 6, (void *)compare_unsigned);
-    for (local_3c8 = 0; local_3c8 < 0xe; local_3c8 = local_3c8 + 1) {
-        auStack_2[local_3c8] = (unsigned int)abStack_59c_2[local_3c8 * 6];
+    for (entry_3 = 0; entry_3 < 0xe; entry_3 = entry_3 + 1) {
+        auStack_2[entry_3] = (unsigned int)abStack_59c_2[entry_3 * 6];
     }
-    for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
-        abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(int *)((int)&table_m + local_3c8 * 6) = 9 - designers[local_3c8].ability;
+    for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
+        abStack_59c_2[entry_3 * 6] = (unsigned char)entry_3;
+        *(int *)((int)&table_m + entry_3 * 6) = 9 - designers[entry_3].ability;
     }
     qsort(&table_m, 0xd, 6, (void *)compare_unsigned);
-    for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
-        this_auStack_1f4[local_3c8] = (unsigned int)abStack_59c_2[local_3c8 * 6];
+    for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
+        this_auStack_1f4[entry_3] = (unsigned int)abStack_59c_2[entry_3 * 6];
     }
-    for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
-        abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(int *)((int)&table_m + local_3c8 * 6) = 9 - engineers[local_3c8].ability;
-    }
-    qsort(&table_m, 0x20, 6, (void *)compare_unsigned);
-    for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
-        auStack_3b0_9[local_3c8] = (unsigned int)abStack_59c_2[local_3c8 * 6];
-    }
-    for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
-        abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(int *)((int)&table_m + local_3c8 * 6) = 9 - mechanics[local_3c8].ability;
+    for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
+        abStack_59c_2[entry_3 * 6] = (unsigned char)entry_3;
+        *(int *)((int)&table_m + entry_3 * 6) = 9 - engineers[entry_3].ability;
     }
     qsort(&table_m, 0x20, 6, (void *)compare_unsigned);
-    for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
-        auStack_8[local_3c8] = (unsigned int)abStack_59c_2[local_3c8 * 6];
+    for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
+        auStack_3b0_9[entry_3] = (unsigned int)abStack_59c_2[entry_3 * 6];
     }
-    for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
-        abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(int *)((int)&table_m + local_3c8 * 6) = 9 - commercial_managers[local_3c8].ability;
+    for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
+        abStack_59c_2[entry_3 * 6] = (unsigned char)entry_3;
+        *(int *)((int)&table_m + entry_3 * 6) = 9 - mechanics[entry_3].ability;
     }
     qsort(&table_m, 0x20, 6, (void *)compare_unsigned);
-    for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
-        auStack_6b4_7[local_3c8] = (unsigned int)abStack_59c_2[local_3c8 * 6];
+    for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
+        auStack_8[entry_3] = (unsigned int)abStack_59c_2[entry_3 * 6];
     }
-    for (local_3c8 = 0; local_3c8 < 0x4e; local_3c8 = local_3c8 + 1) {
-        abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(unsigned int *)((int)&table_m + local_3c8 * 6) =
-            0x7fff - (unsigned int)drivers[local_3c8].season_points;
+    for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
+        abStack_59c_2[entry_3 * 6] = (unsigned char)entry_3;
+        *(int *)((int)&table_m + entry_3 * 6) = 9 - commercial_managers[entry_3].ability;
+    }
+    qsort(&table_m, 0x20, 6, (void *)compare_unsigned);
+    for (entry_3 = 0; entry_3 < 0x20; entry_3 = entry_3 + 1) {
+        auStack_6b4_7[entry_3] = (unsigned int)abStack_59c_2[entry_3 * 6];
+    }
+    for (entry_3 = 0; entry_3 < 0x4e; entry_3 = entry_3 + 1) {
+        abStack_59c_2[entry_3 * 6] = (unsigned char)entry_3;
+        *(unsigned int *)((int)&table_m + entry_3 * 6) =
+            0x7fff - (unsigned int)drivers[entry_3].season_points;
     }
     qsort(&table_m, 0x4e, 6, (void *)compare_unsigned);
-    for (local_3c8 = 0; local_3c8 < 0x4e; local_3c8 = local_3c8 + 1) {
-        auStack[local_3c8] = (unsigned int)abStack_59c_2[local_3c8 * 6];
+    for (entry_3 = 0; entry_3 < 0x4e; entry_3 = entry_3 + 1) {
+        auStack[entry_3] = (unsigned int)abStack_59c_2[entry_3 * 6];
     }
     for (n = 0; n < 0xd; n = n + 1) {
         team_n = auStack_2[n];
@@ -173,21 +173,21 @@ void plan_computer_contracts(void)
                             break;
                         }
                     }
-                    local_3c8 = (rand() * 3) / 0x7fff;
-                    if (local_3c8 == 0) {
-                        local_3c8 = 1;
+                    entry_3 = (rand() * 3) / 0x7fff;
+                    if (entry_3 == 0) {
+                        entry_3 = 1;
                     }
-                    else if (local_3c8 == 1) {
-                        local_3c8 = 3;
+                    else if (entry_3 == 1) {
+                        entry_3 = 3;
                     }
                     else {
-                        local_3c8 = 5;
+                        entry_3 = 5;
                     }
                     if (0x20 < (int)person_6) {
                         person_6 = 0x1c;
                     }
                     *other_contract_9 = (unsigned char)person_6;
-                    other_contract_9[6] = (unsigned char)local_3c8;
+                    other_contract_9[6] = (unsigned char)entry_3;
                     switch(contract_m) {
                     case 0:
                         *(int *)(other_contract_9 + 2) = (designers[person_6].salary * 0x69) / 100;
@@ -271,18 +271,18 @@ void plan_computer_contracts(void)
                         }
                         this_driver = auStack[count_3];
                     }
-                    local_3c8 = (rand() * 5) / 0x7fff;
-                    if (local_3c8 < 3) {
-                        local_3c8 = 0x10;
+                    entry_3 = (rand() * 5) / 0x7fff;
+                    if (entry_3 < 3) {
+                        entry_3 = 0x10;
                     }
                     else {
-                        local_3c8 = 0x20;
+                        entry_3 = 0x20;
                     }
                     other_contract_9 = (unsigned char *)next_contract(team_n, drivers[this_other_driver].seat);
                     *other_contract_9 = (unsigned char)this_driver;
                     *(unsigned int *)(other_contract_9 + 2) = (unsigned int)(drivers[this_driver].salary * 0x69) / 100;
                     other_contract_9[0x30] = 1;
-                    other_contract_9[6] = (unsigned char)local_3c8;
+                    other_contract_9[6] = (unsigned char)entry_3;
                     *(unsigned int *)(other_contract_9 + 8) = (unsigned int)(drivers[this_driver].race_bonus * 0x69) / 100;
                     *(unsigned int *)(other_contract_9 + 0xc) = (unsigned int)(drivers[this_driver].championship_bonus * 0x69) / 100
                         ;

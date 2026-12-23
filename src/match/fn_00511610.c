@@ -1,17 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00511610.
 
-int compare_unsigned(unsigned int *param_1, unsigned int *param_2)
+int compare_unsigned(unsigned int *first, unsigned int *second)
 {
-    unsigned int pp;
-    unsigned int mm;
+    unsigned int first_number;
+    unsigned int second_number;
 
-    pp = *param_1;
-    mm = *param_2;
-    if (pp > mm) {
+    first_number = *first;
+    second_number = *second;
+    if (first_number > second_number) {
         return 1;
     } else {
-        if (pp < mm) {
+        if (first_number < second_number) {
             return -1;
         } else {
             return 0;

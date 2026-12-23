@@ -4,21 +4,21 @@
 extern int allocation_count;
 int realloc();
 
-int resize(int *param_1, int param_2)
+int resize(int *block, int size)
 {
-    int pp;
+    int new_block;
 
-    pp = realloc(*param_1, param_2);
-    if (pp == 0) {
+    new_block = realloc(*block, size);
+    if (new_block == 0) {
         return 8;
     }
-    if (param_2 == 0) {
+    if (size == 0) {
         allocation_count--;
     } else {
-        if (*param_1 == 0) {
+        if (*block == 0) {
             allocation_count++;
         }
     }
-    *param_1 = pp;
+    *block = new_block;
     return 0;
 }

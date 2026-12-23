@@ -19,24 +19,24 @@ HDC create_movie_dc(unsigned int width, int height)
 {
     unsigned char this_bitmap_info[0x428];
     HGDIOBJ j;
-    unsigned char local_2[4];
-    HDC dc_2;
+    unsigned char picture_bits[4];
+    HDC dc_m;
 
     if (WinGRecommendDIBFormat(this_bitmap_info) == 0) {
         return (HDC)0x0;
     }
     *(int *)(this_bitmap_info + 8) = -height;
     *(unsigned int *)(this_bitmap_info + 4) = width;
-    dc_2 = (HDC)WinGCreateDC();
-    if (dc_2 != (HDC)0x0) {
-        j = (HGDIOBJ)WinGCreateBitmap(dc_2, this_bitmap_info, local_2);
+    dc_m = (HDC)WinGCreateDC();
+    if (dc_m != (HDC)0x0) {
+        j = (HGDIOBJ)WinGCreateBitmap(dc_m, this_bitmap_info, picture_bits);
         if (j != (HGDIOBJ)0x0) {
-            old_bitmap = SelectObject(dc_2, j);
+            old_bitmap = SelectObject(dc_m, j);
         }
         else {
-            DeleteDC(dc_2);
-            dc_2 = (HDC)0x0;
+            DeleteDC(dc_m);
+            dc_m = (HDC)0x0;
         }
     }
-    return dc_2;
+    return dc_m;
 }

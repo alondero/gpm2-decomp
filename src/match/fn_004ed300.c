@@ -37,15 +37,15 @@ unsigned int
 play_movie(char *name, unsigned int script, int rate, unsigned int x, unsigned int y,
     unsigned int flags, unsigned int callback)
 {
-    int iVar1;
+    int result;
 
     stop_movie(0);
     movie_finished_call = callback;
     movie_played_to_end = 0;
     movie_loops = 0;
     movie_flags = flags;
-    iVar1 = open_movie(&movie_header, name);
-    if ((iVar1 >= 0) && (0 < open_movie_script(script))) {
+    result = open_movie(&movie_header, name);
+    if ((result >= 0) && (0 < open_movie_script(script))) {
         if (create_movie_picture(&movie_palette) == 0) {
             stop_movie(1);
             return 0;

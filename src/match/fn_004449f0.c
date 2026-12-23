@@ -36,7 +36,7 @@ void show_main_picture_page(void)
 {
     int unread_8;
     int unread_9;
-    int local_2;
+    int below;
     int k;
     int the_place;
     RECT this_rect;
@@ -56,12 +56,12 @@ void show_main_picture_page(void)
     GetWindowRect(GetDesktopWindow(), &this_rect);
     if (0x280 < this_rect.right) {
         GetWindowRect(main_window, &this_rect);
-        local_2 = this_rect.bottom + 2;
+        below = this_rect.bottom + 2;
         the_place = ((this_rect.right - this_rect.left) - 0x23a >> 1) + this_rect.left;
     }
     else {
-        local_2 = 0;
-        the_place = local_2;
+        below = 0;
+        the_place = below;
     }
     unread_9 = 0x232;
     unread_8 = 0x35;

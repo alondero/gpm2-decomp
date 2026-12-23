@@ -19,7 +19,7 @@ extern int rand();
 
 int spying_succeeds(int team, int other_team)
 {
-    int local_43_j[6][6] = {
+    int chances[6][6] = {
         {0xa, 0x23, 0x3c, 0x50, 0x5f, 0x64},
         {7, 0x1e, 0x2d, 0x41, 0x50, 0x5a},
         {6, 0x19, 0x23, 0x32, 0x41, 0x50},
@@ -45,7 +45,7 @@ int spying_succeeds(int team, int other_team)
     if ((1 << (char)other_team & teams[team].enquiries) != 0) {
         return 0;
     }
-    if (local_43_j[p][m] > rand() * 0x64 / 0x7fff) {
+    if (chances[p][m] > rand() * 0x64 / 0x7fff) {
         return 1;
     }
     else {

@@ -14,33 +14,33 @@ int pop_window(void);
 void draw_editor_course(int redraw)
 {
     int the_editor_left_position;
-    short *local_c;
+    short *point;
 
-    local_c = (short *)((int)course.points);
+    point = (short *)((int)course.points);
     if (redraw != 0) {
         push_window(0);
     }
     glyph_index = 0xb;
     for (the_editor_left_position = 0; the_editor_left_position < course.point_count;
-        the_editor_left_position = the_editor_left_position + 1, local_c = local_c + 7) {
-        draw_pixel((int)*local_c, (int)local_c[1]);
+        the_editor_left_position = the_editor_left_position + 1, point = point + 7) {
+        draw_pixel((int)*point, (int)point[1]);
     }
-    local_c = (short *)((int)&course.points[editor_left_position]);
+    point = (short *)((int)&course.points[editor_left_position]);
     glyph_index = 10;
     if (editor_left_position <= editor_right_position) {
         for (the_editor_left_position = editor_left_position; editor_right_position >= the_editor_left_position;
-            the_editor_left_position = the_editor_left_position + 1, local_c = local_c + 7) {
-            draw_pixel((int)*local_c, (int)local_c[1]);
+            the_editor_left_position = the_editor_left_position + 1, point = point + 7) {
+            draw_pixel((int)*point, (int)point[1]);
         }
     }
     else {
         for (the_editor_left_position = editor_left_position; editor_right_position >= the_editor_left_position;
-            the_editor_left_position = the_editor_left_position + 1, local_c = local_c + 7) {
-            draw_pixel((int)*local_c, (int)local_c[1]);
+            the_editor_left_position = the_editor_left_position + 1, point = point + 7) {
+            draw_pixel((int)*point, (int)point[1]);
         }
         for (the_editor_left_position = editor_left_position; editor_right_position >= the_editor_left_position;
-            the_editor_left_position = the_editor_left_position + 1, local_c = local_c + 7) {
-            draw_pixel((int)*local_c, (int)local_c[1]);
+            the_editor_left_position = the_editor_left_position + 1, point = point + 7) {
+            draw_pixel((int)*point, (int)point[1]);
         }
     }
     if (redraw != 0) {

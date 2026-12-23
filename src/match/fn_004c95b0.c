@@ -23,9 +23,9 @@ void give_teams_parts(void)
     int the_component;
     int the_team;
     int team_total_4;
-    char local_9[16];
+    char this_team_order[16];
 
-    teams_p = (int)local_9;
+    teams_p = (int)this_team_order;
     i = 0;
     team_total_4 = order_computer_teams(teams_p);
     for (i = 0; team_total_4 >= i; i++) {

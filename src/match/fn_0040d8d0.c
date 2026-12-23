@@ -3,11 +3,11 @@
 
 extern int toupper();
 
-int big_letter_width(char letter, char param_2)
+int big_letter_width(char letter, char font)
 {
     int the_result;
 
-    if (param_2 == 4) {
+    if (font == 4) {
         switch (toupper(letter)) {
         case 0x32:
         case 0x43:

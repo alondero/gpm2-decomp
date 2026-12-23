@@ -4,11 +4,11 @@
 int sprintf();
 void redraw_text();
 
-void redraw_long_number(int param_1, int x, int y, int width, int font)
+void redraw_long_number(int number, int x, int y, int width, int font)
 {
     char text[20];
 
-    sprintf(text, "%ld", param_1);
+    sprintf(text, "%ld", number);
     redraw_text(text, x, y, width, font);
     return;
 }

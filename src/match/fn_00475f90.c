@@ -4,10 +4,10 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-void make_research_pen(int param_1, int param_2)
+void make_research_pen(int step, int steps)
 {
     int local_cache;
-    local_cache = (int)(0x78 / (int)param_2) * param_1;
+    local_cache = (int)(0x78 / (int)steps) * step;
     if (local_cache < 10) {
         CreatePen(0, 1, 0xd0d4f);
         return;

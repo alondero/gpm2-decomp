@@ -12,13 +12,13 @@ __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 extern int sprintf();
 
-int __stdcall edit_tracks_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall edit_tracks_dialog(int handle, int message, int wparam, int lparam)
 {
     char name_2[20];
     int the_item_handle;
     int this_track;
 
-    switch (param_2 & 0xffff) {
+    switch (message & 0xffff) {
     case 0x110:
         the_item_handle = GetDlgItem(handle, 0x3ee);
         for (this_track = 0; this_track < 0x14; this_track++) {
@@ -30,7 +30,7 @@ int __stdcall edit_tracks_dialog(int handle, int param_2, int param_3, int param
         fill_track_fields(handle, 0);
         return 1;
     case 0x111:
-        switch (param_3 & 0xffff) {
+        switch (wparam & 0xffff) {
         case 1:
             read_track_fields(handle, edited_track);
             for (this_track = 0; this_track < 0x14; this_track++) {
@@ -41,7 +41,7 @@ int __stdcall edit_tracks_dialog(int handle, int param_2, int param_3, int param
             EndDialog(handle, 0);
             return 1;
         case 0x3ee:
-            if (((unsigned int)param_4 >> 0x10 & 0xffff) == 1) {
+            if (((unsigned int)lparam >> 0x10 & 0xffff) == 1) {
                 the_item_handle = GetDlgItem(handle, 0x3ee);
                 read_track_fields(handle, edited_track);
                 edited_track = SendMessageA(the_item_handle, 0x188, 0, 0);

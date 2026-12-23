@@ -19,7 +19,7 @@ int car_speed_now(int car)
     int team;
     int the_car;
     unsigned short *part_index;
-    int pp;
+    int cars_ahead;
 
     team = (int)cars[car].team;
     part_index = (unsigned short *)(chassis[team][(unsigned int)cars[car].seat].part);
@@ -50,24 +50,24 @@ int car_speed_now(int car)
         if ((0 < cars[car].grid_slot) &&
             ((cars[car].laps_since_pit == 0 ||
             (cars[car].track_position < 1000)))) {
-            pp = 1;
+            cars_ahead = 1;
             if ((car_is_stalled_on_grid != 0) &&
                 (cars[car].grid_slot - 1 ==
                 (int)cars[stalled_grid_car].grid_slot)) {
-                pp = 2;
+                cars_ahead = 2;
             }
-            if (!(0 < (int)cars[car].grid_slot - pp)) {
+            if (!(0 < (int)cars[car].grid_slot - cars_ahead)) {
             }
             else {
                 for (the_car = 0; the_car < 0x26; the_car = the_car + 1) {
-                    if ((int)cars[car].grid_slot - pp ==
+                    if ((int)cars[car].grid_slot - cars_ahead ==
                         (int)cars[the_car].grid_slot) break;
                 }
                 if (8 < cars[the_car].status) {
-                    pp = pp + 1;
-                    if (!(0 < (int)cars[car].grid_slot - pp)) goto LAB_00494e88;
+                    cars_ahead = cars_ahead + 1;
+                    if (!(0 < (int)cars[car].grid_slot - cars_ahead)) goto LAB_00494e88;
                     for (the_car = 0; the_car < 0x26; the_car = the_car + 1) {
-                        if ((int)cars[car].grid_slot - pp ==
+                        if ((int)cars[car].grid_slot - cars_ahead ==
                             (int)cars[the_car].grid_slot) break;
                     }
                 }

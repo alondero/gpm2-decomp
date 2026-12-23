@@ -11,7 +11,7 @@ void compare_lap_zones(unsigned int faster, int car)
     int this_aiStack_7c[5];
     int aiStack_5[5];
     int aiStack_40[5];
-    int local_1;
+    int lap_zone;
     int this_sample;
 
     for (this_sample = 0; this_sample < 5; this_sample = this_sample + 1) {
@@ -25,14 +25,14 @@ void compare_lap_zones(unsigned int faster, int car)
     for (this_sample = 0; this_sample < 0x118; this_sample = this_sample + 1) {
         if ((0 < cars[car].best_speed[this_sample]) &&
             (0 < cars[car].lap_speed[this_sample])) {
-            local_1 = cars[car].best_zone[this_sample];
-            this_aiStack_7c[local_1] =
-                this_aiStack_7c[local_1] + (int)*(unsigned char *)((char *)((int)cars[car].best_speed) + this_sample);
-            aiStack_5[local_1] = aiStack_5[local_1] + 1;
-            local_1 = cars[car].lap_zone[this_sample];
-            aiStack_68[local_1] =
-                aiStack_68[local_1] + (int)*(unsigned char *)((char *)((int)cars[car].lap_speed) + this_sample);
-            aiStack_40[local_1] = aiStack_40[local_1] + 1;
+            lap_zone = cars[car].best_zone[this_sample];
+            this_aiStack_7c[lap_zone] =
+                this_aiStack_7c[lap_zone] + (int)*(unsigned char *)((char *)((int)cars[car].best_speed) + this_sample);
+            aiStack_5[lap_zone] = aiStack_5[lap_zone] + 1;
+            lap_zone = cars[car].lap_zone[this_sample];
+            aiStack_68[lap_zone] =
+                aiStack_68[lap_zone] + (int)*(unsigned char *)((char *)((int)cars[car].lap_speed) + this_sample);
+            aiStack_40[lap_zone] = aiStack_40[lap_zone] + 1;
         }
     }
     for (this_sample = 0; this_sample < 5; this_sample = this_sample + 1) {

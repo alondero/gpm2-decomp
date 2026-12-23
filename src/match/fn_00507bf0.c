@@ -3,7 +3,7 @@
 
 extern int transfer_was_cancelled;
 
-int __fastcall transfer_idle(int param_1)
+int __fastcall transfer_idle(int transfer)
 {
     if (transfer_was_cancelled != 0) {
         return -605;

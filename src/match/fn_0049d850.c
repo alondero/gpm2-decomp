@@ -11,19 +11,19 @@ void restore_area(int x, int row, int width, int height)
 {
     int saved_2;
     int screen;
-    int rr;
+    int the_offset;
     int k;
 
     saved_2 = saved_screen;
     screen = framebuffer;
     k = 0;
-    rr = row * 0x280 + x;
+    the_offset = row * 0x280 + x;
     for (; height >= 0; height--) {
         for (k = width; k >= 0; k--) {
-            *(char *)(rr + screen) = *(char *)(rr + saved_2);
-            rr++;
+            *(char *)(the_offset + screen) = *(char *)(the_offset + saved_2);
+            the_offset++;
         }
-        rr += 0x27f;
-        rr -= -(-width);
+        the_offset += 0x27f;
+        the_offset -= -(-width);
     }
 }

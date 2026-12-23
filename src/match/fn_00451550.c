@@ -22,15 +22,15 @@ int strcpy();
 
 void hide_control_label(void)
 {
-    int iVar1;
+    int width;
     char text [100];
 
     if (icon_label_is_shown == 1) {
         strcpy(text, load_text(icon_label + 0x2580));
-        iVar1 = text_width(text, 0) + 10;
-        save_or_restore_area(icon_label_x, icon_label_y + 0x14, iVar1 + 2, 0x1e, 2);
+        width = text_width(text, 0) + 10;
+        save_or_restore_area(icon_label_x, icon_label_y + 0x14, width + 2, 0x1e, 2);
         icon_label_is_shown = 0;
-        show_area(icon_label_x, icon_label_y + 0x14, iVar1 + 2, 0x14);
+        show_area(icon_label_x, icon_label_y + 0x14, width + 2, 0x14);
         active_control = 9999;
     }
     KillTimer(main_window, 0xc);

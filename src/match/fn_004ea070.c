@@ -38,7 +38,7 @@ void draw_drivers_points_page(void)
     int the_position;
     char text_9[100];
     unsigned int driver_a;
-    int local_8;
+    int season_race_2;
     int the_row;
     unsigned char this_temp;
     int this_dead;
@@ -101,24 +101,24 @@ void draw_drivers_points_page(void)
         draw_text(&team_names +
             (unsigned int)teams[(unsigned int)drivers[driver_a].team].name *
             0x14, 0xc9, f, 0);
-        for (this_dead = 0, local_8 = 0; local_8 < (int)(unsigned int)rules.races_in_season; local_8 = local_8 + 1) {
-            if ((int)race_index <= local_8) {
+        for (this_dead = 0, season_race_2 = 0; season_race_2 < (int)(unsigned int)rules.races_in_season; season_race_2 = season_race_2 + 1) {
+            if ((int)race_index <= season_race_2) {
                 strcpy(text_9, "--");
             }
             else {
                 if (page_choice_1 == 0) {
-                    this_temp = drivers[driver_a].race_points[local_8];
+                    this_temp = drivers[driver_a].race_points[season_race_2];
                 }
                 else {
-                    this_temp = drivers[driver_a].result[local_8] + 1;
+                    this_temp = drivers[driver_a].result[season_race_2] + 1;
                 }
                 sprintf(text_9, "%d", (unsigned int)this_temp);
-                this_temp = drivers[driver_a].result[local_8] + 1;
+                this_temp = drivers[driver_a].result[season_race_2] + 1;
                 if ((this_temp == 0) || (this_temp == 0x100)) {
                     strcpy(text_9, "R.");
                 }
             }
-            draw_text(text_9, (local_8 * 0x10 + 0x147) - text_width(text_9, 0), f, 0);
+            draw_text(text_9, (season_race_2 * 0x10 + 0x147) - text_width(text_9, 0), f, 0);
         }
         rowcount_2 = rowcount_2 + 1;
     }

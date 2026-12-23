@@ -44,33 +44,33 @@ int wait_for_race();
 void show_transport_page(void)
 {
     int lowest;
-    int gg;
+    int trip_cost;
     int the_team;
     int team_4;
     int y_2;
     int x_2;
     int count;
-    unsigned int pp [18];
+    unsigned int button_keys_6 [18];
 
     team_4 = 0;
-    pp[0] = 0x31;
-    pp[1] = 0x71;
-    pp[2] = 0x32;
-    pp[3] = 0x77;
-    pp[4] = 0x33;
-    pp[5] = 0x65;
-    pp[6] = 0x34;
-    pp[7] = 0x72;
-    pp[8] = 0x35;
-    pp[9] = 0x74;
-    pp[10] = 0x36;
-    pp[0xb] = 0x79;
-    pp[0xc] = 0x37;
-    pp[0xd] = 0x75;
-    pp[0xe] = 0x38;
-    pp[0xf] = 0x69;
-    pp[0x10] = 0x39;
-    pp[0x11] = 0x6f;
+    button_keys_6[0] = 0x31;
+    button_keys_6[1] = 0x71;
+    button_keys_6[2] = 0x32;
+    button_keys_6[3] = 0x77;
+    button_keys_6[4] = 0x33;
+    button_keys_6[5] = 0x65;
+    button_keys_6[6] = 0x34;
+    button_keys_6[7] = 0x72;
+    button_keys_6[8] = 0x35;
+    button_keys_6[9] = 0x74;
+    button_keys_6[10] = 0x36;
+    button_keys_6[0xb] = 0x79;
+    button_keys_6[0xc] = 0x37;
+    button_keys_6[0xd] = 0x75;
+    button_keys_6[0xe] = 0x38;
+    button_keys_6[0xf] = 0x69;
+    button_keys_6[0x10] = 0x39;
+    button_keys_6[0x11] = 0x6f;
     if ((network_mode == 2) && (network_player != 0)) {
         SetTimer(main_window, 0x1e, 4000, (TIMERPROC)0x0);
     }
@@ -144,11 +144,11 @@ void show_transport_page(void)
         }
         team_transport[team_4].hospitality = transport_plans[team_4].hospitality;
         team_transport[team_4].flags = 0;
-        gg = *(int *)(&testing_costs +
+        trip_cost = *(int *)(&testing_costs +
             (unsigned int)teams[team_4].home_country * 0x54 + current_track.country * 4);
-        team_transport[team_4].person_cost = (unsigned int)(gg * 0x12) / 100 / 20;
-        team_transport[team_4].car_cost = (unsigned int)(gg * 0x36) / 100 / 3;
-        team_transport[team_4].parts_cost = (unsigned int)(gg * 0x1c) / 100 / 100;
+        team_transport[team_4].person_cost = (unsigned int)(trip_cost * 0x12) / 100 / 20;
+        team_transport[team_4].car_cost = (unsigned int)(trip_cost * 0x36) / 100 / 3;
+        team_transport[team_4].parts_cost = (unsigned int)(trip_cost * 0x1c) / 100 / 100;
         teams[team_4].transport_cost = 0;
     }
     page_choice_1 = -1;
@@ -199,8 +199,8 @@ void show_transport_page(void)
             else {
                 y_2 = the_team * 0x14 + 100;
             }
-            add_control(0, "", x_2 + 0x82, y_2 - 2, 0, pp[the_team * 2], 0, 0, 8);
-            add_control(0, "", x_2 + 0x6e, y_2 - 2, 0, pp[the_team * 2 + 1], 0, 0, 0x10);
+            add_control(0, "", x_2 + 0x82, y_2 - 2, 0, button_keys_6[the_team * 2], 0, 0, 8);
+            add_control(0, "", x_2 + 0x6e, y_2 - 2, 0, button_keys_6[the_team * 2 + 1], 0, 0, 0x10);
             add_press_hotspot(0, x_2 - 10, y_2, 0x78, 0x10);
         }
         add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 7, 0);

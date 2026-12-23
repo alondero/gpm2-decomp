@@ -3,9 +3,9 @@
 
 unsigned int big_font_letter_width(unsigned char letter)
 {
-    unsigned int local_8;
+    unsigned int width;
 
-    local_8 = 0;
+    width = 0;
     switch(letter) {
     case 0x21:
     case 0x2c:
@@ -19,20 +19,20 @@ unsigned int big_font_letter_width(unsigned char letter)
     case 0xed:
     case 0xee:
     case 0xef:
-        local_8 = 5;
+        width = 5;
         break;
     case 0x60:
-        local_8 = 6;
+        width = 6;
         break;
     case 0x5b:
     case 0x5d:
     case 0x6a:
-        local_8 = 7;
+        width = 7;
         break;
     case 0x22:
     case 0x28:
     case 0x29:
-        local_8 = 8;
+        width = 8;
         break;
     case 0x2f:
     case 0x31:
@@ -40,13 +40,13 @@ unsigned int big_font_letter_width(unsigned char letter)
     case 0x66:
     case 0x72:
     case 0x74:
-        local_8 = 9;
+        width = 9;
         break;
     case 0x2a:
-        local_8 = 0xb;
+        width = 0xb;
         break;
     case 0x2d:
-        local_8 = 0xc;
+        width = 0xc;
         break;
     case 0x38:
     case 0x46:
@@ -62,7 +62,7 @@ unsigned int big_font_letter_width(unsigned char letter)
     case 0xfa:
     case 0xfb:
     case 0xfc:
-        local_8 = 0xd;
+        width = 0xd;
         break;
     case 0x24:
     case 0x30:
@@ -89,7 +89,7 @@ unsigned int big_font_letter_width(unsigned char letter)
     case 0xe9:
     case 0xea:
     case 0xeb:
-        local_8 = 0xe;
+        width = 0xe;
         break;
     case 0x2b:
     case 0x34:
@@ -114,7 +114,7 @@ unsigned int big_font_letter_width(unsigned char letter)
     case 0xf6:
     case 0xf8:
     case 0xff:
-        local_8 = 0xf;
+        width = 0xf;
         break;
     case 0x26:
     case 0x42:
@@ -127,10 +127,10 @@ unsigned int big_font_letter_width(unsigned char letter)
     case 0xe5:
     case 0x10a:
     case 0x120:
-        local_8 = 0x11;
+        width = 0x11;
         break;
     case 0xdc:
-        local_8 = 0x10;
+        width = 0x10;
         break;
     case 0x43:
     case 0x44:
@@ -139,11 +139,11 @@ unsigned int big_font_letter_width(unsigned char letter)
     case 0x56:
     case 0x58:
     case 0xc7:
-        local_8 = 0x11;
+        width = 0x11;
         break;
     case 0x47:
     case 0x59:
-        local_8 = 0x12;
+        width = 0x12;
         break;
     case 0x23:
     case 0x41:
@@ -157,29 +157,29 @@ unsigned int big_font_letter_width(unsigned char letter)
     case 0xc5:
     case 0xd6:
     case 0xd8:
-        local_8 = 0x13;
+        width = 0x13;
         break;
     case 0x4d:
-        local_8 = 0x14;
+        width = 0x14;
         break;
     case 0x6d:
     case 0x77:
     case 0xe6:
-        local_8 = 0x15;
+        width = 0x15;
         break;
     case 0x25:
-        local_8 = 0x17;
+        width = 0x17;
         break;
     case 0x40:
-        local_8 = 0x18;
+        width = 0x18;
         break;
     case 0x57:
     case 0xc6:
-        local_8 = 0x19;
+        width = 0x19;
         break;
     default:
-        local_8 = 0xc;
+        width = 0xc;
         break;
     }
-    return local_8 + 1;
+    return width + 1;
 }

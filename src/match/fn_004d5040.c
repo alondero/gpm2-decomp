@@ -8,12 +8,12 @@ extern unsigned char edited_driver;
 int read_driver_fields(HWND dialog, int index);
 int fill_driver_fields(HWND dialog, int index);
 
-unsigned int __stdcall edit_drivers_dialog(HWND handle, unsigned short param_2, unsigned short param_3, int param_4)
+unsigned int __stdcall edit_drivers_dialog(HWND handle, unsigned short message, unsigned short wparam, int lparam)
 {
     HWND pHVar1_2;
     int i;
 
-    switch (param_2) {
+    switch (message) {
     case 0x110:
         pHVar1_2 = GetDlgItem(handle, 0x3ee);
         for (i = 0; i < 0x4e; i = i + 1) {
@@ -22,7 +22,7 @@ unsigned int __stdcall edit_drivers_dialog(HWND handle, unsigned short param_2, 
         fill_driver_fields(handle, 0);
         return 1;
     case 0x111:
-        switch (param_3) {
+        switch (wparam) {
         case 1:
             EndDialog(handle, 0);
             return 1;

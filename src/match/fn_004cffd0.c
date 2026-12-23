@@ -7,13 +7,13 @@
 extern short player_team;
 int chassis_cost(int team, int seat);
 
-int cost_of_new_chassis(unsigned int param_1, int param_2)
+int cost_of_new_chassis(unsigned int team, int chassis_count)
 {
     int seat;
     int result;
 
     result = 0;
-    for (seat = 0; seat < param_2; seat = seat + 1) {
+    for (seat = 0; seat < chassis_count; seat = seat + 1) {
         result = result + chassis_cost((int)player_team, seat);
     }
     return result;

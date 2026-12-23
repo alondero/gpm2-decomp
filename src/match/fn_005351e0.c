@@ -7,12 +7,12 @@ __declspec(dllimport) unsigned int __stdcall WinExec(char *, unsigned int);
 
 int start_net_dde()
 {
-    unsigned int pp;
+    unsigned int result;
 
     network_dde_window = FindWindowA("NetDDEMainWdw", 0);
     if (network_dde_window == 0) {
-        pp = WinExec("NETDDE.EXE", 8);
-        if (pp <= 0x1f) {
+        result = WinExec("NETDDE.EXE", 8);
+        if (result <= 0x1f) {
             return 0;
         }
         network_dde_window = FindWindowA("NetDDEMainWdw", 0);

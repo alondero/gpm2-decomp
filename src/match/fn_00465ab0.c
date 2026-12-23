@@ -69,7 +69,7 @@ void draw_mechanics_report_page(void)
     int part_9;
     struct part_condition the_parts[28];
     int other_part_2;
-    int local_218[4];
+    int shown_components_4[4];
     char this_text[500];
     int n;
     int g;
@@ -80,7 +80,7 @@ void draw_mechanics_report_page(void)
     int unread_2;
     int the_first;
     struct range range_2[40];
-    int local_5;
+    int entry_4;
     int value;
     int the_text;
     int line_progress_5;
@@ -90,21 +90,21 @@ void draw_mechanics_report_page(void)
     int the_last;
     int part_k;
     int seat_a;
-    int local_14;
+    int smallest;
     int the_height;
 
     g = 0xaa;
     width_m = 0x190;
     y = 0x6e;
     the_height = 0x10;
-    local_218[0] = 0xc;
-    local_218[1] = 0xb;
-    local_218[2] = 1;
-    local_218[3] = 0x11;
+    shown_components_4[0] = 0xc;
+    shown_components_4[1] = 0xb;
+    shown_components_4[2] = 1;
+    shown_components_4[3] = 0x11;
     work_out_performance(0);
     memset((int)range_2, 0, 0x1e0);
-    for (local_5 = 0; local_5 < 0x28; local_5++) {
-        range_2[local_5].least = 0x7fff;
+    for (entry_4 = 0; entry_4 < 0x28; entry_4++) {
+        range_2[entry_4].least = 0x7fff;
     }
     other_part_2 = (int)(chassis[page_choice_1][page_choice_2].part);
     for (team_m = 0; team_m < 0xd; team_m++) {
@@ -167,12 +167,12 @@ void draw_mechanics_report_page(void)
     text_colour = 0xb;
     draw_text(load_text(0x264e), 0x1e, 0x4a, 4);
     if (page_context == 7) {
-        local_5 = find_driver(page_choice_1, page_choice_2) - 1;
-        if (local_5 != -1) {
-            load_helmet(local_5);
+        entry_4 = find_driver(page_choice_1, page_choice_2) - 1;
+        if (entry_4 != -1) {
+            load_helmet(entry_4);
             draw_picture(0, 0x21f, 0x20, 0x40, 0x40, scratch_buffer);
             text_colour = 0xb;
-            draw_text(driver_name(local_5), 0x212 - text_width(driver_name(local_5), 0), 0x2d, 0);
+            draw_text(driver_name(entry_4), 0x212 - text_width(driver_name(entry_4), 0), 0x2d, 0);
         }
         else {
             draw_text(load_text(0x19e8), 0x212 - text_width(load_text(0x19e8), 0), 0x2d, 0);
@@ -217,22 +217,22 @@ void draw_mechanics_report_page(void)
                 strcat((int)this_text, "~");
                 strcat(strchr((int)this_text, 0), load_text(0x265b));
                 for (n = 0; n < 4; n++) {
-                    this_component = local_218[n];
+                    this_component = shown_components_4[n];
                     if (part_can_be_changed(page_choice_1, page_choice_2, this_component) != 0) {
                         part_name(page_choice_1, page_choice_2, this_component, 0, (int)&part_9);
                         if (teams[player_team].part_owned[this_component][part_9 + 1] < 0x10) {
                             sprintf(strchr((int)this_text, 0), load_text(0x265e), *(int *)(component_names + this_component * 4));
-                            local_5 = 0;
+                            entry_4 = 0;
                             n = 0x64;
                         }
                     }
                 }
                 if (n < 0x64) {
                     for (n = 0; n < 4; n++) {
-                        this_component = local_218[n];
+                        this_component = shown_components_4[n];
                         if (teams[player_team].part_owned[this_component][*(unsigned char *)(part_count + this_component) - 1] != *(unsigned char *)(part_count + this_component) - 1) {
                             sprintf(strchr((int)this_text, 0), load_text(0x265f), *(int *)(component_names + this_component * 4));
-                            local_5 = 0;
+                            entry_4 = 0;
                             n = 0x64;
                         }
                     }
@@ -350,9 +350,9 @@ void draw_mechanics_report_page(void)
                     count_8--;
                 } while (text_width((int)this_text, 0) > 0x1ae);
             }
-            for (local_5 = 0; local_5 < 0x13; local_5++) {
-                if (*(unsigned char *)(((&local_5)[0]) + other_part_2 + 0x56) == 0 && part_can_be_changed(team_m, seat_a, local_5) != 0) {
-                    sprintf((int)this_text, load_text(0x2709), *(int *)(component_names + local_5 * 4));
+            for (entry_4 = 0; entry_4 < 0x13; entry_4++) {
+                if (*(unsigned char *)(((&entry_4)[0]) + other_part_2 + 0x56) == 0 && part_can_be_changed(team_m, seat_a, entry_4) != 0) {
+                    sprintf((int)this_text, load_text(0x2709), *(int *)(component_names + entry_4 * 4));
                     break;
                 }
             }
@@ -380,10 +380,10 @@ void draw_mechanics_report_page(void)
                     for (this_component = 0; this_component < 0x13 && count_8 < 3; this_component++) {
                         if (part_can_be_changed(page_choice_1, page_choice_2, this_component) != 0) {
                             part_name(page_choice_1, page_choice_2, this_component, 0, (int)&part_9);
-                            for (local_5 = 0xf; local_5 >= 0; local_5--) {
-                                if (((unsigned char (*)[16])(&teams[player_team].part_owned[0][local_5]))[this_component][0] < *(unsigned char *)(part_count + this_component) && parts[(this_component << 4) + part_9].score > parts[(this_component << 4) + local_5].score) {
+                            for (entry_4 = 0xf; entry_4 >= 0; entry_4--) {
+                                if (((unsigned char (*)[16])(&teams[player_team].part_owned[0][entry_4]))[this_component][0] < *(unsigned char *)(part_count + this_component) && parts[(this_component << 4) + part_9].score > parts[(this_component << 4) + entry_4].score) {
                                     strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + this_component * 4));
-                                    local_5 = 0;
+                                    entry_4 = 0;
                                 }
                             }
                         }
@@ -400,17 +400,17 @@ void draw_mechanics_report_page(void)
             break;
         case 4:
             unread_2 = 0;
-            local_14 = 0x7fff;
+            smallest = 0x7fff;
             value = 0;
             the_first = 0;
             this_component = 0;
             the_last = 0;
-            for (local_5 = 0; local_5 < 0x13; local_5++) {
-                if (part_can_be_changed(page_choice_1, page_choice_2, local_5) != 0) {
+            for (entry_4 = 0; entry_4 < 0x13; entry_4++) {
+                if (part_can_be_changed(page_choice_1, page_choice_2, entry_4) != 0) {
                     the_last += 0x64;
-                    value += *(short *)(other_part_2 + local_5 * 2 + 0x2e);
-                    the_parts[this_component].condition = *(short *)(other_part_2 + local_5 * 2 + 0x2e);
-                    the_parts[this_component].component = (char)local_5;
+                    value += *(short *)(other_part_2 + entry_4 * 2 + 0x2e);
+                    the_parts[this_component].condition = *(short *)(other_part_2 + entry_4 * 2 + 0x2e);
+                    the_parts[this_component].component = (char)entry_4;
                     this_component++;
                 }
             }

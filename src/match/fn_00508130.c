@@ -3,7 +3,7 @@
 
 extern int link_app;
 
-int read_serial_port(int param_1, int param_2, int param_3)
+int read_serial_port(int port, int buffer, int size)
 {
     int this_link_app;
     int result;
@@ -11,7 +11,7 @@ int read_serial_port(int param_1, int param_2, int param_3)
     if (this_link_app == 0) {
         return 0;
     }
-    (*(int (__fastcall **)(int, int, int))(*(int *)(this_link_app + 0x866) + 0x5c))(*(int *)(this_link_app + 0x866), param_2, param_3);
+    (*(int (__fastcall **)(int, int, int))(*(int *)(this_link_app + 0x866) + 0x5c))(*(int *)(this_link_app + 0x866), buffer, size);
     result = *(int *)(*(int *)(this_link_app + 0x866) + 0x18);
     if (*(int *)(*(int *)(this_link_app + 0x866) + 0xc) < 0) {
         result = result * -1;

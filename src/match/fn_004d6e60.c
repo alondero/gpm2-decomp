@@ -8,7 +8,7 @@ extern unsigned int tag_beat;
 int draw_tag_names(void);
 int draw_tag_player(int player, unsigned char flags);
 
-void __stdcall tag_timer(int param_1, int param_2, int param_3, int param_4)
+void __stdcall tag_timer(int window, int message, int timer, int time)
 {
     draw_tag_player(tag_player_it, 1);
     tag_beat = 1 - tag_beat;

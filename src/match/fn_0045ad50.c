@@ -44,36 +44,36 @@ extern int send_car_action();
 
 void part_shelf_panel_action(void)
 {
-    int the_car;
+    int car_a;
     int this_place;
-    int local_1;
+    int part;
     int i;
 
     if (ui_mode == 0xa) {
-        local_1 = panel_controls[panel_control].value;
+        part = panel_controls[panel_control].value;
     }
     else {
-        local_1 = page_controls[active_control].value;
+        part = page_controls[active_control].value;
     }
     switch (panel_control) {
     case 0:
-        local_1 = marked_part;
+        part = marked_part;
         close_panel(0);
-        local_1 = teams[page_choice_1].part_owned[page_choice_3][local_1];
-        if (local_1 != 0x10 && parts[(page_choice_3 << 4) + local_1].cost >= 0) {
-            if (fit_part(page_choice_1, page_choice_2, page_choice_3, local_1, 1) == 0) {
+        part = teams[page_choice_1].part_owned[page_choice_3][part];
+        if (part != 0x10 && parts[(page_choice_3 << 4) + part].cost >= 0) {
+            if (fit_part(page_choice_1, page_choice_2, page_choice_3, part, 1) == 0) {
             }
             else {
                 unsaved_changes = 1;
-                fitted_part(page_choice_1, page_choice_2, page_choice_3, local_1, 1);
+                fitted_part(page_choice_1, page_choice_2, page_choice_3, part, 1);
                 if (network_mode != 0 && network_player != 0 && page_context == 5) {
-                    the_car = page_choice_1 * 3 + page_choice_2;
-                    send_race_action(0, the_car, 6, page_choice_3, local_1);
+                    car_a = page_choice_1 * 3 + page_choice_2;
+                    send_race_action(0, car_a, 6, page_choice_3, part);
                 }
                 else {
                     if (network_mode != 0 && page_context == 0) {
-                        the_car = page_choice_1 * 3 + page_choice_2;
-                        send_car_action(0, the_car, 0xc9, page_choice_3, local_1);
+                        car_a = page_choice_1 * 3 + page_choice_2;
+                        send_car_action(0, car_a, 0xc9, page_choice_3, part);
                     }
                 }
             }
@@ -98,7 +98,7 @@ void part_shelf_panel_action(void)
         show_pick_internal_part_panel(page_choice_3);
         return;
     default:
-        if (parts[(page_choice_3 << 4) + local_1].cost < 0) {
+        if (parts[(page_choice_3 << 4) + part].cost < 0) {
             return;
         }
         if (event_is(3) != 0) {
@@ -112,7 +112,7 @@ void part_shelf_panel_action(void)
                 if (flag_is_set(1) != 0) {
                     draw_part_shelf_message(panel_control - 1, 1);
                     for (i = 0; i < 0x10; i++) {
-                        if (teams[page_choice_1].part_owned[page_choice_3][i] == local_1) {
+                        if (teams[page_choice_1].part_owned[page_choice_3][i] == part) {
                             break;
                         }
                     }

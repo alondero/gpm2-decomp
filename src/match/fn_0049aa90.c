@@ -47,7 +47,7 @@ int car_is_blocked(int car, int other_x, int other_y)
     int track_position_2;
     struct {
         char place[2];
-        short local_6e;
+        short y;
     } this_record;
     char flag;
     char text_3[100];
@@ -126,22 +126,22 @@ int car_is_blocked(int car, int other_x, int other_y)
                     if (this_flag != 0) {
                         *(int *)this_record.place = point_beside_car(car_a, 7);
                         flag = 1;
-                        track_position_3 = ((unsigned char (*)[640])(*(short *)this_record.place + 3))[this_record.local_6e + 3][track_picture];
+                        track_position_3 = ((unsigned char (*)[640])(*(short *)this_record.place + 3))[this_record.y + 3][track_picture];
                         if (track_position_3 < 0x60 || track_position_3 > 0x75) {
                             flag = 0;
                         }
-                        track_position_3 = ((unsigned char (*)[640])(*(short *)this_record.place - 3))[this_record.local_6e - 3][track_picture];
+                        track_position_3 = ((unsigned char (*)[640])(*(short *)this_record.place - 3))[this_record.y - 3][track_picture];
                         if (track_position_3 < 0x60 || track_position_3 > 0x75) {
                             flag = 0;
                         }
                         if (flag == 0) {
                             *(int *)this_record.place = point_beside_car(car_a, -7);
                             flag = 1;
-                            track_position_3 = ((unsigned char (*)[640])(*(short *)this_record.place + 3))[this_record.local_6e + 3][track_picture];
+                            track_position_3 = ((unsigned char (*)[640])(*(short *)this_record.place + 3))[this_record.y + 3][track_picture];
                             if (track_position_3 < 0x60 || track_position_3 > 0x75) {
                                 flag = 0;
                             }
-                            track_position_3 = ((unsigned char (*)[640])(*(short *)this_record.place - 3))[this_record.local_6e - 3][track_picture];
+                            track_position_3 = ((unsigned char (*)[640])(*(short *)this_record.place - 3))[this_record.y - 3][track_picture];
                             if (track_position_3 < 0x60 || track_position_3 > 0x75) {
                                 flag = 0;
                             }
@@ -169,7 +169,7 @@ int car_is_blocked(int car, int other_x, int other_y)
                             return 1;
                         }
                         cars[car_a].x = *(short *)this_record.place;
-                        cars[car_a].y = this_record.local_6e;
+                        cars[car_a].y = this_record.y;
                         cars[car_a].lane_marker = 0x73;
                         if (cars[car_a].gear > 0) {
                             cars[car_a].gear--;

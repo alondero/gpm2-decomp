@@ -15,11 +15,11 @@ int fit_test_best_car(void);
 int fit_test_worst_car(void);
 int atoi();
 
-unsigned int __stdcall test_track_dialog(HWND handle, short param_2, short param_3, unsigned int param_4)
+unsigned int __stdcall test_track_dialog(HWND handle, short message, short wparam, unsigned int lparam)
 {
     HWND control;
 
-    switch ((unsigned short)param_2) {
+    switch ((unsigned short)message) {
     case 0x110:
         control = GetDlgItem(handle, 1000);
         CheckDlgButton(handle, 0x3f0, 1);
@@ -30,7 +30,7 @@ unsigned int __stdcall test_track_dialog(HWND handle, short param_2, short param
         SendMessageA(control, 0xc, 0, (int)&file_name_buffer);
         return 1;
     case 0x111:
-        switch ((unsigned short)param_3) {
+        switch ((unsigned short)wparam) {
         case 1:
             control = GetDlgItem(handle, 1000);
             SendMessageA(control, 0xd, 0x28, (int)&file_name_buffer);

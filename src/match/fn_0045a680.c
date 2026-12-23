@@ -27,13 +27,13 @@ void draw_part_shelf_panel(void)
     int this_part_owned;
     unsigned char local_48_3[16];
     char other_name[52];
-    unsigned char local_58_k[16];
+    unsigned char shelf_offsets[16];
     int top_k;
     int left_j;
     char unread[16];
-    int local_10;
+    int the_shown_part;
     int part_n;
-    int local_6;
+    int frame_colour;
     int shade_6;
     int flag_p;
 
@@ -72,22 +72,22 @@ void draw_part_shelf_panel(void)
     local_48_3[13] = 4;
     local_48_3[14] = 4;
     local_48_3[15] = 4;
-    local_58_k[0] = 4;
-    local_58_k[1] = 4;
-    local_58_k[2] = 4;
-    local_58_k[3] = 4;
-    local_58_k[4] = 5;
-    local_58_k[5] = 5;
-    local_58_k[6] = 5;
-    local_58_k[7] = 5;
-    local_58_k[8] = 6;
-    local_58_k[9] = 6;
-    local_58_k[10] = 6;
-    local_58_k[11] = 6;
-    local_58_k[12] = 6;
-    local_58_k[13] = 6;
-    local_58_k[14] = 6;
-    local_58_k[15] = 6;
+    shelf_offsets[0] = 4;
+    shelf_offsets[1] = 4;
+    shelf_offsets[2] = 4;
+    shelf_offsets[3] = 4;
+    shelf_offsets[4] = 5;
+    shelf_offsets[5] = 5;
+    shelf_offsets[6] = 5;
+    shelf_offsets[7] = 5;
+    shelf_offsets[8] = 6;
+    shelf_offsets[9] = 6;
+    shelf_offsets[10] = 6;
+    shelf_offsets[11] = 6;
+    shelf_offsets[12] = 6;
+    shelf_offsets[13] = 6;
+    shelf_offsets[14] = 6;
+    shelf_offsets[15] = 6;
     load_backdrop("shelves.pcx", 0x34);
     if (page_context != 5 && page_context != 7) {
         team_bar_shown = 1;
@@ -96,24 +96,24 @@ void draw_part_shelf_panel(void)
     load_file((int)other_name, graphics_buffer, 0xa500);
     for (; part_n < 0x10; part_n++) {
         if (*(unsigned char *)(this_part_owned) >= 8) {
-            local_10 = *(unsigned char *)(this_part_owned) - 8;
+            the_shown_part = *(unsigned char *)(this_part_owned) - 8;
         }
         else {
-            local_10 = *(unsigned char *)(this_part_owned);
+            the_shown_part = *(unsigned char *)(this_part_owned);
         }
         if (parts[(page_choice_3 << 4) + part_n].cost >= 0 && *(unsigned char *)(this_part_owned) != 0x10) {
             if (marked_part == part_n) {
-                local_6 = 0xb;
+                frame_colour = 0xb;
                 shade_6 = 0;
             }
             else {
-                local_6 = 0xa;
+                frame_colour = 0xa;
                 shade_6 = 0x700;
             }
-            top_k = local_58_k[part_n] + ((int *)part_shelf_y)[part_n >> 2];
+            top_k = shelf_offsets[part_n] + ((int *)part_shelf_y)[part_n >> 2];
             left_j = local_48_3[part_n] + (part_n & 3) * 0x45 + 0xb6;
-            draw_see_through_picture(local_10 * 2, left_j, top_k, 0x3c, 0x2c, graphics_buffer, shade_6);
-            draw_bevel(left_j, top_k, left_j + 0x3c, top_k + 0x2c, local_6, local_6, 0);
+            draw_see_through_picture(the_shown_part * 2, left_j, top_k, 0x3c, 0x2c, graphics_buffer, shade_6);
+            draw_bevel(left_j, top_k, left_j + 0x3c, top_k + 0x2c, frame_colour, frame_colour, 0);
         }
         this_part_owned++;
         if (*(unsigned char *)(this_part_owned) >= 8 && flag_p == 0) {
@@ -124,7 +124,7 @@ void draw_part_shelf_panel(void)
     for (part_n = 0; part_n < 0x10; part_n++) {
         if (parts[(page_choice_3 << 4) + part_n].cost >= 0 && teams[player_team].part_owned[page_choice_3][part_n] != 0x10 && rules.newest_legal_part[page_choice_3] < part_n) {
             left_j = local_48_3[part_n] + (part_n & 3) * 0x45 + 0xb6;
-            top_k = local_58_k[part_n] + ((int *)part_shelf_y)[part_n >> 2];
+            top_k = shelf_offsets[part_n] + ((int *)part_shelf_y)[part_n >> 2];
             draw_picture(2, left_j + 0xf, top_k + 9, 0x28, 0x24, (int)tick_cross_pictures);
         }
     }

@@ -23,49 +23,49 @@ extern int toupper();
 int find_media_folder(void)
 {
     unsigned char letter;
-    char local_90_a[20];
+    char drive[20];
     char this_name[200];
     int file;
     char buffer_a[20];
     char buffer[4];
     char text_9[100];
-    int local_4_l;
+    int is_found_2;
     int f;
 
-    local_4_l = 0;
-    GetPrivateProfileStringA("GPM_PATHS", "CD", "d:\\", (int)local_90_a, 0x14, "GPM2MICP.INI");
+    is_found_2 = 0;
+    GetPrivateProfileStringA("GPM_PATHS", "CD", "d:\\", (int)drive, 0x14, "GPM2MICP.INI");
     letter = game_folder;
-    *(char *)media_folder = local_90_a[0];
+    *(char *)media_folder = drive[0];
     sprintf((int)(media_folder + 1), ":\\gpm2\\tunnel1.wtd");
-    while (local_4_l == 0) {
+    while (is_found_2 == 0) {
         if (toupper(*(char *)media_folder) == toupper(letter)) {
         }
         else {
-            local_4_l = load_file((int)media_folder, (int)buffer_a, 0x14);
+            is_found_2 = load_file((int)media_folder, (int)buffer_a, 0x14);
         }
         if (load_file("clear.bat", (int)buffer_a, 2) != 0) {
-            if (local_4_l == 0) {
+            if (is_found_2 == 0) {
                 *(char *)media_folder = 0;
             }
-            local_4_l = 1;
+            is_found_2 = 1;
         }
         else {
-            if (local_4_l != 0) {
+            if (is_found_2 != 0) {
                 for (f = 0; f < 4; f++) {
                     sprintf((int)this_name, "%c:\\gpm2\\wal\\ig%d_m.wav", *(char *)media_folder, f + 1);
                     file = _lopen((int)this_name, 0);
                     _llseek(file, 0x1ea45c, 0);
                     if (_lread(file, (int)buffer, 2) != 2) {
-                        local_4_l = 0;
+                        is_found_2 = 0;
                     }
                     _lclose(file);
                 }
             }
         }
-        if (local_4_l == 0) {
+        if (is_found_2 == 0) {
             sprintf((int)text_9, load_text(0x21fc), *(char *)media_folder);
             if (show_message(main_window, (int)text_9, load_title(0x21fd), 5) == 2) {
-                local_4_l = 1;
+                is_found_2 = 1;
                 *(char *)media_folder = 0;
                 return 0;
             }

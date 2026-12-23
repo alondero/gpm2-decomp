@@ -33,7 +33,7 @@ void draw_sponsors_time_page(void)
     int row_j;
     int i;
     int y;
-    int local_14;
+    int interest;
     int local_row;
     int a;
     int p;
@@ -67,23 +67,23 @@ void draw_sponsors_time_page(void)
         if (sponsor_is_available((int)player_team, (&sponsor_order)[i], 0x10) != 0) {
             if (*(int *)(&interest_wanted +
                 sponsors[(&sponsor_order)[i]].wealth * 4) != 0) {
-                local_14 = (int)((int)
+                interest = (int)((int)
                     (unsigned int)
                     ((unsigned int)teams[player_team].sponsor_interest[(&sponsor_order)[i]] * 10) /
                     (int)
                     *(int *)(&interest_wanted +
                     sponsors[(&sponsor_order)[i]].wealth * 4));
-                local_14 = ((local_14 < 9 ? local_14 : 9) > 0) ?
-                    (local_14 < 9 ? local_14 : 9) : 0;
+                interest = ((interest < 9 ? interest : 9) > 0) ?
+                    (interest < 9 ? interest : 9) : 0;
             }
             else {
-                local_14 = 9;
+                interest = 9;
             }
         }
         else {
-            local_14 = 0;
+            interest = 0;
         }
-        draw_text((&rating_bars)[local_14], 0x1eb, row_j * 0x14 + 0x9d, 0);
+        draw_text((&rating_bars)[interest], 0x1eb, row_j * 0x14 + 0x9d, 0);
     }
     text_colour = 0xb;
     draw_text_pair(load_text(0x3b3c), load_title(0x26a2), 0x1e, 0x40);

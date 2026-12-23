@@ -9,22 +9,22 @@ extern int unused_0;
 extern unsigned char page_has_icon_bar;
 int icon_bar_choice(int icon);
 
-void function_key_to_icon(unsigned int param_1, unsigned int param_2)
+void function_key_to_icon(unsigned int wparam, unsigned int virtual_key)
 {
     int control;
-    unsigned int local_8;
+    unsigned int key;
 
     control = 0;
-    local_8 = 0x70;
+    key = 0x70;
     if (page_has_icon_bar != 0) {
     scan:
         control = control + 1;
         if (page_controls[control].value < 100) goto scan;
-        while (local_8 < param_2) {
+        while (key < virtual_key) {
             control = control + 1;
-            local_8 = local_8 + 1;
+            key = key + 1;
         }
-        if ((param_2 == local_8) && (200 < page_controls[control].value)) {
+        if ((virtual_key == key) && (200 < page_controls[control].value)) {
             icon_bar_choice(page_controls[control].value - 200);
         }
     }

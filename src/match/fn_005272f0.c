@@ -35,36 +35,36 @@ void share_waiting_cars(void)
         int count;
         int i;
         unsigned char data;
-        char local_21f [523];
+        char records [523];
         size_t size;
-        char *local_10;
+        char *place;
         int team;
-        int local_8;
+        int cars_waiting;
     } f;
 
-    f.local_8 = cars_out_waiting();
-    if (((f.local_8 == 0) || (race_view_on == 0))) goto function_end;
+    f.cars_waiting = cars_out_waiting();
+    if (((f.cars_waiting == 0) || (race_view_on == 0))) goto function_end;
     if ((((int)page_draw == (int)draw_pit_stops_page) || (windows[0].page_draw == (int)draw_pit_stops_page))) goto function_end;
     {
         if ((network_mode != 0) && (network_player == 0)) {
             for (f.team = 1; f.team < ((int)network_players + (int)sizeof(char) - 1); f.team = f.team + 1) {
                 f.i = 0;
                 f.size = 0xc;
-                f.local_10 = f.local_21f;
+                f.place = f.records;
                 f.count = 0;
-                f.data = (unsigned char)f.local_8;
+                f.data = (unsigned char)f.cars_waiting;
                 for (f.i = 0; f.i < (int)(unsigned int)f.data; f.i = f.i + 1) {
                     if (cars[cars_out[f.i].car].team ==
                         f.team) {
-                        memcpy(f.local_10, &cars_out[f.i], f.size);
-                        f.local_10 = f.local_10 + f.size;
+                        memcpy(f.place, &cars_out[f.i], f.size);
+                        f.place = f.place + f.size;
                         f.count = f.count + 1;
                     }
                 }
-                strcpy(f.local_10, &car_out_text);
-                f.local_10 = f.local_10 + strlen(&car_out_text) + 1;
+                strcpy(f.place, &car_out_text);
+                f.place = f.place + strlen(&car_out_text) + 1;
                 if (f.count != 0) {
-                    send_packet(0x3c, 0, 0xfd, 0, &f.data, (int)f.local_10 - (int)&f.data);
+                    send_packet(0x3c, 0, 0xfd, 0, &f.data, (int)f.place - (int)&f.data);
                 }
             }
         }

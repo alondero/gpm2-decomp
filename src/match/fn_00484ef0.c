@@ -21,7 +21,7 @@ extern int car_number();
 void draw_pick_car_on_track_page(void)
 {
     int this_car;
-    int local_14;
+    int x;
     int this_other_car;
     int the_number;
     int colour;
@@ -41,8 +41,8 @@ void draw_pick_car_on_track_page(void)
     for (; car_count > the_car; the_car++) {
         if (car_is_running(the_car) != 0) {
             y = cars[the_car].y;
-            local_14 = cars[the_car].x;
-            restore_area(local_14, y, 8, 8);
+            x = cars[the_car].x;
+            restore_area(x, y, 8, 8);
             text_colour = 0xb;
             if (the_car == car) {
                 colour = 0xe0;
@@ -67,33 +67,33 @@ void draw_pick_car_on_track_page(void)
                     }
                 }
             }
-            if (local_14 + 0x13 >= 0x280) {
-                local_14 = 0x26d;
+            if (x + 0x13 >= 0x280) {
+                x = 0x26d;
             }
             colour_4 = colour + 1;
-            draw_line(local_14 + 1, y, local_14 + 0x11, y, colour_4);
-            draw_line(local_14 + 1, y + 0xd, local_14 + 0x11, y + 0xd, colour_4);
-            draw_line(local_14, y + 1, local_14, y + 0xd, colour_4);
-            draw_line(local_14 + 0x11, y + 1, local_14 + 0x11, y + 0xd, colour_4);
-            fill_rectangle(local_14 + 1, y + 1, local_14 + 0x11, y + 0xc, colour);
+            draw_line(x + 1, y, x + 0x11, y, colour_4);
+            draw_line(x + 1, y + 0xd, x + 0x11, y + 0xd, colour_4);
+            draw_line(x, y + 1, x, y + 0xd, colour_4);
+            draw_line(x + 0x11, y + 1, x + 0x11, y + 0xd, colour_4);
+            fill_rectangle(x + 1, y + 1, x + 0x11, y + 0xc, colour);
             the_number = car_number(the_car);
             if (the_number < 0xa) {
-                local_14 += 4;
+                x += 4;
             }
-            draw_number(the_number, local_14 + 3, cars[the_car].y, 0);
+            draw_number(the_number, x + 3, cars[the_car].y, 0);
             goto LAB_0048531f;
             if (cars[the_car].state == 0x84 || cars[the_car].state == 0x85 || cars[the_car].state == 0x86) {
-                draw_text("P", local_14 + 7, cars[the_car].y, 0);
+                draw_text("P", x + 7, cars[the_car].y, 0);
             }
             else {
                 if (session_type == 5) {
                     if (cars[the_car].position < 9) {
-                        local_14 += 4;
+                        x += 4;
                     }
-                    draw_number(cars[the_car].position + 1, local_14 + 3, cars[the_car].y, 0);
+                    draw_number(cars[the_car].position + 1, x + 3, cars[the_car].y, 0);
                 }
                 else {
-                    draw_text("--", local_14 + 3, cars[the_car].y, 0);
+                    draw_text("--", x + 3, cars[the_car].y, 0);
                 }
             }
         }

@@ -7,9 +7,9 @@ int sprintf();
 
 void office_picture_name(int text)
 {
-    int pp;
+    int level;
 
-    pp = 0;
-    pp = achievement_level(player_team);
-    sprintf(text, "phot%c.pcx", pp + 0x61);
+    level = 0;
+    level = achievement_level(player_team);
+    sprintf(text, "phot%c.pcx", level + 0x61);
 }

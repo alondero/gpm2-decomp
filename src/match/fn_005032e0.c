@@ -16,53 +16,53 @@ int find_commercial_manager(int team);
 
 void swap_teams(unsigned int team, unsigned int other_team)
 {
-    unsigned int local_8;
+    unsigned int person;
     struct chassis chassis_p;
     struct team team_9;
-    int uVar1;
+    int second_head;
 
-    local_8 = find_designer(team);
-    uVar1 = find_designer(other_team);
-    designers[local_8].team = (unsigned char)other_team;
-    designers[uVar1].team = (unsigned char)team;
-    local_8 = find_engineer(team);
-    uVar1 = find_engineer(other_team);
-    engineers[local_8].team = (unsigned char)other_team;
-    engineers[uVar1].team = (unsigned char)team;
-    local_8 = find_mechanic(team);
-    uVar1 = find_mechanic(other_team);
-    mechanics[local_8].team = (unsigned char)other_team;
-    mechanics[uVar1].team = (unsigned char)team;
-    local_8 = find_commercial_manager(team);
-    uVar1 = find_commercial_manager(other_team);
-    commercial_managers[local_8].team = (unsigned char)other_team;
-    commercial_managers[uVar1].team = (unsigned char)team;
-    for (local_8 = 0; (int)local_8 < 0x4e; local_8 = local_8 + 1) {
-        if (drivers[local_8].team == team) {
-            drivers[local_8].team = (unsigned char)other_team;
+    person = find_designer(team);
+    second_head = find_designer(other_team);
+    designers[person].team = (unsigned char)other_team;
+    designers[second_head].team = (unsigned char)team;
+    person = find_engineer(team);
+    second_head = find_engineer(other_team);
+    engineers[person].team = (unsigned char)other_team;
+    engineers[second_head].team = (unsigned char)team;
+    person = find_mechanic(team);
+    second_head = find_mechanic(other_team);
+    mechanics[person].team = (unsigned char)other_team;
+    mechanics[second_head].team = (unsigned char)team;
+    person = find_commercial_manager(team);
+    second_head = find_commercial_manager(other_team);
+    commercial_managers[person].team = (unsigned char)other_team;
+    commercial_managers[second_head].team = (unsigned char)team;
+    for (person = 0; (int)person < 0x4e; person = person + 1) {
+        if (drivers[person].team == team) {
+            drivers[person].team = (unsigned char)other_team;
         }
-        else if (drivers[local_8].team == other_team) {
-            drivers[local_8].team = (unsigned char)team;
-        }
-    }
-    for (local_8 = 0; (int)local_8 < 0x10; local_8 = local_8 + 1) {
-        if ((int)engines[local_8].team == team) {
-            engines[local_8].team = (unsigned char)other_team;
-        }
-        else if ((int)engines[local_8].team == other_team) {
-            engines[local_8].team = (unsigned char)team;
+        else if (drivers[person].team == other_team) {
+            drivers[person].team = (unsigned char)team;
         }
     }
-    local_8 = (unsigned int)teams[other_team].scenario;
-    uVar1 = teams[team].scenario;
+    for (person = 0; (int)person < 0x10; person = person + 1) {
+        if ((int)engines[person].team == team) {
+            engines[person].team = (unsigned char)other_team;
+        }
+        else if ((int)engines[person].team == other_team) {
+            engines[person].team = (unsigned char)team;
+        }
+    }
+    person = (unsigned int)teams[other_team].scenario;
+    second_head = teams[team].scenario;
     team_9 = teams[team];
     teams[team] = teams[other_team];
     teams[other_team] = team_9;
-    teams[other_team].scenario = (unsigned char)local_8;
-    teams[team].scenario = uVar1;
-    for (local_8 = 0; (int)local_8 < 3; local_8 = local_8 + 1) {
-        chassis_p = chassis[team][local_8];
-        chassis[team][local_8] = chassis[other_team][local_8];
-        chassis[other_team][local_8] = chassis_p;
+    teams[other_team].scenario = (unsigned char)person;
+    teams[team].scenario = second_head;
+    for (person = 0; (int)person < 3; person = person + 1) {
+        chassis_p = chassis[team][person];
+        chassis[team][person] = chassis[other_team][person];
+        chassis[other_team][person] = chassis_p;
     }
 }

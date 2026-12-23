@@ -5,13 +5,13 @@
 
 extern int control_count[];
 
-int control_with_value(int param_1)
+int control_with_value(int value)
 {
     int control;
 
     control = 0;
     for (; control_count[0] > control; control++) {
-        if (page_controls[control].value == param_1) {
+        if (page_controls[control].value == value) {
             return control;
         }
     }

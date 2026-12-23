@@ -33,31 +33,31 @@ extern int strchr();
 void agree_tyre_contract(void)
 {
     int this_amount;
-    int local_8;
+    int remaining_cost;
     int entered_l;
-    int local_9;
+    int the_accepted;
     char this_text[300];
     int the_price;
 
-    local_8 = 0;
+    remaining_cost = 0;
     entered_l = atoi((int)(panel_text + 0xc8));
-    local_9 = tyre_contract_length_ok(player_team, *(int *)page_choice_2, entered_l);
-    if (local_9 != 0) {
+    the_accepted = tyre_contract_length_ok(player_team, *(int *)page_choice_2, entered_l);
+    if (the_accepted != 0) {
         if (teams[player_team].tyre_supplier != 5) {
-            local_8 = teams[page_choice_1].tyre_races_left * teams[page_choice_1].tyre_cost;
+            remaining_cost = teams[page_choice_1].tyre_races_left * teams[page_choice_1].tyre_cost;
         }
         the_price = tyre_price(*(int *)page_choice_2, entered_l);
         this_amount = atol((int)(panel_text + 0xfa));
         sprintf((int)this_text, load_text(0x270d), entered_l, money_text(this_amount));
-        if (teams[player_team].tyre_supplier != 5 && local_8 != 0 && teams[player_team].tyre_races_left > 0) {
+        if (teams[player_team].tyre_supplier != 5 && remaining_cost != 0 && teams[player_team].tyre_races_left > 0) {
             strcat((int)this_text, "\n");
-            sprintf(strchr((int)this_text, 0), load_text(0x2711), money_text(local_8), (int)(tyre_suppliers[teams[page_choice_1].tyre_supplier].name));
+            sprintf(strchr((int)this_text, 0), load_text(0x2711), money_text(remaining_cost), (int)(tyre_suppliers[teams[page_choice_1].tyre_supplier].name));
         }
         the_price = change_price(the_price, teams[player_team].tyre_haggle, 0x64);
         if ((unsigned int)this_amount >= the_price) {
             if (show_message(main_window, (int)this_text, load_title(0x2221), 1) == 1) {
-                if (local_8 != 0) {
-                    change_cash(player_team, -local_8);
+                if (remaining_cost != 0) {
+                    change_cash(player_team, -remaining_cost);
                 }
                 teams[player_team].tyre_races = (char)entered_l;
                 teams[player_team].tyre_races_left = teams[player_team].tyre_races;

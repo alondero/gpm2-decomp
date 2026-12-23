@@ -6,9 +6,9 @@ extern int network_game;
 int direct_play_packet_limit()
 {
     int unread_8;
-    int aa[11];
+    int limits[11];
 
-    aa[0] = 0x28;
-    unread_8 = (*(int (__stdcall **)(int, int *, int))(*(int *)network_game + 0x38))(network_game, aa, 1);
-    return aa[2];
+    limits[0] = 0x28;
+    unread_8 = (*(int (__stdcall **)(int, int *, int))(*(int *)network_game + 0x38))(network_game, limits, 1);
+    return limits[2];
 }

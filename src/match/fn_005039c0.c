@@ -23,16 +23,16 @@ __declspec(dllimport) int __stdcall ReleaseDC(int, int);
 __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 __declspec(dllimport) int __stdcall ShowWindow(int, int);
 
-int __stdcall serial_settings_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall serial_settings_dialog(int handle, int message, int wparam, int lparam)
 {
     int j;
     int dc_2;
 
-    switch (param_2) {
+    switch (message) {
     case 0x110:
         centre_window(handle, main_window);
-        serial_dialog_kind = param_4;
-        switch (param_4) {
+        serial_dialog_kind = lparam;
+        switch (lparam) {
         case 0x63:
             SetWindowTextA(GetDlgItem(handle, 0x3e8), (int)(link_choice + 0x20));
             break;
@@ -50,18 +50,18 @@ int __stdcall serial_settings_dialog(int handle, int param_2, int param_3, int p
         ReleaseDC(handle, dc_2);
         return 0;
     case 0x111:
-        switch ((unsigned int)param_3) {
+        switch ((unsigned int)wparam) {
         case 0x3eb:
         case 0x3ec:
         case 0x3ed:
         case 0x3ee:
-            CheckRadioButton(handle, 0x3eb, 0x3ee, param_3);
+            CheckRadioButton(handle, 0x3eb, 0x3ee, wparam);
             break;
         case 0x3ef:
         case 0x3f0:
         case 0x3f1:
         case 0x3f3:
-            CheckRadioButton(handle, 0x3ef, 0x3f3, param_3);
+            CheckRadioButton(handle, 0x3ef, 0x3f3, wparam);
             break;
         case 5:
             if (serial_dialog_kind == 0x63) {

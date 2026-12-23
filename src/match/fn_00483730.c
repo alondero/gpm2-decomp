@@ -108,10 +108,10 @@ void race_page_action(void)
     int car_3;
     struct {
         int data;
-        int local_1c;
+        int action;
         int race_speed;
     } packet_2;
-    int local_14;
+    int slot;
     int control_value;
     int value_5;
     int the_change;
@@ -134,18 +134,18 @@ void race_page_action(void)
         break;
     case 1:
         if ((race_flags & 8) != 0 && cars[0].laps_since_pit > 0 && (race_flags & 0x80) != 0) {
-            local_14 = 0x82;
+            slot = 0x82;
             for (car_3 = 0; car_count > car_3; car_3++) {
-                cars[car_3].track_position = *(short *)(grid_slots + local_14 * 2);
-                local_14++;
-                cars[car_3].x = *(short *)(grid_slots + local_14 * 2);
-                local_14++;
-                cars[car_3].y = *(short *)(grid_slots + local_14 * 2);
-                local_14++;
-                cars[car_3].heading = *(short *)(grid_slots + local_14 * 2);
-                local_14++;
-                cars[car_3].lane_target = *(short *)(grid_slots + local_14 * 2);
-                local_14++;
+                cars[car_3].track_position = *(short *)(grid_slots + slot * 2);
+                slot++;
+                cars[car_3].x = *(short *)(grid_slots + slot * 2);
+                slot++;
+                cars[car_3].y = *(short *)(grid_slots + slot * 2);
+                slot++;
+                cars[car_3].heading = *(short *)(grid_slots + slot * 2);
+                slot++;
+                cars[car_3].lane_target = *(short *)(grid_slots + slot * 2);
+                slot++;
                 cars[car_3].lane_offset = cars[car_3].lane_target;
             }
             cars[2].laps_since_pit = 0;
@@ -194,7 +194,7 @@ void race_page_action(void)
         update_race_panel(0x20, 1);
         if (network_mode != 0 && !((flag_is_set(4)) != 0)) {
             packet_2.data = 0;
-            packet_2.local_1c = 0x6d;
+            packet_2.action = 0x6d;
             packet_2.race_speed = race_speed;
             send_packet(0x33, 0, 0xfe, 0, (int)&packet_2.data, 0xc);
         }

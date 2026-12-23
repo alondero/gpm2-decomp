@@ -36,17 +36,17 @@ int memcpy();
 int sprintf();
 int strcmp();
 
-void start_network_game(int param_1)
+void start_network_game(int mode)
 {
     char this_name[200];
     unsigned int m;
 #pragma pack(push, 1)
     struct {
-        unsigned char local_4[2];
-        unsigned int local_1ae;
-        unsigned int local_1aa;
-        unsigned int local_1a6;
-        unsigned int local_1a2;
+        unsigned char packet_kind[2];
+        unsigned int field_1;
+        unsigned int field_2;
+        unsigned int field_3;
+        unsigned int player_numbers;
         unsigned char local_19e_pad[2];
     } this_packet;
 #pragma pack(pop)
@@ -55,8 +55,8 @@ void start_network_game(int param_1)
     struct {
         unsigned char data;
         unsigned char buffer[199];
-    } the_packet;
-    int local_1;
+    } packet;
+    int player_count;
 
     m = 0;
     network_mode = 2;
@@ -64,13 +64,13 @@ void start_network_game(int param_1)
     if (dde_game_started != 0) {
         dde_queue_length = 0;
         dde_queue_place = dde_queue_length;
-        local_1 = dde_connections + 1;
-        network_players = local_1;
+        player_count = dde_connections + 1;
+        network_players = player_count;
         network_player = 0;
         for (the_team = 0; the_team < 0xe; the_team = the_team + 1) {
             teams[the_team].control = 0;
         }
-        for (m = 0; (int)m < local_1; m = m + 1) {
+        for (m = 0; (int)m < player_count; m = m + 1) {
             the_team = 0;
             goto player_scan_test;
         player_scan_increment:
@@ -112,22 +112,22 @@ void start_network_game(int param_1)
     send_increment:
         m = m + 1;
     send_test:
-        if (local_1 > (int)m) {
-            this_packet.local_4[0] = 0x1f;
-            this_packet.local_4[1] = 0;
-            this_packet.local_1ae = 0x16;
-            this_packet.local_1aa = 0;
-            this_packet.local_1a6 = 0;
-            this_packet.local_1a2 = local_1 << 8 | m;
-            the_packet.data = (unsigned char)m;
-            memcpy(the_packet.buffer, &this_packet.local_4[0], 0x12);
-            send_dde_packet(m, &the_packet.data, 0x13);
+        if (player_count > (int)m) {
+            this_packet.packet_kind[0] = 0x1f;
+            this_packet.packet_kind[1] = 0;
+            this_packet.field_1 = 0x16;
+            this_packet.field_2 = 0;
+            this_packet.field_3 = 0;
+            this_packet.player_numbers = player_count << 8 | m;
+            packet.data = (unsigned char)m;
+            memcpy(packet.buffer, &this_packet.packet_kind[0], 0x12);
+            send_dde_packet(m, &packet.data, 0x13);
             goto send_increment;
         }
     send_done:
         ;
         set_up_new_game();
-        if (param_1 == 2) {
+        if (mode == 2) {
             save_or_load(8, "");
         }
         loading_link_game = 1;

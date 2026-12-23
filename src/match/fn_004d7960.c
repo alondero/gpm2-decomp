@@ -19,9 +19,9 @@ int abs();
 
 void show_mail_message_page(void)
 {
-    int iVar1;
+    int x;
 
-    iVar1 = 0x1ae;
+    x = 0x1ae;
     open_page(draw_mail_message_page, mail_message_page_action, ignore_key);
     add_control(1, "", 0x23a, 0x167, 0, 0x402e, 0, 7, 0);
     add_control(2, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
@@ -29,7 +29,7 @@ void show_mail_message_page(void)
         add_control(3, "", 500, 0x199, 0, 0x4027, 0, 5, 0);
         add_control(4, "", 0x1ae, 0x199, 0, 0x4025, 0, 3, 0);
         dim_control(control_count - 1, 0);
-        iVar1 = iVar1 - 0x8c;
+        x = x - 0x8c;
     }
     if ((abs((int)mail[player_team][page_choice_3].kind) == 4) && (mail[player_team][page_choice_3].values[0] == 0)) {
         add_control(5, "", 0x23a, 0x135, 0, 0x20, 0, 0xf, 0);

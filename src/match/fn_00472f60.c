@@ -7,25 +7,25 @@ extern char ui_mode;
 
 void toggle_control(int control, int style)
 {
-    int local_8;
-    local_8 = 0xb4;
+    int picture_sum;
+    picture_sum = 0xb4;
     switch (style) {
     case 0:
-        local_8 = 0xb4;
+        picture_sum = 0xb4;
         break;
     case 1:
-        local_8 = 0x18;
+        picture_sum = 0x18;
         break;
     case 2:
-        local_8 = 4;
+        picture_sum = 4;
         break;
     }
     if (ui_mode == '\n') {
-        panel_controls[control].picture = local_8 - panel_controls[control].picture;
+        panel_controls[control].picture = picture_sum - panel_controls[control].picture;
         panel_controls[control].pressed_picture = panel_controls[control].picture - 1;
     }
     else {
-        page_controls[control].picture = local_8 - page_controls[control].picture;
+        page_controls[control].picture = picture_sum - page_controls[control].picture;
         page_controls[control].pressed_picture = page_controls[control].picture - 1;
     }
 }

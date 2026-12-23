@@ -5,12 +5,12 @@ int count_tyre_teams(char);
 
 int computer_tyre_contract_length(char tyre_supplier)
 {
-    int pp;
+    int teams_supplied;
 
-    pp = count_tyre_teams(tyre_supplier);
-    if (pp >= 5) {
+    teams_supplied = count_tyre_teams(tyre_supplier);
+    if (teams_supplied >= 5) {
         return 0x10;
     } else {
-        return (5 - pp) * 2 + 0x10;
+        return (5 - teams_supplied) * 2 + 0x10;
     }
 }

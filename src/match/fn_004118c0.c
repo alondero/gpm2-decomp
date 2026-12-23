@@ -18,12 +18,12 @@ int hold_input(void);
 
 void leave_link_game(int is_leaving_program)
 {
-    unsigned char local_4[2];
+    unsigned char packet[2];
 
     if ((network_mode == 2) && (network_players >= 2)) {
-        local_4[0] = (unsigned char)network_player;
-        local_4[1] = (unsigned char)is_leaving_program;
-        send_packet(0x83, 0, 0xfc, 0, &local_4[0], 2);
+        packet[0] = (unsigned char)network_player;
+        packet[1] = (unsigned char)is_leaving_program;
+        send_packet(0x83, 0, 0xfc, 0, &packet[0], 2);
     }
     else {
         send_packet(0x13, 0, 0xfe, 0, &menus_are_on, 1);

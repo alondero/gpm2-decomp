@@ -27,15 +27,15 @@ void show_pick_driver_to_hire_panel(void)
     int other_team;
     int flag_j;
     int i;
-    int local_8;
+    int hired_driver;
 
     other_team = 0;
     flag_j = 0;
     chosen_seat = player_team == 0;
     marked_hire_seat = (char)page_choice_2;
     do {
-        local_8 = find_driver(chosen_seat, marked_hire_seat);
-        if ((local_8 != 0) && (driver_has_next_contract(local_8) == 0)) {
+        hired_driver = find_driver(chosen_seat, marked_hire_seat);
+        if ((hired_driver != 0) && (driver_has_next_contract(hired_driver) == 0)) {
             flag_j = 1;
         }
         if (!flag_j) {

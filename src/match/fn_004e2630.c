@@ -9,16 +9,16 @@ int ideal_brake_balance(int team, int seat);
 unsigned int brake_balance_error(int team, int second)
 {
     int brake_balance;
-    int pp;
+    int the_fitted_balance;
 
     brake_balance = ideal_brake_balance(team, second);
-    pp = (int)*(short *)&((unsigned char (*)[0x90])((int)&chassis[team][0].brake_balance))[second][0];
-    if (brake_balance - 2 > pp) {
+    the_fitted_balance = (int)*(short *)&((unsigned char (*)[0x90])((int)&chassis[team][0].brake_balance))[second][0];
+    if (brake_balance - 2 > the_fitted_balance) {
         setup_error_found = 1;
         return 1;
     }
     else {
-        if (brake_balance + 2 < pp) {
+        if (brake_balance + 2 < the_fitted_balance) {
             setup_error_found = 1;
             return 2;
         }

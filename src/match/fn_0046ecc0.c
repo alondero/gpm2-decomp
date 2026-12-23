@@ -11,19 +11,19 @@ void copy_to_saved_screen(int x, int row, int width, int height)
 {
     int screen;
     int the_saved;
-    int rr;
+    int the_offset;
     int k;
 
     the_saved = saved_screen;
     screen = framebuffer;
     k = 0;
-    rr = row * 0x280 + x;
+    the_offset = row * 0x280 + x;
     for (; height >= 0; height--) {
         for (k = width; k >= 0; k--) {
-            *(char *)(rr + the_saved) = *(char *)(rr + screen);
-            rr++;
+            *(char *)(the_offset + the_saved) = *(char *)(the_offset + screen);
+            the_offset++;
         }
-        rr += 0x27f;
-        rr -= -(-width);
+        the_offset += 0x27f;
+        the_offset -= -(-width);
     }
 }

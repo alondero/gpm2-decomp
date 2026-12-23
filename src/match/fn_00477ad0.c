@@ -6,17 +6,17 @@ int strlen();
 
 char * trim_name(char *name, char *trimmed)
 {
-    int local_8;
+    int last;
 
-    local_8 = strlen(name) - 1;
+    last = strlen(name) - 1;
     strcpy(trimmed, name);
-    while (local_8 >= 0) {
-        if (trimmed[local_8] == ' ') {
-            trimmed[local_8] = 0;
-            local_8 = local_8 - 1;
+    while (last >= 0) {
+        if (trimmed[last] == ' ') {
+            trimmed[last] = 0;
+            last = last - 1;
         }
         else {
-            local_8 = -1;
+            last = -1;
         }
     }
     return trimmed;

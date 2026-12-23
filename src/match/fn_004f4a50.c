@@ -12,19 +12,19 @@ LRESULT child_window_message();
 
 void register_window_class(void)
 {
-    WNDCLASSA local_2c;
+    WNDCLASSA window_class;
 
-    local_2c.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_ARROW);
-    local_2c.hIcon = LoadIconA(class_instance, "APPICON");
-    local_2c.lpszMenuName = (LPCSTR)0x0;
-    local_2c.lpszClassName = child_class_name;
-    local_2c.hbrBackground = (HBRUSH)0x6;
-    local_2c.hInstance = class_instance;
-    local_2c.style = 0x1003;
-    local_2c.lpfnWndProc = (void *)child_window_message;
-    local_2c.cbWndExtra = 0;
-    local_2c.cbClsExtra = 0;
-    RegisterClassA(&local_2c);
+    window_class.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_ARROW);
+    window_class.hIcon = LoadIconA(class_instance, "APPICON");
+    window_class.lpszMenuName = (LPCSTR)0x0;
+    window_class.lpszClassName = child_class_name;
+    window_class.hbrBackground = (HBRUSH)0x6;
+    window_class.hInstance = class_instance;
+    window_class.style = 0x1003;
+    window_class.lpfnWndProc = (void *)child_window_message;
+    window_class.cbWndExtra = 0;
+    window_class.cbClsExtra = 0;
+    RegisterClassA(&window_class);
     last_window_place = 0;
     window_place_count = 0;
 }

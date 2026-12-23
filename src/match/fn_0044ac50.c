@@ -13,12 +13,12 @@ void draw_toolbar_button(int control, int flags)
 {
     int y;
     int i;
-    int local_1;
+    int glyph;
 
     i = page_controls[control].left;
     y = page_controls[control].top;
-    local_1 = page_controls[control].value * 2;
-    glyph_index = local_1;
+    glyph = page_controls[control].value * 2;
+    glyph_index = glyph;
     if (glyph_index < 0) {
         glyph_index += 2;
         glyph_index = -glyph_index;
@@ -28,7 +28,7 @@ void draw_toolbar_button(int control, int flags)
     else {
         glyph_index++;
     }
-    if (local_1 >= 0) {
+    if (glyph >= 0) {
         draw_shadowed_picture(glyph_index, i, y, 0x3c, 0x2c, toolbar_pictures);
     }
     else {

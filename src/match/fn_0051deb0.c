@@ -11,20 +11,20 @@ void add_hotspot();
 void reset_tv_coverage(void)
 {
     int p;
-    int mm;
+    int coverage;
     int i;
 
     i = 0;
     for (; i < 3; i++) {
-        mm = 0;
+        coverage = 0;
         add_hotspot(0, 0x52, i * 21 + 0x78, 0x258, 0x14);
         p = 0;
         for (; p < 0xd; p++) {
             if (teams[p].control == 1) {
-                mm |= 1 << p;
+                coverage |= 1 << p;
             }
         }
-        tv_coverage_teams[i] = mm;
+        tv_coverage_teams[i] = coverage;
     }
     i = 0;
     for (; i < 0x27; i++) {

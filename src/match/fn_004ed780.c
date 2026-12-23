@@ -13,19 +13,19 @@ void draw_movie_runs(int pixels)
     char the_count;
     int x;
     int this_movie_height;
-    int local_8;
+    int right_edge;
     int pixels_2;
     int y;
 
     this_movie_height = movie_height;
     pixels_2 = pixels;
     y = movie_y;
-    local_8 = movie_width + movie_x;
+    right_edge = movie_width + movie_x;
     while (--this_movie_height >= 0) {
         x = movie_x;
         pixels_2++;
         the_count = 0;
-        while (((x += the_count)) < local_8) {
+        while (((x += the_count)) < right_edge) {
             the_count = *(char *)(pixels_2);
             pixels_2++;
             if (the_count >= 0) {

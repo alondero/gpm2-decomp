@@ -7,12 +7,12 @@ int memcpy();
 int write_link_packet();
 int send_packet();
 
-void send_fast_packet(int type, int data, int size, int param_4)
+void send_fast_packet(int type, int data, int size, int to_all)
 {
     if (network_mode == 0x63 || network_mode == 1) {
         link_packet[0] = type;
         memcpy(&link_packet[1], data, size);
-        if (param_4 != 0) {
+        if (to_all != 0) {
             write_link_packet(6, size + 1);
         } else {
             write_link_packet(5, size + 1);

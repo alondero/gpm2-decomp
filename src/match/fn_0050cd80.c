@@ -40,10 +40,10 @@ void play_out_race(void)
     int seat_m;
     int roll_9;
     int time_n;
-    unsigned char local_2[232];
-    int local_17;
+    unsigned char order_table_5[232];
+    int time_fraction;
     int time_6;
-    int local_6;
+    int total_time_2;
     int the_time;
     int car_3;
     int time_5;
@@ -58,14 +58,14 @@ void play_out_race(void)
     int other_car_k;
     int table_j;
     int condition_2;
-    int local_174;
+    int laps_driven;
     unsigned char count_7;
     int other_car;
     int car_4;
     int top_speed_l;
     int this_car;
     int race_hours_2;
-    int local_18[39];
+    int the_random_order[39];
 
     roll_9 = 0;
     this_car = 0;
@@ -102,7 +102,7 @@ void play_out_race(void)
         }
         for (this_car = 0; car_count > this_car; this_car++) {
             FUN_0049d630(this_car);
-            *(char *)((char *)local_2 + this_car * 6) = (char)this_car;
+            *(char *)((char *)order_table_5 + this_car * 6) = (char)this_car;
             *(int *)((char *)&table_j + this_car * 6) = cars[this_car].corner_speed[0] + cars[this_car].straight_speed[0] * 2;
             top_speed_l = chassis[cars[this_car].team][cars[this_car].seat].top_speed;
             *(int *)((char *)&table_j + this_car * 6) = (unsigned int)top_speed_l / 0x64 * 2 - (unsigned int)cars[this_car].brake_slowdown / 0xa;
@@ -149,10 +149,10 @@ void play_out_race(void)
         race_hours_2 = session_track.race_hours;
         count_n = session_track.race_minutes;
         car_4 = session_track.race_seconds;
-        local_17 = session_track.race_fraction;
-        local_17 += rand() * 0x5dc / 0x7fff;
-        while ((unsigned int)local_17 >= 0x3e8) {
-            local_17 -= 0x3e8;
+        time_fraction = session_track.race_fraction;
+        time_fraction += rand() * 0x5dc / 0x7fff;
+        while ((unsigned int)time_fraction >= 0x3e8) {
+            time_fraction -= 0x3e8;
             car_4++;
             if (car_4 == 0x3c) {
                 car_4 = 0;
@@ -163,7 +163,7 @@ void play_out_race(void)
                 }
             }
         }
-        local_6 = ((race_hours_2 * 0x3c + count_n) * 0x3c + car_4) * 0x3e8 + local_17;
+        total_time_2 = ((race_hours_2 * 0x3c + count_n) * 0x3c + car_4) * 0x3e8 + time_fraction;
         for (this_car = 0; car_count > this_car; this_car++) {
             if (cars[this_car].position == 0) {
                 lap_n = cars[this_car].lap;
@@ -172,25 +172,25 @@ void play_out_race(void)
         }
         memset((int)buffer_5, 0, 0x9c);
         for (roll_9 = 0; car_count > roll_9; roll_9++) {
-            this_car = *(unsigned char *)((char *)local_2 + roll_9 * 6);
-            time_n = local_6 + (unsigned int)((table_j - *(int *)((char *)&table_j + roll_9 * 6)) * local_6) / local_6;
+            this_car = *(unsigned char *)((char *)order_table_5 + roll_9 * 6);
+            time_n = total_time_2 + (unsigned int)((table_j - *(int *)((char *)&table_j + roll_9 * 6)) * total_time_2) / total_time_2;
             if (cars[this_car].state != 0x82 && cars[this_car].state != 0x80 && cars[this_car].state != 0x87 && cars[this_car].state != 0x8e && cars[this_car].status < 8) {
-                local_17 = cars[this_car].race_fraction + ((cars[this_car].race_hours * 0x3c + cars[this_car].race_minutes) * 0x3c + cars[this_car].race_seconds) * 0x3e8;
+                time_fraction = cars[this_car].race_fraction + ((cars[this_car].race_hours * 0x3c + cars[this_car].race_minutes) * 0x3c + cars[this_car].race_seconds) * 0x3e8;
                 if (cars[this_car].lap <= *(short *)laps_to_run) {
                     time_n = (*(short *)laps_to_run - cars[this_car].lap) * time_n;
                     time_n = (unsigned int)time_n / *(short *)laps_to_run;
                 }
-                time_n += local_17;
-                local_17 = (unsigned int)time_n % 0x3e8;
+                time_n += time_fraction;
+                time_fraction = (unsigned int)time_n % 0x3e8;
                 time_n = (unsigned int)time_n / 0x3e8;
                 car_4 = (unsigned int)time_n % 0x3c;
                 time_n = (unsigned int)time_n / 0x3c;
                 count_n = (unsigned int)time_n % 0x3c;
                 time_n = (unsigned int)time_n / 0x3c;
                 race_hours_2 = (unsigned int)time_n % 0x3c;
-                local_17 += rand() * 0x3e8 / 0x7fff;
-                while ((unsigned int)local_17 >= 0x3e8) {
-                    local_17 -= 0x3e8;
+                time_fraction += rand() * 0x3e8 / 0x7fff;
+                while ((unsigned int)time_fraction >= 0x3e8) {
+                    time_fraction -= 0x3e8;
                     car_4++;
                     if (car_4 == 0x3c) {
                         car_4 = 0;
@@ -239,7 +239,7 @@ void play_out_race(void)
                 cars[this_car].race_hours = race_hours_2;
                 cars[this_car].race_minutes = count_n;
                 cars[this_car].race_seconds = car_4;
-                cars[this_car].race_fraction = local_17;
+                cars[this_car].race_fraction = time_fraction;
                 *(int *)(buffer_5 + this_car * 4) = cars[this_car].lap;
                 cars[this_car].lap = *(char *)laps_to_run;
                 cars[this_car].state = 0x96;
@@ -251,8 +251,8 @@ void play_out_race(void)
         }
         for (this_car = 0; this_car < roll_9; this_car++) {
             do {
-                local_18[this_car] = rand() * car_count / 0x7fff;
-            } while (cars[local_18[this_car]].team == 0xe);
+                the_random_order[this_car] = rand() * car_count / 0x7fff;
+            } while (cars[the_random_order[this_car]].team == 0xe);
         }
         other_car_k = 0;
         for (this_car = 0; this_car < 0x27; this_car++) {
@@ -270,22 +270,22 @@ void play_out_race(void)
             if (teams[other_team].difficulty > 0) {
                 difficulty_9 = 0x55d4a80 - teams[other_team].difficulty * 0xf4240;
                 if ((unsigned int)teams[drivers[cars[this_car].driver].team].cash >= difficulty_9) {
-                    local_18[other_car_k] = this_car;
+                    the_random_order[other_car_k] = this_car;
                     other_car_k++;
                 }
                 else {
                     if (teams[other_team].control == 1 && teams[other_team].engine_test_laps < 0x32) {
-                        local_18[other_car_k] = this_car;
+                        the_random_order[other_car_k] = this_car;
                         other_car_k++;
                     }
                     else {
                         if (teams[other_team].control == 1 && teams[other_team].chassis_test_laps < 0x32) {
-                            local_18[other_car_k] = this_car;
+                            the_random_order[other_car_k] = this_car;
                             other_car_k++;
                         }
                         else {
                             if (drivers[cars[this_car].driver].season_wins >= 0xa) {
-                                local_18[other_car_k] = this_car;
+                                the_random_order[other_car_k] = this_car;
                                 other_car_k++;
                             }
                         }
@@ -293,7 +293,7 @@ void play_out_race(void)
                 }
             }
             if ((char)setup_is_extreme(this_car) == 1) {
-                local_18[other_car_k] = this_car;
+                the_random_order[other_car_k] = this_car;
                 other_car_k++;
             }
             else {
@@ -301,7 +301,7 @@ void play_out_race(void)
                 for (p = 0; p < 0x13; p++) {
                     if (part_can_fail(other_team, seat_m, p) != 0) {
                         if (*(short *)(condition_2) == 0) {
-                            local_18[other_car_k] = this_car;
+                            the_random_order[other_car_k] = this_car;
                             other_car_k++;
                             break;
                         }
@@ -317,7 +317,7 @@ void play_out_race(void)
         }
         if (count_7 - roll_9 > 8) {
             for (this_car = 0; this_car < roll_9; this_car++) {
-                car_4 = local_18[this_car];
+                car_4 = the_random_order[this_car];
                 if (car_4 < 0) {
                     continue;
                 }
@@ -357,7 +357,7 @@ void play_out_race(void)
         for (this_car = 0; car_count > this_car; this_car++) {
             cars[this_car].laps_since_pit = cars[this_car].lap;
             if (cars[this_car].laps_since_pit == *(short *)laps_to_run) {
-                *(char *)((char *)local_2 + roll_9 * 6) = (char)this_car;
+                *(char *)((char *)order_table_5 + roll_9 * 6) = (char)this_car;
                 *(int *)((char *)&table_j + roll_9 * 6) = cars[this_car].race_fraction + ((cars[this_car].race_hours * 0x3c + cars[this_car].race_minutes) * 0x3c + cars[this_car].race_seconds) * 0x3e8;
                 roll_9++;
             }
@@ -365,10 +365,10 @@ void play_out_race(void)
         count_7 = (char)roll_9;
         qsort((int)&table_j, roll_9, 6, (int)compare_unsigned);
         for (this_car = 0; this_car < roll_9; this_car++) {
-            cars[*(unsigned char *)((char *)local_2 + this_car * 6)].position = this_car;
+            cars[*(unsigned char *)((char *)order_table_5 + this_car * 6)].position = this_car;
         }
         if (lap_n == 0) {
-            this_car = local_2[0];
+            this_car = order_table_5[0];
         }
         else {
             if (first_finisher == -1) {
@@ -383,7 +383,7 @@ void play_out_race(void)
             roll_9 = 0;
             for (this_car = 0; car_count > this_car; this_car++) {
                 if (cars[this_car].laps_since_pit != *(short *)laps_to_run) {
-                    *(char *)((char *)local_2 + roll_9 * 6) = (char)this_car;
+                    *(char *)((char *)order_table_5 + roll_9 * 6) = (char)this_car;
                     *(int *)((char *)&table_j + roll_9 * 6) = *(short *)laps_to_run - cars[this_car].lap;
                     roll_9++;
                 }
@@ -407,7 +407,7 @@ void play_out_race(void)
                 }
             }
             for (this_car = 0; this_car < roll_9; this_car++) {
-                cars[*(unsigned char *)((char *)local_2 + this_car * 6)].position = count_7 + this_car;
+                cars[*(unsigned char *)((char *)order_table_5 + this_car * 6)].position = count_7 + this_car;
             }
         }
         for (this_car = 0; this_car < roll_9; this_car++) {
@@ -424,10 +424,10 @@ void play_out_race(void)
                     if (teams[cars[this_car].team].last_position > 5 && cars[this_car].position < 4) {
                         cars[this_car].lap = cars[this_car].lap - 2;
                     }
-                    local_17 = time_n - time_6;
-                    while ((unsigned int)time_5 < local_17) {
+                    time_fraction = time_n - time_6;
+                    while ((unsigned int)time_5 < time_fraction) {
                         cars[this_car].lap--;
-                        local_17 -= time_5;
+                        time_fraction -= time_5;
                         if (cars[this_car].lap < 2) {
                             break;
                         }
@@ -441,10 +441,10 @@ void play_out_race(void)
                         if (teams[cars[this_car].team].last_position >= 4) {
                             cars[this_car].lap = cars[this_car].lap - 2;
                         }
-                        local_17 = time_6 - time_n;
-                        while ((unsigned int)time_5 < local_17) {
+                        time_fraction = time_6 - time_n;
+                        while ((unsigned int)time_5 < time_fraction) {
                             cars[this_car].lap--;
-                            local_17 -= time_5;
+                            time_fraction -= time_5;
                             if (cars[this_car].lap < 2) {
                                 break;
                             }
@@ -475,13 +475,13 @@ void play_out_race(void)
                 for (p = 0; p < 0x13; p++) {
                     if (part_can_fail(cars[this_car].team, cars[this_car].seat, p) != 0 && teams[cars[this_car].team].control == 1) {
                         condition_2 = (int)(&chassis[cars[this_car].team][cars[this_car].seat].condition[p]);
-                        local_174 = cars[this_car].lap - *(int *)(buffer_5 + this_car * 4);
+                        laps_driven = cars[this_car].lap - *(int *)(buffer_5 + this_car * 4);
                         if (p <= 7) {
-                            *(short *)(condition_2) = *(short *)(condition_2) - (local_174 + rand() * 0xf / 0x7fff);
+                            *(short *)(condition_2) = *(short *)(condition_2) - (laps_driven + rand() * 0xf / 0x7fff);
                         }
                         else {
                             if (p >= 0xb) {
-                                *(short *)(condition_2) = *(short *)(condition_2) - (rand() * 5 / 0x7fff + local_174 / 2);
+                                *(short *)(condition_2) = *(short *)(condition_2) - (rand() * 5 / 0x7fff + laps_driven / 2);
                             }
                         }
                         if (*(short *)(condition_2) < 0) {

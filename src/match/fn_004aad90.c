@@ -16,18 +16,18 @@ unsigned int * slowest_allowed_time(unsigned int *result)
         unsigned short unread;
         unsigned char _pad1[14];
     } the_record;
-    unsigned int local_2[2];
+    unsigned int allowed_time[2];
     struct {
-        short local_1c;
+        short minutes;
         short unread;
-    } record_2;
+    } record_7;
 
     time_9 = (unsigned int)((int)qualifying_times[0].fraction + (qualifying_times[0].minutes * 0x3c + (int)qualifying_times[0].seconds) * 1000);
     time_9 = time_9 * 0x6b;
     time_9 = time_9 / 100;
-    record_2.local_1c = (short)((unsigned int)time_9 / 60000);
-    record_2.unread = (short)((unsigned int)time_9 / 1000 - record_2.local_1c * 0x3c);
+    record_7.minutes = (short)((unsigned int)time_9 / 60000);
+    record_7.unread = (short)((unsigned int)time_9 / 1000 - record_7.minutes * 0x3c);
     the_record.unread = (short)((unsigned int)time_9 % 1000);
-    *(_copy_26 *)(result) = *(_copy_26 *)(local_2);
+    *(_copy_26 *)(result) = *(_copy_26 *)(allowed_time);
     return result;
 }

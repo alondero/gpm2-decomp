@@ -36,18 +36,18 @@ void draw_session_times_page(void)
     int grid_slot_4;
     int y;
     int x;
-    char unused_14[8];
+    char this_unused[8];
     struct finisher finisher_o;
-    char local_9[208];
-    int local_8;
+    char lap_records[208];
+    int the_entry;
     char text_9[252];
     int car_2;
     int this_count;
-    int local_12;
+    int count;
 
     grid_slot_4 = 0;
-    local_8 = (int)local_9;
-    local_12 = 1;
+    the_entry = (int)lap_records;
+    count = 1;
     mark_qualifiers();
     if (qualifying_count != 0) {
         finisher_o = *(struct finisher *)(slowest_allowed_time((int)this_result));
@@ -140,7 +140,7 @@ void draw_session_times_page(void)
                         cars[car_2].best_lap_number = rand() * 2 / 0x7fff + 3;
                     }
                     sprintf((int)text_9, "%d", cars[car_2].best_lap_number);
-                    *(char *)(local_8 + 2) = cars[car_2].best_lap_number;
+                    *(char *)(the_entry + 2) = cars[car_2].best_lap_number;
                 }
                 else {
                     sprintf((int)text_9, "--");
@@ -148,8 +148,8 @@ void draw_session_times_page(void)
                 draw_text((int)text_9, x + 0x128 - text_width((int)text_9, 0), y, 0);
             }
             this_count++;
-            local_8 += 8;
-            local_12++;
+            the_entry += 8;
+            count++;
         }
     }
     if (qualifying_count != 0) {

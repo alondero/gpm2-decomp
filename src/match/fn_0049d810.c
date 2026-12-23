@@ -7,14 +7,14 @@
 extern int saved_screen;
 extern int framebuffer;
 
-void restore_pixel(int param_1, int param_2)
+void restore_pixel(int x, int y)
 {
     int screen_8;
     int saved_n;
-    int jj;
+    int pixel;
 
     saved_n = saved_screen;
     screen_8 = framebuffer;
-    jj = param_2 * 640 + param_1;
-    *(char *)(jj + screen_8) = *(char *)(jj + saved_n);
+    pixel = y * 640 + x;
+    *(char *)(pixel + screen_8) = *(char *)(pixel + saved_n);
 }

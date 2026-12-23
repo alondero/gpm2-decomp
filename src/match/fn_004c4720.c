@@ -17,13 +17,13 @@ int fia_notice_page_action(void);
 
 void show_fia_notice_page(void)
 {
-    unsigned char cVar1;
+    unsigned char kind;
 
-    cVar1 = events[(unsigned int)event_index].values[0];
+    kind = events[(unsigned int)event_index].values[0];
     load_file("scruits.edy", control_pictures, 0x2940);
     open_page(draw_fia_notice_page, fia_notice_page_action, no_key_action);
     add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
-    if (cVar1 == 2) {
+    if (kind == 2) {
         add_control(0, "", 500, 0x199, 0, 0x61, 0, 3, 0);
     }
     show_page(0);

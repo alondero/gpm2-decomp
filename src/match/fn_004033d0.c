@@ -5,7 +5,7 @@
 
 extern char media_folder[];
 
-int load_file_or_default(char *name, void *param_2, int param_3)
+int load_file_or_default(char *name, void *target, int size)
 {
     char buf[100];
     int fd;
@@ -19,7 +19,7 @@ int load_file_or_default(char *name, void *param_2, int param_3)
             return 0;
         }
     }
-    _hread(fd, param_2, param_3);
+    _hread(fd, target, size);
     _lclose(fd);
     return 1;
 }

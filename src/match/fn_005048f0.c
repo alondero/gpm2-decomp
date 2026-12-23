@@ -32,7 +32,7 @@ int strcpy();
 
 int start_link(unsigned int instance, unsigned int handle, unsigned int title)
 {
-    unsigned int *puVar1;
+    unsigned int *new_link;
     int result;
     int n;
 
@@ -45,42 +45,42 @@ int start_link(unsigned int instance, unsigned int handle, unsigned int title)
     link_event_handler = 0;
     link_extra_handler = 0;
     link_title = title;
-    puVar1 = calloc(1, 0x8a6);
-    if (puVar1 == (unsigned int *)0x0) {
+    new_link = calloc(1, 0x8a6);
+    if (new_link == (unsigned int *)0x0) {
         return 0;
     }
     else {
-        link_app = puVar1;
+        link_app = new_link;
     }
-    *puVar1 = 0;
-    *(unsigned int *)((int)puVar1 + 0x7d6) = 0;
-    *(unsigned short *)(puVar1 + 0x1fe) = 0;
-    *(unsigned int *)((int)puVar1 + 0x7de) = 0;
-    *(unsigned int *)((int)puVar1 + 0x7e6) = 1;
-    *(unsigned char *)(puVar1 + 1) = 0;
-    *(unsigned short *)((int)puVar1 + 0x7f6) = 0x4b00;
-    *(unsigned char *)((int)puVar1 + 0x7f2) = 8;
-    *(unsigned char *)((int)puVar1 + 0x7f3) = 2;
-    *(unsigned char *)(puVar1 + 0x1fd) = 0x4e;
-    *(unsigned char *)((int)puVar1 + 0x7f5) = 1;
-    *(unsigned int *)((int)puVar1 + 0x7da) = 0;
-    *(unsigned int *)((int)puVar1 + 0x83e) = 0;
-    *(unsigned int *)((int)puVar1 + 0x842) = 0;
-    *(unsigned int *)((int)puVar1 + 0x846) = 0;
-    *(unsigned int *)((int)puVar1 + 0x84a) = 0;
-    *(unsigned int *)((int)puVar1 + 0x84e) = 0;
-    *(unsigned int *)((int)puVar1 + 0x852) = 0;
-    *(unsigned int *)((int)puVar1 + 0x856) = 0;
-    *(unsigned int *)((int)puVar1 + 0x85a) = 0;
-    *(unsigned int *)((int)puVar1 + 0x7fa) = 0;
-    *(unsigned int *)((int)puVar1 + 0x83a) = 0xffffff;
-    *(unsigned int *)((int)puVar1 + 0x7ea) = 1;
-    *(unsigned int *)((int)puVar1 + 0x7ee) = 1;
-    *(unsigned int *)((int)puVar1 + 0x876) = main_window;
-    *(HANDLE *)((int)puVar1 + 0x86a) = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 1, 1, (LPCSTR)0x0);
-    if (*(int *)((int)puVar1 + 0x86a) == 0) {
-        CloseHandle(*(HANDLE *)((int)puVar1 + 0x8a2));
-        CloseHandle(*(HANDLE *)((int)puVar1 + 0x88e));
+    *new_link = 0;
+    *(unsigned int *)((int)new_link + 0x7d6) = 0;
+    *(unsigned short *)(new_link + 0x1fe) = 0;
+    *(unsigned int *)((int)new_link + 0x7de) = 0;
+    *(unsigned int *)((int)new_link + 0x7e6) = 1;
+    *(unsigned char *)(new_link + 1) = 0;
+    *(unsigned short *)((int)new_link + 0x7f6) = 0x4b00;
+    *(unsigned char *)((int)new_link + 0x7f2) = 8;
+    *(unsigned char *)((int)new_link + 0x7f3) = 2;
+    *(unsigned char *)(new_link + 0x1fd) = 0x4e;
+    *(unsigned char *)((int)new_link + 0x7f5) = 1;
+    *(unsigned int *)((int)new_link + 0x7da) = 0;
+    *(unsigned int *)((int)new_link + 0x83e) = 0;
+    *(unsigned int *)((int)new_link + 0x842) = 0;
+    *(unsigned int *)((int)new_link + 0x846) = 0;
+    *(unsigned int *)((int)new_link + 0x84a) = 0;
+    *(unsigned int *)((int)new_link + 0x84e) = 0;
+    *(unsigned int *)((int)new_link + 0x852) = 0;
+    *(unsigned int *)((int)new_link + 0x856) = 0;
+    *(unsigned int *)((int)new_link + 0x85a) = 0;
+    *(unsigned int *)((int)new_link + 0x7fa) = 0;
+    *(unsigned int *)((int)new_link + 0x83a) = 0xffffff;
+    *(unsigned int *)((int)new_link + 0x7ea) = 1;
+    *(unsigned int *)((int)new_link + 0x7ee) = 1;
+    *(unsigned int *)((int)new_link + 0x876) = main_window;
+    *(HANDLE *)((int)new_link + 0x86a) = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 1, 1, (LPCSTR)0x0);
+    if (*(int *)((int)new_link + 0x86a) == 0) {
+        CloseHandle(*(HANDLE *)((int)new_link + 0x8a2));
+        CloseHandle(*(HANDLE *)((int)new_link + 0x88e));
         return 0;
     }
     serial_port_choice = 1;

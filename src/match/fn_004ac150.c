@@ -59,12 +59,12 @@ int save_or_load(int mode, int name)
     int the_result;
     char this_text[200];
     int show_errors;
-    int local_8;
+    int session;
     int flag_a;
 
     the_result = 4;
     show_errors = 0;
-    local_8 = *(unsigned char *)session_type;
+    session = *(unsigned char *)session_type;
     flag_a = 1;
     stop_game_timer();
     if (*(unsigned char *)session_type != 0 && mode == 1) {

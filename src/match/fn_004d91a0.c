@@ -30,7 +30,7 @@ void draw_designer_mail(int team)
     int string_id_l;
     int p;
     char text_9[252];
-    int local_8;
+    int percent;
 
     a = 0x8c;
     if (mail[team][page_choice_3].values[0] == 5) {
@@ -62,12 +62,12 @@ void draw_designer_mail(int team)
             a += 0x14;
         }
         else {
-            local_8 = (unsigned int)(mail[team][page_choice_3].values[4] * 0x64) / mail[team][page_choice_3].values[7];
-            if ((unsigned int)local_8 >= 0x64) {
-                local_8 = 0x63;
+            percent = (unsigned int)(mail[team][page_choice_3].values[4] * 0x64) / mail[team][page_choice_3].values[7];
+            if ((unsigned int)percent >= 0x64) {
+                percent = 0x63;
             }
             if ((string_id_l & 2) != 0) {
-                sprintf((int)text_9, load_text(0xbbd), local_8);
+                sprintf((int)text_9, load_text(0xbbd), percent);
                 a += 0x10;
                 draw_text((int)text_9, 0x78, a, 0);
             }
@@ -75,10 +75,10 @@ void draw_designer_mail(int team)
                 a += 0x10;
                 draw_text(load_text(0xbbe), 0x78, a, 0);
             }
-            if ((unsigned int)local_8 > 0x32) {
-                local_8 = (unsigned int)(mail[team][page_choice_3].values[5] * 0x64) / mail[team][page_choice_3].values[7];
-                if ((unsigned int)local_8 >= 0x64) {
-                    local_8 = 0x63;
+            if ((unsigned int)percent > 0x32) {
+                percent = (unsigned int)(mail[team][page_choice_3].values[5] * 0x64) / mail[team][page_choice_3].values[7];
+                if ((unsigned int)percent >= 0x64) {
+                    percent = 0x63;
                 }
                 if ((string_id_l & 4) != 0) {
                     a += 0x10;
@@ -86,18 +86,18 @@ void draw_designer_mail(int team)
                 }
                 else {
                     if ((string_id_l & 8) != 0) {
-                        sprintf((int)text_9, load_text(0xbc0), local_8);
+                        sprintf((int)text_9, load_text(0xbc0), percent);
                         a += 0x10;
                         draw_text((int)text_9, 0x78, a, 0);
                     }
                 }
-                local_8 = (unsigned int)(mail[team][page_choice_3].values[5] * 0x64) / mail[team][page_choice_3].values[7];
-                if ((string_id_l & 0x10) == 0 && (string_id_l & 0x40) != 0 && (unsigned int)local_8 > 0x32) {
-                    local_8 = (unsigned int)(mail[team][page_choice_3].values[6] * 0x190) / mail[team][page_choice_3].values[7];
-                    if ((unsigned int)local_8 >= 0x64) {
-                        local_8 = 0x63;
+                percent = (unsigned int)(mail[team][page_choice_3].values[5] * 0x64) / mail[team][page_choice_3].values[7];
+                if ((string_id_l & 0x10) == 0 && (string_id_l & 0x40) != 0 && (unsigned int)percent > 0x32) {
+                    percent = (unsigned int)(mail[team][page_choice_3].values[6] * 0x190) / mail[team][page_choice_3].values[7];
+                    if ((unsigned int)percent >= 0x64) {
+                        percent = 0x63;
                     }
-                    sprintf((int)text_9, load_text(0xbc2), local_8);
+                    sprintf((int)text_9, load_text(0xbc2), percent);
                     a += 0x10;
                     draw_text((int)text_9, 0x78, a, 0);
                     text_j = (int)(engineer_names + find_engineer(team) * 0x14);

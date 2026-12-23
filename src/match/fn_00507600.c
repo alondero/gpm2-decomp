@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00507600.
 
-int packet_needs_no_settling(int param_1)
+int packet_needs_no_settling(int type)
 {
-    switch (param_1) {
+    switch (type) {
     case 8:
     case 9:
     case 10:

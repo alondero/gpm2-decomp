@@ -33,18 +33,18 @@ __declspec(dllimport) int __stdcall _lclose(int);
 __declspec(dllimport) int __stdcall _lopen(int, int);
 extern int strlen();
 
-int __stdcall notice_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall notice_dialog(int handle, int message, int wparam, int lparam)
 {
     char paint_7[64];
     struct rect area;
     int dc_9;
     int file_2;
 
-    switch ((unsigned int)param_2) {
+    switch ((unsigned int)message) {
     case 0x110:
         centre_window(handle, main_window);
-        notice_dialog_parameter = param_4;
-        switch (param_4) {
+        notice_dialog_parameter = lparam;
+        switch (lparam) {
         case 1:
             SetWindowTextA(handle, load_text(0x3e86));
             SetWindowTextA(GetDlgItem(handle, 2), load_text(0x12f9));
@@ -65,7 +65,7 @@ int __stdcall notice_dialog(int handle, int param_2, int param_3, int param_4)
         ShowWindow(handle, 5);
         return 1;
     case 0x111:
-        switch (param_3 & 0xffff) {
+        switch (wparam & 0xffff) {
         case 2:
             transfer_was_cancelled = 1;
             notice_was_cancelled = 1;

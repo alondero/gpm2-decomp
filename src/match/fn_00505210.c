@@ -26,7 +26,7 @@ int __stdcall chat_edit_proc(int handle, int message, int wparam, int lparam)
         int wparam;
         int length;
         char name[2];
-        char local_c6[198];
+        char typed_text[198];
     } _f;
 #pragma pack(pop)
 

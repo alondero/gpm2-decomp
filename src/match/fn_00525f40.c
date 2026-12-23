@@ -33,7 +33,7 @@ void draw_tv_coverage_page(void)
     int picture_4;
     int driver_2;
     int the_other_team;
-    int local_14;
+    int lines;
 
     draw_page_background(0x65);
     draw_aligned_text(load_text(0x233f), 0xb, 0x16, 0xa, 0, 0);
@@ -51,10 +51,10 @@ void draw_tv_coverage_page(void)
         }
     }
     count_k = the_team & -2;
-    local_14 = the_team * 2;
+    lines = the_team * 2;
     count_l = 0;
     text_colour = 0xb;
-    for (the_other_team = 0; local_14 > the_other_team; the_other_team++) {
+    for (the_other_team = 0; lines > the_other_team; the_other_team++) {
         if (teams[the_other_team >> 1].control != 2) {
             car_8 = teams[the_other_team >> 1].race_driver[the_other_team & 1];
             if (car_8 >= 0) {

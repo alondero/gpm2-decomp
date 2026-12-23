@@ -5,7 +5,7 @@ extern unsigned int saved_screen;
 extern unsigned int framebuffer;
 int memcpy();
 
-void restore_rows(int param_1, int param_2)
+void restore_rows(int top, int bottom)
 {
     int source_2;
     int the_rows;
@@ -13,8 +13,8 @@ void restore_rows(int param_1, int param_2)
 
     source_2 = saved_screen;
     the_destination = framebuffer;
-    the_rows = param_2 - param_1;
-    source_2 = param_1 * 0x280 + saved_screen;
-    the_destination = param_1 * 0x280 + framebuffer;
+    the_rows = bottom - top;
+    source_2 = top * 0x280 + saved_screen;
+    the_destination = top * 0x280 + framebuffer;
     memcpy((void *)the_destination, (void *)source_2, the_rows * 0x280);
 }

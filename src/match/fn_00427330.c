@@ -14,18 +14,18 @@ int book_payment(unsigned int team, int item, int amount);
 int put_driver_in_seat(int driver, unsigned int team, unsigned int seat, unsigned int salary, unsigned char races,
     unsigned int race_bonus, unsigned int championship_bonus)
 {
-    int local_1;
+    int seat_is_open;
     int this_driver;
     int team_m;
 
     team_m = (unsigned int)drivers[driver].team;
     this_driver = find_driver(team, seat) - 1;
-    local_1 = 1;
+    seat_is_open = 1;
     if ((this_driver >= 0) && (this_driver < 0x4e)) {
         drivers[this_driver].seat = drivers[driver].seat;
         drivers[this_driver].team = (unsigned char)team_m;
     }
-    if ((local_1 != 0) && (((teams[team_m].insurance_policy[(unsigned int)drivers[driver].seat] & 4) == 4)
+    if ((seat_is_open != 0) && (((teams[team_m].insurance_policy[(unsigned int)drivers[driver].seat] & 4) == 4)
         && (team_m != team)) && (drivers[driver].contract_races_left != 0)) {
         book_payment(team_m, 0xe, drivers[driver].salary);
     }

@@ -7,7 +7,7 @@ extern int rand();
 
 void set_line_shares(int team, int last_position)
 {
-    int local_4[9] = {3, 4, -1, -1, -1, -1, -1, -1, -1};
+    int important_lines[9] = {3, 4, -1, -1, -1, -1, -1, -1, -1};
     int p;
     int line;
 
@@ -31,7 +31,7 @@ void set_line_shares(int team, int last_position)
     teams[team].line_share[1].overall = teams[team].line_share[0].overall;
     teams[team].line_share[2].overall = teams[team].line_share[0].overall;
     for (p = 0; teams[team].line_share[0].active_lines > p; p++) {
-        line = local_4[p];
+        line = important_lines[p];
         if (line == -1 || teams[team].line_progress[line] >= 0x32) {
             line = teams[team].line_share[0].active_lines * rand() / 0x7fff;
         }

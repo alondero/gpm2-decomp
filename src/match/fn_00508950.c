@@ -42,20 +42,20 @@ extern int memcpy();
 
 void read_serial_link(void)
 {
-    int local_8;
-    int local_9;
+    int kind_byte;
+    int the_block_number;
     int this_size;
-    int local_2;
-    int local_13;
+    int own_checksum;
+    int the_checksum_sent;
     int i;
-    int local_12;
-    int local_1;
+    int this_second_byte;
+    int the_size_read;
     int received;
 #pragma pack(push, 1)
     struct {
-        char local_28[2];
-        int local_26;
-        int local_22;
+        char header[2];
+        int type;
+        int data_size;
         char pad_2[10];
     } the_record;
 #pragma pack(pop)
@@ -65,34 +65,34 @@ void read_serial_link(void)
         char pad_1[2];
     } this_packet;
     int this_port;
-    int local_14;
+    int try_count;
 
     this_port = *(int *)(link_app + 0x866);
-    local_2 = 0;
-    local_13 = 0;
-    local_12 = 0;
+    own_checksum = 0;
+    the_checksum_sent = 0;
+    this_second_byte = 0;
     this_size = 0;
-    local_14 = 0;
+    try_count = 0;
     do {
         (*(int (__fastcall *)(int, int))*(int *)(this_port + 0x24))(this_port, 0x83);
         received = read_serial_buffer(this_port, (int)serial_input, 5, 0xc8);
-    } while (*(unsigned char *)serial_input == 0xab && ++local_14 < 0xa);
+    } while (*(unsigned char *)serial_input == 0xab && ++try_count < 0xa);
 LAB_005089ce:
     ;
     if (received != 0) {
         log_network_text("Didn't read 5 bytes for header.");
-        local_1 = 0;
-        local_14 = 0;
+        the_size_read = 0;
+        try_count = 0;
         do {
-            memcpy((int)(packet_buffer + local_1), (int)serial_input, *(int *)(this_port + 0x18));
-            local_1 = (int)((unsigned int)(*(int *)(this_port + 0x18)) + local_1);
-            if (local_1 < 5) {
-                received = read_serial_buffer(this_port, (int)serial_input, 5 - local_1, 0xc8);
+            memcpy((int)(packet_buffer + the_size_read), (int)serial_input, *(int *)(this_port + 0x18));
+            the_size_read = (int)((unsigned int)(*(int *)(this_port + 0x18)) + the_size_read);
+            if (the_size_read < 5) {
+                received = read_serial_buffer(this_port, (int)serial_input, 5 - the_size_read, 0xc8);
             }
-        } while (local_1 < 5 && ++local_14 < 0xa);
+        } while (the_size_read < 5 && ++try_count < 0xa);
     LAB_00508a5b:
         ;
-        if (local_1 != 5) {
+        if (the_size_read != 5) {
             log_network_text("Could not read 5 byte with retries, exiting...");
             return;
         }
@@ -102,10 +102,10 @@ LAB_005089ce:
     }
     if ((unsigned int)*(int *)(this_port + 0x18) > 0) {
         this_size = *(char *)packet_buffer;
-        local_13 = *(unsigned char *)((char *)packet_buffer + 0x1);
-        local_12 = *(unsigned char *)((char *)packet_buffer + 0x2);
-        local_8 = packet_buffer[3];
-        local_9 = packet_buffer[4];
+        the_checksum_sent = *(unsigned char *)((char *)packet_buffer + 0x1);
+        this_second_byte = *(unsigned char *)((char *)packet_buffer + 0x2);
+        kind_byte = packet_buffer[3];
+        the_block_number = packet_buffer[4];
         if (this_size > 5) {
             this_size -= 5;
         }
@@ -115,18 +115,18 @@ LAB_005089ce:
             received = read_serial_buffer(this_port, (int)serial_input, this_size, 0xc8);
             if (received != 0) {
                 log_network_text("Didn't read size bytes in body.");
-                local_1 = 0;
-                local_14 = 0;
+                the_size_read = 0;
+                try_count = 0;
                 do {
-                    memcpy((int)(packet_buffer + local_1), (int)serial_input, *(int *)(this_port + 0x18));
-                    local_1 = (int)((unsigned int)(*(int *)(this_port + 0x18)) + local_1);
-                    if (this_size > local_1) {
-                        received = read_serial_buffer(this_port, (int)serial_input, this_size - local_1, 0xc8);
+                    memcpy((int)(packet_buffer + the_size_read), (int)serial_input, *(int *)(this_port + 0x18));
+                    the_size_read = (int)((unsigned int)(*(int *)(this_port + 0x18)) + the_size_read);
+                    if (this_size > the_size_read) {
+                        received = read_serial_buffer(this_port, (int)serial_input, this_size - the_size_read, 0xc8);
                     }
-                } while (this_size > local_1 && ++local_14 < 0xa);
+                } while (this_size > the_size_read && ++try_count < 0xa);
             LAB_00508b97:
                 ;
-                if (this_size != local_1) {
+                if (this_size != the_size_read) {
                     log_network_text("Could not read the msg body with retries, exiting...");
                     return;
                 }
@@ -137,14 +137,14 @@ LAB_005089ce:
             if ((unsigned int)*(int *)(this_port + 0x18) > 0) {
                 *(char *)(packet_buffer + *(int *)(this_port + 0x18)) = 0;
             }
-            local_13 <<= 8;
-            local_12 &= 0xff;
-            local_13 += local_12;
+            the_checksum_sent <<= 8;
+            this_second_byte &= 0xff;
+            the_checksum_sent += this_second_byte;
             *(char *)incoming_packet = this_size + 5;
             incoming_packet[1] = 0;
             incoming_packet[2] = 0;
-            incoming_packet[3] = (char)local_8;
-            incoming_packet[4] = (char)local_9;
+            incoming_packet[3] = (char)kind_byte;
+            incoming_packet[4] = (char)the_block_number;
             if (this_size < 1) {
                 *(char *)packet_reply = 0xa1;
                 write_serial_buffer(this_port, (int)packet_reply, 2, 0xc8);
@@ -154,17 +154,17 @@ LAB_005089ce:
                 for (i = 0; i < this_size; i++) {
                     *(char *)(incoming_packet_data + i) = *(char *)(packet_buffer + i);
                 }
-                local_2 = block_checksum(this_size + 5, 0, (int)incoming_packet) & 0xffff;
-                if (local_13 != local_2) {
+                own_checksum = block_checksum(this_size + 5, 0, (int)incoming_packet) & 0xffff;
+                if (the_checksum_sent != own_checksum) {
                     *(char *)packet_reply = 0xa1;
                     write_serial_buffer(this_port, (int)packet_reply, 2, 0xc8);
                     log_network_text("Error in Send.");
                 }
                 else {
                     *(char *)packet_reply = 0x97;
-                    packet_reply[1] = (char)local_9;
+                    packet_reply[1] = (char)the_block_number;
                     write_serial_buffer(this_port, (int)packet_reply, 2, 0xc8);
-                    switch (local_9) {
+                    switch (the_block_number) {
                     case 7:
                         if (*(int *)network_player != 0) {
                             ticks_without_baton = 0;
@@ -215,13 +215,13 @@ LAB_005089ce:
                         link_event((int)(incoming_packet + 5), (int)(incoming_packet + 0x17));
                         return;
                     case 3:
-                        if (local_8 == 0x63) {
+                        if (kind_byte == 0x63) {
                             log_network_text("In M_SPLIT_MESSAGE_END");
                             link_event((int)incoming_blocks, (int)(incoming_blocks + 0x12));
                         }
                         else {
                             log_network_text("In M_SPLIT_MESSAGE");
-                            memcpy((int)(incoming_blocks + local_8 * 0x78), (int)(incoming_packet + 5), 0x78);
+                            memcpy((int)(incoming_blocks + kind_byte * 0x78), (int)(incoming_packet + 5), 0x78);
                         }
                         return;
                     case 5:
@@ -229,9 +229,9 @@ LAB_005089ce:
                         if (this_size > 0x78) {
                             this_size = 0x78;
                         }
-                        the_record.local_26 = *(unsigned char *)incoming_packet_data;
-                        the_record.local_22 = this_size - 1;
-                        (*(int (*)())link_packet_handler)((int)the_record.local_28, (int)(incoming_packet + 6));
+                        the_record.type = *(unsigned char *)incoming_packet_data;
+                        the_record.data_size = this_size - 1;
+                        (*(int (*)())link_packet_handler)((int)the_record.header, (int)(incoming_packet + 6));
                         return;
                     }
                 }

@@ -30,13 +30,13 @@ __declspec(dllimport) int __stdcall SendDlgItemMessageA(int, int, int, int, int)
 __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 extern int memset();
 
-int __stdcall waiting_players_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall waiting_players_dialog(int handle, int message, int wparam, int lparam)
 {
-    int this_wparam;
-    int local_8;
+    int wparam_2;
+    int must_start;
     int the_item_handle;
 
-    switch (param_2) {
+    switch (message) {
     case 0x110:
         centre_window(handle, link_window);
         memset((int)link_team_player, 0x64, 0xe);
@@ -49,16 +49,16 @@ int __stdcall waiting_players_dialog(int handle, int param_2, int param_3, int p
         list_link_teams(the_item_handle);
         return 1;
     case 0x111:
-        switch (param_3 & 0xffff) {
+        switch (wparam & 0xffff) {
         case 0x3f5:
-            switch ((unsigned int)param_3 >> 0x10 & 0xffff) {
+            switch ((unsigned int)wparam >> 0x10 & 0xffff) {
             case 1:
-                this_wparam = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
-                this_wparam = SendDlgItemMessageA(handle, 0x3f5, 0x150, this_wparam, 0);
-                if (*(unsigned char *)(link_team_player + this_wparam) >= 0x64) {
-                    *(char *)(link_team_player + this_wparam) = 0;
+                wparam_2 = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
+                wparam_2 = SendDlgItemMessageA(handle, 0x3f5, 0x150, wparam_2, 0);
+                if (*(unsigned char *)(link_team_player + wparam_2) >= 0x64) {
+                    *(char *)(link_team_player + wparam_2) = 0;
                     *(char *)(link_team_player + link_players[network_player].team) = 0x64;
-                    link_players[network_player].team = (char)this_wparam;
+                    link_players[network_player].team = (char)wparam_2;
                 }
                 send_link_teams();
                 break;
@@ -74,16 +74,16 @@ int __stdcall waiting_players_dialog(int handle, int param_2, int param_3, int p
                 }
                 break;
             }
-            if ((param_3 & 0xffff) == 0x3e9) {
-                local_8 = 1;
+            if ((wparam & 0xffff) == 0x3e9) {
+                must_start = 1;
             }
             else {
-                local_8 = 2;
+                must_start = 2;
             }
             enough_players = 1;
-            EndDialog(handle, local_8);
+            EndDialog(handle, must_start);
             create_chat_window();
-            start_link_game(local_8);
+            start_link_game(must_start);
             break;
         case 2:
             link_dialog = 0;

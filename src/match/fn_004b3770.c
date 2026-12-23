@@ -20,15 +20,15 @@ int __stdcall mciSendCommandA(int, int, int, int);
 MCIERROR play_with_mci(int flags, unsigned int handle, unsigned int file_name)
 {
     struct frame {
-        unsigned char local_f0 [4];
-        int local_ec;
-        char *local_e8;
+        unsigned char open_parameters [4];
+        int device;
+        char *device_type;
         unsigned int file_name;
         unsigned int gap_dc;
         unsigned int handle;
         unsigned int sound_result;
         unsigned int gap_d0;
-        CHAR local_d0 [199];
+        CHAR error_text [199];
         unsigned char pad_5;
         MCIERROR result;
     } f;
@@ -36,15 +36,15 @@ MCIERROR play_with_mci(int flags, unsigned int handle, unsigned int file_name)
     Sleep(3);
     stop_wave();
     if (music_device == 0) {
-        f.local_e8 = "waveaudio";
+        f.device_type = "waveaudio";
         f.file_name = file_name;
-        f.result = mciSendCommandA(0, 0x803, 0x2200, (DWORD_PTR)f.local_f0);
+        f.result = mciSendCommandA(0, 0x803, 0x2200, (DWORD_PTR)f.open_parameters);
         if (f.result != 0) {
-            mciGetErrorStringA(f.result, f.local_d0, 200);
+            mciGetErrorStringA(f.result, f.error_text, 200);
             return f.result;
         }
         else {
-            music_device = f.local_ec;
+            music_device = f.device;
         }
     }
     f.handle = handle;
@@ -58,7 +58,7 @@ MCIERROR play_with_mci(int flags, unsigned int handle, unsigned int file_name)
     f.result = mciSendCommandA((unsigned int)music_device, 0x806, 1, (DWORD_PTR)&f.handle);
     if (f.result != 0) {
         sound_is_playing = 0;
-        mciGetErrorStringA(f.result, f.local_d0, 200);
+        mciGetErrorStringA(f.result, f.error_text, 200);
         return f.result;
     }
     else {

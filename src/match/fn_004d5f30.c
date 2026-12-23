@@ -10,35 +10,35 @@ extern unsigned short player_team;
 extern unsigned int main_window;
 int run_cheat(int cheat);
 
-unsigned int __stdcall cheating_dialog(HWND handle, unsigned int param_2, unsigned int param_3, int param_4)
+unsigned int __stdcall cheating_dialog(HWND handle, unsigned int message, unsigned int wparam, int lparam)
 {
-    WPARAM local_c;
-    HWND the_pHVar1;
+    WPARAM item;
+    HWND pHVar1_2;
 
-    switch((unsigned short)param_2) {
+    switch((unsigned short)message) {
     case 0x110:
-        the_pHVar1 = GetDlgItem(handle, 0x3ee);
-        for (local_c = 0; (int)local_c < 2; local_c = local_c + 1) {
+        pHVar1_2 = GetDlgItem(handle, 0x3ee);
+        for (item = 0; (int)item < 2; item = item + 1) {
         }
-        SendMessageA(the_pHVar1, 0x186, 0, 0);
-        the_pHVar1 = GetDlgItem(handle, 0x3ff);
-        SendMessageA(the_pHVar1, 0x14b, 0, 0);
-        for (local_c = 0; (int)local_c < 0xe; local_c = local_c + 1) {
-            if (SendMessageA(the_pHVar1, 0x143, local_c,
+        SendMessageA(pHVar1_2, 0x186, 0, 0);
+        pHVar1_2 = GetDlgItem(handle, 0x3ff);
+        SendMessageA(pHVar1_2, 0x14b, 0, 0);
+        for (item = 0; (int)item < 0xe; item = item + 1) {
+            if (SendMessageA(pHVar1_2, 0x143, item,
                 (LPARAM)(&team_names +
-                (unsigned int)teams[local_c].name * 0x14)) != 0) {
+                (unsigned int)teams[item].name * 0x14)) != 0) {
                 MessageBoxA(main_window, "NO SPACE IN COMBO BOX", "", 0);
             }
         }
-        SendMessageA(the_pHVar1, 0x14e, 0, 0);
+        SendMessageA(pHVar1_2, 0x14e, 0, 0);
         return 1;
     case 0x111:
-        switch((unsigned short)param_3) {
+        switch((unsigned short)wparam) {
         case 1:
-            the_pHVar1 = GetDlgItem(handle, 0x3ff);
-            player_team = (unsigned short)SendMessageA(the_pHVar1, 0x147, 0, 0);
-            the_pHVar1 = GetDlgItem(handle, 0x3ee);
-            run_cheat(SendMessageA(the_pHVar1, 0x188, 0, 0));
+            pHVar1_2 = GetDlgItem(handle, 0x3ff);
+            player_team = (unsigned short)SendMessageA(pHVar1_2, 0x147, 0, 0);
+            pHVar1_2 = GetDlgItem(handle, 0x3ee);
+            run_cheat(SendMessageA(pHVar1_2, 0x188, 0, 0));
         case 2:
             EndDialog(handle, 0);
             return 1;

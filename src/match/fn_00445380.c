@@ -7,7 +7,7 @@ extern unsigned char main_button_y;
 void place_main_buttons(int picture)
 {
     int i = 0;
-    unsigned short local_1[110] = {
+    unsigned short places[110] = {
         0x1ea, 0x98, 0x235, 0x1e, 0x235, 0x14f, 0x235, 0x98, 0x1ea, 0x5b, 0x1ea, 0x14f, 0x235, 0xd5, 0x235, 0x5b,
         0x235, 0x112, 0x235, 0x18c, 0x1ea, 0x18c, 0xc4, 100, 10, 0x2d, 0x1db, 0x2d, 0xc4, 0x2d, 0x67, 0x2d, 0x1db,
         100, 0x121, 0x2d, 0x67, 100, 0x17e, 0x2d, 0x238, 0x2d, 0x238, 100, 0x23a, 0x136, 500, 0x136, 0x122, 0x19a,
@@ -18,7 +18,7 @@ void place_main_buttons(int picture)
     };
 
     for (; i < 0xb; i = i + 1) {
-        *(unsigned short *)(&main_button_x + i * 2) = *(unsigned short *)((int)local_1 + picture * 0x2c + i * 4);
-        *(unsigned short *)(&main_button_y + i * 2) = *(unsigned short *)((int)local_1 + picture * 0x2c + i * 4 + 2);
+        *(unsigned short *)(&main_button_x + i * 2) = *(unsigned short *)((int)places + picture * 0x2c + i * 4);
+        *(unsigned short *)(&main_button_y + i * 2) = *(unsigned short *)((int)places + picture * 0x2c + i * 4 + 2);
     }
 }

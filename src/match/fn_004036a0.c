@@ -4,18 +4,18 @@
 extern int mouse_x;
 extern int mouse_y;
 
-char mouse_is_in_tile(int param_1, int param_2)
+char mouse_is_in_tile(int x, int y)
 {
-    if (param_1 > (mouse_x + 0)) {
+    if (x > (mouse_x + 0)) {
         return 0;
     }
-    if (param_1 + 0x20 < mouse_x) {
+    if (x + 0x20 < mouse_x) {
         return 0;
     }
-    if (mouse_y < param_2) {
+    if (mouse_y < y) {
         return 0;
     }
-    if (param_2 + 0x20 < mouse_y) {
+    if (y + 0x20 < mouse_y) {
         return 0;
     }
     return 1;

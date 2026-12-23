@@ -18,11 +18,11 @@ extern int send_race_action();
 
 void update_course_window(int car, int redraw)
 {
-    int local_8;
+    int countdown;
     int the_window;
 
     the_window = find_window(7);
-    local_8 = 4;
+    countdown = 4;
     if (the_window != -1) {
         push_window(the_window);
         if (windows[current_window].in_use != 0 && windows[current_window].handle != 0) {
@@ -35,8 +35,8 @@ void update_course_window(int car, int redraw)
         pop_window();
     }
     if (network_mode != 0 && network_mode == 2 && network_player == 0 && (race_view_on != 0 || session_type == 5)) {
-        if (local_8-- == 0) {
-            local_8 = 4;
+        if (countdown-- == 0) {
+            countdown = 4;
             send_race_action(0, car, 0x6a, 0, 0);
         }
     }

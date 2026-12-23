@@ -10,12 +10,12 @@ extern int tolower();
 
 void main_page_key(void)
 {
-    char local_c[12];
+    char secret_word[12];
 
-    *(struct block_10 *)local_c = *(struct block_10 *)"iamacheat";
-    if (*(char *)(local_c + secret_letters_typed) == tolower(pressed_key)) {
+    *(struct block_10 *)secret_word = *(struct block_10 *)"iamacheat";
+    if (*(char *)(secret_word + secret_letters_typed) == tolower(pressed_key)) {
         secret_letters_typed++;
-        if (*(char *)(local_c + secret_letters_typed) == 0) {
+        if (*(char *)(secret_word + secret_letters_typed) == 0) {
             secret_letters_typed = 0;
             show_cheat_panel();
         }

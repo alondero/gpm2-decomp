@@ -8,7 +8,7 @@ int finish_network_transfer();
 int start_network_transfer();
 int close_notice();
 
-void __stdcall notice_timer(int param_1, int param_2, int param_3, int param_4)
+void __stdcall notice_timer(int window, int message, int timer, int time)
 {
     int header[6];
 

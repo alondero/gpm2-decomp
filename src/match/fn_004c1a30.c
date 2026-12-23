@@ -14,10 +14,10 @@ extern unsigned int app_instance;
 int find_designer(int team);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int take_designers_work(int team, int param_2)
+unsigned int take_designers_work(int team, int amount)
 {
-    if (param_2 < teams[team].design.available) {
-        teams[team].design.available = teams[team].design.available - param_2;
+    if (amount < teams[team].design.available) {
+        teams[team].design.available = teams[team].design.available - amount;
     }
     else {
         show_message(main_window, load_text(0x1b00), load_title(0x1b01), 0);

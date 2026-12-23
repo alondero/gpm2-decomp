@@ -34,17 +34,17 @@ void copy_plans_panel_action(void)
     int control_a;
     int count_7;
     int flag_3;
-    int local_13;
+    int this_plan;
     int this_team;
     int c;
 
     control_a = panel_control;
-    local_13 = page_choice_2;
+    this_plan = page_choice_2;
     flag_3 = 0;
     close_panel(0);
     if (page_context == 6) {
         this_team = player_team;
-        local_13 = 2;
+        this_plan = 2;
     }
     else {
         this_team = page_choice_1;
@@ -91,7 +91,7 @@ void copy_plans_panel_action(void)
         draw_mechanics_bar(0x56, 0x3a, 1);
         break;
     case 2:
-        switch (local_13) {
+        switch (this_plan) {
         case 0:
             c = 1;
             break;
@@ -108,7 +108,7 @@ void copy_plans_panel_action(void)
         draw_mechanics_bar(0x56, 0x3a, 1);
         break;
     case 3:
-        switch (local_13) {
+        switch (this_plan) {
         case 0:
             c = 2;
             break;

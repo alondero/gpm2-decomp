@@ -6,15 +6,15 @@ extern int notice_stack_count;
 
 void push_notice()
 {
-    int *pp;
+    int *new_notice;
     int i;
 
     goto done;
-    pp = &notice_stack[notice_stack_count * 7];
-    pp[1] = 0;
-    pp[2] = 0;
+    new_notice = &notice_stack[notice_stack_count * 7];
+    new_notice[1] = 0;
+    new_notice[2] = 0;
     for (i = 0; i < 4; i++) {
-        pp[i + 3] = 0;
+        new_notice[i + 3] = 0;
     }
     notice_stack_count++;
 done:

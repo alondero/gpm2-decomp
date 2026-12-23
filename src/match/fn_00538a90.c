@@ -26,27 +26,27 @@ __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 extern int sprintf();
 struct block_16 { char bytes[16]; };
 
-int __stdcall sessions_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall sessions_dialog(int handle, int message, int wparam, int lparam)
 {
-    int local_1;
-    char the_lparam[200];
-    int local_2;
-    int local_d4;
+    int session;
+    char this_lparam[200];
+    int list_result;
+    int session_count;
 
-    switch (param_2) {
+    switch (message) {
     case 0x110:
         centre_window(handle, link_window);
         session_list_box = GetDlgItem(handle, 0x3ee);
-        local_2 = list_direct_play_sessions(0, (int)add_session_to_list, session_list_box, 0);
-        if (local_2 < 0) {
+        list_result = list_direct_play_sessions(0, (int)add_session_to_list, session_list_box, 0);
+        if (list_result < 0) {
             EndDialog(handle, 0);
             return 0;
         }
-        local_d4 = SendMessageA(session_list_box, 0x18b, 0, 0);
+        session_count = SendMessageA(session_list_box, 0x18b, 0, 0);
         chosen_session_row = 0;
-        if (local_d4 != 0) {
-            sprintf((int)the_lparam, "%s%s", window_title_prefix, (int)(link_choice + 0xfc));
-            chosen_session_row = SendMessageA(session_list_box, 0x18c, -1, (int)the_lparam);
+        if (session_count != 0) {
+            sprintf((int)this_lparam, "%s%s", window_title_prefix, (int)(link_choice + 0xfc));
+            chosen_session_row = SendMessageA(session_list_box, 0x18c, -1, (int)this_lparam);
             if (chosen_session_row == -1) {
                 chosen_session_row = 0;
                 SendMessageA(session_list_box, 0x186, 0, 0);
@@ -60,28 +60,28 @@ int __stdcall sessions_dialog(int handle, int param_2, int param_3, int param_4)
         SetWindowTextA(handle, load_text(0x3e82));
         break;
     case 0x111:
-        if (((unsigned int)param_3 >> 0x10 & 0xffff) == 1) {
+        if (((unsigned int)wparam >> 0x10 & 0xffff) == 1) {
             chosen_session_row = SendMessageA(session_list_box, 0x188, 0, 0);
             EnableWindow(GetDlgItem(handle, 1), 1);
             return 1;
         }
         else {
-            if (((unsigned int)param_3 >> 0x10 & 0xffff) == 2) {
-                param_3 = 1;
+            if (((unsigned int)wparam >> 0x10 & 0xffff) == 2) {
+                wparam = 1;
             }
         }
-        switch (param_3 & 0xffff) {
+        switch (wparam & 0xffff) {
         case 1:
             if (IsWindowEnabled(GetDlgItem(handle, 1)) == 0) {
                 return 0;
             }
-            local_1 = SendMessageA(session_list_box, 0x199, chosen_session_row, 0);
-            if (local_1 != 0) {
-                *(struct block_16 *)chosen_session = *(struct block_16 *)(local_1);
+            session = SendMessageA(session_list_box, 0x199, chosen_session_row, 0);
+            if (session != 0) {
+                *(struct block_16 *)chosen_session = *(struct block_16 *)(session);
             }
         case 2:
             free_session_list(session_list_box);
-            EndDialog(handle, param_3 == 1 ? 1 : 0);
+            EndDialog(handle, wparam == 1 ? 1 : 0);
             break;
         }
         break;

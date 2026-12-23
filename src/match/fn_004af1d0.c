@@ -46,15 +46,15 @@ extern int strncmp();
 
 int read_link_game(int file)
 {
-    int local_278_k[4];
-    char buffer_a[280];
-    short local_150_l;
+    int this_name_found[4];
+    char buffer[280];
+    short link_flag;
     char text_9[252];
-    int local_50_b[4];
+    int new_places_2[4];
     short data_p;
     short size_9;
     int p;
-    char local_34_b[52];
+    char player_name_6[52];
     short c;
 
     size_9 = 0xe;
@@ -66,7 +66,7 @@ int read_link_game(int file)
     else {
         strcpy((int)loaded_file_header, (int)text_9);
         _lread(file, (int)&c, 2);
-        _lread(file, (int)&local_150_l, 2);
+        _lread(file, (int)&link_flag, 2);
         _lread(file, (int)&c, 2);
         data_p = c;
         _lread(file, (int)&size_9, 2);
@@ -82,33 +82,33 @@ int read_link_game(int file)
                 return 0;
             }
         }
-        memcpy((int)buffer_a, (int)link_machines, 0x118);
+        memcpy((int)buffer, (int)link_machines, 0x118);
         for (c = 0; c < 4; c++) {
-            local_278_k[c] = 0;
+            this_name_found[c] = 0;
         }
         for (c = 0; c < 4; c++) {
-            _lread(file, (int)local_34_b, 0x14);
-            local_50_b[c] = -1;
+            _lread(file, (int)player_name_6, 0x14);
+            new_places_2[c] = -1;
             for (p = 0; network_players > p; p++) {
-                if (strcmp((int)local_34_b, (int)(link_machines[p].name)) == 0) {
-                    local_50_b[c] = p;
-                    local_278_k[p] = 1;
+                if (strcmp((int)player_name_6, (int)(link_machines[p].name)) == 0) {
+                    new_places_2[c] = p;
+                    this_name_found[p] = 1;
                 }
             }
         }
         if (network_player == 0 && network_players >= 3) {
-            if (local_150_l == 0) {
+            if (link_flag == 0) {
                 for (c = 0; c < 4; c++) {
-                    local_50_b[c] = -1;
-                    local_278_k[c] = 0;
+                    new_places_2[c] = -1;
+                    this_name_found[c] = 0;
                 }
             }
             for (c = 0; (network_players + 0) > c; c++) {
-                if (local_50_b[c] == -1) {
+                if (new_places_2[c] == -1) {
                     for (p = 0; network_players > p; p++) {
-                        if (local_278_k[p] == 0) {
-                            local_50_b[c] = p;
-                            local_278_k[p] = 1;
+                        if (this_name_found[p] == 0) {
+                            new_places_2[c] = p;
+                            this_name_found[p] = 1;
                             break;
                         }
                     }
@@ -146,13 +146,13 @@ int read_link_game(int file)
         }
         if (network_mode == 2 && network_player == 0) {
             for (c = 0; (network_players + 0) > c; c++) {
-                if (local_50_b[c] != c) {
+                if (new_places_2[c] != c) {
                     for (p = 0; network_players > p; p++) {
-                        if (local_50_b[p] == c) {
+                        if (new_places_2[p] == c) {
                             swap_teams(p, c);
-                            size_9 = local_50_b[c];
-                            local_50_b[c] = local_50_b[p];
-                            local_50_b[p] = size_9;
+                            size_9 = new_places_2[c];
+                            new_places_2[c] = new_places_2[p];
+                            new_places_2[p] = size_9;
                             p = network_players;
                         }
                     }

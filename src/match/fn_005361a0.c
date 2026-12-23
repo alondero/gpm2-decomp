@@ -21,15 +21,15 @@ __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 __declspec(dllimport) int __stdcall EndDialog(int, int);
 extern int strcpy();
 
-int __stdcall master_or_slave_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall master_or_slave_dialog(int handle, int message, int wparam, int lparam)
 {
-    switch (param_2) {
+    switch (message) {
     case 0x110:
         dde_request = 2;
         centre_window(handle, connection_window);
         return 1;
     case 0x111:
-        switch ((unsigned int)param_3) {
+        switch ((unsigned int)wparam) {
         case 0x3ee:
             EndDialog(handle, 0);
             dde_game_started = 0;

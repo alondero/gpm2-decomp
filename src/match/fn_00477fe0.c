@@ -24,13 +24,13 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void draw_research_projects_page(void)
 {
-    int local_8;
-    int local_9;
+    int total_work_2;
+    int this_finished_work;
     int p;
     int line_progress_n;
     int f;
     int d;
-    int local_17;
+    int share_done;
     int e;
     int c;
 
@@ -67,37 +67,37 @@ void draw_research_projects_page(void)
         c = 0x10e;
         for (p = 0; p < 3; p++) {
             c = p * 0x67 + 0x109;
-            local_8 = (&teams[player_team].line_needed[f].design)[p];
-            local_9 = (&teams[player_team].line_done[f].design)[p];
-            if (local_8 == 0) {
-                local_17 = 0;
+            total_work_2 = (&teams[player_team].line_needed[f].design)[p];
+            this_finished_work = (&teams[player_team].line_done[f].design)[p];
+            if (total_work_2 == 0) {
+                share_done = 0;
             }
             else {
-                local_17 = (unsigned int)(local_9 * 0x64) / local_8;
+                share_done = (unsigned int)(this_finished_work * 0x64) / total_work_2;
             }
-            local_17 = *(unsigned int *)&local_17 < 0x64 ? *(unsigned int *)&local_17 : 0x64;
+            share_done = *(unsigned int *)&share_done < 0x64 ? *(unsigned int *)&share_done : 0x64;
             if (p == 0) {
                 text_colour = 0xb;
-                if (local_17 == 0) {
+                if (share_done == 0) {
                     draw_text(load_text(0x26c8), c + 2, d + 2, 0);
                 }
                 else {
-                    if ((unsigned int)local_17 <= 0) {
+                    if ((unsigned int)share_done <= 0) {
                         draw_text(load_text(0x26c9), c + 2, d + 2, 0);
                     }
                     else {
-                        local_17 = (unsigned int)local_17 / 0xa;
+                        share_done = (unsigned int)share_done / 0xa;
                     }
                 }
             }
             else {
-                local_17 = (unsigned int)local_17 / 0xa;
+                share_done = (unsigned int)share_done / 0xa;
             }
-            for (e = 0; local_17 / 2 > e; e++) {
+            for (e = 0; share_done / 2 > e; e++) {
                 draw_picture(p + 1, c, d, 0x14, 0x14, page_button_pictures);
                 c += 0x14;
             }
-            if ((local_17 & 1) != 0) {
+            if ((share_done & 1) != 0) {
                 draw_picture(p + 4, c, d, 0x14, 0x14, page_button_pictures);
             }
         }

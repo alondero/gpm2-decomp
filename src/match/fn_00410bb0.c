@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00410bb0.
 
-int accented_letter_glyph(unsigned char param_1)
+int accented_letter_glyph(unsigned char letter)
 {
     int the_result;
 
     the_result = 9;
-    switch (param_1) {
+    switch (letter) {
     case 0xc6:
         return 0x2a;
     case 0xc4:

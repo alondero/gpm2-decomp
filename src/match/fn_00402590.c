@@ -19,29 +19,29 @@ int menu_command();
 
 int menu_key_pressed(unsigned short key, int command)
 {
-    unsigned short aa[3];
-    unsigned short ff[3];
+    unsigned short lower_case[3];
+    unsigned short upper_case[3];
 
     if (team_bar_shown != 0) {
-        aa[0] = 0x66;
-        aa[1] = 0x6f;
-        aa[2] = 0x68;
-        ff[0] = 0x46;
-        ff[1] = 0x4f;
-        ff[2] = 0x48;
+        lower_case[0] = 0x66;
+        lower_case[1] = 0x6f;
+        lower_case[2] = 0x68;
+        upper_case[0] = 0x46;
+        upper_case[1] = 0x4f;
+        upper_case[2] = 0x48;
         close_toolbar_menu();
         if (ui_mode == 2) {
             close_menu();
         }
-        if (aa[0] == key || ff[0] == key) {
+        if (lower_case[0] == key || upper_case[0] == key) {
             open_menu(1);
             return 0;
         }
-        else if (aa[1] == key || ff[1] == key) {
+        else if (lower_case[1] == key || upper_case[1] == key) {
             open_menu(2);
             return 0;
         }
-        else if (aa[2] == key || ff[2] == key) {
+        else if (lower_case[2] == key || upper_case[2] == key) {
             open_menu(3);
             return 0;
         }

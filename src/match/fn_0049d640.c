@@ -16,65 +16,65 @@ int wing_reference_angle(void);
 struct pair49d640 wing_error(int unused, int x, int y)
 {
     int wing_angle_7;
-    int mm;
+    int step_3;
     int wing_angle_9;
     struct pair49d640 result_4;
-    int dd;
-    int tt;
+    int first_error;
+    int rear_error;
 
-    dd = 0;
-    tt = 0;
+    first_error = 0;
+    rear_error = 0;
     wing_angle_7 = wing_angle_for_weather();
     wing_angle_9 = wing_reference_angle();
     if (wing_angle_7 > x || wing_angle_9 > y)
     {
         if (wing_angle_7 > x)
         {
-            mm = wing_angle_7 - x;
+            step_3 = wing_angle_7 - x;
         }
         else if (wing_angle_9 > y)
         {
-            mm = wing_angle_9 - y;
+            step_3 = wing_angle_9 - y;
         }
-        mm >>= 2;
-        if (mm < 1)
+        step_3 >>= 2;
+        if (step_3 < 1)
         {
-            mm = 1;
+            step_3 = 1;
         }
-        dd -= mm;
-        tt -= mm;
+        first_error -= step_3;
+        rear_error -= step_3;
     }
     if (wing_angle_7 < x || wing_angle_9 < y)
     {
         if (wing_angle_7 < x)
         {
-            mm = x - wing_angle_7;
+            step_3 = x - wing_angle_7;
         }
         else if (wing_angle_9 < y)
         {
-            mm = y - wing_angle_9;
+            step_3 = y - wing_angle_9;
         }
-        mm >>= 2;
-        if (mm < 1)
+        step_3 >>= 2;
+        if (step_3 < 1)
         {
-            mm = 1;
+            step_3 = 1;
         }
-        dd -= mm;
-        tt -= mm;
+        first_error -= step_3;
+        rear_error -= step_3;
     }
     if (x > y)
     {
-        mm = x - y;
+        step_3 = x - y;
     }
     else
     {
-        mm = y - x;
+        step_3 = y - x;
     }
-    if (mm > 0x14)
+    if (step_3 > 0x14)
     {
-        dd -= mm - 0xa;
+        first_error -= step_3 - 0xa;
     }
-    result_4.first = (short)dd;
-    result_4.second = (short)tt;
+    result_4.first = (short)first_error;
+    result_4.second = (short)rear_error;
     return result_4;
 }

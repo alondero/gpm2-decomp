@@ -6,7 +6,7 @@ void stop_link_timer();
 void leave_network_game();
 __declspec(dllimport) int __stdcall DestroyWindow(int);
 
-void __stdcall exit_after_leaving(int param_1, int param_2, int param_3, int param_4)
+void __stdcall exit_after_leaving(int window, int message, int timer, int time)
 {
     stop_link_timer();
     leave_network_game();

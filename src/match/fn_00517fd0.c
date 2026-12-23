@@ -22,21 +22,21 @@ int sprintf();
 
 void draw_tv_report_panel(void)
 {
-    int local_8[25] = {0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2};
-    int this_top;
-    char this_name[20];
+    int forecast[25] = {0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2};
+    int top_6;
+    char name[20];
 
     activate_window(0);
     switch ((int)(unsigned char)tv_report) {
     case 0x14:
         text_colour = 0xb;
-        sprintf(this_name, "weat%d.pcx", target_weather + 1);
-        load_backdrop(this_name, 0x34);
-        this_top = 0x102;
-        fill_rectangle(0x9d, this_top, 0x13d, this_top + 0x10, 0x19);
-        draw_bevel(0x9d, this_top, 0x13d, this_top + 0x10, 0xb, 0xb, 0);
+        sprintf(name, "weat%d.pcx", target_weather + 1);
+        load_backdrop(name, 0x34);
+        top_6 = 0x102;
+        fill_rectangle(0x9d, top_6, 0x13d, top_6 + 0x10, 0x19);
+        draw_bevel(0x9d, top_6, 0x13d, top_6 + 0x10, 0xb, 0xb, 0);
         text_colour = 0xb;
-        draw_text(load_text((local_8 + ((int)weather_now + 0))[(int)target_weather * 5] + 0x26b6), 0xa0, this_top + 1, 0);
+        draw_text(load_text((forecast + ((int)weather_now + 0))[(int)target_weather * 5] + 0x26b6), 0xa0, top_6 + 1, 0);
         break;
     }
 }

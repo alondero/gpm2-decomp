@@ -14,12 +14,12 @@ extern int show_message();
 extern int remove_deleted_mail();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-int send_mail(int team, int param_2, int kind, int param_4)
+int send_mail(int team, int param_2, int kind, int first_value)
 {
     int this_count;
     int count;
-    int local_8;
-    int local_12;
+    int next_argument_5;
+    int argument_value_3;
 
     count = 0;
     if (*(short *)(mail_count + team * 2) == 0x46) {
@@ -28,16 +28,16 @@ int send_mail(int team, int param_2, int kind, int param_4)
     if (teams[team].control != 1 && teams[team].control != 5) {
         return 0;
     }
-    local_8 = (int)&param_4;
+    next_argument_5 = (int)&first_value;
     do {
-        local_8 += 4;
-        local_12 = *(int *)(local_8 - 4);
-        ((int *)(mail[team][*(short *)(mail_count + team * 2)].values))[count] = local_12;
+        next_argument_5 += 4;
+        argument_value_3 = *(int *)(next_argument_5 - 4);
+        ((int *)(mail[team][*(short *)(mail_count + team * 2)].values))[count] = argument_value_3;
         count++;
-    } while (local_12 != -1 && (unsigned int)count < 0xa);
+    } while (argument_value_3 != -1 && (unsigned int)count < 0xa);
 LAB_004de3c6:
     ;
-    local_8 = 0;
+    next_argument_5 = 0;
     mail[team][*(short *)(mail_count + team * 2)].kind = kind;
     (*(short *)(mail_count + team * 2))++;
     if (*(short *)(mail_count + team * 2) == 0x46) {

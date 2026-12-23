@@ -11,7 +11,7 @@ extern int draw_line();
 
 void draw_speed_graph(int car)
 {
-    int local_9;
+    int best_sample;
     int top_3;
     int the_bottom;
     int best_speed_5;
@@ -20,7 +20,7 @@ void draw_speed_graph(int car)
     int flag_a;
     int top_4;
     int i;
-    int local_12;
+    int speed_now_2;
     int the_right;
 
     i = 0;
@@ -76,9 +76,9 @@ void draw_speed_graph(int car)
             left_2 = 0x17;
             the_right = left_2;
             for (i = 0; cars[car].sample_count > i; i++) {
-                local_9 = *(unsigned char *)(best_speed_5);
-                local_12 = *(unsigned char *)(lap_speed_k);
-                the_bottom = (local_9 - local_12) / 8 + 0x94;
+                best_sample = *(unsigned char *)(best_speed_5);
+                speed_now_2 = *(unsigned char *)(lap_speed_k);
+                the_bottom = (best_sample - speed_now_2) / 8 + 0x94;
                 the_bottom = the_bottom < 0xaa ? the_bottom : 0xaa;
                 top_4 = top_4 < 0xaa ? top_4 : 0xaa;
                 draw_line(left_2, top_4, the_right, the_bottom, 0xe0);

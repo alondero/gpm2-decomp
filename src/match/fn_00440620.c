@@ -19,7 +19,7 @@ int frame_controls(int first, int last, unsigned int flags);
 void draw_customise_engine_panel(void)
 {
     int row_j;
-    int local_1;
+    int rows;
 
     draw_panel_title(0);
     if (page_choice_2 != 5) {
@@ -28,12 +28,12 @@ void draw_customise_engine_panel(void)
     text_colour = 0xdc;
     draw_text(load_text(0x11e9), 0x24, (((page_choice_2 == 5) ? -1 : 0) & 0x23) + 0x172, 0);
     if (page_choice_2 == 5) {
-        local_1 = 0x10;
+        rows = 0x10;
     }
     else {
-        local_1 = 0xd;
+        rows = 0xd;
     }
-    for (row_j = 0; row_j < local_1; row_j = row_j + 1) {
+    for (row_j = 0; row_j < rows; row_j = row_j + 1) {
         draw_customise_engine_row(row_j, 0);
     }
     text_colour = 0xdc;

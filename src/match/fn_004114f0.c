@@ -22,11 +22,11 @@ int wait_for_network(unsigned int timeout);
 
 void load_saved_game(unsigned char *name)
 {
-    struct { int string_ptr; unsigned char local_8 [4]; } f;
+    struct { int string_ptr; unsigned char empty_name [4]; } f;
 
-    f.local_8[0] = 0;
+    f.empty_name[0] = 0;
     if (name == (unsigned char *)0x0) {
-        name = f.local_8;
+        name = f.empty_name;
     }
     if ((network_mode != 0) && (network_player != 0)) {
         LoadStringA(app_instance, 0x3b20, &text_buffer, 0xff);

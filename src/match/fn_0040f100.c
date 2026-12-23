@@ -37,7 +37,7 @@ void toolbar_options_page_action(void)
 #pragma pack(push, 1)
     struct {
         char buffer[87];
-        char local_5d;
+        char old_style;
         char pad_1[32];
         int i;
         char buffer_2[48];
@@ -68,7 +68,7 @@ void toolbar_options_page_action(void)
                 _f.count_2++;
             }
         }
-        toolbar_old_style_choice = _f.local_5d;
+        toolbar_old_style_choice = _f.old_style;
         show_page_busy(0);
         return;
     case 2:

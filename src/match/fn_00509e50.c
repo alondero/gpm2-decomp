@@ -12,15 +12,15 @@ __declspec(dllimport) int __stdcall SetCursor(int);
 
 int set_cursor(int cursor_id)
 {
-    union wordhandle pp;
+    union wordhandle cursor;
     int result;
 
     ShowCursor(0);
     result = GetClassLongA(main_window, -0xc);
     DestroyCursor(result);
-    pp.w = LoadCursorA(0, cursor_id);
-    SetClassLongA(main_window, -0xc, pp.h & 0xffff);
-    result = SetCursor(pp.h);
+    cursor.w = LoadCursorA(0, cursor_id);
+    SetClassLongA(main_window, -0xc, cursor.h & 0xffff);
+    result = SetCursor(cursor.h);
     ShowCursor(1);
     return result;
 }

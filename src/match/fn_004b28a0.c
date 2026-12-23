@@ -14,14 +14,14 @@ unsigned int expand_file(LPCSTR name, LPCSTR other_name)
     unsigned int buffer_9;
     UINT size_a;
     int the_file;
-    unsigned short local_18;
-    unsigned char local_14;
-    int local_9;
+    unsigned short amount_read;
+    unsigned char this_unread_mark;
+    int total;
     char the_buffer[4];
     HFILE file_2;
 
-    local_9 = 0;
-    local_14 = 0x5a;
+    total = 0;
+    this_unread_mark = 0x5a;
     the_buffer[0] = 'X';
     the_file = _lopen(name, 0x10);
     file_2 = _lcreat(other_name, 0);
@@ -38,20 +38,20 @@ unsigned int expand_file(LPCSTR name, LPCSTR other_name)
             }
             else if (the_buffer[0] == 'X') {
                 _lread(the_file, &buffer_9, 2);
-                *(unsigned short *)&local_18 = (unsigned short)_lread(the_file, &file_input_buffer, buffer_9 & 0xffff);
+                *(unsigned short *)&amount_read = (unsigned short)_lread(the_file, &file_input_buffer, buffer_9 & 0xffff);
                 size_a = expand_block();
                 if (50000 < (int)size_a) {
                     size_a = 50000;
                 }
                 _lwrite(file_2, &file_output_buffer, size_a);
-                local_9 = size_a + local_9;
+                total = size_a + total;
             }
             else {
                 _lclose(file_2);
                 _lclose(the_file);
                 return 1;
             }
-        } while ((((&buffer_9)[0] + 0) & 0xffff) == (local_18 & 0xffff));
+        } while ((((&buffer_9)[0] + 0) & 0xffff) == (amount_read & 0xffff));
         _lclose(file_2);
         _lclose(the_file);
         return 1;

@@ -56,7 +56,7 @@ void link_play_panel_action(void)
     int p;
     char text_9[200];
     int service_6;
-    int local_4_l;
+    int letters_left;
 
     if (chosen_value() == 0xa) {
         p = page_choice_1;
@@ -138,8 +138,8 @@ void link_play_panel_action(void)
         case 2:
             p = 0;
             strcpy((int)text_9, window_title_prefix);
-            local_4_l = 0xc8 - strlen((int)text_9);
-            GetComputerNameA(strchr((int)text_9, 0), (int)&local_4_l);
+            letters_left = 0xc8 - strlen((int)text_9);
+            GetComputerNameA(strchr((int)text_9, 0), (int)&letters_left);
             if (start_direct_play() != 0) {
                 packet_limit_6 = direct_play_packet_limit();
                 packet_limit_6 -= 0x12;

@@ -24,13 +24,13 @@ int make_dde_data();
 int replace_dde_packet(int machine, int type, int data, int size)
 {
     int i;
-    int jj;
+    int block;
 
     if (network_player != 0) {
         return 0;
     }
     for (i = 0; i < dde_queue_length; i++) {
-        jj = dde_queue[i];
+        block = dde_queue[i];
         if (dde_queue_type[i] != type) {
             goto next;
         }
@@ -42,7 +42,7 @@ int replace_dde_packet(int machine, int type, int data, int size)
                 dde_queue_machine[i] = machine;
                 dde_queue_type[i] = type;
             } else {
-                dde_queue[i] = jj;
+                dde_queue[i] = block;
                 return 0;
             }
             return 1;

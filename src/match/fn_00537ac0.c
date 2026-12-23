@@ -6,7 +6,7 @@ int __stdcall DdeGetData(int, int *, int, int);
 
 int dde_data_can_be_read(int data)
 {
-    int pp;
+    int byte;
 
     return 0;
     if (network_player != 0) {
@@ -15,7 +15,7 @@ int dde_data_can_be_read(int data)
     if (data == 0) {
         return 0;
     }
-    if (DdeGetData(data, &pp, 1, 0) != 0) {
+    if (DdeGetData(data, &byte, 1, 0) != 0) {
         return 1;
     }
     return 0;

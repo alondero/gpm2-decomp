@@ -19,7 +19,7 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         int morale;
         int contract_left;
         int team;
-        int local_18;
+        int worth;
         int championship_bonus;
         int salary;
         int age;
@@ -97,15 +97,15 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         if (_f.salary < salary_2) {
             staff_kind = (char)role;
             find_salary_ranges();
-            _f.local_18 = (&sponsor_order)[32] >> 2;
-            _f.local_18 = (teams[_f.team].position >> 2) * _f.local_18;
-            _f.local_18 = _f.local_18 / 0x20;
-            _f.local_18 += (&sponsor_order)[30];
-            if ((salary_2 + 0) < _f.local_18) {
+            _f.worth = (&sponsor_order)[32] >> 2;
+            _f.worth = (teams[_f.team].position >> 2) * _f.worth;
+            _f.worth = _f.worth / 0x20;
+            _f.worth += (&sponsor_order)[30];
+            if ((salary_2 + 0) < _f.worth) {
                 return 7;
             }
-            _f.local_18 = (teams[_f.team].position - teams[_f.team].last_position) + 1;
-            if (_f.local_18 > 0 && (_f.local_18 * 5 + 0x64) * _f.salary / 0x64 > salary_2) {
+            _f.worth = (teams[_f.team].position - teams[_f.team].last_position) + 1;
+            if (_f.worth > 0 && (_f.worth * 5 + 0x64) * _f.salary / 0x64 > salary_2) {
                 return 1;
             }
             return 0;
@@ -137,27 +137,27 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
     }
     switch (_f.morale) {
     case 0:
-        _f.local_18 = 0x32;
+        _f.worth = 0x32;
         break;
     case 1:
-        _f.local_18 = 0x64;
+        _f.worth = 0x64;
         break;
     case 2:
-        _f.local_18 = 0x66;
+        _f.worth = 0x66;
         break;
     case 3:
-        _f.local_18 = 0x69;
+        _f.worth = 0x69;
         break;
     case 4:
-        _f.local_18 = 0x6e;
+        _f.worth = 0x6e;
         break;
     }
     if (team == 0xd) {
-        _f.local_18 = _f.ability * 0x14 + 0x14;
+        _f.worth = _f.ability * 0x14 + 0x14;
     }
-    _f.local_18 += (teams[_f.team].position - teams[team].position) * 0xa;
-    _f.local_18 = _f.local_18 > 1 ? _f.local_18 : 1;
-    if (_f.salary * _f.local_18 / 0x64 >= salary_2) {
+    _f.worth += (teams[_f.team].position - teams[team].position) * 0xa;
+    _f.worth = _f.worth > 1 ? _f.worth : 1;
+    if (_f.salary * _f.worth / 0x64 >= salary_2) {
         if (_f.morale >= 2) {
             return 8;
         }
@@ -169,11 +169,11 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         return 4;
     }
     if (_f.morale > 2) {
-        _f.local_18 = 2;
+        _f.worth = 2;
         if (teams[_f.team].position < teams[team].position) {
-            _f.local_18 = 3;
+            _f.worth = 3;
         }
-        if ((races + 0) < _f.local_18) {
+        if ((races + 0) < _f.worth) {
             return 3;
         }
     }

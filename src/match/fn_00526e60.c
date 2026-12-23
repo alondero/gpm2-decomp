@@ -16,8 +16,8 @@ int next_running_seat_after(unsigned int team, int seat);
 void choose_race_drivers(void)
 {
     unsigned char data [44];
-    unsigned char *the_data;
-    int gg;
+    unsigned char *this_data;
+    int car;
     int team;
     int c;
     int car_2;
@@ -32,27 +32,27 @@ void choose_race_drivers(void)
             for (c = 0; c < 3; c = c + 1) {
                 other_seat = next_running_seat_after(team, other_seat);
                 if (other_seat == 2) {
-                    gg = -1;
+                    car = -1;
                 }
                 else {
                     focus_car = -1;
-                    gg = team_car(other_seat, team);
-                    if ((c != 0) && (teams[team].race_driver[0] == gg)) {
-                        gg = -1;
+                    car = team_car(other_seat, team);
+                    if ((c != 0) && (teams[team].race_driver[0] == car)) {
+                        car = -1;
                     }
                 }
-                teams[team].race_driver[c] = (unsigned char)gg;
+                teams[team].race_driver[c] = (unsigned char)car;
             }
         }
         if ((network_mode != 0) && (network_player == 0)) {
-            the_data = data;
+            this_data = data;
             for (team = 0; team < 0xe; team = team + 1) {
-                *the_data = teams[team].race_driver[0];
-                the_data = the_data + 1;
-                *the_data = teams[team].race_driver[1];
-                the_data = the_data + 1;
-                *the_data = teams[team].race_driver[2];
-                the_data = the_data + 1;
+                *this_data = teams[team].race_driver[0];
+                this_data = this_data + 1;
+                *this_data = teams[team].race_driver[1];
+                this_data = this_data + 1;
+                *this_data = teams[team].race_driver[2];
+                this_data = this_data + 1;
             }
             send_fast_packet(0x3b, data, 0x2a, 0);
             wait_for_network(0x5dc);

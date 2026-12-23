@@ -45,20 +45,20 @@ int send_packet(int type, int send_options, int target, int flags, int data)
 {
 #pragma pack(push, 1)
     struct {
-        char local_6c;
+        char kind;
         char pad_1[1];
-        int local_6a;
+        int header_size;
         char pad_2[4];
         int flag;
-        int local_5e;
+        int data_size;
         char pad_3[2];
     } record_6;
 #pragma pack(pop)
     int result_o;
     char unused_8[8];
-    int local_10;
-    int local_6;
-    int local_44;
+    int next_argument_3;
+    int packet_data;
+    int value;
 #pragma pack(push, 1)
     struct {
         char buffer;
@@ -68,12 +68,12 @@ int send_packet(int type, int send_options, int target, int flags, int data)
         int player;
         int result;
         char pad_6[2];
-    } this_packet;
+    } packet_k;
 #pragma pack(pop)
-    int local_3;
+    int transfer;
     int link_app_3;
     int the_unread;
-    int local_1;
+    int kept_packet;
     char unused_1[4];
     int this_lparam;
     int the_other_player;
@@ -110,7 +110,7 @@ LAB_00506c8e:
         if (network_mode == 2) {
         }
     }
-    local_10 = (int)&data;
+    next_argument_3 = (int)&data;
     clear_shown_transfer();
     if (network_mode == 0x63 || network_mode == 1) {
         (*(int (__fastcall *)(int))*(int *)(*(int *)(link_app_3 + 0x866) + 0x54))(*(int *)(link_app_3 + 0x866));
@@ -142,74 +142,74 @@ LAB_00506c8e:
         }
         break;
     }
-    this_packet.buffer = 0x1f;
-    this_packet.type = type;
-    this_packet.player = network_player;
+    packet_k.buffer = 0x1f;
+    packet_k.type = type;
+    packet_k.player = network_player;
     switch (type) {
     case 0:
-        local_10 += 4;
-        text_9 = *(int *)(local_10 - 4);
+        next_argument_3 += 4;
+        text_9 = *(int *)(next_argument_3 - 4);
         this_lparam = text_9;
-        this_packet.size = strlen(text_9) + 1;
+        packet_k.size = strlen(text_9) + 1;
         break;
     case 9:
         flags |= 8;
         break;
     case 0xa:
-        local_10 += 4;
-        local_44 = *(int *)(local_10 - 4);
-        this_lparam = (int)&local_44;
-        this_packet.size = 4;
+        next_argument_3 += 4;
+        value = *(int *)(next_argument_3 - 4);
+        this_lparam = (int)&value;
+        packet_k.size = 4;
         break;
     case 1:
-        local_10 += 4;
-        this_lparam = *(int *)(local_10 - 4);
-        this_packet.size = 0;
+        next_argument_3 += 4;
+        this_lparam = *(int *)(next_argument_3 - 4);
+        packet_k.size = 0;
         break;
     case 8:
-        local_10 += 4;
-        local_44 = *(int *)(local_10 - 4);
-        this_lparam = (int)&local_44;
-        this_packet.size = 4;
+        next_argument_3 += 4;
+        value = *(int *)(next_argument_3 - 4);
+        this_lparam = (int)&value;
+        packet_k.size = 4;
         break;
     case 3:
     case 7:
-        local_10 += 4;
-        local_3 = *(int *)(local_10 - 4);
-        this_lparam = local_3;
-        this_packet.size = 0x84;
+        next_argument_3 += 4;
+        transfer = *(int *)(next_argument_3 - 4);
+        this_lparam = transfer;
+        packet_k.size = 0x84;
         break;
     case 4:
-        local_10 += 4;
-        local_6 = *(int *)(local_10 - 4);
-        this_lparam = local_6;
-        this_packet.size = 0x18;
+        next_argument_3 += 4;
+        packet_data = *(int *)(next_argument_3 - 4);
+        this_lparam = packet_data;
+        packet_k.size = 0x18;
         break;
     case 5:
-        local_10 += 4;
-        this_lparam = *(int *)(local_10 - 4);
-        this_packet.size = 0x1c;
+        next_argument_3 += 4;
+        this_lparam = *(int *)(next_argument_3 - 4);
+        packet_k.size = 0x1c;
         break;
     case 6:
-        local_10 += 4;
-        this_lparam = *(int *)(local_10 - 4);
-        local_10 += 4;
-        this_packet.size = *(int *)(local_10 - 4);
+        next_argument_3 += 4;
+        this_lparam = *(int *)(next_argument_3 - 4);
+        next_argument_3 += 4;
+        packet_k.size = *(int *)(next_argument_3 - 4);
         break;
     default:
-        local_10 += 4;
-        this_lparam = *(int *)(local_10 - 4);
-        local_10 += 4;
-        this_packet.size = *(int *)(local_10 - 4);
+        next_argument_3 += 4;
+        this_lparam = *(int *)(next_argument_3 - 4);
+        next_argument_3 += 4;
+        packet_k.size = *(int *)(next_argument_3 - 4);
         break;
     }
-    *(struct block_18 *)outgoing_event = *(struct block_18 *)&this_packet.buffer;
+    *(struct block_18 *)outgoing_event = *(struct block_18 *)&packet_k.buffer;
     outgoing_data = this_lparam;
     if (type == 3) {
         for (p = the_other_player; the_player >= p; p++) {
             if ((network_player == p && target != 0xfe) || network_player != p) {
-                (*(int *)(local_3 + 0x18))++;
-                if (local_3 != (int)transfer_header) {
+                (*(int *)(transfer + 0x18))++;
+                if (transfer != (int)transfer_header) {
                     transfer_packets_sent++;
                 }
             }
@@ -225,49 +225,49 @@ LAB_00506c8e:
         if (network_player == p) {
             if (target != 0xfe) {
                 no_action("Self-Process msg:");
-                link_event((int)&this_packet.buffer, this_lparam);
+                link_event((int)&packet_k.buffer, this_lparam);
             }
         }
         else {
-            *(struct block_18 *)outgoing_event = *(struct block_18 *)&this_packet.buffer;
+            *(struct block_18 *)outgoing_event = *(struct block_18 *)&packet_k.buffer;
             outgoing_data = this_lparam;
-            sprintf((int)outgoing_blocks, "chunk size=%d  type=%d", this_packet.size, this_packet.type);
+            sprintf((int)outgoing_blocks, "chunk size=%d  type=%d", packet_k.size, packet_k.type);
             no_action((int)outgoing_blocks);
             *(char *)outgoing_blocks = 0;
-            memcpy((int)(outgoing_blocks + 1), (int)&this_packet.buffer, 0x12);
-            memcpy((int)(outgoing_blocks + 0x13), outgoing_data, this_packet.size);
-            if (this_packet.type == 0x17) {
+            memcpy((int)(outgoing_blocks + 1), (int)&packet_k.buffer, 0x12);
+            memcpy((int)(outgoing_blocks + 0x13), outgoing_data, packet_k.size);
+            if (packet_k.type == 0x17) {
                 no_action("Send SM_MSG_LOAD_NET_FILE");
             }
-            result_o = send_direct_play(link_players[network_player].connection, link_players[p].connection, 1, (int)outgoing_blocks, this_packet.size + 0x13);
+            result_o = send_direct_play(link_players[network_player].connection, link_players[p].connection, 1, (int)outgoing_blocks, packet_k.size + 0x13);
             goto LAB_005071e3;
-            result_o = send_direct_play(link_players[network_player].connection, link_players[p].connection, 0, (int)outgoing_blocks, this_packet.size + 0x13);
+            result_o = send_direct_play(link_players[network_player].connection, link_players[p].connection, 0, (int)outgoing_blocks, packet_k.size + 0x13);
         LAB_005071e3:
             ;
             if (result_o >= 0) {
-                *(struct block_18 *)&record_6.local_6c = *(struct block_18 *)(outgoing_blocks + 1);
-                record_6.local_5e = record_6.local_6a;
-                record_6.local_6a = 0xc;
-                record_6.local_6c = 1;
+                *(struct block_18 *)&record_6.kind = *(struct block_18 *)(outgoing_blocks + 1);
+                record_6.data_size = record_6.header_size;
+                record_6.header_size = 0xc;
+                record_6.kind = 1;
                 if (network_player == 0) {
                     record_6.flag = 1;
                 }
                 else {
                     record_6.flag = 0;
                 }
-                (*(int (*)())link_packet_handler)((int)&record_6.local_6c, 0);
+                (*(int (*)())link_packet_handler)((int)&record_6.kind, 0);
             }
             else {
                 no_action("Failed to DPlaySend");
             }
         }
     }
-    local_10 = 0;
+    next_argument_3 = 0;
     send_packet_is_running = 0;
     if ((flags & 8) != 0) {
-        GlobalUnlock(*(int *)(kept_packet_memory + local_1 * 0x32));
+        GlobalUnlock(*(int *)(kept_packet_memory + kept_packet * 0x32));
     }
     if ((send_options & 1) != 0) {
     }
-    return this_packet.result;
+    return packet_k.result;
 }

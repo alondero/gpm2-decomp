@@ -7,11 +7,11 @@
 
 int chassis_is_overweight(int team, int seat)
 {
-    int qq;
+    int excess;
 
-    qq = ((int)chassis[team][seat].weight - (int)rules.minimum_weight)
+    excess = ((int)chassis[team][seat].weight - (int)rules.minimum_weight)
         / 10;
-    if (qq >= 5) {
+    if (excess >= 5) {
         return 1;
     }
     else {

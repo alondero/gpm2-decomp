@@ -30,7 +30,7 @@ __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 void icon_bar_action(void)
 {
     int this_flag;
-    int local_2;
+    int first_control;
 
     if (page_controls[*(int *)active_control].value > 0xc8) {
         if (event_is(4)) {
@@ -67,9 +67,9 @@ void icon_bar_action(void)
             }
         }
         if (event_is(1)) {
-            local_2 = *(int *)active_control;
+            first_control = *(int *)active_control;
             hide_control_label();
-            *(int *)active_control = local_2;
+            *(int *)active_control = first_control;
             SetTimer(main_window, 0xc, 0x1f4, 0);
             icon_label = page_controls[*(int *)active_control].value - 0xc9;
             icon_label_x = page_controls[*(int *)active_control].left;

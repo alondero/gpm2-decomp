@@ -14,10 +14,10 @@ int open_office_page(unsigned int icon);
 int open_results_page(unsigned int icon);
 int open_contract_page(unsigned int icon);
 
-void open_menu_page(char icon, unsigned char param_2)
+void open_menu_page(char icon, unsigned char page)
 {
     if (icon != -1) {
-        switch(param_2) {
+        switch(page) {
         case 0:
             open_car_page((int)icon);
             break;

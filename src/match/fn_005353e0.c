@@ -6,7 +6,7 @@ extern char dde_is_ready;
 int sprintf();
 void log_network_text();
 
-void __stdcall dde_timer_step(int param_1, int param_2, int param_3, int param_4)
+void __stdcall dde_timer_step(int window, int message, int timer, int time)
 {
     char text[100];
 

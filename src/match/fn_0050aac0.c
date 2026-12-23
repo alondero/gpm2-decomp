@@ -6,13 +6,13 @@ extern int notice_stack_count;
 
 void pop_notice()
 {
-    char aa[20];
+    char packet[20];
 
     goto done;
     if (notice_stack_count != 0) {
-        *(int *)&aa[14] = notice_stack[(notice_stack_count - 1) * 7];
-        *(int *)&aa[2] = 0xc;
-        aa[0] = 1;
+        *(int *)&packet[14] = notice_stack[(notice_stack_count - 1) * 7];
+        *(int *)&packet[2] = 0xc;
+        packet[0] = 1;
         notice_stack_count--;
     }
 done:

@@ -17,6 +17,8 @@ costs nothing.
     python tools/match_read.py marks      # (x + 0) and (&x)[0], which only settle operand order, become x
     python tools/match_read.py unpad      # another order of the locals instead of unused_N declarations
     python tools/match_read.py variables  # parameters and locals named after what they hold (tools/match_variables.py)
+    python tools/match_read.py rename 0x4108b0 local_c4=points/total local_bc=thresholds   # names you chose, with synonyms
+    python tools/match_read.py rename "@FILE"    # the same for many functions: one address and its names on a line
     python tools/match_read.py settle 0x4ab760   # after a rewrite by hand: find what makes it exact again
     python tools/match_read.py sign team.h:cash  # which files and casts the other sign of a member would change
 """
@@ -712,6 +714,48 @@ def variable_pass():
     return proposals
 
 
+def rename_pass(items, session, log=print):
+    """Apply names that a reader chose. items: an address, its name=word/word pairs, the next address, and so on."""
+    wanted, path = {}, None
+    for item in items:
+        name, _, words = item.partition("=")
+        if words:
+            wanted[path][name] = words.split("/")
+        else:
+            path = match.find_source(int(item, 16))
+            wanted.setdefault(path, {})
+    proposals, changes = {}, {}
+    for path, given in wanted.items():
+        # The names decide more than slots, so when the best ones move an operand, start the lists at a later word.
+        versions = {}
+        try:
+            for start in range(max(map(len, given.values()))):
+                turned = {name: words[start % len(words):] + words[:start % len(words)] for name, words in given.items()}
+                text, made = match_variables.named_by_hand(path.read_text(encoding="utf-8"), turned)
+                versions.setdefault(text, made)
+        except ValueError as problem:
+            log("%s: %s" % (path.name, problem))
+            continue
+        proposals[path] = list(versions)
+        changes[path] = list(versions.values())
+        for text, made in list(versions.items()):
+            shifts = [shifted(text, count) for count in SHIFTS if "unused_" not in text]
+            proposals[path] += shifts
+            changes[path] += [made] * len(shifts)
+    result = settle(session, proposals)
+    for path, index in result.items():
+        if index is None:
+            log("%s: not exact with these names" % path.name)
+            continue
+        made, words = changes[path][index], {word for given in wanted[path].values() for word in given}
+        poor = ["%s=%s" % pair for pair in sorted(made.items()) if pair[1] not in words]
+        stays = [name for name in wanted[path] if name not in {old.split(".")[-1] for old in made} | set(made)]
+        if poor or stays:
+            log("%s: %s" % (path.name, " ".join(poor + [name + " stays" for name in stays])))
+    log("rename: %d files rewritten, %d left as they were" % (sum(index is not None for index in result.values()), len(wanted) - sum(index is not None for index in result.values())))
+    return result
+
+
 def literal_pass():
     """The proposals function of the literals pass. It reads the oracle's relocations once for all files."""
     literals = match_literals.Literals(match.Oracle())
@@ -954,7 +998,7 @@ def run_pass(name, paths, session, log=print):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=sorted(PASSES) + ["members", "padding", "records", "settle", "sign"])
+    parser.add_argument("action", choices=sorted(PASSES) + ["members", "padding", "records", "rename", "settle", "sign"])
     parser.add_argument("addresses", nargs="*", help="functions to rewrite, headers to pad (default: all), or team.h:cash for sign")
     parser.add_argument("--show", action="store_true", help="print the boldest proposal instead of writing")
     parser.add_argument("--tries", type=int, default=200, help="settle: the most texts to compile for one file")
@@ -969,6 +1013,10 @@ def main(argv=None):
     if arguments.action == "sign":
         for item in arguments.addresses:
             try_sign(match.Session(), *item.split(":"))
+        return 0
+    if arguments.action == "rename":
+        items = [word for item in arguments.addresses for word in (Path(item[1:]).read_text(encoding="utf-8").split() if item.startswith("@") else [item])]
+        rename_pass(items, match.Session())
         return 0
     if arguments.addresses:
         paths = [match.find_source(int(address, 16)) for address in arguments.addresses]

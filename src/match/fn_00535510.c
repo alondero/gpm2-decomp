@@ -20,17 +20,17 @@ int make_dde_data(int machine);
 
 void queue_dde_packet(int machine, char *data, int size)
 {
-    char *local_4;
+    char *packet;
 
-    local_4 = data + 1;
-    switch(*(int *)(local_4 + 2)) {
+    packet = data + 1;
+    switch(*(int *)(packet + 2)) {
     case 0x3b:
     case 0x43:
     case 0x4c:
     case 0x52:
     case 0x8a:
     case 0xfe:
-        if (replace_dde_packet(machine, *(int *)(local_4 + 2), (int)data, size) != 0) {
+        if (replace_dde_packet(machine, *(int *)(packet + 2), (int)data, size) != 0) {
             return;
         }
         break;
@@ -39,7 +39,7 @@ LAB_00535666:
     dde_queue_size[dde_queue_length] = size;
     dde_queue_data[dde_queue_length] = (int)data;
     dde_queue_machine[dde_queue_length] = machine;
-    dde_queue_type[dde_queue_length] = *(int *)(local_4 + 2);
+    dde_queue_type[dde_queue_length] = *(int *)(packet + 2);
     dde_queue[dde_queue_length] = make_dde_data(dde_queue_length);
     if (dde_queue[dde_queue_length] != 0) {
         dde_queue_length = dde_queue_length + 1;

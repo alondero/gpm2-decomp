@@ -20,17 +20,17 @@ void load_external_part_pictures(void)
 {
     char this_name[20];
     int i;
-    unsigned int local_1;
+    unsigned int shown_part;
 
     for (i = 0; i < 8; i = i + 1) {
         sprintf(this_name, "part\\part%d.edy", i + 0xb);
         if (page_context == 6) {
-            local_1 = newest_part(page_choice_1, i + 0xb);
-            local_1 = (unsigned int)teams[page_choice_1].part_owned[i + 11][local_1];
+            shown_part = newest_part(page_choice_1, i + 0xb);
+            shown_part = (unsigned int)teams[page_choice_1].part_owned[i + 11][shown_part];
         }
         else {
-            local_1 = fitted_part(page_choice_1, page_choice_2, i + 0xb, 0, 2);
+            shown_part = fitted_part(page_choice_1, page_choice_2, i + 0xb, 0, 2);
         }
-        load_file_block(this_name, i * 0x14a0 + control_pictures, 0x14a0, local_1);
+        load_file_block(this_name, i * 0x14a0 + control_pictures, 0x14a0, shown_part);
     }
 }

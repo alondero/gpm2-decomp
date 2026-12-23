@@ -10,20 +10,20 @@ int draw_news_page(void);
 
 void draw_news_flash_page(void)
 {
-    int local_1;
-    unsigned int local_2;
-    int uVar1;
-    int uVar2;
+    int kept_values;
+    unsigned int kept_choice;
+    int kept_stories;
+    int old_teams;
 
-    uVar1 = news_page_stories;
-    uVar2 = news_page_teams;
-    local_1 = news_page_values;
-    local_2 = page_choice_1;
+    kept_stories = news_page_stories;
+    old_teams = news_page_teams;
+    kept_values = news_page_values;
+    kept_choice = page_choice_1;
     page_choice_1 = 0;
     news_page_stories = news_flash_story;
     draw_news_page();
-    page_choice_1 = local_2;
-    news_page_stories = uVar1;
-    news_page_teams = uVar2;
-    news_page_values = local_1;
+    page_choice_1 = kept_choice;
+    news_page_stories = kept_stories;
+    news_page_teams = old_teams;
+    news_page_values = kept_values;
 }

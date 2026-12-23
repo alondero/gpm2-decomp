@@ -50,8 +50,8 @@ int sprintf();
 
 void show_wind_tunnel_page(void)
 {
-    HFILE this_hFile;
-    char local_14;
+    HFILE hFile;
+    char kept_wing_angle;
     char text_k[200];
 
     if (teams[player_team].facility_state[3] != 2) {
@@ -61,15 +61,15 @@ void show_wind_tunnel_page(void)
         }
     }
     take_mechanics_work((int)player_team, 0x32);
-    local_14 = current_track.wing_angle;
+    kept_wing_angle = current_track.wing_angle;
     current_track.wing_angle = 1;
     weather_now = 0;
     work_out_performance(0);
-    current_track.wing_angle = local_14;
-    this_hFile = _lopen("tunnel1.wtd", 0);
-    _lread(this_hFile, &tunnel_point_count, 2);
-    _lread(this_hFile, &tunnel_points, 0x960);
-    _lclose(this_hFile);
+    current_track.wing_angle = kept_wing_angle;
+    hFile = _lopen("tunnel1.wtd", 0);
+    _lread(hFile, &tunnel_point_count, 2);
+    _lread(hFile, &tunnel_points, 0x960);
+    _lclose(hFile);
     wind_tunnel_was_used = 0;
     tunnel_point = 0;
     wind_tunnel_state = 0;

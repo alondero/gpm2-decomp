@@ -42,7 +42,7 @@ int strcpy();
 void ask_for_technology(void)
 {
     int the_component;
-    int local_1;
+    int cost;
     char text_2[200];
 
     strcpy(&panel_text, load_text(0x12f5));
@@ -54,18 +54,18 @@ void ask_for_technology(void)
     the_component = part_worth_swapping(page_choice_1, (int)player_team, page_choice_3);
     if (the_component == -1) {
         if (page_draw == draw_driver_aids_page) {
-            local_1 = technology_cost(page_choice_1, page_choice_3 - 0x13);
+            cost = technology_cost(page_choice_1, page_choice_3 - 0x13);
         }
         else {
-            local_1 = parts[(unsigned int)(unsigned char)(&part_count)[page_choice_3] + page_choice_3 * 0x10 - 1].cost;
+            cost = parts[(unsigned int)(unsigned char)(&part_count)[page_choice_3] + page_choice_3 * 0x10 - 1].cost;
         }
         sprintf(text_2, load_text(0x1f3b),
             &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
-            prefixed_money_text("", local_1));
+            prefixed_money_text("", cost));
         text_colour = 0xb;
         draw_text(text_2, 0xaf, 0x140, 0);
         panel_handler = buy_designs_panel_action;
-        asking_price = local_1;
+        asking_price = cost;
     }
     else {
         sprintf(text_2, load_text(0x1f3d),

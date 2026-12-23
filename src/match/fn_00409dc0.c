@@ -54,29 +54,29 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void advance_game(char key)
 {
-    int flag_a;
-    char the_menu;
-    int local_12;
+    int flag;
+    char menu;
+    int answer;
 
-    local_12 = 0x270f;
-    flag_a = 0;
-    the_menu = 0;
+    answer = 0x270f;
+    flag = 0;
+    menu = 0;
     if (team_bar_shown == 0) {
     }
     else {
         if (key == 0 && menu_title_at_mouse() != 0) {
-            flag_a = 1;
+            flag = 1;
         }
         switch (key) {
         case 0x25:
             if (open_menu_number == 2) {
-                the_menu = 1;
-                flag_a = 1;
+                menu = 1;
+                flag = 1;
             }
             else {
                 if (open_menu_number == 3) {
-                    the_menu = 2;
-                    flag_a = 1;
+                    menu = 2;
+                    flag = 1;
                 }
                 else {
                     return;
@@ -85,13 +85,13 @@ void advance_game(char key)
             break;
         case 0x27:
             if (open_menu_number == 1) {
-                the_menu = 2;
-                flag_a = 1;
+                menu = 2;
+                flag = 1;
             }
             else {
                 if (open_menu_number == 2) {
-                    the_menu = 3;
-                    flag_a = 1;
+                    menu = 3;
+                    flag = 1;
                 }
                 else {
                     return;
@@ -123,10 +123,10 @@ void advance_game(char key)
             key = highlighted_line + 1;
             break;
         }
-        if (flag_a == 1) {
+        if (flag == 1) {
             restore_menu_area();
             refresh_area(0, 0x14, 0x280, 0x10e);
-            open_menu(the_menu);
+            open_menu(menu);
             menu_needs_redraw = 0;
         }
         else {
@@ -139,36 +139,36 @@ void advance_game(char key)
                     highlighted_line = menu_line_at_mouse();
                 }
                 else {
-                    local_12 = 0x270f;
+                    answer = 0x270f;
                     switch (key) {
                     case 1:
                     case 0x4f:
                     case 0x6f:
-                        local_12 = 0;
+                        answer = 0;
                         break;
                     case 2:
                     case 0x53:
                     case 0x73:
-                        local_12 = 1;
+                        answer = 1;
                         break;
                     case 3:
                     case 0x41:
                     case 0x61:
-                        local_12 = 2;
+                        answer = 2;
                         break;
                     case 4:
                     case 0x52:
                     case 0x72:
-                        local_12 = 3;
+                        answer = 3;
                         break;
                     case 5:
                     case 0x58:
                     case 0x78:
-                        local_12 = 4;
+                        answer = 4;
                         break;
                     }
                 }
-                switch (local_12) {
+                switch (answer) {
                 case 0:
                     close_menu();
                     menus_are_on = 0;
@@ -204,36 +204,36 @@ void advance_game(char key)
                     highlighted_line = menu_line_at_mouse();
                 }
                 else {
-                    local_12 = 0x270f;
+                    answer = 0x270f;
                     switch (key) {
                     case 1:
                     case 0x53:
                     case 0x73:
-                        local_12 = 0;
+                        answer = 0;
                         break;
                     case 2:
                     case 0x43:
                     case 0x63:
-                        local_12 = 1;
+                        answer = 1;
                         break;
                     case 3:
                     case 0x48:
                     case 0x68:
-                        local_12 = 2;
+                        answer = 2;
                         break;
                     case 4:
                     case 0x4d:
                     case 0x6d:
-                        local_12 = 3;
+                        answer = 3;
                         break;
                     case 5:
                     case 0x4e:
                     case 0x6e:
-                        local_12 = 4;
+                        answer = 4;
                         break;
                     }
                 }
-                switch (local_12) {
+                switch (answer) {
                 case 0:
                     close_menu();
                     show_sound_options_panel(0);
@@ -280,26 +280,26 @@ void advance_game(char key)
                     highlighted_line = menu_line_at_mouse();
                 }
                 else {
-                    local_12 = 0x270f;
+                    answer = 0x270f;
                     switch (key) {
                     case 1:
                     case 0x48:
                     case 0x68:
-                        local_12 = 0;
+                        answer = 0;
                         break;
                     case 2:
                     case 0x43:
                     case 0x63:
-                        local_12 = 1;
+                        answer = 1;
                         break;
                     case 3:
                     case 0x41:
                     case 0x61:
-                        local_12 = 2;
+                        answer = 2;
                         break;
                     }
                 }
-                switch (local_12) {
+                switch (answer) {
                 case 0:
                     close_menu();
                     show_help();
@@ -319,7 +319,7 @@ void advance_game(char key)
             default:
                 close_menu();
             }
-            if (highlighted_line == 0x270f && local_12 == 0x270f) {
+            if (highlighted_line == 0x270f && answer == 0x270f) {
                 close_menu();
             }
         }

@@ -26,7 +26,7 @@ void show_received_failures(int name)
     int unread_n;
     int f;
     char text[200];
-    int local_19;
+    int this_failures;
     int other_name_a;
     int i;
     int y;
@@ -55,11 +55,11 @@ void show_received_failures(int name)
     draw_text(load_text(0x26d2), x_4, 0x78, 0);
     draw_text(load_text(0x26d3), f, 0x78, 0);
     unread_a = 0;
-    local_19 = *(unsigned char *)(name_2);
-    qualifying_count = qualifying_count - local_19;
+    this_failures = *(unsigned char *)(name_2);
+    qualifying_count = qualifying_count - this_failures;
     name_2 += 8;
     name_2 += 8;
-    for (i = 0; i < local_19; i++) {
+    for (i = 0; i < this_failures; i++) {
         if (i < 0x10) {
             y = (i << 4) + 0x8a;
             text_colour = *(char *)(name_2 + 3);

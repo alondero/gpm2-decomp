@@ -18,7 +18,7 @@ int sprintf();
 
 void make_colour_maps(void)
 {
-    unsigned char tt;
+    unsigned char shade;
     unsigned int j;
     int i;
     unsigned char *the_screen;
@@ -36,10 +36,10 @@ void make_colour_maps(void)
         memset(buffer, 0xe, 0x100);
         memset(the_buffer, 0, 0x100);
         for (j = 0; j < 0x280; j = j + 1) {
-            tt = *saved_o;
-            if (the_buffer[tt] == 0) {
-                buffer[tt] = *the_screen;
-                the_buffer[tt] = 1;
+            shade = *saved_o;
+            if (the_buffer[shade] == 0) {
+                buffer[shade] = *the_screen;
+                the_buffer[shade] = 1;
             }
             saved_o = saved_o + 1;
             the_screen = the_screen + 1;

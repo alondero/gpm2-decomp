@@ -8,21 +8,21 @@ extern char invented_names[];
 
 int driver_name(int driver)
 {
-    char local_4;
+    char name_id;
 
-    local_4 = drivers[driver].id;
-    if (local_4 < 0) {
-        local_4 = -local_4;
-        local_4--;
-        return (int)(invented_names + local_4 * 0x14);
+    name_id = drivers[driver].id;
+    if (name_id < 0) {
+        name_id = -name_id;
+        name_id--;
+        return (int)(invented_names + name_id * 0x14);
     }
     else {
-        if (local_4 > 0x4e) {
-            local_4 = 0xff - local_4;
-            return (int)(invented_names + local_4 * 0x14);
+        if (name_id > 0x4e) {
+            name_id = 0xff - name_id;
+            return (int)(invented_names + name_id * 0x14);
         }
         else {
-            return (int)(driver_names + local_4 * 0x15);
+            return (int)(driver_names + name_id * 0x15);
         }
     }
 }

@@ -12,13 +12,13 @@ int draw_drop_down_button(int control, int line);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int memcpy();
 
-void driver_rating_chosen(char line, unsigned char param_2)
+void driver_rating_chosen(char line, unsigned char row)
 {
     if (line != -1) {
-        if (param_2 < 0xe) {
-            (&drivers[page_choice_2].character)[(unsigned int)param_2 - 2] = line;
+        if (row < 0xe) {
+            (&drivers[page_choice_2].character)[(unsigned int)row - 2] = line;
         }
-        else if (param_2 == 0xe) {
+        else if (row == 0xe) {
             drivers[page_choice_2].country = line;
         }
         memcpy(&panel_controls[0], &kept_drop_down_control, 0x40);

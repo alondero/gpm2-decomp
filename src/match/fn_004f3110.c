@@ -30,15 +30,15 @@ extern int sprintf();
 
 void draw_supplier_offer_panel(void)
 {
-    int team_2;
-    int local_ac;
+    int the_team;
+    int supplier_now;
     int count_8;
     char text_k[152];
     int b;
     int a;
     int count;
 
-    team_2 = 0;
+    the_team = 0;
     b = 0x32;
     count = 0;
     a = 0x28;
@@ -47,46 +47,46 @@ void draw_supplier_offer_panel(void)
     switch (supplier_kind) {
     case 1:
         sprintf((int)text_k, load_text(0x22ec), (int)(tyre_suppliers[page_choice_2].name));
-        local_ac = teams[team_2].tyre_supplier;
+        supplier_now = teams[the_team].tyre_supplier;
         break;
     case 2:
         sprintf((int)text_k, load_text(0x22ec), (int)(fuel_suppliers[page_choice_2].name));
-        local_ac = teams[team_2].fuel_supplier;
+        supplier_now = teams[the_team].fuel_supplier;
         break;
     case 3:
         sprintf((int)text_k, load_text(0x22ec), (int)(parts_suppliers[page_choice_2].name));
-        local_ac = teams[team_2].parts_supplier;
+        supplier_now = teams[the_team].parts_supplier;
         break;
     case 4:
         sprintf((int)text_k, load_text(0x22ec), (int)(security_firms[page_choice_2].name));
-        local_ac = teams[team_2].security_adviser;
+        supplier_now = teams[the_team].security_adviser;
         break;
     }
     draw_panel_text((int)text_k, 0xf, 0x1e, 0, 0xdc);
     text_colour = 0xb;
     count_8 = 0;
-    for (; team_2 < 0xd; team_2++) {
-        if (teams[team_2].control != 2) {
+    for (; the_team < 0xd; the_team++) {
+        if (teams[the_team].control != 2) {
             if (count == 3) {
                 count = 0;
                 b += 0x14;
             }
             switch (supplier_kind) {
             case 1:
-                local_ac = teams[team_2].tyre_supplier;
+                supplier_now = teams[the_team].tyre_supplier;
                 break;
             case 2:
-                local_ac = teams[team_2].fuel_supplier;
+                supplier_now = teams[the_team].fuel_supplier;
                 break;
             case 3:
-                local_ac = teams[team_2].parts_supplier;
+                supplier_now = teams[the_team].parts_supplier;
                 break;
             case 4:
-                local_ac = teams[team_2].security_adviser;
+                supplier_now = teams[the_team].security_adviser;
                 break;
             }
-            if (local_ac == page_choice_2) {
-                draw_panel_text((int)(team_names + teams[team_2].name * 0x14), count * 0x5a + a, b, 0, text_colour);
+            if (supplier_now == page_choice_2) {
+                draw_panel_text((int)(team_names + teams[the_team].name * 0x14), count * 0x5a + a, b, 0, text_colour);
                 count++;
                 count_8++;
             }

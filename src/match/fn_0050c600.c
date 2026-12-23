@@ -30,7 +30,7 @@ void send_out_qualifiers(void)
 {
     struct {
         unsigned int data;
-        unsigned int local_c;
+        unsigned int qualifiers;
     } this_packet;
     int car;
 
@@ -73,7 +73,7 @@ void send_out_qualifiers(void)
     start_race_clock();
     if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
         this_packet.data = 8;
-        this_packet.local_c = 0;
+        this_packet.qualifiers = 0;
         send_packet(0x1d, 0, 0xfd, 0, &this_packet.data, 8);
     }
 }

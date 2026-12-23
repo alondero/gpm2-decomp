@@ -59,7 +59,7 @@ void pit_stop_step(int car)
         char *local_str2;
         char *local_str1;
         char data[2];
-        int local_b8;
+        int reliability;
         union { unsigned int dword; unsigned short word[2]; } local_b4;
         union { unsigned int dword; short word[2]; } local_b0;
         unsigned char *local_ac;
@@ -309,9 +309,9 @@ LAB_00495e91:
             }
         LAB_00496fcd:
             (&car_incident)[car] = 0;
-            f.local_b8 = drivers[cars[car].driver].reliability *
+            f.reliability = drivers[cars[car].driver].reliability *
                 0x14 + 0xb;
-            if (((rand() * f.local_b8) / 0x7fff == 0) && (session_type == 5)) {
+            if (((rand() * f.reliability) / 0x7fff == 0) && (session_type == 5)) {
                 cars[car].pit_request = 3;
                 play_commentary(0x3e, 0, 1, (int)drivers[cars[car].driver].id,
                     0, 0, 0);

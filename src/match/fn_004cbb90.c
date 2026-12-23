@@ -6,7 +6,7 @@
 extern unsigned int network_mode;
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 
-void send_event(unsigned char type, unsigned char team, unsigned char value_2, int param_4, ...)
+void send_event(unsigned char type, unsigned char team, unsigned char value_2, int first_value, ...)
 {
     unsigned char the_counter;
     int *cursor_4;
@@ -25,7 +25,7 @@ void send_event(unsigned char type, unsigned char team, unsigned char value_2, i
         the_packet.first = type;
         the_packet.second = team;
         the_packet.third = value_2;
-        cursor_4 = &param_4;
+        cursor_4 = &first_value;
         do {
             cursor_4 = cursor_4 + 1;
             the_value = cursor_4[-1];

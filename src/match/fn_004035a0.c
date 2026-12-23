@@ -3,27 +3,27 @@
 
 int rand();
 
-int random_below(int param_1)
+int random_below(int limit)
 {
     int the_roll;
-    int bb;
+    int range;
 
-    bb = 0x7fff;
+    range = 0x7fff;
     the_roll = 0;
-    if (param_1 < 2) {
+    if (limit < 2) {
         return 0;
     }
-    bb++;
-    if (bb < 1) {
+    range++;
+    if (range < 1) {
         return 0;
     }
     the_roll = rand();
-    bb = the_roll * param_1 / bb;
-    the_roll = bb;
+    range = the_roll * limit / range;
+    the_roll = range;
     if (the_roll < 0) {
         return 0;
     }
-    if (the_roll >= param_1) {
+    if (the_roll >= limit) {
         return 0;
     }
     return the_roll;

@@ -6,11 +6,11 @@
 extern unsigned int panel_control_count;
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 
-void add_picture_panel_control(unsigned int value, unsigned int x, unsigned int y, int param_4, unsigned int param_5)
+void add_picture_panel_control(unsigned int value, unsigned int x, unsigned int y, int tiles, unsigned int flags)
 {
-    add_panel_control(value, "", x, y, 0, 0, 0, 0, param_5 | 4);
+    add_panel_control(value, "", x, y, 0, 0, 0, 0, flags | 4);
     panel_controls[panel_control_count - 1].right =
-        panel_controls[panel_control_count - 1].left + param_4 * 0x20;
+        panel_controls[panel_control_count - 1].left + tiles * 0x20;
     panel_controls[panel_control_count - 1].bottom =
         panel_controls[panel_control_count - 1].top + 0x20;
 }

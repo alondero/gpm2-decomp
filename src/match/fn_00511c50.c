@@ -11,26 +11,26 @@ void show_race_message();
 
 void show_newer_message(void)
 {
-    int *jj;
-    int pp;
-    int mm;
+    int *shown;
+    int end;
+    int oldest;
 
-    mm = driver_message_first[focus_car];
-    pp = driver_message_next[focus_car];
-    jj = (int *)&driver_message_shown[focus_car];
+    oldest = driver_message_first[focus_car];
+    end = driver_message_next[focus_car];
+    shown = (int *)&driver_message_shown[focus_car];
     if (race_message_shown > 0) {
         race_message_shown--;
         show_race_message(0, race_message_shown);
     }
-    if (mm == pp) {
+    if (oldest == end) {
         return;
     }
-    if (*jj + 1 == pp || (*jj == 9 && pp == 0)) {
+    if (*shown + 1 == end || (*shown == 9 && end == 0)) {
         return;
     }
-    (*jj)++;
-    if (*jj == 10) {
-        *jj = 0;
+    (*shown)++;
+    if (*shown == 10) {
+        *shown = 0;
     }
-    show_race_message(1, driver_messages[*jj + focus_car * 10] + 1000);
+    show_race_message(1, driver_messages[*shown + focus_car * 10] + 1000);
 }

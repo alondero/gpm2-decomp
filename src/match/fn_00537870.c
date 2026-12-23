@@ -3,7 +3,7 @@
 
 extern int dde_wait_is_over;
 
-void __stdcall message_wait_is_over(int param_1, int param_2, int param_3, int param_4)
+void __stdcall message_wait_is_over(int window, int message, int timer, int time)
 {
     dde_wait_is_over = 1;
     return;

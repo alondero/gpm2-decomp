@@ -10,31 +10,31 @@ unsigned char * newest_part(int team, int component);
 int part_worth_swapping(int team, int other_team, int component_to_skip)
 {
     int component;
-    int jj;
+    int this_biggest_lead;
     int result;
-    int pp;
-    int mm;
+    int theirs;
+    int our_part;
 
     component = 0;
-    jj = 0;
+    this_biggest_lead = 0;
     result = -1;
     if (page_draw == (void *)draw_driver_aids_page) {
         for (component = 0x13; component < 0x1c; component = component + 1) {
-            pp = (int)teams[other_team].line_progress[component];
-            mm = (int)teams[team].line_progress[component];
-            if (((mm <= pp) && (jj < pp - mm)) && (component != component_to_skip)) {
-                jj = pp - mm;
+            theirs = (int)teams[other_team].line_progress[component];
+            our_part = (int)teams[team].line_progress[component];
+            if (((our_part <= theirs) && (this_biggest_lead < theirs - our_part)) && (component != component_to_skip)) {
+                this_biggest_lead = theirs - our_part;
                 result = component;
             }
         }
     }
     else {
         for (; component < 0x13; component = component + 1) {
-            pp = newest_part(other_team, component);
-            mm = newest_part(team, component);
-            if (((((mm <= pp) && (jj < pp - mm)) && (component != 8)) &&
+            theirs = newest_part(other_team, component);
+            our_part = newest_part(team, component);
+            if (((((our_part <= theirs) && (this_biggest_lead < theirs - our_part)) && (component != 8)) &&
                 ((component != 9 && (component != 10)))) && (component != component_to_skip)) {
-                jj = pp - mm;
+                this_biggest_lead = theirs - our_part;
                 result = component;
             }
         }

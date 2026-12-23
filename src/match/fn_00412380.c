@@ -7,34 +7,34 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
 {
     int screen_width_2;
     int i;
-    int local_18_b;
-    int local_14_b;
-    int local_10_f;
-    unsigned char local_c_g;
-    int local_8;
-    int local_4_l;
+    int run;
+    int bottom;
+    int first_row;
+    unsigned char pixel;
+    int right_edge;
+    int the_left;
 
     if ((*(int *)((char *)&flags + 1) & 2) != 0) {
-        local_4_l = picture_area[0];
-        local_8 = picture_area[2] + local_4_l;
-        local_10_f = picture_area[1];
-        local_14_b = picture_area[3] + local_10_f;
+        the_left = picture_area[0];
+        right_edge = picture_area[2] + the_left;
+        first_row = picture_area[1];
+        bottom = picture_area[3] + first_row;
     }
     screen += screen_width;
     if ((*(int *)((char *)&flags + 1) & 2) != 0) {
         for (i = 0; i < height; i++) {
             screen_width_2 = screen_width;
             while (screen_width_2 < width) {
-                local_c_g = *(char *)(data);
+                pixel = *(char *)(data);
                 data++;
-                if ((unsigned char)(local_c_g & 0xc0) == 0xc0) {
-                    local_18_b = local_c_g & 0x3f;
-                    local_c_g = *(char *)(data);
+                if ((unsigned char)(pixel & 0xc0) == 0xc0) {
+                    run = pixel & 0x3f;
+                    pixel = *(char *)(data);
                     data++;
-                    if (local_c_g != 0) {
-                        while (local_18_b-- != 0) {
-                            if (screen_width_2 >= local_4_l && screen_width_2 <= local_8 && i >= local_10_f && i <= local_14_b) {
-                                *(char *)(screen) = (char)local_c_g;
+                    if (pixel != 0) {
+                        while (run-- != 0) {
+                            if (screen_width_2 >= the_left && screen_width_2 <= right_edge && i >= first_row && i <= bottom) {
+                                *(char *)(screen) = (char)pixel;
                                 screen++;
                             }
                             else {
@@ -44,13 +44,13 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
                         }
                     }
                     else {
-                        screen_width_2 += local_18_b;
-                        screen += local_18_b;
+                        screen_width_2 += run;
+                        screen += run;
                     }
                 }
                 else {
-                    if (screen_width_2 >= local_4_l && screen_width_2 <= local_8 && i >= local_10_f && i <= local_14_b && local_c_g != 0) {
-                        *(char *)(screen) = (char)local_c_g;
+                    if (screen_width_2 >= the_left && screen_width_2 <= right_edge && i >= first_row && i <= bottom && pixel != 0) {
+                        *(char *)(screen) = (char)pixel;
                         screen++;
                     }
                     else {
@@ -68,20 +68,20 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
             for (i = 0; i < height; i++) {
                 screen_width_2 = screen_width;
                 while (screen_width_2 < width) {
-                    local_c_g = *(char *)(data);
+                    pixel = *(char *)(data);
                     data++;
-                    if ((unsigned char)(local_c_g & 0xc0) == 0xc0) {
-                        local_18_b = local_c_g & 0x3f;
-                        local_c_g = *(char *)(data);
+                    if ((unsigned char)(pixel & 0xc0) == 0xc0) {
+                        run = pixel & 0x3f;
+                        pixel = *(char *)(data);
                         data++;
-                        screen_width_2 += local_18_b;
-                        while (local_18_b-- != 0) {
-                            *(char *)(screen) = (char)local_c_g;
+                        screen_width_2 += run;
+                        while (run-- != 0) {
+                            *(char *)(screen) = (char)pixel;
                             screen++;
                         }
                     }
                     else {
-                        *(char *)(screen) = (char)local_c_g;
+                        *(char *)(screen) = (char)pixel;
                         screen++;
                         screen_width_2++;
                     }
@@ -94,26 +94,26 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
             for (i = 0; i < height; i++) {
                 screen_width_2 = screen_width;
                 while (screen_width_2 < width) {
-                    local_c_g = *(char *)(data);
+                    pixel = *(char *)(data);
                     data++;
-                    if ((unsigned char)(local_c_g & 0xc0) == 0xc0) {
-                        local_18_b = local_c_g & 0x3f;
-                        local_c_g = *(char *)(data);
+                    if ((unsigned char)(pixel & 0xc0) == 0xc0) {
+                        run = pixel & 0x3f;
+                        pixel = *(char *)(data);
                         data++;
-                        screen_width_2 += local_18_b;
-                        if (local_c_g != 0) {
-                            while (local_18_b-- != 0) {
-                                *(char *)(screen) = (char)local_c_g;
+                        screen_width_2 += run;
+                        if (pixel != 0) {
+                            while (run-- != 0) {
+                                *(char *)(screen) = (char)pixel;
                                 screen++;
                             }
                         }
                         else {
-                            screen += local_18_b;
+                            screen += run;
                         }
                     }
                     else {
-                        if (local_c_g != 0) {
-                            *(char *)(screen) = (char)local_c_g;
+                        if (pixel != 0) {
+                            *(char *)(screen) = (char)pixel;
                             screen++;
                         }
                         else {

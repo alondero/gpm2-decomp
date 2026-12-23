@@ -54,7 +54,7 @@ int sprintf();
 
 void show_two_cars_page(void)
 {
-    unsigned int local_15[9] = {7, 0x19, 0x1b, 0x31, 0x2d, 0x1d, 0x2b, 0x2f, 0};
+    unsigned int icons[9] = {7, 0x19, 0x1b, 0x31, 0x2d, 0x1d, 0x2b, 0x2f, 0};
     int the_xpos;
     int i;
     int stop_index;
@@ -146,10 +146,10 @@ void show_two_cars_page(void)
     }
     this_consty = 0x19c;
     the_xpos = 0xd5;
-    local_15[7] = weather_button_picture();
+    icons[7] = weather_button_picture();
     for (i = 0; i < 8; i = i + 1) {
         the_xpos = the_xpos + 0x1e;
-        add_control(i + 0x1e, "", the_xpos, this_consty, 1, 0, 0, local_15[i], 0x11);
+        add_control(i + 0x1e, "", the_xpos, this_consty, 1, 0, 0, icons[i], 0x11);
     }
     if ((network_mode != 0) || (count_human_teams() == 0)) {
         disable_control(find_control(0x1e));

@@ -23,18 +23,18 @@ int sprintf();
 void log_players(void)
 {
 
-    unsigned int ww [50];
+    unsigned int player_details [50];
     int team;
-    int mm;
+    int details_size;
     char lparam_2 [200];
 
     log_link_text(load_text(0x3b93));
     for (team = 0; team < network_players; team = team + 1) {
-        mm = 200;
+        details_size = 200;
         (*(int (__stdcall **)(int, int, unsigned int *, int *))(*(int *)network_game + 0x54))
-            (network_game, link_players[team].connection, ww,
-            &mm);
-        sprintf(lparam_2, "%s - %s", ww[2],
+            (network_game, link_players[team].connection, player_details,
+            &details_size);
+        sprintf(lparam_2, "%s - %s", player_details[2],
             &team_names + (unsigned int)teams[team].name * 0x14);
         log_link_text(lparam_2);
     }

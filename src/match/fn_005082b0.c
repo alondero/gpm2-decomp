@@ -7,11 +7,11 @@ extern int link_instance;
 int closing_dialog_proc();
 __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 
-void show_closing_dialog(int param_1)
+void show_closing_dialog(int packet)
 {
-    int aa;
+    int dialog_procedure;
 
-    closing_packet_number = param_1;
-    aa = (int)closing_dialog_proc;
-    DialogBoxParamA(link_instance, 0x71, link_window, aa, 0);
+    closing_packet_number = packet;
+    dialog_procedure = (int)closing_dialog_proc;
+    DialogBoxParamA(link_instance, 0x71, link_window, dialog_procedure, 0);
 }

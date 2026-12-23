@@ -7,11 +7,11 @@ void stop_link_poll_timer();
 
 int close_direct_play_session()
 {
-    int pp;
+    int result;
 
-    pp = destroy_direct_play_player(own_direct_play_player);
+    result = destroy_direct_play_player(own_direct_play_player);
     stop_link_poll_timer();
-    if (pp < 0) {
+    if (result < 0) {
         return 0;
     }
     return 1;

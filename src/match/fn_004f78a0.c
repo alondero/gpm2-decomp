@@ -36,7 +36,7 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
     int other_window;
     HGDIOBJ old_object_2;
     int window_3;
-    unsigned char local_2[1064];
+    unsigned char bitmap_details[1064];
     int this_other_window;
     HDC dc_2;
 
@@ -71,7 +71,7 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
     use_palette(dc_2, palette, 0);
     window_handle = 0;
     memory_dc = dc_2;
-    framebuffer = WinGGetDIBPointer(old_object_2, local_2);
+    framebuffer = WinGGetDIBPointer(old_object_2, bitmap_details);
     if ((flags & 4) != 0) {
         start_page(draw, handler, key_handler, 0);
     }

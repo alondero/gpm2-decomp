@@ -29,10 +29,10 @@ void trace_track(void)
     int y_3;
     int x_3;
     int x_2;
-    int local_c_g;
+    int pixel;
     int p;
     int x;
-    int local_4_l;
+    int x_step_2;
 
     *(struct block_19 *)the_text = *(struct block_19 *)"tracks\\track15.trk";
     memset(((the_text + 0x13)), 0, 0xb);
@@ -52,24 +52,24 @@ void trace_track(void)
     track_write_point += 2;
     do {
         do {
-            for (local_4_l = -1; local_4_l < 2; local_4_l++) {
+            for (x_step_2 = -1; x_step_2 < 2; x_step_2++) {
                 for (p = -1; p < 2; p++) {
-                    local_c_g = (p + y) * 0x280 + (int)((unsigned int)local_4_l + x);
-                    if (((*(unsigned char *)(local_c_g + saved_screen) >= 0x60 && *(unsigned char *)(local_c_g + saved_screen) <= 0x6d) || *(unsigned char *)(local_c_g + saved_screen) == 0x70 || *(unsigned char *)(local_c_g + saved_screen) == 0x71 || *(unsigned char *)(local_c_g + saved_screen) == 0x72 || *(unsigned char *)(local_c_g + saved_screen) == 0x73 ? 1 : 0) && (local_4_l != 0 || p != 0) && (local_4_l + x != x_3 || p + y != y_4)) {
+                    pixel = (p + y) * 0x280 + (int)((unsigned int)x_step_2 + x);
+                    if (((*(unsigned char *)(pixel + saved_screen) >= 0x60 && *(unsigned char *)(pixel + saved_screen) <= 0x6d) || *(unsigned char *)(pixel + saved_screen) == 0x70 || *(unsigned char *)(pixel + saved_screen) == 0x71 || *(unsigned char *)(pixel + saved_screen) == 0x72 || *(unsigned char *)(pixel + saved_screen) == 0x73 ? 1 : 0) && (x_step_2 != 0 || p != 0) && (x_step_2 + x != x_3 || p + y != y_4)) {
                         x_3 = x;
                         y_4 = y;
-                        x += local_4_l;
+                        x += x_step_2;
                         y += p;
                         p = 3;
-                        local_4_l = p;
+                        x_step_2 = p;
                         *(short *)(track_write_point) = x;
                         track_write_point += 2;
                         *(short *)(track_write_point) = y;
                         track_write_point += 2;
                         track_path_points++;
-                        local_c_g = y * 0x280 + x;
-                        *(char *)(local_c_g + saved_screen) = 0x10;
-                        *(char *)(local_c_g + framebuffer) = 0xb;
+                        pixel = y * 0x280 + x;
+                        *(char *)(pixel + saved_screen) = 0x10;
+                        *(char *)(pixel + framebuffer) = 0xb;
                         refresh_area(x, y, 2, 2);
                     }
                 }

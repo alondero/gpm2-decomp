@@ -21,16 +21,16 @@ int refresh_area(int x, int y, int width, int height);
 
 void follow_track_line(unsigned int x, unsigned int y)
 {
-    int local_8;
+    int pixel;
 
     if (!((((x < 400) && (2 < x)) && (2 < y)) && (y < 400))) {
     }
     else {
-        local_8 = y * 0x280 + x;
-        follow_colour = (unsigned short)*(unsigned char *)(local_8 + saved_screen);
+        pixel = y * 0x280 + x;
+        follow_colour = (unsigned short)*(unsigned char *)(pixel + saved_screen);
         if ((CELL_OK(follow_colour) ? 1 : 0)) {
-            *(unsigned char *)(local_8 + saved_screen) = 0x10;
-            *(unsigned char *)(local_8 + framebuffer) = 0xff;
+            *(unsigned char *)(pixel + saved_screen) = 0x10;
+            *(unsigned char *)(pixel + framebuffer) = 0xff;
             refresh_area(x, y, x + 2, y + 2);
             *track_write_point = (unsigned short)x;
             track_write_point = track_write_point + 1;
@@ -38,28 +38,28 @@ void follow_track_line(unsigned int x, unsigned int y)
             track_write_point = track_write_point + 1;
             track_path_points++;
         }
-        if ((CELL_OK(*(unsigned char *)(local_8 - 1 + saved_screen)) ? 1 : 0)) {
+        if ((CELL_OK(*(unsigned char *)(pixel - 1 + saved_screen)) ? 1 : 0)) {
             follow_track_line(x - 1, y);
         }
-        if ((CELL_OK(*(unsigned char *)(local_8 + 1 + saved_screen)) ? 1 : 0)) {
+        if ((CELL_OK(*(unsigned char *)(pixel + 1 + saved_screen)) ? 1 : 0)) {
             follow_track_line(x + 1, y);
         }
-        if ((CELL_OK(*(unsigned char *)(local_8 - 0x280 + saved_screen)) ? 1 : 0)) {
+        if ((CELL_OK(*(unsigned char *)(pixel - 0x280 + saved_screen)) ? 1 : 0)) {
             follow_track_line(x, y - 1);
         }
-        if ((CELL_OK(*(unsigned char *)(local_8 + 0x280 + saved_screen)) ? 1 : 0)) {
+        if ((CELL_OK(*(unsigned char *)(pixel + 0x280 + saved_screen)) ? 1 : 0)) {
             follow_track_line(x, y + 1);
         }
-        if ((CELL_OK(*(unsigned char *)(local_8 - 0x281 + saved_screen)) ? 1 : 0)) {
+        if ((CELL_OK(*(unsigned char *)(pixel - 0x281 + saved_screen)) ? 1 : 0)) {
             follow_track_line(x - 1, y - 1);
         }
-        if ((CELL_OK(*(unsigned char *)(local_8 + 0x281 + saved_screen)) ? 1 : 0)) {
+        if ((CELL_OK(*(unsigned char *)(pixel + 0x281 + saved_screen)) ? 1 : 0)) {
             follow_track_line(x + 1, y + 1);
         }
-        if ((CELL_OK(*(unsigned char *)(local_8 - 0x27f + saved_screen)) ? 1 : 0)) {
+        if ((CELL_OK(*(unsigned char *)(pixel - 0x27f + saved_screen)) ? 1 : 0)) {
             follow_track_line(x + 1, y - 1);
         }
-        if ((CELL_OK(*(unsigned char *)(local_8 + 0x27f + saved_screen)) ? 1 : 0)) {
+        if ((CELL_OK(*(unsigned char *)(pixel + 0x27f + saved_screen)) ? 1 : 0)) {
             follow_track_line(x - 1, y + 1);
         }
     }

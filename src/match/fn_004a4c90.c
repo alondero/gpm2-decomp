@@ -40,9 +40,9 @@ void race_announcement_page_action(void)
 {
     int target;
     unsigned int the_data [8];
-    int pp;
+    int session;
 
-    pp = 0;
+    session = 0;
     switch (active_control) {
     case 0:
         break;
@@ -77,8 +77,8 @@ void race_announcement_page_action(void)
         show_main_page();
         break;
     default:
-        pp = active_control - 3;
-        stages_to_play = stages_to_play ^ (1 << pp);
+        session = active_control - 3;
+        stages_to_play = stages_to_play ^ (1 << session);
         toggle_control(active_control, 2);
         draw_control(active_control, 0);
         if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {

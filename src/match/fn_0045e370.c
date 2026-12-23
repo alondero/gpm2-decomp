@@ -39,9 +39,9 @@ void wind_tunnel_step(void)
     int i;
     int j;
     int this_bottom;
-    int local_3;
+    int the_area_bottom;
     int this_right;
-    int local_1;
+    int last_x;
 
     flag_a = 0;
     if (wind_tunnel_state == 3) {
@@ -106,8 +106,8 @@ void wind_tunnel_step(void)
     j = 0x3e7;
     this_right = 0;
     this_bottom = 0;
-    local_1 = 0;
-    local_3 = 0;
+    last_x = 0;
+    the_area_bottom = 0;
     glyph_index = 0xb;
     for (tunnel_point_7 = tunnel_point; tunnel_last_point - 0x18 > tunnel_point_7; tunnel_point_7 += 0x18) {
         left_2 = *(unsigned short *)(tunnel_points + tunnel_point_7 * 4);
@@ -116,8 +116,8 @@ void wind_tunnel_step(void)
         this_bottom = *(unsigned short *)(tunnel_points_y + (tunnel_point_7 + 8) * 4);
         i = (left_2 < this_right ? left_2 : this_right) < i ? (left_2 < this_right ? left_2 : this_right) : i;
         j = ((&top_6)[0] < this_bottom ? (&top_6)[0] : this_bottom) < j ? ((&top_6)[0] < this_bottom ? (&top_6)[0] : this_bottom) : j;
-        local_1 = (local_1 > this_right ? local_1 : this_right) > left_2 ? (local_1 > this_right ? local_1 : this_right) : left_2;
-        local_3 = (local_3 > this_bottom ? local_3 : this_bottom) > top_6 ? (local_3 > this_bottom ? local_3 : this_bottom) : top_6;
+        last_x = (last_x > this_right ? last_x : this_right) > left_2 ? (last_x > this_right ? last_x : this_right) : left_2;
+        the_area_bottom = (the_area_bottom > this_bottom ? the_area_bottom : this_bottom) > top_6 ? (the_area_bottom > this_bottom ? the_area_bottom : this_bottom) : top_6;
         draw_line(left_2, top_6, this_right, this_bottom, 0xdc);
         draw_line(left_2 + 5, top_6 - 0xa, this_right + 5, this_bottom - 0xa, 0xb);
         draw_line(left_2 + 3, top_6 - 5, this_right + 3, this_bottom - 5, 0xa);
@@ -130,9 +130,9 @@ void wind_tunnel_step(void)
         this_bottom = *(unsigned short *)(tunnel_points_y + (tunnel_point_7 + 8) * 4);
         i = left_2 < this_right ? left_2 : this_right;
         j = ((&top_6)[0] < this_bottom ? (&top_6)[0] : this_bottom) - 0xa;
-        local_1 = (left_2 > this_right ? left_2 : this_right) + 5;
-        local_3 = ((&top_6)[0] > this_bottom ? (&top_6)[0] : this_bottom) + 5;
-        restore_area(i, j, local_1 - i, local_3 - j);
+        last_x = (left_2 > this_right ? left_2 : this_right) + 5;
+        the_area_bottom = ((&top_6)[0] > this_bottom ? (&top_6)[0] : this_bottom) + 5;
+        restore_area(i, j, last_x - i, the_area_bottom - j);
     }
     tunnel_point = tunnel_point + 8;
     if (wind_tunnel_state == 3) {

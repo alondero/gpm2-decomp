@@ -10,10 +10,10 @@ __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 
 void show_link_teams_dialog()
 {
-    int pp;
+    int dialog_procedure;
 
     set_cursor(0x7f00);
     allow_timer_calls();
-    pp = (int)link_teams_dialog;
-    DialogBoxParamA(link_instance, 0x68, link_window, pp, 0);
+    dialog_procedure = (int)link_teams_dialog;
+    DialogBoxParamA(link_instance, 0x68, link_window, dialog_procedure, 0);
 }

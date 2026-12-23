@@ -41,13 +41,13 @@ __declspec(dllimport) int __stdcall lstrlenA(int);
 extern int sprintf();
 extern int strcpy();
 
-int __stdcall join_game_dialog(int handle, int param_2, int param_3, int param_4)
+int __stdcall join_game_dialog(int handle, int message, int wparam, int lparam)
 {
     char the_text[100];
     char text_2[100];
-    int local_1;
+    int uninitialised;
 
-    switch (param_2) {
+    switch (message) {
     case 2:
         if (link_machines[0].name[0] == 0) {
             break;
@@ -72,13 +72,13 @@ int __stdcall join_game_dialog(int handle, int param_2, int param_3, int param_4
         chosen_team_row = SendDlgItemMessageA(handle, 0x3f5, 0x150, chosen_team_row, 0);
         return 1;
     case 0x111:
-        switch (param_3) {
+        switch (wparam) {
         case 0x3f5:
-            switch ((unsigned int)param_4 >> 0x10 & 0xffff) {
+            switch ((unsigned int)lparam >> 0x10 & 0xffff) {
             case 1:
                 chosen_team_row = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
                 chosen_team_row = SendDlgItemMessageA(handle, 0x3f5, 0x150, chosen_team_row, 0);
-                FUN_00536cd0(local_1);
+                FUN_00536cd0(uninitialised);
                 player_ready_team = chosen_team_row;
                 strcpy((int)text_2, (int)(short_team_names + chosen_team_row * 0xa));
                 DdeClientTransaction((int)text_2, lstrlenA((int)text_2) + 5, dde_conversation, team_name_string, 1, 0x4090, -1, 0);

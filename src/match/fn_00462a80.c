@@ -21,20 +21,20 @@ int sprintf();
 void draw_car_design_page(void)
 {
     char this_text [100];
-    int local_8;
+    int design_year;
 
-    local_8 = (short)current_year + 1;
+    design_year = (short)current_year + 1;
     draw_page_background(0x43);
     if (teams[player_team].chassis_year < current_year) {
-        local_8 = local_8 - 1;
+        design_year = design_year - 1;
     }
     text_colour = 0xdc;
-    sprintf(this_text, load_text(0x1d7e), local_8);
+    sprintf(this_text, load_text(0x1d7e), design_year);
     draw_text(this_text, 0x14, 0x37, 6);
     text_colour = 0xb;
-    sprintf(this_text, load_text(0x1d7f), local_8);
+    sprintf(this_text, load_text(0x1d7f), design_year);
     draw_text(this_text, 0x14, 0x47, 0);
-    sprintf(this_text, load_text(0x1d81), local_8,
+    sprintf(this_text, load_text(0x1d81), design_year,
         ((int)teams[player_team].chassis_percent < 100 ? (int)teams[player_team].chassis_percent : 100) > 0 ?
         ((int)teams[player_team].chassis_percent < 100 ? (int)teams[player_team].chassis_percent : 100) : 0);
     draw_text(this_text, 0x14, 0x92, 0);

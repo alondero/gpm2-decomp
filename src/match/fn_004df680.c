@@ -25,11 +25,11 @@ int leave_results_pages(void);
 
 void achievement_page_action(void)
 {
-    unsigned int local_8;
+    unsigned int last_season;
 
-    local_8 = season_number - 1;
+    last_season = season_number - 1;
     if ((race_index == 0) && (page_context == 10)) {
-        local_8 = local_8 + 1;
+        last_season = last_season + 1;
     }
     switch(active_control) {
     case 0:
@@ -50,7 +50,7 @@ void achievement_page_action(void)
         break;
     case 3:
         page_choice_1 = page_choice_1 + 1;
-        if ((int)local_8 <= page_choice_1) {
+        if ((int)last_season <= page_choice_1) {
             dim_control(3, 0);
         }
         undim_control(4, 0);

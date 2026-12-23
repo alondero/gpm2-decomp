@@ -5,8 +5,8 @@ int count_tyre_teams(char);
 
 int computer_fuel_contract_length(char tyre_supplier)
 {
-    int aa;
+    int teams_supplied;
 
-    aa = count_tyre_teams(tyre_supplier);
-    return (4 - aa) * 2 + 0x10;
+    teams_supplied = count_tyre_teams(tyre_supplier);
+    return (4 - teams_supplied) * 2 + 0x10;
 }

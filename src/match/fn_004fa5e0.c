@@ -59,8 +59,8 @@ int sprintf();
 void testing_page_action(void)
 {
     unsigned int the_entered;
-    int seat_7;
-    int sVar1;
+    int seat;
+    int number;
 
     page_context = 7;
     if ((active_control >= 1) && (active_control <= 4)) {
@@ -94,18 +94,18 @@ void testing_page_action(void)
         }
         break;
     case 8:
-        seat_7 = next_seat_with_car(test_seat);
-        if (seat_7 != test_seat) {
+        seat = next_seat_with_car(test_seat);
+        if (seat != test_seat) {
             tested_driver = (int)cars[testing_car].driver;
-            test_seat = seat_7;
-            testing_car = player_team * 3 + seat_7;
+            test_seat = seat;
+            testing_car = player_team * 3 + seat;
             if (cheats_on != 0) {
                 weather_picture_step = 0;
-                sVar1 = cars[testing_car].driver;
+                number = cars[testing_car].driver;
                 memcpy((void *)((int)scratch_buffer + 0x1000), scratch_buffer, 0x1000);
-                load_helmet((int)sVar1);
-                sVar1 = (rand() * 3) / 0x7fff;
-                switch (sVar1) {
+                load_helmet((int)number);
+                number = (rand() * 3) / 0x7fff;
+                switch (number) {
                 case 1:
                     start_page_timer((void *)slide_weather_picture, 10);
                     break;
@@ -138,16 +138,16 @@ void testing_page_action(void)
         }
         break;
     case 0xc:
-        sVar1 = page_controls[active_control].right;
+        number = page_controls[active_control].right;
         page_controls[active_control].right = 0x104;
         show_drop_down_panel(active_control, 0x15, (void *)test_tyres_chosen);
-        page_controls[active_control].right = sVar1;
+        page_controls[active_control].right = number;
         break;
     case 0xd:
-        sVar1 = page_controls[active_control].right;
+        number = page_controls[active_control].right;
         page_controls[active_control].right = 0x104;
         show_drop_down_panel(active_control, 0x14, (void *)training_area_chosen);
-        page_controls[active_control].right = sVar1;
+        page_controls[active_control].right = number;
         break;
     }
 }

@@ -33,14 +33,14 @@ void sign_contract(void)
     int the_other_driver;
     struct {
         unsigned char driver;
-        unsigned char local_b3;
+        unsigned char kind;
         unsigned char buffer_2[174];
     } the_packet;
     struct {
         unsigned char team;
-        unsigned char local_eb;
+        unsigned char role;
         unsigned char buffer[52];
-        unsigned char local_b6[2];
+        unsigned char unread_bytes[2];
     } this_packet;
 
     if (staff_kind == 8) {
@@ -50,7 +50,7 @@ void sign_contract(void)
         if (network_mode != 0) {
             memcpy(the_packet.buffer_2, &drivers[page_choice_1], 0xae);
             the_packet.driver = (unsigned char)page_choice_1;
-            the_packet.local_b3 = 0;
+            the_packet.kind = 0;
             send_packet(0x4b, 0, 0xfb, 0, &the_packet.driver, 0xb0);
             if (the_other_driver != -1) {
                 the_packet.driver = (unsigned char)the_other_driver;
@@ -103,7 +103,7 @@ void sign_contract(void)
         if (network_mode != 0) {
             memcpy(this_packet.buffer, &teams[player_team].contracts[staff_kind - 4], 0x34);
             this_packet.team = (unsigned char)player_team;
-            this_packet.local_eb = staff_kind - 4;
+            this_packet.role = staff_kind - 4;
             send_packet(0x48, 0, 0xfb, 0, &this_packet.team, 0x36);
         }
         letter_staff_kind = (int)staff_kind;

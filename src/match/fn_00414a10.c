@@ -22,11 +22,11 @@ void show_driver_options_panel(void)
     int g;
     int the_height;
     int width_9;
-    int local_8;
+    int the_next_label;
 
     the_tiles = 5;
     width_9 = 0xe1;
-    local_8 = 0x1fd7;
+    the_next_label = 0x1fd7;
     g = 0x25;
     the_height = 0xdc;
     if (page_choice_2 == 2) {
@@ -37,11 +37,11 @@ void show_driver_options_panel(void)
     }
     open_panel(load_text(0x79), width_9, the_height, 0, (int)no_key_action, (int)driver_options_panel_action);
     add_panel_control(0, load_text(0x12f0), 0, 0, 2, 0x6f, 1, 0, 0x4100);
-    add_panel_control(0, load_text(local_8++), 0, g, the_tiles, 0x65, 1, 0, 0x200);
+    add_panel_control(0, load_text(the_next_label++), 0, g, the_tiles, 0x65, 1, 0, 0x200);
     g += 0x22;
-    add_panel_control(0, load_text(local_8++), 0, g, the_tiles, 0x6e, 1, 0, 0x200);
+    add_panel_control(0, load_text(the_next_label++), 0, g, the_tiles, 0x6e, 1, 0, 0x200);
     g += 0x22;
-    add_panel_control(0, load_text(local_8++), 0, g, the_tiles, 0x73, 1, 0, 0x200);
+    add_panel_control(0, load_text(the_next_label++), 0, g, the_tiles, 0x73, 1, 0, 0x200);
     if (contract_is_signed(page_subject, page_choice_2) != 0) {
         g += 0x22;
         add_panel_control(1, load_text(0x1fdc), 0, g, the_tiles, 0x6e, 1, 0, 0x200);

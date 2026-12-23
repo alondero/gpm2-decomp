@@ -14,11 +14,11 @@ extern int app_instance;
 int find_engineer(int team);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int take_engineers_work(int team, int param_2)
+unsigned int take_engineers_work(int team, int amount)
 {
 
-    if (param_2 < teams[team].engineering.available) {
-        teams[team].engineering.available = teams[team].engineering.available - param_2;
+    if (amount < teams[team].engineering.available) {
+        teams[team].engineering.available = teams[team].engineering.available - amount;
     }
     else {
         show_message(main_window, load_text(0x1b02), load_title(0x1b03), 0);

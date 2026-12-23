@@ -8,14 +8,14 @@ int abs();
 
 int next_mail_of_kind(int team, int kind, int start, int step)
 {
-    int local_8;
+    int last;
     int the_message;
 
-    local_8 = 0;
+    last = 0;
     if (step == 1) {
-        local_8 = *(short *)(&mail_count + team * 2) - 1;
+        last = *(short *)(&mail_count + team * 2) - 1;
     }
-    if (local_8 == start) {
+    if (last == start) {
         return -1;
     }
     if (kind < 0) {
@@ -23,7 +23,7 @@ int next_mail_of_kind(int team, int kind, int start, int step)
     }
     the_message = step + start;
     if (step == 1) {
-        for (; the_message <= local_8; the_message = the_message + 1) {
+        for (; the_message <= last; the_message = the_message + 1) {
             if (abs((int)mail[team][the_message].kind) == kind) {
                 return the_message;
             }

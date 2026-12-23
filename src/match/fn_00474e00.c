@@ -5,7 +5,7 @@ extern short currency_choice;
 int sprintf();
 int strcpy();
 
-void currency_amount_text(int param_1, char *text)
+void currency_amount_text(int amount, char *text)
 {
     char the_buffer[52];
     char the_currency;
@@ -17,6 +17,6 @@ void currency_amount_text(int param_1, char *text)
     else if (currency_choice == 2) {
         the_currency = 'Y';
     }
-    sprintf(the_buffer, "%c %ld", (int)the_currency, param_1);
+    sprintf(the_buffer, "%c %ld", (int)the_currency, amount);
     strcpy(text, the_buffer);
 }

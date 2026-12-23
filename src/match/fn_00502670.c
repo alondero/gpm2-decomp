@@ -30,43 +30,43 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void finish_network_transfer(int transfer)
 {
-    int local_1;
+    int file_kind;
     int k;
     int transfer_came;
-    int local_c;
+    int the_file_header;
 
     k = 0;
     transfer_came = 1;
-    local_1 = *(int *)(transfer + 0x10);
-    local_c = transfer + 0x20;
+    file_kind = *(int *)(transfer + 0x10);
+    the_file_header = transfer + 0x20;
     for (; k < 4; k++) {
-        if (*(int *)(local_c + 0x14) != 0) {
-            switch (local_1) {
+        if (*(int *)(the_file_header + 0x14) != 0) {
+            switch (file_kind) {
             case 0:
                 break;
             case 0x47:
-                if (*(int *)(local_c) == 1) {
+                if (*(int *)(the_file_header) == 1) {
                     transfer_came = 0;
                 }
                 break;
             case 0x4d:
-                if (*(int *)(local_c) == 1) {
+                if (*(int *)(the_file_header) == 1) {
                     transfer_came = 0;
                 }
                 break;
             case 0x32:
-                if (*(int *)(local_c) == 1) {
+                if (*(int *)(the_file_header) == 1) {
                     transfer_came = 0;
                 }
                 break;
             case 0x75:
-                if (*(int *)(local_c) == 0) {
+                if (*(int *)(the_file_header) == 0) {
                     transfer_came = 0;
                 }
                 break;
             }
         }
-        local_c += 0x18;
+        the_file_header += 0x18;
     }
     if (*(int *)(transfer + 0x18) < *(int *)(transfer + 0x1c)) {
         packet_count = 0;
@@ -74,7 +74,7 @@ void finish_network_transfer(int transfer)
     if (*(int *)(transfer + 0x18) == *(int *)(transfer + 0x1c)) {
         arriving_sent = 0;
         arriving_done = 0;
-        switch (local_1) {
+        switch (file_kind) {
         case 0:
             switch (transfer_came) {
                 break;

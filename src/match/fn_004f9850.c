@@ -14,20 +14,20 @@ extern int strchr();
 extern int strncpy();
 extern int tolower();
 
-void write_debug_line(int kind, int param_2, int text, int param_4, int text_2, int param_6)
+void write_debug_line(int kind, int file, int text, int line, int format, int first_value)
 {
     int text_4;
     char the_letter;
-    int local_c;
-    char local_6[200];
+    int copied_3;
+    char copied_format_3[200];
     int text_8;
-    int local_7;
+    int the_format_mark;
     char the_lparam[200];
     int found;
     int the_wparam;
-    int local_dc;
+    int next_argument_3;
 
-    text_4 = (int)local_6;
+    text_4 = (int)copied_format_3;
     text_8 = (int)the_lparam;
     if ((kind & debug_kinds) != 0 && debug_window != 0) {
         *(char *)(text_8) = 0;
@@ -38,48 +38,48 @@ void write_debug_line(int kind, int param_2, int text, int param_4, int text_2, 
             strcat(text_8, text);
         }
         if ((debug_filter & 8) != 0) {
-            sprintf(strchr(text_8, 0), "(%d)", param_4);
+            sprintf(strchr(text_8, 0), "(%d)", line);
         }
         strcat(text_8, " : ");
         if ((debug_filter & 2) != 0) {
-            sprintf(strchr(text_8, 0), "(%s)     ", param_2);
+            sprintf(strchr(text_8, 0), "(%s)     ", file);
         }
         if ((debug_filter & 0x10) != 0) {
             strncpy(text_4, (int)the_lparam, 0xc7);
-            strncpy(text_4, text_2, 0xc7);
-            local_dc = (int)&param_6;
-            while ((local_7 = strchr(text_4, 0x25)) != 0) {
-                *(char *)(local_7) = 0;
+            strncpy(text_4, format, 0xc7);
+            next_argument_3 = (int)&first_value;
+            while ((the_format_mark = strchr(text_4, 0x25)) != 0) {
+                *(char *)(the_format_mark) = 0;
                 strcat(text_8, text_4);
-                local_7++;
-                text_4 = local_7;
+                the_format_mark++;
+                text_4 = the_format_mark;
                 the_letter = tolower(*(char *)(text_4));
                 text_4++;
                 if (the_letter == 0x63) {
-                    local_dc += 4;
-                    sprintf(strchr(text_8, 0), "%c", *(char *)(local_dc - 4));
+                    next_argument_3 += 4;
+                    sprintf(strchr(text_8, 0), "%c", *(char *)(next_argument_3 - 4));
                 }
                 else {
                     if (the_letter == 0x64) {
-                        local_dc += 4;
-                        sprintf(strchr(text_8, 0), "%d", *(int *)(local_dc - 4));
+                        next_argument_3 += 4;
+                        sprintf(strchr(text_8, 0), "%d", *(int *)(next_argument_3 - 4));
                     }
                     else {
                         if (the_letter == 0x6c && *(char *)(text_4) == 0x64) {
-                            local_dc += 4;
-                            sprintf(strchr(text_8, 0), "%ld", *(int *)(local_dc - 4));
+                            next_argument_3 += 4;
+                            sprintf(strchr(text_8, 0), "%ld", *(int *)(next_argument_3 - 4));
                             text_4++;
                         }
                         else {
                             if (the_letter == 0x73) {
-                                local_dc += 4;
-                                local_c = *(int *)(local_dc - 4);
-                                while (*(char *)(local_c) != 0) {
+                                next_argument_3 += 4;
+                                copied_3 = *(int *)(next_argument_3 - 4);
+                                while (*(char *)(copied_3) != 0) {
                                     found = strchr(text_8, 0);
-                                    *(char *)(found) = *(char *)(local_c);
+                                    *(char *)(found) = *(char *)(copied_3);
                                     found++;
                                     *(char *)(found) = 0;
-                                    local_c++;
+                                    copied_3++;
                                 }
                             }
                         }

@@ -24,7 +24,7 @@ int draw_manufacturing_row(int row, int redraw);
 void draw_manufacturing_page(void)
 {
     int this_page_choice_1;
-    int local_1;
+    int row_number;
     int i;
     int page_choice_2_4;
     int the_count;
@@ -41,7 +41,7 @@ void draw_manufacturing_page(void)
     text_colour = 0xb;
     i = draw_text(load_text(0x3b0d), 0x1e, 0x41, 4);
     draw_text(load_text(0x1d66), i + 8, 0x41, 6);
-    for (local_1 = 0; local_1 < page_choice_2_4; local_1 = local_1 + 1, this_page_choice_1 = this_page_choice_1 + 1) {
+    for (row_number = 0; row_number < page_choice_2_4; row_number = row_number + 1, this_page_choice_1 = this_page_choice_1 + 1) {
         if ((((this_page_choice_1 != 8) && (this_page_choice_1 != 9)) && (this_page_choice_1 != 10)) && (this_page_choice_1 != 0x10)) {
             draw_manufacturing_row(the_count, 0);
             text_colour = 100;

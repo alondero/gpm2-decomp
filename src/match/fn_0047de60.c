@@ -9,41 +9,41 @@ extern int merchandise_income();
 
 int licence_is_not_needed(int team, int goods)
 {
-    int the_position;
-    int local_8;
-    int local_12;
-    int this_result;
-    int local_1;
+    int position_a;
+    int income_limit;
+    int licence_income;
+    int result_n;
+    int whole_income;
 
-    the_position = teams[team].position;
-    local_12 = *(unsigned char *)(goods_licence_races + goods) * *(int *)(goods_values + goods * 4) * 0x3e8;
-    local_1 = local_12 + merchandise_income(team);
-    if (the_position < 3) {
-        local_8 = 5;
+    position_a = teams[team].position;
+    licence_income = *(unsigned char *)(goods_licence_races + goods) * *(int *)(goods_values + goods * 4) * 0x3e8;
+    whole_income = licence_income + merchandise_income(team);
+    if (position_a < 3) {
+        income_limit = 5;
     }
     else {
-        if (the_position < 6) {
-            local_8 = 4;
+        if (position_a < 6) {
+            income_limit = 4;
         }
         else {
-            if (the_position < 0xa) {
-                local_8 = 2;
+            if (position_a < 0xa) {
+                income_limit = 2;
             }
             else {
-                if (the_position < 0xc) {
-                    local_8 = 1;
+                if (position_a < 0xc) {
+                    income_limit = 1;
                 }
                 else {
-                    local_8 = 0;
+                    income_limit = 0;
                 }
             }
         }
     }
-    if ((unsigned int)(local_8 * 0x186a0) > local_1) {
-        this_result = 0;
+    if ((unsigned int)(income_limit * 0x186a0) > whole_income) {
+        result_n = 0;
     }
     else {
-        this_result = 1;
+        result_n = 1;
     }
-    return this_result;
+    return result_n;
 }

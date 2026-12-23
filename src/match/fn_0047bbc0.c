@@ -35,111 +35,111 @@ extern int sprintf();
 void draw_sponsorship_revenue_panel(void)
 {
     int i;
-    int local_4c_a;
-    char text_j[12];
-    int local_38_b;
-    int local_34_b;
-    int local_3c_a;
-    int local_30_b;
-    int local_2c_p;
-    int local_28_b;
-    int local_24_b;
-    int this_y;
-    int local_1c_a;
+    int the_step;
+    char the_text[12];
+    int the_divided_by;
+    int the_height;
+    int the_value;
+    int highest;
+    int highest_value;
+    int whole_thousands;
+    int the_column_height;
+    int y_2;
+    int goods_total;
     char text_9[20];
     int p;
 
     i = 0;
     p = 0;
-    local_34_b = 0xaa;
-    this_y = 0x10e;
-    local_3c_a = 0;
-    local_30_b = 0;
+    the_height = 0xaa;
+    y_2 = 0x10e;
+    the_value = 0;
+    highest = 0;
     for (i = 0; i < 0x10; i++) {
-        local_3c_a = 0;
+        the_value = 0;
         for (p = 0; (unsigned int)p < 0x16; p++) {
             if (teams[player_team].sponsor[p] != 0xff && teams[player_team].sponsor_races_left[p] - i > 0) {
-                local_3c_a += teams[player_team].sponsor_value[p] / teams[player_team].sponsor_races[p];
+                the_value += teams[player_team].sponsor_value[p] / teams[player_team].sponsor_races[p];
             }
         }
         for (p = 0; p < 0x14; p++) {
             if (teams[player_team].goods_state[p] == 0 && teams[player_team].goods_races_left[p] - i > 0) {
-                local_3c_a += teams[player_team].goods_value[p] / teams[player_team].goods_races[p];
+                the_value += teams[player_team].goods_value[p] / teams[player_team].goods_races[p];
             }
         }
-        if ((unsigned int)local_30_b < local_3c_a) {
-            local_30_b = local_3c_a;
+        if ((unsigned int)highest < the_value) {
+            highest = the_value;
         }
     }
-    local_2c_p = local_30_b;
-    local_4c_a = 0x64;
-    if ((unsigned int)local_30_b / local_4c_a * local_4c_a != local_30_b) {
-        local_30_b = ((unsigned int)local_30_b / local_4c_a + 1) * local_4c_a;
+    highest_value = highest;
+    the_step = 0x64;
+    if ((unsigned int)highest / the_step * the_step != highest) {
+        highest = ((unsigned int)highest / the_step + 1) * the_step;
     }
-    local_30_b = (unsigned int)local_30_b / 0xa;
-    if ((unsigned int)local_30_b / local_4c_a * local_4c_a != local_30_b) {
-        local_30_b = ((unsigned int)local_30_b / local_4c_a + 1) * local_4c_a;
+    highest = (unsigned int)highest / 0xa;
+    if ((unsigned int)highest / the_step * the_step != highest) {
+        highest = ((unsigned int)highest / the_step + 1) * the_step;
     }
-    if ((unsigned int)local_30_b < 0x2710) {
-        local_4c_a = 0xa;
-        local_38_b = 1;
+    if ((unsigned int)highest < 0x2710) {
+        the_step = 0xa;
+        the_divided_by = 1;
     }
     else {
-        if ((unsigned int)local_30_b < 0x186a0) {
-            local_4c_a = 0x64;
-            local_38_b = 0xa;
+        if ((unsigned int)highest < 0x186a0) {
+            the_step = 0x64;
+            the_divided_by = 0xa;
         }
         else {
-            local_4c_a = 0x3e8;
-            local_38_b = 0x64;
+            the_step = 0x3e8;
+            the_divided_by = 0x64;
         }
     }
-    local_28_b = (unsigned int)local_2c_p / 0x3e8 * 0x3e8;
-    local_4c_a = (unsigned int)local_4c_a / local_38_b;
-    local_30_b = local_30_b * 0xa;
+    whole_thousands = (unsigned int)highest_value / 0x3e8 * 0x3e8;
+    the_step = (unsigned int)the_step / the_divided_by;
+    highest = highest * 0xa;
     text_colour = 0xb;
     for (i = 0; i < 0xb; i++) {
-        draw_line(draw_grouped_number((unsigned int)local_28_b / 0xa * i, 0x6e, this_y - (i * 0x11 + 7), 0) + 2, this_y + 1 - i * 0x11, 0x9f, this_y + 1 - i * 0x11, 0xb);
+        draw_line(draw_grouped_number((unsigned int)whole_thousands / 0xa * i, 0x6e, y_2 - (i * 0x11 + 7), 0) + 2, y_2 + 1 - i * 0x11, 0x9f, y_2 + 1 - i * 0x11, 0xb);
     }
-    draw_line(0x9f, this_y + 1, 0x212, this_y + 1, 0xb);
-    draw_line(0x9f, this_y - local_34_b, 0x9f, this_y + 1, 0xb);
+    draw_line(0x9f, y_2 + 1, 0x212, y_2 + 1, 0xb);
+    draw_line(0x9f, y_2 - the_height, 0x9f, y_2 + 1, 0xb);
     for (i = 0; i < 0x10; i++) {
-        local_3c_a = 0;
+        the_value = 0;
         for (p = 0; (unsigned int)p < 0x16; p++) {
             if (teams[player_team].sponsor[p] != 0xff && teams[player_team].sponsor_races_left[p] - i > 0) {
-                local_3c_a += teams[player_team].sponsor_value[p] / teams[player_team].sponsor_races[p];
+                the_value += teams[player_team].sponsor_value[p] / teams[player_team].sponsor_races[p];
             }
         }
-        local_24_b = (unsigned int)(local_3c_a * local_34_b) / local_30_b;
-        draw_3d_bar(i * 0x17 + 0xa0, this_y, 0x12, -local_24_b, 8, 0xa, 0xdc, 0xca, 0xbc);
-        local_1c_a = 0;
+        the_column_height = (unsigned int)(the_value * the_height) / highest;
+        draw_3d_bar(i * 0x17 + 0xa0, y_2, 0x12, -the_column_height, 8, 0xa, 0xdc, 0xca, 0xbc);
+        goods_total = 0;
         for (p = 0; p < 0x14; p++) {
             if (teams[player_team].goods_state[p] == 0 && teams[player_team].goods_races_left[p] - i > 0) {
-                local_1c_a += teams[player_team].goods_value[p] / teams[player_team].goods_races[p];
+                goods_total += teams[player_team].goods_value[p] / teams[player_team].goods_races[p];
             }
         }
-        draw_3d_bar(i * 0x17 + 0xa0, this_y - local_24_b, 0x12, -((unsigned int)(local_1c_a * local_34_b) / local_30_b), 8, 0xa, 0x64, 0xe0, 0x19);
+        draw_3d_bar(i * 0x17 + 0xa0, y_2 - the_column_height, 0x12, -((unsigned int)(goods_total * the_height) / highest), 8, 0xa, 0x64, 0xe0, 0x19);
         if (rules.races_in_season <= race_index + i) {
-            draw_number(race_index + i - 0xf, i * 0x17 + 0xaa, this_y + 3, 0);
+            draw_number(race_index + i - 0xf, i * 0x17 + 0xaa, y_2 + 3, 0);
         }
         else {
-            draw_number(race_index + i + 1, i * 0x17 + 0xaa, this_y + 3, 0);
+            draw_number(race_index + i + 1, i * 0x17 + 0xaa, y_2 + 3, 0);
         }
     }
     text_colour = 0xdc;
-    draw_text(load_text(0x18ba), 0x145, this_y + 0x11, 0);
+    draw_text(load_text(0x18ba), 0x145, y_2 + 0x11, 0);
     text_colour = 0x64;
-    draw_text(load_text(0x18bb), 0xd2, this_y + 0x13, 0);
-    draw_text(load_text(0x18bc), 0xd2, this_y + 0x28, 0);
-    fill_area(0x6e, this_y + 0x13, 0x5a, 0xf, 0xca);
-    fill_area(0x6e, this_y + 0x28, 0x5a, 0xf, 0xe0);
+    draw_text(load_text(0x18bb), 0xd2, y_2 + 0x13, 0);
+    draw_text(load_text(0x18bc), 0xd2, y_2 + 0x28, 0);
+    fill_area(0x6e, y_2 + 0x13, 0x5a, 0xf, 0xca);
+    fill_area(0x6e, y_2 + 0x28, 0x5a, 0xf, 0xe0);
     text_colour = 0xdc;
-    currency_name(currency_choice, (int)text_j);
-    if (local_4c_a == 1) {
-        sprintf((int)text_9, "%s", (int)text_j);
+    currency_name(currency_choice, (int)the_text);
+    if (the_step == 1) {
+        sprintf((int)text_9, "%s", (int)the_text);
     }
     else {
-        sprintf((int)text_9, load_text(0x18bd), local_4c_a, (int)text_j);
+        sprintf((int)text_9, load_text(0x18bd), the_step, (int)the_text);
     }
     draw_text((int)text_9, 0x6e, 0x4e, 0);
 }

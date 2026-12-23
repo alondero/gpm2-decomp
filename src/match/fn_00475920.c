@@ -14,7 +14,7 @@ int show_advice_panel(int advice);
 
 void show_design_spending_page(void)
 {
-    unsigned int local_8[18] = {
+    unsigned int key_codes[18] = {
         0x31, 0x71, 0x32, 0x77, 0x33, 0x65, 0x34, 0x72, 0x35, 0x74, 0x36, 0x79, 0x37, 0x75, 0x38, 0x69, 0x39, 0x6f
     };
     int this_xbase;
@@ -30,8 +30,8 @@ void show_design_spending_page(void)
     for (the_row = 0; the_row < 9; the_row = the_row + 1) {
         this_xbase = 0x82;
         the_ypos = the_row * 0x14 + 0x82;
-        add_control(0, "", this_xbase + 0xd2, the_ypos - 2, 0, local_8[the_row * 2], 0, 0, 8);
-        add_control(0, "", this_xbase + 0xbe, the_ypos - 2, 0, local_8[the_row * 2 + 1], 0, 0, 0x10);
+        add_control(0, "", this_xbase + 0xd2, the_ypos - 2, 0, key_codes[the_row * 2], 0, 0, 8);
+        add_control(0, "", this_xbase + 0xbe, the_ypos - 2, 0, key_codes[the_row * 2 + 1], 0, 0, 0x10);
         add_press_hotspot(0, this_xbase + 0x46, the_ypos, 0x78, 0x10);
     }
     add_icon_bar();

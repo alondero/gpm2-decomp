@@ -6,14 +6,14 @@
 extern short car_count;
 extern short track_points;
 
-void find_cars_around(int car, unsigned short *param_2)
+void find_cars_around(int car, unsigned short *cars_around)
 {
-    int local_8;
+    int nearest_behind;
     int other_car_7;
-    int local_18;
+    int least_ahead;
     int car_3;
     int track_position;
-    int the_car;
+    int this_car;
 
     if (car_count - 1 == car) {
         car_3 = 0;
@@ -22,13 +22,13 @@ void find_cars_around(int car, unsigned short *param_2)
         car_3 = car + 1;
     }
     if (car == 0) {
-        the_car = car_count - 1;
+        this_car = car_count - 1;
     }
     else {
-        the_car = car - 1;
+        this_car = car - 1;
     }
-    local_18 = 0x7fff;
-    local_8 = -0x7fff;
+    least_ahead = 0x7fff;
+    nearest_behind = -0x7fff;
     for (other_car_7 = 0; other_car_7 < car_count; other_car_7 = other_car_7 + 1) {
         if (other_car_7 != car) {
             track_position = (int)cars[other_car_7].track_position -
@@ -36,16 +36,16 @@ void find_cars_around(int car, unsigned short *param_2)
             if (track_position < 0) {
                 track_position = track_position + track_points;
             }
-            if (local_18 > track_position) {
-                local_18 = track_position;
+            if (least_ahead > track_position) {
+                least_ahead = track_position;
                 car_3 = other_car_7;
             }
-            if (local_8 < track_position) {
-                local_8 = track_position;
-                the_car = other_car_7;
+            if (nearest_behind < track_position) {
+                nearest_behind = track_position;
+                this_car = other_car_7;
             }
         }
     }
-    *param_2 = (short)car_3;
-    param_2[1] = (short)the_car;
+    *cars_around = (short)car_3;
+    cars_around[1] = (short)this_car;
 }

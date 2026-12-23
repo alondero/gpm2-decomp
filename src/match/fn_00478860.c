@@ -29,7 +29,7 @@ int strcpy();
 
 void draw_research_project_page(void)
 {
-    unsigned int local_2;
+    unsigned int this_progress;
     int i;
     int g;
     unsigned int line_needed;
@@ -73,22 +73,22 @@ void draw_research_project_page(void)
         line_needed = ((unsigned int *)(&teams[player_team].line_needed[page_choice_2]))[k];
         the_line_done = ((int *)(&teams[player_team].line_done[page_choice_2]))[k];
         if (line_needed == 0) {
-            local_2 = 0;
+            this_progress = 0;
         }
         else {
-            local_2 = (unsigned int)(the_line_done * 100) / line_needed;
+            this_progress = (unsigned int)(the_line_done * 100) / line_needed;
         }
-        local_2 = local_2 >= 100 ? 100 : local_2;
-        if (local_2 == 0) {
+        this_progress = this_progress >= 100 ? 100 : this_progress;
+        if (this_progress == 0) {
             draw_text(load_text(0x26c8), 0x82, i + 2, 0);
         }
-        else if (local_2 <= 0) {
+        else if (this_progress <= 0) {
             draw_text(load_text(0x26c9), 0x82, i + 2, 0);
         }
         else {
-            local_2 = local_2 / 10;
+            this_progress = this_progress / 10;
         }
-        for (j = 0; (int)j < ((int)local_2); j = j + 1) {
+        for (j = 0; (int)j < ((int)this_progress); j = j + 1) {
             if ((j & 1) != 0) {
                 draw_picture(k + 1, g, i, 0x14, 0x14, page_button_pictures);
                 g = g + 0x14;

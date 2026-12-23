@@ -4,13 +4,13 @@
 extern short player_team;
 int chassis_cost(int team, int seat);
 
-int chassis_extra_cost(unsigned int param_1, int param_2)
+int chassis_extra_cost(unsigned int team, int chassis_count)
 {
     int seat;
     int result;
 
     result = 0;
-    for (seat = 0; seat < param_2; seat++) {
+    for (seat = 0; seat < chassis_count; seat++) {
         result = result + (chassis_cost((int)player_team, seat) - chassis_cost((int)player_team, 10));
     }
     return result;

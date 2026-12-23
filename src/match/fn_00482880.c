@@ -48,7 +48,7 @@ void draw_race_panel(int mask, int now)
     char this_text[200];
     int flag;
     int this_control;
-    int local_1;
+    int stop_index;
 
     flag = 0;
     if (focus_car >= 0 && car_is_running(focus_car) != 0) {
@@ -64,10 +64,10 @@ void draw_race_panel(int mask, int now)
                 y = page_controls[this_control].top + 7;
                 x = page_controls[this_control].left;
                 restore_area(x, y, 0x91, 0x10);
-                local_1 = draw_text(driver_name(cars[focus_car].driver), x + 4, y + 2, 0);
-                local_1 = draw_text(" ", local_1, y + 2, 0);
+                stop_index = draw_text(driver_name(cars[focus_car].driver), x + 4, y + 2, 0);
+                stop_index = draw_text(" ", stop_index, y + 2, 0);
                 text_colour = 0xdc;
-                draw_number(car_number(focus_car), local_1, y + 2, 0);
+                draw_number(car_number(focus_car), stop_index, y + 2, 0);
                 text_colour = 0xb;
                 if ((race_flags & 0x10) != 0) {
                     if (cars[focus_car].seat == 0) {
@@ -118,12 +118,12 @@ void draw_race_panel(int mask, int now)
             if (this_control != -1) {
                 x = 0x1a6;
                 y = 0x195;
-                for (local_1 = 0; local_1 < 4; local_1++) {
-                    if (focus_car == -1 || cars[focus_car].pit_lap[local_1] == 0xff || flag == 0) {
-                        restore_control_area(this_control + local_1, 0);
+                for (stop_index = 0; stop_index < 4; stop_index++) {
+                    if (focus_car == -1 || cars[focus_car].pit_lap[stop_index] == 0xff || flag == 0) {
+                        restore_control_area(this_control + stop_index, 0);
                     }
                     else {
-                        draw_control(this_control + local_1, 4);
+                        draw_control(this_control + stop_index, 4);
                     }
                 }
                 if (now != 0) {
@@ -137,11 +137,11 @@ void draw_race_panel(int mask, int now)
                 x = page_controls[this_control].left;
                 y = page_controls[this_control].top - 0x16;
                 maximum_7 = cars[focus_car].lap_target > 1 ? cars[focus_car].lap_target : 1;
-                local_1 = cars[focus_car].lap < maximum_7 ? cars[focus_car].lap : maximum_7;
-                sprintf((int)this_text, "%d/%d", local_1, cars[focus_car].lap_target);
+                stop_index = cars[focus_car].lap < maximum_7 ? cars[focus_car].lap : maximum_7;
+                sprintf((int)this_text, "%d/%d", stop_index, cars[focus_car].lap_target);
                 restore_area(x, y, 0x3c, 0x11);
                 if (flag != 0) {
-                    draw_bar(x + 0x19, y, 0x1c, 0x11, local_1, maximum_7, 0x1c);
+                    draw_bar(x + 0x19, y, 0x1c, 0x11, stop_index, maximum_7, 0x1c);
                     draw_text((int)this_text, x + 0x35 - text_width((int)this_text, 0), y + 3, 0);
                 }
                 if (now != 0) {
@@ -157,11 +157,11 @@ void draw_race_panel(int mask, int now)
                 if (cars[focus_car].fuel_laps > cars[focus_car].fuel_capacity) {
                     cars[focus_car].fuel_laps = cars[focus_car].fuel_capacity;
                 }
-                local_1 = (cars[focus_car].fuel_laps < 0x64 ? cars[focus_car].fuel_laps : 0x64) > 0 ? (cars[focus_car].fuel_laps < 0x64 ? cars[focus_car].fuel_laps : 0x64) : 0;
+                stop_index = (cars[focus_car].fuel_laps < 0x64 ? cars[focus_car].fuel_laps : 0x64) > 0 ? (cars[focus_car].fuel_laps < 0x64 ? cars[focus_car].fuel_laps : 0x64) : 0;
                 restore_area(x, y, 0x3c, 0x11);
                 if (flag != 0) {
-                    draw_bar(x + 0x16, y, 0x1f, 0x11, local_1, cars[focus_car].fuel_capacity, 0x1c);
-                    sprintf((int)this_text, "%d", local_1);
+                    draw_bar(x + 0x16, y, 0x1f, 0x11, stop_index, cars[focus_car].fuel_capacity, 0x1c);
+                    sprintf((int)this_text, "%d", stop_index);
                     draw_text((int)this_text, x + 0x35 - text_width((int)this_text, 0), y + 3, 0);
                 }
                 if (now != 0) {
@@ -174,12 +174,12 @@ void draw_race_panel(int mask, int now)
             if (this_control != -1 && focus_car != -1) {
                 x = page_controls[this_control].left;
                 y = page_controls[this_control].top - 0x16;
-                local_1 = cars[focus_car].tyres[cars[focus_car].tyre_set].condition;
-                local_1 = local_1 < 0x64 ? local_1 : 0x64;
-                sprintf((int)this_text, "%d%%", local_1);
+                stop_index = cars[focus_car].tyres[cars[focus_car].tyre_set].condition;
+                stop_index = stop_index < 0x64 ? stop_index : 0x64;
+                sprintf((int)this_text, "%d%%", stop_index);
                 restore_area(x, y, 0x3c, 0x11);
                 if (flag != 0) {
-                    draw_bar(x + 0x14, y, 0x21, 0x11, local_1, 0x64, 0x1c);
+                    draw_bar(x + 0x14, y, 0x21, 0x11, stop_index, 0x64, 0x1c);
                     draw_text((int)this_text, x + 0x35 - text_width((int)this_text, 0), y + 3, 0);
                 }
                 if (now != 0) {
@@ -208,12 +208,12 @@ void draw_race_panel(int mask, int now)
                                 draw_text("P", 8, y + 6, 0);
                             }
                             else {
-                                local_1 = cars[focus_car].position + cars_finished;
-                                if (local_1 < 9) {
-                                    draw_number(local_1 + 1, 8, y + 6, 0);
+                                stop_index = cars[focus_car].position + cars_finished;
+                                if (stop_index < 9) {
+                                    draw_number(stop_index + 1, 8, y + 6, 0);
                                 }
                                 else {
-                                    draw_number(local_1 + 1, 6, y + 6, 0);
+                                    draw_number(stop_index + 1, 6, y + 6, 0);
                                 }
                             }
                         }

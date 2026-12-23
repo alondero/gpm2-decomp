@@ -11,7 +11,7 @@ extern int memcpy();
 int insert_result(int times, int buffer)
 {
     int k;
-    int local_c;
+    int goes_first_4;
     int j;
     int this_flag;
 
@@ -25,15 +25,15 @@ int insert_result(int times, int buffer)
         *(short *)(*(short *)(times + 0x30c) * 0x1a + times + 6) = 0x270f;
         for (; *(short *)(times + 0x30c) >= k; k++) {
             if ((*(short *)(k * 0x1a + times + 0xe) == *(short *)(buffer + 0xe) && finisher_is_ahead(buffer, k * 0x1a + times) != 0) || *(short *)(k * 0x1a + times + 0xe) < *(short *)(buffer + 0xe)) {
-                local_c = 1;
+                goes_first_4 = 1;
             }
             else {
-                local_c = 0;
+                goes_first_4 = 0;
             }
             if (times == (int)fastest_pit_times) {
-                local_c = finisher_is_ahead(buffer, k * 0x1a + times);
+                goes_first_4 = finisher_is_ahead(buffer, k * 0x1a + times);
             }
-            if (local_c != 0) {
+            if (goes_first_4 != 0) {
                 for (j = *(short *)(times + 0x30c); j >= k; j--) {
                     memcpy((j + 1) * 0x1a + times, j * 0x1a + times, 0x1a);
                 }

@@ -24,21 +24,21 @@ void send_race_panel(int target, int team, int car_4)
         int lap;
         int car;
         int other_car;
-        int local_334;
+        int car_team;
         int data;
         int buffer;
-        int local_328;
+        int car_seat;
         unsigned char target;
         char car_3;
         char lap_2;
         char buffer_2;
-        char local_320[796];
+        char packet[796];
         int target_2;
     } _f;
 #pragma pack(pop)
 
-    _f.local_334 = car_4 / 3;
-    _f.local_328 = car_4 % 3;
+    _f.car_team = car_4 / 3;
+    _f.car_seat = car_4 % 3;
     for (_f.target_2 = 0; ((&network_players)[0] + 0) > _f.target_2; _f.target_2++) {
         _f.target = (char)target;
         _f.car = *(unsigned char *)(player_focus_cars + _f.target_2);
@@ -49,7 +49,7 @@ void send_race_panel(int target, int team, int car_4)
         case 0:
             _f.lap_2 = laps_to_run;
             _f.buffer_2 = 0x27;
-            _f.buffer = (int)_f.local_320;
+            _f.buffer = (int)_f.packet;
             for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
                 *(char *)(_f.buffer) = cars[_f.other_car].status;
                 _f.buffer++;
@@ -70,7 +70,7 @@ void send_race_panel(int target, int team, int car_4)
         case 1:
             _f.lap_2 = laps_to_run;
             _f.buffer_2 = 0x27;
-            _f.buffer = (int)_f.local_320;
+            _f.buffer = (int)_f.packet;
             for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
                 *(char *)(_f.buffer) = cars[_f.other_car].status;
                 _f.buffer++;

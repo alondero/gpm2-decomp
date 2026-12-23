@@ -11,21 +11,21 @@ void restore_area();
 
 void draw_empty_pit_laps(int draw)
 {
-    int pp;
-    int mm;
+    int top;
+    int x;
     int i;
 
-    mm = 0x4d;
-    pp = 0xab;
+    x = 0x4d;
+    top = 0xab;
     text_colour = 0xb;
     i = 0;
     for (; i < 4; i++) {
         if (cars[page_choice_3].pit_lap[i] == 0xff) {
-            restore_area(mm, pp, 0x28, 0x14);
-            draw_bevel(mm, pp, mm + 0x28, pp + 0x12, 0xb, 0xa, 0);
+            restore_area(x, top, 0x28, 0x14);
+            draw_bevel(x, top, x + 0x28, top + 0x12, 0xb, 0xa, 0);
         } else {
         }
-        mm += 0x4a;
+        x += 0x4a;
     }
     if (draw != 0) {
         show_area(0x4d, 0xab, 0x12c, 0x1a);

@@ -31,7 +31,7 @@ void tv_coverage_page_action(void)
     int i;
     int the_picture;
     int the_control_value;
-    int local_8;
+    int player;
 
     switch (active_control) {
         return;
@@ -82,8 +82,8 @@ void tv_coverage_page_action(void)
         default:
             the_car = the_control_value / 0xff;
             other_team = cars[the_car].team;
-            local_8 = the_control_value & 0xff;
-            if (local_8 == 3) {
+            player = the_control_value & 0xff;
+            if (player == 3) {
                 if (page_controls[active_control].picture == 0x63) {
                     the_picture = 0xb;
                     *(char *)(coverage_flags + the_car) = 0;
@@ -99,7 +99,7 @@ void tv_coverage_page_action(void)
                 }
             }
             else {
-                *(char *)(coverage_flags + the_car) = *(unsigned char *)(coverage_flags + the_car) ^ 1 << (char)local_8;
+                *(char *)(coverage_flags + the_car) = *(unsigned char *)(coverage_flags + the_car) ^ 1 << (char)player;
             }
             if ((the_control_value & 0xff) == 3) {
                 the_picture += 0x56;

@@ -7,7 +7,7 @@ int _ltoa();
 
 void draw_grouped_number(int number, int x, int y, int font)
 {
-    char pp;
+    char commas;
     char *the_grouped_text;
     int i;
 
@@ -19,18 +19,18 @@ void draw_grouped_number(int number, int x, int y, int font)
         }
         the_grouped_text++;
     }
-    pp = (char)((i - 1) / 3);
-    if (pp > 0) {
-        grouped_text[i + pp] = 0;
-        while (pp > 0) {
+    commas = (char)((i - 1) / 3);
+    if (commas > 0) {
+        grouped_text[i + commas] = 0;
+        while (commas > 0) {
             i--;
-            grouped_text[i + pp] = grouped_text[i];
+            grouped_text[i + commas] = grouped_text[i];
             i--;
-            grouped_text[i + pp] = grouped_text[i];
+            grouped_text[i + commas] = grouped_text[i];
             i--;
-            grouped_text[i + pp] = grouped_text[i];
-            pp--;
-            grouped_text[i + pp] = 0x2c;
+            grouped_text[i + commas] = grouped_text[i];
+            commas--;
+            grouped_text[i + commas] = 0x2c;
         }
     }
     draw_text(grouped_text, x, y, font);

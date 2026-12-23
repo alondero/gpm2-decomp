@@ -15,13 +15,13 @@ void draw_movie_word_changes(int pixels)
     int y;
     int x_2;
     int pixels_2;
-    short local_1;
+    short the_words;
     int the_count;
     int the_pixels;
 
     y_2 = movie_width + movie_x - 1;
     pixels_2 = pixels;
-    local_1 = *(short *)(pixels_2);
+    the_words = *(short *)(pixels_2);
     pixels_2 += 2;
     y = movie_y;
     goto LAB_004ed9e6;
@@ -43,8 +43,8 @@ LAB_004ed9e6:
         pixels_2 += 2;
         if ((short)x_2 == 0) {
             y++;
-            local_1--;
-            if (local_1 > 0) {
+            the_words--;
+            if (the_words > 0) {
                 goto LAB_004ed9e6;
             }
             goto LAB_004edb50;
@@ -66,8 +66,8 @@ LAB_004eda6f:
             goto LAB_004eda6f;
         }
         y++;
-        local_1--;
-        if (local_1 > 0) {
+        the_words--;
+        if (the_words > 0) {
             goto LAB_004ed9e6;
         }
     }
@@ -82,8 +82,8 @@ LAB_004eda6f:
             goto LAB_004eda6f;
         }
         y++;
-        local_1--;
-        if (local_1 > 0) {
+        the_words--;
+        if (the_words > 0) {
             goto LAB_004ed9e6;
         }
     }

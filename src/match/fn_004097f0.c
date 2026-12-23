@@ -12,47 +12,47 @@ int palette_is_black(void);
 
 void draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures)
 {
-    unsigned int *local_50;
-    unsigned int local_4c[13];
+    unsigned int *row_table;
+    unsigned int row_offsets[13];
     int a;
     int p;
-    unsigned char *local_8;
+    unsigned char *target_7;
     unsigned char *saved_n;
     unsigned char *this_pictures;
 
     saved_n = (unsigned char *)saved_screen;
     this_pictures = (unsigned char *)pictures;
-    local_8 = &mixed_picture;
-    local_4c[0] = 0;
-    local_4c[1] = 0;
-    local_4c[2] = 0x100;
-    local_4c[3] = 0x400;
-    local_4c[4] = 0x500;
-    local_4c[5] = 0x600;
-    local_4c[6] = 0x700;
-    local_4c[7] = 0x800;
-    local_4c[8] = 0x900;
-    local_4c[9] = 0xc00;
-    local_4c[10] = 0xd00;
-    local_4c[11] = 0xe00;
-    local_4c[12] = 0xf00;
-    local_50 = &local_4c[0];
+    target_7 = &mixed_picture;
+    row_offsets[0] = 0;
+    row_offsets[1] = 0;
+    row_offsets[2] = 0x100;
+    row_offsets[3] = 0x400;
+    row_offsets[4] = 0x500;
+    row_offsets[5] = 0x600;
+    row_offsets[6] = 0x700;
+    row_offsets[7] = 0x800;
+    row_offsets[8] = 0x900;
+    row_offsets[9] = 0xc00;
+    row_offsets[10] = 0xd00;
+    row_offsets[11] = 0xe00;
+    row_offsets[12] = 0xf00;
+    row_table = &row_offsets[0];
     saved_n += y * 0x280 + x;
     this_pictures += height * width * picture;
     if (palette_is_black() != 0) {
-        local_50 = &local_4c[6];
+        row_table = &row_offsets[6];
     }
     for (a = 0; a < height; a = a + 1) {
         for (p = 0; p < width; p = p + 1) {
             if ((*this_pictures <= 6) && (*this_pictures != 0)) {
-                *local_8 = (&shading)[(unsigned int)*saved_n + local_50[*this_pictures]];
+                *target_7 = (&shading)[(unsigned int)*saved_n + row_table[*this_pictures]];
             }
             else {
-                *local_8 = *this_pictures;
+                *target_7 = *this_pictures;
             }
             saved_n = saved_n + 1;
             this_pictures = this_pictures + 1;
-            local_8 = local_8 + 1;
+            target_7 = target_7 + 1;
         }
         saved_n = saved_n + 0x280;
         saved_n = saved_n - width;

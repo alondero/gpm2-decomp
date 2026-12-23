@@ -17,7 +17,7 @@ extern unsigned int sent_file_data;
 int sprintf();
 int strlen();
 
-void __fastcall show_transfer_progress(int param_1)
+void __fastcall show_transfer_progress(int transfer)
 {
     char the_text[200];
     RECT rect;
@@ -32,24 +32,24 @@ void __fastcall show_transfer_progress(int param_1)
     rect.right = (rect_3.right - rect_3.left) - rect.left * 2;
     rect.top = the_metrics.tmHeight * 3 + 5;
     rect.bottom = rect.top + the_metrics.tmHeight / 2 + the_metrics.tmHeight;
-    if (*(int *)(param_1 + 0xc) != shown_transfer_bytes) {
+    if (*(int *)(transfer + 0xc) != shown_transfer_bytes) {
         FillRect(dc_2, &rect, GetStockObject(4));
-        if ((*(int *)(param_1 + 0xc) <= *(int *)(param_1 + 0x10)) && (0 < *(int *)(param_1 + 0x10)) &&
-            (0 < *(int *)(param_1 + 0xc))) {
-            rect.right = (*(int *)(param_1 + 0xc) * rect.right) / *(int *)(param_1 + 0x10);
+        if ((*(int *)(transfer + 0xc) <= *(int *)(transfer + 0x10)) && (0 < *(int *)(transfer + 0x10)) &&
+            (0 < *(int *)(transfer + 0xc))) {
+            rect.right = (*(int *)(transfer + 0xc) * rect.right) / *(int *)(transfer + 0x10);
             if (rect.left <= rect.right) {
                 FillRect(dc_2, &rect, GetStockObject(2));
             }
         }
-        sprintf(the_text, load_text(0x3e83), *(unsigned int *)(param_1 + 0xc), *(unsigned int *)(param_1 + 0x10));
+        sprintf(the_text, load_text(0x3e83), *(unsigned int *)(transfer + 0xc), *(unsigned int *)(transfer + 0x10));
         TextOutA(dc_2, rect.left, (rect.top - the_metrics.tmHeight) - 0x14, the_text, strlen(the_text));
     }
     ReleaseDC(transfer_dialog, dc_2);
-    (&sent_file_data)[1] = *(unsigned int *)(param_1 + 0x30);
-    (&sent_file_data)[2] = *(unsigned int *)(param_1 + 0x40);
-    shown_transfer_bytes = *(unsigned int *)(param_1 + 0xc);
-    (&shown_transfer_bytes)[1] = *(unsigned int *)(param_1 + 0x38);
-    (&shown_transfer_bytes)[2] = *(unsigned int *)(param_1 + 0x4c);
-    (&shown_transfer_bytes)[3] = *(unsigned int *)(param_1 + 0x10);
-    (&shown_transfer_bytes)[4] = (int)*(char *)(param_1 + 0x5a);
+    (&sent_file_data)[1] = *(unsigned int *)(transfer + 0x30);
+    (&sent_file_data)[2] = *(unsigned int *)(transfer + 0x40);
+    shown_transfer_bytes = *(unsigned int *)(transfer + 0xc);
+    (&shown_transfer_bytes)[1] = *(unsigned int *)(transfer + 0x38);
+    (&shown_transfer_bytes)[2] = *(unsigned int *)(transfer + 0x4c);
+    (&shown_transfer_bytes)[3] = *(unsigned int *)(transfer + 0x10);
+    (&shown_transfer_bytes)[4] = (int)*(char *)(transfer + 0x5a);
 }

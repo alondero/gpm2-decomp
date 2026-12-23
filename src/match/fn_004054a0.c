@@ -5,21 +5,21 @@ int draw_pixel(int x, int y);
 
 void draw_steep_line(int x, int y, int width, int height, int step)
 {
-    int jj;
-    int pp;
-    int mm;
+    int straight_step;
+    int diagonal_step;
+    int error;
 
-    jj = width * 2;
-    pp = jj - height * 2;
-    mm = jj - height;
+    straight_step = width * 2;
+    diagonal_step = straight_step - height * 2;
+    error = straight_step - height;
     draw_pixel(x, y);
     while (height-- != 0) {
-        if (0 <= mm) {
+        if (0 <= error) {
             x = x + step;
-            mm = mm + pp;
+            error = error + diagonal_step;
         }
         else {
-            mm = mm + jj;
+            error = error + straight_step;
         }
         y = y + 1;
         draw_pixel(x, y);

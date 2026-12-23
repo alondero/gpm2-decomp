@@ -22,33 +22,33 @@ void draw_drop_down_button(int control, int line)
     int i;
     int x_9;
     int the_control_value;
-    int the_string_id;
+    int this_string_id;
     int j;
     int k;
-    int local_1;
+    int inner_tiles;
 
     i = page_controls[control].left;
     j = page_controls[control].top;
-    local_1 = ((page_controls[control].right - i) >> 5) - 3;
+    inner_tiles = ((page_controls[control].right - i) >> 5) - 3;
     the_control_value = page_controls[control].value;
     if (ui_mode == '\n') {
         i = panel_controls[control].left;
         j = panel_controls[control].top;
-        local_1 = ((panel_controls[control].right - i) >> 5) - 3;
+        inner_tiles = ((panel_controls[control].right - i) >> 5) - 3;
         the_control_value = panel_controls[control].value;
     }
     x_9 = i;
     draw_shadowed_picture(0x16, i, j, 0x20, 0x20, &panel_pictures);
     i += 0x20;
     draw_shadowed_picture(0xc, i, j, 0x20, 0x20, &panel_pictures);
-    for (k = 0; k < local_1; k = k + 1) {
+    for (k = 0; k < inner_tiles; k = k + 1) {
         i += 0x20;
         draw_shadowed_picture(0xd, i, j, 0x20, 0x20, &panel_pictures);
     }
     i += 0x20;
     draw_shadowed_picture(0xe, i, j, 0x20, 0x20, &panel_pictures);
     text_colour = 0xb;
-    the_string_id = *(int *)(&drop_down_menu_strings + the_control_value * 4) + line;
+    this_string_id = *(int *)(&drop_down_menu_strings + the_control_value * 4) + line;
     if (the_control_value == 0xf) {
         draw_text((&country_names)[line], x_9 + 0x2a, j + 6, 0);
     }
@@ -56,6 +56,6 @@ void draw_drop_down_button(int control, int line)
         draw_text((&short_rating_bars)[line], x_9 + 0x2a, j + 6, 0);
     }
     else {
-        draw_text(load_text(the_string_id), x_9 + 0x2a, j + 6, 0);
+        draw_text(load_text(this_string_id), x_9 + 0x2a, j + 6, 0);
     }
 }

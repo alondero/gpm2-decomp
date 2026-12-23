@@ -18,9 +18,9 @@ int sprintf();
 
 void draw_bar(int x, int y, int width, int height, int value, int maximum, int flags)
 {
-    int local_28;
+    int shade_step;
     int i;
-    int local_20;
+    int filled_length;
     char text_9 [20];
     int old_colour_9;
 
@@ -32,27 +32,27 @@ void draw_bar(int x, int y, int width, int height, int value, int maximum, int f
         value = maximum;
     }
     if (maximum == 0) {
-        local_20 = 1;
+        filled_length = 1;
     }
     else {
-        local_20 = (value * width) / maximum;
+        filled_length = (value * width) / maximum;
     }
     if ((flags & 8) == 0) {
         shade_area(x, y, width + 1, height + 1, 0x700);
     }
     if ((flags & 0x10) != 0) {
-        local_20 = width - local_20;
-        for (i = width; local_20 <= i; i = i - 1) {
-            local_28 = 10 - ((i * 100) / width) / 10;
+        filled_length = width - filled_length;
+        for (i = width; filled_length <= i; i = i - 1) {
+            shade_step = 10 - ((i * 100) / width) / 10;
             draw_line(x + i, y, x + i, height + y + 1,
-                local_28 + 0x17);
+                shade_step + 0x17);
         }
     }
     else {
-        for (i = 0; i < local_20; i = i + 1) {
-            local_28 = ((i * 100) / width) / 10;
+        for (i = 0; i < filled_length; i = i + 1) {
+            shade_step = ((i * 100) / width) / 10;
             draw_line(x + i, y, x + i, height + y + 1,
-                local_28 + 0x17);
+                shade_step + 0x17);
         }
     }
     if ((flags & 8) == 0) {

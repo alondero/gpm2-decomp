@@ -36,8 +36,8 @@ void pick_driver_to_hire_panel_action(void)
 {
     int other_seat;
     int driver_2;
-    int local_9;
-    int local_14;
+    int driver_there;
+    int team;
     int unread_8;
 
     unread_8 = chosen_seat;
@@ -56,8 +56,8 @@ void pick_driver_to_hire_panel_action(void)
         else {
             page_subject = chosen_seat;
             driver_2 = find_driver(page_subject, marked_hire_seat) - 1;
-            local_9 = find_driver(player_team, page_choice_2) - 1;
-            if (local_9 == -1 && driver_2 >= 0 && driver_can_be_approached(driver_2) == 0) {
+            driver_there = find_driver(player_team, page_choice_2) - 1;
+            if (driver_there == -1 && driver_2 >= 0 && driver_can_be_approached(driver_2) == 0) {
                 show_message(main_window, load_text(0x2204), load_title(0x2205), 0);
             }
             else {
@@ -84,10 +84,10 @@ void pick_driver_to_hire_panel_action(void)
         return;
     default:
         if (ui_mode == 0xa) {
-            local_14 = panel_controls[panel_control].value;
+            team = panel_controls[panel_control].value;
         }
         else {
-            local_14 = page_controls[active_control].value;
+            team = page_controls[active_control].value;
         }
         if (mouse_x < 0x12c) {
             other_seat = 0;
@@ -100,14 +100,14 @@ void pick_driver_to_hire_panel_action(void)
                 other_seat = 2;
             }
         }
-        local_9 = find_driver(player_team, page_choice_2) - 1;
-        driver_2 = find_driver(local_14, other_seat);
-        if (driver_2 != 0 || local_14 == 0xd) {
+        driver_there = find_driver(player_team, page_choice_2) - 1;
+        driver_2 = find_driver(team, other_seat);
+        if (driver_2 != 0 || team == 0xd) {
             if (driver_2 > 0 && driver_has_next_contract(driver_2 - 1) != 0) {
                 show_message(main_window, load_text(0x2204), load_title(0x2205), 0);
             }
             else {
-                chosen_seat = (char)local_14;
+                chosen_seat = (char)team;
                 marked_hire_seat = (char)other_seat;
                 draw_pick_driver_to_hire_panel();
                 refresh_panel();

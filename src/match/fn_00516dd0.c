@@ -23,7 +23,7 @@ void draw_pit_repair_panel(void)
 {
     int ability_2;
     char this_text[100];
-    int local_6c;
+    int repair_time;
 
     ability_2 = mechanics[find_mechanic(page_choice_1)].ability >> 1;
     text_colour = 0xb;
@@ -34,26 +34,26 @@ void draw_pit_repair_panel(void)
         strcpy((int)this_text, load_text(0x899));
         break;
     case 1:
-        local_6c = *(unsigned short *)(repair_times + chosen_repair * 2) * rand() / 0x7fff;
+        repair_time = *(unsigned short *)(repair_times + chosen_repair * 2) * rand() / 0x7fff;
         break;
     case 2:
-        local_6c = *(unsigned short *)(repair_times + chosen_repair * 2) - 0x64 + rand() * 0xc8 / 0x7fff;
+        repair_time = *(unsigned short *)(repair_times + chosen_repair * 2) - 0x64 + rand() * 0xc8 / 0x7fff;
         break;
     case 3:
-        local_6c = *(unsigned short *)(repair_times + chosen_repair * 2) - 0x32 + rand() * 0x64 / 0x7fff;
+        repair_time = *(unsigned short *)(repair_times + chosen_repair * 2) - 0x32 + rand() * 0x64 / 0x7fff;
         break;
     default:
-        local_6c = *(unsigned short *)(repair_times + chosen_repair * 2);
+        repair_time = *(unsigned short *)(repair_times + chosen_repair * 2);
         break;
     }
-    if (local_6c <= 0) {
-        local_6c = -local_6c;
+    if (repair_time <= 0) {
+        repair_time = -repair_time;
     }
-    if (local_6c < 0x64) {
-        local_6c = 0x64;
+    if (repair_time < 0x64) {
+        repair_time = 0x64;
     }
     if (ability_2 != 0) {
-        sprintf((int)this_text, load_text(0x89a), local_6c / 0xa);
+        sprintf((int)this_text, load_text(0x89a), repair_time / 0xa);
     }
     draw_panel_text((int)this_text, 0x23, 0x2e, 0, 0xb);
     draw_panel_text(load_text(0x1cba), 0x23, 0x3c, 0, 0x64);

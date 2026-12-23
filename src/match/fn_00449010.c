@@ -27,7 +27,7 @@ int show_area(int x, int y, int width, int height);
 
 void drop_down_panel_action(void)
 {
-    int local_8;
+    int is_closing;
 
     if (event_is(1)) {
         panel_control = panel_control_under_mouse();
@@ -45,7 +45,7 @@ void drop_down_panel_action(void)
         else {
             menu_row = 0xff;
             if (drop_down_was_pressed != 0) {
-                local_8 = 1;
+                is_closing = 1;
             }
         }
     }
@@ -58,12 +58,12 @@ void drop_down_panel_action(void)
         drop_down_was_pressed = 1;
     }
     if ((event_is(4)) && (drop_down_was_pressed != 0)) {
-        local_8 = 1;
+        is_closing = 1;
     }
     draw_drop_down_panel();
     show_area(menu_left, menu_top, panel_controls[0].right - (unsigned int)menu_left,
         (unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)drop_down_menu * 2) << 4);
-    if ((flag_is_set(4) == 0) && (local_8 == 1)) {
+    if ((flag_is_set(4) == 0) && (is_closing == 1)) {
         close_panel(0);
         if (drop_down_is_from_icon != 0) {
             draw_shadowed_picture(0x16, menu_left, menu_top - 0x1c, 0x20, 0x20, &panel_pictures);
