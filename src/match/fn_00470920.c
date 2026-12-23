@@ -20,11 +20,11 @@ void draw_finance_page(void)
 {
     int k;
     int amount_5;
-    int the_entries;
+    int *the_entries;
     int amount_8;
     int amount_3;
     int this_amount;
-    int the_ledger;
+    int *the_ledger;
     int the_text_id;
     int n;
     int amount_4;
@@ -54,14 +54,14 @@ void draw_finance_page(void)
     if (page_choice_1 == 0) {
         k = draw_text(load_text(0x3afe), 0x36, 0x46, 4) + 0xa;
         draw_text(load_text(0x862), k, 0x46, 6);
-        the_entries = (int)(&teams[player_team].year_ledger[3]);
-        the_ledger = (int)(teams[player_team].year_ledger);
+        the_entries = &teams[player_team].year_ledger[3];
+        the_ledger = teams[player_team].year_ledger;
     }
     else {
         k = draw_text(load_text(0x3afe), 0x36, 0x46, 4) + 0xa;
         draw_text(load_text(0x863), k, 0x46, 6);
-        the_entries = (int)(&teams[player_team].race_ledger[3]);
-        the_ledger = (int)(teams[player_team].race_ledger);
+        the_entries = &teams[player_team].race_ledger[3];
+        the_ledger = teams[player_team].race_ledger;
     }
     the_text_id = 0x864;
     m = 0x5a;
@@ -199,35 +199,35 @@ void draw_finance_page(void)
     text_colour = 0xb;
     m = 0x78;
     m += 0xf;
-    amount_6 = *(int *)(the_entries);
-    the_entries += 4;
+    amount_6 = *the_entries;
+    the_entries++;
     draw_money_right("~", amount_6, 0xe1, m, 0);
     amount_4 += amount_6;
     m += 0xf;
-    amount_6 = *(int *)(the_entries);
-    the_entries += 4;
+    amount_6 = *the_entries;
+    the_entries++;
     draw_money_right("~", amount_6, 0xe1, m, 0);
     amount_4 += amount_6;
     m += 0xf;
-    amount_6 = *(int *)(the_ledger + 0x78);
+    amount_6 = the_ledger[30];
     draw_money_right("~", amount_6, 0xe1, m, 0);
     amount_4 += amount_6;
     m += 0xf;
-    amount_6 = *(int *)(the_entries);
-    the_entries += 4;
+    amount_6 = *the_entries;
+    the_entries++;
     draw_money_right("~", amount_6, 0xe1, m, 0);
     amount_4 += amount_6;
     m += 0xf;
     draw_money_right("", amount_4, 0xe1, m, 0);
     m = 0xdc;
     m += 0xf;
-    amount_6 = *(int *)(the_entries);
-    the_entries += 4;
+    amount_6 = *the_entries;
+    the_entries++;
     draw_money_right("~", amount_6, 0xe1, m, 0);
     amount_d += amount_6;
     m += 0xf;
-    amount_6 = *(int *)(the_entries);
-    the_entries += 4;
+    amount_6 = *the_entries;
+    the_entries++;
     draw_money_right("~", amount_6, 0xe1, m, 0);
     amount_d += amount_6;
     if (page_choice_1 == 0) {
@@ -245,13 +245,13 @@ void draw_finance_page(void)
     draw_money_right("", amount_d, 0xe1, m, 0);
     m = 0x13b;
     m += 0xf;
-    amount_6 = *(int *)(the_entries);
-    the_entries += 4;
+    amount_6 = *the_entries;
+    the_entries++;
     draw_money_right("~", amount_6, 0xe1, m, 0);
     amount_3 += amount_6;
     m += 0xf;
-    amount_6 = *(int *)(the_entries);
-    the_entries += 4;
+    amount_6 = *the_entries;
+    the_entries++;
     draw_money_right("~", amount_6, 0xe1, m, 0);
     m += 0xf;
     amount_3 += amount_6;
@@ -259,8 +259,8 @@ void draw_finance_page(void)
     m = 0x78;
     for (n = 0; n < 5; n++) {
         m += 0xf;
-        amount_6 = *(int *)(the_entries);
-        the_entries += 4;
+        amount_6 = *the_entries;
+        the_entries++;
         draw_money_right("~", amount_6, 0x190, m, 0);
         amount_2 += amount_6;
     }
@@ -269,8 +269,8 @@ void draw_finance_page(void)
     m = 0x78;
     for (n = 0; n < 0xa; n++) {
         m += 0xf;
-        amount_6 = *(int *)(the_entries);
-        the_entries += 4;
+        amount_6 = *the_entries;
+        the_entries++;
         draw_money_right("~", amount_6, 0x24e, m, 0);
         amount_a += amount_6;
     }
@@ -278,13 +278,13 @@ void draw_finance_page(void)
     draw_money_right("", amount_a, 0x24e, m, 0);
     m = 0xeb;
     m += 0xf;
-    amount_6 = *(int *)(the_entries);
-    the_entries += 4;
+    amount_6 = *the_entries;
+    the_entries++;
     draw_money_right("~", amount_6, 0x190, m, 0);
     this_amount = amount_6;
     m += 0xf;
-    amount_6 = *(int *)(the_entries);
-    the_entries += 4;
+    amount_6 = *the_entries;
+    the_entries++;
     draw_money_right("~", amount_6, 0x190, m, 0);
     m += 0xf;
     this_amount += amount_6;
@@ -292,14 +292,14 @@ void draw_finance_page(void)
     the_text_id = 0x942;
     m = 0x13b;
     m += 0xf;
-    amount_6 = *(int *)(the_entries);
-    the_entries += 4;
+    amount_6 = *the_entries;
+    the_entries++;
     draw_money_right("~", amount_6, 0x190, m, 0);
-    the_entries += 4;
+    the_entries++;
     m += 0xf;
-    draw_money_right("~", *(int *)(the_entries), 0x190, m, 0);
-    amount_6 += *(int *)(the_entries);
-    the_entries += 4;
+    draw_money_right("~", *the_entries, 0x190, m, 0);
+    amount_6 += *the_entries;
+    the_entries++;
     amount_10 += amount_6;
     m += 0xf;
     draw_money_right("", amount_10, 0x190, m, 0);

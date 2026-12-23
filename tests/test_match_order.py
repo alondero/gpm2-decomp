@@ -202,3 +202,8 @@ def test_a_scrambled_function_is_solved_again(folder):
     name, found, cost = match_order.solve("fn_004d6ed0", text, [0], False, 60, 0, folder, draft)
     assert (name, cost) == ("fn_004d6ed0", 0) and match_order.noise(found) == (0, 0)
     assert match_order.judge(session, [("fn_004d6ed0", found)], folder) == [0]
+
+
+def test_an_array_of_structures_is_a_declaration_like_any_other():
+    text = "void f(int team)\n{\n    int i;\n    struct {\n        int x;\n    } rows[4];\n    union {\n        int both;\n        short word[2];\n    } place;\n    int j;\n\n    i = 1;\n}\n"
+    assert [name for name, _ in match_order.local_declarations(text)[0]] == ["i", "rows", "place", "j"]

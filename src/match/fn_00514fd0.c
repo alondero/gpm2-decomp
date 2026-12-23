@@ -81,7 +81,7 @@ void pit_stops_page_action(void)
     } record_8;
     int car_5;
     int unread_8;
-    int pit_lap_7;
+    unsigned char *pit_lap_7;
     int the_laps_of_fuel;
 
     unread_8 = 0;
@@ -280,14 +280,14 @@ void pit_stops_page_action(void)
                     cars[page_choice_3].pit_lap[active_control - 0xf >> 1] = atoi((int)(page_text + active_control * 0x32));
                 }
                 else {
-                    pit_lap_7 = (int)&cars[page_choice_3].pit_lap[active_control - 0xe >> 1];
-                    if (*(unsigned char *)(pit_lap_7) == 0xff) {
+                    pit_lap_7 = &cars[page_choice_3].pit_lap[active_control - 0xe >> 1];
+                    if (*pit_lap_7 == 0xff) {
                         if (active_control < 0x10 || cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] != 0xff) {
-                            *(char *)(pit_lap_7) = (active_control - 0xe >> 1) * 0xa + 0xa;
-                            if (cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] > *(unsigned char *)(pit_lap_7)) {
-                                *(char *)(pit_lap_7) = cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] + 1;
+                            *pit_lap_7 = (active_control - 0xe >> 1) * 0xa + 0xa;
+                            if (cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] > *pit_lap_7) {
+                                *pit_lap_7 = cars[page_choice_3].pit_lap[active_control - 0x10 >> 1] + 1;
                             }
-                            sprintf((int)(page_text + (active_control + 1) * 0x32), "%d", *(unsigned char *)(pit_lap_7));
+                            sprintf((int)(page_text + (active_control + 1) * 0x32), "%d", *pit_lap_7);
                             page_controls[active_control].pressed_picture = 0xc;
                             page_controls[active_control].picture = 0xd;
                             draw_control(active_control, 0);
@@ -298,7 +298,7 @@ void pit_stops_page_action(void)
                     }
                     else {
                         if (active_control > 0x12 || cars[page_choice_3].pit_lap[active_control - 0xc >> 1] == 0xff) {
-                            *(char *)(pit_lap_7) = 0xff;
+                            *pit_lap_7 = 0xff;
                             page_controls[active_control].pressed_picture = 0xa;
                             page_controls[active_control].picture = 0xb;
                             draw_control(active_control, 0);

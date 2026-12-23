@@ -12,11 +12,11 @@ void send_fitted_parts(int team, int seat)
 {
     int data_2;
     char the_data[44];
-    int this_part;
+    struct chassis *car_chassis;
     int this_component;
 
     data_2 = (int)the_data;
-    this_part = (int)(chassis[team][seat].part);
+    car_chassis = &chassis[team][seat];
     if (network.mode != 0) {
         *(char *)(data_2) = (char)team;
         data_2++;
@@ -25,7 +25,7 @@ void send_fitted_parts(int team, int seat)
         for (this_component = 0; this_component < 0x13; this_component++) {
             *(char *)(data_2) = fitted_part(team, seat, this_component, 0, 2);
             data_2++;
-            *(char *)(data_2) = *(char *)(this_part + this_component * 2 + 0x2e);
+            *(char *)(data_2) = car_chassis->condition[this_component];
             data_2++;
         }
         *(int *)(data_2) = teams[team].cash;

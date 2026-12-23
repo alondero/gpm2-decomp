@@ -9,7 +9,7 @@ unsigned int car_has_no_parts(int team, int seat)
     short *this_cursor;
 
     the_index = 0;
-    this_cursor = (short *)((int)(chassis[team][seat].part) + 0x2e);
+    this_cursor = chassis[team][seat].condition;
     for (; the_index < 0x13; the_index = the_index + 1) {
         if (*this_cursor++ != 0) {
             return 0;

@@ -8,33 +8,33 @@
 
 int chassis_parts_score(int team, int seat)
 {
-    int the_part;
+    struct chassis *car_chassis;
     int score_8;
     int aids;
 
-    the_part = (int)(chassis[team][seat].part);
-    score_8 = parts[*(unsigned char *)(the_part)].score;
-    score_8 += parts[*(unsigned char *)(the_part + 1) + 16].score;
-    score_8 += parts[*(unsigned char *)(the_part + 2) + 32].score;
-    score_8 += parts[*(unsigned char *)(the_part + 3) + 48].score;
-    score_8 += parts[*(unsigned char *)(the_part + 4) + 64].score;
-    score_8 += parts[*(unsigned char *)(the_part + 5) + 80].score;
-    score_8 += parts[*(unsigned char *)(the_part + 6) + 96].score;
-    score_8 += parts[*(unsigned char *)(the_part + 0xa) + 160].score;
-    score_8 += parts[*(unsigned char *)(the_part + 7) + 128].score;
-    score_8 += parts[*(unsigned char *)(the_part + 8) + 112].score;
-    score_8 += parts[*(unsigned char *)(the_part + 9) + 144].score;
-    score_8 += parts[*(unsigned char *)(the_part + 0xc) + 192].score;
-    score_8 += parts[*(unsigned char *)(the_part + 0xb) + 176].score;
-    score_8 += parts[*(unsigned char *)(the_part + 0xd) + 208].score;
-    score_8 += parts[*(unsigned char *)(the_part + 0xe) + 224].score;
-    score_8 += parts[*(unsigned char *)(the_part + 0xf) + 240].score;
-    score_8 += parts[*(unsigned char *)(the_part + 0x10) + 256].score;
-    score_8 += parts[*(unsigned char *)(the_part + 0x11) + 272].score;
-    score_8 += parts[*(unsigned char *)(the_part + 0x12) + 288].score;
-    score_8 += *(short *)(the_part + 0x76);
+    car_chassis = &chassis[team][seat];
+    score_8 = parts[car_chassis->part[0]].score;
+    score_8 += parts[car_chassis->part[1] + 16].score;
+    score_8 += parts[car_chassis->part[2] + 32].score;
+    score_8 += parts[car_chassis->part[3] + 48].score;
+    score_8 += parts[car_chassis->part[4] + 64].score;
+    score_8 += parts[car_chassis->part[5] + 80].score;
+    score_8 += parts[car_chassis->part[6] + 96].score;
+    score_8 += parts[car_chassis->part[10] + 160].score;
+    score_8 += parts[car_chassis->part[7] + 128].score;
+    score_8 += parts[car_chassis->part[8] + 112].score;
+    score_8 += parts[car_chassis->part[9] + 144].score;
+    score_8 += parts[car_chassis->part[12] + 192].score;
+    score_8 += parts[car_chassis->part[11] + 176].score;
+    score_8 += parts[car_chassis->part[13] + 208].score;
+    score_8 += parts[car_chassis->part[14] + 224].score;
+    score_8 += parts[car_chassis->part[15] + 240].score;
+    score_8 += parts[car_chassis->part[16] + 256].score;
+    score_8 += parts[car_chassis->part[17] + 272].score;
+    score_8 += parts[car_chassis->part[18] + 288].score;
+    score_8 += car_chassis->ballast;
     score_8 += engines[teams[team].engine].weight;
-    aids = *(unsigned short *)(the_part + 0x14);
+    aids = car_chassis->driver_aids;
     if ((aids & 1) != 0) {
         score_8 += 8;
     }

@@ -21,25 +21,18 @@ extern int app_instance;
 int draw_text();
 unsigned char * driver_name(int driver);
 int draw_page_background(char background);
-unsigned int * slowest_allowed_time(unsigned int *result);
+struct finisher slowest_allowed_time(void);
 int play_commentary(int kind, unsigned int flags, int phrase, int value_1, int value_2, int value_3, int value_4);
 unsigned int time_is_longer(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int rand();
 int sprintf();
 
-#pragma pack(push, 1)
-struct AA220Record {
-    int data[6];
-    short tail;
-};
-#pragma pack(pop)
-
 void draw_failed_to_qualify_page(void)
 {
     int x4_4;
     int driver_2;
-    char current_record_8[26];
+    struct finisher the_slowest;
     int x2_4;
     int last_driver_k;
     char entries_3[432];
@@ -64,7 +57,6 @@ void draw_failed_to_qualify_page(void)
     int the_right;
     char this_text[200];
     char unused_14[8];
-    char this_input_record[28];
 
     initial_zero_l = 0;
     x1_4 = 0x32;
@@ -77,17 +69,16 @@ void draw_failed_to_qualify_page(void)
     packet_entries_2 = 0;
     draw_page_background(0x5e);
     if (qualifying_times.count != 0) {
-        *(struct AA220Record *)current_record_8 =
-            *(struct AA220Record *)slowest_allowed_time(this_input_record);
+        the_slowest = slowest_allowed_time();
     }
     finishers_6 = 0;
     for (this_index = 0; this_index < qualifying_times.count; this_index = this_index + 1) {
         if (time_is_longer(0, (int)qualifying_times.rows[this_index].minutes,
             (int)qualifying_times.rows[this_index].seconds,
             (int)qualifying_times.rows[this_index].fraction, 0,
-            (int)*(short *)(current_record_8 + 8),
-            (int)*(short *)(current_record_8 + 10),
-            (int)*(short *)(current_record_8 + 12)) != 0) {
+            (int)the_slowest.minutes,
+            (int)the_slowest.seconds,
+            (int)the_slowest.fraction) != 0) {
             finishers_6 = finishers_6 + 1;
         }
     }
@@ -148,9 +139,9 @@ void draw_failed_to_qualify_page(void)
                 (int)qualifying_times.rows[this_index].seconds,
                 (int)qualifying_times.rows[this_index].fraction);
             draw_text(this_text, x4_4, f, 0);
-            record_8.delta_hour = qualifying_times.rows[this_index].minutes - *(short *)(current_record_8 + 8);
-            record_8.delta_minute = qualifying_times.rows[this_index].seconds - *(short *)(current_record_8 + 10);
-            delta_millis_2 = qualifying_times.rows[this_index].fraction - *(short *)(current_record_8 + 12);
+            record_8.delta_hour = qualifying_times.rows[this_index].minutes - the_slowest.minutes;
+            record_8.delta_minute = qualifying_times.rows[this_index].seconds - the_slowest.seconds;
+            delta_millis_2 = qualifying_times.rows[this_index].fraction - the_slowest.fraction;
             if (delta_millis_2 < 0) {
                 delta_millis_2 = delta_millis_2 + 1000;
                 record_8.delta_minute--;
@@ -184,16 +175,16 @@ void draw_failed_to_qualify_page(void)
         }
     }
     text_colour = 100;
-    sprintf(this_text, load_text(0x2670), (int)*(short *)(current_record_8 + 8),
-        (int)*(short *)(current_record_8 + 10), (int)*(short *)(current_record_8 + 12));
+    sprintf(this_text, load_text(0x2670), (int)the_slowest.minutes,
+        (int)the_slowest.seconds, (int)the_slowest.fraction);
     draw_text(this_text, 0x32, f + 0x20, 0);
     sprintf(this_text, load_text(0x26d5), (int)qualifying_times.rows[0].minutes, (int)qualifying_times.rows[0].seconds, (int)qualifying_times.rows[0].fraction);
     draw_text(this_text, 0x32, f + 0x30, 0);
     if ((network.mode != 0) && (network.player == 0)) {
         entries_3[0] = (unsigned char)packet_entries_2;
-        entries_3[4] = (unsigned char)*(short *)(current_record_8 + 8);
-        entries_3[5] = (unsigned char)*(short *)(current_record_8 + 10);
-        *(short *)(entries_3 + 6) = *(short *)(current_record_8 + 12);
+        entries_3[4] = (unsigned char)the_slowest.minutes;
+        entries_3[5] = (unsigned char)the_slowest.seconds;
+        *(short *)(entries_3 + 6) = the_slowest.fraction;
         entries_3[12] = qualifying_times.rows[0].minutes;
         entries_3[13] = qualifying_times.rows[0].seconds;
         *(short *)(entries_3 + 14) = qualifying_times.rows[0].fraction;

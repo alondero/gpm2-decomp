@@ -27,49 +27,51 @@ extern int sprintf();
 
 void draw_wing_angles(int page_kind, int redraw)
 {
-    char text[40];
-    int old_object_4;
-    int this_brush_colour;
-    int brush_style;
-    int old_object_n;
-    int x;
-    int x_4;
-    int height_2;
-    int x_l;
-    double y_offset;
-    double the_cosine;
     int m;
-    int brush_hatch_7;
+    int x_l;
+    char text[40];
+    int x;
+    int old_brush_2;
+    double the_cosine;
+    double y_offset;
+    int height_3;
+    struct {
+        int style;
+        int colour;
+        int hatch;
+    } the_brush;
+    int the_old_pen;
+    int this_left;
 
-    brush_style = 1;
-    brush_hatch_7 = 0;
-    this_brush_colour = 0;
-    old_object_4 = SelectObject(memory_dc, CreateBrushIndirect((int)&brush_style));
-    old_object_n = SelectObject(memory_dc, CreatePen(0, 2, 0xffffff));
+    the_brush.style = 1;
+    the_brush.colour = 0;
+    the_brush.hatch = 0;
+    old_brush_2 = SelectObject(memory_dc, CreateBrushIndirect((int)&the_brush));
+    the_old_pen = SelectObject(memory_dc, CreatePen(0, 2, 0xffffff));
     if (page_kind == 1) {
-        x_4 = 0x1ec;
-        height_2 = 0x5e;
+        this_left = 0x1ec;
+        height_3 = 0x5e;
         x = 0x232;
     }
     else {
         if (page_kind == 4) {
-            x_4 = 0xc5;
-            height_2 = 0xf2;
+            this_left = 0xc5;
+            height_3 = 0xf2;
             x = 0x179;
         }
         else {
-            x_4 = 0x1ee;
-            height_2 = 0x58;
+            this_left = 0x1ee;
+            height_3 = 0x58;
             x = 0x234;
         }
     }
     if (redraw != 0) {
         if (page_kind == 4) {
-            restore_area(x_4 - 2, 0xb2, 0x41, 0x41);
+            restore_area(this_left - 2, 0xb2, 0x41, 0x41);
             restore_area(x - 2, 0xb2, 0x41, 0x41);
         }
         else {
-            restore_area(x_4 - 2, 0x1a, 0x89, height_2);
+            restore_area(this_left - 2, 0x1a, 0x89, height_3);
         }
     }
     the_cosine = (double)*(short *)(&chassis[page_choice_1][page_choice_2].front_wing) * 6.28318509 / 360.0;
@@ -84,11 +86,11 @@ void draw_wing_angles(int page_kind, int redraw)
         the_cosine = -1.0;
     }
     if (chassis[page_choice_1][page_choice_2].front_wing != 0) {
-        Pie(memory_dc, x_4 - 0x3c, height_2 - 0x3c, x_4 + 0x3c, height_2 + 0x3c, x_4 + 0x3c, height_2, x_4 + (int)the_cosine, height_2 + (int)y_offset);
+        Pie(memory_dc, this_left - 0x3c, height_3 - 0x3c, this_left + 0x3c, height_3 + 0x3c, this_left + 0x3c, height_3, this_left + (int)the_cosine, height_3 + (int)y_offset);
     }
     else {
-        MoveToEx(memory_dc, x_4, height_2, 0);
-        LineTo(memory_dc, x_4 + 0x3c, height_2);
+        MoveToEx(memory_dc, this_left, height_3, 0);
+        LineTo(memory_dc, this_left + 0x3c, height_3);
     }
     the_cosine = (double)*(short *)(&chassis[page_choice_1][page_choice_2].rear_wing) * 6.28318509 / 360.0;
     the_cosine = cos(the_cosine);
@@ -103,11 +105,11 @@ void draw_wing_angles(int page_kind, int redraw)
         y_offset = -1.0;
     }
     if (chassis[page_choice_1][page_choice_2].rear_wing != 0) {
-        Pie(memory_dc, x - 0x3c, height_2 - 0x3c, x + 0x3c, height_2 + 0x3c, x + 0x3c, height_2, x + (int)the_cosine, height_2 + (int)y_offset);
+        Pie(memory_dc, x - 0x3c, height_3 - 0x3c, x + 0x3c, height_3 + 0x3c, x + 0x3c, height_3, x + (int)the_cosine, height_3 + (int)y_offset);
     }
     else {
-        MoveToEx(memory_dc, x, height_2, 0);
-        LineTo(memory_dc, x + 0x3c, height_2);
+        MoveToEx(memory_dc, x, height_3, 0);
+        LineTo(memory_dc, x + 0x3c, height_3);
     }
     y_offset = 91.0;
     if (page_kind == 1) {
@@ -126,20 +128,20 @@ void draw_wing_angles(int page_kind, int redraw)
     }
     else {
         text_colour = 0xb;
-        draw_text((int)text, x_4, (int)y_offset, 0);
+        draw_text((int)text, this_left, (int)y_offset, 0);
         sprintf((int)text, load_text(0x1a1c), chassis[page_choice_1][page_choice_2].rear_wing);
         text_colour = 0xb;
         draw_text((int)text, x, (int)y_offset, 0);
     }
-    DeleteObject(SelectObject(memory_dc, old_object_4));
-    DeleteObject(SelectObject(memory_dc, old_object_n));
+    DeleteObject(SelectObject(memory_dc, old_brush_2));
+    DeleteObject(SelectObject(memory_dc, the_old_pen));
     if (redraw != 0) {
         if (page_kind == 4) {
-            show_area(x_4 - 2, 0xb2, 0x41, 0x46);
+            show_area(this_left - 2, 0xb2, 0x41, 0x46);
             show_area(x - 2, 0xb2, 0x41, 0x46);
         }
         else {
-            show_area(x_4 - 2, 0x1a, 0x89, height_2);
+            show_area(this_left - 2, 0x1a, 0x89, height_3);
         }
     }
 }

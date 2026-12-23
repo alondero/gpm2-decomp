@@ -1,18 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049fc90.
 
-#include "result.h"
-#include "car.h"
-#include "team.h"
-#include "text.h"
 #include "lap.h"
+#include "result.h"
+#include "text.h"
+#include "team.h"
+#include "car.h"
 
+extern int app_instance;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern char team_names[];
 extern char text_buffer[];
 extern char text_colour;
-extern int app_instance;
+extern char team_names[];
 extern int draw_number();
 extern int draw_text();
 extern int text_width();
@@ -29,26 +29,26 @@ extern int strcpy();
 
 void draw_race_order(void)
 {
-    int the_time_fields;
-    int split_j;
     int j;
     int the_car_laps[39];
+    int d;
+    int split_j;
     int swap_k;
-    int driver_2;
+    int the_time_fields;
     int car_m;
     int car_2;
+    int this_shown_minutes;
     int order[39];
-    int other_car_m;
     int car_4;
-    int d;
+    int this_position;
     int this_swap;
     int split_record_9;
-    int this_shown_minutes;
-    struct lap_time lap_time_2;
+    int other_car_m;
+    int driver_2;
     int this_fraction;
-    int k;
+    struct lap_time lap_time_2;
     char text_j[100];
-    int this_position;
+    int k;
     int sort_times[39];
     int the_shown_seconds;
 
@@ -83,7 +83,7 @@ void draw_race_order(void)
         ;
         if (car_2 != -1) {
             order[this_position] = car_2;
-            sort_times[this_position] = (int)((unsigned int)race_times[car_2].minutes * 0x1770 + race_times[car_2].seconds * 0x64) + race_times[car_2].hours * 0x57e40 + race_times[car_2].fraction / 0x64;
+            sort_times[this_position] = race_times[car_2].time[HOURS] * 360000 + race_times[car_2].time[MINUTES] * 6000 + race_times[car_2].time[SECONDS] * 100 + race_times[car_2].time[FRACTION] / 100;
             the_car_laps[this_position] = race_times[car_2].laps;
         }
         else {

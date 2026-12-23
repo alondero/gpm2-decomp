@@ -24,7 +24,7 @@ int pit_board_is_wanted(int car)
             return 0;
         }
     }
-    if (last_lap_times[car].minutes < 1) {
+    if (last_lap_times[car].time[MINUTES] < 1) {
         return 0;
     }
     if (focus_car != car || (*(short *)&((char *)&cars[0])[car * 0x606 + 0x74] & 0x200) != 0) {

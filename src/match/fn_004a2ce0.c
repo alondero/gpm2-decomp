@@ -1,20 +1,28 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a2ce0.
 
-#include "control.h"
 #include "car.h"
+#include "control.h"
 
-extern short track_points;
-extern short car_count;
-extern int mouse_y;
-extern char track_path[];
-extern char track_path_y[];
-extern char grid_slots[];
-extern int mouse_x;
-extern char ui_mode;
-extern int active_control;
-extern short focus_car;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern int panel_control;
+extern short track_points;
+extern char ui_mode;
+extern int mouse_y;
+extern short car_count;
+extern char grid_slots[];
+extern char track_path_y[];
+extern short focus_car;
+extern char track_path[];
+extern int active_control;
+extern int mouse_x;
 extern int show_page();
 extern int start_session();
 extern int point_beside_car();
@@ -141,7 +149,7 @@ void grid_editor_page_action(void)
         track_position_2 = 2;
         unread = 0x3e7;
         for (; track_points > track_position_2; track_position_2 += 2) {
-            if (*(short *)(track_path + track_position_2 * 2) - 2 <= (cars[focus_car].x + 0) && cars[focus_car].y >= *(short *)(track_path_y + track_position_2 * 2) - 2 && (cars[focus_car].x + 0) <= *(short *)(track_path + track_position_2 * 2) + 2 && *(short *)(track_path_y + track_position_2 * 2) + 2 >= cars[focus_car].y) {
+            if (*(short *)(track_path + track_position_2 * 2) - 2 <= cars[focus_car].x && cars[focus_car].y >= *(short *)(track_path_y + track_position_2 * 2) - 2 && cars[focus_car].x <= *(short *)(track_path + track_position_2 * 2) + 2 && *(short *)(track_path_y + track_position_2 * 2) + 2 >= cars[focus_car].y) {
                 cars[focus_car].track_position = track_position_2;
                 flag_a = 1;
                 break;

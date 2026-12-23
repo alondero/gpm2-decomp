@@ -1,190 +1,196 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00423180.
 
-#include "staff.h"
 #include "team.h"
+#include "staff.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern char staff_kind;
+extern short player_team;
 extern int page_choice_2;
 extern int sponsor_order;
-extern short player_team;
-extern char staff_kind;
 extern int count_assistants();
 extern int find_salary_ranges();
 
 int staff_reply(int team, int role, int person, int salary_2, int races, int race_bonus_2, int championship_bonus_2)
 {
-#pragma pack(push, 1)
-    struct {
-        int race_bonus;
-        int morale;
-        int contract_left;
-        int team;
-        int worth;
-        int championship_bonus;
-        int salary;
-        int age;
-        int staff_talks;
-        int ability;
-    } _f;
-#pragma pack(pop)
+    int ability_2;
+    int the_contract_left;
+    unsigned char *the_staff_talks;
+    int worth_j;
+    int the_championship_bonus;
+    int salary_4;
+    int this_morale;
+    int the_team;
+    int the_age;
+    int the_race_bonus;
 
     find_salary_ranges();
     switch (role) {
     case 4:
-        _f.staff_talks = (int)(&teams[team].staff_talks[0][person]);
-        _f.salary = designers[person].salary;
-        _f.contract_left = designers[person].contract_left;
-        _f.team = designers[person].team;
-        _f.race_bonus = designers[person].race_bonus;
-        _f.championship_bonus = designers[person].championship_bonus;
-        _f.morale = designers[person].morale;
-        _f.ability = designers[person].ability;
-        _f.age = designers[person].age;
+        the_staff_talks = &teams[team].staff_talks[0][person];
+        salary_4 = designers[person].salary;
+        the_contract_left = designers[person].contract_left;
+        the_team = designers[person].team;
+        the_race_bonus = designers[person].race_bonus;
+        the_championship_bonus = designers[person].championship_bonus;
+        this_morale = designers[person].morale;
+        ability_2 = designers[person].ability;
+        the_age = designers[person].age;
         break;
     case 5:
-        _f.staff_talks = (int)(&teams[team].staff_talks[2][person]);
-        _f.salary = engineers[person].salary;
-        _f.contract_left = engineers[person].contract_left;
-        _f.team = engineers[person].team;
-        _f.race_bonus = engineers[person].race_bonus;
-        _f.championship_bonus = engineers[person].championship_bonus;
-        _f.morale = engineers[person].morale;
-        _f.ability = engineers[person].ability;
-        _f.age = engineers[person].age;
+        the_staff_talks = &teams[team].staff_talks[2][person];
+        salary_4 = engineers[person].salary;
+        the_contract_left = engineers[person].contract_left;
+        the_team = engineers[person].team;
+        the_race_bonus = engineers[person].race_bonus;
+        the_championship_bonus = engineers[person].championship_bonus;
+        this_morale = engineers[person].morale;
+        ability_2 = engineers[person].ability;
+        the_age = engineers[person].age;
         break;
     case 6:
-        _f.staff_talks = (int)(&teams[team].staff_talks[1][person]);
-        _f.salary = mechanics[person].salary;
-        _f.contract_left = mechanics[person].contract_left;
-        _f.team = mechanics[person].team;
-        _f.race_bonus = mechanics[person].race_bonus;
-        _f.championship_bonus = mechanics[person].championship_bonus;
-        _f.morale = mechanics[person].morale;
-        _f.ability = mechanics[person].ability;
-        _f.age = mechanics[person].age;
+        the_staff_talks = &teams[team].staff_talks[1][person];
+        salary_4 = mechanics[person].salary;
+        the_contract_left = mechanics[person].contract_left;
+        the_team = mechanics[person].team;
+        the_race_bonus = mechanics[person].race_bonus;
+        the_championship_bonus = mechanics[person].championship_bonus;
+        this_morale = mechanics[person].morale;
+        ability_2 = mechanics[person].ability;
+        the_age = mechanics[person].age;
         break;
     case 7:
-        _f.staff_talks = (int)(&teams[team].staff_talks[3][person]);
-        _f.salary = commercial_managers[person].salary;
-        _f.contract_left = commercial_managers[person].contract_left;
-        _f.team = commercial_managers[person].team;
-        _f.race_bonus = commercial_managers[person].race_bonus;
-        _f.championship_bonus = commercial_managers[person].championship_bonus;
-        _f.morale = commercial_managers[person].morale;
-        _f.ability = commercial_managers[person].ability;
-        _f.age = commercial_managers[person].age;
+        the_staff_talks = &teams[team].staff_talks[3][person];
+        salary_4 = commercial_managers[person].salary;
+        the_contract_left = commercial_managers[person].contract_left;
+        the_team = commercial_managers[person].team;
+        the_race_bonus = commercial_managers[person].race_bonus;
+        the_championship_bonus = commercial_managers[person].championship_bonus;
+        this_morale = commercial_managers[person].morale;
+        ability_2 = commercial_managers[person].ability;
+        the_age = commercial_managers[person].age;
         break;
     }
-    if (*(unsigned char *)(_f.staff_talks) >= 3) {
-        if ((team + 0) == _f.team && _f.contract_left == 0) {
+    if (*the_staff_talks >= 3) {
+        if (team == the_team && the_contract_left == 0) {
             return 0x47;
         }
         else {
             return -1;
         }
     }
-    if (*(unsigned char *)(_f.staff_talks) >= 2) {
+    if (*the_staff_talks >= 2) {
         page_choice_2 = 1;
     }
     else {
         page_choice_2 = 0;
     }
-    (*(char *)(_f.staff_talks))++;
+    (*the_staff_talks)++;
     if (races > 5) {
         return 0xe;
     }
-    if ((team + 0) == _f.team) {
-        if (_f.salary < salary_2) {
+    if (team == the_team) {
+        if ((salary_4 + 0) < salary_2) {
             staff_kind = (char)role;
             find_salary_ranges();
-            _f.worth = (&sponsor_order)[32] >> 2;
-            _f.worth = (teams[_f.team].position >> 2) * _f.worth;
-            _f.worth = _f.worth / 0x20;
-            _f.worth += (&sponsor_order)[30];
-            if ((salary_2 + 0) < _f.worth) {
+            worth_j = (&sponsor_order)[32] >> 2;
+            worth_j = (teams[the_team].position >> 2) * worth_j;
+            worth_j = worth_j / 0x20;
+            worth_j += (&sponsor_order)[30];
+            if (salary_2 < worth_j) {
                 return 7;
             }
-            _f.worth = (teams[_f.team].position - teams[_f.team].last_position) + 1;
-            if (_f.worth > 0 && (_f.worth * 5 + 0x64) * _f.salary / 0x64 > salary_2) {
+            worth_j = (teams[the_team].position - teams[the_team].last_position) + 1;
+            if (worth_j > 0 && (worth_j * 5 + 0x64) * salary_4 / 0x64 > salary_2) {
                 return 1;
             }
             return 0;
         }
         return 7;
     }
-    if (_f.salary > salary_2) {
-        if (salary_2 * 0x64 / 0x5a >= _f.salary) {
+    if ((salary_4 + 0) > salary_2) {
+        if (salary_2 * 0x64 / 0x5a >= salary_4) {
             return 7;
         }
-        if (salary_2 * 0x64 / 0x4b >= _f.salary) {
+        if (salary_2 * 0x64 / 0x4b >= salary_4) {
             return 8;
         }
-        if (_f.morale < 2) {
+        if (this_morale < 2) {
             return 9;
         }
         return 1;
     }
-    if ((team + 0) == _f.team) {
+    if (team == the_team) {
         if (races < 1) {
             return 0xa;
         }
-        if ((race_bonus_2 + 0) < _f.race_bonus || ((&championship_bonus_2)[0] + 0) < _f.championship_bonus) {
+        if (race_bonus_2 < the_race_bonus || championship_bonus_2 < the_championship_bonus) {
             return 5;
         }
     }
     if (races < 1) {
         return 2;
     }
-    switch (_f.morale) {
+    switch (this_morale) {
     case 0:
-        _f.worth = 0x32;
+        worth_j = 0x32;
         break;
     case 1:
-        _f.worth = 0x64;
+        worth_j = 0x64;
         break;
     case 2:
-        _f.worth = 0x66;
+        worth_j = 0x66;
         break;
     case 3:
-        _f.worth = 0x69;
+        worth_j = 0x69;
         break;
     case 4:
-        _f.worth = 0x6e;
+        worth_j = 0x6e;
         break;
     }
     if (team == 0xd) {
-        _f.worth = _f.ability * 0x14 + 0x14;
+        worth_j = ability_2 * 0x14 + 0x14;
     }
-    _f.worth += (teams[_f.team].position - teams[team].position) * 0xa;
-    _f.worth = _f.worth > 1 ? _f.worth : 1;
-    if (_f.salary * _f.worth / 0x64 >= salary_2) {
-        if (_f.morale >= 2) {
+    worth_j += (teams[the_team].position - teams[team].position) * 0xa;
+    worth_j = worth_j > 1 ? worth_j : 1;
+    if (salary_4 * worth_j / 0x64 >= salary_2) {
+        if (this_morale >= 2) {
             return 8;
         }
-        if (_f.morale > 1 && count_assistants(_f.team, role) >= count_assistants(team, role)) {
+        if (this_morale > 1 && count_assistants(the_team, role) >= count_assistants(team, role)) {
             return 6;
         }
     }
-    if (teams[team].position - teams[_f.team].position > 5) {
+    if (teams[team].position - teams[the_team].position > 5) {
         return 4;
     }
-    if (_f.morale > 2) {
-        _f.worth = 2;
-        if (teams[_f.team].position < teams[team].position) {
-            _f.worth = 3;
+    if (this_morale > 2) {
+        worth_j = 2;
+        if (teams[the_team].position < teams[team].position) {
+            worth_j = 3;
         }
-        if ((races + 0) < _f.worth) {
+        if (races < worth_j) {
             return 3;
         }
     }
-    if (teams[_f.team].position < 3) {
+    if (teams[the_team].position < 3) {
         staff_kind = (char)role;
         find_salary_ranges();
         if (role == 7) {
             if (race_bonus_2 > 9) {
             }
             else {
-                if ((unsigned int)((unsigned int)(teams[_f.team].sponsor_income * race_bonus_2) / 0x64) < (&sponsor_order)[34] * 0x4b / 0x64) {
+                if ((unsigned int)((unsigned int)(teams[the_team].sponsor_income * race_bonus_2) / 0x64) < (&sponsor_order)[34] * 0x4b / 0x64) {
                     return 5;
                 }
             }
@@ -198,14 +204,14 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
     if (staff_kind == 7) {
     }
     else {
-        if ((race_bonus_2 + 0) < _f.race_bonus || ((&championship_bonus_2)[0] + 0) < _f.championship_bonus) {
+        if (race_bonus_2 < the_race_bonus || championship_bonus_2 < the_championship_bonus) {
             return 5;
         }
     }
     if (teams[player_team].dismissals > 5) {
         return 0xc;
     }
-    if (_f.age >= 0x41) {
+    if (the_age >= 0x41) {
         return 0xd;
     }
     return 0;

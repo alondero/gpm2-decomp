@@ -69,13 +69,13 @@ void draw_race_results_page(void)
             draw_text(&team_names +
                 (unsigned int)teams[race_results[loop_3].team].name * 0x14,
                 a + 0x87, b, 0);
-            if (2 <= race_results[loop_3].hours) {
+            if (2 <= race_results[loop_3].time[HOURS]) {
                 strcpy(text_9, "2:00:00:000");
             }
             else {
-                sprintf(text_9, "%d:%.2d:%.2d.%.3d", (int)race_results[loop_3].hours,
-                    (int)race_results[loop_3].minutes, (int)race_results[loop_3].seconds,
-                    (int)race_results[loop_3].fraction);
+                sprintf(text_9, "%d:%.2d:%.2d.%.3d", (int)race_results[loop_3].time[HOURS],
+                    (int)race_results[loop_3].time[MINUTES], (int)race_results[loop_3].time[SECONDS],
+                    (int)race_results[loop_3].time[FRACTION]);
             }
             if (race_results[loop_3].laps < race_results[0].laps) {
                 sprintf(text_9, load_text(0x2405), (int)race_results[0].laps - (int)race_results[loop_3].laps);

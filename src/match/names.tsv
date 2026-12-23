@@ -1338,7 +1338,7 @@ announce_next_race	0x004a3d60	show_race_announcement_page with page_choice_1 set
 go_to_race	0x004a3d80	show_race_announcement_page, after waiting for the master machine
 allocate_race	0x004a7780	memory for 39 cars and the track picture
 start_link_poll_timer	0x00538980	(fast) timer 0x11 of link_window: 60 ms or 1 s
-slowest_allowed_time	0x004aad90	(result) 107 per cent of the best qualifying time
+slowest_allowed_time	0x004aad90	107 per cent of the best qualifying time; returns a struct finisher by value
 time_is_longer	0x004c32f0	(hours, minutes, seconds, fraction, other_hours, other_minutes, other_seconds, other_fraction)
 team_has_test_car	0x004d14f0	(team) seat 2 has a driver, a chassis of this season and an engine
 read_movie	0x004ee7d0	(buffer, size) next bytes of the movie file

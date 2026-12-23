@@ -63,9 +63,9 @@ void show_qualifying_news(void)
                         flag_a = 1;
                     }
                     else {
-                        if ((time_is_faster(0, (int)last_lap_times[car_2].minutes,
-                            (int)last_lap_times[car_2].seconds,
-                            (int)last_lap_times[car_2].fraction, 0,
+                        if ((time_is_faster(0, (int)last_lap_times[car_2].time[MINUTES],
+                            (int)last_lap_times[car_2].time[SECONDS],
+                            (int)last_lap_times[car_2].time[FRACTION], 0,
                             (int)cars[car_2].reported_minutes,
                             (int)cars[car_2].reported_seconds,
                             (int)cars[car_2].reported_fraction) != 0) &&
@@ -81,11 +81,11 @@ void show_qualifying_news(void)
                         cars[car_2].provisional_grid_slot =
                             cars[car_2].grid_slot;
                         cars[car_2].reported_minutes =
-                            last_lap_times[car_2].minutes;
+                            last_lap_times[car_2].time[MINUTES];
                         cars[car_2].reported_seconds =
-                            last_lap_times[car_2].seconds;
+                            last_lap_times[car_2].time[SECONDS];
                         cars[car_2].reported_fraction =
-                            last_lap_times[car_2].fraction;
+                            last_lap_times[car_2].time[FRACTION];
                     }
                 }
             }

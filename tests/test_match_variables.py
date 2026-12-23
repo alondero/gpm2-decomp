@@ -248,3 +248,10 @@ def test_a_synonym_beats_a_number_behind_the_first_choice():
 def test_a_name_that_is_not_in_the_function_is_refused():
     with pytest.raises(ValueError, match="local_99"):
         match_variables.named_by_hand(READ_BY_A_PERSON, {"local_99": ["points"]})
+
+
+def test_the_locals_after_an_array_of_structures_are_read():
+    function = match_variables.Function(
+        "int f(void)\n{\n    int a;\n    struct {\n        int x;\n        short y;\n    } drawn[39];\n    int b;\n    struct car *c;\n\n    b = drawn[a].x;\n    return b;\n}\n")
+    assert [name for name, _ in function.locals] == ["a", "drawn", "b", "c"]
+    assert [name for name, _ in function.fields["drawn"]] == ["x", "y"]

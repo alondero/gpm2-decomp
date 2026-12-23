@@ -12,51 +12,51 @@ int car_is_running(int car);
 
 void send_car_places(int kind, unsigned int target)
 {
+    unsigned char *out;
+    unsigned int loop;
     struct {
-        unsigned int loop;
         char count;
         char type;
         unsigned char payload[154];
-        unsigned char *out;
-    } frame;
+    } this_packet;
 
-    frame.out = frame.payload;
-    frame.count = 0;
+    out = this_packet.payload;
+    this_packet.count = 0;
     if (kind == 2) {
-        frame.type = 1;
+        this_packet.type = 1;
     }
     else {
-        frame.type = (unsigned char)kind;
+        this_packet.type = (unsigned char)kind;
     }
-    for (frame.loop = 0; (int)frame.loop < 0x27; frame.loop = frame.loop + 1) {
-        if ((((car_is_running(frame.loop) != 0) &&
-            (cars[frame.loop].hidden == 0)) ||
-            (frame.loop == 0)) || (frame.loop == 0x10)) {
-            *frame.out = (unsigned char)cars[frame.loop].heading | (unsigned char)((frame.loop & 0xf) << 4);
-            frame.out = frame.out + 1;
-            *frame.out = (unsigned char)((int)cars[frame.loop].x / 3);
-            frame.out = frame.out + 1;
-            *frame.out = (unsigned char)((int)cars[frame.loop].y / 2);
-            frame.out = frame.out + 1;
-            if ((car_is_running(frame.loop) != 0) &&
-                (cars[frame.loop].hidden == 0)) {
-                *frame.out = cars[frame.loop].state;
-                frame.out = frame.out + 1;
+    for (loop = 0; (int)loop < 0x27; loop = loop + 1) {
+        if ((((car_is_running(loop) != 0) &&
+            (cars[loop].hidden == 0)) ||
+            (loop == 0)) || (loop == 0x10)) {
+            *out = (unsigned char)cars[loop].heading | (unsigned char)((loop & 0xf) << 4);
+            out = out + 1;
+            *out = (unsigned char)((int)cars[loop].x / 3);
+            out = out + 1;
+            *out = (unsigned char)((int)cars[loop].y / 2);
+            out = out + 1;
+            if ((car_is_running(loop) != 0) &&
+                (cars[loop].hidden == 0)) {
+                *out = cars[loop].state;
+                out = out + 1;
             }
             else {
-                *frame.out = 0x8d;
-                frame.out = frame.out + 1;
+                *out = 0x8d;
+                out = out + 1;
             }
-            frame.count++;
+            this_packet.count++;
         }
     }
     if ((network.mode == 99) || (network.mode == 1)) {
-        send_fast_packet(0x4c, &frame.count, (int)frame.out - (int)&frame.count, 1);
+        send_fast_packet(0x4c, &this_packet.count, (int)out - (int)&this_packet.count, 1);
     }
     else if (kind == 2) {
-        send_packet(0x8a, 0, target, 0, &frame.count, (int)frame.out - (int)&frame.count);
+        send_packet(0x8a, 0, target, 0, &this_packet.count, (int)out - (int)&this_packet.count);
     }
     else {
-        send_packet(0x4c, 0, target, 0, &frame.count, (int)frame.out - (int)&frame.count);
+        send_packet(0x4c, 0, target, 0, &this_packet.count, (int)out - (int)&this_packet.count);
     }
 }

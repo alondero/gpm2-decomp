@@ -68,8 +68,8 @@ void give_teams_parts(void)
             fitted_part(the_team, 0, the_component, the_part, 1);
         }
         fit_legal_driver_aids(the_team, 0);
-        memcpy((int)(chassis[the_team][1].part), (int)(chassis[the_team]), 0x90);
-        memcpy((int)(chassis[the_team][2].part), (int)(chassis[the_team]), 0x90);
+        memcpy(&chassis[the_team][1], &chassis[the_team][0], sizeof(struct chassis));
+        memcpy(&chassis[the_team][2], &chassis[the_team][0], sizeof(struct chassis));
         set_ideal_suspension(the_team, 0);
         set_ideal_suspension(the_team, 1);
         set_ideal_suspension(the_team, 2);

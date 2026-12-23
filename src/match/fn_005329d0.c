@@ -60,9 +60,9 @@ void send_car_action(int to_one, int car, int action, int value, int value_2)
         break;
     case 0x6b:
         the_packet.field_1 = cars[car].position;
-        the_packet.field_2 = last_lap_times[car].minutes;
-        the_packet.field_3 = last_lap_times[car].seconds;
-        the_packet.field_4 = last_lap_times[car].fraction;
+        the_packet.field_2 = last_lap_times[car].time[MINUTES];
+        the_packet.field_3 = last_lap_times[car].time[SECONDS];
+        the_packet.field_4 = last_lap_times[car].time[FRACTION];
         size = 0x18;
         break;
     case 0xc:

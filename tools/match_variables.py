@@ -159,7 +159,7 @@ class Function:
         body, places = self.body, {}
         for found in re.finditer(r"\bstruct\s*(\w+\s*)?\{", body):
             end = closing(body, found.end() - 1)
-            variable = re.match(r"\s*(\w+)\s*;", body[end:])
+            variable = re.match(r"\s*(\w+)\s*(?:\[[^]]*\]\s*)*;", body[end:])
             if variable:
                 self.fields[variable[1]] = declared(body[found.end():end - 1])
                 self.locals.append((variable[1], "struct"))

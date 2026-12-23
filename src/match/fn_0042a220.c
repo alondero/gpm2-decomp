@@ -23,23 +23,23 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void show_formula_one_drivers_panel(void)
 {
-    int count_7;
-    int unread_8;
-    int driver_2;
+    int count_3;
+    int unread;
+    int other_driver;
 
     open_panel(load_text(0x1914), 0, 0, 1, (int)draw_formula_one_drivers_panel, (int)formula_one_drivers_panel_action);
     add_panel_control(0, load_text(0x12f0), 0, 0, 2, 0x6f, 1, 0, 0x4100);
     add_panel_control(0, load_text(0x1ef1), 0, 0, 2, 0x66, 2, 0, 0x5000);
-    count_7 = 0;
+    count_3 = 0;
     marked_driver_row = 2;
-    for (driver_2 = 0; driver_2 < 0x4e; driver_2++) {
-        unread_8 = (int)(&drivers[driver_2]);
-        if (driver_is_known(driver_2) == 0) {
-            add_panel_area(driver_2, count_7 % 4 * 0x96 + 0x2d, count_7 / 4 * 0x11 + 0x46, count_7 % 4 * 0x96 + 0xb9, count_7 / 4 * 0x11 + 0x56);
-            count_7++;
+    for (other_driver = 0; other_driver < 0x4e; other_driver++) {
+        unread = (int)(&drivers[other_driver]);
+        if (driver_is_known(other_driver) == 0) {
+            add_panel_area(other_driver, count_3 % 4 * 0x96 + 0x2d, count_3 / 4 * 0x11 + 0x46, count_3 % 4 * 0x96 + 0xb9, count_3 / 4 * 0x11 + 0x56);
+            count_3++;
         }
     }
-    if (count_7 == 0) {
+    if (count_3 == 0) {
         show_message(main_window, load_text(0x2739), load_title(0x2201), 0);
         close_panel(4);
         show_pick_driver_to_hire_panel();

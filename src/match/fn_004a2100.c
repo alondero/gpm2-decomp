@@ -21,56 +21,54 @@ int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
 void fade_to_black(code *callback_2)
 {
-    struct {
-        code *callback;
-        unsigned int outer;
-        int inner;
-        PALETTEENTRY source[256];
-        PALETTEENTRY dest[256];
-        PALETTEENTRY *cursor;
-        unsigned int saved_mode;
-    } f;
+    unsigned int the_saved_mode;
+    unsigned int outer;
+    int inner_3;
+    PALETTEENTRY *cursor;
+    code *the_callback;
+    PALETTEENTRY source[256];
+    PALETTEENTRY the_dest[256];
 
-    f.saved_mode = framebuffer;
-    f.cursor = f.dest;
-    f.callback = callback_2;
-    GetPaletteEntries(palette, 0, 0x100, f.source);
-    for (f.outer = 0; f.outer < 0x100; f.outer = f.outer + 1) {
-        f.dest[f.outer].peBlue = f.source[f.outer].peRed;
-        f.dest[f.outer].peGreen = f.source[f.outer].peGreen;
-        f.dest[f.outer].peRed = f.source[f.outer].peBlue;
-        f.dest[f.outer].peFlags = 0;
+    the_saved_mode = framebuffer;
+    cursor = the_dest;
+    the_callback = callback_2;
+    GetPaletteEntries(palette, 0, 0x100, source);
+    for (outer = 0; outer < 0x100; outer = outer + 1) {
+        the_dest[outer].peBlue = source[outer].peRed;
+        the_dest[outer].peGreen = source[outer].peGreen;
+        the_dest[outer].peRed = source[outer].peBlue;
+        the_dest[outer].peFlags = 0;
     }
-    for (f.outer = 0; f.outer < 0x16; f.outer = f.outer + 1) {
-        f.cursor = f.dest;
-        for (f.inner = 0; f.inner < 0x100; f.inner = f.inner + 1) {
-            if (0xc < f.cursor->peBlue) {
-                f.cursor->peBlue = f.cursor->peBlue - 0xc;
+    for (outer = 0; outer < 0x16; outer = outer + 1) {
+        cursor = the_dest;
+        for (inner_3 = 0; inner_3 < 0x100; inner_3 = inner_3 + 1) {
+            if (0xc < cursor->peBlue) {
+                cursor->peBlue = cursor->peBlue - 0xc;
             }
             else {
-                f.cursor->peBlue = 0;
+                cursor->peBlue = 0;
             }
-            if (0xc < f.cursor->peRed) {
-                f.cursor->peRed = f.cursor->peRed - 0xc;
-            }
-            else {
-                f.cursor->peRed = 0;
-            }
-            if (0xc < f.cursor->peGreen) {
-                f.cursor->peGreen = f.cursor->peGreen - 0xc;
+            if (0xc < cursor->peRed) {
+                cursor->peRed = cursor->peRed - 0xc;
             }
             else {
-                f.cursor->peGreen = 0;
+                cursor->peRed = 0;
             }
-            f.cursor->peFlags = 0;
-            f.cursor = f.cursor + 1;
+            if (0xc < cursor->peGreen) {
+                cursor->peGreen = cursor->peGreen - 0xc;
+            }
+            else {
+                cursor->peGreen = 0;
+            }
+            cursor->peFlags = 0;
+            cursor = cursor + 1;
         }
-        palette = (HPALETTE)set_system_colours((int)f.dest, 0x100);
+        palette = (HPALETTE)set_system_colours((int)the_dest, 0x100);
         use_palette(window_dc, palette, 0);
-        WinGSetDIBColorTable(memory_dc, 0, 0x100, (int)f.dest);
+        WinGSetDIBColorTable(memory_dc, 0, 0x100, (int)the_dest);
     }
     clear_screen(10);
     refresh_area(0, 0, 0x280, 0x1cc);
     ui_mode = 0xb;
-    (*f.callback)();
+    (*the_callback)();
 }

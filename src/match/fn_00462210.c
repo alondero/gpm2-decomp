@@ -43,10 +43,10 @@ void manufacturing_page_action(void)
     int control_value_8;
     int amount_2;
     int clicked_button;
-    int part_allocation_9;
+    unsigned char *part_allocation_9;
     int change;
     int kind_of_button;
-    int line_share_2;
+    struct line_share *line_share_2;
     int component_4;
     int control_a;
     char text_9[300];
@@ -60,8 +60,8 @@ void manufacturing_page_action(void)
         control_value_8 = page_controls[active_control].value;
     }
     component_4 = control_value_8 + page_choice_1;
-    part_allocation_9 = (int)(&teams[player_team].part_allocation[component_4]);
-    line_share_2 = (int)(&teams[player_team].line_share[1]);
+    part_allocation_9 = &teams[player_team].part_allocation[component_4];
+    line_share_2 = &teams[player_team].line_share[1];
     change = 0;
     amount_2 = 0;
     control_a = active_control;
@@ -84,14 +84,14 @@ void manufacturing_page_action(void)
         show_manufacturing_page();
         return;
     case 3:
-        if (*(short *)(line_share_2) > 0) {
-            (*(short *)(line_share_2))--;
+        if (line_share_2->overall > 0) {
+            (line_share_2->overall)--;
         }
         draw_engineers_split(1);
         return;
     case 4:
-        if (*(short *)(line_share_2) < 0x64) {
-            (*(short *)(line_share_2))++;
+        if (line_share_2->overall < 0x64) {
+            (line_share_2->overall)++;
         }
         draw_engineers_split(1);
         return;
@@ -160,22 +160,22 @@ void manufacturing_page_action(void)
                 unsaved_changes = 1;
                 if (kind_of_button == 2) {
                     wanted_time = (mouse_x - page_controls[active_control].left) - 0x19;
-                    time_to_share = engineers_free_time(player_team) + *(unsigned char *)(part_allocation_9);
+                    time_to_share = engineers_free_time(player_team) + *part_allocation_9;
                     wanted_time = (time_to_share < wanted_time ? time_to_share : wanted_time) > 0 ? (time_to_share < wanted_time ? time_to_share : wanted_time) : 0;
                     if (time_to_share - wanted_time > 0) {
-                        *(char *)(part_allocation_9) = (char)wanted_time;
+                        *part_allocation_9 = (char)wanted_time;
                     }
                     else {
-                        *(char *)(part_allocation_9) = (char)time_to_share;
+                        *part_allocation_9 = (char)time_to_share;
                     }
                 }
                 else {
                     if (kind_of_button == 0 && engineers_free_time(player_team) > 0) {
-                        (*(char *)(part_allocation_9))++;
+                        (*part_allocation_9)++;
                     }
                     else {
-                        if (kind_of_button == 1 && *(unsigned char *)(part_allocation_9) > 0) {
-                            (*(char *)(part_allocation_9))--;
+                        if (kind_of_button == 1 && *part_allocation_9 > 0) {
+                            (*part_allocation_9)--;
                         }
                     }
                 }

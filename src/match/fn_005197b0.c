@@ -6,6 +6,15 @@
 #include "car.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
 extern short laps_to_run;
 extern unsigned char session_type;
 extern char session_started;
@@ -49,7 +58,7 @@ void draw_race_order_list(void)
         }
         else {
             count_7++;
-            car_times[car_4] = (int)((unsigned int)race_times[(&car_4)[0]].seconds * 0x64 + race_times[car_4].hours * 0x57e40 + race_times[car_4].fraction / 0x64) + race_times[car_4].minutes * 0x1770;
+            car_times[car_4] = race_times[car_4].time[HOURS] * 360000 + race_times[car_4].time[MINUTES] * 6000 + race_times[car_4].time[SECONDS] * 100 + race_times[car_4].time[FRACTION] / 100;
             laps_done_4[car_4] = race_times[car_4].laps;
         }
     }
@@ -67,7 +76,7 @@ void draw_race_order_list(void)
                 sorted_cars_6[b] = laps_a;
                 continue;
             }
-            if ((laps_done_4[b + 1] + 0) == laps_done_4[b] && car_times[b + 1] < car_times[b]) {
+            if ((laps_done_4[b + 1]) == laps_done_4[b] && car_times[b + 1] < car_times[b]) {
                 hours_2 = car_times[b + 1];
                 car_times[b + 1] = car_times[b];
                 car_times[b] = hours_2;
@@ -119,8 +128,8 @@ void draw_race_order_list(void)
         draw_text(driver_name(race_times[this_shown_car].driver), x_a + 0x16, y_a, 0);
         draw_text((int)(team_names + teams[race_times[this_shown_car].team].name * 0x14), x_a + 0x87, y_a, 0);
         if (car_4 == 0) {
-            sprintf((int)text_j, "%d:%.2d:%.2d.%.3d", race_times[this_shown_car].hours, race_times[this_shown_car].minutes, race_times[this_shown_car].seconds, race_times[this_shown_car].fraction);
-            the_first_time = (race_times[this_shown_car].seconds + 0) * 0x64 + race_times[this_shown_car].minutes * 0x1770 + race_times[this_shown_car].hours * 0x57e40 + race_times[this_shown_car].fraction / 0x64;
+            sprintf((int)text_j, "%d:%.2d:%.2d.%.3d", race_times[this_shown_car].time[HOURS], race_times[this_shown_car].time[MINUTES], race_times[this_shown_car].time[SECONDS], race_times[this_shown_car].time[FRACTION]);
+            the_first_time = race_times[this_shown_car].time[HOURS] * 360000 + race_times[this_shown_car].time[MINUTES] * 6000 + race_times[this_shown_car].time[SECONDS] * 100 + race_times[this_shown_car].time[FRACTION] / 100;
         }
         else {
             if (laps_done_4[car_4] != laps_done_4[0]) {

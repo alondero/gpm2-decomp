@@ -18,30 +18,28 @@ struct session_order_entry {
 void sort_pit_laps(int team)
 {
     int outer;
-    struct frame {
-        int inner;
-        struct session_order_entry entries[4];
-        int result;
-    } f;
+    int inner_3;
+    int result_2;
+    struct session_order_entry entries[4];
 
     for (outer = 0; outer < 2; outer++) {
-        f.result = team_car(outer, team);
-        for (f.inner = 0; f.inner < 4; f.inner++) {
-            f.entries[f.inner].value = f.inner;
-            f.entries[f.inner].score = cars[f.result].pit_lap[f.inner];
+        result_2 = team_car(outer, team);
+        for (inner_3 = 0; inner_3 < 4; inner_3++) {
+            entries[inner_3].value = inner_3;
+            entries[inner_3].score = cars[result_2].pit_lap[inner_3];
         }
-        qsort(f.entries, 4, 6, compare_unsigned);
-        for (f.inner = 0; f.inner < 4; f.inner++) {
-            if (f.inner < 3 && f.entries[f.inner + 1].score == f.entries[f.inner].score &&
-                f.entries[f.inner + 1].score != 0xff) {
-                f.entries[f.inner + 1].score++;
-            } else if (f.entries[f.inner].score == 0) {
-                f.entries[f.inner].score = 0xff;
+        qsort(entries, 4, 6, compare_unsigned);
+        for (inner_3 = 0; inner_3 < 4; inner_3++) {
+            if (inner_3 < 3 && entries[inner_3 + 1].score == entries[inner_3].score &&
+                entries[inner_3 + 1].score != 0xff) {
+                entries[inner_3 + 1].score++;
+            } else if (entries[inner_3].score == 0) {
+                entries[inner_3].score = 0xff;
             }
         }
-        qsort(f.entries, 4, 6, compare_unsigned);
-        for (f.inner = 0; f.inner < 4; f.inner++) {
-            cars[f.result].pit_lap[f.inner] = f.entries[f.inner].score;
+        qsort(entries, 4, 6, compare_unsigned);
+        for (inner_3 = 0; inner_3 < 4; inner_3++) {
+            cars[result_2].pit_lap[inner_3] = entries[inner_3].score;
         }
     }
 }

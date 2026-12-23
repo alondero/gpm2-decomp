@@ -28,22 +28,18 @@ extern int show_advice_panel();
 
 void show_insurance_page(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int seat;
-        int x;
-        int x_2;
-        int x_3;
-        int row_y[3];
-    } _f;
-#pragma pack(pop)
+    int the_row_y[3];
+    int the_x;
+    int x;
+    int i;
+    int seat;
 
-    _f.x = 0x69;
-    _f.x_2 = 0xb9;
-    _f.x_3 = 0x110;
-    _f.row_y[0] = 0x68;
-    _f.row_y[1] = 0x9a;
-    _f.row_y[2] = 0xcc;
+    i = 0x69;
+    x = 0xb9;
+    the_x = 0x110;
+    the_row_y[0] = 0x68;
+    the_row_y[1] = 0x9a;
+    the_row_y[2] = 0xcc;
     if (insurance_page_seen == 0) {
         insurance_before = teams[player_team].insurance_policy[0];
         insurance_before_2 = teams[player_team].insurance_policy[1];
@@ -58,10 +54,10 @@ void show_insurance_page(void)
     load_file("okadvice.edy", control_pictures, 0x2940);
     open_page((int)draw_insurance_page, (int)insurance_page_action, (int)ignore_key);
     add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
-    for (_f.seat = 0; _f.seat < 3; _f.seat++) {
-        add_control(0, "", _f.x, _f.row_y[_f.seat], 1, 0, 0, ((teams[player_team].insurance_policy[_f.seat] & 1) != 0 && find_driver(player_team, _f.seat) != 0 ? 2 : 0) + 0x59, 0x8000);
-        add_control(0, "", _f.x_2, _f.row_y[_f.seat], 1, 0, 0, ((teams[player_team].insurance_policy[_f.seat] & 2) != 0 && find_driver(player_team, _f.seat) != 0 ? 2 : 0) + 0x59, 0x8000);
-        add_control(0, "", _f.x_3, _f.row_y[_f.seat], 1, 0, 0, ((teams[player_team].insurance_policy[_f.seat] & 4) != 0 && find_driver(player_team, _f.seat) != 0 ? 2 : 0) + 0x59, 0x8000);
+    for (seat = 0; seat < 3; seat++) {
+        add_control(0, "", i, the_row_y[seat], 1, 0, 0, ((teams[player_team].insurance_policy[(&seat)[0]] & 1) != 0 && find_driver(player_team, seat) != 0 ? 2 : 0) + 0x59, 0x8000);
+        add_control(0, "", x, the_row_y[seat], 1, 0, 0, ((teams[player_team].insurance_policy[(&seat)[0]] & 2) != 0 && find_driver(player_team, seat) != 0 ? 2 : 0) + 0x59, 0x8000);
+        add_control(0, "", the_x, the_row_y[seat], 1, 0, 0, ((teams[player_team].insurance_policy[(&seat)[0]] & 4) != 0 && find_driver(player_team, seat) != 0 ? 2 : 0) + 0x59, 0x8000);
     }
     add_icon_bar();
     show_page(0);

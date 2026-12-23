@@ -16,26 +16,26 @@ int draw_staff_time_panel(void);
 
 void staff_time_panel_action(void)
 {
-    short *line_share;
+    struct line_share *line_share;
 
-    line_share = (short *)(&teams[player_team].line_share[staff_time_line]);
+    line_share = &teams[player_team].line_share[staff_time_line];
     switch(panel_control) {
     case 0:
         close_panel(0);
         break;
     case 1:
-        *line_share = (panel_controls[1].right - mouse_x) - 10;
+        line_share->overall = (panel_controls[1].right - mouse_x) - 10;
         break;
     case 2:
-        (*line_share)--;
+        (line_share->overall)--;
         break;
     case 3:
-        (*line_share)++;
+        (line_share->overall)++;
         break;
     }
     if (panel_control != 0) {
-        *line_share = ((*line_share < 100 ? *line_share : 100) > 0) ?
-            (*line_share < 100 ? *line_share : 100) : 0;
+        line_share->overall = ((line_share->overall < 100 ? line_share->overall : 100) > 0) ?
+            (line_share->overall < 100 ? line_share->overall : 100) : 0;
         unsaved_changes = 1;
         draw_staff_time_panel();
         refresh_panel();

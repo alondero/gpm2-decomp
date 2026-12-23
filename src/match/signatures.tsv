@@ -437,7 +437,7 @@ send_car_out	-	seat team	leaves the pits in practice and testing
 add_race_time	-	times car race_hours race_minutes race_seconds race_fraction lap unused_flag	never read
 gap_between_cars	gap	car other_car	returns a struct lap_time by value; its own code and its four callers are exact that way
 start_link_poll_timer	-	fast	timer 0x11 of link_window: 60 ms or 1 s
-slowest_allowed_time	-	result	107 per cent of the best qualifying time
+slowest_allowed_time	slowest		returns a struct finisher by value, 107 per cent of the best qualifying time; its own code and its four callers are exact that way
 time_is_longer	-	hours minutes seconds fraction other_hours other_minutes other_seconds other_fraction	(hours, minutes, seconds, fraction, other_hours, other_minutes, other_seconds, other_fraction)
 team_has_test_car	-	team	seat 2 has a driver, a chassis of this season and an engine
 read_movie	-	buffer size	next bytes of the movie file

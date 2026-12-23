@@ -37,9 +37,9 @@ void draw_lap_time_bar(void)
             sprintf(text_9, load_text(0x2671));
         }
         else {
-            sprintf(text_9, load_text(0x1c06), (int)last_lap_times[focus_car].minutes,
-                (int)last_lap_times[focus_car].seconds,
-                (int)last_lap_times[focus_car].fraction);
+            sprintf(text_9, load_text(0x1c06), (int)last_lap_times[focus_car].time[MINUTES],
+                (int)last_lap_times[focus_car].time[SECONDS],
+                (int)last_lap_times[focus_car].time[FRACTION]);
         }
     }
     draw_text(text_9, 0xab, 0xb7, 0);

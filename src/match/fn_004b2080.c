@@ -10,7 +10,7 @@ extern unsigned int page_choice_2;
 
 int write_car_setup(HFILE file)
 {
-    if (_lwrite(file, chassis[page_choice_1][page_choice_2].part, 0x90) == -1) {
+    if (_lwrite(file, &chassis[page_choice_1][page_choice_2], sizeof(struct chassis)) == -1) {
         return 0;
     }
     return 1;

@@ -66,10 +66,10 @@ void put_car_in_garage(unsigned char car)
         cars[(unsigned int)car].race_seconds;
     cars[(unsigned int)car].race_hours =
         cars[(unsigned int)car].race_minutes;
-    race_times[(unsigned int)car].hours = 0;
-    race_times[(unsigned int)car].minutes = 0;
-    race_times[(unsigned int)car].seconds = 0;
-    race_times[(unsigned int)car].fraction = 0;
+    race_times[(unsigned int)car].time[HOURS] = 0;
+    race_times[(unsigned int)car].time[MINUTES] = 0;
+    race_times[(unsigned int)car].time[SECONDS] = 0;
+    race_times[(unsigned int)car].time[FRACTION] = 0;
     if ((session_type == 2) && (cars[(unsigned int)car].qualifying_minutes != 9999)
         ) {
         cars[(unsigned int)car].best_minutes =

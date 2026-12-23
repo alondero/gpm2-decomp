@@ -21,7 +21,7 @@ extern int driver_name();
 extern int draw_picture();
 extern int mark_qualifiers();
 extern int draw_qualifying_times_page();
-extern int slowest_allowed_time();
+struct finisher slowest_allowed_time(void);
 extern int time_is_longer();
 extern int car_is_running();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -31,12 +31,11 @@ extern int strcpy();
 
 void draw_session_times_page(void)
 {
-    char this_result[28];
     int grid_slot_4;
     int y;
     int x;
     char this_unused[8];
-    struct finisher finisher_o;
+    struct finisher slowest_time;
     char lap_records[208];
     int the_entry;
     char text_9[252];
@@ -49,7 +48,7 @@ void draw_session_times_page(void)
     count = 1;
     mark_qualifiers();
     if (qualifying_times.count != 0) {
-        finisher_o = *(struct finisher *)(slowest_allowed_time((int)this_result));
+        slowest_time = slowest_allowed_time();
     }
     page_controls[1].value = 0;
     draw_qualifying_times_page();
@@ -93,7 +92,7 @@ void draw_session_times_page(void)
             y = (this_count >= 0xd ? this_count - 0xd << 4 : this_count << 4) + 0x98;
             text_colour = 0xb;
             if (cars[car_2].qualifying_minutes != 0x270f) {
-                if (time_is_longer(0, qualifying_times.rows[grid_slot_4].minutes, qualifying_times.rows[grid_slot_4].seconds, qualifying_times.rows[grid_slot_4].fraction, 0, finisher_o.minutes, finisher_o.seconds, finisher_o.fraction) != 0) {
+                if (time_is_longer(0, qualifying_times.rows[grid_slot_4].minutes, qualifying_times.rows[grid_slot_4].seconds, qualifying_times.rows[grid_slot_4].fraction, 0, slowest_time.minutes, slowest_time.seconds, slowest_time.fraction) != 0) {
                     qualifying_times.rows[grid_slot_4].qualified = 2;
                     text_colour = 0x64;
                 }
@@ -152,7 +151,7 @@ void draw_session_times_page(void)
         }
     }
     if (qualifying_times.count != 0) {
-        sprintf((int)text_9, load_text(0x2670), finisher_o.minutes, finisher_o.seconds, finisher_o.fraction);
+        sprintf((int)text_9, load_text(0x2670), slowest_time.minutes, slowest_time.seconds, slowest_time.fraction);
         text_colour = 0xdc;
         draw_text((int)text_9, 8, 0x178, 0);
     }

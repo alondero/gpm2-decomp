@@ -34,43 +34,41 @@ int strcpy();
 
 unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height_2, unsigned int flags)
 {
-    struct frame {
-        size_t file_size;
-        char filename[100];
-        BYTE *encoded_cursor;
-        void *encoded_allocation;
-        UINT counter_or_read;
-        unsigned char header[128];
-        int x_start;
-        int palette_index;
-        PALETTEENTRY system_palette[256];
-        HFILE file;
-        unsigned char *screen;
-        BYTE color_table[1024];
-        int row_width;
-        int height;
-        int x_end;
-    } f;
+    int x_end;
+    void *encoded_allocation_2;
+    size_t the_file_size;
+    int palette_index_7;
+    HFILE file;
+    unsigned char *screen_m;
+    int the_row_width;
+    BYTE the_color_table[1024];
+    PALETTEENTRY this_system_palette[256];
+    int height_a;
+    unsigned char header[128];
+    int x_start;
+    char filename_2[100];
+    BYTE *encoded_cursor_7;
+    UINT counter_or_read;
 
-    f.screen = framebuffer;
-    f.file = _lopen(name, 0);
-    if (f.file == -1) {
-        strcpy(f.filename, &media_folder);
-        strcat(f.filename, name);
-        f.file = _lopen(f.filename, 0);
-        if (f.file == -1) {
+    screen_m = framebuffer;
+    file = _lopen(name, 0);
+    if (file == -1) {
+        strcpy(filename_2, &media_folder);
+        strcat(filename_2, name);
+        file = _lopen(filename_2, 0);
+        if (file == -1) {
             if ((flags & 0x20) == 0) {
-                for (f.counter_or_read = 0; (int)f.counter_or_read < 0x47b80; f.counter_or_read = f.counter_or_read + 1) {
-                    *f.screen = 0x11;
-                    f.screen = f.screen + 1;
+                for (counter_or_read = 0; (int)counter_or_read < 0x47b80; counter_or_read = counter_or_read + 1) {
+                    *screen_m = 0x11;
+                    screen_m = screen_m + 1;
                 }
             }
             return 0;
         }
     }
-    f.counter_or_read = _lread(f.file, f.header, 0x80);
-    if (((char)f.header[0] != 0xa0) && ((char)f.header[1] != 5)) {
-        _lclose(f.file);
+    counter_or_read = _lread(file, header, 0x80);
+    if (((char)header[0] != 0xa0) && ((char)header[1] != 5)) {
+        _lclose(file);
         if ((flags & 8) != 0) {
             if (show_message(main_window, "I don`t think this is a real PCX file. Do you still wish to try and load it?",
                 "PCX loader", 0x31) == 2) {
@@ -87,81 +85,81 @@ valid_header:
     if (width == 0) {
         width = 0x280;
     }
-    f.height = (int)*(short *)(f.header + 10);
-    if ((height_2 + 0) < f.height) {
-        f.height = height_2;
+    height_a = (int)*(short *)(header + 10);
+    if (height_2 < height_a) {
+        height_a = height_2;
     }
-    f.file_size = _llseek(f.file, 0, 2);
+    the_file_size = _llseek(file, 0, 2);
     if ((flags & 2) != 0) {
-        f.screen = f.screen + (((height_2 - 1) - f.height) / 2) * 0x280;
+        screen_m = screen_m + (((height_2 - 1) - height_a) / 2) * 0x280;
     }
-    f.screen = f.screen + y * 0x280;
-    f.row_width = (int)*(short *)(f.header + 0x42);
+    screen_m = screen_m + y * 0x280;
+    the_row_width = (int)*(short *)(header + 0x42);
     if ((flags & 1) != 0) {
-        f.x_start = (width - f.row_width) / 2;
-        f.x_end = f.x_start + f.row_width;
+        x_start = (width - the_row_width) / 2;
+        x_end = x_start + the_row_width;
     }
     else {
         if ((flags & 0x40) != 0) {
-            f.x_start = 0x280 - f.row_width;
-            f.x_end = 0x280;
+            x_start = 0x280 - the_row_width;
+            x_end = 0x280;
         }
         else {
-            f.x_start = 0;
-            f.x_end = f.row_width;
+            x_start = 0;
+            x_end = the_row_width;
         }
     }
-    f.x_start = f.x_start + x;
-    f.x_end = f.x_end + x;
-    f.encoded_cursor = malloc(f.file_size);
-    f.encoded_allocation = f.encoded_cursor;
-    if (f.encoded_cursor == (void *)0x0) {
-        _lclose(f.file);
+    x_start = x_start + x;
+    x_end = x_end + x;
+    encoded_cursor_7 = malloc(the_file_size);
+    encoded_allocation_2 = encoded_cursor_7;
+    if (encoded_cursor_7 == (void *)0x0) {
+        _lclose(file);
         return 0;
     }
-    _llseek(f.file, 0x80, 0);
-    _hread(f.file, f.encoded_cursor, f.file_size - 0x80);
-    _lclose(f.file);
+    _llseek(file, 0x80, 0);
+    _hread(file, encoded_cursor_7, the_file_size - 0x80);
+    _lclose(file);
     if (((flags & 0x10) == 0) || ((flags & 0x80) != 0)) {
-        f.encoded_cursor += f.file_size - 0x80;
-        f.encoded_cursor -= 0x300;
-        GetPaletteEntries(palette, 0, 0x100, f.system_palette);
-        for (f.palette_index = 0; f.palette_index < 0x100; f.palette_index = f.palette_index + 1) {
-            f.color_table[f.palette_index * 4 + 2] = *f.encoded_cursor;
-            f.encoded_cursor = f.encoded_cursor + 1;
-            f.color_table[f.palette_index * 4 + 1] = *f.encoded_cursor;
-            f.encoded_cursor = f.encoded_cursor + 1;
-            f.color_table[f.palette_index * 4] = *f.encoded_cursor;
-            f.encoded_cursor = f.encoded_cursor + 1;
-            f.color_table[f.palette_index * 4 + 3] = 0;
+        encoded_cursor_7 += the_file_size - 0x80;
+        encoded_cursor_7 -= 0x300;
+        GetPaletteEntries(palette, 0, 0x100, this_system_palette);
+        for (palette_index_7 = 0; palette_index_7 < 0x100; palette_index_7 = palette_index_7 + 1) {
+            the_color_table[palette_index_7 * 4 + 2] = *encoded_cursor_7;
+            encoded_cursor_7 = encoded_cursor_7 + 1;
+            the_color_table[palette_index_7 * 4 + 1] = *encoded_cursor_7;
+            encoded_cursor_7 = encoded_cursor_7 + 1;
+            the_color_table[palette_index_7 * 4] = *encoded_cursor_7;
+            encoded_cursor_7 = encoded_cursor_7 + 1;
+            the_color_table[palette_index_7 * 4 + 3] = 0;
         }
-        for (f.palette_index = 0; f.palette_index < 10; f.palette_index = f.palette_index + 1) {
-            f.color_table[f.palette_index * 4 + 2] = f.system_palette[f.palette_index].peRed;
-            f.color_table[f.palette_index * 4 + 1] = f.system_palette[f.palette_index].peGreen;
-            f.color_table[f.palette_index * 4] = f.system_palette[f.palette_index].peBlue;
-            f.color_table[f.palette_index * 4 + 3] = 0;
+        for (palette_index_7 = 0; palette_index_7 < 10; palette_index_7 = palette_index_7 + 1) {
+            the_color_table[palette_index_7 * 4 + 2] = this_system_palette[palette_index_7].peRed;
+            the_color_table[palette_index_7 * 4 + 1] = this_system_palette[palette_index_7].peGreen;
+            the_color_table[palette_index_7 * 4] = this_system_palette[palette_index_7].peBlue;
+            the_color_table[palette_index_7 * 4 + 3] = 0;
         }
-        for (f.palette_index = 0xf5; f.palette_index < 0x100; f.palette_index = f.palette_index + 1) {
-            f.color_table[f.palette_index * 4 + 2] = f.system_palette[f.palette_index].peRed;
-            f.color_table[f.palette_index * 4 + 1] = f.system_palette[f.palette_index].peGreen;
-            f.color_table[f.palette_index * 4] = f.system_palette[f.palette_index].peBlue;
-            f.color_table[f.palette_index * 4 + 3] = 0;
+        for (palette_index_7 = 0xf5; palette_index_7 < 0x100; palette_index_7 = palette_index_7 + 1) {
+            the_color_table[palette_index_7 * 4 + 2] = this_system_palette[palette_index_7].peRed;
+            the_color_table[palette_index_7 * 4 + 1] = this_system_palette[palette_index_7].peGreen;
+            the_color_table[palette_index_7 * 4] = this_system_palette[palette_index_7].peBlue;
+            the_color_table[palette_index_7 * 4 + 3] = 0;
         }
-        palette = (HPALETTE)set_system_colours(f.color_table, 0x100);
+        palette = (HPALETTE)set_system_colours(the_color_table, 0x100);
         use_palette(window_dc, palette, 0);
-        WinGSetDIBColorTable(memory_dc, 0, 0x100, f.color_table);
+        WinGSetDIBColorTable(memory_dc, 0, 0x100, the_color_table);
     }
-    f.encoded_cursor = f.encoded_allocation;
+    encoded_cursor_7 = encoded_allocation_2;
     if (((flags & 0x100) == 0) || 0) {
-        unpack_pcx(f.screen, f.encoded_cursor, f.x_start, f.x_end, f.height, flags);
+        unpack_pcx(screen_m, encoded_cursor_7, x_start, x_end, height_a, flags);
     }
-    free(f.encoded_allocation);
+    free(encoded_allocation_2);
     if ((flags & 0x80) != 0) {
-        fade_in_colours(f.color_table);
+        fade_in_colours(the_color_table);
     }
     else {
         if ((flags & 4) == 0) {
-            show_area(x, y, f.row_width, f.height);
+            show_area(x, y, the_row_width, height_a);
         }
     }
     return 1;

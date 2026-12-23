@@ -28,40 +28,40 @@ void draw_formula_one_driver_details(int redraw)
 {
     int the_row;
     int this_temp;
-    int the_base;
+    struct driver *driver_4;
     char this_text[200];
     int c;
 
     the_row = 0;
     draw_box(0x24, 0x143, 0x108, 0x5f, 0);
     the_row = panel_controls[marked_driver_row].value;
-    the_base = (int)&drivers[the_row];
+    driver_4 = &drivers[the_row];
     text_colour = 0xdc;
     draw_text(load_text(0x268a), 0x2d, 0x14a, 6);
     c = 0x15e;
     text_colour = 0xdc;
     this_temp = draw_text(load_text(0x268c), 0x2d, c, 0);
     text_colour = 0xb;
-    draw_text(driver_name_from_byte((int)*(char *)the_base), this_temp + 5, c, 0);
+    draw_text(driver_name_from_byte((int)driver_4->id), this_temp + 5, c, 0);
     c = c + 0x10;
     text_colour = 0xdc;
     this_temp = draw_text(load_text(0x268d), 0x2d, c, 0);
-    sprintf(this_text, "%d", (unsigned int)*(unsigned char *)(the_base + 10));
+    sprintf(this_text, "%d", (unsigned int)driver_4->age);
     text_colour = 0xb;
     draw_text(this_text, this_temp + 5, c, 0);
     c = c + 0x10;
     text_colour = 0xdc;
     this_temp = draw_text(load_text(0x1c13), 0x2d, c, 0);
     text_colour = 0xb;
-    draw_text((&country_names)[*(unsigned char *)(the_base + 0x69)], this_temp + 5, c, 0);
+    draw_text((&country_names)[driver_4->country], this_temp + 5, c, 0);
     c = c + 0x10;
     load_helmet(the_row);
     draw_picture(0, 0xde, 0x14d, 0x40, 0x40, scratch_buffer);
-    if ((unsigned int)*(unsigned char *)(the_base + 0x30) != 0){
+    if ((unsigned int)driver_4->pays_to_drive != 0){
         text_colour = 0xdc;
         this_temp = draw_text(load_text(0x276a), 0x2d, c, 0);
         text_colour = 0xb;
-        draw_money("", *(unsigned int *)(the_base + 0x2c), this_temp + 5, c, 0);
+        draw_money("", driver_4->asking_price, this_temp + 5, c, 0);
         c = c + 0x10;
     }
     if (redraw != 0) {

@@ -67,28 +67,28 @@ void draw_mechanics_report_page(void)
 {
     int count_8;
     int part_9;
-    struct part_condition the_parts[28];
-    int other_part_2;
-    int shown_components_4[4];
-    char this_text[500];
+    struct chassis *the_own_chassis;
+    int line_progress_5;
     int n;
     int g;
-    int y_5;
-    int this_component;
-    int i;
-    int team_m;
-    int unread_2;
     int the_first;
-    struct range range_2[40];
-    int entry_4;
-    int value;
-    int the_text;
-    int line_progress_5;
-    int width_m;
+    int team_m;
+    int this_component;
+    int shown_components_4[4];
+    struct part_condition the_parts[28];
     char reasons_5[8][100];
+    int unread_2;
+    struct chassis *rival_chassis;
+    int i;
+    int entry_4;
+    struct range range_2[40];
+    int the_text;
     int y;
+    int width_m;
+    int y_5;
+    char this_text[500];
+    int value;
     int the_last;
-    int part_k;
     int seat_a;
     int smallest;
     int the_height;
@@ -106,11 +106,11 @@ void draw_mechanics_report_page(void)
     for (entry_4 = 0; entry_4 < 0x28; entry_4++) {
         range_2[entry_4].least = 0x7fff;
     }
-    other_part_2 = (int)(chassis[page_choice_1][page_choice_2].part);
+    the_own_chassis = &chassis[page_choice_1][page_choice_2];
     for (team_m = 0; team_m < 0xd; team_m++) {
         if (teams[team_m].control != 2) {
             for (seat_a = 0; seat_a < 3; seat_a++) {
-                part_k = (int)(chassis[team_m][seat_a].part);
+                rival_chassis = &chassis[team_m][seat_a];
                 for (this_component = 0; this_component < 0x13; this_component++) {
                     part_name(team_m, seat_a, this_component, 0, (int)&line_progress_5);
                     if (range_2[this_component].most < line_progress_5) {
@@ -129,29 +129,29 @@ void draw_mechanics_report_page(void)
                         range_2[this_component + 0x13].least = line_progress_5;
                     }
                 }
-                if (*(short *)(part_k + 0x80) > range_2[31].most) {
-                    range_2[31].most = *(short *)(part_k + 0x80);
+                if (rival_chassis->acceleration > range_2[31].most) {
+                    range_2[31].most = rival_chassis->acceleration;
                 }
-                if (*(short *)(part_k + 0x80) < range_2[31].least) {
-                    range_2[31].least = *(short *)(part_k + 0x80);
+                if ((rival_chassis + 0)->acceleration < range_2[31].least) {
+                    range_2[31].least = rival_chassis->acceleration;
                 }
-                if (*(short *)(part_k + 0x82) > range_2[30].most) {
-                    range_2[30].most = *(short *)(part_k + 0x82);
+                if (rival_chassis->top_speed > range_2[30].most) {
+                    range_2[30].most = rival_chassis->top_speed;
                 }
-                if (*(short *)(part_k + 0x82) < range_2[30].least) {
-                    range_2[30].least = *(short *)(part_k + 0x82);
+                if (rival_chassis->top_speed < range_2[30].least) {
+                    range_2[30].least = rival_chassis->top_speed;
                 }
-                if (*(short *)(part_k + 0x7c) > range_2[32].most) {
-                    range_2[32].most = *(short *)(part_k + 0x7c);
+                if (rival_chassis->corner_penalty > range_2[32].most) {
+                    range_2[32].most = rival_chassis->corner_penalty;
                 }
-                if (*(short *)(part_k + 0x7c) < range_2[32].least) {
-                    range_2[32].least = *(short *)(part_k + 0x7c);
+                if (rival_chassis->corner_penalty < range_2[32].least) {
+                    range_2[32].least = rival_chassis->corner_penalty;
                 }
-                if (*(short *)(part_k + 0x7e) > range_2[34].most) {
-                    range_2[34].most = *(short *)(part_k + 0x7e);
+                if (rival_chassis->field_7e > range_2[34].most) {
+                    range_2[34].most = rival_chassis->field_7e;
                 }
-                if (*(short *)(part_k + 0x7e) < range_2[34].least) {
-                    range_2[34].least = *(short *)(part_k + 0x7e);
+                if (rival_chassis->field_7e < range_2[34].least) {
+                    range_2[34].least = rival_chassis->field_7e;
                 }
                 if (engines[teams[team_m].engine].horsepower > range_2[33].most) {
                     range_2[33].most = engines[teams[team_m].engine].horsepower;
@@ -184,7 +184,7 @@ void draw_mechanics_report_page(void)
         count_8 = 0;
         switch (i) {
         case 0:
-            value = *(short *)(other_part_2 + 0x82);
+            value = the_own_chassis->top_speed;
             the_last = range_2[30].most;
             the_first = 0;
             if (engines[teams[page_choice_1].engine].horsepower != range_2[33].most) {
@@ -193,10 +193,10 @@ void draw_mechanics_report_page(void)
             if ((rules.banned_driver_aids & 4) == 0 && teams[page_choice_1].line_progress[2] != range_2[21].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 21 * 4));
             }
-            if (*(unsigned char *)(other_part_2 + 5) != range_2[5].most) {
+            if (the_own_chassis->part[5] != range_2[5].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 5 * 4));
             }
-            if (*(unsigned char *)(other_part_2 + 6) != range_2[6].most) {
+            if (the_own_chassis->part[6] != range_2[6].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 6 * 4));
             }
             if (count_8 > 3) {
@@ -240,7 +240,7 @@ void draw_mechanics_report_page(void)
             }
             break;
         case 1:
-            value = *(short *)(other_part_2 + 0x80);
+            value = the_own_chassis->acceleration;
             the_last = range_2[31].most;
             the_first = 0;
             if ((rules.banned_driver_aids & 4) == 0 && teams[page_choice_1].line_progress[2] != range_2[21].most) {
@@ -252,7 +252,7 @@ void draw_mechanics_report_page(void)
             if ((rules.banned_driver_aids & 0x20) == 0 && teams[page_choice_1].line_progress[5] != range_2[24].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 24 * 4));
             }
-            if (*(unsigned char *)(other_part_2 + 6) != range_2[6].most) {
+            if (the_own_chassis->part[6] != range_2[6].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 6 * 4));
             }
             if (count_8 == 0) {
@@ -267,32 +267,32 @@ void draw_mechanics_report_page(void)
             }
             break;
         case 2:
-            value = range_2[34].most + range_2[34].least - *(short *)(other_part_2 + 0x7e);
+            value = range_2[34].most + range_2[34].least - the_own_chassis->field_7e;
             the_last = range_2[34].most;
             the_first = range_2[34].least;
             count_8 = 0;
-            if (*(short *)(other_part_2 + 0x7a) < season_number) {
+            if (the_own_chassis->season_built < season_number) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), load_text(0x265d));
             }
-            if (*(unsigned char *)(other_part_2 + 0xe) != range_2[14].most) {
+            if (the_own_chassis->part[14] != range_2[14].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 14 * 4));
             }
-            if (*(unsigned char *)(other_part_2 + 0xd) != range_2[13].most) {
+            if (the_own_chassis->part[13] != range_2[13].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 13 * 4));
             }
-            if (*(unsigned char *)(other_part_2 + 0xb) != range_2[11].most) {
+            if (the_own_chassis->part[11] != range_2[11].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 11 * 4));
             }
             if ((rules.banned_driver_aids & 0x10) == 0 && teams[page_choice_1].line_progress[4] != range_2[23].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 23 * 4));
             }
-            if (*(unsigned char *)(other_part_2 + 0x11) != range_2[17].most) {
+            if (the_own_chassis->part[17] != range_2[17].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 17 * 4));
             }
-            if (*(unsigned char *)(other_part_2 + 0xc) != range_2[12].most) {
+            if (the_own_chassis->part[12] != range_2[12].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 12 * 4));
             }
-            if (*(unsigned char *)(other_part_2 + 0x12) != range_2[18].most) {
+            if (the_own_chassis->part[18] != range_2[18].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 18 * 4));
             }
             if (count_8 == 0) {
@@ -307,7 +307,7 @@ void draw_mechanics_report_page(void)
             }
             break;
         case 3:
-            value = ((&range_2[32].most)[0]) + range_2[32].least - *(short *)(other_part_2 + 0x7c);
+            value = range_2[32].most + range_2[32].least - the_own_chassis->corner_penalty;
             the_last = range_2[32].most;
             the_first = range_2[32].least;
             if ((rules.banned_driver_aids & 0x100) == 0 && teams[page_choice_1].line_progress[8] != range_2[27].most) {
@@ -325,13 +325,13 @@ void draw_mechanics_report_page(void)
             if (driver_aids_are_outdated(page_choice_1, page_choice_2) != 0) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 6 * 4));
             }
-            if (*(unsigned char *)(other_part_2 + 4) != range_2[4].most) {
+            if (the_own_chassis->part[4] != range_2[4].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 4 * 4));
             }
-            if (*(unsigned char *)(other_part_2 + 3) != range_2[3].most) {
+            if (the_own_chassis->part[3] != range_2[3].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 3 * 4));
             }
-            if (*(unsigned char *)(other_part_2 + 8) != range_2[7].most) {
+            if (the_own_chassis->part[8] != range_2[7].most) {
                 strcpy((int)((char *)reasons_5 + count_8++ * 100), *(int *)(component_names + 7 * 4));
             }
             if ((rules.banned_driver_aids & 2) == 0 && teams[page_choice_1].line_progress[1] != range_2[20].most) {
@@ -351,7 +351,7 @@ void draw_mechanics_report_page(void)
                 } while (text_width((int)this_text, 0) > 0x1ae);
             }
             for (entry_4 = 0; entry_4 < 0x13; entry_4++) {
-                if (*(unsigned char *)(((&entry_4)[0]) + other_part_2 + 0x56) == 0 && part_can_be_changed(team_m, seat_a, entry_4) != 0) {
+                if (the_own_chassis->laps_used[entry_4] == 0 && part_can_be_changed(team_m, seat_a, entry_4) != 0) {
                     sprintf((int)this_text, load_text(0x2709), *(int *)(component_names + entry_4 * 4));
                     break;
                 }
@@ -364,14 +364,14 @@ void draw_mechanics_report_page(void)
             }
             break;
         case 5:
-            value = *(short *)(other_part_2 + 0x74);
+            value = the_own_chassis->weight;
             the_last = rules.minimum_weight;
             the_first = 0;
-            if ((the_last + 0) > value) {
+            if (the_last > value) {
                 sprintf((int)this_text, load_text(0x2648), the_last - value);
             }
             else {
-                if ((the_last + 0) == value) {
+                if (the_last == value) {
                     sprintf((int)this_text, load_text(0x2649));
                 }
                 else {
@@ -408,8 +408,8 @@ void draw_mechanics_report_page(void)
             for (entry_4 = 0; entry_4 < 0x13; entry_4++) {
                 if (part_can_be_changed(page_choice_1, page_choice_2, entry_4) != 0) {
                     the_last += 0x64;
-                    value += *(short *)(other_part_2 + entry_4 * 2 + 0x2e);
-                    the_parts[this_component].condition = *(short *)(other_part_2 + entry_4 * 2 + 0x2e);
+                    value += the_own_chassis->condition[entry_4];
+                    the_parts[this_component].condition = the_own_chassis->condition[entry_4];
                     the_parts[this_component].component = (char)entry_4;
                     this_component++;
                 }
@@ -427,11 +427,11 @@ void draw_mechanics_report_page(void)
                         sprintf((int)this_text, load_text(0x264c), *(int *)(component_names + the_parts[0].component * 4));
                     }
                     else {
-                        sprintf((int)this_text, load_text(0x264d), *(int *)(component_names + the_parts[0].component * 4), *(short *)(other_part_2 + the_parts[0].component * 2 + 0x2e), *(int *)(component_names + the_parts[1].component * 4), *(short *)(other_part_2 + the_parts[1].component * 2 + 0x2e), *(int *)(component_names + the_parts[2].component * 4), *(short *)(other_part_2 + the_parts[2].component * 2 + 0x2e));
+                        sprintf((int)this_text, load_text(0x264d), *(int *)(component_names + the_parts[0].component * 4), the_own_chassis->condition[the_parts[0].component], *(int *)(component_names + the_parts[1].component * 4), the_own_chassis->condition[the_parts[1].component], *(int *)(component_names + the_parts[2].component * 4), the_own_chassis->condition[the_parts[2].component]);
                         if (text_width((int)this_text, 0) > 0x1ae || the_parts[2].condition == 0x64) {
-                            sprintf((int)this_text, load_text(0x2653), *(int *)(component_names + the_parts[0].component * 4), *(short *)(other_part_2 + the_parts[0].component * 2 + 0x2e), *(int *)(component_names + the_parts[1].component * 4), *(short *)(other_part_2 + the_parts[1].component * 2 + 0x2e));
+                            sprintf((int)this_text, load_text(0x2653), *(int *)(component_names + the_parts[0].component * 4), the_own_chassis->condition[the_parts[0].component], *(int *)(component_names + the_parts[1].component * 4), the_own_chassis->condition[the_parts[1].component]);
                             if (text_width((int)this_text, 0) > 0x1ae || the_parts[1].condition == 0x64) {
-                                sprintf((int)this_text, load_text(0x26fe), *(int *)(component_names + the_parts[0].component * 4), *(short *)(other_part_2 + the_parts[0].component * 2 + 0x2e));
+                                sprintf((int)this_text, load_text(0x26fe), *(int *)(component_names + the_parts[0].component * 4), the_own_chassis->condition[the_parts[0].component]);
                             }
                         }
                     }
@@ -444,7 +444,7 @@ void draw_mechanics_report_page(void)
         draw_text(load_text(i + 0x25f8), 0x1e, y + 2, 0);
         if (i == 5) {
             draw_range_bar(g, y, width_m, the_height, 0xdc, 0x19, the_first, value, the_last, 0);
-            draw_line((width_m >> 1) + g, y - 2, (width_m >> 1) + g, ((&the_height)[0]) + y + 2, 0xa);
+            draw_line((width_m >> 1) + g, y - 2, (width_m >> 1) + g, the_height + y + 2, 0xa);
         }
         else {
             draw_range_bar(g, y, width_m, the_height, 0x5b, 0xe0, the_first, value, the_last, 0);

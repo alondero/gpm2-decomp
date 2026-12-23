@@ -354,7 +354,7 @@ def unpadded_proposals(text):
 
 BODY = re.compile(r"(?m)^\{\n")
 SIMPLE_LOCAL = re.compile(r"    (?!return\b|goto\b)[A-Za-z_][\w ]*[ *]+(\w+)(?:\[\w+\])*;\n")
-LOCAL_BLOCK = re.compile(r"(?:#pragma pack\(push, 1\)\n)?    struct(?: \w+)? \{\n[^{}]*\} (\w+);\n(?:#pragma pack\(pop\)\n)?")
+LOCAL_BLOCK = re.compile(r"(?:#pragma pack\(push, 1\)\n)?    (?:struct|union)(?: \w+)? \{\n[^{}]*\} (\w+)(?:\[\w+\])*;\n(?:#pragma pack\(pop\)\n)?")
 
 
 def declaration_orders(text, count, seed=0):

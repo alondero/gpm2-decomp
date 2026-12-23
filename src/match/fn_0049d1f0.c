@@ -6,14 +6,14 @@
 int gearbox_is_strong_enough(int team, int seat, int horsepower)
 {
     int the_threshold;
-    char *the_row;
+    struct chassis *car_chassis;
 
-    the_row = chassis[team][seat].part;
-    the_threshold = (unsigned int)(unsigned char)the_row[2] * 0x19 + 0x294;
-    if (*(short *)(the_row + 0x2a) == 6) {
+    car_chassis = &chassis[team][seat];
+    the_threshold = (unsigned int)(unsigned char)car_chassis->part[2] * 0x19 + 0x294;
+    if (car_chassis->gears == 6) {
         the_threshold = the_threshold + 10;
     }
-    else if (*(short *)(the_row + 0x2a) == 5) {
+    else if (car_chassis->gears == 5) {
         the_threshold = the_threshold + 0x14;
     }
     if (the_threshold < horsepower) {

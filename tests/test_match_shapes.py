@@ -571,6 +571,6 @@ def test_no_column_of_a_table_is_an_array_of_its_own():
             for count in re.findall(r"\w+", shape[2]):
                 size *= int(count, 0)
             if size <= 4 and re.search(r"\b%s(?:\[| \+ )(?!0x)[a-z_]" % name, function.body):
-                found.append((path.stem, name))
+                found.append((path.stem, re.sub(r"_\d+$", "", name)))   # a number may keep the stack slot
     # The original marks a car in this array of four and asks for a team, so it goes past the end by itself.
     assert found == [("fn_0048b350", "stop_was_sent")]

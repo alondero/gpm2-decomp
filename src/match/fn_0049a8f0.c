@@ -5,16 +5,16 @@
 
 void record_split_time(int car, int split)
 {
-    unsigned short *record;
+    short *record;
     switch(split) {
     case 0:
-        record = (unsigned short *)((int)cars[car].time_at_line);
+        record = cars[car].time_at_line;
         break;
     case 1:
-        record = (unsigned short *)((int)cars[car].time_at_split_1);
+        record = cars[car].time_at_split_1;
         break;
     case 2:
-        record = (unsigned short *)((int)cars[car].time_at_split_2);
+        record = cars[car].time_at_split_2;
         break;
     }
     *record = (unsigned short)cars[car].lap;

@@ -10,7 +10,7 @@ int rand();
 
 void apply_car_incidents(void)
 {
-    char *the_row;
+    struct chassis *the_car_chassis;
     int this_random;
     int the_counter;
     int the_flag;
@@ -24,29 +24,29 @@ void apply_car_incidents(void)
             the_flag = 0;
         }
         if (the_flag && ((&car_incident)[the_counter] != 0)) {
-            the_row = &chassis[cars[the_counter].team][0].part[(unsigned int)cars[the_counter].seat * 0x90];
+            the_car_chassis = &chassis[cars[the_counter].team][cars[the_counter].seat];
             switch((&car_incident)[the_counter]) {
             case 4:
                 do {
                     this_random = (rand() * 0x13) / 0x7fff;
                 } while (part_can_fail((int)cars[the_counter].team,
                     cars[the_counter].seat, this_random) == 0);
-                *(short *)(the_row + this_random * 2 + 0x2e) = 0;
+                the_car_chassis->condition[this_random] = 0;
                 break;
             case 5:
-                *(short *)(the_row + 0x34) = 0;
+                the_car_chassis->condition[3] = 0;
                 break;
             case 7:
-                *(short *)(the_row + 0x2e) = 0;
+                the_car_chassis->condition[0] = 0;
                 break;
             case 8:
-                *(short *)(the_row + 0x3c) = 0;
+                the_car_chassis->condition[7] = 0;
                 break;
             case 9:
-                *(short *)(the_row + 0x32) = 0;
+                the_car_chassis->condition[2] = 0;
                 break;
             case 0xf:
-                *(short *)(the_row + 0x36) = 0;
+                the_car_chassis->condition[4] = 0;
                 break;
             }
         }

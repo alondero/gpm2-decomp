@@ -7,14 +7,6 @@
 #include "result.h"
 #include "car.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
 int add_result(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap);
 
 void end_race_at_two_hours(void)
@@ -34,8 +26,7 @@ void end_race_at_two_hours(void)
     count_9 = 0;
     for (car_6 = 0; car_6 < 0x27; car_6 = car_6 + 1) {
         this_car_list[car_6] = car_6;
-        if ((cars[car_6].status == 5) ||
-            (cars[car_6].status == 25)) {
+        if ((cars[car_6].status == 5) || (cars[car_6].status == 25)) {
             flag = 1;
         }
         else {
@@ -47,10 +38,8 @@ void end_race_at_two_hours(void)
         }
         else {
             count_9 = count_9 + 1;
-            car_times[car_6] =
-                (0 + ((&race_times[car_6].seconds)[0])) * 100 + (0 + (race_times[car_6].hours)) * 360000 + (int)(race_times[car_6].fraction * 1) / 100 + race_times[car_6].minutes * 6000;
-            car_times[car_6] =
-                car_times[car_6] + cars[car_6].position * 20000;
+            car_times[car_6] = (race_times[car_6].time[HOURS] + 0) * 360000 + race_times[car_6].time[MINUTES] * 6000 + (race_times[car_6].time[SECONDS] + 0) * 100 + race_times[(&car_6)[0]].time[FRACTION] / 100;
+            car_times[car_6] = car_times[car_6] + cars[car_6].position * 20000;
             the_car_laps[car_6] = (int)race_times[car_6].laps;
         }
     }
@@ -68,8 +57,7 @@ void end_race_at_two_hours(void)
                 this_car_list[e] = car_3;
                 continue;
             }
-            if ((the_car_laps[e + 1] == the_car_laps[e]) &&
-                (car_times[e + 1] < (car_times[e] + 0))) {
+            if ((the_car_laps[e + 1] == the_car_laps[e]) && (car_times[e + 1] < car_times[e])) {
                 this_swap = car_times[e + 1];
                 car_times[e + 1] = car_times[e];
                 car_times[e] = this_swap;
@@ -90,18 +78,12 @@ void end_race_at_two_hours(void)
     cars[car_3].race_fraction = 0;
     for (car_6 = 0; car_6 < count_9; car_6 = car_6 + 1) {
         other_car = this_car_list[car_6];
-        if ((car_6 != 0) &&
-            (cars[other_car].lap ==
-            cars[car_3].lap)) {
+        if ((car_6 != 0) && (cars[other_car].lap == cars[car_3].lap)) {
             cars[other_car].race_hours = 2;
             cars[other_car].race_minutes = 0;
             cars[other_car].race_seconds = 0;
             cars[other_car].race_fraction = 0;
         }
-        add_result(&race_finishers, other_car, (int)cars[other_car].race_hours,
-            (int)cars[other_car].race_minutes,
-            (int)cars[other_car].race_seconds,
-            (int)cars[other_car].race_fraction,
-            cars[other_car].lap);
+        add_result(&race_finishers, other_car, (int)cars[other_car].race_hours, (int)cars[other_car].race_minutes, (int)cars[other_car].race_seconds, (int)cars[other_car].race_fraction, cars[other_car].lap);
     }
 }

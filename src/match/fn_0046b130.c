@@ -83,7 +83,7 @@ extern int sprintf();
 
 void car_setup_page_action(void)
 {
-    int brake_balance_9;
+    short *brake_balance_9;
     int this_control;
     int the_unread;
     short old_setting;
@@ -92,7 +92,7 @@ void car_setup_page_action(void)
     int flag_2;
     int typed;
     int flag_a;
-    int tyre_pressure_p;
+    short *tyre_pressure_p;
 
     flag_2 = 0;
     if (ui_mode == 0xa) {
@@ -376,37 +376,37 @@ void car_setup_page_action(void)
         case 0x1e:
         case 0x1f:
         case 0x20:
-            tyre_pressure_p = (int)(&chassis[page_choice_1][page_choice_2].tyre_pressure);
-            old_setting = *(short *)(tyre_pressure_p);
+            tyre_pressure_p = &chassis[page_choice_1][page_choice_2].tyre_pressure;
+            old_setting = *tyre_pressure_p;
             if (control_value == 0x1e) {
-                (*(short *)(tyre_pressure_p))--;
-                if (*(short *)(tyre_pressure_p) < -0xb4) {
-                    *(short *)(tyre_pressure_p) = *(short *)(tyre_pressure_p) + 0x168;
+                (*tyre_pressure_p)--;
+                if (*tyre_pressure_p < -0xb4) {
+                    *tyre_pressure_p = *tyre_pressure_p + 0x168;
                 }
             }
             else {
                 if (control_value == 0x1f) {
-                    (*(short *)(tyre_pressure_p))++;
-                    if (*(short *)(tyre_pressure_p) > 0xb4) {
-                        *(short *)(tyre_pressure_p) = *(short *)(tyre_pressure_p) - 0x169;
+                    (*tyre_pressure_p)++;
+                    if (*tyre_pressure_p > 0xb4) {
+                        *tyre_pressure_p = *tyre_pressure_p - 0x169;
                     }
                 }
                 else {
                     if ((flag_is_set(1) != 0 && take_mechanics_work(player_team, 1) != 0) || teams[page_choice_1].mechanics.available != 0) {
-                        *(short *)(tyre_pressure_p) = (int)(atan2((double)(mouse_y - 0x12d), (double)(mouse_x - 0x1ed)) * -57.0);
+                        *tyre_pressure_p = (int)(atan2((double)(mouse_y - 0x12d), (double)(mouse_x - 0x1ed)) * -57.0);
                     }
                 }
             }
-            if (*(short *)(tyre_pressure_p) > -0x69 && *(short *)(tyre_pressure_p) < -0x46) {
+            if (*tyre_pressure_p > -0x69 && *tyre_pressure_p < -0x46) {
                 if (old_setting < -0x69) {
-                    *(short *)(tyre_pressure_p) = 0xff97;
+                    *tyre_pressure_p = 0xff97;
                 }
                 else {
                     if (old_setting > -0x46) {
-                        *(short *)(tyre_pressure_p) = 0xffba;
+                        *tyre_pressure_p = 0xffba;
                     }
                     else {
-                        *(short *)(tyre_pressure_p) = old_setting;
+                        *tyre_pressure_p = old_setting;
                     }
                 }
             }
@@ -420,8 +420,8 @@ void car_setup_page_action(void)
         case 0x23:
         case 0x24:
         case 0x25:
-            brake_balance_9 = (int)(&chassis[page_choice_1][page_choice_2].brake_balance);
-            old_setting = *(short *)(brake_balance_9);
+            brake_balance_9 = &chassis[page_choice_1][page_choice_2].brake_balance;
+            old_setting = *brake_balance_9;
             if (control_value == 0x23) {
                 brake_marker_x = mouse_x - 8;
             }
@@ -438,7 +438,7 @@ void car_setup_page_action(void)
             brake_marker_x = (brake_marker_x < 0x214 ? brake_marker_x : 0x214) > 0x1b ? (brake_marker_x < 0x214 ? brake_marker_x : 0x214) : 0x1b;
             old_setting = (brake_marker_x - 0x18 << 7) / 0x1fc;
             old_setting = (old_setting < 0x80 ? old_setting : 0x80) > 0 ? (old_setting < 0x80 ? old_setting : 0x80) : 0;
-            *(short *)(brake_balance_9) = old_setting;
+            *brake_balance_9 = old_setting;
             draw_brake_balance(1);
             setup_item_changed(page_choice_1, page_choice_2, 3);
             if (network.mode != 0) {

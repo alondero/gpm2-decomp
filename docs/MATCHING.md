@@ -184,6 +184,8 @@ python tools/match_read.py tidy          # plain C types, indentation, unused de
 python tools/match_read.py marks         # x instead of (x + 0) and (&x)[0]; repeat until it rewrites nothing
 python tools/match_order.py --functions --padding 17   # an order of the declarations instead of marks and unused_N
 python tools/match_order.py --why 0x4fceb0   # what the code asks of the declarations, and what no order gives
+python tools/match_excerpt.py --functions 0x51c460   # the same for files with a long search: only the statements that care
+python tools/match_rows.py               # a local with the address of a table row becomes a pointer to the structure
 python tools/match_read.py variables     # parameters and locals named after what they hold
 python tools/match_split.py              # frame structures become ordinary locals
 python tools/match_split.py --join       # one structure for locals that one call sends together
@@ -226,6 +228,12 @@ The byte check proves offsets inside a record, never the number of records. `tes
 
 `match_read.py marks` and `unpad` are the older passes, which try orders at random.
 
+**A short search for a long function.** What a statement compiles to depends on the declarations and not on the other statements. `tools/match_excerpt.py` therefore compiles only the statements that care about the order, in a small function with the same declarations, and tries thousands of orders in seconds. Where no order serves them all it adds the fewest marks. It writes a file only when the whole function is EXACT with less noise than before, counting marks first and `unused_N` second, so it may put ten `unused_N` at the top of a file to remove one mark from the code. `--drafts FOLDER` takes new texts, as in `match_order.py`. Two runs at once need a different `--folder` each.
+
+**The sum of a race time is an array.** `hours * 360000 + minutes * 6000 + seconds * 100 + fraction / 100` needed marks in eight files. The written order of the terms changes nothing, and with four separate members the original load orders never appeared under any of 16 placings. With `short time[4]` in `struct race_result`, indexed by `HOURS`, `MINUTES`, `SECONDS` and `FRACTION`, one plain spelling gives every order the program uses; only the sum in `fn_0050ffe0.c` still has marks. So when a group of members needs marks in many files, test it as an array before testing more spellings. `struct finisher` holds the same four values, but its functions are exact both ways, so nothing proves an array there.
+
+**A pointer to a table row.** `row = (int)(chassis[team][seat].part)` followed by `*(short *)(row + 0x7c)` takes the same instructions as `row = &chassis[team][seat]` and `row->corner_penalty`. `tools/match_rows.py` rewrites a local when every value it takes is an address in a table and every read through it lands on a member. It leaves a local alone when code does other arithmetic on it. Name the pointer afterwards with `match_read.py rename`.
+
 **An address inside an array.** `DAT_0071d33c` is `component_names + 3 * 4`: a symbol plus an offset gives the same bytes as a symbol of its own. Give the base array the type the code reads, so that the element is `part_count[14]` and not a cast. If the file stops matching, try `unused_N` padding (`match_read.shifted`).
 
 **A value that is written and never read** proves nothing about its meaning. Name it `unread_...` and say in the evidence column who writes it.
@@ -235,6 +243,10 @@ The byte check proves offsets inside a record, never the number of records. `tes
 **Splitting frame structures.** Tools kept the locals of many functions in one structure (`_f`, `f`, `s`, `frame`) because that fixes the stack layout. `tools/match_split.py` turns the members into locals. It tries several declaration orders, because the order of the declarations decides the order of some operands, and it computes names that keep every slot for each order. Members that share a word stay together in a smaller structure, because the compiler gives every separate local words of its own. So do the bytes that one call sends or copies: `send_packet(..., (int)&kind, 8)` also sends the member after `kind`, so the splitter reads the length and keeps both (`the_packet`). It leaves a structure alone when that length is not a constant, or when the structure is used as a whole. The byte check cannot see this mistake: values behind the first local would look like dead code, and a port would drop them. `tests/test_match_split.py` therefore checks every file for a call that sends more than the local it names, and `--join` repairs one. `--orders 48 --seed 1` tries more orders on the files that are left.
 
 The same holds for a copy of a whole structure through a pointer, `rules = *(struct rules *)&x`: it reads everything behind `x`, so the splitter and `match_shapes.py` count its full size.
+
+A structure or union inside the frame becomes one local, so put the bytes of one packet in a structure of their own to keep them together at any length. Windows calls that fill or read a structure of a fixed size (`CreateBrushIndirect`, `mciSendCommandA`) count at that size. `tests/test_match_split.py` checks every source for a call that reads more bytes than its local has. It found five such locals that the byte check had accepted.
+
+**Functions that return a structure.** The caller keeps a hidden copy in its lowest stack slot and then copies it to the variable. `gap_between_cars` and `slowest_allowed_time` are written that way: `slowest = slowest_allowed_time();`.
 
 **Locals that the original never had.** `tools/match_shapes.py` gives loose locals their original shape. Name a pass, addresses, or both; `--show` prints the first proposal.
 

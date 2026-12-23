@@ -35,7 +35,7 @@ void work_out_performance(int for_race)
     int part_p;
     int penalty_7;
     int suspension_9;
-    int part_2;
+    struct chassis *car_chassis_j;
     int component_7;
     int the_other_penalty;
     struct chassis chassis_j;
@@ -59,7 +59,7 @@ void work_out_performance(int for_race)
     for (team_4 = 0; team_4 < 0xd; team_4++) {
         for (seat = 0; seat < 3; seat++) {
             chassis_j = chassis[team_4][seat];
-            part_2 = (int)(chassis[team_4][seat].part);
+            car_chassis_j = &chassis[team_4][seat];
             for (component_7 = 0; component_7 < 0x13; component_7++) {
                 part_p = fitted_part(team_4, seat, component_7, 0, 2);
                 if (((unsigned char (*)[16])(&teams[team_4].part_owned[0][part_p]))[component_7][0] != part_p) {
@@ -73,7 +73,7 @@ void work_out_performance(int for_race)
             }
             speed_2 = (int)(straight_speeds[team_4][seat].speed);
             driver_a = find_driver(team_4, seat) - 1;
-            *(int *)(part_2 + 0x84) = 0;
+            car_chassis_j->set_up_faults = 0;
             chassis_j.set_up_faults = 0;
             horsepower_j = engines[teams[team_4].engine].horsepower;
             if (horsepower_j < 0x2c6) {
@@ -90,37 +90,37 @@ void work_out_performance(int for_race)
             if (teams[team_4].control == 1 && teams[team_4].training_result[1] == 0) {
                 top_speed_6 -= 0xfa;
             }
-            if ((rules.minimum_weight + 0x64) < *(short *)(part_2 + 0x74) && (top_speed_6 -= (*(short *)(part_2 + 0x74) - (rules.minimum_weight + 0x64)) * 0xc) < 0) {
+            if ((rules.minimum_weight + 0x64) < car_chassis_j->weight && (top_speed_6 -= (car_chassis_j->weight - (rules.minimum_weight + 0x64)) * 0xc) < 0) {
                 top_speed_6 = 0x2328;
             }
-            top_speed_6 -= (part_count[6] - *(unsigned char *)(part_2 + 6)) * 0x1e;
-            top_speed_6 -= (part_count[5] - *(unsigned char *)(part_2 + 5)) * 0x46;
-            if ((*(unsigned short *)(part_2 + 0x14) & 4) != 0) {
+            top_speed_6 -= (part_count[6] - car_chassis_j->part[6]) * 0x1e;
+            top_speed_6 -= (part_count[5] - car_chassis_j->part[5]) * 0x46;
+            if ((car_chassis_j->driver_aids & 4) != 0) {
                 top_speed_6 += teams[team_4].line_progress[2] * 0xa + 0x1f4;
             }
             if (teams[team_4].control == 1) {
-                *(char *)(part_2 + 0x8d) = 0;
+                car_chassis_j->suspension_error = 0;
                 if (for_race != 0 && driver_a != -1) {
                     the_part = drivers[driver_a].quickness;
                     for (component_7 = 0; component_7 < 4; component_7++) {
                         suspension_9 = ideal_suspension(current_track.suspension, the_part, component_7);
-                        if (*(unsigned char *)(component_7 + part_2 + 0x89) > suspension_9) {
-                            *(char *)(part_2 + 0x8d) = (*(unsigned char *)(component_7 + part_2 + 0x89) - (unsigned char)suspension_9) + *(unsigned char *)(part_2 + 0x8d);
-                            *(int *)(part_2 + 0x84) |= 0x800;
+                        if (car_chassis_j->suspension[component_7] > suspension_9) {
+                            car_chassis_j->suspension_error = (car_chassis_j->suspension[component_7] - (unsigned char)suspension_9) + car_chassis_j->suspension_error;
+                            car_chassis_j->set_up_faults |= 0x800;
                         }
                         else {
-                            if (*(unsigned char *)(component_7 + part_2 + 0x89) < suspension_9) {
-                                *(char *)(part_2 + 0x8d) = (suspension_9 - *(unsigned char *)(component_7 + part_2 + 0x89)) + *(unsigned char *)(part_2 + 0x8d);
-                                *(int *)(part_2 + 0x84) |= 0x800;
+                            if (car_chassis_j->suspension[component_7] < suspension_9) {
+                                car_chassis_j->suspension_error = (suspension_9 - car_chassis_j->suspension[component_7]) + car_chassis_j->suspension_error;
+                                car_chassis_j->set_up_faults |= 0x800;
                             }
                         }
                     }
                 }
-                top_speed_6 -= *(unsigned char *)(part_2 + 0x8d) * 0x64;
+                top_speed_6 -= car_chassis_j->suspension_error * 0x64;
             }
             if (teams[team_4].control == 1) {
                 for (component_7 = 0; component_7 < 0x13; component_7++) {
-                    if (*(unsigned char *)(component_7 + part_2 + 0x56) == 0 && part_can_be_changed(team_4, seat, component_7) != 0) {
+                    if (car_chassis_j->laps_used[component_7] == 0 && part_can_be_changed(team_4, seat, component_7) != 0) {
                         top_speed_6 -= 0x3c;
                     }
                 }
@@ -132,49 +132,49 @@ void work_out_performance(int for_race)
                 }
             }
             acceleration_3 = engines[teams[team_4].engine].acceleration;
-            acceleration_3 -= (part_count[6] - *(unsigned char *)(part_2 + 6)) * 0x32;
-            if ((*(unsigned short *)(part_2 + 0x14) & 4) != 0) {
+            acceleration_3 -= (part_count[6] - car_chassis_j->part[6]) * 0x32;
+            if ((car_chassis_j->driver_aids & 4) != 0) {
                 acceleration_3 += teams[team_4].line_progress[2] * 5 + 0x1f4;
             }
-            if ((*(unsigned short *)(part_2 + 0x14) & 0x20) != 0 && (*(unsigned short *)(part_2 + 0x14) & 0x40) == 0) {
+            if ((car_chassis_j->driver_aids & 0x20) != 0 && (car_chassis_j->driver_aids & 0x40) == 0) {
                 acceleration_3 += teams[team_4].line_progress[5] + 0x32;
             }
-            if ((*(unsigned short *)(part_2 + 0x14) & 0x40) != 0) {
+            if ((car_chassis_j->driver_aids & 0x40) != 0) {
                 acceleration_3 += teams[team_4].line_progress[6] * 0x19 / 0xa + 0x7d;
             }
             penalty_7 = 0;
             the_other_penalty = 0;
-            penalty_7 += ((part_count[7] - *(unsigned char *)(part_2 + 8)) + 1) * 0xf;
-            penalty_7 += ((part_count[3] - *(unsigned char *)(part_2 + 3)) + 1) * 0x1e;
-            penalty_7 += ((part_count[4] - *(unsigned char *)(part_2 + 4)) + 1) * 0x3c;
+            penalty_7 += ((part_count[7] - car_chassis_j->part[8]) + 1) * 0xf;
+            penalty_7 += ((part_count[3] - car_chassis_j->part[3]) + 1) * 0x1e;
+            penalty_7 += ((part_count[4] - car_chassis_j->part[4]) + 1) * 0x3c;
             if (teams[team_4].control == 1 && for_race != 0 && driver_a >= 0 && drivers[driver_a].experience < 2) {
                 penalty_7 += 0x1f4;
             }
-            if ((*(unsigned short *)(part_2 + 0x14) & 8) != 0) {
+            if ((car_chassis_j->driver_aids & 8) != 0) {
                 penalty_7 -= teams[team_4].line_progress[3] * 0xa;
             }
-            if ((*(unsigned short *)(part_2 + 0x14) & 0x80) != 0) {
+            if ((car_chassis_j->driver_aids & 0x80) != 0) {
                 penalty_7 -= teams[team_4].line_progress[7] * 0x19;
             }
             parts_score_7 = 0;
             the_other_score = 0;
-            parts_score_7 += *(unsigned char *)(part_2 + 0xe) * 0xa;
-            parts_score_7 += *(unsigned char *)(part_2 + 0xd) * 7;
-            parts_score_7 += *(unsigned char *)(part_2 + 0xb) * 5;
-            parts_score_7 += *(unsigned char *)(part_2 + 0x11) * 3;
-            parts_score_7 += *(unsigned char *)(part_2 + 0xc);
-            parts_score_7 += *(unsigned char *)(part_2 + 0x12);
-            parts_score_7 -= (5 - *(unsigned char *)(part_2 + 0xf)) * 5;
-            the_other_score += *(unsigned char *)(part_2 + 0xe) * 0xa;
-            the_other_score += *(unsigned char *)(part_2 + 0xd) * 7;
-            the_other_score += *(unsigned char *)(part_2 + 0xb) * 5;
-            the_other_score += *(unsigned char *)(part_2 + 0x11) * 3;
-            the_other_score += *(unsigned char *)(part_2 + 0xc);
-            the_other_score += *(unsigned char *)(part_2 + 0x12);
-            if (*(short *)(part_2 + 0x7a) != season_number) {
+            parts_score_7 += car_chassis_j->part[14] * 0xa;
+            parts_score_7 += car_chassis_j->part[13] * 7;
+            parts_score_7 += car_chassis_j->part[11] * 5;
+            parts_score_7 += car_chassis_j->part[17] * 3;
+            parts_score_7 += car_chassis_j->part[12];
+            parts_score_7 += car_chassis_j->part[18];
+            parts_score_7 -= (5 - car_chassis_j->part[15]) * 5;
+            the_other_score += car_chassis_j->part[14] * 0xa;
+            the_other_score += car_chassis_j->part[13] * 7;
+            the_other_score += car_chassis_j->part[11] * 5;
+            the_other_score += car_chassis_j->part[17] * 3;
+            the_other_score += car_chassis_j->part[12];
+            the_other_score += car_chassis_j->part[18];
+            if (car_chassis_j->season_built != season_number) {
                 parts_score_7 -= 0x32;
                 the_other_score -= 0x32;
-                *(int *)(part_2 + 0x84) |= 1;
+                car_chassis_j->set_up_faults |= 1;
             }
             shortfall = parts_score_7 * -0x3e8 / this_best_score + 0x3e8;
             if (shortfall > 0) {
@@ -184,7 +184,7 @@ void work_out_performance(int for_race)
             if (shortfall > 0) {
                 the_other_penalty += shortfall;
             }
-            the_part = *(short *)(part_2 + 0x1a);
+            the_part = car_chassis_j->tyre_pressure;
             if (ideal_tyre_pressure(session_track.tyre_pressure) == tyre_pressure_step(the_part)) {
             }
             else {
@@ -197,7 +197,7 @@ void work_out_performance(int for_race)
                 the_part = 0;
             }
             if (the_part < 0xa) {
-                *(int *)(part_2 + 0x84) |= 4;
+                car_chassis_j->set_up_faults |= 4;
             }
             else {
                 if (the_part < 0x5a) {
@@ -207,7 +207,7 @@ void work_out_performance(int for_race)
                 }
                 else {
                     if (the_part > 0xaa) {
-                        *(int *)(part_2 + 0x84) |= 8;
+                        car_chassis_j->set_up_faults |= 8;
                     }
                     else {
                         if (the_part > 0x5a) {
@@ -220,15 +220,15 @@ void work_out_performance(int for_race)
             }
             if (teams[team_4].control == 1) {
                 brake_balance_8 = ideal_brake_balance(team_4, seat);
-                the_part = *(short *)(part_2 + 0x2c);
+                the_part = car_chassis_j->brake_balance;
                 if (brake_balance_8 > the_part) {
                     penalty_7 += (brake_balance_8 - the_part) * 0x3e8 / 0x12c;
                 }
                 else {
                     penalty_7 += (the_part - brake_balance_8) * 0x3e8 / 0x12c;
                 }
-                if (*(short *)(part_2 + 0x76) > 0) {
-                    brake_balance_8 = *(short *)(part_2 + 0x72) - ideal_centre_of_gravity(team_4, seat);
+                if (car_chassis_j->ballast > 0) {
+                    brake_balance_8 = car_chassis_j->centre_of_gravity - ideal_centre_of_gravity(team_4, seat);
                     if (brake_balance_8 > 0) {
                         penalty_7 += brake_balance_8 * 0x1f4 / 0x1e;
                     }
@@ -238,46 +238,46 @@ void work_out_performance(int for_race)
                         }
                     }
                 }
-                *(int *)wing_error_8 = wing_error(0, *(short *)(part_2 + 0x16), *(short *)(part_2 + 0x18));
+                *(int *)wing_error_8 = wing_error(0, car_chassis_j->front_wing, car_chassis_j->rear_wing);
                 penalty_7 -= *(short *)((wing_error_8 + 2)) * 0x2d;
                 top_speed_6 += *(short *)wing_error_8 * 0x3c;
                 the_part = top_gear_is_wrong(team_4, seat);
                 if (the_part > 0) {
                     top_speed_6 -= the_part * 0x3e8;
                 }
-                if (*(short *)(part_2 + 0x74) > 0x29e) {
-                    top_speed_6 -= (*(short *)(part_2 + 0x74) - 0x29e) * 0x14;
+                if (car_chassis_j->weight > 0x29e) {
+                    top_speed_6 -= (car_chassis_j->weight - 0x29e) * 0x14;
                 }
                 else {
-                    if (*(short *)(part_2 + 0x74) < 0x29e) {
-                        top_speed_6 += (0x29e - *(short *)(part_2 + 0x74)) * 0xa;
+                    if (car_chassis_j->weight < 0x29e) {
+                        top_speed_6 += (0x29e - car_chassis_j->weight) * 0xa;
                     }
                 }
-                if (*(short *)(part_2 + 0x7a) != season_number) {
+                if (car_chassis_j->season_built != season_number) {
                     top_speed_6 -= 0x3e8;
                 }
             }
-            if ((*(unsigned short *)(part_2 + 0x14) & 0x10) != 0) {
+            if ((car_chassis_j->driver_aids & 0x10) != 0) {
                 penalty_7 -= teams[team_4].line_progress[4] * 0x32;
                 the_other_penalty -= teams[team_4].line_progress[4] * 0x32;
             }
-            if ((*(unsigned short *)(part_2 + 0x14) & 1) != 0) {
+            if ((car_chassis_j->driver_aids & 1) != 0) {
                 penalty_7 -= teams[team_4].line_progress[0] * 0x32 + 0x64;
             }
-            if ((*(unsigned short *)(part_2 + 0x14) & 0x100) != 0) {
+            if ((car_chassis_j->driver_aids & 0x100) != 0) {
                 penalty_7 -= teams[team_4].line_progress[8] * 0x32 + 0x12c;
             }
             if (penalty_7 < 0) {
                 penalty_7 = 0;
             }
             chassis[team_4][seat] = chassis_j;
-            *(short *)(part_2 + 0x82) = top_speed_6;
-            *(short *)(part_2 + 0x7c) = penalty_7;
-            *(short *)(part_2 + 0x7e) = the_other_penalty;
+            car_chassis_j->top_speed = top_speed_6;
+            car_chassis_j->corner_penalty = penalty_7;
+            car_chassis_j->field_7e = the_other_penalty;
             if (acceleration_3 < 0x384) {
                 acceleration_3 = 0x384 - (0x384 - acceleration_3) / 4;
             }
-            *(short *)(part_2 + 0x80) = acceleration_3;
+            car_chassis_j->acceleration = acceleration_3;
         }
     }
     if ((int)&cars[0] != 0) {

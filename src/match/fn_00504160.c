@@ -32,9 +32,9 @@ void send_team_file(unsigned int target, int team, unsigned int kind)
     _lwrite(packet_2.file, (LPCCH)&team, 4);
     _lwrite(packet_2.file, &teams[team], 0xe78);
     _lwrite(packet_2.file, team_transport[team].taken, 0x62);
-    _lwrite(packet_2.file, chassis[team], 0x90);
-    _lwrite(packet_2.file, chassis[team][1].part, 0x90);
-    _lwrite(packet_2.file, chassis[team][2].part, 0x90);
+    _lwrite(packet_2.file, &chassis[team][0], sizeof(struct chassis));
+    _lwrite(packet_2.file, &chassis[team][1], sizeof(struct chassis));
+    _lwrite(packet_2.file, &chassis[team][2], sizeof(struct chassis));
     packet_2.cursor = the_output;
     for (the_outer = 0; the_outer < 4; the_outer = the_outer + 1) {
         the_result = find_department_head(the_outer + 4, team);

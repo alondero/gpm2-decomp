@@ -55,18 +55,18 @@ int strcpy();
 
 void show_pit_stops_page(void)
 {
-    unsigned int this_loop;
-    int saved_4;
-    int e;
+    unsigned int loop;
+    int saved;
+    int y_5;
     char this_text[60];
-    int f;
+    int x;
     int the_threshold;
     int this_dead;
 
-    this_loop = 0;
+    loop = 0;
     this_dead = 0;
     the_threshold = 100;
-    saved_4 = pit_stops_context;
+    saved = pit_stops_context;
     if (network.mode != 0) {
         remove_system_menu();
     }
@@ -80,11 +80,11 @@ void show_pit_stops_page(void)
     load_file("pitbutts.edy", control_pictures, 0xb9a0);
     memcpy((void *)(scratch_buffer + 0x7bc0), (void *)((int)&cars[page_choice_3]), 0x606);
     chosen_repair = 0xffffffff;
-    if ((saved_4 != 0) && ((race_flags & 0x200) != 0)) {
-        for (; this_loop < 4; this_loop = this_loop + 1) {
-            if ((chassis[page_choice_1][page_choice_2].condition[(unsigned int)(unsigned char)(&damaged_components)[this_loop]] < 0x19) &&
-                (chassis[page_choice_1][page_choice_2].condition[(unsigned int)(unsigned char)(&damaged_components)[this_loop]] < the_threshold)) {
-                chosen_repair = this_loop;
+    if ((saved != 0) && ((race_flags & 0x200) != 0)) {
+        for (; loop < 4; loop = loop + 1) {
+            if ((chassis[page_choice_1][page_choice_2].condition[(unsigned int)(unsigned char)(&damaged_components)[loop]] < 0x19) &&
+                (chassis[page_choice_1][page_choice_2].condition[(unsigned int)(unsigned char)(&damaged_components)[loop]] < the_threshold)) {
+                chosen_repair = loop;
                 the_threshold = chassis[page_choice_1][page_choice_2].condition[(unsigned int)(unsigned char)(&damaged_components)[chosen_repair]];
             }
         }
@@ -104,22 +104,22 @@ void show_pit_stops_page(void)
     add_text_field(0x65, 0x5f, 0x8d, 0x73, 0, 2, this_text, 0);
     add_control(0, "", 0xa2, 0x5f, 2, 0, 0, 0, 8);
     add_control(0, "", 0x8e, 0x5f, 2, 0, 0, 0, 0x10);
-    for (this_loop = 0; (int)this_loop < 8; this_loop = this_loop + 1) {
-        add_control(0, "", 0x84, this_loop * 0x16 + 0xde, 2, 0, 0, 0, 0x20);
+    for (loop = 0; (int)loop < 8; loop = loop + 1) {
+        add_control(0, "", 0x84, loop * 0x16 + 0xde, 2, 0, 0, 0, 0x20);
     }
-    f = 0x38;
-    e = 0xab;
-    for (this_loop = 0; (int)this_loop < 4; this_loop = this_loop + 1) {
-        add_control(0, "", f, e, 1, 0, 0,
-            0xd - (((cars[page_choice_3].pit_lap[this_loop] ==
+    x = 0x38;
+    y_5 = 0xab;
+    for (loop = 0; (int)loop < 4; loop = loop + 1) {
+        add_control(0, "", x, y_5, 1, 0, 0,
+            0xd - (((cars[page_choice_3].pit_lap[loop] ==
             0xff) ? -1 : 0) & 2), 0x8000);
         sprintf(this_text, "%d",
-            (unsigned int)cars[page_choice_3].pit_lap[this_loop]);
-        add_text_field(f + 0x15, e, f + 0x3d, e + 0x12, 0, 2, this_text, 0);
-        if (cars[page_choice_3].pit_lap[this_loop] == 0xff) {
+            (unsigned int)cars[page_choice_3].pit_lap[loop]);
+        add_text_field(x + 0x15, y_5, x + 0x3d, y_5 + 0x12, 0, 2, this_text, 0);
+        if (cars[page_choice_3].pit_lap[loop] == 0xff) {
             disable_control(control_count - 1);
         }
-        f = f + 0x4a;
+        x = x + 0x4a;
     }
     add_control(0, "", 500, 0x199, 2, 0x401b, 1, 3, 0);
     add_control(0xc, "", 0x1ae, 0x199, 2, 0x20, 1, 5, 0);
@@ -147,8 +147,8 @@ void show_pit_stops_page(void)
         add_control(0, "", 0x23a, 0x9f, 0, 0, 0, 0xd, 0);
     }
     if (cars[page_choice_3].status >= 8) {
-        for (this_loop = 2; (int)this_loop < control_count; this_loop = this_loop + 1) {
-            disable_control(this_loop);
+        for (loop = 2; (int)loop < control_count; loop = loop + 1) {
+            disable_control(loop);
         }
     }
     show_page(0);

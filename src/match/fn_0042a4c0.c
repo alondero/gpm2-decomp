@@ -19,7 +19,7 @@ extern int memcpy();
 
 void draw_formula_one_driver(int control, int redraw)
 {
-    int the_buffer;
+    struct driver *driver_index;
     int the_driver;
     int x;
 
@@ -27,16 +27,16 @@ void draw_formula_one_driver(int control, int redraw)
         shade_area((control - 2) % 4 * 0x96 + 0x2d, (control - 2) / 4 * 0x11 + 0x46, 0x6c, 0x10, 0x700);
     }
     the_driver = panel_controls[control].value;
-    the_buffer = (int)(&drivers[the_driver]);
+    driver_index = &drivers[the_driver];
     if (marked_driver_row == control) {
         text_colour = 0xdc;
-        memcpy(&drivers[78], the_buffer, 0xae);
+        memcpy(&drivers[78], driver_index, 0xae);
     }
     else {
         text_colour = 0xb;
     }
-    x = draw_text(driver_name_from_byte(*(char *)(the_buffer)), (control - 2) % 4 * 0x96 + 0x2d, (control - 2) / 4 * 0x11 + 0x46, 0);
-    if (*(unsigned char *)(the_buffer + 0x30) != 0) {
+    x = draw_text(driver_name_from_byte(driver_index->id), (control - 2) % 4 * 0x96 + 0x2d, (control - 2) / 4 * 0x11 + 0x46, 0);
+    if (driver_index->pays_to_drive != 0) {
         draw_text("  *", x, (control - 2) / 4 * 0x11 + 0x46, 0);
     }
     if (redraw != 0) {

@@ -13,7 +13,7 @@ void set_race_slider(unsigned int setting, int value)
     int this_quickness;
     int the_highest;
 
-    pit_wish = (unsigned char *)((int)&cars[focus_car].pit_wish);
+    pit_wish = &cars[focus_car].pit_wish;
     this_quickness = 0;
     if (value < 0) {
         value = 0;

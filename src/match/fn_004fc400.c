@@ -79,9 +79,9 @@ void finish_test_run(int was_completed)
     if (the_cache != (char *)0x0) {
         *the_cache = 0;
     }
-    rec_4->time.minutes = last_lap_times[testing_car].minutes;
-    rec_4->time.seconds = last_lap_times[testing_car].seconds;
-    rec_4->time.fraction = last_lap_times[testing_car].fraction;
+    rec_4->time.minutes = last_lap_times[testing_car].time[MINUTES];
+    rec_4->time.seconds = last_lap_times[testing_car].time[SECONDS];
+    rec_4->time.fraction = last_lap_times[testing_car].time[FRACTION];
     rec_4->was_completed = was_completed;
     if (chassis[(int)player_team][test_seat].set_up_faults != 0) {
         out_3->text = 0x2723;

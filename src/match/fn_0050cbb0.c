@@ -7,9 +7,9 @@ int rand();
 
 void wear_in_tyres(int car)
 {
-    int tyres;
+    struct tyre_set *tyre_set;
 
-    tyres = (int)&cars[car].tyres[cars[car].tyre_set];
-    *(char *)(tyres + 1) = 3;
-    *(char *)(tyres + 2) = rand() * 10 / 0x7fff + 0x23;
+    tyre_set = &cars[car].tyres[cars[car].tyre_set];
+    tyre_set->laps = 3;
+    tyre_set->condition = rand() * 10 / 0x7fff + 0x23;
 }

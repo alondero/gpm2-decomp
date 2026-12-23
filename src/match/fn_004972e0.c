@@ -26,10 +26,6 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
 extern short track_number;
 extern short focus_car;
 extern short first_finisher;
@@ -90,7 +86,7 @@ char finish_lap(int car)
     char text_d[100];
     unsigned char *lap;
     char text_4[100];
-    unsigned char *the_lap;
+    struct lap_time *the_lap;
     int k;
 
     the_lap = &lap_times[car][(unsigned int)cars[car].lap];
@@ -280,13 +276,13 @@ char finish_lap(int car)
         cars[car].team;
     last_lap_times[car].laps =
         (unsigned short)cars[car].lap;
-    last_lap_times[car].hours =
+    last_lap_times[car].time[HOURS] =
         cars[car].lap_hours;
-    last_lap_times[car].minutes =
+    last_lap_times[car].time[MINUTES] =
         cars[car].lap_minutes;
-    last_lap_times[car].seconds =
+    last_lap_times[car].time[SECONDS] =
         cars[car].lap_seconds;
-    last_lap_times[car].fraction =
+    last_lap_times[car].time[FRACTION] =
         cars[car].lap_fraction;
     race_times[car].driver =
         cars[car].driver;
@@ -299,35 +295,35 @@ char finish_lap(int car)
         send_race_action(0, car, 0x6b, 0, 0);
     }
     if (1 < cars[car].lap) {
-        race_times[car].fraction =
-            race_times[car].fraction +
+        race_times[car].time[FRACTION] =
+            race_times[car].time[FRACTION] +
             cars[car].lap_fraction;
-        while (race_times[car].fraction >= 1000) {
-            race_times[car].fraction -= 1000;
-            race_times[car].seconds++;
+        while (race_times[car].time[FRACTION] >= 1000) {
+            race_times[car].time[FRACTION] -= 1000;
+            race_times[car].time[SECONDS]++;
         }
-        race_times[car].seconds =
-            race_times[car].seconds +
+        race_times[car].time[SECONDS] =
+            race_times[car].time[SECONDS] +
             cars[car].lap_seconds;
-        while (race_times[car].seconds >= 0x3c) {
-            race_times[car].seconds -= 0x3c;
-            race_times[car].minutes++;
+        while (race_times[car].time[SECONDS] >= 0x3c) {
+            race_times[car].time[SECONDS] -= 0x3c;
+            race_times[car].time[MINUTES]++;
         }
-        race_times[car].minutes =
-            race_times[car].minutes +
+        race_times[car].time[MINUTES] =
+            race_times[car].time[MINUTES] +
             cars[car].lap_minutes;
-        while (race_times[car].minutes >= 0x3c) {
-            race_times[car].minutes -= 0x3c;
-            race_times[car].hours++;
+        while (race_times[car].time[MINUTES] >= 0x3c) {
+            race_times[car].time[MINUTES] -= 0x3c;
+            race_times[car].time[HOURS]++;
         }
         cars[car].race_hours =
-            race_times[car].hours;
+            race_times[car].time[HOURS];
         cars[car].race_minutes =
-            race_times[car].minutes;
+            race_times[car].time[MINUTES];
         cars[car].race_seconds =
-            race_times[car].seconds;
+            race_times[car].time[SECONDS];
         cars[car].race_fraction =
-            race_times[car].fraction;
+            race_times[car].time[FRACTION];
         (&lap_positions)[car * 0x5a + (unsigned int)cars[car].lap - 1] =
             cars[car].position;
     }
@@ -336,15 +332,15 @@ char finish_lap(int car)
     *(unsigned short *)(lap + 4) = cars[car].race_minutes;
     *(unsigned short *)(lap + 6) = cars[car].race_seconds;
     *(unsigned short *)(lap + 8) = cars[car].race_fraction;
-    *(unsigned short *)(the_lap + 4) = cars[car].lap_minutes;
-    *(unsigned short *)(the_lap + 6) = cars[car].lap_seconds;
-    *(unsigned short *)(the_lap + 8) = cars[car].lap_fraction;
+    the_lap->minutes = cars[car].lap_minutes;
+    the_lap->seconds = cars[car].lap_seconds;
+    the_lap->fraction = cars[car].lap_fraction;
     if ((cars[car].laps_since_pit <= 0) ||
         (cars[car].lap <= 1)) {
-        the_lap[0xb] = 0;
+        the_lap->is_clean = 0;
         goto lap_valid_done;
     }
-    the_lap[0xb] = 1;
+    the_lap->is_clean = 1;
 lap_valid_done:
     if (((teams[cars[car].team].control == 1) &&
         (3 < cars[car].lap)) &&
@@ -441,9 +437,9 @@ lap_valid_done:
         }
         if ((((session_type == 5) && (cars[car].laps_since_pit >= 1)) &&
             (0 < cars[car].lap_minutes)) &&
-            (time_is_faster(0, (int)last_lap_times[car].minutes,
-            (int)last_lap_times[car].seconds,
-            (int)last_lap_times[car].fraction, 0, (int)session_track.lap_record_minutes,
+            (time_is_faster(0, (int)last_lap_times[car].time[MINUTES],
+            (int)last_lap_times[car].time[SECONDS],
+            (int)last_lap_times[car].time[FRACTION], 0, (int)session_track.lap_record_minutes,
             (int)session_track.lap_record_seconds, (int)session_track.lap_record_fraction) != 0)) {
             if (two_cars_view_on != 0) {
                 play_commentary(0x33, 0, 1, (int)drivers[cars[car].driver].id, (int)current_track.country, 0, 0);

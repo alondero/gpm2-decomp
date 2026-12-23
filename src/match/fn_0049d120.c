@@ -9,13 +9,13 @@ int aid_wears_out(int line);
 unsigned int driver_aids_are_outdated(int team, int seat)
 {
     int i;
-    unsigned char *p;
+    struct chassis *the_car_chassis;
 
-    p = chassis[team][seat].part;
+    the_car_chassis = &chassis[team][seat];
     for (i = 0; i < 9; i = i + 1) {
         if (((aid_wears_out(i) == 1) &&
-            (((unsigned int)*(unsigned short *)(p + 0x14) & (1 << i)) != 0)) &&
-            (teams[team].line_progress[i] / 10 > (unsigned char)p[6] + 1)) {
+            (((unsigned int)the_car_chassis->driver_aids & (1 << i)) != 0)) &&
+            (teams[team].line_progress[i] / 10 > (unsigned char)the_car_chassis->part[6] + 1)) {
             return 1;
         }
     }

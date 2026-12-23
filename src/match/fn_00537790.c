@@ -13,39 +13,37 @@ __declspec(dllimport) int __stdcall DispatchMessageA(int);
 
 int wait_for_messages(int timeout)
 {
+    int pp;
+    int timer_6;
     struct {
-        int callback;
-        struct {
-            int hwnd;
-            int message;
-            int wparam;
-            int lparam;
-            int time;
-            int x;
-            int y;
-        } msg;
-        int pp;
-        int timer;
-    } s;
+        int hwnd;
+        int message;
+        int wparam;
+        int lparam;
+        int time;
+        int x;
+        int y;
+    } msg;
+    int the_callback;
 
-    s.pp = 0;
-    s.callback = (int)message_wait_is_over;
-    s.timer = SetTimer(0, 0, timeout & 0xffff, s.callback);
+    pp = 0;
+    the_callback = (int)message_wait_is_over;
+    timer_6 = SetTimer(0, 0, timeout & 0xffff, the_callback);
     dde_answer_was_empty = 1;
     dde_wait_is_over = 0;
     while (dde_waiting != 0) {
         if (dde_wait_is_over != 0) {
             break;
         }
-        if (PeekMessageA((int)&s.msg, 0, 0, 0, 1) != 0) {
-            if (s.msg.message == 0x10 || s.msg.message == 0x400) {
+        if (PeekMessageA((int)&msg, 0, 0, 0, 1) != 0) {
+            if (msg.message == 0x10 || msg.message == 0x400) {
                 continue;
             }
-            TranslateMessage((int)&s.msg);
-            DispatchMessageA((int)&s.msg);
+            TranslateMessage((int)&msg);
+            DispatchMessageA((int)&msg);
         } else {
         }
     }
-    KillTimer(0, s.timer);
+    KillTimer(0, timer_6);
     return dde_answer_was_empty;
 }

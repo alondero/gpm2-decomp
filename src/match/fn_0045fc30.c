@@ -41,14 +41,14 @@ int strcpy();
 
 unsigned int copy_car_plans(int team, int seat, int other_team, int other_seat)
 {
-    int the_base;
+    struct chassis *car_chassis;
     int ret_2;
     char text_9[200];
     int loop_2;
     int result_2;
 
     ret_2 = 1;
-    the_base = (int)(chassis[team][seat].part);
+    car_chassis = &chassis[team][seat];
     if ((session_type != 0) && (car_is_running(other_team * 3 + other_seat) != 0)) {
         if (other_seat == 2) {
             show_message_box(main_window, load_text(0x3baf), load_title(0x1af8), 0);
@@ -59,27 +59,27 @@ unsigned int copy_car_plans(int team, int seat, int other_team, int other_seat)
         }
         return 0;
     }
-    result_2 = setup_change_work((int)(chassis[other_team][other_seat].part), the_base);
+    result_2 = setup_change_work((int)(chassis[other_team][other_seat].part), car_chassis);
     if (mechanics_have_work(page_choice_1, result_2) == 0) {
         show_message_box(main_window, load_text(0x3b95), load_title(0x1af8), 0);
         return 0;
     }
     else {
-        chassis[other_team][other_seat].gears = *(unsigned short *)(the_base + 0x2a);
-        chassis[other_team][other_seat].front_wing = *(unsigned short *)(the_base + 0x16);
-        chassis[other_team][other_seat].rear_wing = *(unsigned short *)(the_base + 0x18);
-        chassis[other_team][other_seat].tyre_pressure = *(unsigned short *)(the_base + 0x1a);
-        chassis[other_team][other_seat].brake_balance = *(unsigned short *)(the_base + 0x2c);
+        chassis[other_team][other_seat].gears = car_chassis->gears;
+        chassis[other_team][other_seat].front_wing = car_chassis->front_wing;
+        chassis[other_team][other_seat].rear_wing = car_chassis->rear_wing;
+        chassis[other_team][other_seat].tyre_pressure = car_chassis->tyre_pressure;
+        chassis[other_team][other_seat].brake_balance = car_chassis->brake_balance;
         for (loop_2 = 0; loop_2 < 7; loop_2 = loop_2 + 1) {
             chassis[other_team][other_seat].gear_ratio[loop_2] =
-                *(unsigned short *)(the_base + loop_2 * 2 + 0x1c);
+                car_chassis->gear_ratio[loop_2];
         }
         for (loop_2 = 0; loop_2 < 4; loop_2 = loop_2 + 1) {
-            *((unsigned char *)((int)chassis[other_team][other_seat].suspension) + loop_2) = *(unsigned char *)(loop_2 + the_base + 0x89);
+            *((unsigned char *)((int)chassis[other_team][other_seat].suspension) + loop_2) = car_chassis->suspension[loop_2];
         }
-        chassis[other_team][other_seat].suspension_error = *(unsigned char *)(the_base + 0x8d);
-        chassis[other_team][other_seat].centre_of_gravity = *(unsigned short *)(the_base + 0x72);
-        chassis[other_team][other_seat].ballast = *(unsigned short *)(the_base + 0x76);
+        chassis[other_team][other_seat].suspension_error = car_chassis->suspension_error;
+        chassis[other_team][other_seat].centre_of_gravity = car_chassis->centre_of_gravity;
+        chassis[other_team][other_seat].ballast = car_chassis->ballast;
         chassis[other_team][other_seat].weight = chassis_parts_score(other_team, other_seat);
         if (other_team == team) {
             strcpy((char *)((int)teams[other_team].setup_name[other_seat]),

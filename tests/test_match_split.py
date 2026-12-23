@@ -64,7 +64,7 @@ def test_spellings_that_only_served_the_structure_can_go():
 
 @pytest.mark.parametrize("change", [
     ("_f.kind = 1;", "h(&_f);"),                               # the structure is used as a whole
-    ("int text;", "struct { int a; } text;"),
+    ("int text;", "struct { int a; } text; HUGE_TYPE other;"),      # a member of unknown size
 ])
 def test_frames_that_are_real_structures_are_left_alone(change):
     assert match_split.read_frame(FRAME.replace(*change)) is None
@@ -221,3 +221,88 @@ struct range {
 };
 """)
     assert known["part_condition"].size == 6 and known["range"].size == 20
+
+
+NESTED = """void f(int team)
+{
+#pragma pack(push, 1)
+    struct {
+        int text;
+        struct {
+            char kind;
+            char place;
+            short speed;
+            int score;
+        } rows[4];
+        int count;
+    } _f;
+#pragma pack(pop)
+
+    _f.count = team;
+    _f.rows[_f.count].score = _f.text;
+    send_packet(0x65, 0, 0xfe, 0, (int)&_f.rows[0].kind, _f.count * 8);
+}
+"""
+
+
+def test_a_structure_inside_the_frame_becomes_one_local():
+    """It is also how a reader marks a packet whose length is not a constant."""
+    frame = match_split.read_frame(NESTED)
+    assert [part.name for part in frame.slots] == ["count", "rows", "text"]
+    text = match_split.rewrite(frame, (0, 1, 2))
+    count, rows, words = match_split.choose_names(frame, (0, 1, 2))
+    assert "            int score;\n        } %s[4];\n" % rows not in text and "        int score;\n    } %s[4];\n" % rows in text
+    assert "%s[%s].score = %s;" % (rows, count, words) in text and "_f" not in text and "pragma" not in text
+
+
+def test_a_structure_inside_the_frame_keeps_its_packing():
+    text = NESTED.replace("            short speed;\n", "            short speed;\n            char odd;\n")
+    frame = match_split.read_frame(text)
+    assert "#pragma pack(push, 1)" in next(part for part in frame.slots if part.name == "rows").declaration
+
+
+BRUSH = """void f(int team)
+{
+#pragma pack(push, 1)
+    struct {
+        int i;
+        int style;
+        int colour;
+        int hatch;
+        int count;
+    } _f;
+#pragma pack(pop)
+
+    _f.style = 1;
+    _f.i = _f.count;
+    g(CreateBrushIndirect((int)&_f.style));
+}
+"""
+
+
+def test_a_structure_that_windows_reads_stays_together():
+    frame = match_split.read_frame(BRUSH)
+    assert [part.inside for part in frame.slots if part.inside] == [["style", "colour", "hatch"]]
+    assert match_split.overruns("void f(int team)\n{\n    int style;\n\n    CreateBrushIndirect((int)&style);\n}\n") == {"style": 12}
+
+
+def test_the_command_says_how_much_mci_reads():
+    call = "void f(int team)\n{\n    int from;\n\n    mciSendCommandA(device, 0x806, 1, (int)&from);\n}\n"
+    assert match_split.overruns(call) == {"from": 12}
+
+
+def test_windows_types_have_a_size():
+    text = FRAME.replace("int text;", "PALETTEENTRY colours[256];\n        LONG text;")
+    assert [part.name for part in match_split.read_frame(text).slots][-2:] == ["text", "colours"]
+
+
+@pytest.mark.parametrize("statement", ["*(_copy_12 *)(first) = *(_copy_12 *)g();", "*(_copy_12 *)first = *(_copy_12 *)g();",
+                                       "send_fast_packet(0x3b, (int)&first[0], 12, 0);"])
+def test_a_copy_through_a_typedef_is_a_copy(statement):
+    text = "typedef struct { unsigned char b[12]; } _copy_12;\n\nvoid f(int team)\n{\n    int first[2];\n\n    %s\n}\n" % statement
+    assert match_split.overruns(text) == {"first": 12}
+
+
+def test_the_address_of_a_marked_packet_may_have_any_length():
+    text = NESTED.replace("} rows[4];", "} packet;").replace("(int)&_f.rows[0].kind", "(int)&_f.packet").replace("_f.rows[_f.count].", "_f.packet.")
+    assert [part.name for part in match_split.read_frame(text).slots] == ["count", "packet", "text"]

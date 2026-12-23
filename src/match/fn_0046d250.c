@@ -5,45 +5,45 @@
 
 int pack_car_setup(int buffer, int team, int seat)
 {
-    int this_part;
+    struct chassis *car_chassis;
     int f;
 
-    this_part = (int)(chassis[team][seat].part);
+    car_chassis = &chassis[team][seat];
     *(int *)(buffer) = team;
     buffer += 4;
     *(int *)(buffer) = seat;
     buffer += 4;
     *(int *)(buffer) = 7;
     buffer += 4;
-    *(int *)(buffer) = *(short *)(this_part + 0x2a);
+    *(int *)(buffer) = car_chassis->gears;
     buffer += 4;
     for (f = 0; f < 7; f++) {
-        *(int *)(buffer) = *(short *)(this_part + f * 2 + 0x1c);
+        *(int *)(buffer) = car_chassis->gear_ratio[f];
         buffer += 4;
     }
-    *(int *)(buffer) = *(short *)(this_part + 0x1a);
+    *(int *)(buffer) = car_chassis->tyre_pressure;
     buffer += 4;
-    *(int *)(buffer) = *(short *)(this_part + 0x16);
+    *(int *)(buffer) = car_chassis->front_wing;
     buffer += 4;
-    *(int *)(buffer) = *(short *)(this_part + 0x18);
+    *(int *)(buffer) = car_chassis->rear_wing;
     buffer += 4;
-    *(int *)(buffer) = *(short *)(this_part + 0x1a);
+    *(int *)(buffer) = car_chassis->tyre_pressure;
     buffer += 4;
-    *(int *)(buffer) = *(short *)(this_part + 0x72);
+    *(int *)(buffer) = car_chassis->centre_of_gravity;
     buffer += 4;
-    *(int *)(buffer) = *(short *)(this_part + 0x76);
+    *(int *)(buffer) = car_chassis->ballast;
     buffer += 4;
-    *(int *)(buffer) = *(short *)(this_part + 0x74);
+    *(int *)(buffer) = car_chassis->weight;
     buffer += 4;
-    *(int *)(buffer) = *(short *)(this_part + 0x2c);
+    *(int *)(buffer) = car_chassis->brake_balance;
     buffer += 4;
-    *(int *)(buffer) = *(unsigned char *)(this_part + 0x89);
+    *(int *)(buffer) = car_chassis->suspension[0];
     buffer += 4;
-    *(int *)(buffer) = *(unsigned char *)(this_part + 0x8a);
+    *(int *)(buffer) = car_chassis->suspension[1];
     buffer += 4;
-    *(int *)(buffer) = *(unsigned char *)(this_part + 0x8b);
+    *(int *)(buffer) = car_chassis->suspension[2];
     buffer += 4;
-    *(int *)(buffer) = *(unsigned char *)(this_part + 0x8c);
+    *(int *)(buffer) = car_chassis->suspension[3];
     buffer += 4;
     return buffer;
 }

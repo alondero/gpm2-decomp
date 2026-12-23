@@ -7,7 +7,7 @@ int last_split_passed(int car)
 {
     int best_hours;
     int the_result;
-    int split_time;
+    short *split_time;
     int minutes_2;
     int this_fraction;
     int unread_o;
@@ -27,31 +27,31 @@ int last_split_passed(int car)
         result_k = the_result;
         switch (i) {
         case 0:
-            split_time = (int)cars[car].time_at_line;
+            split_time = cars[car].time_at_line;
             break;
         case 1:
-            split_time = (int)cars[car].time_at_split_1;
+            split_time = cars[car].time_at_split_1;
             break;
         case 2:
-            split_time = (int)cars[car].time_at_split_2;
+            split_time = cars[car].time_at_split_2;
             break;
         }
-        if (*(short *)(split_time) != -1) {
-            if (*(short *)(split_time + 2) > best_hours) {
+        if (*split_time != -1) {
+            if (split_time[1] > best_hours) {
                 the_result = i;
             }
             else {
-                if (*(short *)(split_time + 2) == best_hours) {
-                    if (*(short *)(split_time + 4) > minutes_2) {
+                if (split_time[1] == best_hours) {
+                    if (split_time[2] > minutes_2) {
                         the_result = i;
                     }
                     else {
-                        if (*(short *)(split_time + 4) == minutes_2) {
-                            if (*(short *)(split_time + 6) > seconds) {
+                        if (split_time[2] == minutes_2) {
+                            if (split_time[3] > seconds) {
                                 the_result = i;
                             }
                             else {
-                                if (*(short *)(split_time + 6) == seconds && *(short *)(split_time + 8) > this_fraction) {
+                                if (split_time[3] == seconds && split_time[4] > this_fraction) {
                                     the_result = i;
                                 }
                             }
@@ -60,10 +60,10 @@ int last_split_passed(int car)
                 }
             }
             if (result_k != the_result) {
-                best_hours = *(short *)(split_time + 2);
-                minutes_2 = *(short *)(split_time + 4);
-                seconds = *(short *)(split_time + 6);
-                this_fraction = *(short *)(split_time + 8);
+                best_hours = split_time[1];
+                minutes_2 = split_time[2];
+                seconds = split_time[3];
+                this_fraction = split_time[4];
             }
         }
     }

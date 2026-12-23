@@ -3,6 +3,9 @@
 
 #include "network_state.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern unsigned char session_type;
 extern unsigned char stages_to_play;
 extern int panel_control;
@@ -26,10 +29,10 @@ void race_stages_panel_action(void)
         return;
     default:
         if ((stages_to_play >> panel_control - 1 & 1) != 0) {
-            stages_to_play = ((&stages_to_play)[0] + 0) & ~(1 << panel_control - 1);
+            stages_to_play = (stages_to_play + 0) & ~(1 << panel_control - 1);
         }
         else {
-            stages_to_play = (stages_to_play + 0) | 1 << panel_control - 1;
+            stages_to_play = stages_to_play | 1 << panel_control - 1;
         }
         toggle_control(panel_control, 2);
         draw_panel_control(panel_control, 0);

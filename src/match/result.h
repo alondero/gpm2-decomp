@@ -15,16 +15,19 @@
 #ifndef RESULT_H
 #define RESULT_H
 
+/* Places in the time of a struct race_result. */
+#define HOURS 0
+#define MINUTES 1
+#define SECONDS 2
+#define FRACTION 3                      /* thousandths of a second */
+
 #pragma pack(push, 1)
 
 struct race_result {
     short driver;                       /* +0x00 index in drivers */
     short team;                         /* +0x02 index in teams; -1 ends the list */
     short laps;                         /* +0x04 laps completed */
-    short hours;                        /* +0x06 */
-    short minutes;                      /* +0x08 */
-    short seconds;                      /* +0x0a */
-    short fraction;                     /* +0x0c thousandths of a second */
+    short time[4];                      /* +0x06 HOURS, MINUTES, SECONDS, FRACTION */
 };
 
 struct finisher {

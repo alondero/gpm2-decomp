@@ -44,19 +44,19 @@ void draw_car_data_page(void)
     char this_text[200];
     int x_5;
     int i;
-    int tyres_k;
+    struct tyre_set *this_fitted_tyres;
     int the_count;
     int x_6;
     int x_2;
     int x_4;
-    int part_9;
+    struct chassis *built_chassis_2;
     int y;
 
     x = 0x32;
     y = 0x3c;
     x_2 = 0xc8;
     x_4 = 0x154;
-    part_9 = (int)(chassis[cars[focus_car].team][cars[focus_car].seat].part);
+    built_chassis_2 = &chassis[cars[focus_car].team][cars[focus_car].seat];
     load_backdrop("dumgame.pcx", 0x104);
     draw_page_background(0x61);
     text_colour = 0xb;
@@ -130,24 +130,24 @@ void draw_car_data_page(void)
     y += 0x20;
     text_colour = 0xdc;
     draw_text(load_text(0x2751), x, y, 0);
-    tyres_k = (int)&cars[focus_car].tyres[cars[focus_car].tyre_set];
+    this_fitted_tyres = &cars[focus_car].tyres[cars[focus_car].tyre_set];
     y += 0x10;
     text_colour = 0xdc;
     x_5 = draw_text(load_text(0x2752), x, y, 0);
     text_colour = 0xb;
-    x_5 = draw_text(*(int *)(tyre_names + *(unsigned char *)(tyres_k) * 4), x_5 + 3, y, 0);
+    x_5 = draw_text(*(int *)(tyre_names + this_fitted_tyres->compound * 4), x_5 + 3, y, 0);
     text_colour = 0xdc;
     x_5 = draw_text(load_text(0x2755), x_2, y, 0);
     text_colour = 0xb;
-    sprintf((int)this_text, "%d %%", *(char *)(tyres_k + 2));
+    sprintf((int)this_text, "%d %%", this_fitted_tyres->condition);
     x_5 = draw_text((int)this_text, x_5 + 3, y, 0);
     text_colour = 0xdc;
-    if (*(char *)(tyres_k + 2) < 0x14) {
-        sprintf((int)this_text, load_text(0x2753), *(char *)(tyres_k + 2));
+    if (this_fitted_tyres->condition < 0x14) {
+        sprintf((int)this_text, load_text(0x2753), this_fitted_tyres->condition);
     }
     else {
-        if (*(char *)(tyres_k + 2) < 0x28) {
-            sprintf((int)this_text, load_text(0x2754), *(char *)(tyres_k + 2));
+        if (this_fitted_tyres->condition < 0x28) {
+            sprintf((int)this_text, load_text(0x2754), this_fitted_tyres->condition);
         }
         else {
             this_text[0] = 0;
@@ -168,7 +168,7 @@ void draw_car_data_page(void)
     y += 0x20;
     text_colour = 0xdc;
     draw_text(load_text(0x2758), x, y, 0);
-    tyres_k = (int)&cars[focus_car].tyres[cars[focus_car].tyre_set];
+    this_fitted_tyres = &cars[focus_car].tyres[cars[focus_car].tyre_set];
     y += 0x10;
     x_5 = draw_text(load_text(0x2759), x, y, 0);
     text_colour = 0xb;
@@ -209,8 +209,8 @@ void draw_car_data_page(void)
     for (component = 0; component <= 7; component++) {
         if (component_has_choice(component) != 0) {
             if (part_can_be_changed(cars[focus_car].team, cars[focus_car].seat, component) != 0) {
-                sprintf((int)this_text, "%d%%", *(short *)(part_9 + component * 2 + 0x2e));
-                draw_range_bar(i, y, 0x64, 0xe, 0x1e, 0xdc, 0, *(short *)(part_9 + component * 2 + 0x2e), 0x64, 1);
+                sprintf((int)this_text, "%d%%", built_chassis_2->condition[component]);
+                draw_range_bar(i, y, 0x64, 0xe, 0x1e, 0xdc, 0, built_chassis_2->condition[component], 0x64, 1);
             }
             else {
                 sprintf((int)this_text, load_text(0x275d));
@@ -241,8 +241,8 @@ void draw_car_data_page(void)
     for (component = 0xb; component < 0x13; component++) {
         if (component_has_choice(component) != 0) {
             if (part_can_be_changed(cars[focus_car].team, cars[focus_car].seat, component) != 0) {
-                sprintf((int)this_text, "%d%%", *(short *)(part_9 + component * 2 + 0x2e));
-                draw_range_bar(i, y, 0x64, 0xe, 0x1e, 0xdc, 0, *(short *)(part_9 + component * 2 + 0x2e), 0x64, 1);
+                sprintf((int)this_text, "%d%%", built_chassis_2->condition[component]);
+                draw_range_bar(i, y, 0x64, 0xe, 0x1e, 0xdc, 0, built_chassis_2->condition[component], 0x64, 1);
             }
             else {
                 sprintf((int)this_text, load_text(0x275d));
@@ -260,11 +260,11 @@ void draw_car_data_page(void)
         y += 0x10;
         draw_text(load_text(0x2778), x, y, 0);
     }
-    if ((*(int *)(part_9 + 0x84) & 2) != 0) {
+    if ((built_chassis_2->set_up_faults & 2) != 0) {
         y += 0x10;
         draw_text(load_text(0x2779), x, y, 0);
     }
-    if ((*(int *)(part_9 + 0x84) & 0x10) != 0) {
+    if ((built_chassis_2->set_up_faults & 0x10) != 0) {
         y += 0x10;
         draw_text(load_text(0x277a), x, y, 0);
     }

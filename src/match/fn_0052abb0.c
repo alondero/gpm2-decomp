@@ -33,7 +33,7 @@ void draw_lap_times_page(void)
     char text_3[8];
     int j;
     int x_j;
-    int lap;
+    struct lap_time *lap;
     int count_l;
     char text[8];
     struct lap_time lap_time_6;
@@ -57,7 +57,7 @@ void draw_lap_times_page(void)
 
     car_n = page_choice_1;
     counter_k = -1;
-    lap = (int)(lap_times[car_n]);
+    lap = lap_times[car_n];
     record_j.unread = 0;
     record_j.count_3 = 0;
     record_i.count_4 = 0;
@@ -85,13 +85,13 @@ void draw_lap_times_page(void)
         draw_text(load_text(0x1b9b), columns[k] + 0x19, 0x28, 0);
     }
     for (k = 0; cars[car_n].lap > k; k++) {
-        if (*(unsigned char *)(lap + 0xb) == 1 && time_is_faster(0, *(short *)(lap + 4), *(short *)(lap + 6), *(short *)(lap + 8), 0, lap_time_6.minutes, lap_time_6.seconds, lap_time_6.fraction) != 0) {
+        if (lap->is_clean == 1 && time_is_faster(0, lap->minutes, lap->seconds, lap->fraction, 0, lap_time_6.minutes, lap_time_6.seconds, lap_time_6.fraction) != 0) {
             counter_k = k;
             lap_time_6 = *(struct lap_time *)(lap);
         }
-        lap += 0xc;
+        lap++;
     }
-    lap = (int)(&lap_times[car_n][1]);
+    lap = &lap_times[car_n][1];
     the_count = 0;
     count_l = the_count;
     x_j = columns[the_count];
@@ -107,9 +107,9 @@ void draw_lap_times_page(void)
             sprintf((int)text_j, "%d.", k);
             draw_text((int)text_j, x_j - text_width((int)text_j, 0), j, 0);
             goto LAB_0052b0da;
-            fraction = lap_times[car_n][0].fraction + *(short *)(lap + 8);
-            sum_seconds_5 = lap_times[car_n][0].seconds + *(short *)(lap + 6);
-            sum_minutes = lap_times[car_n][0].minutes + *(short *)(lap + 4);
+            fraction = lap_times[car_n][0].fraction + lap->fraction;
+            sum_seconds_5 = lap_times[car_n][0].seconds + lap->seconds;
+            sum_minutes = lap_times[car_n][0].minutes + lap->minutes;
             if (fraction >= 0x3e8) {
                 fraction -= 0x3e8;
                 sum_seconds_5++;
@@ -125,11 +125,11 @@ void draw_lap_times_page(void)
             goto LAB_0052b103;
         LAB_0052b0da:
             ;
-            sprintf((int)text_j, "%d:%.2d:%.3d", *(short *)(lap + 4), *(short *)(lap + 6), *(short *)(lap + 8));
+            sprintf((int)text_j, "%d:%.2d:%.3d", lap->minutes, lap->seconds, lap->fraction);
         LAB_0052b103:
             ;
             draw_text((int)text_j, x_j + 0x19, j, 0);
-            if (*(unsigned char *)(lap + 0xb) == 0) {
+            if (lap->is_clean == 0) {
                 if (k == 0) {
                     draw_text((int)text, x_j + 0x5a, j, 0);
                 }
@@ -137,22 +137,22 @@ void draw_lap_times_page(void)
                     draw_text((int)text_3, x_j + 0x5a, j, 0);
                 }
             }
-            record_9.fraction = *(short *)(lap + 8) + record_9.fraction;
+            record_9.fraction = lap->fraction + record_9.fraction;
             while (record_9.fraction >= 0x3e8) {
                 record_9.fraction = record_9.fraction - 0x3e8;
                 record_i.count_5++;
             }
-            record_i.count_5 = *(short *)(lap + 6) + record_i.count_5;
+            record_i.count_5 = lap->seconds + record_i.count_5;
             while (record_i.count_5 >= 0x3c) {
                 record_i.count_5 = record_i.count_5 - 0x3c;
                 record_i.count_4++;
             }
-            record_i.count_4 = *(short *)(lap + 4) + record_i.count_4;
+            record_i.count_4 = lap->minutes + record_i.count_4;
             while (record_i.count_4 >= 0x3c) {
                 record_i.count_4 = record_i.count_4 - 0x3c;
                 record_j.count_3++;
             }
-            lap += 0xc;
+            lap++;
             if (k != 0) {
                 count_l++;
                 if (rows_in_column[the_count] <= count_l) {

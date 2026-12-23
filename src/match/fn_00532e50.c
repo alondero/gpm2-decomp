@@ -279,11 +279,11 @@ void run_race_action(int buffer)
         case 0x6b:
             cars[car_4].position = *(int *)(buffer);
             buffer += 4;
-            last_lap_times[car_4].minutes = *(int *)(buffer);
+            last_lap_times[car_4].time[MINUTES] = *(int *)(buffer);
             buffer += 4;
-            last_lap_times[car_4].seconds = *(int *)(buffer);
+            last_lap_times[car_4].time[SECONDS] = *(int *)(buffer);
             buffer += 4;
-            last_lap_times[car_4].fraction = *(int *)(buffer);
+            last_lap_times[car_4].time[FRACTION] = *(int *)(buffer);
             buffer += 4;
             if (cars[car_4].team == network.player) {
             }

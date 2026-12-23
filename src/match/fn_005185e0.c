@@ -41,9 +41,9 @@ void draw_pit_board_panel(void)
     other_car_7 = 0;
     car_4 = -1;
     car_3 = -1;
-    pit_board_minutes = last_lap_times[page_choice_1].minutes;
-    pit_board_seconds = last_lap_times[page_choice_1].seconds;
-    pit_board_fraction = last_lap_times[page_choice_1].fraction;
+    pit_board_minutes = last_lap_times[page_choice_1].time[MINUTES];
+    pit_board_seconds = last_lap_times[page_choice_1].time[SECONDS];
+    pit_board_fraction = last_lap_times[page_choice_1].time[FRACTION];
     load_backdrop("pitboard.pcx", 0x34);
     text_colour = 0xb;
     draw_big_letters((int)session_track.name, a, q);
@@ -59,9 +59,9 @@ void draw_pit_board_panel(void)
     else {
         q += 0x1b;
     }
-    the_minutes = last_lap_times[page_choice_1].minutes;
-    this_seconds = last_lap_times[page_choice_1].seconds;
-    fraction_6 = last_lap_times[page_choice_1].fraction;
+    the_minutes = last_lap_times[page_choice_1].time[MINUTES];
+    this_seconds = last_lap_times[page_choice_1].time[SECONDS];
+    fraction_6 = last_lap_times[page_choice_1].time[FRACTION];
     sprintf((int)text_j, load_text(0x23bf), the_minutes, this_seconds, fraction_6);
     q += 0x1a;
     draw_big_letters((int)text_j, a, q);

@@ -22,7 +22,7 @@ struct chassis {
     short condition[19];                /* +0x2e percent, by component */
     char unknown_54[2];                 /* +0x54 */
     unsigned char laps_used[20];        /* +0x56 by component, laps since it was fitted; 0 brings "%s needs testing." */
-    char unknown_6a[8];                 /* +0x6a */
+    char name[8];                       /* +0x6a two letters, a year of two digits and a number (fn_00430bb0) */
     short centre_of_gravity;            /* +0x72 */
     short weight;                       /* +0x74 FUN_00459eb0 */
     short ballast;                      /* +0x76 */

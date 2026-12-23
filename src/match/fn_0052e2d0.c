@@ -12,58 +12,57 @@ unsigned int send_packet(int type, int send_options, int target, unsigned int fl
 
 void send_lap_times(void)
 {
-    struct frame {
-        int place;
+    struct lap_time *the_lap;
+    int car;
+    struct {
         unsigned char count;
-        unsigned char packet [351];
-        unsigned char *packet_end;
-        int car;
-        struct lap_time *lap;
-    } f;
+        unsigned char values[351];
+    } packet;
+    unsigned char *packet_end;
+    int the_place;
 
-    f.packet_end = f.packet;
+    packet_end = packet.values;
     if (((network.mode != 0) && (network.player == 0)) && (session_type == 5)) {
-        f.count = 0;
-        for (f.place = 0; f.place < 0x1a; f.place = f.place + 1) {
-            f.car = car_in_place(f.place);
-            if (cars[f.car].position == f.place) {
-                f.lap = &race_time_at_lap[f.car][cars[f.car].lap - 1];
-                *f.packet_end = (unsigned char)f.car;
-                f.packet_end = f.packet_end + 1;
-                *f.packet_end = cars[f.car].laps_since_pit;
-                f.packet_end = f.packet_end + 1;
-                *f.packet_end = cars[f.car].lap;
-                f.packet_end = f.packet_end + 1;
-                if ((f.lap->minutes == f.lap->seconds) &&
-                    ((f.lap->minutes == 0 && (1 < cars[f.car].lap))))
+        packet.count = 0;
+        for (the_place = 0; the_place < 0x1a; the_place = the_place + 1) {
+            car = car_in_place(the_place);
+            if (cars[car].position == the_place) {
+                the_lap = &race_time_at_lap[car][cars[car].lap - 1];
+                *packet_end = (unsigned char)car;
+                packet_end = packet_end + 1;
+                *packet_end = cars[car].laps_since_pit;
+                packet_end = packet_end + 1;
+                *packet_end = cars[car].lap;
+                packet_end = packet_end + 1;
+                if ((the_lap->minutes == the_lap->seconds) && ((the_lap->minutes == 0 && (1 < cars[car].lap))))
                 {
-                    *f.packet_end = 0x85;
-                    f.packet_end = f.packet_end + 1;
+                    *packet_end = 0x85;
+                    packet_end = packet_end + 1;
                 }
                 else {
-                    *f.packet_end = cars[f.car].state;
-                    f.packet_end = f.packet_end + 1;
+                    *packet_end = cars[car].state;
+                    packet_end = packet_end + 1;
                 }
-                *f.packet_end = f.lap->hours;
-                f.packet_end = f.packet_end + 1;
-                *f.packet_end = f.lap->minutes;
-                f.packet_end = f.packet_end + 1;
-                *f.packet_end = f.lap->seconds;
-                f.packet_end = f.packet_end + 1;
-                *f.packet_end = f.lap->fraction;
-                f.packet_end = f.packet_end + 1;
-                *f.packet_end = (char)(f.lap->fraction >> 8);
-                f.packet_end = f.packet_end + 1;
-                f.count++;
+                *packet_end = the_lap->hours;
+                packet_end = packet_end + 1;
+                *packet_end = the_lap->minutes;
+                packet_end = packet_end + 1;
+                *packet_end = the_lap->seconds;
+                packet_end = packet_end + 1;
+                *packet_end = the_lap->fraction;
+                packet_end = packet_end + 1;
+                *packet_end = (char)(the_lap->fraction >> 8);
+                packet_end = packet_end + 1;
+                packet.count++;
             }
             else {
                 goto first_scan_done;
             }
         }
     first_scan_done:
-        for (f.place = 1; network.players > f.place; f.place = f.place + 1) {
-            if ((((unsigned int)lap_time_watchers + 0) & (1 << *(&f.place))) != 0) {
-                send_packet(0x43, 0, f.place, 0, &f.count, (int)f.packet_end - (int)&f.count);
+        for (the_place = 1; network.players > the_place; the_place = the_place + 1) {
+            if ((((unsigned int)lap_time_watchers) & (1 << *(&the_place))) != 0) {
+                send_packet(0x43, 0, the_place, 0, &packet.count, (int)packet_end - (int)&packet.count);
             }
         }
     }

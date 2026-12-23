@@ -35,40 +35,40 @@ int strlen();
 
 void share_waiting_cars(void)
 {
-    struct frame {
-        int count;
-        int i;
-        unsigned char data;
+    int the_count;
+    size_t the_size;
+    int the_cars_waiting;
+    int j;
+    char *place;
+    int team_2;
+    struct {
+        unsigned char count;
         char records [523];
-        size_t size;
-        char *place;
-        int team;
-        int cars_waiting;
-    } f;
+    } packet;
 
-    f.cars_waiting = cars_out_waiting();
-    if (((f.cars_waiting == 0) || (race_view_on == 0))) goto function_end;
+    the_cars_waiting = cars_out_waiting();
+    if (((the_cars_waiting == 0) || (race_view_on == 0))) goto function_end;
     if ((((int)page_draw == (int)draw_pit_stops_page) || (windows[0].page_draw == (int)draw_pit_stops_page))) goto function_end;
     {
         if ((network.mode != 0) && (network.player == 0)) {
-            for (f.team = 1; f.team < network.players; f.team = f.team + 1) {
-                f.i = 0;
-                f.size = 0xc;
-                f.place = f.records;
-                f.count = 0;
-                f.data = (unsigned char)f.cars_waiting;
-                for (f.i = 0; f.i < (int)(unsigned int)f.data; f.i = f.i + 1) {
-                    if (cars[cars_out[f.i].car].team ==
-                        f.team) {
-                        memcpy(f.place, &cars_out[f.i], f.size);
-                        f.place = f.place + f.size;
-                        f.count = f.count + 1;
+            for (team_2 = 1; team_2 < network.players; team_2 = team_2 + 1) {
+                j = 0;
+                the_size = 0xc;
+                place = packet.records;
+                the_count = 0;
+                packet.count = (unsigned char)the_cars_waiting;
+                for (j = 0; j < (int)(unsigned int)packet.count; j = j + 1) {
+                    if (cars[cars_out[j].car].team ==
+                        team_2) {
+                        memcpy(place, &cars_out[j], the_size);
+                        place = place + the_size;
+                        the_count = the_count + 1;
                     }
                 }
-                strcpy(f.place, &car_out_text);
-                f.place = f.place + strlen(&car_out_text) + 1;
-                if (f.count != 0) {
-                    send_packet(0x3c, 0, 0xfd, 0, &f.data, (int)f.place - (int)&f.data);
+                strcpy(place, &car_out_text);
+                place = place + strlen(&car_out_text) + 1;
+                if (the_count != 0) {
+                    send_packet(0x3c, 0, 0xfd, 0, &packet.count, (int)place - (int)&packet.count);
                 }
             }
         }

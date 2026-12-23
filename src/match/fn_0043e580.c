@@ -31,28 +31,28 @@ void show_customise_driver_panel(void)
     int x2_3;
     int x1_3;
     char this_text[72];
-    int this_loop;
-    int f;
+    int loop;
+    int y;
 
     x1_3 = 0x82;
     x2_3 = 0x159;
-    f = 0x32;
+    y = 0x32;
     sprintf(this_text, load_text(0x11b2), driver_name(page_choice_2));
     open_panel(this_text, 0x220, 0x140, 8, draw_customise_driver_panel, customise_driver_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
     add_customise_buttons(2);
-    for (this_loop = 0; this_loop < 6; this_loop = this_loop + 1) {
-        add_panel_control(1, "", x1_3, f, 2, 0, 0xe, 0, 0x10);
-        add_panel_control(2, "", x1_3 + 100, f, 2, 0, 0xe, 0, 8);
-        f = f + 0x14;
+    for (loop = 0; loop < 6; loop = loop + 1) {
+        add_panel_control(1, "", x1_3, y, 2, 0, 0xe, 0, 0x10);
+        add_panel_control(2, "", x1_3 + 100, y, 2, 0, 0xe, 0, 8);
+        y = y + 0x14;
     }
-    f = 0x32;
-    for (this_loop = 0; this_loop < 6; this_loop = this_loop + 1) {
-        add_panel_control(1, "", x2_3, f, 2, 0, 0xe, 0, 0x10);
-        add_panel_control(2, "", x2_3 + 100, f, 2, 0, 0xe, 0, 8);
-        f = f + 0x14;
+    y = 0x32;
+    for (loop = 0; loop < 6; loop = loop + 1) {
+        add_panel_control(1, "", x2_3, y, 2, 0, 0xe, 0, 0x10);
+        add_panel_control(2, "", x2_3 + 100, y, 2, 0, 0xe, 0, 8);
+        y = y + 0x14;
     }
     add_panel_control(0, (&country_names)[drivers[page_choice_2].country], 0x81, 0xd1, 4, 0,
         0, 0, 0);

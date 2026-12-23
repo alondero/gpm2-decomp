@@ -34,11 +34,13 @@ if str(ROOT) not in sys.path:
 from tools import match, match_read, match_records, match_variables  # noqa: E402
 from tools.match_decomp import bucket  # noqa: E402
 
-STRUCTURE = re.compile(r"(?m)^(?:#pragma pack\(push, 1\)\n)?[ \t]*struct(?: (\w+))? \{\n([^{}]*)\} (\w+);\n(?:#pragma pack\(pop\)\n)?")
-MEMBER = re.compile(r"\s*((?:unsigned |signed )?(?:char|short|int|long|float|double)|unsigned|struct \w+|[A-Z]\w*|void|size_t|va_list)\s*(\**)\s*(\w+)\s*((?:\[\w+\])*)\s*$")
+STRUCTURE = re.compile(r"(?m)^(?:#pragma pack\(push, 1\)\n)?[ \t]*struct(?: (\w+))? \{\n((?:[^{}]|\{[^{}]*\})*)\} (\w+);\n(?:#pragma pack\(pop\)\n)?")
+INNER = re.compile(r"\s*(struct|union)(?: \w+)? \{([^{}]*)\}\s*(\w+)\s*((?:\[\w+\])*)\s*$")
+MEMBER = re.compile(r"\s*((?:unsigned |signed )?(?:char|short|int|long|float|double)|unsigned|struct \w+|[A-Z]\w*|void|code|size_t|va_list)\s*(\**)\s*(\w+)\s*((?:\[\w+\])*)\s*$")
 WINDOWS = {"HDC": 4, "HWND": 4, "HANDLE": 4, "HMENU": 4, "HGDIOBJ": 4, "UINT": 4, "DWORD": 4, "LPARAM": 4, "WPARAM": 4,
            "HFILE": 4, "HBRUSH": 4, "HSZ": 4, "CHAR": 1, "size_t": 4, "va_list": 4, "WNDCLASSA": 40, "TEXTMETRICA": 56,
-           "RECT": 16, "POINT": 8, "MSG": 28, "PAINTSTRUCT": 64}
+           "RECT": 16, "POINT": 8, "MSG": 28, "PAINTSTRUCT": 64, "BYTE": 1, "LONG": 4, "PALETTEENTRY": 4, "MCIERROR": 4,
+           "MCI_OPEN_PARMSA": 20, "MCI_PLAY_PARMS": 12, "LOGBRUSH": 12}
 PLACEHOLDER = re.compile(r"(?:local_\w+|[a-z]{1,4}Var\d+|unused\w*|pad\w*)$")
 
 
@@ -78,11 +80,43 @@ def size_of(words, stars, dimensions, structures):
 
 # Functions whose last argument says how many bytes they read or write at an address.
 COUNTED = re.compile(r"\b(?:send_packet|send_link_packet|memcpy|memset|memmove|_lread|_lwrite|strncpy)\s*\(")
-ADDRESS = r"(?:\((?:unsigned )?(?:int|char|short|void)\s*\**\)\s*|\()*&?\s*%s\s*\.\s*(\w+)(?:\[0\])?\)*"
+ADDRESS = r"(?:\((?:unsigned )?(?:int|char|short|void|DWORD|DWORD_PTR|LPARAM)\s*\**\)\s*|\()*&?\s*%s\s*\.\s*(\w+)(?:\[0\])?\)*"
 
 
-COPIED = re.compile(r"\*\(struct (\w+) \*\)\s*(?:\((&?)\s*(\w+(?:\s*\.\s*\w+)?)(?:\[0\])?\)|(&?)\s*(\w+(?:\s*\.\s*\w+)?)(?:\[0\])?)")
-OWN_STRUCTURE = re.compile(r"(?m)^(?:typedef )?struct (\w+) \{([^{}]*)\}")
+# Windows functions that read or write a structure: the argument with its address, and its bytes.
+SIZED = {"BeginPaint": (1, 64), "ClientToScreen": (1, 8), "CreateBrushIndirect": (0, 12), "DispatchMessageA": (0, 28),
+         "DrawTextA": (3, 16), "EndPaint": (1, 64), "FillRect": (1, 16), "FrameRect": (1, 16), "GetClientRect": (1, 16),
+         "GetCursorPos": (0, 8), "GetMessageA": (0, 28), "GetTextMetricsA": (1, 56), "GetUpdateRect": (1, 16),
+         "GetWindowRect": (1, 16), "InvalidateRect": (1, 16), "IsDialogMessageA": (1, 28), "PeekMessageA": (0, 28),
+         "RegisterClassA": (0, 40), "ScreenToClient": (1, 8), "TranslateMessage": (0, 28)}
+MCI = {0x803: 20, 0x806: 12}  # the structure of mciSendCommandA depends on the command: MCI_OPEN, MCI_PLAY
+SIZED_CALL = re.compile(r"\b(%s|mciSendCommandA)\s*\(" % "|".join(SIZED))
+
+
+def addressed(code):
+    """[([arguments that may be an address], length as it is written)] of the calls that read or write a known number of bytes."""
+    found = []
+    for call in COUNTED.finditer(code):
+        arguments = [item.strip() for item in match_variables.split_list(code[call.end():match_variables.closing(code, call.end() - 1) - 1])]
+        if arguments:
+            found.append((arguments[:-1], arguments[-1]))
+    for call in SIZED_CALL.finditer(code):
+        arguments = [item.strip() for item in match_variables.split_list(code[call.end():match_variables.closing(code, call.end() - 1) - 1])]
+        if call[1] == "mciSendCommandA":
+            place, size = 3, MCI.get(match_records.number(arguments[1])) if len(arguments) == 4 else None
+        else:
+            place, size = SIZED[call[1]]
+        if size and place < len(arguments):
+            found.append(([arguments[place]], str(size)))
+    for call in re.finditer(r"\bsend_fast_packet\s*\(", code):
+        arguments = [item.strip() for item in match_variables.split_list(code[call.end():match_variables.closing(code, call.end() - 1) - 1])]
+        if len(arguments) == 4:
+            found.append(([arguments[1]], arguments[2]))
+    return found
+
+
+COPIED = re.compile(r"\*\((?:struct )?(\w+) \*\)\s*(?:\((&?)\s*(\w+(?:\s*\.\s*\w+)?)(?:\[0\])?\)|(&?)\s*(\w+(?:\s*\.\s*\w+)?)(?:\[0\])?)")
+OWN_STRUCTURE = re.compile(r"(?m)^(?:typedef )?struct(?: (\w+))? \{([^{}]*)\}(?: (\w+))?;")
 
 
 def copies(code, arrays):
@@ -91,14 +125,14 @@ def copies(code, arrays):
     Only an address counts: &local, or the bare name of an array. T comes from the headers or from the file itself.
     """
     sizes = {name: kind.size for name, kind in structures().items()}
-    for name, body in OWN_STRUCTURE.findall(code):
+    for tag, body, alias in OWN_STRUCTURE.findall(code):
         members = [MEMBER.match(item.replace("\n", " ")) for item in body.split(";")[:-1]]
         rows = [found and size_of(found[1], found[2], found[4], structures()) for found in members]
         if rows and all(rows):
             offset = 0
             for size, one in rows:
                 offset += -offset % min(one, 4) + size
-            sizes[name] = offset
+            sizes[alias or tag] = sizes[tag or alias] = offset
     found = []
     for item in COPIED.finditer(code):
         address, name = item[2] or item[4], re.sub(r"\s", "", item[3] or item[5])
@@ -107,21 +141,21 @@ def copies(code, arrays):
     return found
 
 
-def counted(code, variable, arrays):
+def counted(code, variable, arrays, marked=()):
     """{member: bytes} that calls read or write from the start of a member on; None when a length is not a constant.
 
-    Only an address counts: &member, or the bare name of an array.
+    Only an address counts: &member, or the bare name of an array. A structure inside the frame (marked) stays whole
+    anyway, so its length does not matter.
     """
     lengths = {}
-    for found in COUNTED.finditer(code):
-        arguments = [item.strip() for item in match_variables.split_list(code[found.end():match_variables.closing(code, found.end() - 1) - 1])]
-        for argument in arguments[:-1]:
+    for arguments, last in addressed(code):
+        for argument in arguments:
             place = re.fullmatch(ADDRESS % re.escape(variable), argument)
             if not place or "&" not in argument and place[1] not in arrays:
                 continue
-            length = match_records.number(arguments[-1])
+            length = match_records.number(last)
             if length is None:
-                if "&" in argument:
+                if "&" in argument and place[1] not in marked:
                     return None
                 continue
             lengths[place[1]] = max(lengths.get(place[1], 0), length)
@@ -155,18 +189,17 @@ def frame_order(text):
 
 def overruns(text):
     """{local: bytes} where a call sends or copies more bytes from &local than the local has."""
-    if not COUNTED.search(text) and not COPIED.search(text):
+    if not COUNTED.search(text) and not SIZED_CALL.search(text) and "send_fast_packet" not in text and not COPIED.search(text):
         return {}
     slots, code = frame_order(text)
     sizes, found = {name: size for name, _, size in slots if size}, {}
-    for call in COUNTED.finditer(code):
-        arguments = match_variables.split_list(code[call.end():match_variables.closing(code, call.end() - 1) - 1])
-        length = match_records.number(arguments[-1]) if arguments else None
-        if arguments and length is None and re.fullmatch(r"\w+", arguments[-1]):
-            given = re.findall(r"\b%s = (0x[0-9a-f]+|\d+);" % arguments[-1], code)
+    for arguments, last in addressed(code):
+        length = match_records.number(last)
+        if length is None and re.fullmatch(r"\w+", last):
+            given = re.findall(r"\b%s = (0x[0-9a-f]+|\d+);" % last, code)
             length = max((int(value, 0) for value in given), default=None)
-        for argument in arguments[:-1]:
-            place = re.fullmatch(r"(?:\([\w\s*]+\)\s*|\()*&\s*(\w+)\)*", argument)
+        for argument in arguments:
+            place = re.fullmatch(r"(?:\([\w\s*]+\)\s*|\()*&\s*(\w+)(?:\[0\])?\)*", argument)
             if place and length and place[1] in sizes and length > sizes[place[1]] + -sizes[place[1]] % 4:
                 found[place[1]] = max(found.get(place[1], 0), length)
     head = text[:match_variables.Function(text).found.start()] if slots else ""
@@ -234,6 +267,45 @@ def regroup(text, inside, first, name, block):
     return head + body.replace(mark, block)
 
 
+def inner(found, packed, structures):
+    """(name, declaration, bytes, alignment) of a structure or union inside a frame, or None. A structure whose
+    members lie closer together than the compiler would place them keeps its packing."""
+    kind, body, name, dimensions = found.groups()
+    end = natural = 0
+    widest, moved = 1, False
+    for item in body.split(";")[:-1]:
+        member = MEMBER.match(item.replace("\n", " "))
+        sizes = member and size_of(member[1], member[2], member[4], structures)
+        if not sizes:
+            return None
+        size, one = sizes
+        step = min(one, 4)
+        widest = max(widest, step)
+        if kind == "union":
+            end = natural = max(end, size)
+            continue
+        natural += -natural % step
+        end += 0 if packed else -end % step
+        moved = moved or natural != end
+        natural, end = natural + size, end + size
+    natural += -natural % widest
+    end += 0 if packed else -end % widest
+    moved = moved or natural != end
+    total = end
+    for count in re.findall(r"\[(\w+)\]", dimensions):
+        total *= int(count, 0)
+    body = re.sub(r"(?m)^    ", "", body.strip("\n").rstrip(" ")).rstrip("\n")
+    text = "%s {\n%s\n    } %s%s" % (kind, body, name, dimensions)
+    if moved:
+        text = "#pragma pack(push, 1)\n    " + text + ";\n#pragma pack(pop)\n"
+    return name, text, total, 1 if packed else widest
+
+
+def pieces(body):
+    """The declarations of a structure body, without their semicolons. A structure inside it is one of them."""
+    return re.findall(r"((?:[^;{}]|\{[^{}]*\})+);", body)
+
+
 def segments(body, packed, structures, lengths=None):
     """The members as separate locals, lowest address first, or None.
 
@@ -241,7 +313,17 @@ def segments(body, packed, structures, lengths=None):
     bytes that one call sends or copies (lengths). Such members stay one smaller structure.
     """
     members, offset = [], 0
-    for item in body.split(";")[:-1]:
+    for item in pieces(body):
+        nested = INNER.match(item)
+        if nested:
+            found = inner(nested, packed, structures)
+            if not found:
+                return None
+            name, declaration, size, step = found
+            offset += -offset % step
+            members.append((name, declaration, offset, size, step, False))
+            offset += size
+            continue
         found = MEMBER.match(item.replace("\n", " "))
         if not found:
             return None
@@ -276,7 +358,7 @@ def segments(body, packed, structures, lengths=None):
         elif padding:
             rest += size
         else:
-            parts.append(Part(name, re.sub(r"\b%s(?=(?:\[\w+\])*$)" % name, "%s", declaration), True))
+            parts.append(Part(name, re.sub(r"\b%s(?=(?:\[\w+\])*(?:$|;\n#pragma pack\(pop\)))" % name, "%s", declaration), True))
         if rest >= 4:
             parts.append(Part("unused_%d" % len(parts), "char %%s[%d]" % rest, True))
     return parts
@@ -338,7 +420,7 @@ def read_frame(text):
     rest = code[found.end():]
     if re.search(r"\b%s\b(?!\s*\.)" % variable, rest) or (tag and re.search(r"\bstruct %s\b" % tag, rest)):
         return None
-    lengths = counted(code[:found.start()] + rest, variable, set(re.findall(r"(\w+)\s*\[", found[2])))
+    lengths = counted(code[:found.start()] + rest, variable, set(re.findall(r"(\w+)\s*\[", found[2])), set(re.findall(r"\}\s*(\w+)", found[2])))
     if lengths is None:
         return None
     parts = segments(found[2], found[0].startswith("#pragma"), known_structures(code), lengths)

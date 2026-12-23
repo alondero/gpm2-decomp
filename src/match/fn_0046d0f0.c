@@ -6,43 +6,43 @@
 int unpack_car_setup(int buffer)
 {
     int the_team;
-    int part;
+    struct chassis *car_chassis;
 
     the_team = *(int *)(buffer);
     buffer += 4;
-    part = (int)(chassis[the_team][(&*(int *)(buffer))[0]].part);
+    car_chassis = &chassis[the_team][(&*(int *)(buffer))[0]];
     buffer += 4;
     the_team = *(int *)(buffer);
     buffer += 4;
-    *(short *)(part + 0x2a) = *(int *)(buffer);
+    car_chassis->gears = *(int *)(buffer);
     buffer += 4;
     for (the_team = 0; the_team < 7; the_team++) {
-        *(short *)(part + the_team * 2 + 0x1c) = *(int *)(buffer);
+        car_chassis->gear_ratio[the_team] = *(int *)(buffer);
         buffer += 4;
     }
-    *(short *)(part + 0x1a) = *(int *)(buffer);
+    car_chassis->tyre_pressure = *(int *)(buffer);
     buffer += 4;
-    *(short *)(part + 0x16) = *(int *)(buffer);
+    car_chassis->front_wing = *(int *)(buffer);
     buffer += 4;
-    *(short *)(part + 0x18) = *(int *)(buffer);
+    car_chassis->rear_wing = *(int *)(buffer);
     buffer += 4;
-    *(short *)(part + 0x1a) = *(int *)(buffer);
+    car_chassis->tyre_pressure = *(int *)(buffer);
     buffer += 4;
-    *(short *)(part + 0x72) = *(int *)(buffer);
+    car_chassis->centre_of_gravity = *(int *)(buffer);
     buffer += 4;
-    *(short *)(part + 0x76) = *(int *)(buffer);
+    car_chassis->ballast = *(int *)(buffer);
     buffer += 4;
-    *(short *)(part + 0x74) = *(int *)(buffer);
+    car_chassis->weight = *(int *)(buffer);
     buffer += 4;
-    *(short *)(part + 0x2c) = *(int *)(buffer);
+    car_chassis->brake_balance = *(int *)(buffer);
     buffer += 4;
-    *(char *)(part + 0x89) = *(char *)(buffer);
+    car_chassis->suspension[0] = *(char *)(buffer);
     buffer += 4;
-    *(char *)(part + 0x8a) = *(char *)(buffer);
+    car_chassis->suspension[1] = *(char *)(buffer);
     buffer += 4;
-    *(char *)(part + 0x8b) = *(char *)(buffer);
+    car_chassis->suspension[2] = *(char *)(buffer);
     buffer += 4;
-    *(char *)(part + 0x8c) = *(char *)(buffer);
+    car_chassis->suspension[3] = *(char *)(buffer);
     buffer += 4;
     return buffer;
 }

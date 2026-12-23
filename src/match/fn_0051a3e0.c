@@ -16,6 +16,15 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_12;
 extern char text_colour;
 extern short page_context;
 extern char car_incident;
@@ -79,10 +88,10 @@ void draw_retirements_list(void)
         else {
             count_8 = count_8 + 1;
             times_8[row_5] =
-                (race_times[row_5].seconds * 100 | 0) +
-                race_times[row_5].hours * 360000 +
-                race_times[row_5].minutes * 6000 +
-                (int)race_times[row_5].fraction / 100;
+                (race_times[row_5].time[SECONDS] * 100) +
+                race_times[row_5].time[HOURS] * 360000 +
+                race_times[row_5].time[MINUTES] * 6000 +
+                (int)race_times[row_5].time[FRACTION] / 100;
             positions_l[row_5] = (int)race_times[row_5].laps;
         }
     }

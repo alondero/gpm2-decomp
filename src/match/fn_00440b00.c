@@ -30,7 +30,7 @@ extern int strcpy();
 void customise_engine_panel_action(void)
 {
     int first_control;
-    int ability_2;
+    char *ability_2;
     int height;
     int person_2;
 
@@ -73,27 +73,27 @@ void customise_engine_panel_action(void)
             person_2 = (panel_control - first_control) / 2;
             switch (page_choice_2) {
             case 1:
-                ability_2 = (int)(&designers[person_2].ability);
+                ability_2 = &designers[person_2].ability;
                 break;
             case 2:
-                ability_2 = (int)(&engineers[person_2].ability);
+                ability_2 = &engineers[person_2].ability;
                 break;
             case 3:
-                ability_2 = (int)(&mechanics[person_2].ability);
+                ability_2 = &mechanics[person_2].ability;
                 break;
             case 4:
-                ability_2 = (int)(&commercial_managers[person_2].ability);
+                ability_2 = &commercial_managers[person_2].ability;
                 break;
             case 5:
-                ability_2 = (int)(&engines[person_2].quality);
+                ability_2 = &engines[person_2].quality;
                 break;
             }
-            if ((ui_mode == 0xa ? panel_controls[panel_control].value : page_controls[active_control].value) == 1 && *(unsigned char *)(ability_2) > 0) {
-                (*(char *)(ability_2))--;
+            if ((ui_mode == 0xa ? panel_controls[panel_control].value : page_controls[active_control].value) == 1 && (unsigned char)*ability_2 > 0) {
+                (*ability_2)--;
             }
             else {
-                if ((ui_mode == 0xa ? panel_controls[panel_control].value : page_controls[active_control].value) == 2 && *(unsigned char *)(ability_2) < 9) {
-                    (*(char *)(ability_2))++;
+                if ((ui_mode == 0xa ? panel_controls[panel_control].value : page_controls[active_control].value) == 2 && (unsigned char)*ability_2 < 9) {
+                    (*ability_2)++;
                 }
             }
             person_2 <<= 1;

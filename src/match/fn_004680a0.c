@@ -48,7 +48,7 @@ void draw_drivers_report_page(void)
     int q;
     char text_9[200];
     int this_text;
-    int this_part;
+    struct chassis *this_car_chassis;
     int the_unread[4];
     int the_driver;
     int count_2;
@@ -72,7 +72,7 @@ void draw_drivers_report_page(void)
     the_bottom = 0x84;
     unread_i = 0x10;
     a = the_bottom;
-    this_part = (int)(chassis[page_choice_1][page_choice_2].part);
+    this_car_chassis = &chassis[page_choice_1][page_choice_2];
     draw_page_background(0x5b);
     draw_page_title();
     if (page_context == 7) {
@@ -97,32 +97,32 @@ void draw_drivers_report_page(void)
             opinion = 0;
             wing_angle_9 = wing_angle_for_weather();
             if (driver_can_report(page_choice_1, page_choice_2) != 0) {
-                if (*(short *)(this_part + 0x16) < wing_angle_9) {
+                if (this_car_chassis->front_wing < wing_angle_9) {
                     strcpy((int)text_9, load_text(0x2427));
                     opinion = 1;
                 }
                 else {
-                    if (*(short *)(this_part + 0x16) > wing_angle_9) {
+                    if (this_car_chassis->front_wing > wing_angle_9) {
                         strcpy((int)text_9, load_text(0x23ba));
                         opinion = 1;
                     }
                 }
             }
             else {
-                if (*(short *)(this_part + 0x16) == wing_angle_9) {
+                if (this_car_chassis->front_wing == wing_angle_9) {
                 }
                 else {
-                    if (*(short *)(this_part + 0x16) >= wing_angle_9 - 5 && *(short *)(this_part + 0x16) <= wing_angle_9 + 5) {
+                    if (this_car_chassis->front_wing >= wing_angle_9 - 5 && this_car_chassis->front_wing <= wing_angle_9 + 5) {
                         strcpy((int)text_9, load_text(0x3b94));
                         opinion = 2;
                     }
                     else {
-                        if (*(short *)(this_part + 0x16) < wing_angle_9 - 5) {
+                        if (this_car_chassis->front_wing < wing_angle_9 - 5) {
                             strcpy((int)text_9, load_text(0x2427));
                             opinion = 1;
                         }
                         else {
-                            if (*(short *)(this_part + 0x16) > wing_angle_9 + 5) {
+                            if (this_car_chassis->front_wing > wing_angle_9 + 5) {
                                 strcpy((int)text_9, load_text(0x23ba));
                                 opinion = 1;
                             }
@@ -132,32 +132,32 @@ void draw_drivers_report_page(void)
             }
             wing_angle_9 = wing_reference_angle();
             if (driver_can_report(page_choice_1, page_choice_2) != 0) {
-                if (*(short *)(this_part + 0x18) < wing_angle_9) {
+                if (this_car_chassis->rear_wing < wing_angle_9) {
                     strcpy((int)text_9, load_text(0x2426));
                     opinion = 1;
                 }
                 else {
-                    if (*(short *)(this_part + 0x18) > wing_angle_9) {
+                    if (this_car_chassis->rear_wing > wing_angle_9) {
                         strcpy((int)text_9, load_text(0x23bb));
                         opinion = 1;
                     }
                 }
             }
             else {
-                if (*(short *)(this_part + 0x18) == wing_angle_9) {
+                if (this_car_chassis->rear_wing == wing_angle_9) {
                 }
                 else {
-                    if (*(short *)(this_part + 0x18) >= wing_angle_9 - 5 && *(short *)(this_part + 0x18) <= wing_angle_9 + 5 && opinion != 1) {
+                    if (this_car_chassis->rear_wing >= wing_angle_9 - 5 && this_car_chassis->rear_wing <= wing_angle_9 + 5 && opinion != 1) {
                         strcpy((int)text_9, load_text(0x3b94));
                         opinion = 2;
                     }
                     else {
-                        if (*(short *)(this_part + 0x18) < wing_angle_9 - 5) {
+                        if (this_car_chassis->rear_wing < wing_angle_9 - 5) {
                             strcpy((int)text_9, load_text(0x2426));
                             opinion = 1;
                         }
                         else {
-                            if (*(short *)(this_part + 0x18) > wing_angle_9 + 5) {
+                            if (this_car_chassis->rear_wing > wing_angle_9 + 5) {
                                 strcpy((int)text_9, load_text(0x23bb));
                                 opinion = 1;
                             }
@@ -267,7 +267,7 @@ void draw_drivers_report_page(void)
             if (other_driver_k != -1) {
                 quickness_2 = drivers[other_driver_k].quickness;
                 for (the_driver = 0; the_driver < 4; the_driver++) {
-                    if (*(unsigned char *)(the_driver + this_part + 0x89) != ideal_suspension(current_track.suspension, quickness_2, the_driver)) {
+                    if (this_car_chassis->suspension[the_driver] != ideal_suspension(current_track.suspension, quickness_2, the_driver)) {
                         count_8++;
                     }
                 }
@@ -283,13 +283,13 @@ void draw_drivers_report_page(void)
                     wing_angle_9 = 0;
                     for (the_driver = 0; the_driver < 4; the_driver++) {
                         this_suspension = ideal_suspension(current_track.suspension, quickness_2, the_driver);
-                        if (*(unsigned char *)(the_driver + this_part + 0x89) > this_suspension) {
+                        if (this_car_chassis->suspension[the_driver] > this_suspension) {
                             strcpy((int)the_above_ideal[count_3], load_text(the_driver + 0x3ac4));
                             the_unread[count_3] = the_driver;
                             count_3++;
                         }
                         else {
-                            if (*(unsigned char *)(the_driver + this_part + 0x89) < this_suspension) {
+                            if (this_car_chassis->suspension[the_driver] < this_suspension) {
                                 strcpy((int)the_below_ideal[count_2], load_text(the_driver + 0x3ac4));
                                 unread_6[count_2] = the_driver;
                                 count_2++;

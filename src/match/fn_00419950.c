@@ -7,7 +7,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
 extern int sponsor_order[];
 extern short player_team;
 extern int find_largest_bonuses();
@@ -16,37 +15,37 @@ extern int contract_races_to_come();
 
 int driver_reply(int team, int driver, int salary, int races, int race_bonus, int championship_bonus_2, int role)
 {
-    int the_race_bonus;
-    int this_position;
-    int contract_races_left_2;
-    int the_team;
     int chance;
-    int races_left;
+    int this_position;
+    int the_race_bonus;
     int championship_bonus;
-    int wanted_salary;
-    int salary_p;
+    int races_left;
     int this_morale;
-    int driver_talks_n;
+    int wanted_salary;
+    int the_team;
+    int contract_races_left_2;
+    int salary_p;
+    unsigned char *driver_talks_n;
 
     if (contract_is_signed(team, role) != 0 && (races_left = contract_races_to_come(player_team, role)) != 0 && races_left < races) {
         return 0x4b;
     }
-    driver_talks_n = (int)(&teams[team].driver_talks[(&driver)[0]]);
+    driver_talks_n = &teams[team].driver_talks[(driver + 0)];
     salary_p = drivers[driver].salary;
     contract_races_left_2 = drivers[driver].contract_races_left;
     the_team = drivers[driver].team;
     the_race_bonus = drivers[driver].race_bonus;
     championship_bonus = drivers[driver].championship_bonus;
     this_morale = teams[the_team].morale;
-    if (*(unsigned char *)(driver_talks_n) >= 5) {
-        if ((the_team + 0) == team && contract_races_left_2 == 0) {
+    if (*driver_talks_n >= 5) {
+        if (the_team == team && contract_races_left_2 == 0) {
             return 0x47;
         }
         else {
             return -1;
         }
     }
-    (*(char *)(driver_talks_n))++;
+    (*driver_talks_n)++;
     if (drivers[driver].pays_to_drive != 0) {
         if (drivers[driver].asking_price * 0xb / 0xa < salary) {
             return 0x12;
@@ -58,7 +57,7 @@ int driver_reply(int team, int driver, int salary, int races, int race_bonus, in
     if (races > 0x30) {
         return 0x10;
     }
-    if ((the_team + 0) == team) {
+    if (the_team == team) {
         if (salary_p < salary) {
             chance = (teams[the_team].position - teams[the_team].last_position) + 1;
             if (chance > 0 && (chance * 5 + 0x64) * salary_p / 0x64 > salary) {
@@ -70,7 +69,7 @@ int driver_reply(int team, int driver, int salary, int races, int race_bonus, in
             if (contract_races_left_2 < races) {
                 wanted_salary = salary_p + salary_p * 5 / 0x64;
                 wanted_salary += (races >> 4) * salary_p * 5 / 0x64;
-                if ((salary + 0) < wanted_salary) {
+                if (salary < wanted_salary) {
                     return 9;
                 }
             }

@@ -36,7 +36,7 @@ void fill_empty_seats(int team, int other_team)
         int count_7;
         int the_values[6];
     } packet_a;
-    unsigned char *record_8;
+    struct driver *driver_2;
     int compound_9;
     int session_n;
     int durability_2;
@@ -60,7 +60,7 @@ void fill_empty_seats(int team, int other_team)
                         slot_9 = (int)(char)swap_driver_records(0xffffffff, slot_9);
                     }
                     else {
-                        record_8 = &drivers[slot_9];
+                        driver_2 = &drivers[slot_9];
                     }
                     durability_2 = ((rand() * 2) / 0x7fff) * 0x10 + ((unsigned int)rules.races_in_season - (int)race_index);
                     if (teams[row_2].control == 1) {
@@ -77,10 +77,10 @@ void fill_empty_seats(int team, int other_team)
                             }
                         }
                     }
-                    record_8[1] = (unsigned char)row_2;
-                    record_8[2] = (unsigned char)session_n;
-                    record_8[9] = (unsigned char)durability_2;
-                    record_8[8] = record_8[9];
+                    driver_2->team = (unsigned char)row_2;
+                    driver_2->seat = (unsigned char)session_n;
+                    driver_2->contract_races_left = (unsigned char)durability_2;
+                    driver_2->contract_races = driver_2->contract_races_left;
                     if (teams[row_2].control == 1) {
                         sprintf(text_9, load_text(0x23a0), load_title(session_n + 0x134), driver_name(slot_9));
                         if (network.mode != 0) goto message_done;

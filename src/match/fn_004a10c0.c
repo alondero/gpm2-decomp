@@ -16,18 +16,18 @@ extern int rand();
 void record_lap_speed(int car, int speed)
 {
     int window_2;
-    int best_speed_2;
+    unsigned char *best_speed_2;
     int top_6;
-    int lap_speed_k;
+    unsigned char *lap_speed_k;
     int flag_a;
     int this_left;
-    int the_sample_count;
+    short *the_sample_count;
     int the_bottom;
 
-    the_sample_count = (int)&cars[car].sample_count;
-    lap_speed_k = (int)&cars[car].lap_speed[*(short *)(the_sample_count)];
-    best_speed_2 = (int)&cars[car].best_speed[*(short *)(the_sample_count)];
-    if (*(short *)(the_sample_count) >= 0xdc) {
+    the_sample_count = &cars[car].sample_count;
+    lap_speed_k = &cars[car].lap_speed[*the_sample_count];
+    best_speed_2 = &cars[car].best_speed[*the_sample_count];
+    if (*the_sample_count >= 0xdc) {
     }
     else {
         if (session_type == 5) {
@@ -44,8 +44,8 @@ void record_lap_speed(int car, int speed)
         if (speed < 0) {
             speed = 0;
         }
-        cars[car].lap_speed[*(short *)(the_sample_count)] = (char)speed;
-        cars[car].lap_zone[*(short *)(the_sample_count)] = cars[car].speed_class;
+        cars[car].lap_speed[*the_sample_count] = (char)speed;
+        cars[car].lap_zone[*the_sample_count] = cars[car].speed_class;
         if (race_view_on == 0) {
             return;
         }
@@ -54,26 +54,26 @@ void record_lap_speed(int car, int speed)
                 window_2 = find_window(3);
                 if (window_2 != -1) {
                     push_window(window_2);
-                    this_left = *(short *)(the_sample_count) + 0x17;
-                    if (*(short *)(the_sample_count) != 0) {
-                        top_6 = 0xb6 - (*(unsigned char *)(lap_speed_k - 1) >> 1);
+                    this_left = *the_sample_count + 0x17;
+                    if (*the_sample_count != 0) {
+                        top_6 = 0xb6 - (lap_speed_k[-1] >> 1);
                     }
                     else {
                         top_6 = 0xb6;
                     }
-                    the_bottom = 0xb6 - (*(unsigned char *)(lap_speed_k) >> 1);
+                    the_bottom = 0xb6 - (*lap_speed_k >> 1);
                     top_6 = top_6 < 0xaa ? top_6 : 0xaa;
                     the_bottom = the_bottom < 0xaa ? the_bottom : 0xaa;
                     draw_line(this_left, top_6, this_left + 1, the_bottom, 0x19);
                     draw_line(this_left + 1, top_6, this_left + 2, the_bottom, 0x19);
                     if (cars[car].laps_since_pit > flag_a) {
-                        if (*(short *)(the_sample_count) != 0) {
-                            top_6 = (*(unsigned char *)(best_speed_2 - 1) - *(unsigned char *)(lap_speed_k - 1) >> 3) + 0x94;
+                        if (*the_sample_count != 0) {
+                            top_6 = (best_speed_2[-1] - lap_speed_k[-1] >> 3) + 0x94;
                         }
                         else {
                             top_6 = 0x94;
                         }
-                        the_bottom = (*(unsigned char *)(best_speed_2) - *(unsigned char *)(lap_speed_k) >> 3) + 0x94;
+                        the_bottom = (*best_speed_2 - *lap_speed_k >> 3) + 0x94;
                         top_6 = top_6 < 0xaa ? top_6 : 0xaa;
                         the_bottom = the_bottom < 0xaa ? the_bottom : 0xaa;
                         draw_line(this_left, top_6, this_left + 1, the_bottom, 0xe0);

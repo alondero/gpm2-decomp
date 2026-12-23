@@ -19,10 +19,10 @@ int draw_designers_split(int redraw);
 
 void car_design_page_action(void)
 {
-    short *this_line_share;
+    struct line_share *this_line_share;
     int x_a;
 
-    this_line_share = (short *)(teams[player_team].line_share);
+    this_line_share = teams[player_team].line_share;
     switch(active_control) {
     case 0:
         advance_game(0);
@@ -31,22 +31,22 @@ void car_design_page_action(void)
         leave_car_pages();
         break;
     case 2:
-        if (0 < *this_line_share) {
-            (*this_line_share)--;
+        if (0 < this_line_share->overall) {
+            (this_line_share->overall)--;
             unsaved_changes = 1;
         }
         draw_designers_split(1);
         break;
     case 3:
-        if (*this_line_share < 100) {
-            (*this_line_share)++;
+        if (this_line_share->overall < 100) {
+            (this_line_share->overall)++;
             unsaved_changes = 1;
         }
         draw_designers_split(1);
         break;
     case 4:
         x_a = mouse_x - 0x14;
-        *this_line_share = 100 - max(0, min(x_a, 100));
+        this_line_share->overall = 100 - max(0, min(x_a, 100));
         unsaved_changes = 1;
         draw_designers_split(1);
         break;

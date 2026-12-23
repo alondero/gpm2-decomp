@@ -22,7 +22,7 @@ void draw_course(void)
     int this_right;
     int the_heading;
     int first_third;
-    int this_point_field;
+    struct course_point *pit_point;
     int marker;
     struct {
         short x;
@@ -32,19 +32,19 @@ void draw_course(void)
     j = 0;
     first_third = course.point_count / 3;
     this_split_two = course.point_count * 2 / 3;
-    this_point_field = (int)(course.pit_points);
+    pit_point = course.pit_points;
     for (j = 0; course.pit_point_count > j; j++) {
-        this_left = *(short *)(this_point_field) * 0x10b / 0x280 + 0x18;
-        top_9 = *(short *)(this_point_field + 2) * 0x93 / 0x1cc + 0x23;
+        this_left = pit_point->x * 0x10b / 0x280 + 0x18;
+        top_9 = pit_point->y * 0x93 / 0x1cc + 0x23;
         fill_rectangle(this_left, top_9, this_left + 2, top_9 + 2, 0xa0);
-        this_point_field += 0xe;
+        pit_point++;
     }
-    this_point_field = (int)(course.points);
+    pit_point = course.points;
     for (j = 0; course.point_count > j; j++) {
-        this_left = *(short *)(this_point_field) * 0x10b / 0x280 + 0x18;
-        top_9 = *(short *)(this_point_field + 2) * 0x93 / 0x1cc + 0x23;
+        this_left = pit_point->x * 0x10b / 0x280 + 0x18;
+        top_9 = pit_point->y * 0x93 / 0x1cc + 0x23;
         fill_rectangle(this_left, top_9, this_left + 2, top_9 + 2, 0x19);
-        this_point_field += 0xe;
+        pit_point++;
     }
     for (j = 0; j < 3; j++) {
         switch (j) {

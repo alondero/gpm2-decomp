@@ -17,17 +17,12 @@ extern int strlen();
 
 int __stdcall chat_edit_proc(int handle, int message, int wparam, int lparam)
 {
-#pragma pack(push, 1)
-    struct {
-        int line_read;
-        int stream;
-        char text[200];
-        int wparam;
-        int length;
-        char name[2];
-        char typed_text[198];
-    } _f;
-#pragma pack(pop)
+    int length;
+    char other_name[200];
+    int this_stream;
+    int line_read;
+    char text[200];
+    int wparam_2;
 
     switch (message) {
     case 0x100:
@@ -41,20 +36,20 @@ int __stdcall chat_edit_proc(int handle, int message, int wparam, int lparam)
     default:
         return CallWindowProcA(network.old_edit_proc, handle, message, wparam, lparam);
     case 0x233:
-        _f.wparam = wparam;
-        DragQueryFileA(_f.wparam, 0, (int)_f.name, 0xc8);
-        _f.length = strlen((int)_f.name) - 4;
-        if (_stricmp((int)(&((char *)&_f)[_f.length + 0xd8]), ".txt") == 0 || _stricmp((int)(&((char *)&_f)[_f.length + 0xda]), ".c") == 0) {
-            _f.stream = fopen((int)_f.name, "r");
+        wparam_2 = wparam;
+        DragQueryFileA(wparam_2, 0, (int)other_name, 0xc8);
+        length = strlen((int)other_name) - 4;
+        if (_stricmp((int)(&other_name[length]), ".txt") == 0 || _stricmp((int)(&other_name[length + 2]), ".c") == 0) {
+            this_stream = fopen((int)other_name, "r");
             do {
-                _f.line_read = fgets((int)_f.text, 0xc7, _f.stream);
-                if (_f.line_read != 0) {
-                    SetWindowTextA(network.chat_edit_box, (int)_f.text);
+                line_read = fgets((int)text, 0xc7, this_stream);
+                if (line_read != 0) {
+                    SetWindowTextA(network.chat_edit_box, (int)text);
                     send_chat_line();
                 }
-            } while (_f.line_read != 0);
-            fclose(_f.stream);
+            } while (line_read != 0);
+            fclose(this_stream);
         }
-        return DragFinish(_f.wparam);
+        return DragFinish(wparam_2);
     }
 }

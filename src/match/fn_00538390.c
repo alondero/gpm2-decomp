@@ -31,22 +31,20 @@ int memset();
 
 int join_direct_play_session(struct Fun00538390Guid *first)
 {
-    struct {
-        struct Fun00538390Query query;
-        int result;
-    } s;
+    int result_2;
+    struct Fun00538390Query query;
 
-    s.result = 0x80004005;
-    memset(&s.query, 0, 0x50);
-    s.query.size = 0x50;
+    result_2 = 0x80004005;
+    memset(&query, 0, 0x50);
+    query.size = 0x50;
     if (first != 0) {
-        s.query.first = *first;
+        query.first = *first;
     }
     if (game_identifier != 0) {
-        s.query.second = *game_identifier;
+        query.second = *game_identifier;
     }
     if (network_game != 0) {
-        s.result = network_game->vtbl->method(network_game, &s.query, 1);
+        result_2 = network_game->vtbl->method(network_game, &query, 1);
     }
-    return s.result;
+    return result_2;
 }

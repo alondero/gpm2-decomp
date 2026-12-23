@@ -18,11 +18,11 @@ int car_speed_now(int car)
     int speed_2;
     int team;
     int the_car;
-    unsigned short *part_index;
+    struct chassis *car_chassis_j;
     int cars_ahead;
 
     team = (int)cars[car].team;
-    part_index = (unsigned short *)(chassis[team][(unsigned int)cars[car].seat].part);
+    car_chassis_j = &chassis[team][(unsigned int)cars[car].seat];
     if (session_type == 5) {
         if ((cars[car].lap < 1) &&
             (5 < cars[car].position)) {
@@ -96,7 +96,7 @@ int car_speed_now(int car)
     }
     speed_2 = (int)cars[car].speed;
     if ((cars[car].gear == 0) &&
-        ((part_index[10] & 2) != 0)) {
+        ((car_chassis_j->driver_aids & 2) != 0)) {
         speed_2 += (int)((unsigned int)teams[team].line_progress[1] * 100 + 500);
     }
     speed_2 += cars[car].score;

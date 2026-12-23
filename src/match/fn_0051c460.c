@@ -5,23 +5,18 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
-#include "team.h"
 #include "lap.h"
+#include "team.h"
 #include "result.h"
 #include "car.h"
 #include "text.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int scratch_buffer;
 extern char text_colour;
 extern int app_instance;
-extern char team_names;
+extern int scratch_buffer;
 extern short cars_finished;
 extern char text_buffer[];
+extern char team_names;
 extern short focus_car;
 extern int graphics_buffer;
 extern char car_incident;
@@ -40,28 +35,28 @@ int sprintf();
 void draw_cars_near_page(void)
 {
     unsigned int the_name;
+    int this_picture;
     int own_place_4;
-    int this_other_car;
-    int the_shown_fraction;
-    int hours;
     int number_3;
-    int n;
-    int b;
+    int time_ahead_8;
+    int hours;
     char this_text[152];
+    int b;
+    int n;
     unsigned int number_6;
-    int the_quotient;
+    int this_other_car;
     int race_time[39];
     int swap_9;
     int behind_8;
     int car_m;
     int driver_4;
     int laps_2[39];
-    int k;
-    int time_ahead_8;
+    int the_shown_fraction;
     struct lap_time gap_4;
-    int seconds_3;
+    int k;
+    int the_quotient;
     int car_order[39];
-    int this_picture;
+    int seconds_3;
     int team_l;
 
     for (this_other_car = 0; this_other_car < 0x27; this_other_car = this_other_car + 1) {
@@ -71,11 +66,7 @@ void draw_cars_near_page(void)
             laps_2[this_other_car] = -3;
         }
         else {
-            race_time[this_other_car] =
-                (((race_times[this_other_car].minutes * 6000 +
-                (int)race_times[this_other_car].fraction / 100) +
-                race_times[this_other_car].seconds * 100) * 1 +
-                race_times[this_other_car].hours * 360000);
+            race_time[this_other_car] = race_times[this_other_car].time[HOURS] * 360000 + race_times[this_other_car].time[MINUTES] * 6000 + race_times[this_other_car].time[SECONDS] * 100 + race_times[this_other_car].time[FRACTION] / 100;
             laps_2[this_other_car] = (int)race_times[this_other_car].laps;
         }
     }
@@ -93,8 +84,7 @@ void draw_cars_near_page(void)
                 car_order[k] = swap_9;
                 continue;
             }
-            if ((laps_2[k + 1] == laps_2[k]) &&
-                (race_time[k + 1] < race_time[k])) {
+            if ((laps_2[k + 1] == laps_2[k]) && (race_time[k + 1] < race_time[k])) {
                 the_quotient = race_time[k + 1];
                 race_time[k + 1] = race_time[k];
                 race_time[k] = the_quotient;
@@ -109,11 +99,9 @@ void draw_cars_near_page(void)
         }
     }
     n = draw_aligned_text(load_text(0x233b), 0x20, 0x14, 10, 0, 0);
-    draw_aligned_text(driver_name((int)cars[focus_car].driver),
-        n, 0x14, 10, 0, 0);
+    draw_aligned_text(driver_name((int)cars[focus_car].driver), n, 0x14, 10, 0, 0);
     n = draw_aligned_text(load_text(0x233b), 0x1e, 0x12, 0xdc, 0, 0);
-    draw_aligned_text(driver_name((int)cars[focus_car].driver),
-        n, 0x12, 0xe0, 0, 0);
+    draw_aligned_text(driver_name((int)cars[focus_car].driver), n, 0x12, 0xe0, 0, 0);
     draw_aligned_text(load_text(0x233c), 0x20, 0x48, 10, 0, 0);
     draw_aligned_text(load_text(0x233c), 0x1e, 0x46, 0xe0, 0, 0);
     draw_aligned_text(load_text(0x233d), 0x142, 0x48, 10, 0, 0);
@@ -131,12 +119,10 @@ void draw_cars_near_page(void)
     draw_picture(this_picture, 0x1e, b, 0x21, 0x21, scratch_buffer);
     n = draw_aligned_text(the_name, 0x43, b, 0xdc, 0, 0);
     text_colour = 0xb;
-    n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
-        0x43, b + 0x20, 0);
+    n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14, 0x43, b + 0x20, 0);
     text_colour = 0xdc;
     gap_4 = gap_between_cars((int)focus_car, (int)focus_car);
-    sprintf(this_text, "%.2d:%.2d.%.3d", (int)gap_4.minutes, (int)gap_4.seconds,
-        (int)gap_4.fraction);
+    sprintf(this_text, "%.2d:%.2d.%.3d", (int)gap_4.minutes, (int)gap_4.seconds, (int)gap_4.fraction);
     n = draw_text(this_text, n + 10, b + 0x20, 0);
     text_colour = 0xb;
     n = draw_text(load_text(0x233e), n + 0x11, b + 0x20, 0);
@@ -148,13 +134,9 @@ void draw_cars_near_page(void)
     draw_picture(own_place_4, 0x140, b, 0x21, 0x21, scratch_buffer);
     n = draw_aligned_text(the_name, 0x165, b, 0xdc, 0, 0);
     text_colour = 0xb;
-    n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
-        0x165, b + 0x20, 0);
+    n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14, 0x165, b + 0x20, 0);
     text_colour = 0xdc;
-    sprintf(this_text, "%d:%.2d:%.2d.%.3d", (int)race_times[focus_car].hours
-        , (int)race_times[focus_car].minutes,
-        (int)race_times[focus_car].seconds,
-        (int)race_times[focus_car].fraction);
+    sprintf(this_text, "%d:%.2d:%.2d.%.3d", (int)race_times[focus_car].time[HOURS] , (int)race_times[focus_car].time[MINUTES], (int)race_times[focus_car].time[SECONDS], (int)race_times[focus_car].time[FRACTION]);
     n = draw_text(this_text, n + 10, b + 0x20, 0);
     text_colour = 0xb;
     n = draw_text(load_text(0x233e), n + 0x11, b + 0x20, 0);
@@ -171,14 +153,10 @@ void draw_cars_near_page(void)
         draw_picture((int)cars_finished + number_3, 0x1e, b, 0x21, 0x21, scratch_buffer);
         n = draw_aligned_text(the_name, 0x43, b, 0xdc, 0, 0);
         text_colour = 0xb;
-        n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
-            0x43, b + 0x20, 0);
+        n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14, 0x43, b + 0x20, 0);
         text_colour = 0xdc;
-        if (cars[focus_car].lap <
-            cars[car_m].lap) {
-            sprintf(this_text, load_text(0x12e0),
-                (unsigned int)cars[car_m].lap -
-                (unsigned int)cars[focus_car].lap);
+        if (cars[focus_car].lap < cars[car_m].lap) {
+            sprintf(this_text, load_text(0x12e0), (unsigned int)cars[car_m].lap - (unsigned int)cars[focus_car].lap);
         }
         else {
             gap_text((int)focus_car, car_m, this_text, 1);
@@ -201,16 +179,12 @@ void draw_cars_near_page(void)
         draw_picture(number_3, 0x140, b, 0x21, 0x21, scratch_buffer);
         n = draw_aligned_text(the_name, 0x165, b, 0xdc, 0, 0);
         text_colour = 0xb;
-        n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
-            0x165, b + 0x20, 0);
+        n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14, 0x165, b + 0x20, 0);
         text_colour = 0xdc;
         time_ahead_8 = race_time[own_place_4];
         behind_8 = race_time[own_place_4 - 1];
-        if (cars[focus_car].lap <
-            cars[car_m].lap) {
-            sprintf(this_text, load_text(0x12e0),
-                (unsigned int)cars[car_m].lap -
-                (unsigned int)cars[focus_car].lap);
+        if (cars[focus_car].lap < cars[car_m].lap) {
+            sprintf(this_text, load_text(0x12e0), (unsigned int)cars[car_m].lap - (unsigned int)cars[focus_car].lap);
         }
         else {
             if (time_ahead_8 > behind_8) {
@@ -250,14 +224,10 @@ void draw_cars_near_page(void)
             draw_picture((int)cars_finished + number_3, 0x1e, b, 0x21, 0x21, scratch_buffer);
             n = draw_aligned_text(the_name, 0x43, b, 0xdc, 0, 0);
             text_colour = 0xb;
-            n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
-                0x43, b + 0x20, 0);
+            n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14, 0x43, b + 0x20, 0);
             text_colour = 0xdc;
-            if (cars[car_m].lap <
-                cars[focus_car].lap) {
-                sprintf(this_text, load_text(0x12e0),
-                    (unsigned int)cars[focus_car].lap -
-                    (unsigned int)cars[car_m].lap);
+            if (cars[car_m].lap < cars[focus_car].lap) {
+                sprintf(this_text, load_text(0x12e0), (unsigned int)cars[focus_car].lap - (unsigned int)cars[car_m].lap);
             }
             else {
                 gap_text((int)focus_car, car_m, this_text, 1);
@@ -282,16 +252,12 @@ void draw_cars_near_page(void)
             draw_picture(number_3, 0x140, b, 0x21, 0x21, scratch_buffer);
             n = draw_aligned_text(the_name, 0x165, b, 0xdc, 0, 0);
             text_colour = 0xb;
-            n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14,
-                0x165, b + 0x20, 0);
+            n = draw_text(&team_names + (unsigned int)teams[team_l].name * 0x14, 0x165, b + 0x20, 0);
             text_colour = 0xdc;
             time_ahead_8 = race_time[own_place_4];
             behind_8 = race_time[own_place_4 + 1];
-            if (cars[car_m].lap <
-                cars[focus_car].lap) {
-                sprintf(this_text, load_text(0x12e0),
-                    (unsigned int)cars[focus_car].lap -
-                    (unsigned int)cars[car_m].lap);
+            if (cars[car_m].lap < cars[focus_car].lap) {
+                sprintf(this_text, load_text(0x12e0), (unsigned int)cars[focus_car].lap - (unsigned int)cars[car_m].lap);
             }
             else {
                 if (time_ahead_8 > behind_8) {

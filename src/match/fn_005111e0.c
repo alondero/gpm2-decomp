@@ -11,7 +11,7 @@ char setup_is_extreme();
 int setup_penalty(int car)
 {
     int the_first;
-    unsigned char *this_row;
+    struct chassis *car_chassis;
     int diff_2;
     int the_second;
     int the_byte;
@@ -19,14 +19,14 @@ int setup_penalty(int car)
     the_first = cars[car].driver;
     the_second = cars[car].team;
     the_byte = cars[car].seat;
-    this_row = chassis[the_second][the_byte].part;
+    car_chassis = &chassis[the_second][the_byte];
     if (teams[the_second].control != 1) {
         return 0;
     }
     if (setup_is_extreme(car) == 1) {
         return 0x1f4;
     }
-    diff_2 = *(short *)(this_row + 0x74) - rules.minimum_weight;
+    diff_2 = car_chassis->weight - rules.minimum_weight;
     if (diff_2 > 0xc8) {
         return diff_2 / 10 + 0x96;
     }

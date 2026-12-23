@@ -5,7 +5,7 @@
 #define mciGetErrorStringA mciGetErrorStringA_hidden
 #define mciSendCommandA mciSendCommandA_hidden
 #include <windows.h>
-typedef DWORD MCIERROR;
+#include <mmsystem.h>
 typedef unsigned long DWORD_PTR;
 #undef mciGetErrorStringA
 #undef mciSendCommandA
@@ -19,47 +19,38 @@ int __stdcall mciSendCommandA(int, int, int, int);
 
 MCIERROR play_with_mci(int flags, unsigned int handle, unsigned int file_name)
 {
-    struct frame {
-        unsigned char open_parameters [4];
-        int device;
-        char *device_type;
-        unsigned int file_name;
-        unsigned int gap_dc;
-        unsigned int handle;
-        unsigned int sound_result;
-        unsigned int gap_d0;
-        CHAR error_text [199];
-        unsigned char pad_5;
-        MCIERROR result;
-    } f;
+    MCIERROR result;
+    char error_text_2[200];
+    MCI_OPEN_PARMSA open_2;
+    MCI_PLAY_PARMS play_2;
 
     Sleep(3);
     stop_wave();
     if (music_device == 0) {
-        f.device_type = "waveaudio";
-        f.file_name = file_name;
-        f.result = mciSendCommandA(0, 0x803, 0x2200, (DWORD_PTR)f.open_parameters);
-        if (f.result != 0) {
-            mciGetErrorStringA(f.result, f.error_text, 200);
-            return f.result;
+        open_2.lpstrDeviceType = "waveaudio";
+        open_2.lpstrElementName = (LPCSTR)file_name;
+        result = mciSendCommandA(0, 0x803, 0x2200, (DWORD_PTR)&open_2);
+        if (result != 0) {
+            mciGetErrorStringA(result, error_text_2, 200);
+            return result;
         }
         else {
-            music_device = f.device;
+            music_device = open_2.wDeviceID;
         }
     }
-    f.handle = handle;
+    play_2.dwCallback = handle;
     if ((flags & 1) != 0) {
-        f.sound_result = sound_result;
+        play_2.dwFrom = sound_result;
     }
     else {
-        f.sound_result = 0;
+        play_2.dwFrom = 0;
     }
     Sleep(3);
-    f.result = mciSendCommandA((unsigned int)music_device, 0x806, 1, (DWORD_PTR)&f.handle);
-    if (f.result != 0) {
+    result = mciSendCommandA((unsigned int)music_device, 0x806, 1, (DWORD_PTR)&play_2);
+    if (result != 0) {
         sound_is_playing = 0;
-        mciGetErrorStringA(f.result, f.error_text, 200);
-        return f.result;
+        mciGetErrorStringA(result, error_text_2, 200);
+        return result;
     }
     else {
         sound_is_playing = 1;

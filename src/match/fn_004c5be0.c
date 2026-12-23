@@ -97,10 +97,10 @@ void record_race_result(void)
         race_results[driver_2].driver = race_finishers.rows[driver_2].driver;
         race_results[driver_2].team = race_finishers.rows[driver_2].team;
         race_results[driver_2].laps = race_finishers.rows[driver_2].laps;
-        race_results[driver_2].hours = race_finishers.rows[driver_2].hours;
-        race_results[driver_2].minutes = race_finishers.rows[driver_2].minutes;
-        race_results[driver_2].seconds = race_finishers.rows[driver_2].seconds;
-        race_results[driver_2].fraction = race_finishers.rows[driver_2].fraction;
+        race_results[driver_2].time[HOURS] = race_finishers.rows[driver_2].hours;
+        race_results[driver_2].time[MINUTES] = race_finishers.rows[driver_2].minutes;
+        race_results[driver_2].time[SECONDS] = race_finishers.rows[driver_2].seconds;
+        race_results[driver_2].time[FRACTION] = race_finishers.rows[driver_2].fraction;
         *(char *)(driver_incidents + driver_2) = *(char *)(car_incident + finished_car_2);
         drivers[driver_a].latest_position = cars[finished_car_2].position;
         drivers[driver_a].latest_points = 0;
@@ -112,11 +112,11 @@ void record_race_result(void)
         }
         *(char *)(the_buffer + cars[driver_2].team) = 1;
     }
-    time_9 = race_results[0].fraction + ((race_results[0].hours * 0x3c + race_results[0].minutes) * 0x3c + race_results[0].seconds) * 0x3e8;
+    time_9 = race_results[0].time[FRACTION] + ((race_results[0].time[HOURS] * 0x3c + race_results[0].time[MINUTES]) * 0x3c + race_results[0].time[SECONDS]) * 0x3e8;
     time_i = current_track.pole_fraction + (current_track.pole_minutes * 0x3c + current_track.pole_seconds) * 0x3e8;
     for (finished_car_2 = 1; count_7 > finished_car_2; finished_car_2++) {
         if (race_results[finished_car_2].laps == current_track.laps) {
-            time_j = race_results[finished_car_2].fraction + ((race_results[finished_car_2].hours * 0x3c + race_results[finished_car_2].minutes) * 0x3c + race_results[finished_car_2].seconds) * 0x3e8;
+            time_j = race_results[finished_car_2].time[FRACTION] + ((race_results[finished_car_2].time[HOURS] * 0x3c + race_results[finished_car_2].time[MINUTES]) * 0x3c + race_results[finished_car_2].time[SECONDS]) * 0x3e8;
             if (time_j - time_9 > time_i) {
                 laps_over_3 = (time_j - time_9) / time_i;
                 race_results[finished_car_2].laps = race_results[finished_car_2].laps - laps_over_3;

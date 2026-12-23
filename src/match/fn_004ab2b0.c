@@ -8,60 +8,56 @@ extern char weather_now;
 extern char lap_record_broken;
 extern int send_packet();
 
+struct sent_time {
+    char driver;
+    char team;
+    char car;
+    char qualified;
+    char minutes;
+    char seconds;
+    short fraction;
+};
+
 void send_qualifying_times(void)
 {
-#pragma pack(push, 1)
+    int this_time;
+    int i;
+    struct finisher slowest_6;
     struct {
-        int i;
-        char pad_1[8];
-        short minutes;
-        short seconds;
-        short fraction;
-        char pad_2[14];
-        char data;
-        char weather_now;
+        char count;
+        char weather;
         char kind;
         char lap_record_broken;
-        char packet_minutes;
-        char packet_seconds;
-        short packet_fraction;
-        struct {
-            char driver;
-            char team;
-            char car;
-            char qualified;
-            char minutes;
-            char seconds;
-            short fraction;
-        } times_sent[40];
-        int time;
-    } _f;
-#pragma pack(pop)
+        char minutes;
+        char seconds;
+        short fraction;
+        struct sent_time rows[40];
+    } the_packet;
 
-    _f.time = 0;
+    this_time = 0;
     if (network.mode != 0 && network.player == 0) {
-        for (_f.i = 0; qualifying_times.count > _f.i; _f.i++) {
-            _f.times_sent[_f.i].driver = qualifying_times.rows[_f.i].driver;
-            _f.times_sent[_f.i].team = qualifying_times.rows[_f.i].team;
-            _f.times_sent[_f.i].minutes = qualifying_times.rows[_f.i].minutes;
-            _f.times_sent[_f.i].seconds = qualifying_times.rows[_f.i].seconds;
-            _f.times_sent[_f.i].fraction = qualifying_times.rows[_f.i].fraction;
-            _f.times_sent[_f.i].car = qualifying_times.rows[_f.i].car;
-            _f.times_sent[_f.i].qualified = qualifying_times.rows[_f.i].qualified;
+        for (i = 0; qualifying_times.count > i; i++) {
+            the_packet.rows[i].driver = qualifying_times.rows[i].driver;
+            the_packet.rows[i].team = qualifying_times.rows[i].team;
+            the_packet.rows[i].minutes = qualifying_times.rows[i].minutes;
+            the_packet.rows[i].seconds = qualifying_times.rows[i].seconds;
+            the_packet.rows[i].fraction = qualifying_times.rows[i].fraction;
+            the_packet.rows[i].car = qualifying_times.rows[i].car;
+            the_packet.rows[i].qualified = qualifying_times.rows[i].qualified;
         }
-        _f.time = qualifying_times.rows[0].fraction + (qualifying_times.rows[0].minutes * 0x3c + qualifying_times.rows[0].seconds) * 0x3e8;
-        _f.time = _f.time * 0x6b;
-        _f.time = _f.time / 0x64;
-        _f.minutes = _f.time / 0xea60;
-        _f.seconds = _f.time / 0x3e8 - _f.minutes * 0x3c;
-        _f.fraction = _f.time % 0x3e8;
-        _f.data = (char)qualifying_times.count;
-        _f.weather_now = weather_now;
-        _f.lap_record_broken = lap_record_broken;
-        _f.kind = 1;
-        _f.packet_minutes = (char)_f.minutes;
-        _f.packet_seconds = (char)_f.seconds;
-        _f.packet_fraction = _f.fraction;
-        send_packet(0x1a, 0, 0xfe, 0, (int)&_f.data, (qualifying_times.count + 1) * 8);
+        this_time = qualifying_times.rows[0].fraction + (qualifying_times.rows[0].minutes * 0x3c + qualifying_times.rows[0].seconds) * 0x3e8;
+        this_time = this_time * 0x6b;
+        this_time = this_time / 0x64;
+        slowest_6.minutes = this_time / 0xea60;
+        slowest_6.seconds = this_time / 0x3e8 - slowest_6.minutes * 0x3c;
+        slowest_6.fraction = this_time % 0x3e8;
+        the_packet.count = (char)qualifying_times.count;
+        the_packet.weather = weather_now;
+        the_packet.lap_record_broken = lap_record_broken;
+        the_packet.kind = 1;
+        the_packet.minutes = (char)slowest_6.minutes;
+        the_packet.seconds = (char)slowest_6.seconds;
+        the_packet.fraction = slowest_6.fraction;
+        send_packet(0x1a, 0, 0xfe, 0, (int)&the_packet, (qualifying_times.count + 1) * 8);
     }
 }

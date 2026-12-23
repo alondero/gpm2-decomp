@@ -13,11 +13,11 @@ int car_in_place(int place);
 void set_car_speed(int car)
 {
     unsigned int the_gear;
-    char *the_curve;
+    struct chassis *car_chassis;
     int this_target;
     int the_speed;
 
-    the_curve = chassis[cars[car].team][(unsigned int)cars[car].seat].part;
+    car_chassis = &chassis[cars[car].team][(unsigned int)cars[car].seat];
     this_target = (int)course.points[(int)cars[car].track_position >> 1].speed;
     if (cars[car].braking == 1) {
         this_target = this_target - cars[car].brake_slowdown;
@@ -33,7 +33,7 @@ void set_car_speed(int car)
         cars[car].revs +
         (int)cars[car].acceleration;
     if (teams[cars[car].team].control == 1) {
-        switch (*(short *)(the_curve + 0x2a)) {
+        switch (car_chassis->gears) {
         case 6:
             cars[car].revs =
                 cars[car].revs -
@@ -63,14 +63,14 @@ void set_car_speed(int car)
             cars[car].revs = 8000;
             if (teams[cars[car].team].control == 1) {
                 if (current_track.wing_angle == 0) {
-                    if (*(short *)(the_curve + 0x2a) == 5) {
+                    if (car_chassis->gears == 5) {
                         cars[car].revs = 2000;
                     }
-                    else if (*(short *)(the_curve + 0x2a) == 4) {
+                    else if (car_chassis->gears == 4) {
                         cars[car].revs = 1000;
                     }
                 }
-                else if (*(short *)(the_curve + 0x2a) == 4) {
+                else if (car_chassis->gears == 4) {
                     cars[car].revs = 4000;
                 }
             }

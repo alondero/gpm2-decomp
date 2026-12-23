@@ -7,15 +7,15 @@
 
 int cooling_is_good_enough(int team, int seat)
 {
-    int part;
+    struct chassis *car_chassis;
     int cooling;
 
-    part = (int)(chassis[team][seat].part);
+    car_chassis = &chassis[team][seat];
     cooling = 0;
-    cooling += *(unsigned char *)(part + 1) * 0xe;
-    cooling += *(unsigned char *)(part + 0x11) * 0xa;
-    cooling += *(unsigned char *)(part + 0xc) * 0x19;
-    cooling += *(unsigned char *)(part + 0xb) * 0x12;
+    cooling += car_chassis->part[1] * 0xe;
+    cooling += car_chassis->part[17] * 0xa;
+    cooling += car_chassis->part[12] * 0x19;
+    cooling += car_chassis->part[11] * 0x12;
     if (engines[teams[team].engine].horsepower - 0x258 > cooling) {
         return 0;
     }

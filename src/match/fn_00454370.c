@@ -38,7 +38,7 @@ void draw_car_name_button(unsigned int redraw)
         x = x - 0x20;
     }
     text_colour = 0xb;
-    sprintf(text, "%s:", (chassis[page_choice_1][page_choice_2].part) + 0x6a);
+    sprintf(text, "%s:", chassis[page_choice_1][page_choice_2].name);
     x = draw_text(text, x, 0x1b1, 0);
     text_colour = 100;
     if (driver_number == 0) {

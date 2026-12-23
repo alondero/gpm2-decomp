@@ -51,9 +51,9 @@ void set_up_session_cars()
         race_times[i].driver = cars[i].driver;
         race_times[i].team = cars[i].team;
         race_times[i].laps = 0;
-        race_times[i].hours = 0;
-        race_times[i].minutes = 0;
-        race_times[i].seconds = 0;
-        race_times[i].fraction = 0;
+        race_times[i].time[HOURS] = 0;
+        race_times[i].time[MINUTES] = 0;
+        race_times[i].time[SECONDS] = 0;
+        race_times[i].time[FRACTION] = 0;
     }
 }
