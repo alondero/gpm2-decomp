@@ -17,12 +17,11 @@ int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned in
 void draw_offered_seat(int flags)
 {
     int the_left;
-    int this_top[1];
+    int this_top[1] = {0x2b};
     unsigned char *the_text_first;
     unsigned char *the_text_second;
     unsigned char *the_text_else;
 
-    this_top[0] = 0x2b;
     the_left = 0x153;
     if (drivers[page_choice_1].team == player_team) {
         the_left = 0x24;

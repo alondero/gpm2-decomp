@@ -54,22 +54,13 @@ int sprintf();
 
 void show_two_cars_page(void)
 {
-    unsigned int local_15[9];
+    unsigned int local_15[9] = {7, 0x19, 0x1b, 0x31, 0x2d, 0x1d, 0x2b, 0x2f, 0};
     int the_xpos;
     int i;
     int stop_index;
     char this_text[12];
     int this_consty;
 
-    local_15[0] = 7;
-    local_15[1] = 0x19;
-    local_15[2] = 0x1b;
-    local_15[3] = 0x31;
-    local_15[4] = 0x2d;
-    local_15[5] = 0x1d;
-    local_15[6] = 0x2b;
-    local_15[7] = 0x2f;
-    local_15[8] = 0;
     choose_race_drivers();
     pit_stops_expected = 0;
     for (i = 0; i < 3; i = i + 1) {

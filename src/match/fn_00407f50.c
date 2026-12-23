@@ -14,26 +14,13 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 
 unsigned int allocate_buffers(void)
 {
-    int counter_9;
-    int sizes_8[14];
+    int counter_9 = 0;
+    int sizes_8[14] = {
+        0x47b80, 0xce40, 0xa4cc, 0xf610, 0x9790, 64000, 0x6780, 0xd480, 62000, 62000, 60000, 62000, 62000, 0
+    };
     int the_title;
     int this_caption;
 
-    counter_9 = 0;
-    sizes_8[0] = 0x47b80;
-    sizes_8[1] = 0xce40;
-    sizes_8[2] = 0xa4cc;
-    sizes_8[3] = 0xf610;
-    sizes_8[4] = 0x9790;
-    sizes_8[5] = 64000;
-    sizes_8[6] = 0x6780;
-    sizes_8[7] = 0xd480;
-    sizes_8[8] = 62000;
-    sizes_8[9] = 62000;
-    sizes_8[10] = 60000;
-    sizes_8[0xb] = 62000;
-    sizes_8[0xc] = 62000;
-    sizes_8[0xd] = 0;
     for (; counter_9 < 0xe; counter_9 = counter_9 + 1) {
         if (sizes_8[counter_9] != 0) {
             (&buffer_handles)[counter_9] = GlobalAlloc(0, sizes_8[counter_9]);

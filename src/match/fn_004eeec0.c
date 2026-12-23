@@ -32,7 +32,6 @@ void next_title_picture(void)
     int f;
     char *the_cursor;
     int j;
-    int saved_9;
     int this_deadcopy;
 
     f = (int)(unsigned int)(unsigned short)roll_y;
@@ -71,9 +70,7 @@ void next_title_picture(void)
             draw_centred_text(the_cursor, 0x140, f, 9);
             f = f + 0x20;
         }
-        saved_9 = credits_page;
-        credits_page = credits_page + 1;
-        if (credits_pages <= saved_9) {
+        if (credits_pages <= credits_page++) {
             credits_page = 0;
             show_title_page();
         }

@@ -5,10 +5,8 @@ int draw_text();
 
 void draw_vertical_text(char *text, int x, int y, int font)
 {
-    char buf[2];
+    char buf[2] = {0, 0};
 
-    buf[0] = 0;
-    buf[1] = 0;
     while (buf[0] = *text++) {
         draw_text(buf, x, y, font);
         y += 0xa;

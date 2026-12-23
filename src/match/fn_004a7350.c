@@ -12,21 +12,13 @@ int find_mechanic(int team);
 
 void share_out_staff(void)
 {
-    int this_inner;
-    int the_outer;
+    int this_inner = 0;
+    int the_outer = 0;
     int the_result;
-    int the_values[6];
+    int the_values[6] = {1, 0, 0, 0, 0, 0};
     int remaining_9;
     int the_current;
 
-    this_inner = 0;
-    the_outer = 0;
-    the_values[0] = 1;
-    the_values[1] = 0;
-    the_values[2] = 0;
-    the_values[3] = 0;
-    the_values[4] = 0;
-    the_values[5] = 0;
     for (; the_outer < 3; the_outer = the_outer + 1) {
         switch (the_outer) {
         case 0:

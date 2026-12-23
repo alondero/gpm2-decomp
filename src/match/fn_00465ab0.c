@@ -208,10 +208,7 @@ void draw_mechanics_report_page(void)
         int height;
         int other_part;
         int y_2;
-        int local_218;
-        int local_214;
-        int local_210;
-        int local_20c;
+        int local_218[4];
         int width;
         int last;
         char text_18;
@@ -226,10 +223,10 @@ void draw_mechanics_report_page(void)
     _f.width = 0x190;
     _f.y = 0x6e;
     _f.height = 0x10;
-    _f.local_218 = 0xc;
-    _f.local_214 = 0xb;
-    _f.local_210 = 1;
-    _f.local_20c = 0x11;
+    _f.local_218[0] = 0xc;
+    _f.local_218[1] = 0xb;
+    _f.local_218[2] = 1;
+    _f.local_218[3] = 0x11;
     work_out_performance(0);
     memset((int)_f.buffer, 0, 0x1e0);
     for (_f.local_7f4 = 0; _f.local_7f4 < 0x28; _f.local_7f4++) {
@@ -370,7 +367,7 @@ void draw_mechanics_report_page(void)
                 _f.text_10 = (int)text_buffer;
                 strcat(strchr((int)&_f.text_18, 0), _f.text_10);
                 for (_f.i = 0; _f.i < 4; _f.i++) {
-                    _f.component = *(int *)((char *)&_f.local_218 + _f.i * 4);
+                    _f.component = _f.local_218[_f.i];
                     if (part_can_be_changed(page_choice_1, page_choice_2, _f.component) != 0) {
                         part_name(page_choice_1, page_choice_2, _f.component, 0, (int)&_f.part_3);
                         if (teams[(&player_team)[0]].part_owned[_f.component][_f.part_3 + 1] < 0x10) {
@@ -384,7 +381,7 @@ void draw_mechanics_report_page(void)
                 }
                 if (_f.i < 0x64) {
                     for (_f.i = 0; _f.i < 4; _f.i++) {
-                        _f.component = *(int *)((char *)&_f.local_218 + _f.i * 4);
+                        _f.component = _f.local_218[_f.i];
                         if (teams[player_team].part_owned[_f.component][*(unsigned char *)(part_count + _f.component) - 1] != *(unsigned char *)(part_count + _f.component) - 1) {
                             LoadStringA(app_instance, 0x265f, (int)text_buffer, 0xff);
                             _f.format_13 = (int)text_buffer;

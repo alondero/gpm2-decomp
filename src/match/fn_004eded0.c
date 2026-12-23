@@ -33,7 +33,6 @@ int next_movie_frame(void)
 {
     int buffer[4];
     int i;
-    int local_4;
     int frame_2[2];
     int this_size;
 
@@ -66,9 +65,7 @@ int next_movie_frame(void)
                     WinGBitBlt(window_dc, movie_screen_x, movie_screen_y, movie_width, movie_height, movie_dc, 0, 0);
                 }
             }
-            local_4 = movie_frame;
-            movie_frame++;
-            if (local_4 == (movie_script_frame + 0x40000000 - 0x40000000)) {
+            if (movie_frame++ == (movie_script_frame + 0x40000000 - 0x40000000)) {
                 read_movie_script_line();
             }
         }

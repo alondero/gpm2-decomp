@@ -15,19 +15,7 @@ extern int unused_6;
 void draw_tinted_picture(int picture, int x, int y, int width, int height, int picture_data, int shade)
 {
     int local_7;
-    int local_44;
-    int local_10;
-    int local_6;
-    int local_5;
-    int local_4;
-    int local_3;
-    int local_2;
-    int local_1;
-    int local_24;
-    int local_20;
-    int local_1c;
-    int local_13;
-    int local_9;
+    int local_44[13];
     int a;
     int p;
     int local_8;
@@ -35,20 +23,20 @@ void draw_tinted_picture(int picture, int x, int y, int width, int height, int p
 
     picture_data_p = picture_data;
     local_8 = (int)mixed_picture;
-    local_44 = 0;
-    local_10 = 0;
-    local_6 = 0x100;
-    local_5 = 0x400;
-    local_4 = 0x500;
-    local_3 = 0x600;
-    local_2 = 0x700;
-    local_1 = 0x800;
-    local_24 = 0x900;
-    local_20 = 0xc00;
-    local_1c = 0xd00;
-    local_13 = 0xe00;
-    local_9 = 0xf00;
-    local_7 = (int)&local_44;
+    local_44[0] = 0;
+    local_44[1] = 0;
+    local_44[2] = 0x100;
+    local_44[3] = 0x400;
+    local_44[4] = 0x500;
+    local_44[5] = 0x600;
+    local_44[6] = 0x700;
+    local_44[7] = 0x800;
+    local_44[8] = 0x900;
+    local_44[9] = 0xc00;
+    local_44[10] = 0xd00;
+    local_44[11] = 0xe00;
+    local_44[12] = 0xf00;
+    local_7 = (int)&local_44[0];
     picture_data_p += picture * width * height;
     for (a = 0; a < height; a++) {
         for (p = 0; p < width; p++) {

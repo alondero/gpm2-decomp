@@ -1,4 +1,6 @@
 """Tests for tools/match_split.py: invented frame structures become ordinary locals in the same stack slots."""
+import re
+
 import pytest
 
 from tools import match, match_split
@@ -42,6 +44,11 @@ def test_names_keep_every_slot_whatever_the_declaration_order(order):
     declared = [names[place] for place in order]
     assert slots(declared) == [names[place] for place in range(4)]
     assert names[0] in match_split.options("name") and "team" not in names
+
+
+def test_a_good_name_is_its_own_best_spelling():
+    assert match_split.options("quality")[0] == "quality"
+    assert match_split.options("quality_3")[:2] == ["quality_3", "quality"]
 
 
 def test_the_structure_and_every_use_are_replaced():
@@ -175,6 +182,22 @@ def test_locals_that_one_call_sends_together_become_one_structure():
         assert "    struct {\n        int %s;\n        int %s;\n        int %s;\n    } %s;\n" % (*names, packet) in new
         assert "%s.%s = 0x6d;" % (packet, names[1]) in new and "&%s.%s, 0xc)" % (packet, names[0]) in new
         assert match_split.overruns(new) == {}
+
+
+def test_a_structure_copied_through_a_smaller_local_overruns_it():
+    names, text = loose()
+    head = "struct block_12 { char bytes[12]; };\n"
+    copy = "*(struct block_12 *)buffer = *(struct block_12 *)&%s;" % names[0]
+    text = head + re.sub(r"(?m)^    send[^;]*;", "    " + copy, text)
+    assert copy in text
+    assert match_split.overruns(text) == {names[0]: 12}
+    assert match_split.overruns(text.replace("block_12", "block_4").replace("[12]", "[4]")) == {}
+
+
+def test_members_that_a_structure_copy_covers_stay_together():
+    text = "struct block_8 { char bytes[8]; };\n" + FRAME.replace("_f.kind = 1;", "_f.kind = 1;\n    *(struct block_8 *)h = *(struct block_8 *)&_f.text;")
+    frame = match_split.read_frame(text)
+    assert [part.inside for part in frame.slots if part.inside] == [["text", "kind", "pad_1"]]
 
 
 def test_no_function_sends_more_than_the_local_it_names():

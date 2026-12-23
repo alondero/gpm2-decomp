@@ -21,19 +21,11 @@ int send_race_action(unsigned int must_be_kept, unsigned int car, unsigned int a
 
 void open_telemetry_windows(void)
 {
-    int the_first[4];
-    int this_second[4];
+    int the_first[4] = {0x80000000, 0x80000000, 0x13a, 0xe2};
+    int this_second[4] = {0x80000000, 0x80000000, 0x13a, 0xe2};
     int the_cache_second;
     int this_cache_first;
 
-    the_first[0] = 0x80000000;
-    the_first[1] = 0x80000000;
-    the_first[2] = 0x13a;
-    the_first[3] = 0xe2;
-    this_second[0] = 0x80000000;
-    this_second[1] = 0x80000000;
-    this_second[2] = 0x13a;
-    this_second[3] = 0xe2;
     LoadStringA(app_instance, 0x25ef, &text_buffer, 0xff);
     this_cache_first = (int)&text_buffer;
     if (open_window(3, the_first, this_cache_first, 0x24, draw_telemetry_window, no_key_action, 0) != 0) {

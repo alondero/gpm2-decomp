@@ -14,29 +14,13 @@ int show_advice_panel(int advice);
 
 void show_design_spending_page(void)
 {
-    unsigned int local_8[18];
+    unsigned int local_8[18] = {
+        0x31, 0x71, 0x32, 0x77, 0x33, 0x65, 0x34, 0x72, 0x35, 0x74, 0x36, 0x79, 0x37, 0x75, 0x38, 0x69, 0x39, 0x6f
+    };
     int this_xbase;
     int the_ypos;
     int the_row;
 
-    local_8[0] = 0x31;
-    local_8[1] = 0x71;
-    local_8[2] = 0x32;
-    local_8[3] = 0x77;
-    local_8[4] = 0x33;
-    local_8[5] = 0x65;
-    local_8[6] = 0x34;
-    local_8[7] = 0x72;
-    local_8[8] = 0x35;
-    local_8[9] = 0x74;
-    local_8[10] = 0x36;
-    local_8[0xb] = 0x79;
-    local_8[0xc] = 0x37;
-    local_8[0xd] = 0x75;
-    local_8[0xe] = 0x38;
-    local_8[0xf] = 0x69;
-    local_8[0x10] = 0x39;
-    local_8[0x11] = 0x6f;
     open_page((void *)draw_design_spending_page, (void *)design_spending_page_action, (void *)ignore_key);
     add_control(0, "", 0x1ae, 0x199, 2, 0x4025, 1, 0x11, 0);
     add_control(0, "", 500, 0x199, 2, 0x4027, 1, 0x13, 0);

@@ -38,11 +38,9 @@ void work_out_performance(int for_race)
     int part_2;
     int component_7;
     int local_ac_g;
-    char local_a8_h[132];
+    struct chassis chassis_j;
     int team_4;
     int seat;
-    int local_24_b;
-    char local_20_b[8];
     int horsepower_j;
     int local_14_b;
     int local_10_f;
@@ -60,7 +58,7 @@ void work_out_performance(int for_race)
     local_8 += part_count[18];
     for (team_4 = 0; team_4 < 0xd; team_4++) {
         for (seat = 0; seat < 3; seat++) {
-            *(struct chassis *)local_a8_h = chassis[team_4][seat];
+            chassis_j = chassis[team_4][seat];
             part_2 = (int)(chassis[team_4][seat].part);
             for (component_7 = 0; component_7 < 0x13; component_7++) {
                 part_p = fitted_part(team_4, seat, component_7, 0, 2);
@@ -76,7 +74,7 @@ void work_out_performance(int for_race)
             speed_2 = (int)(straight_speeds[team_4][seat].speed);
             driver_a = find_driver(team_4, seat) - 1;
             *(int *)(part_2 + 0x84) = 0;
-            local_24_b = 0;
+            chassis_j.set_up_faults = 0;
             horsepower_j = engines[teams[team_4].engine].horsepower;
             if (horsepower_j < 0x2c6) {
                 horsepower_j += (0x2c6 - horsepower_j) / 3;
@@ -272,7 +270,7 @@ void work_out_performance(int for_race)
             if (local_b4_h < 0) {
                 local_b4_h = 0;
             }
-            chassis[team_4][seat] = *(struct chassis *)local_a8_h;
+            chassis[team_4][seat] = chassis_j;
             *(short *)(part_2 + 0x82) = local_c0_h;
             *(short *)(part_2 + 0x7c) = local_b4_h;
             *(short *)(part_2 + 0x7e) = local_ac_g;

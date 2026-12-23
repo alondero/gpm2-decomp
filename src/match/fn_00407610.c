@@ -9,10 +9,8 @@ int draw_text(unsigned char *text, int x, int y, int font);
 void draw_money_with_symbol(int number, unsigned int x, unsigned int y, unsigned int font)
 {
     int old_colour;
-    char text[2];
+    char text[2] = {0x24, 0};
 
-    text[0] = 0x24;
-    text[1] = 0;
     old_colour = text_colour;
     if (currency_choice == 1) {
         text[0] = 0x7b;

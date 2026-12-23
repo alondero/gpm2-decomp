@@ -31,52 +31,41 @@ void draw_career_end_page(void)
     char text_9[300];
     int the_day;
     char other_name[32];
-    int r;
-    int b;
-    int x_2;
-    int team;
-    int c;
+    int b = 0x189;
+    int c = 0x101;
+    int x_2 = 0x21c;
     int team_4;
-    int this_month;
+    int d = 0;
+    int the_team_6[4] = {0, 0, 0, 0};
+    int this_month_6;
     int text;
     int this_format;
-    int the_team;
-    int other_team_2;
-    int team_index;
     int text_2;
     int the_text;
     int text_3;
     int text_4;
     int text_5;
 
-    b = 0x189;
-    r = 0x101;
-    x_2 = 0x21c;
-    c = 0;
-    the_team = 0;
-    other_team_2 = 0;
-    team_index = 0;
-    team_4 = 0;
     draw_page_background(0x36);
     text_colour = 0xa;
     switch (page_choice_3) {
     case 0x39:
-        c = teams[page_choice_2].livery + 0x41;
-        sprintf((int)other_name, "news\\13%c%c.pcx", c, c);
-        c = 0;
-        for (team = 0; network_players > team; team++) {
-            if (teams[team].control == 5) {
-                *(int *)((char *)&the_team + c * 4) = team;
-                c++;
+        d = teams[page_choice_2].livery + 0x41;
+        sprintf((int)other_name, "news\\13%c%c.pcx", d, d);
+        d = 0;
+        for (team_4 = 0; network_players > team_4; team_4++) {
+            if (teams[team_4].control == 5) {
+                the_team_6[d] = team_4;
+                d++;
             }
         }
-        LoadStringA(app_instance, c + 0x3ba8, (int)text_buffer, 0xff);
+        LoadStringA(app_instance, d + 0x3ba8, (int)text_buffer, 0xff);
         this_format = (int)text_buffer;
-        sprintf((int)text_9, this_format, (int)(team_names + teams[page_choice_2].name * 0x14), (int)(team_names + teams[the_team].name * 0x14), (int)(team_names + teams[other_team_2].name * 0x14), (int)(team_names + teams[team_index].name * 0x14), (int)(team_names + teams[team_4].name * 0x14));
+        sprintf((int)text_9, this_format, (int)(team_names + teams[page_choice_2].name * 0x14), (int)(team_names + teams[the_team_6[0]].name * 0x14), (int)(team_names + teams[the_team_6[1]].name * 0x14), (int)(team_names + teams[the_team_6[2]].name * 0x14), (int)(team_names + teams[the_team_6[3]].name * 0x14));
         break;
     case 0x16:
-        c = teams[page_choice_2].livery + 0x41;
-        sprintf((int)other_name, "news\\13%c%c.pcx", c, c);
+        d = teams[page_choice_2].livery + 0x41;
+        sprintf((int)other_name, "news\\13%c%c.pcx", d, d);
         LoadStringA(app_instance, 0x22cb, (int)text_buffer, 0xff);
         text = (int)text_buffer;
         sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), text);
@@ -85,8 +74,8 @@ void draw_career_end_page(void)
         LoadStringA(app_instance, 0x22cc, (int)text_buffer, 0xff);
         the_text = (int)text_buffer;
         sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), the_text);
-        c = teams[page_choice_2].livery + 0x41;
-        sprintf((int)other_name, "news\\13%c%c.pcx", c, c);
+        d = teams[page_choice_2].livery + 0x41;
+        sprintf((int)other_name, "news\\13%c%c.pcx", d, d);
         break;
     case 0x19:
         sprintf((int)other_name, "news\\leaves%c.pcx", teams[page_choice_2].livery + 0x41);
@@ -111,42 +100,42 @@ void draw_career_end_page(void)
     LoadStringA(app_instance, 0x3b83, (int)text_buffer, 0xff);
     text_4 = (int)text_buffer;
     draw_text(text_4, b, 0x151, 0);
-    for (c = 0; c < 6; c++) {
-        if (c == 3) {
+    for (d = 0; d < 6; d++) {
+        if (d == 3) {
             b = 0xe6;
             x_2 = 0x190;
         }
-        r = (c % 3 << 4) + 0x165;
-        LoadStringA(app_instance, c + 0x8c, (int)text_buffer, 0xff);
+        c = (d % 3 << 4) + 0x165;
+        LoadStringA(app_instance, d + 0x8c, (int)text_buffer, 0xff);
         text_5 = (int)text_buffer;
-        draw_text(text_5, b, r, 0);
-        switch (c) {
+        draw_text(text_5, b, c, 0);
+        switch (d) {
         case 0:
-            draw_number(season_number, x_2, r, 0);
+            draw_number(season_number, x_2, c, 0);
             break;
         case 1:
-            draw_number(teams[page_choice_2].championships, x_2, r, 0);
+            draw_number(teams[page_choice_2].championships, x_2, c, 0);
             break;
         case 2:
-            draw_number(teams[page_choice_2].races, x_2, r, 0);
+            draw_number(teams[page_choice_2].races, x_2, c, 0);
             break;
         case 3:
-            draw_number(teams[page_choice_2].wins, x_2, r, 0);
+            draw_number(teams[page_choice_2].wins, x_2, c, 0);
             break;
         case 4:
-            draw_number(teams[page_choice_2].poles, x_2, r, 0);
+            draw_number(teams[page_choice_2].poles, x_2, c, 0);
             break;
         case 5:
-            draw_number(teams[page_choice_2].total_points, x_2, r, 0);
+            draw_number(teams[page_choice_2].total_points, x_2, c, 0);
             break;
         }
     }
     the_day = *(unsigned char *)(race_days + race_index) - 3;
-    this_month = *(unsigned char *)(race_months + race_index);
+    this_month_6 = *(unsigned char *)(race_months + race_index);
     if (the_day < 0) {
         the_day += 0x1f;
-        this_month--;
+        this_month_6--;
     }
-    date_text((int)text_9, the_day, this_month, current_year);
+    date_text((int)text_9, the_day, this_month_6, current_year);
     draw_text((int)text_9, 0x19, 0x1b6, 7);
 }

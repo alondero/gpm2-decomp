@@ -61,40 +61,15 @@ void draw_two_cars_panel(int mask, int now)
     int i;
     int local_1;
     int top_9;
-    struct {
-        char local_70[2];
-        short local_6e;
-    } record_a;
-    struct {
-        short local_6c;
-        short local_6a;
-    } the_record;
-    short local_17;
+    struct lap_time lap_time_j;
     int other_car;
     int local_16;
-    struct {
-        char local_5c[2];
-        short local_5a;
-    } record_l;
-    struct {
-        short local_58;
-        short local_56;
-    } record_k;
-    short local_15;
+    struct lap_time lap_time_5;
     int driver_4;
     char this_text[52];
-    int x_c;
-    int x_3;
-    int x_2;
-    int x_a;
-    int local_8;
+    int x_c[5] = {0xf, 0x23, 0x69, 0xa2, 0xd8};
     int local_12;
 
-    x_c = 0xf;
-    x_3 = 0x23;
-    x_2 = 0x69;
-    x_a = 0xa2;
-    local_8 = 0xd8;
     local_3 = 1;
     if (two_cars_view_on == 0) {
     }
@@ -227,10 +202,10 @@ void draw_two_cars_panel(int mask, int now)
                 for (local_1 = 0; local_1 < 5; local_1++) {
                     LoadStringA(app_instance, local_1 + 0x3ace, (int)text_buffer, 0xff);
                     text_5 = (int)text_buffer;
-                    draw_text(text_5, *(int *)((char *)&x_c + local_1 * 4), y, 0);
+                    draw_text(text_5, x_c[local_1], y, 0);
                 }
                 if (now != 0) {
-                    show_area(x_c, y, 0xc8, 0x10);
+                    show_area(x_c[0], y, 0xc8, 0x10);
                 }
             }
             if ((mask & 2) != 0) {
@@ -239,13 +214,13 @@ void draw_two_cars_panel(int mask, int now)
                 y = 0x1d;
                 this_other_car = car_in_place(0);
                 if (cars[this_other_car].lap != 0) {
-                    *(struct lap_time *)record_a.local_70 = race_time_at_lap[this_other_car][cars[this_other_car].lap - 1];
+                    lap_time_j = race_time_at_lap[this_other_car][cars[this_other_car].lap - 1];
                 }
                 else {
-                    local_17 = 0;
-                    the_record.local_6a = local_17;
-                    the_record.local_6c = the_record.local_6a;
-                    record_a.local_6e = the_record.local_6c;
+                    lap_time_j.fraction = 0;
+                    lap_time_j.seconds = lap_time_j.fraction;
+                    lap_time_j.minutes = lap_time_j.seconds;
+                    lap_time_j.hours = lap_time_j.minutes;
                 }
                 local_28 = 0;
                 for (; local_28 < 0x1a; local_28++, local_1++, y += 0xf) {
@@ -266,27 +241,27 @@ void draw_two_cars_panel(int mask, int now)
                             text_colour = 0xb;
                         }
                     }
-                    draw_text(last_name(driver_name(driver_4)), x_3, y, 0);
-                    draw_text((int)(team_names + teams[cars[other_car].team].name * 0x14), x_2, y, 0);
+                    draw_text(last_name(driver_name(driver_4)), x_c[1], y, 0);
+                    draw_text((int)(team_names + teams[cars[other_car].team].name * 0x14), x_c[2], y, 0);
                     sprintf((int)the_text, "%d", cars[other_car].lap);
                     if (cars[other_car].state == 0x82) {
                         LoadStringA(app_instance, 0x1c00, (int)text_buffer, 0xff);
                         text_6 = (int)text_buffer;
-                        draw_text(text_6, x_c, y, 0);
+                        draw_text(text_6, x_c[0], y, 0);
                         LoadStringA(app_instance, 0x1c01, (int)text_buffer, 0xff);
                         text_f = (int)text_buffer;
-                        draw_text(text_f, x_a, y, 0);
+                        draw_text(text_f, x_c[3], y, 0);
                     }
                     else {
-                        draw_number(local_1 + 1, x_c, y, 0);
+                        draw_number(local_1 + 1, x_c[0], y, 0);
                         if (cars[other_car].lap != 0) {
-                            *(struct lap_time *)record_l.local_5c = race_time_at_lap[other_car][cars[other_car].lap - 1];
+                            lap_time_5 = race_time_at_lap[other_car][cars[other_car].lap - 1];
                         }
                         else {
-                            local_15 = 0;
-                            record_k.local_56 = local_15;
-                            record_k.local_58 = record_k.local_56;
-                            record_l.local_5a = record_k.local_58;
+                            lap_time_5.fraction = 0;
+                            lap_time_5.seconds = lap_time_5.fraction;
+                            lap_time_5.minutes = lap_time_5.seconds;
+                            lap_time_5.hours = lap_time_5.minutes;
                         }
                         if ((cars[other_car].laps_since_pit < 0 && cars[other_car].lap > 1) || cars[other_car].state == 0x8d || cars[other_car].state == 0x84 || cars[other_car].state == 0x86 || cars[other_car].state == 0x85) {
                             LoadStringA(app_instance, 0x1c01, (int)text_buffer, 0xff);
@@ -300,14 +275,14 @@ void draw_two_cars_panel(int mask, int now)
                             }
                             else {
                                 if (local_1 == 0) {
-                                    sprintf((int)this_text, "%.1d:%.2d:%.2d.%.3d", record_a.local_6e, the_record.local_6c, the_record.local_6a, local_17);
+                                    sprintf((int)this_text, "%.1d:%.2d:%.2d.%.3d", lap_time_j.hours, lap_time_j.minutes, lap_time_j.seconds, lap_time_j.fraction);
                                 }
                                 else {
                                     if ((cars[this_other_car].lap) == cars[other_car].lap) {
-                                        local_4 = record_l.local_5a - record_a.local_6e;
-                                        local_2 = record_k.local_58 - the_record.local_6c;
-                                        local_12 = record_k.local_56 - the_record.local_6a;
-                                        local_16 = local_15 - local_17;
+                                        local_4 = lap_time_5.hours - lap_time_j.hours;
+                                        local_2 = lap_time_5.minutes - lap_time_j.minutes;
+                                        local_12 = lap_time_5.seconds - lap_time_j.seconds;
+                                        local_16 = lap_time_5.fraction - lap_time_j.fraction;
                                         while (local_16 < 0) {
                                             local_12--;
                                             local_16 += 0x3e8;
@@ -330,7 +305,7 @@ void draw_two_cars_panel(int mask, int now)
                                             strcpy((int)the_text, "--");
                                         }
                                         else {
-                                            draw_text("+", x_a - 5, y, 0);
+                                            draw_text("+", x_c[3] - 5, y, 0);
                                             sprintf((int)this_text, "%.2d:%.2d.%.3d", local_2, local_12, local_16);
                                         }
                                     }
@@ -342,8 +317,8 @@ void draw_two_cars_panel(int mask, int now)
                                 }
                             }
                         }
-                        draw_text((int)this_text, x_a, y, 0);
-                        draw_text((int)the_text, local_8 + 4, y, 0);
+                        draw_text((int)this_text, x_c[3], y, 0);
+                        draw_text((int)the_text, x_c[4] + 4, y, 0);
                     }
                 }
                 if (now != 0) {

@@ -21,36 +21,11 @@ int sprintf();
 
 void draw_tv_report_panel(void)
 {
-    int local_8[25];
+    int local_8[25] = {0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2};
     int this_top;
     char this_name[20];
     int the_text;
 
-    local_8[0] = 0;
-    local_8[1] = 0;
-    local_8[2] = 1;
-    local_8[3] = 1;
-    local_8[4] = 1;
-    local_8[5] = 0;
-    local_8[6] = 0;
-    local_8[7] = 1;
-    local_8[8] = 1;
-    local_8[9] = 1;
-    local_8[10] = 3;
-    local_8[0xb] = 3;
-    local_8[0xc] = 2;
-    local_8[0xd] = 2;
-    local_8[0xe] = 2;
-    local_8[0xf] = 3;
-    local_8[0x10] = 3;
-    local_8[0x11] = 2;
-    local_8[0x12] = 2;
-    local_8[0x13] = 2;
-    local_8[0x14] = 3;
-    local_8[0x15] = 3;
-    local_8[0x16] = 2;
-    local_8[0x17] = 2;
-    local_8[0x18] = 2;
     activate_window(0);
     switch ((int)(unsigned char)tv_report) {
     case 0x14:

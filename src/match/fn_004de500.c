@@ -10,16 +10,13 @@ extern unsigned char mail_count;
 
 int count_mail_of_kind(int team, int kind)
 {
-    int message;
     int this_count;
     int count;
 
     count = 0;
     this_count = 0;
     while (this_count < *(short *)(&mail_count + team * 2)) {
-        message = this_count;
-        this_count = this_count + 1;
-        if (mail[team][message].kind == kind) {
+        if (mail[team][this_count++].kind == kind) {
             count = count + 1;
         }
     }

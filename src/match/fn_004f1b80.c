@@ -7,15 +7,10 @@ int rand();
 
 void share_out_fuel_suppliers(void)
 {
-    char this_counts[5];
+    char this_counts[5] = {0, 0, 0, 0, 0};
     int the_counter;
     char this_value;
 
-    this_counts[0] = 0;
-    this_counts[1] = 0;
-    this_counts[2] = 0;
-    this_counts[3] = 0;
-    this_counts[4] = 0;
     for (the_counter = 0; the_counter < 0x10; the_counter = the_counter + 1) {
         this_value = (char)((rand() * 5) / 0x7fff);
         while (this_counts[this_value] >= 5) {

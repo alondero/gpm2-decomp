@@ -13,7 +13,7 @@ int swap_driver_records(int driver, int other_driver)
 {
     int seat_index;
     int the_other_team;
-    unsigned int local_bc[44];
+    struct driver driver_7;
     int this_seat;
     int other_team;
 
@@ -25,9 +25,9 @@ int swap_driver_records(int driver, int other_driver)
             driver = (rand() * 0x30) / 0x7fff + 0x1e;
         } while (drivers[driver].team != 14);
     }
-    *(struct driver *)(local_bc) = drivers[other_driver];
+    driver_7 = drivers[other_driver];
     drivers[other_driver] = drivers[driver];
-    drivers[driver] = *(struct driver *)(local_bc);
+    drivers[driver] = driver_7;
     find_next_contract(other_driver, &other_team, &this_seat);
     find_next_contract(driver, &the_other_team, &seat_index);
     if (driver_has_next_contract(other_driver) != 0) {

@@ -24,36 +24,11 @@ void draw_weather_report_panel(void)
 {
     int this_selected;
     char this_name[20];
-    int the_table[25];
+    int the_table[25] = {0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2};
     char *text_3;
     int i;
     int j;
 
-    the_table[0] = 0;
-    the_table[1] = 0;
-    the_table[2] = 1;
-    the_table[3] = 1;
-    the_table[4] = 1;
-    the_table[5] = 0;
-    the_table[6] = 0;
-    the_table[7] = 1;
-    the_table[8] = 1;
-    the_table[9] = 1;
-    the_table[10] = 3;
-    the_table[0xb] = 3;
-    the_table[0xc] = 2;
-    the_table[0xd] = 2;
-    the_table[0xe] = 2;
-    the_table[0xf] = 3;
-    the_table[0x10] = 3;
-    the_table[0x11] = 2;
-    the_table[0x12] = 2;
-    the_table[0x13] = 2;
-    the_table[0x14] = 3;
-    the_table[0x15] = 3;
-    the_table[0x16] = 2;
-    the_table[0x17] = 2;
-    the_table[0x18] = 2;
     text_colour = 0xb;
     if (two_cars_view_on != 0) {
         sprintf(this_name, "weatpic%d.pcx", target_weather + 1);

@@ -27,17 +27,12 @@ void draw_pick_driver_to_hire_panel(void)
     char *this_string3;
     char *this_string2;
     char *this_string1;
-    int inner_3;
-    unsigned int team_3;
-    int outer_2;
+    int inner_4;
+    int outer_2 = 0;
+    unsigned int team_4 = 0;
     int the_index;
-    int this_coords[3];
+    int this_coords[3] = {0xb4, 0x140, 0x1cc};
 
-    outer_2 = 0;
-    team_3 = 0;
-    this_coords[0] = 0xb4;
-    this_coords[1] = 0x140;
-    this_coords[2] = 0x1cc;
     frame_controls(4, panel_control_count - 1, 1);
     LoadStringA(app_instance, 0x2203, &text_buffer, 0xff);
     this_string1 = &text_buffer;
@@ -56,37 +51,37 @@ outer_increment:
     outer_2++;
 outer_test:
     if (((int)panel_control_count - 4) > outer_2) {
-        team_3 = panel_controls[outer_2 + 4].value;
-        if (chosen_seat == team_3) {
+        team_4 = panel_controls[outer_2 + 4].value;
+        if (chosen_seat == team_4) {
             text_colour = 'd';
         }
         else {
             text_colour = -0x24;
         }
-        draw_panel_text(&team_names + (unsigned int)teams[team_3].name * 0x14, 0x14,
+        draw_panel_text(&team_names + (unsigned int)teams[team_4].name * 0x14, 0x14,
             panel_controls[outer_2 + 4].top - panel_y, 0, (int)text_colour);
-        for (inner_3 = 0; inner_3 < 3; inner_3++) {
-            if ((marked_hire_seat == inner_3) && (chosen_seat == team_3)) {
+        for (inner_4 = 0; inner_4 < 3; inner_4++) {
+            if ((marked_hire_seat == inner_4) && (chosen_seat == team_4)) {
                 text_colour = -0x24;
             }
             else {
                 text_colour = 11;
             }
-            the_index = find_driver(team_3, inner_3) - 1;
+            the_index = find_driver(team_4, inner_4) - 1;
             if (0 <= the_index) {
                 if (driver_has_next_contract(the_index) != 0) {
                     text_colour = -0x20;
                 }
             }
             if (0 <= the_index) {
-                draw_panel_text(driver_name(the_index), this_coords[inner_3],
+                draw_panel_text(driver_name(the_index), this_coords[inner_4],
                     panel_controls[outer_2 + 4].top - panel_y, 0,
                     (int)text_colour);
             }
             else {
                 LoadStringA(app_instance, 0x125c, &text_buffer, 0xff);
                 this_string5 = &text_buffer;
-                draw_panel_text(this_string5, this_coords[inner_3],
+                draw_panel_text(this_string5, this_coords[inner_4],
                     panel_controls[outer_2 + 4].top - panel_y, 0, (int)text_colour);
             }
         }

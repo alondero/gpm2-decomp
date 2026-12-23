@@ -12,7 +12,6 @@ int leave_office_pages(void);
 
 void personnel_summary_page_action(void)
 {
-    int iVar1;
 
     switch(active_control) {
     case 0:
@@ -32,9 +31,7 @@ void personnel_summary_page_action(void)
         break;
     case 3:
         do {
-            iVar1 = page_choice_1;
-            page_choice_1 = page_choice_1 - 1;
-            if (iVar1 == 0) {
+            if (page_choice_1-- == 0) {
                 page_choice_1 = 0xc;
             }
         } while (teams[page_choice_1].control == 2);

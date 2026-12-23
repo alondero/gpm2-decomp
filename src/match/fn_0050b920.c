@@ -15,14 +15,8 @@ int show_race_session();
 void light_next_start_light()
 {
     int index;
-    int positions[6];
+    int positions[6] = {0, 0x1b4, 0x170, 0x130, 0xf0, 0xb0};
 
-    positions[0] = 0;
-    positions[1] = 0x1b4;
-    positions[2] = 0x170;
-    positions[3] = 0x130;
-    positions[4] = 0xf0;
-    positions[5] = 0xb0;
     start_lights_lit++;
     if (start_lights_lit <= 5) {
         draw_picture(5 - start_lights_lit, positions[start_lights_lit], 0x7c, 0x18, 0x1c,

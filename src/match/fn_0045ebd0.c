@@ -21,41 +21,25 @@ int other_car_designs_panel_action(void);
 
 void show_other_car_designs_panel(void)
 {
-    int this_count;
-    int the_table[16];
+    int counter_a_4 = 0;
+    int this_count = 0;
     int cache_9;
-    int counter_a;
+    int the_table[16] = {
+        0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
+    };
     int this_address;
 
-    counter_a = 0;
-    this_count = 0;
-    the_table[0] = 0x31;
-    the_table[1] = 0x32;
-    the_table[2] = 0x33;
-    the_table[3] = 0x34;
-    the_table[4] = 0x35;
-    the_table[5] = 0x36;
-    the_table[6] = 0x37;
-    the_table[7] = 0x38;
-    the_table[8] = 0x71;
-    the_table[9] = 0x77;
-    the_table[10] = 0x65;
-    the_table[0xb] = 0x72;
-    the_table[0xc] = 0x74;
-    the_table[0xd] = 0x79;
-    the_table[0xe] = 0x75;
-    the_table[0xf] = 0x69;
     kept_choice = page_choice_1;
     cache_9 = page_choice_1;
     LoadStringA(app_instance, 0x1ac2, &text_buffer, 0xff);
     this_address = (int)&text_buffer;
     open_panel(this_address, 0x140, 0x180, 0, draw_other_car_designs_panel, other_car_designs_panel_action);
     add_panel_buttons(2);
-    for (; counter_a < 0xd; counter_a = counter_a + 1) {
-        if (teams[counter_a].control != 2) {
-            add_panel_hotspot(counter_a, 0x12, this_count * 0x12 + 0x32, panel_width - 0x24, 0x12);
+    for (; counter_a_4 < 0xd; counter_a_4 = counter_a_4 + 1) {
+        if (teams[counter_a_4].control != 2) {
+            add_panel_hotspot(counter_a_4, 0x12, this_count * 0x12 + 0x32, panel_width - 0x24, 0x12);
             panel_controls[panel_control_count - 1].key = the_table[this_count];
-            if (cache_9 + 0 == counter_a) {
+            if (cache_9 + 0 == counter_a_4) {
                 page_choice_1 = this_count;
             }
             this_count = this_count + 1;

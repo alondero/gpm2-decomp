@@ -23,7 +23,6 @@ void race_page_key(void)
 {
     int car_2;
     int other_car_7;
-    int this_car;
     struct {
         int this_data;
         int local_1;
@@ -88,9 +87,7 @@ void race_page_key(void)
                 other_car_7 = view_car;
                 car_2 = other_car_7;
                 do {
-                    this_car = other_car_7;
-                    other_car_7--;
-                    if (this_car <= 0) {
+                    if (other_car_7-- <= 0) {
                         other_car_7 = 0x26;
                     }
                     if (cars[other_car_7].status == session_type && car_is_running(other_car_7) != 0) {

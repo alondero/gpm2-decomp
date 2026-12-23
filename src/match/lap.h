@@ -9,13 +9,13 @@
 #define LAP_H
 
 struct lap_time {
-    short unknown_00;                   /* +0x00 */
+    short unknown_00;                   /* +0x00 -1 in a gap that cannot be told (gap_between_cars) */
     short hours;                        /* +0x02 */
     short minutes;                      /* +0x04 */
     short seconds;                      /* +0x06 */
     short fraction;                     /* +0x08 thousandths of a second */
     char unknown_0a;                    /* +0x0a */
-    unsigned char is_clean;             /* +0x0b 0 for the first lap and a lap with a stop */
+    unsigned char is_clean;             /* +0x0b 0 for the first lap and a lap with a stop; in a gap 1 when the first car is ahead (gap_between_cars) */
 };
 
 struct best_lap {

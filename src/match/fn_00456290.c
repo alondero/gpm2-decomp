@@ -26,30 +26,15 @@ unsigned int fitted_part(int team, int seat, unsigned int component, unsigned ch
 
 void show_pick_internal_part_panel(int component)
 {
-    int row_2;
-    int this_keys[16];
+    int row_2 = 0;
+    int this_keys[16] = {
+        0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
+    };
     int this_label;
     int cccc_2;
     int the_label;
     int the_title;
 
-    row_2 = 0;
-    this_keys[0] = 0x31;
-    this_keys[1] = 0x32;
-    this_keys[2] = 0x33;
-    this_keys[3] = 0x34;
-    this_keys[4] = 0x35;
-    this_keys[5] = 0x36;
-    this_keys[6] = 0x37;
-    this_keys[7] = 0x38;
-    this_keys[8] = 0x71;
-    this_keys[9] = 0x77;
-    this_keys[10] = 0x65;
-    this_keys[0xb] = 0x72;
-    this_keys[0xc] = 0x74;
-    this_keys[0xd] = 0x79;
-    this_keys[0xe] = 0x75;
-    this_keys[0xf] = 0x69;
     page_choice_3 = component;
     LoadStringA(app_instance, 0x1a0e, &text_buffer, 0xff);
     the_title = (int)&text_buffer;

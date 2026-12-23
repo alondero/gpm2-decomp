@@ -15,7 +15,6 @@ void helicopter_view_key(void)
 {
     int the_car;
     int car;
-    int this_car;
 
     switch (pressed_key) {
     case 0x25:
@@ -45,9 +44,7 @@ void helicopter_view_key(void)
         the_car = (int)view_car;
         car = the_car;
         do {
-            this_car = the_car;
-            the_car = the_car - 1;
-            if (this_car <= 0) {
+            if (the_car-- <= 0) {
                 the_car = 0x26;
             }
             if (cars[the_car].status == session_type) {

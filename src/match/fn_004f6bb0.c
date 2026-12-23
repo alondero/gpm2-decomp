@@ -20,7 +20,6 @@ void update_course_window(int car, int redraw)
 {
     int local_8;
     int the_window;
-    int local_c;
 
     the_window = find_window(7);
     local_8 = 4;
@@ -36,9 +35,7 @@ void update_course_window(int car, int redraw)
         pop_window();
     }
     if (network_mode != 0 && network_mode == 2 && network_player == 0 && (race_view_on != 0 || session_type == 5)) {
-        local_c = local_8;
-        local_8--;
-        if (local_c == 0) {
+        if (local_8-- == 0) {
             local_8 = 4;
             send_race_action(0, car, 0x6a, 0, 0);
         }

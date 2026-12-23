@@ -11,7 +11,7 @@ extern short finisher_count;
 
 void disqualify_team(int team)
 {
-    char local_1c[28];
+    struct finisher finisher_9;
     int this_car;
     int this_other_car;
 
@@ -29,9 +29,9 @@ void disqualify_team(int team)
             }
             for (this_car = 0; finisher_count - 1 > this_car; this_car++) {
                 if (race_finishers[this_car].car == this_other_car) {
-                    *(struct finisher *)local_1c = race_finishers[this_car];
+                    finisher_9 = race_finishers[this_car];
                     race_finishers[this_car] = race_finishers[this_car + 1];
-                    race_finishers[this_car + 1] = *(struct finisher *)local_1c;
+                    race_finishers[this_car + 1] = finisher_9;
                 }
             }
             cars[this_other_car].position = roll_length - 1;

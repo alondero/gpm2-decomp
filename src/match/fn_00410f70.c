@@ -18,7 +18,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void draw_credits_text(int flags)
 {
-    int local_2;
     int local_1;
     int string_id_5;
     int y;
@@ -53,9 +52,7 @@ void draw_credits_text(int flags)
         draw_centred_text(the_text, 0x140, y, 0);
         y += 0x10;
     }
-    local_2 = credits_page;
-    credits_page++;
-    if (credits_pages < local_2) {
+    if (credits_pages < credits_page++) {
         credits_page = 0;
     }
     if ((flags & 4) != 0) {

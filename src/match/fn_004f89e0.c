@@ -7,7 +7,6 @@ extern int window_place_count;
 
 int find_window_place(int kind)
 {
-    int local_1;
     int i;
 
     i = window_place_count;
@@ -18,9 +17,7 @@ int find_window_place(int kind)
     }
     return -1;
     while (window_place_count != last_window_place) {
-        local_1 = i;
-        i--;
-        if (local_1 == 0) {
+        if (i-- == 0) {
             i = 6;
         }
         if (*(int *)(window_places + i * 0x14) == kind) {

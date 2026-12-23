@@ -11,61 +11,15 @@ void set_driver_teams(void)
 {
     unsigned char t54_2[48];
     unsigned char zero_74[30];
-    unsigned char a4_2[48];
-    int this_counter;
+    int this_counter = 0;
+    unsigned char a4_2[48] = {
+        1, 0xc, 7, 7, 2, 0, 1, 3, 6, 4, 0xb, 6, 5, 2, 0xc, 0xe, 0xe, 10, 0xe, 0xe, 5, 0xe, 0, 0, 0xe, 0xe, 9, 2, 9,
+        8, 3, 4, 6, 7, 8, 0xe, 0xe, 0xe, 10, 0xe, 4, 0xe, 0xb, 0xb, 3, 0xc, 5, 1
+    };
     unsigned char f4_4[48];
     unsigned char the_zero_c4[30];
     unsigned char zero_24[30];
 
-    this_counter = 0;
-    a4_2[0] = 1;
-    a4_2[1] = 0xc;
-    a4_2[2] = 7;
-    a4_2[3] = 7;
-    a4_2[4] = 2;
-    a4_2[5] = 0;
-    a4_2[6] = 1;
-    a4_2[7] = 3;
-    a4_2[8] = 6;
-    a4_2[9] = 4;
-    a4_2[10] = 0xb;
-    a4_2[0xb] = 6;
-    a4_2[0xc] = 5;
-    a4_2[0xd] = 2;
-    a4_2[0xe] = 0xc;
-    a4_2[0xf] = 0xe;
-    a4_2[0x10] = 0xe;
-    a4_2[0x11] = 10;
-    a4_2[0x12] = 0xe;
-    a4_2[0x13] = 0xe;
-    a4_2[0x14] = 5;
-    a4_2[0x15] = 0xe;
-    a4_2[0x16] = 0;
-    a4_2[0x17] = 0;
-    a4_2[0x18] = 0xe;
-    a4_2[0x19] = 0xe;
-    a4_2[0x1a] = 9;
-    a4_2[0x1b] = 2;
-    a4_2[0x1c] = 9;
-    a4_2[0x1d] = 8;
-    a4_2[0x1e] = 3;
-    a4_2[0x1f] = 4;
-    a4_2[0x20] = 6;
-    a4_2[0x21] = 7;
-    a4_2[0x22] = 8;
-    a4_2[0x23] = 0xe;
-    a4_2[0x24] = 0xe;
-    a4_2[0x25] = 0xe;
-    a4_2[0x26] = 10;
-    a4_2[0x27] = 0xe;
-    a4_2[0x28] = 4;
-    a4_2[0x29] = 0xe;
-    a4_2[0x2a] = 0xb;
-    a4_2[0x2b] = 0xb;
-    a4_2[0x2c] = 3;
-    a4_2[0x2d] = 0xc;
-    a4_2[0x2e] = 5;
-    a4_2[0x2f] = 1;
     memset(zero_74, 0, 0x1e);
     f4_4[0] = 0;
     f4_4[1] = 0;

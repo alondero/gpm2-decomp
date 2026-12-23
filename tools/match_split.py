@@ -81,6 +81,32 @@ COUNTED = re.compile(r"\b(?:send_packet|send_link_packet|memcpy|memset|memmove|_
 ADDRESS = r"(?:\((?:unsigned )?(?:int|char|short|void)\s*\**\)\s*|\()*&?\s*%s\s*\.\s*(\w+)(?:\[0\])?\)*"
 
 
+COPIED = re.compile(r"\*\(struct (\w+) \*\)\s*(?:\((&?)\s*(\w+(?:\s*\.\s*\w+)?)(?:\[0\])?\)|(&?)\s*(\w+(?:\s*\.\s*\w+)?)(?:\[0\])?)")
+OWN_STRUCTURE = re.compile(r"(?m)^(?:typedef )?struct (\w+) \{([^{}]*)\}")
+
+
+def copies(code, arrays):
+    """[(local or structure.member, bytes)] of the places that *(struct T *) reads or writes as a whole.
+
+    Only an address counts: &local, or the bare name of an array. T comes from the headers or from the file itself.
+    """
+    sizes = {name: kind.size for name, kind in structures().items()}
+    for name, body in OWN_STRUCTURE.findall(code):
+        members = [MEMBER.match(item.replace("\n", " ")) for item in body.split(";")[:-1]]
+        rows = [found and size_of(found[1], found[2], found[4], structures()) for found in members]
+        if rows and all(rows):
+            offset = 0
+            for size, one in rows:
+                offset += -offset % min(one, 4) + size
+            sizes[name] = offset
+    found = []
+    for item in COPIED.finditer(code):
+        address, name = item[2] or item[4], re.sub(r"\s", "", item[3] or item[5])
+        if item[1] in sizes and (address or name in arrays):
+            found.append((name, sizes[item[1]]))
+    return found
+
+
 def counted(code, variable, arrays):
     """{member: bytes} that calls read or write from the start of a member on; None when a length is not a constant.
 
@@ -99,6 +125,10 @@ def counted(code, variable, arrays):
                     return None
                 continue
             lengths[place[1]] = max(lengths.get(place[1], 0), length)
+    for name, length in copies(code, {variable + "." + name for name in arrays}):
+        if name.startswith(variable + "."):
+            member = name.split(".")[1]
+            lengths[member] = max(lengths.get(member, 0), length)
     return lengths
 
 
@@ -125,7 +155,7 @@ def frame_order(text):
 
 def overruns(text):
     """{local: bytes} where a call sends or copies more bytes from &local than the local has."""
-    if not COUNTED.search(text):
+    if not COUNTED.search(text) and not COPIED.search(text):
         return {}
     slots, code = frame_order(text)
     sizes, found = {name: size for name, _, size in slots if size}, {}
@@ -139,6 +169,11 @@ def overruns(text):
             place = re.fullmatch(r"(?:\([\w\s*]+\)\s*|\()*&\s*(\w+)\)*", argument)
             if place and length and place[1] in sizes and length > sizes[place[1]] + -sizes[place[1]] % 4:
                 found[place[1]] = max(found.get(place[1], 0), length)
+    head = text[:match_variables.Function(text).found.start()] if slots else ""
+    arrays = {name for name, declaration, _ in slots if "[" in declaration}
+    for name, length in copies(head + code, arrays):
+        if name in sizes and length > sizes[name] + -sizes[name] % 4:
+            found[name] = max(found.get(name, 0), length)
     return found
 
 
@@ -283,7 +318,7 @@ def read_frame(text):
     rest = code[found.end():]
     if re.search(r"\b%s\b(?!\s*\.)" % variable, rest) or (tag and re.search(r"\bstruct %s\b" % tag, rest)):
         return None
-    lengths = counted(rest, variable, set(re.findall(r"(\w+)\s*\[", found[2])))
+    lengths = counted(code[:found.start()] + rest, variable, set(re.findall(r"(\w+)\s*\[", found[2])))
     if lengths is None:
         return None
     parts = segments(found[2], found[0].startswith("#pragma"), structures(), lengths)
@@ -309,8 +344,7 @@ def options(name):
     if len(name) == 1:
         return [name] + [item for item in match_variables.COUNTERS if item != name]
     stem = re.sub(r"_\d+$", "", name)
-    first = [name] if name != stem else []
-    return first + [item for item in match_variables.spellings(stem) if item != name]
+    return [name] + [item for item in match_variables.spellings(stem) if item != name]
 
 
 def choose_names(frame, order):

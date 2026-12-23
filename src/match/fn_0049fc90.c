@@ -4,6 +4,7 @@
 #include "result.h"
 #include "car.h"
 #include "team.h"
+#include "lap.h"
 
 extern unsigned char session_type;
 extern unsigned short race_flags;
@@ -11,7 +12,6 @@ extern char team_names[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-struct block_12 { char bytes[12]; };
 extern int draw_number();
 extern int draw_text();
 extern int text_width();
@@ -54,8 +54,7 @@ void draw_race_order(void)
     int local_20;
     int local_14;
     int driver_2;
-    short local_13;
-    char unused_20[8];
+    struct lap_time lap_time_2;
     char text_j;
     char unused_14[96];
     char local_9[4];
@@ -63,7 +62,7 @@ void draw_race_order(void)
     int car_2;
     int local_12;
 
-    local_14 = (int)&local_13;
+    local_14 = (int)&lap_time_2.unknown_00;
     if ((race_flags & 8) != 0 || session_type != 5) {
         draw_positions_window();
         return;
@@ -173,8 +172,8 @@ void draw_race_order(void)
                         text_j = 0;
                     }
                     else {
-                        *(struct block_12 *)&local_13 = *(struct block_12 *)(gap_between_cars((int)gap_m, other_car_m, car_4));
-                        if (local_13 != 0) {
+                        lap_time_2 = *(struct lap_time *)(gap_between_cars((int)gap_m, other_car_m, car_4));
+                        if (lap_time_2.unknown_00 != 0) {
                             LoadStringA(app_instance, 0x2672, (int)text_buffer, 0xff);
                             text_7 = (int)text_buffer;
                             strcpy((int)&text_j, text_7);

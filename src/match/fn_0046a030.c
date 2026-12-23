@@ -15,7 +15,7 @@ int draw_swap_car_panel(void);
 
 void swap_car_panel_action(void)
 {
-    unsigned int local_94 [36];
+    struct chassis chassis_l;
 
     switch (panel_control) {
     case 0:
@@ -24,9 +24,9 @@ void swap_car_panel_action(void)
         }
         else {
             close_panel(4);
-            *(struct chassis *)(local_94) = chassis[player_team][page_choice_2];
+            chassis_l = chassis[player_team][page_choice_2];
             chassis[player_team][page_choice_2] = chassis[player_team][page_choice_3];
-            chassis[player_team][page_choice_3] = *(struct chassis *)(local_94);
+            chassis[player_team][page_choice_3] = chassis_l;
             page_background = 0xff;
             show_page_busy(0);
         }

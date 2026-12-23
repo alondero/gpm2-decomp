@@ -44,35 +44,31 @@ void draw_track_map(int show)
         int count;
         int count_2;
         int local_10;
-        unsigned char local_c;
-        char local_b;
-        char local_a;
-        char local_9;
-        char local_8;
+        unsigned char local_c[5];
         char pad_1[3];
         int local_4;
     } packet_2;
 
     local_28 = 0;
     packet_2.count = 0;
-    packet_2.local_c = 0xb4;
-    packet_2.local_b = 0xb8;
-    packet_2.local_a = 0xbb;
-    packet_2.local_9 = 0xbf;
-    packet_2.local_8 = 0xc2;
+    packet_2.local_c[0] = 0xb4;
+    packet_2.local_c[1] = 0xb8;
+    packet_2.local_c[2] = 0xbb;
+    packet_2.local_c[3] = 0xbf;
+    packet_2.local_c[4] = 0xc2;
     if (page_background != 0x12) {
         load_track_picture(show);
         packet_2.local_4 = 0;
         packet_2.count_2 = packet_2.local_4;
         packet_2.local_10 = packet_2.count_2;
-        packet_2.local_1c = packet_2.local_c;
+        packet_2.local_1c = packet_2.local_c[0];
         memset((int)zone_colours, packet_2.local_1c, 0x12c);
         memset((int)track_map_pixels, 0, 0x9c40);
         for (local_28 = 2; track_points > local_28; local_28 += 2) {
             local_20 = *(unsigned char *)(*(short *)(track_path_y + local_28 * 2) * 0x280 + *(short *)(track_path + local_28 * 2) + track_picture);
             if (local_20 >= 0x69 && local_20 <= 0x6d) {
                 local_20 -= 0x69;
-                packet_2.local_1c = *(unsigned char *)((char *)&packet_2.local_c + local_20);
+                packet_2.local_1c = packet_2.local_c[local_20];
             }
             else {
                 if (local_20 == 0x70) {
@@ -87,7 +83,7 @@ void draw_track_map(int show)
                 packet_2.count_2 = 0;
                 local_24 = (course.points[local_28 >> 1].speed - 0x7d0) / 0x1388;
                 local_24 = (local_24 < 4 ? local_24 : 4) > 0 ? (local_24 < 4 ? local_24 : 4) : 0;
-                *(char *)(zone_colours + packet_2.count) = *(char *)((char *)&packet_2.local_c + local_24);
+                *(char *)(zone_colours + packet_2.count) = (char)packet_2.local_c[local_24];
                 packet_2.count++;
             }
             local_24 = (course.points[local_28 >> 1].speed - 0x7d0) / 0x1388;

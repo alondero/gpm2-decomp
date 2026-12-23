@@ -3,65 +3,30 @@
 
 #include "team.h"
 
-struct block_8 { char bytes[8]; };
-extern struct block_8 work_on_line();
+struct week_work { short design; short mechanics; short engineering; short unknown_06; };
+extern struct week_work work_on_line();
 
 int technology_cost(int team, int line)
 {
-    int local_64_a;
-    int local_60_b;
-    int local_5c_p;
-    int local_58_a;
-    int local_54_b;
-    int local_50_b;
-    int local_4c_p;
-    int local_48_b;
-    int local_44_b;
-    int result_a;
-    short local_3c_p;
-    int local_38_b;
-    int local_34_b;
-    int local_30_b;
-    int local_2c_p;
-    int local_28_b;
-    int local_24_b;
-    int local_20_b;
-    int local_1c_a;
-    int local_18_b;
+    int local_38_b[9] = {0x3e8, 0x3e8, 0x7d0, 0x32, 0xa, 0xc8, 0x15e, 0x64, 0x1f4};
+    int the_result_a;
+    short local_1;
+    int local_5[9] = {0x1f4, 0x1f4, 0x1f4, 0xa, 5, 0x32, 0x32, 0xa, 0x19};
     short local_14_b;
-    char local_10_f[4];
-    short local_c_g;
+    struct week_work week_work_p;
     int local_8;
     short local_4_l;
 
-    local_38_b = 0x3e8;
-    local_34_b = 0x3e8;
-    local_30_b = 0x7d0;
-    local_2c_p = 0x32;
-    local_28_b = 0xa;
-    local_24_b = 0xc8;
-    local_20_b = 0x15e;
-    local_1c_a = 0x64;
-    local_18_b = 0x1f4;
-    local_64_a = 0x1f4;
-    local_60_b = 0x1f4;
-    local_5c_p = 0x1f4;
-    local_58_a = 0xa;
-    local_54_b = 5;
-    local_50_b = 0x32;
-    local_4c_p = 0x32;
-    local_48_b = 0xa;
-    local_44_b = 0x19;
-    *(struct block_8 *)local_10_f = work_on_line(team, line);
-    local_3c_p = *(short *)local_10_f + 1;
-    local_4_l = local_c_g + 1;
-    local_14_b = *(short *)((local_10_f + 2)) + 1;
+    week_work_p = work_on_line(team, line);
+    local_1 = week_work_p.design + 1;
+    local_4_l = week_work_p.engineering + 1;
+    local_14_b = week_work_p.mechanics + 1;
     if (teams[team].line_progress[line] != 0) {
-        *(short *)&local_8 = teams[team].line_progress[line] / 0xa * *(int *)((char *)&local_64_a + line * 4) + *(int *)((char *)&local_38_b + line * 4);
-        result_a = (local_8 & 0xffff) * 0x64;
+        *(short *)&local_8 = teams[team].line_progress[line] / 0xa * local_5[line] + local_38_b[line];
+        the_result_a = (local_8 & 0xffff) * 0x64;
     }
     else {
-        result_a = 0x3e8;
+        the_result_a = 0x3e8;
     }
-    return result_a;
+    return the_result_a;
 }

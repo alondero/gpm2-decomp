@@ -32,29 +32,14 @@ int acquire_part_panel_action(void);
 void show_acquire_part_panel(void)
 {
     int this_count;
-    int p;
+    int p = 0;
     int title_2;
     int the_label;
     int the_title;
-    unsigned int local_8[16];
+    unsigned int local_8[16] = {
+        0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
+    };
 
-    p = 0;
-    local_8[0] = 0x31;
-    local_8[1] = 0x32;
-    local_8[2] = 0x33;
-    local_8[3] = 0x34;
-    local_8[4] = 0x35;
-    local_8[5] = 0x36;
-    local_8[6] = 0x37;
-    local_8[7] = 0x38;
-    local_8[8] = 0x71;
-    local_8[9] = 0x77;
-    local_8[10] = 0x65;
-    local_8[0xb] = 0x72;
-    local_8[0xc] = 0x74;
-    local_8[0xd] = 0x79;
-    local_8[0xe] = 0x75;
-    local_8[0xf] = 0x69;
     page_choice_3 = 0xffffffff;
     if (page_draw == draw_internals_page) {
         first_listed_component = 0;

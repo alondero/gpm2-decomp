@@ -15,7 +15,7 @@ extern int wind_tunnel_corner_speed;
 extern int wind_tunnel_straight_speed;
 extern unsigned short tunnel_last_point;
 extern unsigned short tunnel_point_count;
-extern char wind_tunnel_ticks;
+extern unsigned char wind_tunnel_ticks;
 extern int wind_tunnel_state;
 extern unsigned short tunnel_point;
 extern int page_choice_2;
@@ -30,7 +30,6 @@ extern int rand();
 
 void wind_tunnel_step(void)
 {
-    unsigned char local_4;
     int front_wing_9;
     int left_2;
     int local_2;
@@ -155,9 +154,7 @@ void wind_tunnel_step(void)
     }
     if ((unsigned char)wind_tunnel_ticks < 0x32 || wind_tunnel_state == 3) {
         draw_wind_tunnel_speeds(1);
-        local_4 = wind_tunnel_ticks;
-        wind_tunnel_ticks++;
-        if (local_4 >= 0x31) {
+        if (wind_tunnel_ticks++ >= 0x31) {
             wind_tunnel_state = 4;
         }
     }

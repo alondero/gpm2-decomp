@@ -30,7 +30,7 @@ int strcpy();
 void draw_start_lights_page(void)
 {
     char this_text[32];
-    int this_coords[6];
+    int this_coords[6] = {0, 0x1b4, 0x170, 0x130, 0xf0, 0xb0};
     int i;
     int the_string_id;
     int j;
@@ -38,12 +38,6 @@ void draw_start_lights_page(void)
     int format_2;
     int step_a;
 
-    this_coords[0] = 0;
-    this_coords[1] = 0x1b4;
-    this_coords[2] = 0x170;
-    this_coords[3] = 0x130;
-    this_coords[4] = 0xf0;
-    this_coords[5] = 0xb0;
     j = 0x80;
     first_y_2 = 0x15b;
     i = 0x15a;

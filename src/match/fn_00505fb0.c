@@ -30,30 +30,22 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
 #pragma pack(push, 1)
     struct {
         int team;
-        int local_2c;
-        int local_28;
-        int local_24;
-        int local_20;
-        int local_1c;
-        int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
+        int local_2c[9];
         char local_8;
         char pad_1[3];
         int dc;
     } _f;
 #pragma pack(pop)
 
-    _f.local_2c = 0x40b;
-    _f.local_28 = 0x40c;
-    _f.local_24 = 0x40d;
-    _f.local_20 = 0x40e;
-    _f.local_1c = 0x40f;
-    _f.local_18 = 0x410;
-    _f.local_14 = 0x411;
-    _f.local_10 = 0x3f2;
-    _f.local_c = 0x3f6;
+    _f.local_2c[0] = 0x40b;
+    _f.local_2c[1] = 0x40c;
+    _f.local_2c[2] = 0x40d;
+    _f.local_2c[3] = 0x40e;
+    _f.local_2c[4] = 0x40f;
+    _f.local_2c[5] = 0x410;
+    _f.local_2c[6] = 0x411;
+    _f.local_2c[7] = 0x3f2;
+    _f.local_2c[8] = 0x3f6;
     switch (param_2) {
     case 0x110:
         centre_window(handle, main_window);
@@ -92,7 +84,7 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
             CheckDlgButton(handle, 0x3f8, 1);
         }
         for (_f.team = 0; _f.team < 9; _f.team++) {
-            CheckDlgButton(handle, *(int *)((char *)&_f.local_2c + _f.team * 4), 0);
+            CheckDlgButton(handle, _f.local_2c[_f.team], 0);
         }
         if (chat_key_is_on != 0) {
             CheckDlgButton(handle, *(int *)((char *)(((char *)&_f - 0x1cc)) + chat_key * 4), 1);
@@ -165,7 +157,7 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
             }
             chat_key_is_on = 1;
             for (_f.team = 0; _f.team < 9; _f.team++) {
-                if (IsDlgButtonChecked(handle, *(int *)((char *)&_f.local_2c + _f.team * 4)) != 0) {
+                if (IsDlgButtonChecked(handle, _f.local_2c[_f.team]) != 0) {
                     if (_f.team == 8) {
                         chat_key_is_on = 0;
                     }

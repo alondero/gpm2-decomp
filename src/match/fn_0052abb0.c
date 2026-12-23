@@ -17,7 +17,6 @@ extern int time_is_faster();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
-struct block_12 { char bytes[12]; };
 
 void draw_lap_times_page(void)
 {
@@ -37,25 +36,9 @@ void draw_lap_times_page(void)
     int j;
     int local_2;
     int local_80;
-    int local_7c;
-    int local_1;
-    int local_18;
-    int local_70;
     int count_l;
     char text[8];
-    struct {
-        short local_60;
-        short local_5e;
-    } record_m;
-    struct {
-        short other_minutes;
-        short other_seconds;
-    } record_l;
-    struct {
-        short other_fraction;
-        char local_56;
-        char local_55;
-    } record_k;
+    struct lap_time lap_time_6;
     int local_54;
     struct {
         short local_50;
@@ -71,19 +54,9 @@ void draw_lap_times_page(void)
         char local_45;
     } record_9;
     char text_j[52];
-    int local_9;
-    int local_13;
-    int local_8;
-    int local_12;
+    int local_9[4] = {0x32, 0xc8, 0x15e, 0x1f4};
+    int local_7c[4] = {0x17, 0x17, 0x14, 0x14};
 
-    local_9 = 0x32;
-    local_13 = 0xc8;
-    local_8 = 0x15e;
-    local_12 = 0x1f4;
-    local_7c = 0x17;
-    local_1 = 0x17;
-    local_18 = 0x14;
-    local_70 = 0x14;
     car_n = page_choice_1;
     local_54 = -1;
     local_80 = (int)(lap_times[car_n]);
@@ -94,20 +67,20 @@ void draw_lap_times_page(void)
     record_9.local_48 = 0;
     record_9.local_46 = 0;
     record_9.local_45 = 0;
-    record_m.local_60 = 0;
-    record_m.local_5e = 0x270f;
-    record_l.other_minutes = 0x270f;
-    record_l.other_seconds = 0x270f;
-    record_k.other_fraction = 0x270f;
-    record_k.local_56 = 0;
-    record_k.local_55 = 0;
+    lap_time_6.unknown_00 = 0;
+    lap_time_6.hours = 0x270f;
+    lap_time_6.minutes = 0x270f;
+    lap_time_6.seconds = 0x270f;
+    lap_time_6.fraction = 0x270f;
+    lap_time_6.unknown_0a = 0;
+    lap_time_6.is_clean = 0;
     load_backdrop("dumgame.pcx", 0x104);
     draw_page_background(0x60);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x2766, (int)text_buffer, 0xff);
     format_a = (int)text_buffer;
     sprintf((int)text_j, format_a, driver_name(cars[car_n].driver));
-    draw_text((int)text_j, local_9 - 0x12, 0x12, 4);
+    draw_text((int)text_j, local_9[0] - 0x12, 0x12, 4);
     LoadStringA(app_instance, 0x2764, (int)text_buffer, 0xff);
     text_7 = (int)text_buffer;
     strcpy((int)text_3, text_7);
@@ -118,22 +91,22 @@ void draw_lap_times_page(void)
     for (k = 0; k < 4; k++) {
         LoadStringA(app_instance, 0x1b9c, (int)text_buffer, 0xff);
         text_8 = (int)text_buffer;
-        draw_text(text_8, *(int *)((char *)&local_9 + k * 4) - 0x12, 0x28, 0);
+        draw_text(text_8, local_9[k] - 0x12, 0x28, 0);
         LoadStringA(app_instance, 0x1b9b, (int)text_buffer, 0xff);
         text_h = (int)text_buffer;
-        draw_text(text_h, *(int *)((char *)&local_9 + k * 4) + 0x19, 0x28, 0);
+        draw_text(text_h, local_9[k] + 0x19, 0x28, 0);
     }
     for (k = 0; cars[car_n].lap > k; k++) {
-        if (*(unsigned char *)(local_80 + 0xb) == 1 && time_is_faster(0, *(short *)(local_80 + 4), *(short *)(local_80 + 6), *(short *)(local_80 + 8), 0, record_l.other_minutes, record_l.other_seconds, record_k.other_fraction) != 0) {
+        if (*(unsigned char *)(local_80 + 0xb) == 1 && time_is_faster(0, *(short *)(local_80 + 4), *(short *)(local_80 + 6), *(short *)(local_80 + 8), 0, lap_time_6.minutes, lap_time_6.seconds, lap_time_6.fraction) != 0) {
             local_54 = k;
-            *(struct block_12 *)&record_m.local_60 = *(struct block_12 *)(local_80);
+            lap_time_6 = *(struct lap_time *)(local_80);
         }
         local_80 += 0xc;
     }
     local_80 = (int)(&lap_times[car_n][1]);
     the_count = 0;
     count_l = the_count;
-    local_2 = *(int *)((char *)&local_9 + the_count * 4);
+    local_2 = local_9[the_count];
     j = 0x39;
     for (k = 1; cars[car_n].lap > k; k++) {
         if (k != 0) {
@@ -194,10 +167,10 @@ void draw_lap_times_page(void)
             local_80 += 0xc;
             if (k != 0) {
                 count_l++;
-                if (*(int *)((char *)&local_7c + the_count * 4) <= count_l) {
+                if (local_7c[the_count] <= count_l) {
                     count_l = 0;
                     the_count++;
-                    local_2 = *(int *)((char *)&local_9 + the_count * 4);
+                    local_2 = local_9[the_count];
                     j = 0x39;
                 }
                 else {

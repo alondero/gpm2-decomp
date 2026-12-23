@@ -78,24 +78,8 @@ void write_setup_advice(int format)
         int j;
         int component;
         int part;
-        int local_18b4;
-        int local_18b0;
-        int local_18ac;
-        int local_18a8;
-        int local_18a4;
-        int local_18a0;
-        int local_189c;
-        int local_1898;
-        int local_1894;
-        int local_1890;
-        int local_188c;
-        int local_1888;
-        int local_1884;
-        int local_1880;
-        int local_187c;
-        int local_1878;
-        int local_1874;
-        int local_1870;
+        int local_18b4[9];
+        int local_1890[9];
         char text_23;
         char pad_1[299];
         int name_number;
@@ -122,24 +106,24 @@ void write_setup_advice(int format)
 #pragma pack(pop)
 
     _f.local_1734 = 0;
-    _f.local_1890 = 0x3e8;
-    _f.local_188c = 0x3e8;
-    _f.local_1888 = 0x7d0;
-    _f.local_1884 = 0x32;
-    _f.local_1880 = 0xa;
-    _f.local_187c = 0xc8;
-    _f.local_1878 = 0x15e;
-    _f.local_1874 = 0x64;
-    _f.local_1870 = 0x1f4;
-    _f.local_18b4 = 0x1f4;
-    _f.local_18b0 = 0x1f4;
-    _f.local_18ac = 0x1f4;
-    _f.local_18a8 = 0xa;
-    _f.local_18a4 = 5;
-    _f.local_18a0 = 0x32;
-    _f.local_189c = 0x32;
-    _f.local_1898 = 0xa;
-    _f.local_1894 = 0x19;
+    _f.local_1890[0] = 0x3e8;
+    _f.local_1890[1] = 0x3e8;
+    _f.local_1890[2] = 0x7d0;
+    _f.local_1890[3] = 0x32;
+    _f.local_1890[4] = 0xa;
+    _f.local_1890[5] = 0xc8;
+    _f.local_1890[6] = 0x15e;
+    _f.local_1890[7] = 0x64;
+    _f.local_1890[8] = 0x1f4;
+    _f.local_18b4[0] = 0x1f4;
+    _f.local_18b4[1] = 0x1f4;
+    _f.local_18b4[2] = 0x1f4;
+    _f.local_18b4[3] = 0xa;
+    _f.local_18b4[4] = 5;
+    _f.local_18b4[5] = 0x32;
+    _f.local_18b4[6] = 0x32;
+    _f.local_18b4[7] = 0xa;
+    _f.local_18b4[8] = 0x19;
     _f.name = 0;
     _f.local_173c = 0;
     switch (advice_number) {
@@ -402,7 +386,7 @@ void write_setup_advice(int format)
         *(char *)(_f.local_13a0) = 0;
         _f.text_23 = 0;
         for (_f.j = 0; _f.j < 9; _f.j++) {
-            _f.local_c = teams[player_team].line_progress[_f.j] / 0xa * *(int *)((char *)&_f.local_18b4 + _f.j * 4) + *(int *)((char *)&_f.local_1890 + _f.j * 4);
+            _f.local_c = teams[player_team].line_progress[_f.j] / 0xa * _f.local_18b4[_f.j] + _f.local_1890[_f.j];
             if ((unsigned int)teams[player_team].line_done[_f.j].design >= _f.local_c >> 1) {
                 strcat((int)&_f.text_23, *(int *)(research_line_names + _f.j * 4));
                 strcat((int)&_f.text_23, ",");

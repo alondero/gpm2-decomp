@@ -17,8 +17,8 @@ int find_commercial_manager(int team);
 void swap_teams(unsigned int team, unsigned int other_team)
 {
     unsigned int local_8;
-    unsigned int local_98[36];
-    unsigned int local_1[926];
+    struct chassis chassis_p;
+    struct team team_9;
     int uVar1;
 
     local_8 = find_designer(team);
@@ -55,14 +55,14 @@ void swap_teams(unsigned int team, unsigned int other_team)
     }
     local_8 = (unsigned int)teams[other_team].scenario;
     uVar1 = teams[team].scenario;
-    *(struct team *)(local_1) = teams[team];
+    team_9 = teams[team];
     teams[team] = teams[other_team];
-    teams[other_team] = *(struct team *)(local_1);
+    teams[other_team] = team_9;
     teams[other_team].scenario = (unsigned char)local_8;
     teams[team].scenario = uVar1;
     for (local_8 = 0; (int)local_8 < 3; local_8 = local_8 + 1) {
-        *(struct chassis *)(local_98) = chassis[team][local_8];
+        chassis_p = chassis[team][local_8];
         chassis[team][local_8] = chassis[other_team][local_8];
-        chassis[other_team][local_8] = *(struct chassis *)(local_98);
+        chassis[other_team][local_8] = chassis_p;
     }
 }

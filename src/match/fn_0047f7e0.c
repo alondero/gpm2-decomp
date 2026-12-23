@@ -17,27 +17,11 @@ int sponsor_contracts_page_action(void);
 
 void show_sponsor_contracts_page(void)
 {
-    int this_keys[18];
+    int this_keys[18] = {
+        0x31, 0x71, 0x32, 0x77, 0x33, 0x65, 0x34, 0x72, 0x35, 0x74, 0x36, 0x79, 0x37, 0x75, 0x38, 0x69, 0x39, 0x6f
+    };
     int the_row;
 
-    this_keys[0] = 0x31;
-    this_keys[1] = 0x71;
-    this_keys[2] = 0x32;
-    this_keys[3] = 0x77;
-    this_keys[4] = 0x33;
-    this_keys[5] = 0x65;
-    this_keys[6] = 0x34;
-    this_keys[7] = 0x72;
-    this_keys[8] = 0x35;
-    this_keys[9] = 0x74;
-    this_keys[10] = 0x36;
-    this_keys[0xb] = 0x79;
-    this_keys[0xc] = 0x37;
-    this_keys[0xd] = 0x75;
-    this_keys[0xe] = 0x38;
-    this_keys[0xf] = 0x69;
-    this_keys[0x10] = 0x39;
-    this_keys[0x11] = 0x6f;
     the_row = 0;
     page_choice_2 = 0;
     open_page(draw_sponsor_contracts_page, sponsor_contracts_page_action, ignore_key);

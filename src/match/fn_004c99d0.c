@@ -23,40 +23,28 @@ void give_computer_assistants(void)
     int other_engineer;
     int designer_5;
     int roll_l;
-    struct {
-        char local_3c;
-        char local_3b;
-        char local_3a;
-        char local_39;
-    } the_record;
+    char local_3c_7[9];
     int local_15;
     int local_14;
     int this_roll;
     int this_teams;
     int roll_o;
-    struct {
-        char local_38;
-        char local_37;
-        char local_36;
-        char local_35;
-    } record_n;
     int j;
     char local_2c[16];
     int local_8;
-    char local_18;
     int local_1;
     int local_2;
 
     this_teams = (int)local_2c;
-    the_record.local_3c = 3;
-    the_record.local_3b = 4;
-    the_record.local_3a = 0xff;
-    the_record.local_39 = 0xff;
-    record_n.local_38 = 0xff;
-    record_n.local_37 = 0xff;
-    record_n.local_36 = 0xff;
-    record_n.local_35 = 0xff;
-    local_18 = 0xff;
+    local_3c_7[0] = 3;
+    local_3c_7[1] = 4;
+    local_3c_7[2] = 0xff;
+    local_3c_7[3] = 0xff;
+    local_3c_7[4] = 0xff;
+    local_3c_7[5] = 0xff;
+    local_3c_7[6] = 0xff;
+    local_3c_7[7] = 0xff;
+    local_3c_7[8] = 0xff;
     local_14 = order_computer_teams(this_teams);
     for (j = 0; j <= local_14; j++) {
         other_team = *(char *)(this_teams);

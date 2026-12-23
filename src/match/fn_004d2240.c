@@ -30,26 +30,12 @@ int strcpy();
 
 void show_developer_page(void)
 {
-    char this_keys[12];
-    int count_9;
-    int the_index;
+    int count_9 = 4;
+    int the_index = 0;
+    char this_keys[12] = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='};
     int this_saved1;
     int this_saved2;
 
-    count_9 = 4;
-    the_index = 0;
-    this_keys[0] = '1';
-    this_keys[1] = '2';
-    this_keys[2] = '3';
-    this_keys[3] = '4';
-    this_keys[4] = '5';
-    this_keys[5] = '6';
-    this_keys[6] = '7';
-    this_keys[7] = '8';
-    this_keys[8] = '9';
-    this_keys[9] = '0';
-    this_keys[10] = '-';
-    this_keys[11] = '=';
     open_page((void *)draw_developer_page, (void *)developer_page_action, (void *)no_key_action);
     if (page_choice_1 == 0) {
         unread_developer_flag = 0;

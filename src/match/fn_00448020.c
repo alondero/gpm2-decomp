@@ -21,14 +21,8 @@ void draw_time_control_panel(void)
     int the_text;
     int first_7;
     int counter_2;
-    int the_values[6];
+    int the_values[6] = {0, 0, 0, 0, 0, 0};
 
-    the_values[0] = 0;
-    the_values[1] = 0;
-    the_values[2] = 0;
-    the_values[3] = 0;
-    the_values[4] = 0;
-    the_values[5] = 0;
     counter_2 = 0;
     if (time_control_minutes == 0) {
         the_values[1] = 1;

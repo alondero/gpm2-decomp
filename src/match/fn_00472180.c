@@ -38,18 +38,16 @@ void show_insurance_page(void)
         int x;
         int x_2;
         int x_3;
-        int local_c;
-        int local_8;
-        int local_4;
+        int local_c[3];
     } _f;
 #pragma pack(pop)
 
     _f.x = 0x69;
     _f.x_2 = 0xb9;
     _f.x_3 = 0x110;
-    _f.local_c = 0x68;
-    _f.local_8 = 0x9a;
-    _f.local_4 = 0xcc;
+    _f.local_c[0] = 0x68;
+    _f.local_c[1] = 0x9a;
+    _f.local_c[2] = 0xcc;
     if (insurance_page_seen == 0) {
         insurance_before = teams[player_team].insurance_policy[0];
         insurance_before_2 = teams[player_team].insurance_policy[1];
@@ -71,21 +69,21 @@ void show_insurance_page(void)
         else {
             _f.local_20 = 0;
         }
-        add_control(0, "", _f.x, *(int *)((char *)&_f.local_c + _f.seat * 4), 1, 0, 0, _f.local_20 + 0x59, 0x8000);
+        add_control(0, "", _f.x, _f.local_c[_f.seat], 1, 0, 0, _f.local_20 + 0x59, 0x8000);
         if ((teams[player_team].insurance_policy[_f.seat] & 2) != 0 && find_driver(player_team, _f.seat) != 0) {
             _f.local_24 = 2;
         }
         else {
             _f.local_24 = 0;
         }
-        add_control(0, "", _f.x_2, *(int *)((char *)&_f.local_c + _f.seat * 4), 1, 0, 0, _f.local_24 + 0x59, 0x8000);
+        add_control(0, "", _f.x_2, _f.local_c[_f.seat], 1, 0, 0, _f.local_24 + 0x59, 0x8000);
         if ((teams[player_team].insurance_policy[_f.seat] & 4) != 0 && find_driver(player_team, _f.seat) != 0) {
             _f.local_28 = 2;
         }
         else {
             _f.local_28 = 0;
         }
-        add_control(0, "", _f.x_3, *(int *)((char *)&_f.local_c + _f.seat * 4), 1, 0, 0, _f.local_28 + 0x59, 0x8000);
+        add_control(0, "", _f.x_3, _f.local_c[_f.seat], 1, 0, 0, _f.local_28 + 0x59, 0x8000);
     }
     add_icon_bar();
     show_page(0);

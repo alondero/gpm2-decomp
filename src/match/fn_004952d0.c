@@ -11,36 +11,7 @@ extern short minimum_weight;
 void work_out_car_score(int car)
 {
     char condition;
-    int local_8c_p;
-    int local_88_a;
-    int local_84_a;
-    int local_80_a;
-    int local_7c_p;
-    int local_78_a;
-    int local_74_a;
-    int local_70_a;
-    int local_6c_p;
-    int local_68_a;
-    int local_64_a;
-    int local_60_b;
-    int local_5c_p;
-    int local_58_a;
-    int local_54_b;
-    int local_50_b;
-    int local_4c_p;
-    int local_48_b;
-    int local_44_b;
-    int local_40_b;
-    int local_3c_p;
-    int local_38_b;
-    int local_34_b;
-    int local_30_b;
-    int local_2c_p;
-    int local_28_b;
-    int local_24_b;
-    int local_20_b;
-    int local_1c_a;
-    int local_18_b;
+    int local_8c_p[6][5];
     int local_14_b;
     int local_10_f;
     int compound_9;
@@ -49,36 +20,36 @@ void work_out_car_score(int car)
 
     condition = cars[car].tyres[cars[car].tyre_set].condition;
     local_14_b = 0;
-    local_8c_p = 0x32;
-    local_88_a = 0x19;
-    local_84_a = 1;
-    local_80_a = 5;
-    local_7c_p = 8;
-    local_78_a = 0;
-    local_74_a = 0;
-    local_70_a = 6;
-    local_6c_p = 8;
-    local_68_a = 0xc;
-    local_64_a = 1;
-    local_60_b = 1;
-    local_5c_p = 7;
-    local_58_a = 0xa;
-    local_54_b = 0xf;
-    local_50_b = 2;
-    local_4c_p = 2;
-    local_48_b = 8;
-    local_44_b = 0xc;
-    local_40_b = 0x12;
-    local_3c_p = 3;
-    local_38_b = 3;
-    local_34_b = 9;
-    local_30_b = 0xf;
-    local_2c_p = 0x15;
-    local_28_b = 4;
-    local_24_b = 4;
-    local_20_b = 0xa;
-    local_1c_a = 0x12;
-    local_18_b = 0x19;
+    local_8c_p[0][0] = 0x32;
+    local_8c_p[0][1] = 0x19;
+    local_8c_p[0][2] = 1;
+    local_8c_p[0][3] = 5;
+    local_8c_p[0][4] = 8;
+    local_8c_p[1][0] = 0;
+    local_8c_p[1][1] = 0;
+    local_8c_p[1][2] = 6;
+    local_8c_p[1][3] = 8;
+    local_8c_p[1][4] = 0xc;
+    local_8c_p[2][0] = 1;
+    local_8c_p[2][1] = 1;
+    local_8c_p[2][2] = 7;
+    local_8c_p[2][3] = 0xa;
+    local_8c_p[2][4] = 0xf;
+    local_8c_p[3][0] = 2;
+    local_8c_p[3][1] = 2;
+    local_8c_p[3][2] = 8;
+    local_8c_p[3][3] = 0xc;
+    local_8c_p[3][4] = 0x12;
+    local_8c_p[4][0] = 3;
+    local_8c_p[4][1] = 3;
+    local_8c_p[4][2] = 9;
+    local_8c_p[4][3] = 0xf;
+    local_8c_p[4][4] = 0x15;
+    local_8c_p[5][0] = 4;
+    local_8c_p[5][1] = 4;
+    local_8c_p[5][2] = 0xa;
+    local_8c_p[5][3] = 0x12;
+    local_8c_p[5][4] = 0x19;
     local_10_f = 0;
     if (cars[car].driver == -1) {
     }
@@ -93,10 +64,10 @@ void work_out_car_score(int car)
                     local_14_b -= (weather_now - wet_weather_3) * 0xc8;
                 }
             }
-            local_10_f += *(int *)((char *)&local_8c_p + (compound_9 - 6) * 0x14 + weather_now * 4) * 0x2710;
+            local_10_f += local_8c_p[compound_9 - 6][weather_now] * 0x2710;
         }
         else {
-            local_10_f += *(int *)((char *)&local_8c_p + (compound_9 - 6) * 0x14 + weather_now * 4) * 0x1f4;
+            local_10_f += local_8c_p[compound_9 - 6][weather_now] * 0x1f4;
         }
         local_8 = cars[car].weight - minimum_weight;
         local_8 += cars[car].fuel_laps * 2;

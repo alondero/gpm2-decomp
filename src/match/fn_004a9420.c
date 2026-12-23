@@ -28,7 +28,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
 extern int sprintf();
 extern int strcpy();
-struct block_26 { char bytes[26]; };
 
 void draw_session_times_page(void)
 {
@@ -42,13 +41,8 @@ void draw_session_times_page(void)
     int grid_slot_4;
     int y;
     int x;
-    char local_200[8];
-    struct {
-        short other_minutes;
-        short other_seconds;
-    } the_record;
-    short this_other_fraction;
-    char unused_14[20];
+    char unused_14[8];
+    struct finisher finisher_o;
     char local_9[208];
     int local_8;
     char text_9[252];
@@ -61,7 +55,7 @@ void draw_session_times_page(void)
     local_12 = 1;
     mark_qualifiers();
     if (qualifying_count != 0) {
-        *(struct block_26 *)local_200 = *(struct block_26 *)(slowest_allowed_time((int)this_result));
+        finisher_o = *(struct finisher *)(slowest_allowed_time((int)this_result));
     }
     page_controls[1].value = 0;
     draw_qualifying_times_page();
@@ -123,7 +117,7 @@ void draw_session_times_page(void)
             y = local_3 + 0x98;
             text_colour = 0xb;
             if (cars[car_2].qualifying_minutes != 0x270f) {
-                if (time_is_longer(0, qualifying_times[grid_slot_4].minutes, qualifying_times[grid_slot_4].seconds, qualifying_times[grid_slot_4].fraction, 0, the_record.other_minutes, the_record.other_seconds, this_other_fraction) != 0) {
+                if (time_is_longer(0, qualifying_times[grid_slot_4].minutes, qualifying_times[grid_slot_4].seconds, qualifying_times[grid_slot_4].fraction, 0, finisher_o.minutes, finisher_o.seconds, finisher_o.fraction) != 0) {
                     qualifying_times[grid_slot_4].qualified = 2;
                     text_colour = 0x64;
                 }
@@ -186,7 +180,7 @@ void draw_session_times_page(void)
     if (qualifying_count != 0) {
         LoadStringA(app_instance, 0x2670, (int)text_buffer, 0xff);
         format_b = (int)text_buffer;
-        sprintf((int)text_9, format_b, the_record.other_minutes, the_record.other_seconds, this_other_fraction);
+        sprintf((int)text_9, format_b, finisher_o.minutes, finisher_o.seconds, finisher_o.fraction);
         text_colour = 0xdc;
         draw_text((int)text_9, 8, 0x178, 0);
     }

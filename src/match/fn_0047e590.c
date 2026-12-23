@@ -9,17 +9,12 @@ extern char zone_class;
 
 unsigned int sponsor_offer(int team, int sponsor, int zone)
 {
-    int the_weights[5];
+    int the_weights[5] = {0x2d, 0x19, 0xf, 10, 5};
     int this_dead;
     unsigned int the_percent;
     unsigned int the_value;
     int this_zero;
 
-    the_weights[0] = 0x2d;
-    the_weights[1] = 0x19;
-    the_weights[2] = 0xf;
-    the_weights[3] = 10;
-    the_weights[4] = 5;
     this_zero = 0;
     this_dead = 0;
     the_value = (unsigned int)(the_weights[*(int *)(&zone_class + zone * 4)] *

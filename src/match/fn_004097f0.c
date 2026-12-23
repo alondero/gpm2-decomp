@@ -13,19 +13,7 @@ int palette_is_black(void);
 void draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures)
 {
     unsigned int *local_50;
-    unsigned int local_4c;
-    unsigned int local_3;
-    unsigned int local_2;
-    unsigned int local_40;
-    unsigned int local_3c;
-    unsigned int local_1;
-    unsigned int local_18;
-    unsigned int local_30;
-    unsigned int local_2c;
-    unsigned int local_15;
-    unsigned int local_14;
-    unsigned int local_20;
-    unsigned int local_1c;
+    unsigned int local_4c[13];
     int a;
     int p;
     unsigned char *local_8;
@@ -35,24 +23,24 @@ void draw_shadowed_picture(int picture, int x, int y, int width, int height, int
     saved_n = (unsigned char *)saved_screen;
     this_pictures = (unsigned char *)pictures;
     local_8 = &mixed_picture;
-    local_4c = 0;
-    local_3 = 0;
-    local_2 = 0x100;
-    local_40 = 0x400;
-    local_3c = 0x500;
-    local_1 = 0x600;
-    local_18 = 0x700;
-    local_30 = 0x800;
-    local_2c = 0x900;
-    local_15 = 0xc00;
-    local_14 = 0xd00;
-    local_20 = 0xe00;
-    local_1c = 0xf00;
-    local_50 = &local_4c;
+    local_4c[0] = 0;
+    local_4c[1] = 0;
+    local_4c[2] = 0x100;
+    local_4c[3] = 0x400;
+    local_4c[4] = 0x500;
+    local_4c[5] = 0x600;
+    local_4c[6] = 0x700;
+    local_4c[7] = 0x800;
+    local_4c[8] = 0x900;
+    local_4c[9] = 0xc00;
+    local_4c[10] = 0xd00;
+    local_4c[11] = 0xe00;
+    local_4c[12] = 0xf00;
+    local_50 = &local_4c[0];
     saved_n += y * 0x280 + x;
     this_pictures += height * width * picture;
     if (palette_is_black() != 0) {
-        local_50 = &local_18;
+        local_50 = &local_4c[6];
     }
     for (a = 0; a < height; a = a + 1) {
         for (p = 0; p < width; p = p + 1) {

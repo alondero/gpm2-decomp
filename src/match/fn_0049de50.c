@@ -5,6 +5,7 @@
 #include "result.h"
 #include "car.h"
 #include "team.h"
+#include "lap.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -12,8 +13,6 @@ extern int unused_2;
 extern int unused_3;
 extern int unused_4;
 extern int unused_5;
-extern int unused_6;
-extern int unused_7;
 extern int network_player;
 extern int network_mode;
 extern char cars_off_track;
@@ -30,7 +29,6 @@ extern char team_names[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-struct block_12 { char bytes[12]; };
 extern int draw_number();
 extern int draw_text();
 extern int text_width();
@@ -97,13 +95,7 @@ void update_positions(void)
         int count_2;
         int car_7;
         int driver;
-        short local_210;
-        char pad_1[2];
-        short local_20c;
-        short local_20a;
-        short local_208;
-        char pad_2[1];
-        unsigned char local_205;
+        struct lap_time lap_time;
         char local_204[156];
         int local_168;
         int local_164;
@@ -369,21 +361,21 @@ void update_positions(void)
                             }
                         }
                         else {
-                            *(struct block_12 *)&_f.local_210 = *(struct block_12 *)(gap_between_cars((int)_f.gap, _f.car_4, _f.car_5));
-                            if (_f.local_210 == 0) {
+                            _f.lap_time = *(struct lap_time *)(gap_between_cars((int)_f.gap, _f.car_4, _f.car_5));
+                            if (_f.lap_time.unknown_00 == 0) {
                                 if (_f.j == 0) {
                                     _f.text_8 = 0;
                                 }
                                 else {
-                                    if (_f.local_205 != 0 && _f.car_4 != _f.car_5) {
+                                    if (_f.lap_time.is_clean != 0 && _f.car_4 != _f.car_5) {
                                         draw_text("+", 0xd2, _f.y, 0);
                                     }
                                     else {
-                                        if (_f.local_205 == 0) {
+                                        if (_f.lap_time.is_clean == 0) {
                                             draw_text("-", 0xd2, _f.y, 0);
                                         }
                                     }
-                                    sprintf((int)&_f.text_8, "%.2d:%.2d.%.3d", abs(_f.local_20c), abs(_f.local_20a), abs(_f.local_208));
+                                    sprintf((int)&_f.text_8, "%.2d:%.2d.%.3d", abs(_f.lap_time.minutes), abs(_f.lap_time.seconds), abs(_f.lap_time.fraction));
                                 }
                             }
                             else {

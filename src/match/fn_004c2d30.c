@@ -4,18 +4,17 @@
 #include "staff.h"
 #include "team.h"
 
-struct block_8 { char bytes[8]; };
+struct week_work { short design; short mechanics; short engineering; short unknown_06; };
 extern int find_designer();
 extern int find_engineer();
 extern int find_mechanic();
 
-struct block_8 work_on_line(int team, int line)
+struct week_work work_on_line(int team, int line)
 {
     int local_18_b;
     int person_index;
     int local_10_f;
-    char local_c_g[4];
-    short local_8;
+    struct week_work week_work_p;
     int local_4_l;
 
     person_index = find_designer(team);
@@ -39,8 +38,8 @@ struct block_8 work_on_line(int team, int line)
     local_10_f += mechanics[person_index].assistants[3] * 5;
     local_10_f += mechanics[person_index].assistants[4] * 0xa;
     local_10_f = (unsigned int)(teams[team].line_share[2].line[line] * teams[team].line_share[2].overall * local_10_f) / 0x190;
-    *(short *)local_c_g = local_18_b;
-    local_8 = local_4_l;
-    *(short *)((local_c_g + 2)) = local_10_f;
-    return *(struct block_8 *)local_c_g;
+    week_work_p.design = local_18_b;
+    week_work_p.engineering = local_4_l;
+    week_work_p.mechanics = local_10_f;
+    return week_work_p;
 }
