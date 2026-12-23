@@ -15,7 +15,6 @@ void draw_movie_runs(int pixels)
     int this_movie_height;
     int local_8;
     int pixels_2;
-    int the_pixels;
     int y;
 
     this_movie_height = movie_height;
@@ -30,9 +29,7 @@ void draw_movie_runs(int pixels)
             the_count = *(char *)(pixels_2);
             pixels_2++;
             if (the_count >= 0) {
-                the_pixels = pixels_2;
-                pixels_2++;
-                repeat_movie_pixel(x, y, *(char *)(the_pixels), the_count);
+                repeat_movie_pixel(x, y, *(char *)(pixels_2++), the_count);
             }
             else {
                 the_count = -the_count;

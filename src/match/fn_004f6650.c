@@ -6,7 +6,6 @@
 #include "window.h"
 #include "car.h"
 
-extern int unused_0;
 extern short focus_car;
 extern unsigned short view_follows_focus;
 extern short view_car;
@@ -22,12 +21,12 @@ void draw_helicopter_view(void)
 {
     int this_flag;
     int car;
+    int width_9;
     RECT the_rect;
+    int window_2;
     int y_3;
     int x_3;
     int height_2;
-    int width_9;
-    int window_2;
 
     this_flag = 1;
     window_2 = find_window(1);

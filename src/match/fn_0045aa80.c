@@ -10,7 +10,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
 extern int marked_part;
 extern int page_choice_3;
 extern char tick_cross_pictures;

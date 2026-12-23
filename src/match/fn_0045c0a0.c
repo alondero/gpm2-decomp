@@ -90,7 +90,7 @@ void work_out_performance(int for_race)
             if (teams[team_4].control == 1 && teams[team_4].training_result[1] == 0) {
                 local_c0_h -= 0xfa;
             }
-            if ((rules.minimum_weight + 0x64 + 0) < *(short *)(part_2 + 0x74) && (local_c0_h -= (*(short *)(part_2 + 0x74) - (rules.minimum_weight + 0x64)) * 0xc) < 0) {
+            if ((rules.minimum_weight + 0x64) < *(short *)(part_2 + 0x74) && (local_c0_h -= (*(short *)(part_2 + 0x74) - (rules.minimum_weight + 0x64)) * 0xc) < 0) {
                 local_c0_h = 0x2328;
             }
             local_c0_h -= (part_count[6] - *(unsigned char *)(part_2 + 6)) * 0x1e;

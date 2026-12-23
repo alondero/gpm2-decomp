@@ -33,7 +33,7 @@ void change_loan(char pay_back)
         teams[player_team].loan_races_left = 0x20;
     }
     else {
-        teams[player_team].loan_remaining = teams[player_team].loan_remaining - (unsigned int)teams[player_team].loan_repay;
+        teams[player_team].loan_remaining = teams[player_team].loan_remaining - teams[player_team].loan_repay;
         teams[player_team].loan_interest = 0;
         loan_remaining = teams[player_team].loan_remaining;
         if (teams[player_team].loan_remaining == 0) {

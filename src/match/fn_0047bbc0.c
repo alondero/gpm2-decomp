@@ -10,6 +10,12 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
 extern short race_index;
 extern char text_buffer[];
 extern short player_team;
@@ -113,7 +119,7 @@ void draw_sponsorship_revenue_panel(void)
             }
         }
         draw_3d_bar(i * 0x17 + 0xa0, this_y - local_24_b, 0x12, -((unsigned int)(local_1c_a * local_34_b) / local_30_b), 8, 0xa, 0x64, 0xe0, 0x19);
-        if ((rules.races_in_season + 0) <= race_index + i) {
+        if (rules.races_in_season <= race_index + i) {
             draw_number(race_index + i - 0xf, i * 0x17 + 0xaa, this_y + 3, 0);
         }
         else {

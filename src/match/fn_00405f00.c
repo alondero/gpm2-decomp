@@ -29,7 +29,6 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
 {
     int local_14;
     int label_2;
-    int this_label;
     int this_underline_x;
     int local_2;
 
@@ -143,9 +142,7 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
                 panel_controls[panel_control_count].underline_width = label_letter_width(*(char *)(label_2)) - 1;
                 panel_controls[panel_control_count].underline_x = this_underline_x;
             }
-            this_label = label_2;
-            label_2++;
-            this_underline_x += label_letter_width(*(char *)(this_label));
+            this_underline_x += label_letter_width(*(char *)(label_2++));
         }
     }
     panel_controls[panel_control_count].text_x = panel_controls[panel_control_count].left + (tiles - this_underline_x >> 1);

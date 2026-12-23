@@ -13,9 +13,6 @@
 #include "team.h"
 #include "chassis.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern int page_choice_1;
 extern char text_buffer[];
 extern short player_team;
@@ -39,19 +36,19 @@ int strcpy();
 
 void draw_rules_page(void)
 {
-    int jjj;
-    char text[92];
+    unsigned int mm;
     UINT this_string_id;
-    int y_4;
-    int dd;
-    int part_index;
-    unsigned int gg;
     unsigned int x_2;
     char ccc[92];
-    unsigned int mm;
+    int jjj;
     unsigned int fff;
     unsigned int iii;
+    int y_4;
+    int dd;
+    char text[92];
     unsigned int x_a;
+    int part_index;
+    unsigned int gg;
 
     jjj = 0;
     x_2 = 0x43;

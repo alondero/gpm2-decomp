@@ -5,7 +5,6 @@
 #include <windows.h>
 #include "mail.h"
 
-extern int unused_0;
 extern unsigned char mail_count;
 
 int count_mail_of_kind(int team, int kind)

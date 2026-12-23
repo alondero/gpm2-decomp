@@ -3,6 +3,7 @@
 
 #include "staff.h"
 
+
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
@@ -14,7 +15,6 @@ extern int unused_7;
 extern int unused_8;
 extern int unused_9;
 extern int unused_10;
-extern int unused_11;
 
 int promote_assistant(int role, int person)
 {

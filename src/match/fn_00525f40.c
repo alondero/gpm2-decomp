@@ -8,7 +8,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
 extern char text_buffer[];
 extern char text_colour;
 extern int graphics_buffer;

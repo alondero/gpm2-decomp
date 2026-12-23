@@ -11,10 +11,6 @@
 
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern short page_context;
 extern int page_choice_2;
 extern short race_index;
@@ -35,21 +31,21 @@ int strcpy();
 
 void draw_achievement_graph_page(void)
 {
-    int unused_41;
+    unsigned int this_step;
+    unsigned int scaledmax_4;
     unsigned int unread_h;
     unsigned int the_barheight;
-    unsigned int scaledmax_4;
+    int unused_41;
     int loop_k;
-    int this_drivers;
     int rowy_a;
     char text_j[92];
     unsigned int helper_2;
-    unsigned int the_widtharea;
-    int the_xbase;
+    int this_drivers;
     unsigned int maxval_6;
-    unsigned int unread_8;
-    unsigned int this_step;
+    int the_xbase;
+    unsigned int the_widtharea;
     int the_ybase;
+    unsigned int unread_8;
 
     the_xbase = 0x1e;
     loop_k = 0;

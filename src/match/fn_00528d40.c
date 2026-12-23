@@ -48,7 +48,7 @@ void draw_car_data_page(void)
         int y;
         int x_2;
         int number;
-        int local_d8;
+        int x_6;
         int x_3;
         int x_4;
         char text_33;
@@ -168,8 +168,8 @@ void draw_car_data_page(void)
     text_colour = 0xdc;
     _f.x_3 = draw_text(load_text(0x2757), _f.x_5, _f.y, 0);
     text_colour = 0xb;
-    _f.local_d8 = tyre_pressure_string(tyre_pressure_step(chassis[cars[focus_car].team][cars[focus_car].seat].tyre_pressure));
-    draw_text(load_title(_f.local_d8), _f.x_3 + 3, _f.y, 0);
+    _f.x_6 = tyre_pressure_string(tyre_pressure_step(chassis[cars[focus_car].team][cars[focus_car].seat].tyre_pressure));
+    draw_text(load_title(_f.x_6), _f.x_3 + 3, _f.y, 0);
     _f.y += 0x20;
     text_colour = 0xdc;
     draw_text(load_text(0x2758), _f.x_2, _f.y, 0);
@@ -202,9 +202,9 @@ void draw_car_data_page(void)
     _f.x = _f.count;
     for (_f.component = 0; _f.component <= 7; _f.component++) {
         if (component_has_choice(_f.component) != 0) {
-            _f.local_d8 = draw_text(*(int *)(component_names + _f.component * 4), _f.x_2, (_f.count << 4) + _f.y, 0);
-            if ((_f.local_d8 + 0) > _f.x) {
-                _f.x = _f.local_d8;
+            _f.x_6 = draw_text(*(int *)(component_names + _f.component * 4), _f.x_2, (_f.count << 4) + _f.y, 0);
+            if ((_f.x_6 + 0) > _f.x) {
+                _f.x = _f.x_6;
             }
             _f.count++;
         }
@@ -234,9 +234,9 @@ void draw_car_data_page(void)
     _f.x = _f.count;
     for (_f.component = 0xb; _f.component < 0x13; _f.component++) {
         if (component_has_choice(_f.component) != 0) {
-            _f.local_d8 = draw_text(*(int *)(component_names + _f.component * 4), 0x154, (_f.count << 4) + _f.y, 0);
-            if ((_f.local_d8 + 0) > _f.x) {
-                _f.x = _f.local_d8;
+            _f.x_6 = draw_text(*(int *)(component_names + _f.component * 4), 0x154, (_f.count << 4) + _f.y, 0);
+            if ((_f.x_6 + 0) > _f.x) {
+                _f.x = _f.x_6;
             }
             _f.count++;
         }

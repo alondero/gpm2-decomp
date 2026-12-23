@@ -12,7 +12,8 @@ extern int unused_2;
 extern int unused_3;
 extern int unused_4;
 extern int unused_5;
-extern int unused_0;
+extern int unused_6;
+extern int unused_7;
 extern unsigned char advice_number;
 extern char text_file_buffer[];
 extern char setup_error_found;
@@ -294,7 +295,7 @@ void write_setup_advice(int format)
                     part_name(player_team, reported_car, _f.component, 0, (int)&_f.other_part);
                     for (_f.part = rules.newest_legal_part[_f.component] - 1; _f.part >= 0; _f.part--) {
                         _f.name_number = ((unsigned char (*)[16])(&teams[player_team].part_owned[0][_f.part]))[_f.component][0];
-                        if (_f.name_number != 0x10 && (_f.name_number + 0) > _f.other_part && rules.newest_legal_part[_f.component] >= _f.name_number) {
+                        if (_f.name_number != 0x10 && _f.name_number > _f.other_part && rules.newest_legal_part[_f.component] >= _f.name_number) {
                             _f.name = part_name(player_team, reported_car, _f.component, _f.name_number, (int)&_f.other_part);
                             _f.local_8 = *(int *)(component_names + _f.component * 4);
                             _f.part = 0;
@@ -378,7 +379,7 @@ void write_setup_advice(int format)
         _f.text_24 = 0;
         _f.roll = 0;
         for (_f.component = 0; _f.component < 9; _f.component++) {
-            if ((1 << _f.component & (rules.banned_driver_aids + 0)) != 0) {
+            if ((1 << _f.component & rules.banned_driver_aids) != 0) {
                 _f.roll++;
                 strcat((int)&_f.text_25, *(int *)(research_line_names + _f.component * 4));
                 strcat((int)&_f.text_25, ", ");
@@ -394,10 +395,10 @@ void write_setup_advice(int format)
         _f.text_23 = 0;
         for (_f.j = 0; _f.j < 9; _f.j++) {
             _f.line_progress = teams[player_team].line_progress[_f.j] / 0xa * _f.local_18b4[_f.j] + _f.local_1890[_f.j];
-            if ((unsigned int)teams[player_team].line_done[_f.j].design >= _f.line_progress >> 1) {
+            if (teams[player_team].line_done[_f.j].design >= _f.line_progress >> 1) {
                 strcat((int)&_f.text_23, *(int *)(research_line_names + _f.j * 4));
                 strcat((int)&_f.text_23, ",");
-                if ((unsigned int)teams[player_team].line_done[_f.j].engineering >= _f.line_progress >> 1) {
+                if (teams[player_team].line_done[_f.j].engineering >= _f.line_progress >> 1) {
                     strcat((int)&_f.text_24, *(int *)(research_line_names + _f.j * 4));
                     strcat((int)&_f.text_24, ",");
                 }

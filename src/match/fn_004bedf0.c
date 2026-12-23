@@ -5,8 +5,6 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
 extern unsigned char season_number;
 extern unsigned char part_count;
 int name_chassis(int team, int seat);
@@ -22,21 +20,21 @@ int rand();
 
 void renew_computer_teams(void)
 {
+    unsigned char *this_cursor;
+    int this_outer;
     struct {
         unsigned char car;
         unsigned char car_padding[3];
     } the_record;
+    int random_row_2;
     int this_count;
-    int random_front_2;
-    int this_outer;
-    int position_8;
-    int dead_3[9];
+    int the_random_rear;
     int selector_2;
     unsigned char the_flags[16];
-    int random_row_2;
-    int the_random_rear;
+    int dead_3[9];
+    int position_8;
     unsigned char this_input[16];
-    unsigned char *this_cursor;
+    int random_front_2;
 
     this_cursor = this_input;
     dead_3[0] = 3;

@@ -22,7 +22,6 @@ int show_advice_panel(int advice);
 void show_acquire_technology_page(void)
 {
     int the_values[17];
-    int the_copy;
     int the_count;
 
     the_values[0] = 0;
@@ -56,9 +55,7 @@ void show_acquire_technology_page(void)
     for (; the_values[0] < 0xd; the_values[0] = the_values[0] + 1) {
         if ((player_team != the_values[0]) && (teams[the_values[0]].control != 2)) {
             if (team_has_no_parts(the_values[0]) == 0) {
-                the_copy = the_count;
-                the_count = the_count + 1;
-                add_hotspot(the_values[0], 0x28, the_copy * 0x10 + 0x6e, 0x14a, 0x10);
+                add_hotspot(the_values[0], 0x28, the_count++ * 0x10 + 0x6e, 0x14a, 0x10);
                 page_controls[control_count - 1].key = the_values[the_count];
             }
         }

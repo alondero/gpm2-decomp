@@ -6,9 +6,9 @@
 
 #include "team.h"
 
+
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
 
 void setup_item_changed(int team, int seat, int item)
 {

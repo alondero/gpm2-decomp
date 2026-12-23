@@ -977,7 +977,7 @@ LAB_0048b44c:
                         (cars[_f.other_car].blocked_ticks)++;
                         if (cars[_f.other_car].blocked_ticks >= 5) {
                             cars[_f.other_car].blocked_ticks = 0;
-                            if ((cars[car_ahead].position + 0) >= cars[_f.other_car].position && session_type == 5) {
+                            if (cars[car_ahead].position >= cars[_f.other_car].position && session_type == 5) {
                                 _f.local_19c = cars[car_ahead].track_position;
                                 cars[car_ahead].track_position = cars[_f.other_car].track_position;
                                 cars[_f.other_car].track_position = _f.local_19c;
@@ -997,7 +997,7 @@ LAB_0048b44c:
                                 break;
                             }
                         }
-                        if (cars[_f.other_car].orders == 6 && (cars[car_ahead].position + 0) > cars[_f.other_car].position) {
+                        if (cars[_f.other_car].orders == 6 && cars[car_ahead].position > cars[_f.other_car].position) {
                             if (rand() * 0x83 / 0x7fff == 0) {
                                 play_commentary(0x3d, 0, 7, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                             }
@@ -1145,7 +1145,7 @@ LAB_0048b44c:
                     }
                     break;
                 }
-                if (race_view_on != 0 && (char)find_car_in_front(_f.other_car, _f.other_x + _f.local_778, ((&_f.other_y)[0] + 0) + _f.local_774) == 1) {
+                if (race_view_on != 0 && (char)find_car_in_front(_f.other_car, _f.other_x + _f.local_778, ((&_f.other_y)[0]) + _f.local_774) == 1) {
                     if (_f.flag == 1 && session_type != 4) {
                         finish_lap(_f.other_car);
                     }
@@ -1180,7 +1180,7 @@ LAB_0048b44c:
             LAB_0049082a:
                 ;
                 *(short *)(_f.local_750) = _f.other_x + _f.local_778;
-                *(short *)(_f.local_764) = ((&_f.other_y)[0] + 0) + _f.local_774;
+                *(short *)(_f.local_764) = ((&_f.other_y)[0]) + _f.local_774;
                 if (*(short *)(_f.local_750) < 0 || *(short *)(_f.local_764) < 0) {
                     *(short *)(_f.local_750) = _f.local_198;
                     *(short *)(_f.local_764) = _f.local_760;
@@ -1448,7 +1448,7 @@ LAB_0048b44c:
                                 play_commentary(0x46, 0, 0x15, drivers[cars[_f.other_car].driver].id, *(short *)(points_for_place + cars[_f.other_car].position * 2), 0, 0);
                                 break;
                             case 4:
-                                play_commentary(0x46, 0, 0x16, drivers[cars[_f.other_car].driver].id, ((&drivers[cars[_f.other_car].driver].season_points)[0] + 0) + *(short *)(points_for_place + cars[_f.other_car].position * 2), 0, 0);
+                                play_commentary(0x46, 0, 0x16, drivers[cars[_f.other_car].driver].id, ((&drivers[cars[_f.other_car].driver].season_points)[0]) + *(short *)(points_for_place + cars[_f.other_car].position * 2), 0, 0);
                                 break;
                             }
                             break;

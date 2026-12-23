@@ -6,11 +6,6 @@
 #include "control.h"
 #include "car.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
 extern int tyre_set_before_stop;
 extern int pit_repair_time;
 extern int pit_stop_choice;
@@ -73,13 +68,6 @@ extern int strcpy();
 void pit_stops_page_action(void)
 {
     struct {
-        char stop_time[2];
-        short local_6;
-    } record_8;
-    int unread_8;
-    int local_9;
-    char text_12[200];
-    struct {
         int control;
         int page_choice_3;
         int local_ec;
@@ -87,8 +75,15 @@ void pit_stops_page_action(void)
         int stop_counter;
         int stop_time;
     } packet_3;
+    char text_12[200];
+    struct {
+        char stop_time[2];
+        short local_6;
+    } record_8;
     int car_5;
+    int unread_8;
     int pit_lap_7;
+    int local_9;
 
     unread_8 = 0;
     switch (active_control) {

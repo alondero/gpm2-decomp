@@ -624,7 +624,7 @@ void receive_game_packet(int packet, int name)
         LoadStringA(app_instance, 0x3b93, (int)text_buffer, 0xff);
         _f.text_11 = (int)text_buffer;
         log_link_text(_f.text_11);
-        for (_f.car = 0; ((&network_players)[0] + 0) > _f.car; _f.car++) {
+        for (_f.car = 0; (network_players + 0) > _f.car; _f.car++) {
             log_link_text(_f.text_18);
             _f.text_18 = strchr(_f.text_18, 0) + 1;
         }
@@ -890,10 +890,10 @@ void receive_game_packet(int packet, int name)
         _f.local_d8 = *(unsigned char *)(_f.data_2);
         _f.data_2++;
         for (_f.car = 0; _f.car < 0x10; _f.car++) {
-            teams[(&_f.team)[0]].part_owned[_f.local_d8][_f.car] = *(char *)(_f.data_2);
+            teams[_f.team].part_owned[_f.local_d8][_f.car] = *(char *)(_f.data_2);
             _f.data_2++;
         }
-        if (_f.local_ec == 0 && ui_mode == 0xa && ((&page_choice_3)[0] + 0) == _f.local_d8) {
+        if (_f.local_ec == 0 && ui_mode == 0xa && (page_choice_3 + 0) == _f.local_d8) {
             if (panel_draw == (int)draw_pick_internal_part_panel) {
                 close_panel(4);
                 show_pick_internal_part_panel(page_choice_3);
@@ -954,7 +954,7 @@ void receive_game_packet(int packet, int name)
         }
         teams_received++;
         if (teams_received >= network_players) {
-            for (_f.car = 0; ((&network_players)[0] + 0) > _f.car; _f.car++) {
+            for (_f.car = 0; (network_players + 0) > _f.car; _f.car++) {
                 focus_on_team(_f.car);
                 *(char *)(player_focus_cars + _f.car) = *(char *)focus_car;
             }
@@ -1432,7 +1432,7 @@ void receive_game_packet(int packet, int name)
                 cars[_f.car].status = *(char *)(_f.data_2);
                 _f.data_2++;
             }
-            if ((network_player + 0) != race_list_owner) {
+            if (network_player != race_list_owner) {
                 set_window_title(1);
             }
             if (windows[0].page_draw == (int)draw_race_page) {
@@ -1449,7 +1449,7 @@ void receive_game_packet(int packet, int name)
             memcpy((int)coverage_flags, _f.data_2 - 2, 0x27);
             break;
         }
-        if ((network_player + 0) != race_list_owner && race_list_owner != -1) {
+        if (network_player != race_list_owner && race_list_owner != -1) {
             set_window_title(1);
         }
         cars[*(short *)focus_car].team = *(short *)focus_car / 3;

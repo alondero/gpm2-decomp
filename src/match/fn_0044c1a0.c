@@ -13,14 +13,6 @@
 #undef strlen
 #include "text.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
 extern int network_players;
 extern unsigned char text_buffer[];
 extern int app_instance;

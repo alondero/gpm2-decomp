@@ -5,7 +5,6 @@
 #include "part.h"
 #include "team.h"
 
-extern int unused_0;
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
@@ -26,14 +25,14 @@ extern int sprintf();
 
 void fit_lowest_rated_parts(int team, int seat, int first_component, int end_component)
 {
-    int amount_4;
+    char this_text[200];
     int score_8;
+    int amount_4;
+    int the_work;
     int the_part;
     int local_8[19];
-    char this_text[200];
-    int the_work;
-    int this_component;
     int part_owned_2;
+    int this_component;
     int i;
 
     amount_4 = 0;

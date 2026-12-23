@@ -12,8 +12,6 @@ extern int unused_3;
 extern int unused_4;
 extern int unused_5;
 extern int unused_6;
-extern int unused_7;
-extern int unused_8;
 extern unsigned char DAT_0069ced4;
 
 int cheapest_part(int team, int component)

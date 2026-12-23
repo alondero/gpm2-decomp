@@ -11,7 +11,6 @@ void draw_car_name_strip(int control, int count)
 {
     int the_part;
     int h;
-    int the_temp;
     int i;
 
     h = page_controls[control].left;
@@ -22,9 +21,7 @@ void draw_car_name_strip(int control, int count)
         h = h - 0x20;
     }
     h = h + 0x20;
-    the_temp = the_part;
-    the_part = the_part + 1;
-    draw_shadowed_picture(the_temp, h, i, 0x20, 0x20, &panel_pictures);
+    draw_shadowed_picture(the_part++, h, i, 0x20, 0x20, &panel_pictures);
     while (0 < --count) {
         h = h + 0x20;
         draw_shadowed_picture(the_part, h, i, 0x20, 0x20, &panel_pictures);

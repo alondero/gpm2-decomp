@@ -16,7 +16,6 @@ extern int unused_7;
 extern int unused_8;
 extern int unused_9;
 extern int unused_10;
-extern int unused_11;
 extern int supplier_kind;
 extern int page_choice_2;
 extern char team_names[];

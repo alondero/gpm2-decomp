@@ -7,10 +7,6 @@
 #include "car.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern unsigned short race_flags;
 extern unsigned char team_names;
 extern unsigned char text_buffer[];
@@ -24,9 +20,9 @@ int car_in_place(int place);
 
 void clear_team_times(void)
 {
-    int other_car;
-    int this_row_count;
     int the_row;
+    int this_row_count;
+    int other_car;
     int b;
 
     the_row = 0;

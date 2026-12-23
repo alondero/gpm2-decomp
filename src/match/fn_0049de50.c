@@ -11,8 +11,6 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
-extern int unused_4;
-extern int unused_5;
 extern int network_player;
 extern int network_mode;
 extern char cars_off_track;
@@ -278,7 +276,7 @@ void update_positions(void)
                     _f.local_438[_f.i] = _f.local_230;
                     continue;
                 }
-                if (_f.local_13c[(&_f.i)[0] + 0] == _f.local_140[_f.i] && _f.local_398[(&_f.i)[0] + 0] < _f.local_39c[_f.i]) {
+                if (_f.local_13c[_f.i + 0] == _f.local_140[_f.i] && _f.local_398[_f.i + 0] < _f.local_39c[_f.i]) {
                     _f.local_468 = _f.local_398[_f.i];
                     _f.local_398[_f.i] = _f.local_39c[_f.i];
                     _f.local_39c[_f.i] = _f.local_468;

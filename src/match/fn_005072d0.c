@@ -1,6 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005072d0.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 extern char kept_packet_waiting[];
 extern char kept_packet_answered[];
 extern char kept_packet_flags[];
@@ -91,7 +98,7 @@ void link_event(int event, int lparam)
         *(int *)(this_lparam + 0x10) = *(int *)((char *)transfer_header + 0x10);
         *(struct block_24 *)(transfer_answers + *(int *)(event + 0xa) * 0x18) = *(struct block_24 *)(this_lparam);
         transfer_packets_done++;
-        if ((transfer_packets_sent + 0) <= transfer_packets_done && transfer_finished_call != 0 && transfer_packets_sent != 0) {
+        if (transfer_packets_done >= transfer_packets_sent && transfer_finished_call != 0 && transfer_packets_sent != 0) {
             (*(int (*)())transfer_finished_call)((int)transfer_header);
         }
         return;

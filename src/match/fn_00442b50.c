@@ -5,16 +5,6 @@
 #include "rules.h"
 #include "track.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
 extern short page_context;
 extern unsigned char chosen_circuit;
 extern char text_buffer[];
@@ -36,14 +26,14 @@ extern int strncmp();
 
 void draw_circuit_details(int redraw)
 {
-    int amount_6;
-    int k;
+    char text[132];
+    int the_track;
+    int unread_a;
     int j;
     int amount_5;
     int unread_2;
-    int unread_a;
-    int the_track;
-    char text[132];
+    int amount_6;
+    int k;
 
     the_track = chosen_circuit;
     unread_a = the_track % 5 * 0x51 + 0x21;

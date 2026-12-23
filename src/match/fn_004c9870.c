@@ -5,13 +5,6 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 
 void fit_legal_driver_aids(int team, int seat)
 {

@@ -4,15 +4,6 @@
 #include "text.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
 extern char team_names[];
 extern short qualifying_count;
 extern char text_buffer[];
@@ -29,18 +20,18 @@ extern int sprintf();
 
 void show_received_failures(int name)
 {
+    int x_2;
+    int x_3;
+    int x_4;
+    int unread_n;
+    int f;
+    char text[200];
+    int local_19;
+    int other_name_a;
     int i;
     int y;
     int name_2;
     int unread_a;
-    int other_name_a;
-    int local_19;
-    int unread_n;
-    int f;
-    char text[200];
-    int x_4;
-    int x_3;
-    int x_2;
 
     name_2 = name;
     other_name_a = name_2;

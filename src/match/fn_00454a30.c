@@ -3,7 +3,6 @@
 
 #include "chassis.h"
 
-extern int unused_0;
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -19,30 +18,30 @@ extern int strcpy();
 
 void draw_external_parts(int first, int last, int redraw)
 {
-    int local_30;
-    int local_21;
-    int i;
-    int this_unread_n[4];
-    char name_a[20];
-    int local_14;
-    int k;
-    int the_x;
-    int local_2c;
-    int local_23;
-    int local_2;
-    int part_k;
-    int local_15;
-    int the_y;
     int local_9;
+    int i;
+    int local_2c;
+    int local_8;
+    int height_8;
+    int local_2;
+    int k;
     int local_22;
     int local_16;
-    int local_3;
-    int j;
-    int height_8;
-    int local_8;
-    int local_17;
-    int the_width;
     int local_13;
+    char name_a[20];
+    int local_21;
+    int part_k;
+    int j;
+    int local_23;
+    int local_17;
+    int the_x;
+    int local_3;
+    int local_14;
+    int the_y;
+    int this_unread_n[4];
+    int the_width;
+    int local_15;
+    int local_30;
 
     the_x = 0x280;
     local_2 = 0;

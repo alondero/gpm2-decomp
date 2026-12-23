@@ -7,7 +7,7 @@ int insurance_per_race(int team)
 {
     int the_insurance_premium;
 
-    the_insurance_premium = (unsigned int)teams[team].insurance_premium[0] / teams[team].insurance_premium[1];
-    the_insurance_premium += (unsigned int)teams[team].insurance_premium[2] / teams[team].insurance_policy[0];
+    the_insurance_premium = teams[team].insurance_premium[0] / teams[team].insurance_premium[1];
+    the_insurance_premium += teams[team].insurance_premium[2] / teams[team].insurance_policy[0];
     return the_insurance_premium;
 }

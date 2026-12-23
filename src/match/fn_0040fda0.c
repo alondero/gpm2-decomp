@@ -7,18 +7,6 @@
 #include "window.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
 extern int current_music;
 extern char commentary_text;
 extern char cheats_on;
@@ -39,11 +27,11 @@ int newest_part(int team, int component);
 
 void cheat_panel_action(void)
 {
-    int the_other_team;
-    int this_inner;
     int the_row;
     int the_hfile;
     int the_team;
+    int this_inner;
+    int the_other_team;
 
     the_row = 0;
     the_team = (int)player_team;

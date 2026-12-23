@@ -9,7 +9,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
 extern char mail_count;
 extern int page_choice_2;
 extern int page_choice_3;

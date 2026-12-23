@@ -186,6 +186,7 @@ python tools/match_read.py unpad         # fewer unused_N declarations, or none
 python tools/match_read.py variables     # parameters and locals named after what they hold
 python tools/match_split.py              # frame structures become ordinary locals
 python tools/match_split.py --join       # one structure for locals that one call sends together
+python tools/match_shapes.py             # arrays, records, initialisers and hidden values instead of loose locals
 python tools/match.py check              # everything still exact
 ```
 
@@ -201,7 +202,7 @@ The byte check proves offsets inside a record, never the number of records. `tes
 
 **When a member still will not settle, suspect its type.** Compile the closest attempt and read `match.py diff`:
 
-- A sign can be wrong in the header. `x = x & 0xfffffffe` compiled exactly once `flags` was unsigned, and `loan` was the same. To test a sign, run `sign HEADER:MEMBER`; it leaves the header alone. All files exact in both signs proves nothing. Casts that go away, and files that break when the sign is turned back, do. A sum that breaks may only need its own local changed to match (`merchandise_income` adds unsigned values into an `unsigned int`). A cast that nearly every use repeats is the other sign of a wrong type (`(char)drivers[i].id` in 77 of 94 places).
+- A sign can be wrong in the header. `x = x & 0xfffffffe` compiled exactly once `flags` was unsigned, and `loan` was the same. To test a sign, run `sign HEADER:MEMBER`; it leaves the header alone. All files exact in both signs proves nothing while casts hide the sign, so take the casts out and check again: without its cast, `loan_repay` broke `change_loan` as `int`, because the compiler turns `a = a - b` into a negate and an add only when both are signed. Casts that go away, and files that break when the sign is turned back, do. A sum that breaks may only need its own local changed to match (`merchandise_income` adds unsigned values into an `unsigned int`). A cast that nearly every use repeats is the other sign of a wrong type (`(char)drivers[i].id` in 77 of 94 places).
 - A width can be wrong. If every instruction on a member moves four bytes, it is an `int`, not a `short` with padding behind it.
 
 **When the finder cannot spell a use, write it by hand and run `settle`.** Where you are not sure of the spelling, give alternatives in the file: `@{teams[t].cash||(&teams[t])[0].cash}@`. Choices with the same text are made alike. `settle` tries every combination with padding, other declaration orders and late headers, and writes the first exact one. If none is exact it prints the instructions that still differ in the nearest one. Read those before trying more: they name the operand to change, and it is often on another line than the one you suspect. A file with choices left in it does not compile, so finish it or restore it with `git checkout`. Spellings that turned out to matter:
@@ -212,7 +213,7 @@ The byte check proves offsets inside a record, never the number of records. `tes
 
 **The byte check cannot see a misleading member.** `contracts[6].name[component + 15]` and `line_progress[component - 0x13]` are the same address. The finder therefore accepts an index that starts outside a member only when it is close, and refuses it otherwise. Read a sample after changing one of its rules.
 
-**Order marks.** `marks` takes out `(x + 0)`, `(&x)[0]`, `x * 1` and `(x | 0)`, which add no code and only move an operand. It tries the file with every mark gone under several amounts of `unused_N` padding, then under other orders of the local declarations, then with one mark gone. Locals whose names give them different slots can change places without a new name.
+**Order marks.** `marks` takes out `(x + 0)`, `(&x)[0]`, `x * 1` and `(x | 0)`, which add no code and only move an operand. It tries the file with every mark gone under several amounts of `unused_N` padding, then under other orders of the local declarations, then with one mark gone. A marked comparison is also tried the other way round: `(team + 0) == other` was often `other == team`. Locals whose names give them different slots can change places without a new name.
 
 **An address inside an array.** `DAT_0071d33c` is `component_names + 3 * 4`: a symbol plus an offset gives the same bytes as a symbol of its own. Give the base array the type the code reads, so that the element is `part_count[14]` and not a cast. If the file stops matching, try `unused_N` padding (`match_read.shifted`).
 
@@ -221,6 +222,22 @@ The byte check proves offsets inside a record, never the number of records. `tes
 **Literal or variable?** Equal bytes cannot tell a string from a buffer that starts with the same text, and `""` agrees with any zero. The oracle's relocations can: the compiler gives every literal its own place, so one instruction in the whole program uses it, and that instruction takes its address. `tools/match_literals.py` writes a symbol as a string only on that evidence. The matcher refuses the reverse mistake (`the literal 'none' ... is the variable at 0x007191f8, which 7 places use; write its name`).
 
 **Splitting frame structures.** Tools kept the locals of many functions in one structure (`_f`, `f`, `s`, `frame`) because that fixes the stack layout. `tools/match_split.py` turns the members into locals. It tries several declaration orders, because the order of the declarations decides the order of some operands, and it computes names that keep every slot for each order. Members that share a word stay together in a smaller structure, because the compiler gives every separate local words of its own. So do the bytes that one call sends or copies: `send_packet(..., (int)&kind, 8)` also sends the member after `kind`, so the splitter reads the length and keeps both (`the_packet`). It leaves a structure alone when that length is not a constant, or when the structure is used as a whole. The byte check cannot see this mistake: values behind the first local would look like dead code, and a port would drop them. `tests/test_match_split.py` therefore checks every file for a call that sends more than the local it names, and `--join` repairs one. `--orders 48 --seed 1` tries more orders on the files that are left.
+
+The same holds for a copy of a whole structure through a pointer, `rules = *(struct rules *)&x`: it reads everything behind `x`, so the splitter and `match_shapes.py` count its full size.
+
+**Locals that the original never had.** `tools/match_shapes.py` gives loose locals their original shape. Name a pass, addresses, or both; `--show` prints the first proposal.
+
+| Pass | What it recognises |
+|---|---|
+| `records` | locals that together are one structure of a header |
+| `arrays` | locals that a loop indexes, or that are filled in a row, as one array |
+| `types` | word arrays that were declared as bytes |
+| `initialisers` | constants stored at the top of a function: `char a[3] = {1, 2, 3}` compiles to the same stores |
+| `strings` | `load_text(0x1afe)` from `text.h` inside the call, instead of `LoadStringA(...)` and a copy of the buffer's address |
+| `choices` | `row < 13 ? a : b` inside the statement that uses it, instead of an `if` that sets a local; `chosen_value()` from `control.h` is the commonest |
+| `steps` | `if (count++ == 5)` instead of a copy of the old value |
+
+The last three undo hidden slots. This compiler keeps the value of a comma expression, a conditional expression or `n++` in a stack slot of its own. Hidden slots lie below every named local, in the order of use. So once one string stands in its call, every local below its slot must be hidden too, and a file only becomes exact when all of them are converted. When a file is left over, look at what lies below its first string slot.
 
 **Naming variables.** `variables` (`tools/match_variables.py`) works out what each variable holds: the table it indexes, the parameter it is passed to, the member or call it is set from. Meanings spread through calls in both directions. The best way to help it is a row in `src/match/signatures.tsv`, which says what a function's parameters are; one row can name variables in a hundred files.
 
@@ -232,6 +249,7 @@ python tools/match_variables.py 0x4c17b0     # the votes behind each name in one
 - A parameter, or a member of an invented `_f` structure, can take any name.
 - A plain local's name decides its stack slot (`match_decomp.bucket`). `rename_locals` therefore tries several spellings (`team`, `the_team`, `team_index`, `team_2`) and takes the best set that leaves every slot alone. That is why a lone local may be called `the_text`.
 - Only names that tools gave (`param_1`, `local_8`, `iVar1`, `pp`) are replaced. To correct a wrong name, fix the row in `signatures.tsv` or the rule, then edit the name in the file by hand. Declarations of other functions follow `signatures.tsv` on every run.
+- Weak evidence names a local only when nothing better exists, and never spreads to other functions: `flag` (only ever 0 or 1), `time`, `unread` (stored and never read), or the global it was copied from.
 - The byte check cannot see a misleading name, so read a sample of the files after changing a rule.
 
 **Why headers carry padding.** The compiler orders the operands of some sums by where their symbols sit in its memory. It allocates symbols in blocks, so a header moves every later symbol unless it fills a whole number of blocks (about 14.5 declarations). The `x_padding_N` line in each header rounds it up, and `padding` works out the count. A file that is still disturbed gets `unused_N` declarations of its own. If no number of those helps, the headers go below the file's own declarations, which then keep their places; a comment in the file says so (`fn_004c5be0.c`).

@@ -16,7 +16,6 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
 extern int page_choice_2;
 extern int page_choice_3;
 extern unsigned char team_names;

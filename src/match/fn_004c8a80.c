@@ -3,32 +3,6 @@
 
 #include "rules.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int unused_12;
-extern int unused_13;
-extern int unused_14;
-extern int unused_15;
-extern int unused_16;
-extern int unused_17;
-extern int unused_18;
-extern int unused_19;
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
 extern char DAT_0069cf0c[];
 extern char DAT_0069cf0e[];
 extern short race_index;
@@ -39,17 +13,17 @@ extern int rand();
 
 void choose_next_calendar(void)
 {
-    int local_8;
     int k;
+    int local_8;
     int roll_3;
     int j;
-    int the_roll;
-    int roll_2;
     int this_roll;
-    int local_2;
-    int roll_a;
     int unread_a;
+    int roll_2;
+    int roll_a;
+    int local_2;
     int roll_5;
+    int the_roll;
     char buffer_k[80];
 
     roll_a = -2;

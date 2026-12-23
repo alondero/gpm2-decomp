@@ -7,9 +7,6 @@
 #undef sprintf
 #include "text.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern int page_choice_1;
 extern unsigned char text_buffer[];
 extern char staff_kind;
@@ -23,11 +20,11 @@ int sprintf();
 void draw_recruitment_panel(void)
 {
     int this_dead_e6;
-    int loop_index_4;
-    int the_base_index;
     int bound_7;
-    int dead_39;
+    int loop_index_4;
     char text_9[200];
+    int the_base_index;
+    int dead_39;
     unsigned int unread_8;
 
     the_base_index = 0;

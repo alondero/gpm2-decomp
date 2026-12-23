@@ -740,6 +740,27 @@ def without_marks(text, only=None):
     return in_code(text, change)
 
 
+MARKED = r"\(\(&[\w.]+\)\[0\] \+ 0\)|\([\w.]+ (?:\+ 0|\| 0|\* 1)\)|\(&[\w.]+\)\[0\]"
+SIMPLE = r"(?:[A-Za-z_]\w*|0x[0-9a-f]+|\d+)(?:\.\w+|\[\w+\])*"
+COMPARED = re.compile(r"(?P<before>(?<![\w)]\()\(|&& |\|\| |; |[^=!<>]= |, )(?P<left>%s|%s) (?P<sign>==|!=|<=|>=|<|>) (?P<right>%s|%s)(?=\)| &&| \|\||;| \?|,)"
+                      % (MARKED, SIMPLE, MARKED, SIMPLE))
+OTHER_WAY = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}
+DOUBLE_MARK = re.compile(r"\(\(&([\w.]+)\)\[0\] \+ 0\)")
+
+
+def turned(text, only=None):
+    """The text with b == a instead of (a + 0) == b, for every comparison with a mark or for number only of them."""
+    seen = iter(range(len(text)))
+
+    def turn(found):
+        if not re.match(MARKED, found["left"]) and not re.match(MARKED, found["right"]) or only is not None and next(seen) != only:
+            return found[0]
+        sides = [without_marks(found[side]) for side in ("right", "left")]
+        sides = [re.sub(r"^\(([\w.]+)\)$", r"\1", side) for side in sides]
+        return "%s%s %s %s" % (found["before"], sides[0], OTHER_WAY.get(found["sign"], found["sign"]), sides[1])
+    return in_code(text, lambda code: COMPARED.sub(turn, code))
+
+
 def mark_proposals(text):
     """Every mark removed, under each amount of padding and other orders of the locals, then one mark at a time."""
     bare = without_marks(text)
@@ -752,6 +773,12 @@ def mark_proposals(text):
     proposals.append(bare)
     marks = len(MARK.findall(code_only(text)))
     proposals += [without_marks(text, only) for only in range(marks)] if marks > 1 else []
+    other = turned(text)
+    if other != text:
+        for version in (without_marks(other), other):
+            proposals += [shifted(PADDING.sub("", version), count) for count in (0,) + SHIFTS] if LATE_NOTE not in text else [version]
+        proposals += [turned(text, only) for only in range(marks)]
+    proposals += [DOUBLE_MARK.sub(r"(\1 + 0)", text), DOUBLE_MARK.sub(r"(&\1)[0]", text)]
     return [item for place, item in enumerate(proposals) if item != text and item not in proposals[:place]]
 
 

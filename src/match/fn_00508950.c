@@ -3,7 +3,6 @@
 
 #include "text.h"
 
-extern int unused_0;
 extern char app_title[];
 extern char incoming_packet[];
 extern char incoming_packet_data[];

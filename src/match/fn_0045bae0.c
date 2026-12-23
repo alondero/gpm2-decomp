@@ -9,7 +9,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
 extern char text_buffer[];
 extern int control_pictures;
 extern char title_buffer[];

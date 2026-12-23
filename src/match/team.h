@@ -36,9 +36,9 @@ struct line_share {
 
 /* Work on one manufacturing line, by the role that does it (docs/CAR-COMPONENTS.md). */
 struct line_work {
-    int design;                         /* +0x00 */
-    int engineering;                    /* +0x04 */
-    int mechanics;                      /* +0x08 */
+    unsigned int design;                /* +0x00 */
+    unsigned int engineering;           /* +0x04 */
+    unsigned int mechanics;             /* +0x08 */
 };
 
 /* A department's output for the week (docs/FINANCE.md, FUN_004c1130). */
@@ -145,7 +145,7 @@ struct team {
     unsigned char test_benefits;        /* +0x0e1 one bit for each test programme, strings 0x234b to 0x2350 */
     unsigned char test_went_wrong;      /* +0x0e2 1 when a car left the track; adds "not" to the post-test report */
     char unknown_0e3;                   /* +0x0e3 */
-    int insurance_premium[3];           /* +0x0e4 by seat; docs/FINANCE.md */
+    unsigned int insurance_premium[3];  /* +0x0e4 by seat; docs/FINANCE.md */
     int insurance_policy[3];            /* +0x0f0 by seat, bits */
     int insurance_cost;                 /* +0x0fc */
     unsigned char sponsor_time[26][6];  /* +0x100 by sponsor; [0] is the percentage of time given to it, string 0x1f44 */
@@ -201,7 +201,7 @@ struct team {
     struct season_result history[10];   /* +0x898 */
     unsigned int loan;                  /* +0x9b0 "Loan amount" */
     unsigned int loan_borrow;           /* +0x9b4 "Borrow" */
-    int loan_repay;                     /* +0x9b8 "Repay" */
+    unsigned int loan_repay;            /* +0x9b8 "Repay" */
     unsigned int cash;                  /* +0x9bc "Cash in bank" */
     int loan_interest;                  /* +0x9c0 */
     int total_debt;                     /* +0x9c4 "Total Debt:" */

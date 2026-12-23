@@ -12,8 +12,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern unsigned char roll_row;
 extern int roll_y;
 extern struct driver *drivers_by_points[];

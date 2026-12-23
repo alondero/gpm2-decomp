@@ -11,8 +11,6 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
 extern unsigned char DAT_0069ced4;
 extern unsigned char text_buffer[];
 extern unsigned char title_buffer[];
@@ -32,11 +30,11 @@ int sprintf();
 
 void replace_worn_parts(int team, int seat, int first_component, int end_component)
 {
-    int the_work;
-    char this_text[200];
     int component_index;
     int the_amount;
+    char this_text[200];
     int this_part;
+    int the_work;
 
     the_amount = 0;
     the_work = 0;

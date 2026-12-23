@@ -4,24 +4,19 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
 extern unsigned char season_number;
 
 void give_champion_numbers(void)
 {
-    unsigned int other_team;
-    int unused_3;
     int b;
-    unsigned int this_team;
-    int counter_2;
-    int counter_a;
-    int driver_2;
-    int team_3;
     int the_other_team;
+    int team_3;
+    unsigned int other_team;
+    int driver_2;
+    int unused_3;
+    int counter_a;
+    int counter_2;
+    unsigned int this_team;
 
     the_other_team = -1;
     team_3 = -1;

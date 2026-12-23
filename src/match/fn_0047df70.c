@@ -3,12 +3,11 @@
 
 #include "team.h"
 
-extern int unused_0;
 
 int merchandise_income(int team)
 {
-    int i;
     unsigned int result;
+    int i;
 
     i = 0;
     result = 0;

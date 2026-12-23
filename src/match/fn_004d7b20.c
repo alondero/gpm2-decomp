@@ -5,8 +5,6 @@
 #include "mail.h"
 
 extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;

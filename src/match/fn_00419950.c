@@ -186,7 +186,7 @@ int driver_reply(int team, int driver, int salary, int races, int race_bonus, in
             return 7;
         }
     }
-    if (role == 1 && drivers[driver].seat == 0 && (teams[the_team].position + 0) < teams[team].position) {
+    if (role == 1 && drivers[driver].seat == 0 && teams[the_team].position < teams[team].position) {
         return 8;
     }
     if (teams[player_team].dismissals > 5) {

@@ -13,7 +13,6 @@ void draw_movie_line_changes(int pixels)
     char count_2;
     int pixels_7;
     int x;
-    int the_pixels;
     int the_count;
     int pixels_2;
 
@@ -35,9 +34,7 @@ void draw_movie_line_changes(int pixels)
             pixels_2++;
             if (count_2 < 0) {
                 count_2 = -count_2;
-                the_pixels = pixels_2;
-                pixels_2++;
-                repeat_movie_pixel(x, the_count, *(char *)(the_pixels), count_2);
+                repeat_movie_pixel(x, the_count, *(char *)(pixels_2++), count_2);
                 x += count_2;
                 local_12 = local_12 - 1;
             }

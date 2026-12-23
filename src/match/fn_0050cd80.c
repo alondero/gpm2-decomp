@@ -11,7 +11,6 @@
 #include "team.h"
 
 extern int unused_0;
-extern int unused_1;
 extern char compare_unsigned[];
 extern int network_player;
 extern int network_mode;

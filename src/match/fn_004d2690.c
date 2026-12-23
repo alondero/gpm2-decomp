@@ -48,15 +48,12 @@ extern int sprintf();
 void developer_page_action(void)
 {
     char this_name[16];
-    int control_value_n;
     int unread_9;
     int entered_3;
     int k;
     int flag_2;
-    int control_value_m;
     int local_1;
     int i;
-    int picture_2;
     int local_2;
     int the_count;
 
@@ -72,25 +69,13 @@ void developer_page_action(void)
         test_picture_handle = GlobalFree(test_picture_handle);
     }
     if (active_control >= 0) {
-        if (ui_mode == 0xa) {
-            control_value_m = panel_controls[panel_control].value;
-        }
-        else {
-            control_value_m = page_controls[active_control].value;
-        }
-        switch (control_value_m) {
+        switch (chosen_value()) {
         case 0x66:
             show_main_page();
             return;
         case 0x64:
         case 0x65:
-            if (ui_mode == 0xa) {
-                control_value_n = panel_controls[panel_control].value;
-            }
-            else {
-                control_value_n = page_controls[active_control].value;
-            }
-            track_developer_button(0x65 - control_value_n);
+            track_developer_button(0x65 - chosen_value());
             return;
         }
     }
@@ -231,9 +216,7 @@ void developer_page_action(void)
                     load_file((int)this_name, test_picture, (int)((unsigned int)((entered_3 + 0)) * local_2) * local_1);
                     for (i = 0; (int)((unsigned int)0xfa / local_2) > i && (unsigned int)(the_count & 0xffff) < entered_3; i++) {
                         for (k = 0; (int)((unsigned int)0x140 / local_1) > k && (unsigned int)(the_count & 0xffff) < entered_3; k++) {
-                            picture_2 = the_count;
-                            the_count++;
-                            draw_picture(picture_2, local_1 * k + 0xe6, local_2 * i + 0x3c, local_1, local_2, test_picture);
+                            draw_picture(the_count++, local_1 * k + 0xe6, local_2 * i + 0x3c, local_1, local_2, test_picture);
                         }
                     }
                     show_area(0xe6, 0x3c, 0x168, 0xfa);

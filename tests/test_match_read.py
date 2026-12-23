@@ -236,6 +236,22 @@ def test_mark_proposals_replace_old_padding_and_then_take_marks_one_at_a_time():
     assert match_read.mark_proposals("int f(int b)\n{\n    return b;\n}\n") == []
 
 
+def test_a_mark_in_a_comparison_may_mean_that_the_sides_were_the_other_way_round():
+    assert match_read.turned("if ((team + 0) == _f.team && a < (b + 0)) {") == "if (_f.team == team && b > a) {"
+    assert match_read.turned("for (; ((&players)[0] + 0) > i; i++) {") == "for (; i < players; i++) {"
+    assert match_read.turned("a = (b + 0) + c * 2;") == "a = (b + 0) + c * 2;"
+    assert match_read.turned("a = 2 + (b + 0) == c;") == "a = 2 + (b + 0) == c;"
+    assert match_read.turned("if ((a + 0) == b && (c + 0) == d) {", 1) == "if ((a + 0) == b && d == c) {"
+
+
+def test_mark_proposals_turn_comparisons_and_undo_double_marks():
+    text = "extern int a;\n\nint f(int b)\n{\n    if (((&a)[0] + 0) == b) {\n        return (b + 0) + a;\n    }\n}\n"
+    proposals = match_read.mark_proposals(text)
+    assert any("if (b == a) {\n        return b + a;" in item for item in proposals)
+    assert any("if (b == a) {\n        return (b + 0) + a;" in item for item in proposals)
+    assert any("if ((a + 0) == b) {\n        return (b + 0) + a;" in item for item in proposals)
+
+
 def test_marks_include_a_large_constant_added_and_taken_away():
     assert match_read.without_marks("a = t[(page + 0x40000000 - 0x40000000) * 4];") == "a = t[page * 4];"
     assert match_read.without_marks("a = t[i][page + 4 + 0x40000000 - 0x40000000];") == "a = t[i][page + 4];"

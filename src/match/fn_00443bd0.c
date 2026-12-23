@@ -12,7 +12,6 @@ extern int unused_4;
 extern int unused_5;
 extern int unused_6;
 extern int unused_7;
-extern int unused_8;
 extern unsigned int calendar_race;
 extern unsigned char text_colour;
 int draw_text(unsigned char *text, int x, int y, int font);

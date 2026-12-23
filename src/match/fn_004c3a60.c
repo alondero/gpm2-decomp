@@ -13,10 +13,10 @@ void apply_new_rules(void)
     int the_mask;
 
     the_mask = 0;
-    the_mask = ((unsigned int)rules.banned_driver_aids + 0) ^ (unsigned int)rules.next_banned_driver_aids;
+    the_mask = ((unsigned int)rules.banned_driver_aids) ^ (unsigned int)rules.next_banned_driver_aids;
     rules.banned_driver_aids = rules.next_banned_driver_aids;
     for (the_loop = 0; the_loop < 0x13; the_loop = the_loop + 1) {
-        if ((rules.newest_legal_part[the_loop] + 0) != rules.next_legal_part[the_loop]) {
+        if (rules.newest_legal_part[the_loop] != rules.next_legal_part[the_loop]) {
             the_mask = the_mask | 1 << (the_loop + 9);
         }
         rules.newest_legal_part[the_loop] = rules.next_legal_part[the_loop];
@@ -26,7 +26,7 @@ void apply_new_rules(void)
         rules.last_engine_capacity = rules.engine_capacity;
         rules.engine_capacity = rules.next_engine_capacity;
     }
-    if ((rules.minimum_weight + 0) != rules.next_minimum_weight) {
+    if (rules.minimum_weight != rules.next_minimum_weight) {
         the_mask = the_mask | 0x10000000;
         rules.minimum_weight = rules.next_minimum_weight;
     }

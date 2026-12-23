@@ -4,17 +4,6 @@
 #include "rules.h"
 #include "driver.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
 extern unsigned char page_text;
 extern short race_index;
 int atoi();

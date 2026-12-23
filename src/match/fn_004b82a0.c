@@ -160,8 +160,8 @@ void finish_race(void)
     if (season_number != 9 || rules.races_in_season > race_index + 1 || network_mode != 0) {
         add_event(1, 0, 1, 0x64, -1);
     }
-    (drivers[pole_driver].poles)++;
-    (drivers[pole_driver].season_poles)++;
+    drivers[pole_driver].poles++;
+    drivers[pole_driver].season_poles++;
     (teams[drivers[pole_driver].team].poles)++;
     add_event(0xc, 0, 1, -1);
     add_event(0x17, 0, 1, -1);
@@ -195,7 +195,7 @@ void finish_race(void)
         *(short *)(mail_count + player_team * 2) = 0;
         for (facility_l = 0; facility_l < 6; facility_l++) {
             if (teams[player_team].facility_state[facility_l] == 1) {
-                (teams[player_team].facility_races_left[facility_l])--;
+                teams[player_team].facility_races_left[facility_l]--;
                 if (teams[player_team].facility_races_left[facility_l] == 0) {
                     teams[player_team].facility_state[facility_l] = 2;
                 }
@@ -213,38 +213,38 @@ void finish_race(void)
         if (teams[player_team].last_position < 5 && teams[player_team].absent == 0) {
             book_payment(player_team, 8, (5 - teams[player_team].last_position) * 0x61a8);
         }
-        (teams[player_team].races_since_test)++;
+        teams[player_team].races_since_test++;
         if (teams[player_team].races_since_test == 4) {
             teams[player_team].races_since_test = 0;
             the_designer = find_designer(player_team);
             if (designers[the_designer].morale > 0) {
-                (designers[the_designer].morale)--;
+                designers[the_designer].morale--;
             }
             person_9 = find_mechanic(player_team);
             if (mechanics[person_9].morale > 0) {
-                (mechanics[person_9].morale)--;
+                mechanics[person_9].morale--;
             }
             person_9 = find_engineer(player_team);
             if (engineers[person_9].morale > 0) {
-                (engineers[person_9].morale)--;
+                engineers[person_9].morale--;
             }
             person_9 = find_driver(player_team, 0) - 1;
             if (person_9 >= 0 && drivers[person_9].morale > 0) {
-                (drivers[person_9].morale)--;
+                drivers[person_9].morale--;
             }
             person_9 = find_driver(player_team, 1) - 1;
             if (person_9 >= 0 && drivers[person_9].morale > 0) {
-                (drivers[person_9].morale)--;
+                drivers[person_9].morale--;
             }
             person_9 = find_driver(player_team, 2) - 1;
             if (person_9 >= 0 && drivers[person_9].morale > 0) {
-                (drivers[person_9].morale)--;
+                drivers[person_9].morale--;
             }
         }
         teams[player_team].tests_today = 0;
         for (local_38_e = 0; local_38_e < 0x1e; local_38_e++) {
             if (teams[player_team].sponsor[local_38_e] != 0xff) {
-                (teams[player_team].sponsor_races_left[local_38_e])--;
+                teams[player_team].sponsor_races_left[local_38_e]--;
                 if (teams[player_team].sponsor_races_left[local_38_e] == 0) {
                     teams[player_team].sponsor[local_38_e] = 0xff;
                 }
@@ -263,7 +263,7 @@ void finish_race(void)
         }
         for (local_38_e = 0; local_38_e < 0x14; local_38_e++) {
             if (teams[player_team].goods_state[local_38_e] == 0) {
-                (teams[player_team].goods_races_left[local_38_e])--;
+                teams[player_team].goods_races_left[local_38_e]--;
                 if (teams[player_team].goods_races_left[local_38_e] == 0) {
                     teams[player_team].goods_state[local_38_e] = 0xff;
                 }
@@ -273,7 +273,7 @@ void finish_race(void)
             }
             else {
                 if (teams[player_team].goods_state[local_38_e] == 0x1a) {
-                    (teams[player_team].goods_races_left[local_38_e])--;
+                    teams[player_team].goods_races_left[local_38_e]--;
                     if (teams[player_team].goods_races_left[local_38_e] == 0) {
                         teams[player_team].goods_state[local_38_e] = 0xff;
                     }
@@ -289,7 +289,7 @@ void finish_race(void)
             }
         }
         if (teams[player_team].absent != 0) {
-            (teams[player_team].absent)--;
+            teams[player_team].absent--;
         }
         advance_lines(player_team);
         work_out_departments(player_team);
@@ -309,7 +309,7 @@ void finish_race(void)
             book_payment(player_team, 9, (unsigned int)teams[player_team].transport_cost / 0xa);
         }
         if (teams[player_team].loan_remaining != 0) {
-            (teams[player_team].loan_races_left)--;
+            teams[player_team].loan_races_left--;
             if (teams[player_team].loan_races_left == 0) {
                 local_44_e = teams[player_team].loan_interest + teams[player_team].loan;
                 local_44_e = (int)((unsigned int)local_44_e - (teams[player_team].loan - teams[player_team].loan_remaining));
@@ -415,7 +415,7 @@ void finish_race(void)
                         send_mail(player_team, 0, 1, 1, -1);
                         if ((rand() << 2) / 0x7fff == 0 && designers[find_designer(player_team)].morale > 0) {
                             this_designer = find_designer(player_team);
-                            (designers[this_designer].morale)--;
+                            designers[this_designer].morale--;
                         }
                     }
                     else {
@@ -449,9 +449,9 @@ void finish_race(void)
                     local_20 = 2;
                 }
                 if ((teams[player_team].part_stage[local_38_e] == 2 || teams[player_team].part_stage[local_38_e] == 5) && teams[player_team].facility_state[local_20] == 2) {
-                    (teams[player_team].part_stage[local_38_e])++;
+                    teams[player_team].part_stage[local_38_e]++;
                 }
-                (teams[player_team].part_stage[local_38_e])++;
+                teams[player_team].part_stage[local_38_e]++;
                 if (teams[player_team].part_stages_needed[local_38_e] <= teams[player_team].part_stage[local_38_e]) {
                     replace_removed_part(player_team, local_38_e);
                     for (facility_l = 0; facility_l < 0x10; facility_l++) {
@@ -661,13 +661,13 @@ void finish_race(void)
             }
         }
     }
-    (race_index)++;
+    race_index++;
     if (rules.races_in_season == race_index) {
         if (rand() * 0x64 / 0x7fff > 0x14) {
             choose_next_calendar();
             add_news(0x2f, 0, 0);
         }
-        if ((rules.banned_driver_aids + 0) != rules.next_banned_driver_aids && (season_number != 9 || rules.races_in_season > race_index + 1)) {
+        if (rules.banned_driver_aids != rules.next_banned_driver_aids && (season_number != 9 || rules.races_in_season > race_index + 1)) {
             add_news(0x2e, 0, 0);
         }
         apply_new_rules();
@@ -720,7 +720,7 @@ void finish_race(void)
                 add_news(8, local_38_e, 0);
             }
             if (race_index == 0 && teams[local_38_e].position == 0) {
-                (teams[local_38_e].championships)++;
+                teams[local_38_e].championships++;
                 if (teams[local_38_e].championships == 1) {
                     add_news(0xc, local_38_e, 0);
                 }

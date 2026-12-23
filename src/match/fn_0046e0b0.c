@@ -5,15 +5,6 @@
 #include "part.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
@@ -34,15 +25,15 @@ extern int sprintf();
 
 void fit_cheapest_parts(int team, int seat, int first_component, int end_component)
 {
-    int the_cost;
-    int local_8[19];
-    int this_component;
     int the_work;
-    int part_2;
     int local_1;
-    int i;
-    int amount_5;
+    int this_component;
+    int local_8[19];
+    int the_cost;
+    int part_2;
     char this_text[200];
+    int amount_5;
+    int i;
 
     amount_5 = 0;
     the_work = 0;

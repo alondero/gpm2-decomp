@@ -4,6 +4,7 @@
 #include "chassis.h"
 #include "track.h"
 
+
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
@@ -11,7 +12,6 @@ extern int unused_3;
 extern int unused_4;
 extern int unused_5;
 extern int unused_6;
-extern int unused_7;
 
 int top_gear_is_wrong(int first, int second)
 {

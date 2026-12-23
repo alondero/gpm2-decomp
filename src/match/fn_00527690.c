@@ -8,16 +8,6 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
 extern char car_out_text[];
 extern int car_out_shown;
 extern char engine_names[];
@@ -40,13 +30,13 @@ void draw_car_out_panel(void)
     char trimmed_4[52];
     char other_name[200];
     int car_2;
+    int driver_a;
     int unread_9;
     int team_2;
     int seat_3;
-    int driver_a;
-    char text_j[200];
-    int the_kind;
     int the_component;
+    int the_kind;
+    char text_j[200];
 
     car_2 = cars_out[car_out_shown].car;
     the_kind = cars_out[car_out_shown].kind;

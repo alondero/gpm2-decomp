@@ -7,9 +7,6 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
 extern unsigned char roll_length;
 extern short first_finisher;
 extern int time_per_point;

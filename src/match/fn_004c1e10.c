@@ -5,17 +5,6 @@
 #include "staff.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern unsigned char DAT_0069cf0c;
 extern short race_index;
 struct week_work { short design; short mechanics; short engineering; short unknown_06; };
@@ -93,35 +82,35 @@ void advance_lines(int team)
             teams[team].line_needed[k].design = local_14_c;
             teams[team].line_needed[k].engineering = local_14_c;
             teams[team].line_needed[k].mechanics = local_14_c;
-            if ((unsigned int)teams[team].line_done[k].design < local_14_c) {
+            if (teams[team].line_done[k].design < local_14_c) {
                 teams[team].line_done[k].design += local_15;
             }
-            if ((unsigned int)teams[team].line_done[k].design >= (unsigned int)local_14_c >> 1) {
-                if ((unsigned int)teams[team].line_done[k].engineering < local_14_c) {
+            if (teams[team].line_done[k].design >= (unsigned int)local_14_c >> 1) {
+                if (teams[team].line_done[k].engineering < local_14_c) {
                     teams[team].line_done[k].engineering += local_18_c;
                 }
-                if ((unsigned int)teams[team].line_done[k].engineering >= (unsigned int)local_14_c >> 1) {
-                    if ((unsigned int)teams[team].line_done[k].mechanics < (unsigned int)local_14_c >> 2) {
+                if (teams[team].line_done[k].engineering >= (unsigned int)local_14_c >> 1) {
+                    if (teams[team].line_done[k].mechanics < (unsigned int)local_14_c >> 2) {
                         teams[team].line_done[k].mechanics += local_20_c;
                     }
-                    if (((unsigned int)teams[team].line_done[k].design < local_14_c || (unsigned int)teams[team].line_done[k].engineering < local_14_c) && (unsigned int)teams[team].line_done[k].mechanics >= (unsigned int)(local_14_c * 0x5a) / 0x190) {
+                    if ((teams[team].line_done[k].design < local_14_c || teams[team].line_done[k].engineering < local_14_c) && teams[team].line_done[k].mechanics >= (unsigned int)(local_14_c * 0x5a) / 0x190) {
                         teams[team].line_done[k].mechanics = (unsigned int)(local_14_c * 0x5a) / 0x190;
                     }
                 }
             }
             local_c_g = 0;
-            if ((unsigned int)teams[team].line_done[k].design >= local_14_c) {
+            if (teams[team].line_done[k].design >= local_14_c) {
                 local_c_g |= 1;
             }
             else {
                 local_c_g |= 2;
             }
-            if ((unsigned int)teams[team].line_done[k].design >= (unsigned int)local_14_c >> 1) {
-                if ((unsigned int)teams[team].line_done[k].engineering >= local_14_c) {
+            if (teams[team].line_done[k].design >= (unsigned int)local_14_c >> 1) {
+                if (teams[team].line_done[k].engineering >= local_14_c) {
                     local_c_g |= 4;
                 }
                 else {
-                    if ((unsigned int)teams[team].line_done[k].engineering > 0) {
+                    if (teams[team].line_done[k].engineering > 0) {
                         local_c_g |= 8;
                     }
                     else {
@@ -129,7 +118,7 @@ void advance_lines(int team)
                     }
                 }
             }
-            if ((unsigned int)teams[team].line_done[k].design >= local_14_c && (unsigned int)teams[team].line_done[k].engineering >= local_14_c && (unsigned int)teams[team].line_done[k].mechanics >= (unsigned int)local_14_c >> 2) {
+            if (teams[team].line_done[k].design >= local_14_c && teams[team].line_done[k].engineering >= local_14_c && teams[team].line_done[k].mechanics >= (unsigned int)local_14_c >> 2) {
                 teams[team].line_progress[k] = (unsigned char)local_3[teams[team].line_progress[k] / 0xa] + teams[team].line_progress[k];
                 if (teams[team].line_progress[k] / 0xa != local_4c_a[k]) {
                     local_c_g |= 0x20;
@@ -147,7 +136,7 @@ void advance_lines(int team)
                 }
             }
             else {
-                if ((unsigned int)teams[team].line_done[k].mechanics > 0) {
+                if (teams[team].line_done[k].mechanics > 0) {
                     local_c_g |= 0x40;
                 }
             }
@@ -157,7 +146,7 @@ void advance_lines(int team)
                 local_7 = 0;
                 local_11 = 0;
                 local_6 = local_c_g;
-                if ((unsigned int)teams[team].line_done[k].design < local_14_c) {
+                if (teams[team].line_done[k].design < local_14_c) {
                     if (local_15 == 0) {
                         local_c_g |= 0x80;
                     }
@@ -165,7 +154,7 @@ void advance_lines(int team)
                         local_5 = (unsigned int)(local_14_c - teams[team].line_done[k].design) / local_10_g;
                     }
                 }
-                if ((unsigned int)teams[team].line_done[k].engineering < local_14_c) {
+                if (teams[team].line_done[k].engineering < local_14_c) {
                     if (local_18_c == 0) {
                         local_c_g |= 0x100;
                     }
@@ -173,7 +162,7 @@ void advance_lines(int team)
                         local_7 = (unsigned int)(local_14_c - teams[team].line_done[k].engineering) / local_14;
                     }
                 }
-                if ((unsigned int)teams[team].line_done[k].mechanics < (unsigned int)local_14_c >> 2) {
+                if (teams[team].line_done[k].mechanics < (unsigned int)local_14_c >> 2) {
                     if (local_20_c == 0) {
                         local_c_g |= 0x200;
                     }
