@@ -4,20 +4,15 @@
 #include "rect.h"
 #include "text.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
 extern int notice_dialog_parameter;
-extern char notice_dialog_call[];
-extern int notice_window;
-extern int notice_was_cancelled;
-extern int notice_kind;
-extern int transfer_was_cancelled;
-extern char text_buffer[];
-extern int main_window;
 extern int app_instance;
+extern int notice_kind;
+extern char notice_dialog_call[];
+extern int main_window;
+extern int notice_window;
+extern char text_buffer[];
+extern int transfer_was_cancelled;
+extern int notice_was_cancelled;
 extern int centre_window();
 extern int close_notice();
 extern int poll_serial_link();
@@ -35,9 +30,9 @@ extern int strlen();
 
 int __stdcall notice_dialog(int handle, int message, int wparam, int lparam)
 {
-    char paint_7[64];
     struct rect area;
     int dc_9;
+    char paint_7[64];
     int file_2;
 
     switch ((unsigned int)message) {

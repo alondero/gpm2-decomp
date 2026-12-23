@@ -1,16 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00505ac0.
 
+#include "network_state.h"
 #include "text.h"
 
 extern char chat_options_dialog[];
 extern int new_chat_edit_box;
 extern int new_chat_send_button;
 extern int new_chat_log_list;
-extern int chat_window;
-extern int log_list;
-extern int chat_edit_box;
-extern int chat_send_button;
 extern char text_buffer[];
 extern int app_instance;
 extern int send_chat_line();
@@ -55,7 +52,7 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
         switch (wparam) {
         case 1:
             dialog_handler = (int)chat_options_dialog;
-            DialogBoxParamA(app_instance, 0x89, chat_window, dialog_handler, 0);
+            DialogBoxParamA(app_instance, 0x89, network.chat_window, dialog_handler, 0);
             break;
         }
         break;
@@ -68,14 +65,14 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
         GetTextMetricsA(dc_2, (int)the_metrics);
         GetClientRect(handle, (int)rect_2);
         new_chat_log_list = CreateWindowExA(0, "listbox", 0, 0x50600000, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
-        log_list = new_chat_log_list;
+        network.log_list = new_chat_log_list;
         new_chat_edit_box = create_chat_edit(handle);
-        chat_edit_box = new_chat_edit_box;
+        network.chat_edit_box = new_chat_edit_box;
         sprintf((int)this_text, load_text(0x3e80));
         GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)text_size_k);
         text_size_9 = text_size_k[0];
         new_chat_send_button = CreateWindowExA(0, "button", (int)this_text, 0x50000001, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
-        chat_send_button = new_chat_send_button;
+        network.chat_send_button = new_chat_send_button;
         ReleaseDC(handle, dc_2);
         SetFocus(new_chat_edit_box);
         return 0;
@@ -110,7 +107,7 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
     case 6:
         break;
     case 2:
-        chat_window = 0;
+        network.chat_window = 0;
         return 0;
     case 0x10:
         DestroyWindow(handle);

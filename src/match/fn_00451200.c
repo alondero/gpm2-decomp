@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00451200.
 
-extern int network_mode;
+#include "network_state.h"
+
 extern short page_context;
 extern int circuit_choice_from_setup;
 extern unsigned char season_number;
@@ -80,7 +81,7 @@ void icon_bar_choice(int icon)
         if (season_number > 0) {
             order_computer_drivers();
         }
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             if (ready_to_race(player_team, 1) != 0) {
                 start_link_race(player_team);
             }

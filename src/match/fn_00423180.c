@@ -34,7 +34,7 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         _f.staff_talks = (int)(&teams[team].staff_talks[0][person]);
         _f.salary = designers[person].salary;
         _f.contract_left = designers[person].contract_left;
-        _f.team = (char)designers[person].team;
+        _f.team = designers[person].team;
         _f.race_bonus = designers[person].race_bonus;
         _f.championship_bonus = designers[person].championship_bonus;
         _f.morale = designers[person].morale;
@@ -45,7 +45,7 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         _f.staff_talks = (int)(&teams[team].staff_talks[2][person]);
         _f.salary = engineers[person].salary;
         _f.contract_left = engineers[person].contract_left;
-        _f.team = (char)engineers[person].team;
+        _f.team = engineers[person].team;
         _f.race_bonus = engineers[person].race_bonus;
         _f.championship_bonus = engineers[person].championship_bonus;
         _f.morale = engineers[person].morale;
@@ -56,7 +56,7 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         _f.staff_talks = (int)(&teams[team].staff_talks[1][person]);
         _f.salary = mechanics[person].salary;
         _f.contract_left = mechanics[person].contract_left;
-        _f.team = (char)mechanics[person].team;
+        _f.team = mechanics[person].team;
         _f.race_bonus = mechanics[person].race_bonus;
         _f.championship_bonus = mechanics[person].championship_bonus;
         _f.morale = mechanics[person].morale;
@@ -67,7 +67,7 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         _f.staff_talks = (int)(&teams[team].staff_talks[3][person]);
         _f.salary = commercial_managers[person].salary;
         _f.contract_left = commercial_managers[person].contract_left;
-        _f.team = (char)commercial_managers[person].team;
+        _f.team = commercial_managers[person].team;
         _f.race_bonus = commercial_managers[person].race_bonus;
         _f.championship_bonus = commercial_managers[person].championship_bonus;
         _f.morale = commercial_managers[person].morale;

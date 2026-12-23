@@ -52,9 +52,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - every local variable has a name (2026-12-23)</h2>
-<p><strong>All 2,277 functions are still exact</strong>. The 815 local variables whose names said nothing (<code>local_8</code>) are all named, most of them by reading the function. About 30 tables that had been cut into loose columns are tables again, and numbers with a fraction are declared as such. This also turned up an original mistake in the race loop, which writes past the end of a small array; the source now says so.</p>
-<p>Next: the 132 spellings that only hold an operand order, then members that are still read through raw offsets.</p>
+<h2>Latest update - why the odd spellings were needed (2026-12-23)</h2>
+<p><strong>All 2,277 functions are still exact</strong>. Many files held spellings such as <code>(x + 0)</code> or unused declarations, only to make the original compiler load two values in the right order. The rule behind that order is now known and tested: it depends on where each variable is declared, and members of a structure follow a rule of their own. A new tool uses it to put declarations in the right order. The rule also exposed two structures that had been loose variables: the state of the network game, and the result lists with their row counts.</p>
+<p>These spellings are down from 201 to 123, and unused declarations from 1,007 to 620. Next: the last invented frame structures, which hold a third of what is left.</p>
 </div>
 
 <div class="position">
@@ -132,6 +132,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-23</td><td>Readable code, fifteenth part: the rule for operand order measured on the compiler (<code>tests/test_match_order.py</code>) and used by <code>tools/match_order.py</code>; <code>network_state.h</code> replaces 17 loose variables in 281 files; <code>struct finisher_list</code> in <code>result.h</code>; <code>team</code> of the staff tables signed, 86 casts gone. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-23</td><td>Readable code, fourteenth part: no local keeps a tool-given name (<code>match_read.py rename</code>); split tables and records rebuilt (<code>sort.h</code>); loose doubles joined (<code>match_shapes.py doubles</code>); stack slots of long names predicted correctly; original overrun in <code>race_step</code> documented. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-23</td><td>Readable code, thirteenth part: hidden stack slots removed from every file (<code>match_shapes.py hidden</code>, <code>events</code>, <code>locals</code>); <code>gap_between_cars</code> returns a structure; full sizes for buffers and rectangles (<code>buffers</code>, <code>rectangles</code>, <code>rect.h</code>); names from the shape of a value. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-23</td><td>Readable code, twelfth part: <code>tools/match_shapes.py</code> restores arrays, records, initialisers, texts and chosen values from loose locals; season rules as a structure (<code>rules.h</code>); five team members made unsigned; original over-read in <code>reset_game_data</code> documented. Still 2,277/2,277 exact</td></tr>

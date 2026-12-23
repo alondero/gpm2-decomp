@@ -1,20 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004df680.
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern short page_context;
-extern int page_choice_1;
 extern short race_index;
-extern unsigned char season_number;
 extern int active_control;
+extern short page_context;
+extern unsigned char season_number;
+extern int page_choice_1;
 int show_page(unsigned int flags);
 int dim_control(int control, int redraw);
 int undim_control(int control, int redraw);

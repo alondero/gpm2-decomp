@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00528c80.
 
-extern int network_player[];
-extern int network_mode;
+#include "network_state.h"
+
 extern int race_list_owner;
 extern unsigned char race_page_open;
 extern int control_pictures;
@@ -26,7 +26,7 @@ void show_car_data_page()
     load_backdrop("dumgame.pcx", 4);
     open_page((int)draw_car_data_page, (int)car_data_page_action, (int)no_key_action);
     add_control(2, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
-    if (network_mode != 0 && race_list_owner != 0xc8 && network_player[0] != race_list_owner) {
+    if (network.mode != 0 && race_list_owner != 0xc8 && network.player != race_list_owner) {
         disable_control(control_count - 1);
     }
     show_page(0);

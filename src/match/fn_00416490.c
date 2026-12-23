@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00416490.
 
+#include "network_state.h"
 #include "text.h"
 #include "control.h"
 
-extern int network_mode;
 extern int page_choice_1;
 extern int page_choice_2;
 extern unsigned char marked_hire_seat;
@@ -45,7 +45,7 @@ void pick_driver_to_hire_panel_action(void)
     case 0:
         close_panel(0);
         page_subject = player_team;
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             show_page(0);
         }
         return;

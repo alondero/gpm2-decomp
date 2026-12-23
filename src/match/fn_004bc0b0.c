@@ -1,12 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004bc0b0.
 
+#include "network_state.h"
 #include "driver.h"
 #include "team.h"
 
-extern unsigned int network_player;
-extern int network_players;
-extern unsigned int network_mode;
 extern unsigned char season_number;
 int roll_new_driver_ratings(void);
 int clear_team_season(void);
@@ -76,8 +74,8 @@ void start_new_season(void)
         }
     }
     add_event(0x26, 0, 1, 1, 0xffffffff);
-    if ((network_mode != 0) && (network_player == 0)) {
-        for (team = 1; team < network_players; team = team + 1) {
+    if ((network.mode != 0) && (network.player == 0)) {
+        for (team = 1; team < network.players; team = team + 1) {
             if (teams[team].control == 1) {
                 send_event(0x26, team, 1, 1, 0xffffffff);
             }
@@ -115,8 +113,8 @@ void start_new_season(void)
         }
     }
     add_event(9, 0, 1, 1, 0xffffffff);
-    if ((network_mode != 0) && (network_player == 0)) {
-        for (team = 1; team < network_players; team = team + 1) {
+    if ((network.mode != 0) && (network.player == 0)) {
+        for (team = 1; team < network.players; team = team + 1) {
             if (teams[team].control == 1) {
                 send_event(9, team, 1, 1, 0xffffffff);
             }

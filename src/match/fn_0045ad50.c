@@ -1,31 +1,27 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045ad50.
 
+#include "network_state.h"
+#include "team.h"
 #include "control.h"
 #include "part.h"
-#include "team.h"
 
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int network_player;
-extern int network_mode;
-extern short page_context;
-extern int marked_part;
-extern int page_flags;
 extern int page_event;
+extern int page_flags;
+extern int marked_part;
 extern int page_choice_1;
-extern int page_choice_2;
-extern int page_choice_3;
-extern char unsaved_changes;
-extern char ui_mode;
-extern int panel_flags;
-extern int panel_control;
 extern int panel_event;
+extern int panel_control;
+extern char unsaved_changes;
+extern short page_context;
+extern int panel_flags;
+extern char ui_mode;
+extern int page_choice_3;
+extern int page_choice_2;
 extern int active_control;
 extern int close_panel();
 extern int draw_team_bar();
@@ -44,9 +40,9 @@ extern int send_car_action();
 
 void part_shelf_panel_action(void)
 {
-    int car_a;
     int this_place;
     int part;
+    int car_a;
     int i;
 
     if (ui_mode == 0xa) {
@@ -66,12 +62,12 @@ void part_shelf_panel_action(void)
             else {
                 unsaved_changes = 1;
                 fitted_part(page_choice_1, page_choice_2, page_choice_3, part, 1);
-                if (network_mode != 0 && network_player != 0 && page_context == 5) {
+                if (network.mode != 0 && network.player != 0 && page_context == 5) {
                     car_a = page_choice_1 * 3 + page_choice_2;
                     send_race_action(0, car_a, 6, page_choice_3, part);
                 }
                 else {
-                    if (network_mode != 0 && page_context == 0) {
+                    if (network.mode != 0 && page_context == 0) {
                         car_a = page_choice_1 * 3 + page_choice_2;
                         send_car_action(0, car_a, 0xc9, page_choice_3, part);
                     }

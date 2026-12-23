@@ -1,24 +1,19 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00535760.
 
+#include "network_state.h"
+
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int network_player;
-extern int dde_queue_length;
-extern int dde_queue[];
 extern int dde_queue_type[];
-extern int dde_queue_machine[];
+extern int dde_queue[];
 extern int dde_queue_size[];
 extern int dde_queue_data[];
+extern int dde_queue_machine[];
+extern int dde_queue_length;
 int make_dde_data();
 
 int replace_dde_packet(int machine, int type, int data, int size)
@@ -26,7 +21,7 @@ int replace_dde_packet(int machine, int type, int data, int size)
     int i;
     int block;
 
-    if (network_player != 0) {
+    if (network.player != 0) {
         return 0;
     }
     for (i = 0; i < dde_queue_length; i++) {

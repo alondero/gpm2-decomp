@@ -6,29 +6,25 @@
 #include <windows.h>
 #undef sprintf
 #include "text.h"
-#include "window.h"
 #include "track.h"
 #include "staff.h"
+#include "window.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern char wind_tunnel_target_drop;
-extern char tunnel_points;
+extern short player_team;
 extern int wind_tunnel_corner_speed;
-extern int wind_tunnel_straight_speed;
+extern int app_instance;
+extern char text_buffer[];
+extern int main_window;
 extern char tunnel_point_count;
 extern int wind_tunnel_state;
 extern short tunnel_point;
+extern int wind_tunnel_straight_speed;
 extern char wind_tunnel_was_used;
-extern char text_buffer[];
-extern int control_pictures;
-extern short player_team;
-extern int main_window;
+extern char tunnel_points;
 extern int graphics_buffer;
-extern int app_instance;
+extern int control_pictures;
 extern int weather_now;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);

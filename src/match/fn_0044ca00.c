@@ -1,15 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044ca00.
 
+#include "network_state.h"
 #include "text.h"
 #include "network.h"
 
 extern char app_title[];
 extern int waiting_player_name_box;
 extern char enough_players;
-extern int link_window;
-extern int network_player;
-extern int network_players;
 extern int link_dialog;
 extern char link_team_player[];
 extern char text_buffer[];
@@ -38,7 +36,7 @@ int __stdcall waiting_players_dialog(int handle, int message, int wparam, int lp
 
     switch (message) {
     case 0x110:
-        centre_window(handle, link_window);
+        centre_window(handle, network.window);
         memset((int)link_team_player, 0x64, 0xe);
         *(char *)link_team_player = 0;
         link_dialog = handle;
@@ -57,8 +55,8 @@ int __stdcall waiting_players_dialog(int handle, int message, int wparam, int lp
                 wparam_2 = SendDlgItemMessageA(handle, 0x3f5, 0x150, wparam_2, 0);
                 if (*(unsigned char *)(link_team_player + wparam_2) >= 0x64) {
                     *(char *)(link_team_player + wparam_2) = 0;
-                    *(char *)(link_team_player + link_players[network_player].team) = 0x64;
-                    link_players[network_player].team = (char)wparam_2;
+                    *(char *)(link_team_player + link_players[network.player].team) = 0x64;
+                    link_players[network.player].team = (char)wparam_2;
                 }
                 send_link_teams();
                 break;
@@ -66,7 +64,7 @@ int __stdcall waiting_players_dialog(int handle, int message, int wparam, int lp
             return 1;
         case 3:
         case 0x3e9:
-            if (network_players == 1) {
+            if (network.players == 1) {
                 if (MessageBoxA(handle, load_text(0x3e94), app_title, 0x24) == 6) {
                     EndDialog(handle, 0);
                     stop_link_play();

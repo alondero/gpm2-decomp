@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a8080.
 
-extern unsigned int network_mode;
+#include "network_state.h"
+
 extern unsigned char session_type;
 extern unsigned int active_control;
 int cancel_delayed_call(void);
@@ -24,7 +25,7 @@ void scrutineering_page_action(void)
         apply_car_incidents();
         finish_race();
         free_track_pictures();
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             start_link_poll_timer(0);
         }
     }

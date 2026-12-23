@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00485500.
 
+#include "network_state.h"
 #include "car.h"
 
-extern int network_mode;
 extern short car_count;
 extern char picking_car_on_track;
 extern int active_control;
@@ -49,7 +49,7 @@ void pick_car_with_mouse(void)
         break;
     default:
         picking_car_on_track = 0;
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             packet_5.the_packettype = 6;
             packet_5.this_packetzero = 0;
             send_packet(0x1d, 0, 0xfe, 0, &packet_5.the_packettype, 8);

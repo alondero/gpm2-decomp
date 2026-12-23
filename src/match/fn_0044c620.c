@@ -5,11 +5,11 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "network_state.h"
 #include "text.h"
 #include "network.h"
 #include "team.h"
 
-extern unsigned int network_player;
 extern unsigned int page_choice_1;
 extern unsigned char team_names;
 extern unsigned char text_buffer[];
@@ -54,8 +54,8 @@ void team_choice_answered(int message)
         else {
             packet_4[4] = 3;
             packet_4[0] = page_choice_1;
-            packet_4[1] = network_player;
-            strcpy(link_players[network_player].name,
+            packet_4[1] = network.player;
+            strcpy(link_players[network.player].name,
                 &team_names + (unsigned int)teams[page_choice_1].name * 0x14);
             start_network_transfer(0xfc, 0, packet_4, 0);
         }

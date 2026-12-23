@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00508fc0.
 
-extern int network_mode;
+#include "network_state.h"
+
 extern char link_packet[];
 int memcpy();
 int write_link_packet();
@@ -9,7 +10,7 @@ int send_packet();
 
 void send_fast_packet(int type, int data, int size, int to_all)
 {
-    if (network_mode == 0x63 || network_mode == 1) {
+    if (network.mode == 0x63 || network.mode == 1) {
         link_packet[0] = type;
         memcpy(&link_packet[1], data, size);
         if (to_all != 0) {

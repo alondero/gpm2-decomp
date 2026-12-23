@@ -4,6 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #define sprintf sprintf_hidden
 #include <windows.h>
+#include "network_state.h"
+
 typedef int INT_PTR;
 #undef sprintf
 
@@ -47,8 +49,6 @@ typedef int code();
 #define NAN(x) 0
 #define halt_baddata() 0
 
-extern unsigned int link_window;
-extern unsigned int link_instance;
 extern unsigned char players_ready;
 extern unsigned char game_folder;
 extern unsigned int waiting_for_link_players;
@@ -72,7 +72,7 @@ void wait_for_link_players(void)
   
   allow_timer_calls();
   dialog_procedure = (void *)waiting_players_dialog;
-  data = DialogBoxParamA(link_instance,(LPSTR)0x67,link_window,(void *)dialog_procedure,0);
+  data = DialogBoxParamA(network.instance,(LPSTR)0x67,network.window,(void *)dialog_procedure,0);
   if (data == 1) {
   }
   else if (data == 2) {

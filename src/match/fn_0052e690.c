@@ -1,12 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052e690.
 
+#include "network_state.h"
 #include "coverage.h"
 #include "car.h"
 #include "team.h"
 
-extern int network_player;
-extern int network_mode;
 extern unsigned char lap_time_watchers;
 extern short race_ticks;
 extern unsigned char session_type;
@@ -25,7 +24,7 @@ void report_incident(int incident, int car, int other_car)
     if (session_type != 5) {
     }
     else {
-        if (network_mode != 0 && network_player == 0 && lap_time_watchers != 0) {
+        if (network.mode != 0 && network.player == 0 && lap_time_watchers != 0) {
             send_race_action(0, incident, 0x6f, car, other_car);
             if (car < 0) {
             }
@@ -35,7 +34,7 @@ void report_incident(int incident, int car, int other_car)
                     i = 1;
                 }
                 else {
-                    if (network_mode == 0x63 || network_mode == 1) {
+                    if (network.mode == 0x63 || network.mode == 1) {
                         if (teams[cars[car].team].control == 1 || (other_car != -1 && teams[cars[other_car].team].control == 1)) {
                             i = 1;
                         }

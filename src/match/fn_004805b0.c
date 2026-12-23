@@ -7,11 +7,10 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "network_state.h"
 #include "control.h"
 #include "car.h"
 
-extern int network_player;
-extern int network_mode;
 extern int current_music;
 extern int restart_sound;
 extern short race_screen;
@@ -116,12 +115,12 @@ void show_race_page(void)
     if (((unsigned int)(unsigned short)race_flags & 8) == 0) {
         add_control(5, "", 0, the_right, 1, 0x4009, 0, 7, 0x11);
     }
-    if ((count_human_teams() == 1) || (network_mode != 0)) {
+    if ((count_human_teams() == 1) || (network.mode != 0)) {
         disable_control(control_count - 1);
     }
     add_hotspot_key(0x1d, 0x244, the_right, 0x1e, 0x1e, 0x400d);
     add_control(0x16, "", 0x261, the_right, 1, 0x401b, 0, 9, 0x11);
-    if ((network_mode != 0) && (network_player != 0)) {
+    if ((network.mode != 0) && (network.player != 0)) {
         disable_control(control_count - 2);
         disable_control(control_count - 1);
     }

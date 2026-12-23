@@ -1,9 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00505210.
 
-extern int chat_edit_box;
-extern int chat_send_button;
-extern int old_edit_proc;
+#include "network_state.h"
+
 extern int send_chat_line();
 __declspec(dllimport) int __stdcall CallWindowProcA(int, int, int, int, int);
 extern int __stdcall DragFinish(int);
@@ -33,14 +32,14 @@ int __stdcall chat_edit_proc(int handle, int message, int wparam, int lparam)
     switch (message) {
     case 0x100:
         if (wparam == 0xd) {
-            SendMessageA(chat_send_button, 0xf3, 1, 0);
+            SendMessageA(network.chat_send_button, 0xf3, 1, 0);
             send_chat_line();
-            SendMessageA(chat_edit_box, 0xb1, 0, -1);
-            SendMessageA(chat_send_button, 0xf3, 0, 0);
+            SendMessageA(network.chat_edit_box, 0xb1, 0, -1);
+            SendMessageA(network.chat_send_button, 0xf3, 0, 0);
             return 0;
         }
     default:
-        return CallWindowProcA(old_edit_proc, handle, message, wparam, lparam);
+        return CallWindowProcA(network.old_edit_proc, handle, message, wparam, lparam);
     case 0x233:
         _f.wparam = wparam;
         DragQueryFileA(_f.wparam, 0, (int)_f.name, 0xc8);
@@ -50,7 +49,7 @@ int __stdcall chat_edit_proc(int handle, int message, int wparam, int lparam)
             do {
                 _f.line_read = fgets((int)_f.text, 0xc7, _f.stream);
                 if (_f.line_read != 0) {
-                    SetWindowTextA(chat_edit_box, (int)_f.text);
+                    SetWindowTextA(network.chat_edit_box, (int)_f.text);
                     send_chat_line();
                 }
             } while (_f.line_read != 0);

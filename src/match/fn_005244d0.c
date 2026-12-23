@@ -5,26 +5,24 @@
 #include <windows.h>
 #include "course.h"
 
-extern int unused_0;
-extern int unused_1;
-extern unsigned int track_picture;
 extern unsigned int glyph_index;
+extern unsigned int track_picture;
 int draw_pixel(int x, int y);
 
 void pit_course_from_picture(void)
 {
+    int g;
+    int flag_j;
     int x_2;
     int count_8;
-    int last_heading;
-    int this_count;
     int the_y;
-    int flag_j;
-    int b;
-    int a;
-    int count;
-    int g;
-    int j;
+    int last_heading;
     int this_track_colour;
+    int a;
+    int b;
+    int this_count;
+    int j;
+    int count;
 
     last_heading = 0;
     flag_j = 0;

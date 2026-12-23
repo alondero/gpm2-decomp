@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00537ac0.
 
-extern int network_player;
+#include "network_state.h"
+
 int __stdcall DdeGetData(int, int *, int, int);
 
 int dde_data_can_be_read(int data)
@@ -9,7 +10,7 @@ int dde_data_can_be_read(int data)
     int byte;
 
     return 0;
-    if (network_player != 0) {
+    if (network.player != 0) {
         return 0;
     }
     if (data == 0) {

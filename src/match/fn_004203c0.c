@@ -75,16 +75,16 @@ void draw_staff_offer_page(void)
     flag_k = 0;
     switch(staff_kind) {
     case 4:
-        team_k = (int)(char)designers[page_choice_1].team;
+        team_k = (int)designers[page_choice_1].team;
         break;
     case 5:
-        team_k = (int)(char)engineers[page_choice_1].team;
+        team_k = (int)engineers[page_choice_1].team;
         break;
     case 6:
-        team_k = (int)(char)mechanics[page_choice_1].team;
+        team_k = (int)mechanics[page_choice_1].team;
         break;
     case 7:
-        team_k = (int)(char)commercial_managers[page_choice_1].team;
+        team_k = (int)commercial_managers[page_choice_1].team;
         break;
     }
     if ((team_k < 0xd) && (teams[team_k].control != 2)) {
@@ -162,16 +162,16 @@ void draw_staff_offer_page(void)
         if (page_choice_1 == 0x20) {
             sprintf(text_m, load_text(0x1fef),
                 &team_names +
-                (unsigned int)teams[(char)designers[page_choice_1].team].name * 0x14
+                (unsigned int)teams[designers[page_choice_1].team].name * 0x14
                 );
         }
-        else if (teams[(char)designers[page_choice_1].team].control == 2) {
+        else if (teams[designers[page_choice_1].team].control == 2) {
             sprintf(text_m, load_text(0x1950), &team_names + 0x104);
         }
         else {
             sprintf(text_m, load_text(0x1950),
                 &team_names +
-                (unsigned int)teams[(char)designers[page_choice_1].team].name * 0x14
+                (unsigned int)teams[designers[page_choice_1].team].name * 0x14
                 );
         }
         draw_text(text_m, x_9 + x_c + 5, 0x68, 0);
@@ -218,16 +218,16 @@ void draw_staff_offer_page(void)
         if (page_choice_1 == 0x20) {
             sprintf(text_m, load_text(0x1ff0),
                 &team_names +
-                (unsigned int)teams[(char)engineers[page_choice_1].team].name * 0x14
+                (unsigned int)teams[engineers[page_choice_1].team].name * 0x14
                 );
         }
-        else if (teams[(char)engineers[page_choice_1].team].control == 2) {
+        else if (teams[engineers[page_choice_1].team].control == 2) {
             sprintf(text_m, load_text(0x1955), &team_names + 0x104);
         }
         else {
             sprintf(text_m, load_text(0x1955),
                 &team_names +
-                (unsigned int)teams[(char)engineers[page_choice_1].team].name * 0x14
+                (unsigned int)teams[engineers[page_choice_1].team].name * 0x14
                 );
         }
         draw_text(text_m, x_9 + x_c + 5, 0x68, 0);
@@ -274,16 +274,16 @@ void draw_staff_offer_page(void)
         if (page_choice_1 == 0x20) {
             sprintf(text_m, load_text(0x1ff1),
                 &team_names +
-                (unsigned int)teams[(char)mechanics[page_choice_1].team].name * 0x14
+                (unsigned int)teams[mechanics[page_choice_1].team].name * 0x14
                 );
         }
-        else if (teams[(char)mechanics[page_choice_1].team].control == 2) {
+        else if (teams[mechanics[page_choice_1].team].control == 2) {
             sprintf(text_m, load_text(0x195a), &team_names + 0x104);
         }
         else {
             sprintf(text_m, load_text(0x195a),
                 &team_names +
-                (unsigned int)teams[(char)mechanics[page_choice_1].team].name * 0x14
+                (unsigned int)teams[mechanics[page_choice_1].team].name * 0x14
                 );
         }
         draw_text(text_m, x_9 + x_c + 5, 0x68, 0);
@@ -329,16 +329,16 @@ void draw_staff_offer_page(void)
         if (page_choice_1 == 0x20) {
             sprintf(text_m, load_text(0x1ff2),
                 &team_names +
-                (unsigned int)teams[(char)commercial_managers[page_choice_1].team].name * 0x14
+                (unsigned int)teams[commercial_managers[page_choice_1].team].name * 0x14
                 );
         }
-        else if (teams[(char)commercial_managers[page_choice_1].team].control == 2) {
+        else if (teams[commercial_managers[page_choice_1].team].control == 2) {
             sprintf(text_m, load_text(0x195f), &team_names + 0x104);
         }
         else {
             sprintf(text_m, load_text(0x195f),
                 &team_names +
-                (unsigned int)teams[(char)commercial_managers[page_choice_1].team].name * 0x14
+                (unsigned int)teams[commercial_managers[page_choice_1].team].name * 0x14
                 );
         }
         draw_text(text_m, x_9 + x_c + 5, 0x68, 0);

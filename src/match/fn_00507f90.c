@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00507f90.
 
+#include "network_state.h"
+
 extern int dde_waiting;
-extern int network_mode;
 int set_cursor();
 int wait_for_messages();
 
@@ -10,7 +11,7 @@ void wait_for_network(int timeout)
 {
     int cursor;
 
-    if (network_mode == 0x63 || network_mode == 1) {
+    if (network.mode == 0x63 || network.mode == 1) {
         cursor = set_cursor(0x7f02);
         dde_waiting = 1;
         wait_for_messages(timeout);

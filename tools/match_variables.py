@@ -56,7 +56,7 @@ INDEXES = {
 STRIDES = {0xe78: "team", 0x606: "car", 0xae: "driver", 0x1b0: "team"}
 GLOBALS = {
     "player_team": "team", "focus_car": "car", "text_buffer": "text", "title_buffer": "title", "main_window": "handle",
-    "network_player": "player", "active_control": "control", "panel_control": "control", "current_window": "window",
+    "active_control": "control", "panel_control": "control", "current_window": "window",
     "season_number": "season", "race_index": "race", "text_colour": "colour", "mouse_x": "x", "mouse_y": "y",
     "framebuffer": "screen", "saved_screen": "saved",
 }

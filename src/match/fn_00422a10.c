@@ -138,16 +138,16 @@ void staff_offer_page_action(void)
                 letter_staff_kind = staff_kind;
                 switch (staff_kind) {
                 case 4:
-                    letter_subject = (char)designers[page_choice_1].team;
+                    letter_subject = designers[page_choice_1].team;
                     break;
                 case 5:
-                    letter_subject = (char)engineers[page_choice_1].team;
+                    letter_subject = engineers[page_choice_1].team;
                     break;
                 case 6:
-                    letter_subject = (char)mechanics[page_choice_1].team;
+                    letter_subject = mechanics[page_choice_1].team;
                     break;
                 case 7:
-                    letter_subject = (char)commercial_managers[page_choice_1].team;
+                    letter_subject = commercial_managers[page_choice_1].team;
                     break;
                 }
                 show_illegal_car_letter_page(the_letter_number);

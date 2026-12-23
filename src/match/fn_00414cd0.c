@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00414cd0.
 
+#include "network_state.h"
 #include "text.h"
 #include "control.h"
 #include "driver.h"
 #include "team.h"
 
-extern int network_mode;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char unsaved_changes;
@@ -146,7 +146,7 @@ void driver_options_panel_action(void)
                 book_payment(*(short *)player_team, 0xe, this_amount);
                 teams[*(short *)player_team].dismissals++;
                 teams[*(short *)player_team].contracts[page_choice_2 + 4].is_signed = 0;
-                if (network_mode != 0) {
+                if (network.mode != 0) {
                     memcpy((int)packet_3.buffer, (int)(&teams[*(short *)player_team].contracts[page_choice_2 + 4]), 0x34);
                     packet_3.data = *(char *)player_team;
                     packet_3.seat = page_choice_2 + 4;

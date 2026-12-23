@@ -5,16 +5,15 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
-#include "text.h"
 #include "chassis.h"
+#include "text.h"
 
-extern int unused_0;
-extern short page_context;
-extern int reported_car;
 extern int page_choice_1;
+extern short page_context;
+extern char text_colour;
 extern int page_choice_2;
 extern char text_buffer[];
-extern char text_colour;
+extern int reported_car;
 extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);

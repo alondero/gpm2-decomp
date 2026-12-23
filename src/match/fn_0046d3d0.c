@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046d3d0.
 
+#include "network_state.h"
 #include "chassis.h"
 
-extern int network_mode;
 extern int page_choice_1;
 extern int page_choice_2;
 extern short player_team;
@@ -21,7 +21,7 @@ void suspension_chosen(char suspension, unsigned char control)
             draw_suspension_choices(control - 0x10, 1);
             draw_mechanics_bar(0x56, 0x3a, 1);
             setup_item_changed(page_choice_1, page_choice_2, 5);
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 send_car_setup(0xfe, page_choice_1, page_choice_2);
             }
         }

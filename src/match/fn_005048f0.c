@@ -7,19 +7,11 @@
 #include <windows.h>
 #undef calloc
 #undef strcpy
+#include "network_state.h"
 
 extern unsigned char link_choice;
 extern int serial_port_choice;
 extern unsigned char kept_packet_is_used;
-extern int link_window;
-extern int link_instance;
-extern int link_app;
-extern int link_title;
-extern int network_players;
-extern int network_mode;
-extern int link_event_handler;
-extern int link_packet_handler;
-extern int link_extra_handler;
 extern int main_window;
 extern int serial_speed;
 extern int serial_parity;
@@ -37,20 +29,20 @@ int start_link(unsigned int instance, unsigned int handle, unsigned int title)
     int n;
 
     result = 0;
-    network_players = 0;
-    network_mode = 0;
-    link_window = handle;
-    link_instance = instance;
-    link_packet_handler = 0;
-    link_event_handler = 0;
-    link_extra_handler = 0;
-    link_title = title;
+    network.players = 0;
+    network.mode = 0;
+    network.window = handle;
+    network.instance = instance;
+    network.packet_handler = 0;
+    network.event_handler = 0;
+    network.extra_handler = 0;
+    network.title = title;
     new_link = calloc(1, 0x8a6);
     if (new_link == (unsigned int *)0x0) {
         return 0;
     }
     else {
-        link_app = new_link;
+        network.app = new_link;
     }
     *new_link = 0;
     *(unsigned int *)((int)new_link + 0x7d6) = 0;

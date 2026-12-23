@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 #include "chassis.h"
 
 extern int unused_0;
@@ -16,8 +17,6 @@ extern int unused_7;
 extern int unused_8;
 extern int unused_9;
 extern int unused_10;
-extern int unused_11;
-extern unsigned int network_mode;
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 
 void send_gear_ratios(int team, int seat)
@@ -30,7 +29,7 @@ void send_gear_ratios(int team, int seat)
     } the_packet;
     unsigned char the_counter;
 
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         the_packet.first = (unsigned char)team;
         the_packet.second = (unsigned char)seat;
         the_packet.third = chassis[team][seat].gears;

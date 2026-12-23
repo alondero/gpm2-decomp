@@ -6,15 +6,12 @@
 #include "text.h"
 #include "chassis.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern unsigned int page_choice_1;
-extern unsigned int page_choice_2;
-extern unsigned char text_buffer[];
 extern unsigned char text_colour;
+extern unsigned int page_choice_1;
 extern unsigned int app_instance;
 extern unsigned int large_buttons;
+extern unsigned int page_choice_2;
+extern unsigned char text_buffer[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);

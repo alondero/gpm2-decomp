@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00506680.
 
-extern char unread_link_flag;
+
+#include "network_state.h"
 
 void FUN_00506680()
 {
-    unread_link_flag = 1;
+    network.unread_flag = 1;
 }

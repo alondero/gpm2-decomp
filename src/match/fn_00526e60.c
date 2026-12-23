@@ -3,10 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 #include "team.h"
 
-extern int network_player;
-extern int network_mode;
 extern short focus_car;
 int team_car(int seat, int team);
 int wait_for_network(unsigned int timeout);
@@ -24,7 +23,7 @@ void choose_race_drivers(void)
     int other_seat;
 
     car_2 = (int)focus_car;
-    if ((network_mode != 0) && (network_player != 0)) {
+    if ((network.mode != 0) && (network.player != 0)) {
     }
     else {
         for (team = 0; team < 0xd; team = team + 1) {
@@ -44,7 +43,7 @@ void choose_race_drivers(void)
                 teams[team].race_driver[c] = (unsigned char)car;
             }
         }
-        if ((network_mode != 0) && (network_player == 0)) {
+        if ((network.mode != 0) && (network.player == 0)) {
             this_data = data;
             for (team = 0; team < 0xe; team = team + 1) {
                 *this_data = teams[team].race_driver[0];

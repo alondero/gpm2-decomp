@@ -13,17 +13,13 @@ struct record_flag_bit {
 
 typedef int code();
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 
 extern int (*page_handler)();
 extern int (*page_key_handler)();
-extern int focused_control;
-extern int pressed_key;
-extern int control_count;
 extern int active_control;
+extern int control_count;
+extern int pressed_key;
+extern int focused_control;
 unsigned int key_matches(unsigned int key, unsigned int shortcut);
 int show_help(void);
 int draw_control(int control, unsigned int flags);

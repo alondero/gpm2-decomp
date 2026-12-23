@@ -3,22 +3,17 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#include "text.h"
 #include "team.h"
+#include "text.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern unsigned int page_choice_1;
-extern int panel_y;
-extern unsigned char text_buffer[];
-extern int panel_x;
-extern int app_instance;
-extern int panel_width;
 extern int panel_flags;
+extern int panel_width;
 extern int chosen_engine;
+extern unsigned char text_buffer[];
+extern unsigned int page_choice_1;
+extern int app_instance;
+extern int panel_y;
+extern int panel_x;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_area(unsigned int value, unsigned int left, unsigned int top, unsigned int right, unsigned int bottom);
 int show_panel(unsigned char flags);

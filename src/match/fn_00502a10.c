@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502a10.
 
+#include "network_state.h"
 #include "text.h"
 #include "network.h"
 #include "window.h"
 #include "team.h"
 
-extern int unused_0;
 extern char app_title[];
 extern char draw_driver_offer_page[];
 extern char draw_staff_offer_page[];
@@ -14,8 +14,6 @@ extern char draw_sponsor_zones_page[];
 extern char draw_race_page[];
 extern char draw_race_announcement_page[];
 extern char draw_transport_page[];
-extern int network_player;
-extern int network_players;
 extern char player_random_seeds[];
 extern int shared_random_seed;
 extern int players_connected;
@@ -99,16 +97,16 @@ void answer_player_question(int question, int answer)
         }
         return;
     case 3:
-        if (link_players[network_player].is_host == 1) {
+        if (link_players[network.player].is_host == 1) {
             teams[*(int *)(question)].control = 1;
             *(int *)(player_random_seeds + *(int *)(question + 4) * 4) = *(int *)(question);
             the_packet.team_chosen = *(int *)(question);
             the_packet.this_data = *(int *)(question + 4);
             send_packet(0x5e, 0, 0xfb, 0, (int)&the_packet.this_data, 8);
             players_connected++;
-            if (network_players == players_connected) {
+            if (network.players == players_connected) {
                 close_notice();
-                for (i = 0; network_players > i; i++) {
+                for (i = 0; network.players > i; i++) {
                     swap_player_teams(*(int *)(player_random_seeds + i * 4), i);
                     if (shared_random_seed == 0) {
                         shared_random_seed = *(int *)player_random_seeds;

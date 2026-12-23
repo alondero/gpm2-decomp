@@ -7,17 +7,15 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "network_state.h"
 #include "text.h"
 #include "rules.h"
 #include "driver.h"
 #include "team.h"
 
-extern int network_player;
-extern int network_players;
-extern int network_mode;
+extern unsigned char text_buffer[];
 extern unsigned char DAT_0069cf0c;
 extern short race_index;
-extern unsigned char text_buffer[];
 extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
@@ -85,7 +83,7 @@ void fill_empty_seats(int team, int other_team)
                     record_8[8] = record_8[9];
                     if (teams[row_2].control == 1) {
                         sprintf(text_9, load_text(0x23a0), load_title(session_n + 0x134), driver_name(slot_9));
-                        if (network_mode != 0) goto message_done;
+                        if (network.mode != 0) goto message_done;
                     message_body:
                         show_message_box(main_window, text_9, load_text(0x2201), 0);
                     message_done:
@@ -98,8 +96,8 @@ void fill_empty_seats(int team, int other_team)
                     }
                 }
             }
-            if ((network_mode != 0) && (network_player == 0)) {
-                if ((row_2 >= 0) && ((network_players + 0) > row_2)) {
+            if ((network.mode != 0) && (network.player == 0)) {
+                if ((row_2 >= 0) && (network.players > row_2)) {
                     send_packet(0x55, 0, row_2, 0, &packet_a.count_7, 0x1c);
                 }
             }

@@ -1,12 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a42c0.
 
+#include "network_state.h"
 #include "text.h"
 #include "rules.h"
 #include "track.h"
 
-extern int network_player;
-extern int network_mode;
 extern char last_grand_prix[];
 extern char advice_number;
 extern char flag_picture[];
@@ -110,7 +109,7 @@ void draw_race_announcement_page(void)
     draw_two_colour_text(load_text(0x1c17), (int)(current_track.last_winner), 0xdc, 0xb, 0x24, r, 0);
     r += 0x12;
     draw_two_colour_text(load_text(0x1c18), (int)(current_track.last_winning_team), 0xdc, 0xb, 0x24, r, 0);
-    if (network_mode != 0 && network_player != 0 && page_choice_1 == 0) {
+    if (network.mode != 0 && network.player != 0 && page_choice_1 == 0) {
         draw_race_phases(0);
     }
     else {

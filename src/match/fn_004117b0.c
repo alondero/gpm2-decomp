@@ -3,11 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 #include "text.h"
 
 typedef int code();
 
-extern unsigned int network_mode;
 extern unsigned char session_type;
 extern char session_started;
 extern unsigned char text_buffer[];
@@ -30,7 +30,7 @@ void confirm_restart(void)
     int was_black;
 
     if (show_message(main_window, load_text(0x12ec), load_title(0x12ed), 0x31) == 1) {
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             leave_link_game(0);
         }
         else {

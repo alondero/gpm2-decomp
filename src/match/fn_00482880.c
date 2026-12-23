@@ -4,22 +4,19 @@
 #include "control.h"
 #include "car.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern char draw_race_page[];
-extern short focus_car;
+extern int page_draw;
 extern char race_button_pictures[];
 extern unsigned char race_speed;
 extern short teams_to_run_count;
-extern short cars_finished;
-extern short teams_run;
-extern unsigned char picking_car_on_track;
-extern short race_view_on;
 extern unsigned char session_type;
+extern short teams_run;
+extern short race_view_on;
+extern short cars_finished;
+extern unsigned char picking_car_on_track;
 extern unsigned short race_flags;
+extern short focus_car;
 extern char slider_pictures[];
-extern int page_draw;
+extern char draw_race_page[];
 extern char text_colour;
 extern char ui_mode;
 extern int draw_number();
@@ -42,13 +39,13 @@ extern int sprintf();
 
 void draw_race_panel(int mask, int now)
 {
-    int maximum_7;
-    int x;
     int y;
-    char this_text[200];
     int flag;
-    int this_control;
+    int maximum_7;
     int stop_index;
+    int this_control;
+    int x;
+    char this_text[200];
 
     flag = 0;
     if (focus_car >= 0 && car_is_running(focus_car) != 0) {

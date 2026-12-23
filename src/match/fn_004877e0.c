@@ -5,7 +5,6 @@
 #include "car.h"
 #include "team.h"
 
-extern short qualifying_count;
 extern int time_is_faster();
 
 struct lap_time {
@@ -34,11 +33,11 @@ void set_grid_from_qualifying(void)
     for (; other_car < 0x27; other_car++) {
         cars[other_car].grid_slot = 0x27;
     }
-    for (other_car = 0; qualifying_count > other_car; other_car++) {
-        the_car = qualifying_times[other_car].car;
-        cars[the_car].qualifying_minutes = qualifying_times[other_car].minutes;
-        cars[the_car].qualifying_seconds = qualifying_times[other_car].seconds;
-        cars[the_car].qualifying_fraction = qualifying_times[other_car].fraction;
+    for (other_car = 0; qualifying_times.count > other_car; other_car++) {
+        the_car = qualifying_times.rows[other_car].car;
+        cars[the_car].qualifying_minutes = qualifying_times.rows[other_car].minutes;
+        cars[the_car].qualifying_seconds = qualifying_times.rows[other_car].seconds;
+        cars[the_car].qualifying_fraction = qualifying_times.rows[other_car].fraction;
         cars[the_car].grid_slot = other_car;
     }
     return;

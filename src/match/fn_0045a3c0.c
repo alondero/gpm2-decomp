@@ -4,31 +4,24 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "text.h"
+#include "team.h"
 #include "window.h"
 #include "part.h"
-#include "team.h"
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
 extern unsigned int kept_choice;
-extern unsigned int marked_part;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
-extern unsigned int page_choice_3;
-extern unsigned int panel_y;
-extern unsigned char text_buffer[];
 extern short player_team;
+extern unsigned int marked_part;
+extern unsigned char text_buffer[];
 extern unsigned int panel_x;
 extern unsigned int app_instance;
+extern unsigned int panel_y;
 extern int part_shelf_y[];
 extern unsigned char *component_names;
+extern unsigned int page_choice_3;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 int show_panel(unsigned char flags);

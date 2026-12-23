@@ -10,7 +10,6 @@ extern short laps_to_run;
 extern unsigned char session_type;
 extern char session_started;
 extern char team_names[];
-extern short qualifying_count;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -96,9 +95,9 @@ void draw_race_order_list(void)
     draw_text(load_text(0x1b9c), 0x125, 0x88, 0);
     draw_text(load_text(0x1b9c), 0x263, 0x88, 0);
     if (session_started == 0) {
-        count_7 = qualifying_count;
+        count_7 = qualifying_times.count;
         for (car_4 = 0; car_4 < count_7; car_4++) {
-            sorted_cars_6[car_4] = qualifying_times[car_4].car;
+            sorted_cars_6[car_4] = qualifying_times.rows[car_4].car;
         }
     }
     text_colour = 0xb;

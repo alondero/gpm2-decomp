@@ -26,22 +26,22 @@ void draw_customise_engine_row(int row, int redraw)
     switch(page_choice_2) {
     case 1:
         text_2 = &team_names +
-            (unsigned int)teams[(char)designers[row].team].name * 0x14;
+            (unsigned int)teams[designers[row].team].name * 0x14;
         the_text = (&ability_names)[designers[row].ability];
         break;
     case 2:
         text_2 = &team_names +
-            (unsigned int)teams[(char)engineers[row].team].name * 0x14;
+            (unsigned int)teams[engineers[row].team].name * 0x14;
         the_text = (&ability_names)[engineers[row].ability];
         break;
     case 3:
         text_2 = &team_names +
-            (unsigned int)teams[(char)mechanics[row].team].name * 0x14;
+            (unsigned int)teams[mechanics[row].team].name * 0x14;
         the_text = (&ability_names)[mechanics[row].ability];
         break;
     case 4:
         text_2 = &team_names +
-            (unsigned int)teams[(char)commercial_managers[row].team].name * 0x14;
+            (unsigned int)teams[commercial_managers[row].team].name * 0x14;
         the_text = (&ability_names)[commercial_managers[row].ability];
         break;
     case 5:

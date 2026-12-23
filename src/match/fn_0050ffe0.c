@@ -98,7 +98,7 @@ void end_race_at_two_hours(void)
             cars[other_car].race_seconds = 0;
             cars[other_car].race_fraction = 0;
         }
-        add_result(&race_finishers[0], other_car, (int)cars[other_car].race_hours,
+        add_result(&race_finishers, other_car, (int)cars[other_car].race_hours,
             (int)cars[other_car].race_minutes,
             (int)cars[other_car].race_seconds,
             (int)cars[other_car].race_fraction,

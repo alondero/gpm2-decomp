@@ -7,8 +7,6 @@
 #include "team.h"
 
 extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 int find_designer(int team);
 int find_engineer(int team);
 int find_mechanic(int team);
@@ -17,9 +15,9 @@ unsigned int team_has_test_car(int team);
 
 void work_out_departments(unsigned int team)
 {
-    int person_index;
-    int work;
     int the_assistant;
+    int work;
+    int person_index;
 
     person_index = find_mechanic(team);
     the_assistant = 0;

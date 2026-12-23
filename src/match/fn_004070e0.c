@@ -4,10 +4,10 @@
 #include "control.h"
 
 extern int (*panel_handler)();
-extern int pressed_key;
-extern int panel_control_count;
-extern int panel_flags;
 extern int panel_control;
+extern int panel_control_count;
+extern int pressed_key;
+extern int panel_flags;
 extern int panel_event;
 extern int drawn_panel_control_state;
 int draw_panel_control(int control, unsigned char flags);
@@ -18,13 +18,13 @@ void panel_mouse_move(void)
     int control;
 
     control = panel_control_under_mouse();
-    if (((panel_control < (&panel_control_count)[0]) && (panel_controls[panel_control].type == 10)) &&
+    if (((panel_control < panel_control_count) && (panel_controls[panel_control].type == 10)) &&
         (panel_control != control)) {
         panel_event = 3;
         (*panel_handler)();
         panel_control = 9999;
     }
-    else if (((panel_control > (panel_control_count + 0)) && (control < panel_control_count)) &&
+    else if (((panel_control > panel_control_count) && (control < panel_control_count)) &&
         (((panel_flags & 0x10) == 0x10) && (panel_controls[control].type == 10))) {
         if ((panel_event == 3) || (panel_event == 0)) {
             panel_event = 1;

@@ -3,8 +3,8 @@
 
 #define _CRTIMP
 #include <windows.h>
+#include "network_state.h"
 
-extern int network_mode;
 extern char game_folder[];
 
 int sprintf();
@@ -17,7 +17,7 @@ void send_numbered_block(int target, int type, int buffer_2, void *buffer, int s
     char this_path[100];
     int the_fd;
 
-    if (network_mode == 0x63 || network_mode == 1) {
+    if (network.mode == 0x63 || network.mode == 1) {
         sprintf(this_path, "%s\\DataFile.tmp", game_folder);
         the_fd = _lcreat(this_path, 0);
         _lwrite(the_fd, (char *)&buffer_2, 4);

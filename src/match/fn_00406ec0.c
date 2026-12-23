@@ -3,20 +3,12 @@
 
 #include "control.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
 extern int (*panel_handler)();
-extern unsigned int pressed_key;
-extern int panel_control_count;
 extern unsigned int panel_flags;
-extern int panel_control;
 extern unsigned int panel_event;
+extern unsigned int pressed_key;
+extern int panel_control;
+extern int panel_control_count;
 int draw_panel_control(int control, unsigned char flags);
 int panel_control_under_mouse(void);
 int start_control_repeat(void);

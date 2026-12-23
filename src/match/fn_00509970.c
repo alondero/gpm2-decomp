@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00509970.
 
+#include "network_state.h"
+
 extern unsigned char packet_buffer[];
 extern int packet_count;
-extern int link_app;
-extern int network_mode;
 extern int serial_transfer_wanted;
 extern char packet_is_being_sent;
 extern char serial_link_is_busy;
@@ -19,7 +19,7 @@ void poll_serial_link(void)
     int the_flag;
     int the_unread;
 
-    open_port = *(int *)(link_app + 0x866);
+    open_port = *(int *)(network.app + 0x866);
     if (packet_is_being_sent != 0 || open_port == 0) {
         return;
     }
@@ -29,7 +29,7 @@ void poll_serial_link(void)
     if (file_send_requested > 0 && (packet_count == 0 || serial_transfer_wanted != 0)) {
     } else {
     }
-    if (network_mode == 0x63 || network_mode == 1) {
+    if (network.mode == 0x63 || network.mode == 1) {
         the_flag = 1;
     } else {
         the_flag = 0;

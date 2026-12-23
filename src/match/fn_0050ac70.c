@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050ac70.
 
-extern int network_mode;
+#include "network_state.h"
+
 extern int waiting_cursor_proc;
 extern int waiting_cursor_timer;
 extern int waiting_cursor_shown;
@@ -21,7 +22,7 @@ void stop_waiting_cursor()
             waiting_cursor_timer = 0;
         }
     }
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         if (waiting_cursor_shown != 0) {
             set_window_title(0);
         }

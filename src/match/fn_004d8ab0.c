@@ -12,17 +12,10 @@
 #include "window.h"
 #include "driver.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern unsigned int page_choice_3;
-extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
+extern unsigned int page_choice_3;
+extern unsigned char text_buffer[];
 extern unsigned char *sponsor_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
@@ -34,8 +27,8 @@ void draw_personnel_mail(int team)
 {
     unsigned int this_flags;
     int row_4;
-    char this_text[300];
     unsigned int contract_races_left_9;
+    char this_text[300];
     int index_9;
 
     row_4 = 0x6e;

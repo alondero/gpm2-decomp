@@ -6,7 +6,6 @@
 
 extern unsigned char pole_driver;
 extern unsigned char roll_length;
-extern unsigned char qualifying_count;
 
 void take_grid_positions(void)
 {
@@ -16,6 +15,6 @@ void take_grid_positions(void)
         cars[car].position =
             cars[car].grid_slot;
     }
-    roll_length = (unsigned char)qualifying_count;
-    pole_driver = (unsigned char)qualifying_times[0].driver;
+    roll_length = (unsigned char)qualifying_times.count;
+    pole_driver = (unsigned char)qualifying_times.rows[0].driver;
 }

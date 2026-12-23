@@ -1,16 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046f080.
 
+#include "network_state.h"
 #include "chassis.h"
 
-extern int network_mode;
 int send_packet();
 
 void send_wing_angles(int team, int seat)
 {
     char data[4];
 
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         data[0] = team;
         data[1] = seat;
         data[2] = *((char *)&chassis[team][0].front_wing + seat * 144);

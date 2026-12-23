@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00518200.
 
+#include "network_state.h"
+
 extern unsigned char tv_report_is_closing;
-extern int network_mode;
 extern unsigned char tv_report;
 extern int current_music;
 void wait_for_network();
@@ -28,7 +29,7 @@ void tv_report_panel_action(void)
         return;
     }
     tv_report_is_closing = 1;
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         wait_for_network(0x1388);
     }
     tv_report_is_closing = 0;

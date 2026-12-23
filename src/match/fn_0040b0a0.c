@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040b0a0.
 
-extern int network_mode;
+#include "network_state.h"
+
 extern short page_context;
 extern short race_index;
 extern char main_button_x;
@@ -36,7 +37,7 @@ void show_main_page(void)
     i = 0;
     control_pictures = main_button_pictures;
     save_or_restore_area(0, 0, 0, 0, 4);
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         load_icon_bar();
     }
     unread_main_page_number = race_index & 7;
@@ -70,7 +71,7 @@ void show_main_page(void)
         add_control(0, "", (int)main_icon_bar_x, (int)main_icon_bar_y, 0, 0x2d, 0, 0xfffffffb, 0);
     }
     add_control(0, "", 10, 0x154, 0, 0x20, 0, 0xffffffff, 0);
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         disable_control(control_count - 1);
     }
     if (count_human_teams() == 1) {

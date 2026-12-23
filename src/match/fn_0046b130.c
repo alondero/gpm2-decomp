@@ -1,39 +1,34 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046b130.
 
+#include "network_state.h"
 #include "text.h"
 #include "control.h"
-#include "chassis.h"
 #include "team.h"
+#include "chassis.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern char suspension_chosen[];
-extern int packet_count;
-extern int network_player;
-extern int network_mode;
+extern short player_team;
 extern int setup_is_for_testing;
 extern short page_context;
 extern int circuit_choice_from_setup;
-extern int ballast_marker_y;
-extern int brake_marker_x;
-extern char tunnel_opened_from_setup;
-extern int page_flags;
-extern char page_text[];
-extern int page_event;
-extern int page_choice_1;
-extern int page_choice_2;
-extern char unsaved_changes;
 extern int mouse_x;
-extern int mouse_y;
-extern char text_buffer[];
-extern short player_team;
+extern int brake_marker_x;
 extern char title_buffer[];
+extern int page_flags;
+extern int page_choice_1;
+extern int mouse_y;
+extern int page_choice_2;
+extern char page_text[];
+extern char unsaved_changes;
+extern int page_event;
+extern char text_buffer[];
+extern int ballast_marker_y;
+extern int packet_count;
+extern int app_instance;
 extern char ui_mode;
 extern int main_window;
-extern int app_instance;
+extern char tunnel_opened_from_setup;
 extern int panel_flags;
 extern int panel_control;
 extern int panel_event;
@@ -88,14 +83,14 @@ extern int sprintf();
 
 void car_setup_page_action(void)
 {
+    int brake_balance_9;
     int this_control;
     int the_unread;
     short old_setting;
-    int brake_balance_9;
+    int control_value;
     short right_k;
     int flag_2;
     int typed;
-    int control_value;
     int flag_a;
     int tyre_pressure_p;
 
@@ -121,7 +116,7 @@ void car_setup_page_action(void)
         }
         else {
             if (page_context == 5) {
-                if (network_mode != 0 && network_player != 0) {
+                if (network.mode != 0 && network.player != 0) {
                     packet_count = 0;
                 }
                 open_pit_stops_page(player_team, page_choice_2, 0);
@@ -154,7 +149,7 @@ void car_setup_page_action(void)
             if (save_or_load(0x200, "") == 0) {
                 fill_setup_fields();
                 show_page_busy(0);
-                if (network_mode != 0) {
+                if (network.mode != 0) {
                     send_car_setup(0xfe, player_team, page_choice_2);
                 }
             }
@@ -261,7 +256,7 @@ void car_setup_page_action(void)
                 draw_control(this_control, 0);
                 draw_mechanics_bar(0x56, 0x3a, 1);
                 setup_item_changed(page_choice_1, page_choice_2, 1);
-                if (network_mode != 0) {
+                if (network.mode != 0) {
                     send_gear_ratios(page_choice_1, page_choice_2);
                 }
             }
@@ -318,7 +313,7 @@ void car_setup_page_action(void)
                 draw_control(typed, 0);
                 draw_mechanics_bar(0x56, 0x3a, 1);
                 setup_item_changed(page_choice_1, page_choice_2, 0);
-                if (network_mode == 2 || (event_is(4) != 0 && control_value == 0xe)) {
+                if (network.mode == 2 || (event_is(4) != 0 && control_value == 0xe)) {
                     send_wing_angles(page_choice_1, page_choice_2);
                 }
             }
@@ -373,7 +368,7 @@ void car_setup_page_action(void)
                 draw_control(typed, 0);
                 draw_mechanics_bar(0x56, 0x3a, 1);
                 setup_item_changed(page_choice_1, page_choice_2, 0);
-                if (network_mode == 2 || (event_is(4) != 0 && control_value == 0x18)) {
+                if (network.mode == 2 || (event_is(4) != 0 && control_value == 0x18)) {
                     send_wing_angles(page_choice_1, page_choice_2);
                 }
             }
@@ -418,7 +413,7 @@ void car_setup_page_action(void)
             draw_tyre_pressure(4, 1);
             draw_mechanics_bar(0x56, 0x3a, 1);
             setup_item_changed(page_choice_1, page_choice_2, 4);
-            if (network_mode != 0 && (network_mode == 2 || (event_is(4) != 0 && control_value == 0x20))) {
+            if (network.mode != 0 && (network.mode == 2 || (event_is(4) != 0 && control_value == 0x20))) {
                 send_tyre_pressure(page_choice_1, page_choice_2);
             }
             return;
@@ -446,7 +441,7 @@ void car_setup_page_action(void)
             *(short *)(brake_balance_9) = old_setting;
             draw_brake_balance(1);
             setup_item_changed(page_choice_1, page_choice_2, 3);
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 send_car_setup(0xfe, page_choice_1, page_choice_2);
             }
             return;
@@ -502,7 +497,7 @@ void car_setup_page_action(void)
                     draw_ballast_marker(1);
                     setup_item_changed(page_choice_1, page_choice_2, 2);
                 }
-                if (network_mode != 0) {
+                if (network.mode != 0) {
                     send_car_setup(0xfe, page_choice_1, page_choice_2);
                 }
             }
@@ -543,7 +538,7 @@ void car_setup_page_action(void)
                 draw_ballast_marker(1);
                 draw_mechanics_bar(0x56, 0x3a, 1);
                 setup_item_changed(page_choice_1, page_choice_2, 2);
-                if (network_mode != 0) {
+                if (network.mode != 0) {
                     send_car_setup(0xfe, page_choice_1, page_choice_2);
                 }
             }

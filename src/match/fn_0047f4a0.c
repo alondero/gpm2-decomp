@@ -1,21 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047f4a0.
 
-#include "control.h"
 #include "team.h"
+#include "control.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int sponsors_time_opened;
-extern int page_choice_1;
-extern char unsaved_changes;
-extern char sponsor_order[];
 extern int mouse_x;
-extern short player_team;
-extern char ui_mode;
-extern int panel_control;
+extern char unsaved_changes;
 extern int active_control;
+extern char sponsor_order[];
+extern int sponsors_time_opened;
+extern short player_team;
+extern int panel_control;
+extern char ui_mode;
+extern int page_choice_1;
 extern int advance_game();
 extern int show_main_page();
 extern int icon_bar_action();
@@ -31,12 +28,12 @@ extern int show_advice_panel();
 
 void sponsors_time_page_action(void)
 {
-    int new_time;
-    int clicked_sponsor;
     int row_2;
-    unsigned char most_time;
+    int new_time;
     char unread_8;
+    int clicked_sponsor;
     int time_spent;
+    unsigned char most_time;
     int slider;
 
     sponsors_time_opened = 1;

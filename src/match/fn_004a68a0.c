@@ -1,66 +1,57 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a68a0.
 
+#include "network_state.h"
 #include "text.h"
-#include "transport.h"
-#include "sponsor.h"
-#include "driver.h"
 #include "team.h"
+#include "driver.h"
+#include "sponsor.h"
+#include "transport.h"
 
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int network_player;
-extern int network_mode;
-extern char session_type;
-extern int page_choice_1;
-extern char unsaved_changes;
-extern int mouse_x;
-extern char text_buffer[];
-extern short player_team;
-extern char title_buffer[];
-extern int main_window;
-extern int app_instance;
-extern int active_control;
 extern int show_main_page();
-extern int load_team_logo();
-extern int find_driver();
-extern int show_message();
-extern int show_message_box();
-extern int show_page();
-extern int disable_control();
-extern int restore_control_area();
+extern char session_type;
 extern int start_session();
+extern char unsaved_changes;
+extern short player_team;
+extern char text_buffer[];
+extern int find_driver();
+extern char title_buffer[];
+extern int send_three_numbers();
+extern int cost_of_transport();
 extern int free_track_pictures();
+extern int share_out_staff();
+extern int load_team_logo();
+extern int show_message();
+extern int mouse_x;
+extern int show_message_box();
+extern int disable_control();
+extern int active_control;
+extern int app_instance;
 extern int free_race_cars();
 extern int draw_transport_row();
-extern int share_out_staff();
-extern int cost_of_transport();
+extern int wait_for_race();
 extern int clear_race_results();
-extern int send_three_numbers();
+extern int show_page();
+extern int restore_control_area();
+extern int main_window;
+extern int page_choice_1;
 extern int send_packet();
 extern int wait_for_network();
-extern int wait_for_race();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int memcpy();
 extern int rand();
 
 void transport_page_action(void)
 {
+    int sponsor_interest_5;
     struct {
         short data;
         char buffer[14];
     } packet_2;
-    int sponsor_interest_5;
     int driver_2;
     int the_taken;
 
@@ -172,7 +163,7 @@ void transport_page_action(void)
             transport_plans[page_choice_1].wanted[driver_2] = team_transport[page_choice_1].taken[driver_2];
         }
         transport_plans[page_choice_1].hospitality = team_transport[page_choice_1].hospitality;
-        if (network_mode != 0 && network_player != 0) {
+        if (network.mode != 0 && network.player != 0) {
             packet_2.data = page_choice_1;
             memcpy((int)packet_2.buffer, (int)(transport_plans[page_choice_1].wanted), 0xe);
             send_packet(0x8b, 0, 0xfc, 0, (int)&packet_2.data, 0x10);
@@ -184,13 +175,13 @@ void transport_page_action(void)
                 if (drivers[driver_2].experience < 1) {
                     drivers[driver_2].experience++;
                 }
-                if (network_mode != 0 && network_player != 0) {
+                if (network.mode != 0 && network.player != 0) {
                 }
                 send_three_numbers(driver_2, 9, 1);
                 wait_for_network(0x5dc);
             }
         }
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             clear_race_results();
             disable_control(active_control);
             restore_control_area(active_control, 1);

@@ -22,7 +22,7 @@ int sprintf();
 
 void draw_tv_report_panel(void)
 {
-    int forecast[25] = {0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2};
+    int forecast[5][5] = {{0, 0, 1, 1, 1}, {0, 0, 1, 1, 1}, {3, 3, 2, 2, 2}, {3, 3, 2, 2, 2}, {3, 3, 2, 2, 2}};
     int top_6;
     char name[20];
 
@@ -36,7 +36,7 @@ void draw_tv_report_panel(void)
         fill_rectangle(0x9d, top_6, 0x13d, top_6 + 0x10, 0x19);
         draw_bevel(0x9d, top_6, 0x13d, top_6 + 0x10, 0xb, 0xb, 0);
         text_colour = 0xb;
-        draw_text(load_text((forecast + ((int)weather_now + 0))[(int)target_weather * 5] + 0x26b6), 0xa0, top_6 + 1, 0);
+        draw_text(load_text(forecast[target_weather][weather_now] + 0x26b6), 0xa0, top_6 + 1, 0);
         break;
     }
 }

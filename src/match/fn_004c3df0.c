@@ -1,11 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c3df0.
 
+#include "network_state.h"
 #include "event.h"
 #include "team.h"
 
-extern int network_player;
-extern int network_mode;
 extern int players_after_race;
 extern unsigned char event_count;
 extern int players_before_race;
@@ -96,7 +95,7 @@ void next_event(void)
         page_context = 0;
         switch (next_2) {
         case 1:
-            if (network_mode != 0 && network_player != 0) {
+            if (network.mode != 0 && network.player != 0) {
             }
             else {
                 for (other_team = 0; other_team < 0xd; other_team++) {
@@ -105,21 +104,21 @@ void next_event(void)
                     }
                 }
             }
-            if (network_mode == 0 && find_ended_team() != -1) {
+            if (network.mode == 0 && find_ended_team() != -1) {
                 finish_career();
             }
             else {
-                if (network_mode != 0) {
+                if (network.mode != 0) {
                 }
                 else {
                     if (find_ended_team() == -1) {
                         announce_next_race();
                     }
                 }
-                if (network_mode != 0) {
+                if (network.mode != 0) {
                     show_waiting_notice();
                     send_packet(0x71, 0, 0xfc, 0, (int)race_index, 1);
-                    if (network_mode == 2 && network_player != 0) {
+                    if (network.mode == 2 && network.player != 0) {
                         KillTimer(main_window, 0x1e);
                     }
                 }
@@ -127,8 +126,8 @@ void next_event(void)
             break;
         case 0:
             start_time_limit();
-            if (network_mode != 0) {
-                player_team = network_player;
+            if (network.mode != 0) {
+                player_team = network.player;
             }
             check_first_team_parts();
             show_main_page();
@@ -147,7 +146,7 @@ void next_event(void)
         control_pictures = page_button_pictures;
         load_file("continue.edy", control_pictures, 0x14a0);
         this_flag = 0;
-        if (network_mode != 0 && (network_player + 0) != player_team) {
+        if (network.mode != 0 && network.player != player_team) {
             this_flag = 1;
         }
         the_kind = events[event_index].kind;
@@ -157,13 +156,13 @@ void next_event(void)
         case 3:
         case 4:
             if (events[event_index].values[0] == 0x64) {
-                if (network_mode != 0 && network_player != 0) {
+                if (network.mode != 0 && network.player != 0) {
                 }
                 else {
                     record_race_result();
                 }
                 flag_a = 1;
-                if (network_mode != 0 && network_player == 0) {
+                if (network.mode != 0 && network.player == 0) {
                     sprintf((int)the_name, "%s\\SaveGame.GPS", (int)game_folder);
                     save_or_load(1, (int)the_name);
                     send_file(0xfb, (int)the_name, 0x41);
@@ -238,7 +237,7 @@ void next_event(void)
             }
             break;
         case 0x11:
-            if (network_mode != 0 && network_player != 0) {
+            if (network.mode != 0 && network.player != 0) {
                 flag_a = 1;
             }
             else {
@@ -354,12 +353,12 @@ void next_event(void)
             show_high_scores_page();
             break;
         case 0x64:
-            if (network_mode != 0 && network_player != 0) {
+            if (network.mode != 0 && network.player != 0) {
             }
             else {
                 start_new_season();
             }
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 show_waiting_notice();
                 send_packet_251();
                 send_packet(0x57, 0, 0xfc, 0, (int)race_index, 1);

@@ -14,7 +14,6 @@ extern unsigned int app_instance;
 extern unsigned char roll_length;
 extern unsigned int scratch_buffer;
 extern unsigned int active_control;
-extern unsigned short qualifying_count;
 extern unsigned char team_names;
 extern unsigned int graphics_buffer;
 extern int roll_y;
@@ -48,11 +47,10 @@ void scroll_qualifying_times(void)
     if (0x1a < roll_length) {
         roll_length = 0x1a;
     }
-    roll_length = (char)(((int)(short)qualifying_count * 1) < (int)(unsigned int)(unsigned char)roll_length ?
-        ((int)(short)qualifying_count * 1) : (int)(unsigned int)(unsigned char)roll_length);
+    roll_length = qualifying_times.count < roll_length ? qualifying_times.count : roll_length;
     while (g < 0x168 && this_row < (int)(unsigned int)roll_length) {
-        this_temp = (int)qualifying_times[this_row].driver;
-        the_driver = (int)qualifying_times[this_row].team;
+        this_temp = (int)qualifying_times.rows[this_row].driver;
+        the_driver = (int)qualifying_times.rows[this_row].team;
         this_textptr = (int)last_name(driver_name(this_temp));
         draw_picture(this_row, 0x32, g - 3, 0x21, 0x21, scratch_buffer);
         draw_picture(teams[the_driver].livery, 0x1c2 - g, g, 0x80, 0x1e, graphics_buffer);

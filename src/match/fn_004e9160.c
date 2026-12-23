@@ -11,21 +11,16 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
+extern unsigned int sponsor_order;
+extern unsigned int app_instance;
+extern short current_year;
+extern short race_index;
+extern unsigned char text_buffer[];
+extern unsigned int scratch_buffer;
+extern unsigned char team_names;
 extern int page_choice_2;
 extern int page_choice_3;
-extern unsigned char team_names;
-extern short race_index;
-extern unsigned int sponsor_order;
-extern unsigned char text_buffer[];
 extern unsigned char text_colour;
-extern unsigned int app_instance;
-extern unsigned int scratch_buffer;
-extern short current_year;
 int draw_text();
 int draw_centred_text();
 unsigned char * driver_name(int driver);
@@ -38,15 +33,15 @@ int strcpy();
 
 void draw_drivers_championship_page(void)
 {
-    int the_limit;
     unsigned int same_high_4;
-    int i;
-    unsigned int high_3;
-    int index_3;
-    int row_l;
-    int j;
-    char the_text[100];
     unsigned int the_driver;
+    int i;
+    int row_l;
+    int index_3;
+    unsigned int high_3;
+    int the_limit;
+    char the_text[100];
+    int j;
 
     index_3 = 0;
     row_l = 0;

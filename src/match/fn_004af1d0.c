@@ -5,29 +5,27 @@
 #include "driver.h"
 #include "engine.h"
 #include "staff.h"
+#include "network_state.h"
 #include "team.h"
 #include "network.h"
 
-extern int network_player;
-extern int network_players;
-extern int network_mode;
-extern int loading_link_game;
 extern char loaded_file_header[];
-extern short loaded_game_is_networked;
+extern int loading_link_game;
 extern char mechanic_names[];
 extern char team_names[];
-extern char engine_names[];
-extern char engineer_names[];
+extern int main_window;
+extern int app_instance;
+extern short loaded_game_is_networked;
 extern char designer_names[];
 extern char driver_names[];
+extern char text_buffer[];
 extern char commercial_manager_names[];
 extern char points_for_place[];
 extern char manufacturer_names[];
-extern char text_buffer[];
 extern char title_buffer[];
-extern int main_window;
-extern int app_instance;
+extern char engine_names[];
 extern char currency_choice[];
+extern char engineer_names[];
 extern char manager_names[];
 extern int set_engine_acceleration();
 extern int log_players();
@@ -46,14 +44,14 @@ extern int strncmp();
 
 int read_link_game(int file)
 {
-    int this_name_found[4];
-    char buffer[280];
-    short link_flag;
     char text_9[252];
+    int this_name_found[4];
     int new_places_2[4];
+    char buffer[280];
     short data_p;
     short size_9;
     int p;
+    short link_flag;
     char player_name_6[52];
     short c;
 
@@ -73,7 +71,7 @@ int read_link_game(int file)
         if (c != 0) {
             loaded_game_is_networked = 1;
             sprintf((int)text_9, load_text(0x3b16), size_9, load_title(0x3b1b));
-            if ((network_mode + 0) == c && (network_players + 0) == size_9) {
+            if (network.mode == c && network.players == size_9) {
                 strcat((int)text_9, load_text(0x3b1e));
             }
             else {
@@ -89,23 +87,23 @@ int read_link_game(int file)
         for (c = 0; c < 4; c++) {
             _lread(file, (int)player_name_6, 0x14);
             new_places_2[c] = -1;
-            for (p = 0; network_players > p; p++) {
+            for (p = 0; network.players > p; p++) {
                 if (strcmp((int)player_name_6, (int)(link_machines[p].name)) == 0) {
                     new_places_2[c] = p;
                     this_name_found[p] = 1;
                 }
             }
         }
-        if (network_player == 0 && network_players >= 3) {
+        if (network.player == 0 && network.players >= 3) {
             if (link_flag == 0) {
                 for (c = 0; c < 4; c++) {
                     new_places_2[c] = -1;
                     this_name_found[c] = 0;
                 }
             }
-            for (c = 0; (network_players + 0) > c; c++) {
+            for (c = 0; network.players > c; c++) {
                 if (new_places_2[c] == -1) {
-                    for (p = 0; network_players > p; p++) {
+                    for (p = 0; network.players > p; p++) {
                         if (this_name_found[p] == 0) {
                             new_places_2[c] = p;
                             this_name_found[p] = 1;
@@ -116,7 +114,7 @@ int read_link_game(int file)
             }
         }
         loaded_game_is_networked = 0;
-        if (network_mode != 0 && data_p == 0) {
+        if (network.mode != 0 && data_p == 0) {
             if (show_message(main_window, load_text(0x3b1c), load_title(0x3b17), 4) == 7) {
                 return 0;
             }
@@ -144,16 +142,16 @@ int read_link_game(int file)
         if (strcmp((int)loaded_file_header, "GPM: v2.00-XX") != 0) {
             set_engine_acceleration();
         }
-        if (network_mode == 2 && network_player == 0) {
-            for (c = 0; (network_players + 0) > c; c++) {
+        if (network.mode == 2 && network.player == 0) {
+            for (c = 0; network.players > c; c++) {
                 if (new_places_2[c] != c) {
-                    for (p = 0; network_players > p; p++) {
+                    for (p = 0; network.players > p; p++) {
                         if (new_places_2[p] == c) {
                             swap_teams(p, c);
                             size_9 = new_places_2[c];
                             new_places_2[c] = new_places_2[p];
                             new_places_2[p] = size_9;
-                            p = network_players;
+                            p = network.players;
                         }
                     }
                 }

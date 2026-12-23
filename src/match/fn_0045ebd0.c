@@ -37,7 +37,7 @@ void show_other_car_designs_panel(void)
         if (teams[counter_a_4].control != 2) {
             add_panel_hotspot(counter_a_4, 0x12, this_count * 0x12 + 0x32, panel_width - 0x24, 0x12);
             panel_controls[panel_control_count - 1].key = the_table[this_count];
-            if (cache_9 + 0 == counter_a_4) {
+            if (cache_9 == counter_a_4) {
                 page_choice_1 = this_count;
             }
             this_count = this_count + 1;

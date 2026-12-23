@@ -15,16 +15,14 @@
 #include "control.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
 extern short page_context;
 extern int page_choice_1;
+extern unsigned char *component_names;
+extern unsigned char part_count;
 extern int page_choice_2;
 extern short player_team;
-extern char text_colour;
 extern int page_button_pictures;
-extern unsigned char part_count;
-extern unsigned char *component_names;
+extern char text_colour;
 int draw_text(unsigned char *text, int x, int y, int font);
 int text_width(int text, unsigned int font);
 void draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
@@ -40,26 +38,26 @@ int strrchr();
 
 void draw_component(int component)
 {
-    int scan2_3;
-    int the_rank;
+    int offer_3;
     char *pc_2;
     int the_yrow;
-    int offer_3;
     int first_k;
-    int the_second;
-    char this_text[40];
-    int this_halfwidth;
-    int signwidth_a;
     int row_l;
-    int scan_2;
-    int otherrank_2;
+    int scan2_3;
+    int this_halfwidth;
+    char this_text[40];
+    int the_second;
     int unused15;
+    int the_rank;
+    int scan_2;
+    int signwidth_a;
     int savedcolor_8;
     struct {
         char sign;
         char signnul;
         unsigned char pad_sign[2];
     } the_record;
+    int otherrank_2;
     int the_zero;
 
     the_record.sign = 0;

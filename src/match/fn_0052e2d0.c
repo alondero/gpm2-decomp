@@ -1,12 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052e2d0.
 
+#include "network_state.h"
 #include "lap.h"
 #include "car.h"
 
-extern int network_player;
-extern int network_players;
-extern int network_mode;
 extern unsigned char lap_time_watchers;
 extern unsigned char session_type;
 int car_in_place(int place);
@@ -24,7 +22,7 @@ void send_lap_times(void)
     } f;
 
     f.packet_end = f.packet;
-    if (((network_mode != 0) && (network_player == 0)) && (session_type == 5)) {
+    if (((network.mode != 0) && (network.player == 0)) && (session_type == 5)) {
         f.count = 0;
         for (f.place = 0; f.place < 0x1a; f.place = f.place + 1) {
             f.car = car_in_place(f.place);
@@ -63,7 +61,7 @@ void send_lap_times(void)
             }
         }
     first_scan_done:
-        for (f.place = 1; (network_players + 0) > f.place; f.place = f.place + 1) {
+        for (f.place = 1; network.players > f.place; f.place = f.place + 1) {
             if ((((unsigned int)lap_time_watchers + 0) & (1 << *(&f.place))) != 0) {
                 send_packet(0x43, 0, f.place, 0, &f.count, (int)f.packet_end - (int)&f.count);
             }

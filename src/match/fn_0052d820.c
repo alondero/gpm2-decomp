@@ -1,13 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052d820.
 
+#include "network_state.h"
 #include "text.h"
 #include "control.h"
 #include "car.h"
 
 extern int prefers_two_cars_page;
-extern int network_player;
-extern int network_mode;
 extern short race_team;
 extern short focus_car;
 extern short page_context;
@@ -104,7 +103,7 @@ void two_cars_page_action(void)
                     add_two_cars_message(0xf, the_car, cars[the_car].pit_request);
                 }
             }
-            if (network_mode != 0 && network_player != 0) {
+            if (network.mode != 0 && network.player != 0) {
                 send_race_action(0, focus_car, 5, cars[focus_car].pit_request, 0);
             }
             break;
@@ -123,7 +122,7 @@ void two_cars_page_action(void)
             request_race_list_page();
             break;
         case 0x1e:
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 break;
             }
             other_control_6 = race_team;
@@ -190,7 +189,7 @@ void two_cars_page_action(void)
             }
             show_area(page_controls[the_control].left, page_controls[the_control].top, 0x87, 0x14);
             store_window(0, main_window);
-            if (network_mode != 0 && network_player != 0) {
+            if (network.mode != 0 && network.player != 0) {
                 send_race_action(0, focus_car, 0xb, focus_car, 0);
             }
             if (session_started != 0) {
@@ -208,7 +207,7 @@ void two_cars_page_action(void)
             other_control_6 = (control_value_2 - 0x3c) / 2;
             pace_l = (&cars[focus_car].pace)[other_control_6];
             the_value = (mouse_x - page_controls[active_control].left) - 2;
-            if (network_mode != 0 && network_player != 0) {
+            if (network.mode != 0 && network.player != 0) {
                 send_race_action(0, focus_car, other_control_6 + 1, the_value, 0);
             }
             set_race_slider(other_control_6, the_value);
@@ -235,7 +234,7 @@ void two_cars_page_action(void)
         two_cars_view_on = 0;
         open_race_page();
         resume_race_clock();
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             add_system_menu();
         }
         break;

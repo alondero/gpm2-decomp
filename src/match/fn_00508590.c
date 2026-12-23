@@ -1,13 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00508590.
 
+#include "network_state.h"
+
 extern char outgoing_packet[];
 extern unsigned char outgoing_packet_kind;
 extern char packet_buffer[];
-extern int link_app;
-extern int network_player;
-extern int link_packet_handler;
-extern unsigned char packet_length;
 extern int serial_transfer_wanted;
 extern unsigned char serial_send_is_running;
 struct block_18 { char bytes[18]; };
@@ -37,7 +35,7 @@ char send_serial_packet(char kind)
     int this_port;
     int the_count;
 
-    this_port = *(int *)(link_app + 0x866);
+    this_port = *(int *)(network.app + 0x866);
     the_count = 0;
     if (serial_send_is_running != 0) {
         return 0;
@@ -75,7 +73,7 @@ LAB_00508617:
             goto LAB_00508617;
         }
     }
-    (*(int (__fastcall *)(int, int, int))*(int *)(this_port + 0x58))(this_port, (int)outgoing_packet, packet_length);
+    (*(int (__fastcall *)(int, int, int))*(int *)(this_port + 0x58))(this_port, (int)outgoing_packet, network.packet_length);
     read_serial_buffer(this_port, (int)packet_buffer, 2, 0xc8);
     if ((unsigned int)*(int *)(this_port + 0x18) > 0) {
         *(char *)(packet_buffer + *(int *)(this_port + 0x18)) = 0;
@@ -114,18 +112,18 @@ LAB_00508617:
             serial_transfer_wanted = 1;
             send_file_over_serial();
         }
-        if (link_packet_handler != 0) {
+        if (network.packet_handler != 0) {
             *(struct block_18 *)&record_4.kind = *(struct block_18 *)(outgoing_packet + 5);
             record_4.data_size = record_4.header_size;
             record_4.header_size = 0xc;
             record_4.kind = 1;
-            if (network_player == 0) {
+            if (network.player == 0) {
                 record_4.flag = 1;
             }
             else {
                 record_4.flag = 0;
             }
-            (*(int (*)())link_packet_handler)((int)&record_4.kind, (int)(outgoing_packet + 5));
+            network.packet_handler((int)&record_4.kind, (int)(outgoing_packet + 5));
         }
         break;
     }

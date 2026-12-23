@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e5950.
 
-extern int network_mode;
+#include "network_state.h"
+
 int add_news();
 int send_packet();
 
@@ -10,7 +11,7 @@ void send_news(int story, int subject, int other_subject)
     int data[3];
 
     add_news(story, subject, other_subject);
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         data[0] = story;
         data[1] = subject;
         data[2] = other_subject;

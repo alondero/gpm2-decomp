@@ -5,10 +5,9 @@
 #define memset memset_hidden
 #include <windows.h>
 #undef memset
+#include "network_state.h"
 #include "text.h"
 
-extern unsigned int network_player;
-extern unsigned int network_mode;
 extern unsigned char players_at_announcement;
 extern unsigned char teams_received;
 extern unsigned char lap_time_watchers;
@@ -49,7 +48,7 @@ void show_race_announcement_page(void)
     int the_loop;
 
     the_loop = 0;
-    if ((network_mode != 0) && (page_choice_1 == 0)) {
+    if ((network.mode != 0) && (page_choice_1 == 0)) {
         race_flags = 0;
         memset(&player_at_announcement, 0, 4);
         allocate_race();
@@ -75,7 +74,7 @@ void show_race_announcement_page(void)
     else {
         open_page(draw_race_announcement_page, race_announcement_page_action, no_key_action);
     }
-    if (((network_mode != 0) && (network_player != 0)) && (page_choice_1 == 0)) {
+    if (((network.mode != 0) && (network.player != 0)) && (page_choice_1 == 0)) {
         show_page(0);
         send_packet(0x7f, 0, 0xfc, 0, &page_choice_1, 1);
     }
@@ -83,7 +82,7 @@ void show_race_announcement_page(void)
         add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
         if (page_choice_1 == 0) {
             add_control(0, "", 500, 0x199, 2, 0x401b, 1, 9, 0);
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 disable_control(control_count - 1);
                 disable_control(control_count - 2);
             }
@@ -93,7 +92,7 @@ void show_race_announcement_page(void)
             }
         }
         show_page(0);
-        if (((network_mode != 0) && (network_player == 0)) && (page_choice_1 == 0)) {
+        if (((network.mode != 0) && (network.player == 0)) && (page_choice_1 == 0)) {
             save_or_load(1, "Backup.Gps");
             send_plain_race_text(0xfe, main_window, load_text(0x3b4d), app_title, 0);
             for (the_loop = 0; the_loop < 8; the_loop = the_loop + 1) {

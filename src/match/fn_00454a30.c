@@ -24,17 +24,17 @@ void draw_external_parts(int first, int last, int redraw)
     int unread_8;
     int height_8;
     int right_3;
-    int k;
+    int the_x;
     int unread_l;
     int unread_k;
     int unread_9;
     char name_a[20];
     int unread_width_2;
-    int part_k;
+    int k;
     int j;
     int unread_m;
     int this_never_read;
-    int the_x;
+    int part_k;
     int bottom_4;
     int unread_j;
     int the_y;
@@ -64,7 +64,7 @@ void draw_external_parts(int first, int last, int redraw)
     unread_i = 0x2f;
     unread_9 = 0x40;
     unread_8 = 0x4b;
-    for (; (last + 0) >= k; k++) {
+    for (; last >= k; k++) {
         if (page_context == 6) {
             part_k = newest_part(page_choice_1, k + 0xb);
         }
@@ -114,9 +114,9 @@ void draw_external_parts(int first, int last, int redraw)
         if (i != 0) {
             load_file_block((int)name_a, scratch_buffer, (unsigned short)((height_8 & 0xffff) * (the_width & 0xffff)), part_k);
             draw_picture(0, i, j, the_width, height_8, scratch_buffer);
-            the_x = (&the_x)[0] < i ? (&the_x)[0] : i;
-            the_y = (&the_y)[0] < j ? (&the_y)[0] : j;
-            right_3 = the_width * 1 + i > right_3 ? the_width * 1 + i : right_3;
+            the_x = the_x < i ? the_x : i;
+            the_y = the_y < j ? the_y : j;
+            right_3 = the_width + i > right_3 ? the_width + i : right_3;
             bottom_4 = height_8 + j > bottom_4 ? height_8 + j : bottom_4;
             copy_to_saved_screen(i, j, the_width, height_8);
         }

@@ -4,7 +4,6 @@
 #include "rect.h"
 #include "team.h"
 
-extern int unused_0;
 extern short page_context;
 extern char flag_picture[];
 extern int page_choice_1;

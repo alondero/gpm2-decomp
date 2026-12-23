@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00534030.
 
+#include "network_state.h"
 #include "text.h"
 #include "network.h"
 
@@ -39,7 +40,6 @@ extern int host_dialog;
 extern int test_connection_string;
 extern char dde_topic_name[];
 extern int here_we_go_topic;
-extern int network_player;
 extern int own_link_team;
 extern char text_buffer[];
 extern int app_instance;
@@ -138,7 +138,7 @@ int __stdcall dde_callback(int type, int format, int lparam, int topic, int item
                 }
                 list_free_teams(join_dialog);
                 own_machine = find_machine((int)computer_name);
-                network_player = link_machines[find_machine((int)computer_name)].player;
+                network.player = link_machines[find_machine((int)computer_name)].player;
                 own_link_team = team_of_machine(own_machine);
                 player_ready_team = own_link_team;
                 break;

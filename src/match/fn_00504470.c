@@ -9,15 +9,13 @@
 #undef memcpy
 #undef sprintf
 #undef strcmp
+#include "network_state.h"
 #include "network.h"
 #include "team.h"
 
 extern unsigned char dde_queue_place;
 extern unsigned char dde_queue_length;
 extern unsigned int link_choice;
-extern unsigned int network_player;
-extern unsigned int network_players;
-extern unsigned int network_mode;
 extern unsigned int loading_link_game;
 extern unsigned char players_ready;
 extern unsigned char difficulty_choice;
@@ -59,14 +57,14 @@ void start_network_game(int mode)
     int player_count;
 
     m = 0;
-    network_mode = 2;
+    network.mode = 2;
     link_choice = 2;
     if (dde_game_started != 0) {
         dde_queue_length = 0;
         dde_queue_place = dde_queue_length;
         player_count = dde_connections + 1;
-        network_players = player_count;
-        network_player = 0;
+        network.players = player_count;
+        network.player = 0;
         for (the_team = 0; the_team < 0xe; the_team = the_team + 1) {
             teams[the_team].control = 0;
         }

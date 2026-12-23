@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00531b70.
 
-extern int network_player;
-extern int network_mode;
+#include "network_state.h"
+
 extern unsigned short race_flags;
 int send_packet();
 int strcpy();
@@ -13,7 +13,7 @@ void send_race_text(int type, int target, int unused, char *first, char *second,
 {
     char packet[252];
 
-    if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {
+    if (network.mode != 0 && network.player == 0 && (race_flags & 8) == 0) {
         packet[0] = type;
         packet[1] = extra;
         strcpy(packet + 2, first);

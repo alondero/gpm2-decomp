@@ -5,14 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "network_state.h"
 #include "control.h"
 #include "car.h"
 #include "team.h"
 
 typedef int code();
 
-extern int network_player;
-extern int network_mode;
 extern short race_screen;
 extern short race_team;
 extern short race_view_on;
@@ -85,7 +84,7 @@ void show_two_cars_page(void)
     open_page((void *)draw_two_cars_page, (void *)two_cars_page_action, (void *)no_key_action);
     add_control(1, "", 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
     add_control(2, "", 500, 0x199, 2, 0x400d, 0, 3, 0);
-    if ((network_mode != 0) && (network_player != 0)) {
+    if ((network.mode != 0) && (network.player != 0)) {
         disable_control(control_count - 1);
     }
     this_consty = 0x177;
@@ -151,7 +150,7 @@ void show_two_cars_page(void)
         the_xpos = the_xpos + 0x1e;
         add_control(i + 0x1e, "", the_xpos, this_consty, 1, 0, 0, icons[i], 0x11);
     }
-    if ((network_mode != 0) || (count_human_teams() == 0)) {
+    if ((network.mode != 0) || (count_human_teams() == 0)) {
         disable_control(find_control(0x1e));
     }
 LAB_0052c2f7:

@@ -3,9 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 
-extern unsigned int network_player;
-extern unsigned int network_mode;
 extern unsigned int loading_link_game;
 extern unsigned char players_ready;
 extern unsigned char unsaved_changes;
@@ -28,7 +27,7 @@ void load_saved_game(unsigned char *name)
     if (name == (unsigned char *)0x0) {
         name = f.empty_name;
     }
-    if ((network_mode != 0) && (network_player != 0)) {
+    if ((network.mode != 0) && (network.player != 0)) {
         LoadStringA(app_instance, 0x3b20, &text_buffer, 0xff);
         *(int *)&f.string_ptr = (int)&text_buffer;
         show_message(main_window, *(int *)&f.string_ptr, app_title, 0);
@@ -36,11 +35,11 @@ void load_saved_game(unsigned char *name)
     else {
         loading_link_game = 1;
         if (save_or_load(8, name) == 0) {
-            if ((network_mode != 0) && (network_player == 0)) {
+            if ((network.mode != 0) && (network.player == 0)) {
                 players_ready = 1;
                 wait_for_network(2000);
                 send_saved_game(0x20);
-                if (network_mode == 2) {
+                if (network.mode == 2) {
                     wait_for_network(2000);
                     show_waiting_notice();
                 }

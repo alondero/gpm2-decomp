@@ -9,20 +9,10 @@
 #include "result.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
 extern unsigned char roll_row;
 extern unsigned char last_grand_prix;
 extern int roll_y;
 extern unsigned char roll_length;
-extern short finisher_count;
 extern unsigned char team_names;
 extern unsigned char text_buffer[];
 extern int graphics_buffer;
@@ -66,7 +56,7 @@ counter_reset_done:
     if (0x1a < roll_length) {
         roll_length = 0x1a;
     }
-    roll_length = (finisher_count * 1) < (int)(unsigned int)roll_length ? (finisher_count * 1) : (int)(unsigned int)roll_length;
+    roll_length = race_finishers.count < roll_length ? race_finishers.count : roll_length;
     if ((int)(unsigned char)roll_length == index_6) {
         roll_row = 0;
         index_6 = (int)(unsigned char)roll_row;

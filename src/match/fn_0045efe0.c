@@ -7,23 +7,15 @@
 #include "control.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int kept_choice;
-extern int page_draw;
-extern int page_choice_1;
-extern char text_buffer[];
-extern short player_team;
-extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
+extern char text_buffer[];
 extern int panel_control;
+extern short player_team;
+extern int page_draw;
+extern int page_choice_1;
+extern char title_buffer[];
+extern int kept_choice;
 int close_panel(unsigned char flags);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_page_busy(unsigned int flags);

@@ -3,9 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 
-extern unsigned int network_player;
-extern unsigned int network_mode;
 extern unsigned short qualifying_is_over;
 extern unsigned char shown_grid_slots;
 extern unsigned int common_button_pictures;
@@ -31,7 +30,7 @@ void show_qualifying_times_page(int busy)
     int i;
 
     close_windows();
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         remove_system_menu();
     }
     load_backdrop("dumgame.pcx", 0x104);
@@ -39,7 +38,7 @@ void show_qualifying_times_page(int busy)
         *(unsigned int *)(&shown_grid_slots + i * 4) = 0;
     }
     control_pictures = common_button_pictures;
-    if ((network_mode != 0) && (network_player != 0)) {
+    if ((network.mode != 0) && (network.player != 0)) {
         open_page(draw_qualifying_times_page, qualifying_times_page_action, no_key_action);
     }
     else {

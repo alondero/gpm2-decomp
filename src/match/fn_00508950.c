@@ -1,27 +1,25 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00508950.
 
+#include "network_state.h"
 #include "text.h"
 
 extern char app_title[];
-extern char incoming_packet[];
-extern char incoming_packet_data[];
+extern int app_instance;
 extern char packet_buffer[];
 extern char has_baton;
 extern char serial_input[];
 extern char file_being_sent[];
 extern char incoming_blocks[];
 extern char packet_reply[];
-extern int link_app;
-extern char network_player[];
-extern int link_packet_handler;
-extern int ticks_without_baton;
+extern char incoming_packet[];
 extern char difficulty_choice;
 extern char text_buffer[];
 extern int main_window;
-extern int app_instance;
-extern int link_is_blocked;
 extern int batons_received;
+extern int ticks_without_baton;
+extern char incoming_packet_data[];
+extern int link_is_blocked;
 extern int connecting_ticks;
 extern int connection_check_ticks;
 struct block_32 { char bytes[32]; };
@@ -42,15 +40,20 @@ extern int memcpy();
 
 void read_serial_link(void)
 {
-    int kind_byte;
     int the_block_number;
-    int this_size;
+    int this_second_byte;
+    int kind_byte;
     int own_checksum;
+    int this_size;
     int the_checksum_sent;
     int i;
-    int this_second_byte;
-    int the_size_read;
+    int try_count;
     int received;
+    struct {
+        char data;
+        char difficulty_choice;
+        char pad_1[2];
+    } this_packet;
 #pragma pack(push, 1)
     struct {
         char header[2];
@@ -59,15 +62,10 @@ void read_serial_link(void)
         char pad_2[10];
     } the_record;
 #pragma pack(pop)
-    struct {
-        char data;
-        char difficulty_choice;
-        char pad_1[2];
-    } this_packet;
     int this_port;
-    int try_count;
+    int the_size_read;
 
-    this_port = *(int *)(link_app + 0x866);
+    this_port = *(int *)(network.app + 0x866);
     own_checksum = 0;
     the_checksum_sent = 0;
     this_second_byte = 0;
@@ -166,7 +164,7 @@ LAB_005089ce:
                     write_serial_buffer(this_port, (int)packet_reply, 2, 0xc8);
                     switch (the_block_number) {
                     case 7:
-                        if (*(int *)network_player != 0) {
+                        if (network.player != 0) {
                             ticks_without_baton = 0;
                             has_baton = 1;
                             write_link_packet(1, 0);
@@ -186,14 +184,14 @@ LAB_005089ce:
                                 show_message(main_window, load_text(0x3b63), app_title, 0);
                                 link_is_blocked = 1;
                                 set_baton_times(0x64, 0x64);
-                                if (*(int *)network_player != 0) {
-                                    this_packet.data = *(char *)network_player;
+                                if (network.player != 0) {
+                                    this_packet.data = (char)network.player;
                                     this_packet.difficulty_choice = difficulty_choice;
                                     send_packet(0x72, 0, 0xfc, 0, (int)&this_packet.data, 2);
                                 }
                             }
                             else {
-                                if (batons_received == 2 && *(int *)network_player == 0) {
+                                if (batons_received == 2 && network.player == 0) {
                                     write_link_packet(0xa, 0);
                                 }
                             }
@@ -201,7 +199,7 @@ LAB_005089ce:
                         send_stored_packets();
                         return;
                     case 0xa:
-                        if (*(int *)network_player == 0) {
+                        if (network.player == 0) {
                             connection_check_ticks = 1;
                             return;
                         }
@@ -231,7 +229,7 @@ LAB_005089ce:
                         }
                         the_record.type = *(unsigned char *)incoming_packet_data;
                         the_record.data_size = this_size - 1;
-                        (*(int (*)())link_packet_handler)((int)the_record.header, (int)(incoming_packet + 6));
+                        network.packet_handler((int)the_record.header, (int)(incoming_packet + 6));
                         return;
                     }
                 }

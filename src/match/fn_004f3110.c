@@ -1,27 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f3110.
 
-#include "text.h"
 #include "supplier.h"
+#include "text.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int supplier_kind;
 extern int page_choice_2;
-extern char team_names[];
-extern char text_buffer[];
 extern char text_colour;
+extern int supplier_kind;
+extern char team_names[];
 extern int app_instance;
+extern char text_buffer[];
 extern int draw_panel_text();
 extern int draw_box();
 extern int draw_approximate_price();
@@ -30,12 +19,12 @@ extern int sprintf();
 
 void draw_supplier_offer_panel(void)
 {
-    int the_team;
-    int supplier_now;
     int count_8;
+    int the_team;
     char text_k[152];
     int b;
     int a;
+    int supplier_now;
     int count;
 
     the_team = 0;

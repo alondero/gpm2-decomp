@@ -5,19 +5,13 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int movie_file;
-extern unsigned int movie_loops;
-extern int movie_frame;
-extern int movie_last_frame;
 extern int wanted_music;
+extern int movie_file;
 extern int movie;
 extern int movie_played_to_end;
+extern int movie_last_frame;
+extern int movie_frame;
+extern unsigned int movie_loops;
 int stop_movie(int run_callback);
 int next_movie_frame(void);
 int skip_first_movie_frame(void);

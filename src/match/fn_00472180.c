@@ -3,22 +3,20 @@
 
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern char ignore_key[];
-extern char draw_insurance_page[];
-extern char insurance_page_action[];
-extern char insurance_before;
-extern char insurance_before_2;
-extern char insurance_before_3;
-extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern unsigned short game_options;
+extern char insurance_before;
+extern char insurance_page_action[];
 extern int control_pictures;
-extern short player_team;
+extern int page_choice_1;
+extern char ignore_key[];
+extern char draw_insurance_page[];
 extern int page_button_pictures;
+extern char insurance_before_3;
+extern char insurance_before_2;
 extern char insurance_page_seen;
+extern unsigned short game_options;
+extern short player_team;
 extern int load_file();
 extern int find_driver();
 extern int open_page();

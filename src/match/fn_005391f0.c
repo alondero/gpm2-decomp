@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005391f0.
 
+#include "network_state.h"
 #include "text.h"
 #include "network.h"
 
@@ -8,8 +9,6 @@ extern char app_title[];
 extern char enough_players;
 extern int session_details;
 extern int own_direct_play_player;
-extern char network_player[];
-extern int network_players;
 extern int link_teams_dialog_handle;
 extern int link_dialog;
 extern char link_team_player[];
@@ -89,20 +88,20 @@ void receive_link_packet(int packet)
         return;
     case 2:
         packet_2.buffer++;
-        network_players = *(unsigned char *)(packet_2.buffer);
+        network.players = *(unsigned char *)(packet_2.buffer);
         packet_2.buffer++;
         memcpy((int)link_team_player, packet_2.buffer, 0xe);
         list_link_teams(GetDlgItem(link_teams_dialog_handle, 0x3f5));
-        sprintf((int)packet_2.text, "dplay data: num=%d", network_players);
+        sprintf((int)packet_2.text, "dplay data: num=%d", network.players);
         no_action((int)packet_2.text);
         return;
     case 7:
         packet_2.buffer++;
         team_3 = *(unsigned char *)(packet_2.buffer);
         packet_2.buffer++;
-        if (((&*(int *)network_player)[0]) > team_3) {
-            (*(int *)network_player)--;
-            link_players[*(int *)network_player] = link_players[*(int *)network_player + 1];
+        if ((network.player) > team_3) {
+            network.player--;
+            link_players[network.player] = link_players[network.player + 1];
         }
         memcpy((int)link_team_player, packet_2.buffer, 0xe);
         list_link_teams(GetDlgItem(link_teams_dialog_handle, 0x3f5));
@@ -111,15 +110,15 @@ void receive_link_packet(int packet)
         packet_2.buffer++;
         team_3 = *(unsigned char *)(packet_2.buffer);
         packet_2.buffer++;
-        *(int *)network_player = *(unsigned char *)(packet_2.buffer);
+        network.player = *(unsigned char *)(packet_2.buffer);
         packet_2.buffer++;
-        sprintf((int)packet_2.text, "num=%d", network_players);
+        sprintf((int)packet_2.text, "num=%d", network.players);
         no_action((int)packet_2.text);
-        link_players[*(int *)network_player].team = (char)team_3;
-        link_players[*(int *)network_player].difficulty = difficulty_choice;
-        link_players[*(int *)network_player].connection = own_direct_play_player;
-        link_players[*(int *)network_player].is_host = 0;
-        sprintf((int)packet_2.text, "index=%d\tid=%ld", *(int *)network_player, own_direct_play_player);
+        link_players[network.player].team = (char)team_3;
+        link_players[network.player].difficulty = difficulty_choice;
+        link_players[network.player].connection = own_direct_play_player;
+        link_players[network.player].is_host = 0;
+        sprintf((int)packet_2.text, "index=%d\tid=%ld", network.player, own_direct_play_player);
         no_action((int)packet_2.text);
         memcpy((int)link_team_player, packet_2.buffer, 0xe);
         packet_2.buffer += 0xe;
@@ -127,7 +126,7 @@ void receive_link_packet(int packet)
         release_input();
         set_cursor(0x7f00);
         packet_3.data = 6;
-        packet_3.player = *(char *)network_player;
+        packet_3.player = (char)network.player;
         packet_3.difficulty_choice = difficulty_choice;
         send_link_packet(0xfc, (int)&packet_3.data, 3);
         show_link_teams_dialog();
@@ -135,9 +134,9 @@ void receive_link_packet(int packet)
     case 8:
         no_action("DP_MSG_NET_MACHINE rcv'd");
         packet_2.buffer++;
-        network_players = *(unsigned char *)(packet_2.buffer);
+        network.players = *(unsigned char *)(packet_2.buffer);
         packet_2.buffer++;
-        sprintf((int)packet_2.text, "num=%d", network_players);
+        sprintf((int)packet_2.text, "num=%d", network.players);
         no_action((int)packet_2.text);
         team_3 = *(unsigned char *)(packet_2.buffer);
         packet_2.buffer++;

@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ce860.
 
+#include "network_state.h"
 #include "text.h"
 #include "team.h"
 
-extern int network_players;
 extern int page_choice_2;
 extern int page_choice_3;
 extern char team_names[];
@@ -47,7 +47,7 @@ void draw_career_end_page(void)
         d = teams[page_choice_2].livery + 0x41;
         sprintf((int)other_name, "news\\13%c%c.pcx", d, d);
         d = 0;
-        for (team_4 = 0; network_players > team_4; team_4++) {
+        for (team_4 = 0; network.players > team_4; team_4++) {
             if (teams[team_4].control == 5) {
                 the_team_6[d] = team_4;
                 d++;

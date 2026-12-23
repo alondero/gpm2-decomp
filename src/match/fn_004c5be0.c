@@ -5,16 +5,6 @@
 #include "rules.h"
 #include "result.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
 extern char compare_unsigned[];
 extern unsigned char raced_track;
 extern char car_was_punished[];
@@ -23,7 +13,6 @@ extern unsigned char finished_race;
 extern unsigned char pole_driver;
 extern char car_incident[];
 extern char driver_incidents[];
-extern short finisher_count;
 extern char team_names[];
 extern short race_index;
 extern char points_for_place[];
@@ -58,32 +47,32 @@ extern int strcpy();
 
 void record_race_result(void)
 {
+    int driver_a;
     struct sort_entry entries[3];
     int seat_index;
     int quickness_a;
     int count_9;
+    int race_j;
+    int b;
+    int driver_2;
+    int count_7;
     int race;
+    int seat_4;
+    int finisher_count_2;
+    int time_i;
+    int time_j;
+    int amount;
     int best_seconds_p;
+    int laps_over_3;
+    int team_2;
+    int this_chosen_one;
     int driver_4;
     int best_minutes_9;
     int best_fraction_k;
-    int b;
-    int driver_2;
-    int driver_a;
-    int finished_car_2;
-    int seat_4;
-    int team_2;
-    int count_7;
-    int finisher_count_2;
-    int time_j;
-    int laps_over_3;
-    int this_chosen_one;
     char the_buffer[16];
-    char unread_9;
-    int race_j;
-    int time_i;
-    int amount;
     int time_9;
+    char unread_9;
+    int finished_car_2;
 
     team_2 = 0;
     race_j = race_index;
@@ -100,18 +89,18 @@ void record_race_result(void)
     for (driver_2 = 0; driver_2 < 0x27; driver_2++) {
         race_results[driver_2].team = 0xffff;
     }
-    finisher_count_2 = finisher_count;
+    finisher_count_2 = race_finishers.count;
     for (driver_2 = 0; driver_2 < finisher_count_2; driver_2++) {
         count_7++;
-        finished_car_2 = race_finishers[driver_2].car;
+        finished_car_2 = race_finishers.rows[driver_2].car;
         driver_a = cars[finished_car_2].driver;
-        race_results[driver_2].driver = race_finishers[driver_2].driver;
-        race_results[driver_2].team = race_finishers[driver_2].team;
-        race_results[driver_2].laps = race_finishers[driver_2].laps;
-        race_results[driver_2].hours = race_finishers[driver_2].hours;
-        race_results[driver_2].minutes = race_finishers[driver_2].minutes;
-        race_results[driver_2].seconds = race_finishers[driver_2].seconds;
-        race_results[driver_2].fraction = race_finishers[driver_2].fraction;
+        race_results[driver_2].driver = race_finishers.rows[driver_2].driver;
+        race_results[driver_2].team = race_finishers.rows[driver_2].team;
+        race_results[driver_2].laps = race_finishers.rows[driver_2].laps;
+        race_results[driver_2].hours = race_finishers.rows[driver_2].hours;
+        race_results[driver_2].minutes = race_finishers.rows[driver_2].minutes;
+        race_results[driver_2].seconds = race_finishers.rows[driver_2].seconds;
+        race_results[driver_2].fraction = race_finishers.rows[driver_2].fraction;
         *(char *)(driver_incidents + driver_2) = *(char *)(car_incident + finished_car_2);
         drivers[driver_a].latest_position = cars[finished_car_2].position;
         drivers[driver_a].latest_points = 0;
@@ -255,7 +244,7 @@ void record_race_result(void)
     }
     if (driver_4 == -1 || best_minutes_9 == 0x270f) {
         driver_4 = (rand() << 2) / 0x7fff;
-        driver_4 = race_finishers[driver_4].car;
+        driver_4 = race_finishers.rows[driver_4].car;
         if (cars[driver_4].status < 8) {
             driver_4 = pole_driver;
         }
@@ -421,8 +410,8 @@ void record_race_result(void)
                         }
                         else {
                             for (this_chosen_one = 0; this_chosen_one < 0x1e; this_chosen_one++) {
-                                if (qualifying_times[this_chosen_one].driver == driver_2) {
-                                    switch (qualifying_times[this_chosen_one].qualified) {
+                                if (qualifying_times.rows[this_chosen_one].driver == driver_2) {
+                                    switch (qualifying_times.rows[this_chosen_one].qualified) {
                                     case 1:
                                         if (drivers[driver_2].result[race_index] == 0xff) {
                                             drivers[driver_2].morale--;

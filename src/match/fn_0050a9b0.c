@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050a9b0.
 
+#include "network_state.h"
+
 extern int notice_stack_count;
 extern int notice_stack[];
-extern int network_players[];
 void pop_notice();
 
 int notices_are_answered(int machine)
@@ -27,7 +28,7 @@ int notices_are_answered(int machine)
             }
         }
         unused_3 = 0;
-        for (i = 0; i < network_players[0]; i++) {
+        for (i = 0; i < network.players; i++) {
             if (the_queue[i + 3] == 1) {
                 return 0;
             }

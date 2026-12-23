@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a9310.
 
-extern int network_player;
-extern int network_mode;
+#include "network_state.h"
+
 extern char weather_now;
 extern char target_weather;
 extern short race_view_on;
@@ -21,7 +21,7 @@ void send_running_cars(void)
     } f;
 
     f.ptr = f.values;
-    if ((((network_mode != 0) && (network_player == 0)) && ((network_mode == 99 || (network_mode == 1)))
+    if ((((network.mode != 0) && (network.player == 0)) && ((network.mode == 99 || (network.mode == 1)))
         ) && (race_view_on == 0)) {
         f.count = 0;
         for (f.car = 0; f.car < 0x27; f.car = f.car + 1) {
@@ -33,7 +33,7 @@ void send_running_cars(void)
         }
         send_packet(0x61, 0, 0xfd, 0, &f.count, (int)f.ptr - (int)&f.count);
     }
-    if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
+    if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
         send_car_action(1, 0, 0x66, (int)target_weather, (int)weather_now);
     }
 }

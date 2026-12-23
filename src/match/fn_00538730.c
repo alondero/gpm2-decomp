@@ -1,9 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00538730.
 
-extern int network_player;
-extern int network_players;
-extern int network_mode;
+#include "network_state.h"
+
 void close_direct_play_session();
 int close_network_game();
 int release_network_game();
@@ -15,9 +14,9 @@ int stop_link_play()
 
     close_direct_play_session();
     close_result = close_network_game();
-    network_mode = 0;
-    network_players = 0;
-    if (network_player != 0) {
+    network.mode = 0;
+    network.players = 0;
+    if (network.player != 0) {
         return 1;
     }
     release_result = release_network_game();

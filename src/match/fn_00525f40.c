@@ -1,17 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00525f40.
 
-#include "text.h"
 #include "control.h"
 #include "car.h"
 #include "team.h"
+#include "text.h"
 
-extern int unused_0;
-extern int unused_1;
+extern int app_instance;
+extern int graphics_buffer;
 extern char text_buffer[];
 extern char text_colour;
-extern int graphics_buffer;
-extern int app_instance;
 extern int draw_text();
 extern int driver_name();
 extern int draw_picture();
@@ -23,17 +21,17 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void draw_tv_coverage_page(void)
 {
-    int count_k;
     int car_8;
     int other_name;
     int d;
-    int c;
+    int count_k;
+    int picture_4;
     int count_l;
     int the_team;
-    int picture_4;
-    int driver_2;
     int the_other_team;
     int lines;
+    int driver_2;
+    int c;
 
     draw_page_background(0x65);
     draw_aligned_text(load_text(0x233f), 0xb, 0x16, 0xa, 0, 0);

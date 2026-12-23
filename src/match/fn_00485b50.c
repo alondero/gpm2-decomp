@@ -5,13 +5,10 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
+extern int shown_car;
 extern short car_count;
 extern int panel_control;
 extern int active_control;
-extern int shown_car;
 int close_panel(unsigned char flags);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int pick_car_with_mouse(void);
@@ -25,10 +22,10 @@ int car_number(int car);
 
 void car_details_panel_action(void)
 {
-    int this_original;
-    int the_baseline;
-    int the_threshold;
     int the_selection;
+    int the_threshold;
+    int the_baseline;
+    int this_original;
 
     this_original = shown_car > 0 ? shown_car : 0;
     the_selection = 0;

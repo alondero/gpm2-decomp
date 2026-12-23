@@ -11,7 +11,7 @@
 
 struct chief {
     char id;                            /* +0x00 index in the name table for the job */
-    unsigned char team;                 /* +0x01 13 is out of work */
+    char team;                          /* +0x01 13 is out of work */
     unsigned char last_team;            /* +0x02 */
     char unknown_03;                    /* +0x03 */
     int salary;                         /* +0x04 "Salary" */
@@ -32,7 +32,7 @@ struct chief {
 
 struct commercial_manager {
     char id;                            /* +0x00 index in the name table for the job */
-    unsigned char team;                 /* +0x01 13 is out of work */
+    char team;                          /* +0x01 13 is out of work */
     unsigned char last_team;            /* +0x02 */
     char unknown_03;                    /* +0x03 */
     int salary;                         /* +0x04 "Salary" */

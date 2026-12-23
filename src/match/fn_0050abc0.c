@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050abc0.
 
-extern int network_player;
-extern int network_mode;
+#include "network_state.h"
+
 extern int page_draw;
 int draw_race_page();
 void start_waiting_cursor();
@@ -11,8 +11,8 @@ int draw_two_cars_page();
 
 void refresh_race_pages()
 {
-    if (network_mode != 0) {
-        if (network_player == 0) {
+    if (network.mode != 0) {
+        if (network.player == 0) {
             return;
         }
         if (page_draw == (int)draw_two_cars_page || page_draw == (int)draw_race_page) {

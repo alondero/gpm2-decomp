@@ -4,16 +4,15 @@
 #include "control.h"
 #include "mail.h"
 
-extern int unused_0;
 extern short page_context;
 extern int page_choice_1;
-extern int page_choice_2;
-extern int page_choice_3;
+extern int active_control;
 extern char unsaved_changes;
 extern short player_team;
-extern char ui_mode;
+extern int page_choice_2;
+extern int page_choice_3;
 extern int panel_control;
-extern int active_control;
+extern char ui_mode;
 extern int advance_game();
 extern int show_area();
 extern int dim_control();
@@ -29,8 +28,8 @@ extern int abs();
 
 void mail_message_page_action(void)
 {
-    int other_message;
     int this_team;
+    int other_message;
 
     this_team = player_team;
     if (active_control == 0 && page_context != 0xa) {

@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00526520.
 
+#include "network_state.h"
 #include "control.h"
 #include "car.h"
 
-extern int network_mode;
 extern short view_follows_focus;
 extern char coverage_flags[];
 extern short two_cars_view_on;
@@ -37,7 +37,7 @@ void tv_coverage_page_action(void)
         return;
     case 1:
         send_link_lobby_packet();
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             send_packet(0x3d, 0, 0xfc, 0, (int)coverage_flags, 0x27);
             dim_control(1, 1);
             set_cursor(0x7f02);

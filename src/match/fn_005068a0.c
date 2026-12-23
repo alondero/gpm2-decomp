@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005068a0.
 
+#include "network_state.h"
+
 extern char packet_buffer[];
 extern char link_choice[];
 extern int link_service_kind;
@@ -10,7 +12,6 @@ extern char file_send_is_stored;
 extern char file_being_sent[];
 extern int sent_file_kind;
 extern int sent_file_target;
-extern int network_player;
 extern int serial_transfer_wanted;
 extern int send_packet();
 extern int wait_for_network();
@@ -63,11 +64,11 @@ LAB_00506937:
     else {
         name_9 = name;
     }
-    sprintf((int)this_text, "%sTempFile.Pl%d", (int)(link_choice + 0x34), network_player);
+    sprintf((int)this_text, "%sTempFile.Pl%d", (int)(link_choice + 0x34), network.player);
     copy_file(name, (int)this_text);
     *(char *)packet_buffer = 2;
     packet_buffer[1] = (char)kind;
-    sprintf((int)(packet_buffer + 2), "TempFile.Pl%d", network_player);
+    sprintf((int)(packet_buffer + 2), "TempFile.Pl%d", network.player);
     send_packet(0x17, 0, target, 0, (int)packet_buffer, 0x80);
     return;
 LAB_005069e7:

@@ -1,14 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050b100.
 
+#include "network_state.h"
 #include "car.h"
 
 extern char no_key_action[];
 extern char draw_start_lights_page[];
 extern char light_next_start_light[];
 extern char start_lights_page_action[];
-extern int network_player;
-extern int network_mode;
 extern short race_screen;
 extern short race_page_was_shown;
 extern int session_over_ticks;
@@ -77,7 +76,7 @@ void show_start_lights_page(void)
         if (session_type == 5) {
             play_music(0x2f, 0);
         }
-        if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {
+        if (network.mode != 0 && network.player == 0 && (race_flags & 8) == 0) {
             packet_4.the_data = 4;
             packet_4.session_type = session_type;
             send_packet(0x1d, 0, 0xfe, 0, (int)&packet_4.the_data, 8);
@@ -85,12 +84,12 @@ void show_start_lights_page(void)
         control_pictures = page_button_pictures;
         race_page_was_shown = 0;
         race_screen = 1;
-        if (network_mode != 0 && network_mode == 2) {
+        if (network.mode != 0 && network.mode == 2) {
             remove_system_menu();
         }
         open_page((int)draw_start_lights_page, (int)start_lights_page_action, (int)no_key_action);
         add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 7, 0);
-        if (network_mode != 0 && network_player != 0) {
+        if (network.mode != 0 && network.player != 0) {
             disable_control(control_count - 1);
         }
         show_page(0);

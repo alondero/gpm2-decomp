@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00505030.
 
+#include "network_state.h"
+
 extern char message_class_name[];
-extern int link_instance;
 extern int message_window;
 int strcpy();
 __declspec(dllimport) int __stdcall InvalidateRect(int, int, int);
@@ -19,7 +20,7 @@ int show_message_window(char *copy, char *title)
         InvalidateRect(message_window, 0, 1);
         SetWindowTextA(message_window, title);
     } else {
-        message_window = CreateWindowExA(0, message_class_name, title, 0xc40000, 0, 0, 0x190, 0x64, 0, 0, link_instance, 0);
+        message_window = CreateWindowExA(0, message_class_name, title, 0xc40000, 0, 0, 0x190, 0x64, 0, 0, network.instance, 0);
     }
     ShowWindow(message_window, 5);
     BringWindowToTop(message_window);

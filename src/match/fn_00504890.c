@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00504890.
 
-extern int network_mode;
+#include "network_state.h"
+
 extern char unsaved_changes;
 int send_packet();
 
@@ -10,7 +11,7 @@ void send_staff_change(int team, int department, int value_1, int races)
     char data[4];
 
     unsaved_changes = 1;
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         data[0] = team;
         data[1] = department;
         data[2] = value_1;

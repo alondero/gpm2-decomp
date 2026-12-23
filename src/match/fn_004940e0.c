@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004940e0.
 
+#include "network_state.h"
 #include "car.h"
 #include "team.h"
 
-extern int network_mode;
 extern short race_team;
 extern unsigned char car_pictures;
 extern unsigned short race_flags;
@@ -24,7 +24,7 @@ unsigned int draw_car_on_track(unsigned int car)
             if (cars[car].team != race_team) {
                 car_picture = 0;
                 picture = cars[car].heading + 0x50;
-                if ((network_mode != 0) &&
+                if ((network.mode != 0) &&
                     (teams[cars[car].team].control == 1)) {
                     car_picture = 4;
                 }

@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00481810.
 
+#include "network_state.h"
 #include "control.h"
 
-extern unsigned int network_mode;
 extern unsigned char race_button_set;
 extern unsigned char session_type;
 extern unsigned int main_window;
@@ -217,7 +217,7 @@ void set_race_buttons(int redraw)
         restore_area(page_controls[next_button].left,
             page_controls[next_button].top, 0x96, 0x1c);
     }
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         if (session_type == 5) {
             for (j = 0; j < 5; j = j + 1, next_button = next_button + 1) {
                 if (link_race_state[(unsigned int)race_button_set][j] != 0) {

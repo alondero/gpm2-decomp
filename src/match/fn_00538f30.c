@@ -1,14 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00538f30.
 
+#include "network_state.h"
 #include "network.h"
 
-extern int unused_0;
 extern int direct_play_host_left;
 extern unsigned char enough_players;
 extern int own_direct_play_player;
-extern int network_player;
-extern int network_players;
 extern int link_teams_dialog_handle;
 extern int link_dialog;
 extern char link_team_player[];
@@ -41,8 +39,8 @@ void direct_play_system_message(int other_message)
         break;
     case 3:
         the_message = other_message;
-        if (network_player == 0) {
-            if (network_players < 4 && enough_players == 0) {
+        if (network.player == 0) {
+            if (network.players < 4 && enough_players == 0) {
                 direct_play_host_left = 0;
                 add_link_player(the_message);
             }
@@ -61,7 +59,7 @@ void direct_play_system_message(int other_message)
         }
         else {
             if (enough_players != 0 || *(int *)(other_message) != 5) {
-                if (network_player != 0 && *(int *)(other_message) == 5) {
+                if (network.player != 0 && *(int *)(other_message) == 5) {
                 }
                 else {
                     stop_link_play();
@@ -69,17 +67,17 @@ void direct_play_system_message(int other_message)
                 }
             }
             else {
-                if (network_player == 0) {
+                if (network.player == 0) {
                     other_message_4 = other_message;
-                    for (n = 0; network_players > n; n++) {
+                    for (n = 0; network.players > n; n++) {
                         if (link_players[n].connection == *(int *)(other_message_4 + 8)) {
                             *(char *)(link_team_player + link_players[n].team) = 0x64;
                             this_packet.data = 7;
                             this_packet.counter = (char)n;
                             memcpy((int)this_packet.buffer, (int)link_team_player, 0xe);
                             send_link_packet(0xfb, (int)&this_packet.data, 0x10);
-                            network_players--;
-                            for (; (network_players - 1) > n; n++) {
+                            network.players--;
+                            for (; (network.players - 1) > n; n++) {
                                 link_players[n] = link_players[n + 1];
                             }
                             list_link_players();

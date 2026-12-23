@@ -1,13 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00455f10.
 
+#include "network_state.h"
 #include "control.h"
 #include "chassis.h"
 
-extern int unused_0;
 extern int dragged_gear;
 extern int dragged_gear_ratio;
-extern int network_mode;
 extern int page_flags;
 extern int page_event;
 extern int page_choice_3;
@@ -57,7 +56,7 @@ LAB_00456044:
         take_mechanics_work(player_team, 1);
         draw_mechanics_bar(0x56, 0x3a, 1);
         setup_item_changed(page_choice_1, page_choice_2, 1);
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             send_gear_ratios(page_choice_1, page_choice_2);
         }
     }

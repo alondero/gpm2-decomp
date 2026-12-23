@@ -3,16 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
 extern int live_results_context;
-extern int network_player;
-extern int network_mode;
 extern int race_list_owner;
 extern char roll_row;
 extern int roll_y;
@@ -43,10 +36,10 @@ void show_live_results_page(int context)
 {
     unsigned int data;
 
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         remove_system_menu();
     }
-    if (((network_mode != 0) && (network_player == 0)) && (context == 0xc)) {
+    if (((network.mode != 0) && (network.player == 0)) && (context == 0xc)) {
         set_start_fuel(0);
         send_team_cars(1);
         wait_for_messages(0x4b0);
@@ -61,16 +54,16 @@ void show_live_results_page(int context)
     load_backdrop("dumgame.pcx", 0x104);
     open_page((void *)draw_live_results_page, (void *)live_results_page_action, (void *)no_key_action);
     add_control(2, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
-    if (((network_mode != 0) && (network_player != 0)) && ((session_started == 0 && (context == 0xc))))
+    if (((network.mode != 0) && (network.player != 0)) && ((session_started == 0 && (context == 0xc))))
     {
         disable_control(control_count - 1);
     }
-    if (((network_mode != 0) && (context == 2)) &&
-        ((race_list_owner != 200 && (network_player != race_list_owner)))) {
+    if (((network.mode != 0) && (context == 2)) &&
+        ((race_list_owner != 200 && (network.player != race_list_owner)))) {
         disable_control(control_count - 1);
     }
     show_page(0);
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         (*(unsigned char *)((char *)&results_roll_step)) = 2;
         start_page_timer((void *)scroll_race_results, 1);
         scroll_race_results();

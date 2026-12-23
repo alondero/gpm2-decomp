@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 #include "result.h"
 #include "car.h"
 #include "team.h"
@@ -11,9 +12,6 @@ typedef int code();
 
 extern unsigned int dde_queue_place;
 extern int packet_count;
-extern unsigned int network_player;
-extern int network_players;
-extern int network_mode;
 extern unsigned char scrutineer_picture_shown;
 extern int page_choice_1;
 extern int control_pictures;
@@ -62,7 +60,7 @@ void show_scrutineering_page(void)
     fade_to_black((void *)no_key_action);
     open_page((void *)draw_scrutineering_page, (void *)scrutineering_page_action, (void *)no_key_action);
     add_control(2, "", 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         disable_control(1);
         packet_count = 0;
         dde_queue_place = 0;
@@ -70,10 +68,10 @@ void show_scrutineering_page(void)
         dde_is_ready = 1;
     }
     show_page_busy(0);
-    the_first = (int)race_finishers[0].car;
-    this_second = (int)race_finishers[1].car;
-    third_2 = (int)race_finishers[2].car;
-    if ((network_mode != 0) && (network_player == 0)) {
+    the_first = (int)race_finishers.rows[0].car;
+    this_second = (int)race_finishers.rows[1].car;
+    third_2 = (int)race_finishers.rows[2].car;
+    if ((network.mode != 0) && (network.player == 0)) {
         the_packet[0] = 0x4e;
         the_packet[1] = 0;
         the_packet[2] = 2;
@@ -81,7 +79,7 @@ void show_scrutineering_page(void)
         the_packet[4] = 0;
         the_packet[5] = 0;
         the_packet[6] = 0;
-        for (loop_j = 0; loop_j < network_players; loop_j = loop_j + 1) {
+        for (loop_j = 0; loop_j < network.players; loop_j = loop_j + 1) {
             if (cars[the_first].team == loop_j) {
                 the_packet[2] = 2;
             }
@@ -109,16 +107,16 @@ void show_scrutineering_page(void)
         }
     }
     wait_for_network(2000);
-    if ((network_mode != 0) && (network_player == 0)) {
+    if ((network.mode != 0) && (network.player == 0)) {
         wait_for_network(5000);
     }
     start_page_timer((void *)draw_next_scrutineer, 5);
-    if (network_mode != 0) {
-        if (network_player == 0) {
+    if (network.mode != 0) {
+        if (network.player == 0) {
             tail_2[0] = 3;
-            tail_2[1] = (int)race_finishers[0].car;
-            tail_2[2] = (int)race_finishers[1].car;
-            tail_2[3] = (int)race_finishers[2].car;
+            tail_2[1] = (int)race_finishers.rows[0].car;
+            tail_2[2] = (int)race_finishers.rows[1].car;
+            tail_2[3] = (int)race_finishers.rows[2].car;
             send_packet(0x1d, 0, 0xfe, 0, tail_2, 0x10);
             send_packet_251();
             active_control = 1;

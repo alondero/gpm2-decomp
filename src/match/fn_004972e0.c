@@ -9,15 +9,16 @@
 #undef rand
 #undef sprintf
 #undef strcpy
-#include "text.h"
-#include "rules.h"
-#include "coverage.h"
-#include "lap.h"
-#include "testing.h"
-#include "result.h"
 #include "track.h"
-#include "car.h"
+#include "coverage.h"
+#include "testing.h"
+#include "rules.h"
+#include "result.h"
+#include "lap.h"
+#include "network_state.h"
 #include "driver.h"
+#include "car.h"
+#include "text.h"
 #include "team.h"
 
 extern int unused_0;
@@ -25,29 +26,31 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int network_player;
-extern int network_mode;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern short track_number;
 extern short focus_car;
-extern short leader_lap;
-extern char lap_positions;
 extern short first_finisher;
 extern char car_incident;
-extern short cars_finished;
-extern short track_points;
-extern short race_view_on;
-extern unsigned char session_type;
-extern unsigned short race_flags;
-extern int coverage_queue_length;
-extern short cars_on_track;
-extern short two_cars_view_on;
-extern short DAT_0069cf0e;
-extern short race_index;
-extern char text_buffer[];
-extern short player_team;
 extern int main_window;
+extern short track_points;
+extern char lap_positions;
+extern short race_view_on;
+extern short cars_on_track;
 extern int app_instance;
-extern short track_number;
 extern short lap_record_broken;
+extern int coverage_queue_length;
+extern short two_cars_view_on;
+extern short player_team;
+extern unsigned char session_type;
+extern short cars_finished;
+extern short DAT_0069cf0e;
+extern short leader_lap;
+extern char text_buffer[];
+extern short race_index;
+extern unsigned short race_flags;
 unsigned char * driver_name(int driver);
 int setup_becomes_known(int team, int seat);
 int update_race_panel(unsigned int mask, unsigned int now);
@@ -80,15 +83,15 @@ int strcpy();
 
 char finish_lap(int car)
 {
-    char text_d[100];
-    char text_4[100];
-    int k;
     int j;
     int this_car;
-    int this_other_car;
-    unsigned char *lap;
-    unsigned char *the_lap;
     char this_text[100];
+    int this_other_car;
+    char text_d[100];
+    unsigned char *lap;
+    char text_4[100];
+    unsigned char *the_lap;
+    int k;
 
     the_lap = &lap_times[car][(unsigned int)cars[car].lap];
     lap = &race_time_at_lap[car][(unsigned int)cars[car].lap];
@@ -174,7 +177,7 @@ char finish_lap(int car)
     }
     if ((short)leader_lap < (short)(unsigned short)cars[car].lap) {
         leader_lap = (unsigned short)cars[car].lap;
-        if (((network_mode != 0) && (network_player == 0)) && (session_type == 5)) {
+        if (((network.mode != 0) && (network.player == 0)) && (session_type == 5)) {
             send_race_action(1, 0, 0x65, leader_lap, 0);
             update_race_panel(1, 1);
         }
@@ -258,7 +261,7 @@ char finish_lap(int car)
                     report_incident(9, this_car, 0xffffffff);
                     sprintf(this_text, load_text(0x2309),
                         driver_name((int)cars[this_car].driver));
-                    if (network_mode != 0) {
+                    if (network.mode != 0) {
                         send_race_text(1, 0xfb, main_window, this_text, load_text(0x2308), 0);
                     }
                     else {
@@ -291,27 +294,27 @@ char finish_lap(int car)
         cars[car].team;
     race_times[car].laps =
         (unsigned short)cars[car].lap;
-    if (((network_mode != 0) && (network_player == 0)) &&
+    if (((network.mode != 0) && (network.player == 0)) &&
         (teams[cars[car].team].control == 1)) {
         send_race_action(0, car, 0x6b, 0, 0);
     }
     if (1 < cars[car].lap) {
         race_times[car].fraction =
-            (race_times[car].fraction * 1) +
+            race_times[car].fraction +
             cars[car].lap_fraction;
         while (race_times[car].fraction >= 1000) {
             race_times[car].fraction -= 1000;
             race_times[car].seconds++;
         }
         race_times[car].seconds =
-            (race_times[car].seconds * 1) +
+            race_times[car].seconds +
             cars[car].lap_seconds;
         while (race_times[car].seconds >= 0x3c) {
             race_times[car].seconds -= 0x3c;
             race_times[car].minutes++;
         }
         race_times[car].minutes =
-            (race_times[car].minutes * 1) +
+            race_times[car].minutes +
             cars[car].lap_minutes;
         while (race_times[car].minutes >= 0x3c) {
             race_times[car].minutes -= 0x3c;
@@ -428,7 +431,7 @@ lap_valid_done:
                         play_commentary(0x49, 0, 2, (int)drivers[cars[car].driver].id, 0, 0, 0);
                     }
                 }
-                add_race_time(&qualifying_times[0], car, 0,
+                add_race_time(&qualifying_times, car, 0,
                     (int)cars[car].lap_minutes,
                     (int)cars[car].lap_seconds,
                     (int)cars[car].lap_fraction, 0);
@@ -462,7 +465,7 @@ lap_valid_done:
                     (int)cars[car].best_seconds,
                     (int)cars[car].best_fraction);
             }
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 send_race_text(1, 0xfb, main_window, text_4, load_text(0x23ad), 0);
             }
             else {
@@ -508,7 +511,7 @@ lap_valid_done:
                     (int)cars[car].best_fraction);
             }
             lap_record_broken = 1;
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 send_race_text(1, 0xfb, main_window, text_d, load_text(0x23ad), 0);
             }
             else {
@@ -563,7 +566,7 @@ lap_valid_done:
             if (session_type == 5) {
                 cars[car].state = 0x87;
                 cars_finished++;
-                add_race_time(&race_finishers[0], car, (int)cars[car].race_hours
+                add_race_time(&race_finishers, car, (int)cars[car].race_hours
                     , (int)cars[car].race_minutes,
                     (int)cars[car].race_seconds,
                     (int)cars[car].race_fraction,
@@ -636,7 +639,7 @@ lap_valid_done:
         plan_incident(car, (rand() * 5) / 0x7fff + 5);
     }
     refresh_windows();
-    if (((network_mode != 0) && (network_player == 0)) &&
+    if (((network.mode != 0) && (network.player == 0)) &&
         (teams[cars[car].team].control == 1)) {
         send_race_action(1, car, 0x69, 0, 0);
     }

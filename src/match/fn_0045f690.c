@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045f690.
 
+#include "network_state.h"
 #include "text.h"
 
 extern int app_instance;
-extern int network_mode;
 extern char text_buffer[];
 extern char unsaved_changes;
 extern char draw_externals_page[];
@@ -140,7 +140,7 @@ void copy_plans_panel_action(void)
             return;
         }
         else {
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 send_car_setup(0xfe, page_choice_1, page_choice_2);
             }
             flag_3 = 1;

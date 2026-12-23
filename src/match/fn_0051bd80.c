@@ -9,21 +9,11 @@
 #include "result.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
 extern unsigned char roll_row;
 extern unsigned char last_grand_prix;
 extern int roll_y;
 extern unsigned char roll_length;
 extern unsigned char team_names;
-extern short qualifying_count;
 extern unsigned char text_buffer[];
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
@@ -66,7 +56,7 @@ counter_reset_done:
     if (0x1a < roll_length) {
         roll_length = 0x1a;
     }
-    roll_length = (qualifying_count * 1) < (int)(unsigned int)roll_length ? (qualifying_count * 1) : (int)(unsigned int)roll_length;
+    roll_length = qualifying_times.count < roll_length ? qualifying_times.count : roll_length;
     if ((int)(unsigned char)roll_length == index_6) {
         roll_row = 0;
         index_6 = (int)(unsigned char)roll_row;
@@ -74,8 +64,8 @@ counter_reset_done:
     i = 0x46;
     for (the_counter = 0; the_counter < 8; the_counter = the_counter + 1) {
         if ((int)(unsigned char)roll_length > index_6) {
-            this_participant = (int)qualifying_times[index_6].driver;
-            this_record = (int)qualifying_times[index_6].team;
+            this_participant = (int)qualifying_times.rows[index_6].driver;
+            this_record = (int)qualifying_times.rows[index_6].team;
             the_name = last_name(driver_name(this_participant));
             draw_picture(index_6, 0x32, i - 3, 0x21, 0x21, scratch_buffer);
             draw_picture(teams[this_record].livery, 0x136, i, 0x80, 0x1e, graphics_buffer);

@@ -5,21 +5,26 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
-#include "text.h"
+#include "team.h"
+#include "lap.h"
 #include "result.h"
 #include "car.h"
-#include "lap.h"
-#include "team.h"
+#include "text.h"
 
-extern short focus_car;
-extern char car_incident;
-extern short cars_finished;
-extern char team_names;
-extern char text_buffer[];
-extern char text_colour;
-extern int graphics_buffer;
-extern int app_instance;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern int scratch_buffer;
+extern char text_colour;
+extern int app_instance;
+extern char team_names;
+extern short cars_finished;
+extern char text_buffer[];
+extern short focus_car;
+extern int graphics_buffer;
+extern char car_incident;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
@@ -34,30 +39,30 @@ int sprintf();
 
 void draw_cars_near_page(void)
 {
-    int behind_8;
-    int this_picture;
-    int car_m;
-    int time_ahead_8;
-    int number_3;
-    char this_text[152];
-    int b;
-    int driver_4;
-    struct lap_time gap_4;
-    int own_place_4;
-    int race_time[39];
-    int n;
-    int hours;
-    unsigned int number_6;
-    int this_other_car;
-    int seconds_3;
-    int laps_2[39];
-    int team_l;
-    int swap_9;
-    int k;
-    int the_shown_fraction;
-    int the_quotient;
-    int car_order[39];
     unsigned int the_name;
+    int own_place_4;
+    int this_other_car;
+    int the_shown_fraction;
+    int hours;
+    int number_3;
+    int n;
+    int b;
+    char this_text[152];
+    unsigned int number_6;
+    int the_quotient;
+    int race_time[39];
+    int swap_9;
+    int behind_8;
+    int car_m;
+    int driver_4;
+    int laps_2[39];
+    int k;
+    int time_ahead_8;
+    struct lap_time gap_4;
+    int seconds_3;
+    int car_order[39];
+    int this_picture;
+    int team_l;
 
     for (this_other_car = 0; this_other_car < 0x27; this_other_car = this_other_car + 1) {
         car_order[this_other_car] = this_other_car;

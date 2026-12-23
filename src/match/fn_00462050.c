@@ -1,33 +1,22 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00462050.
 
-#include "text.h"
 #include "team.h"
+#include "text.h"
 
 extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int page_choice_1;
-extern char text_buffer[];
-extern short player_team;
-extern char text_colour;
-extern int app_instance;
+extern int draw_bar();
 extern int draw_text();
+extern int app_instance;
+extern short player_team;
+extern int sprintf();
 extern int draw_centred_text();
 extern int show_area();
-extern int draw_bar();
 extern int restore_area();
+extern char text_colour;
+extern char text_buffer[];
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
-extern int sprintf();
+extern int page_choice_1;
 
 void draw_manufacturing_row(int row, int redraw)
 {

@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 #include "text.h"
 
-extern unsigned int network_player;
 extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 int no_key_action(void);
@@ -26,14 +26,14 @@ void open_telemetry_windows(void)
     int this_second[4] = {0x80000000, 0x80000000, 0x13a, 0xe2};
 
     if (open_window(3, the_first, load_text(0x25ef), 0x24, draw_telemetry_window, no_key_action, 0) != 0) {
-        send_race_action(0, 0, 0xc, 1, network_player);
+        send_race_action(0, 0, 0xc, 1, network.player);
         load_page_picture("racepan2.pcx", 0, 0, 0x280, 0x1cc, 0x14);
         draw_zone_strip();
         save_screen();
         show_page(0);
     }
     if (open_window(7, this_second, load_text(0x25f0), 0x24, draw_course_window, no_key_action, 0) != 0) {
-        send_race_action(0, 0, 0xc, 5, network_player);
+        send_race_action(0, 0, 0xc, 5, network.player);
         load_page_picture("racepan2.pcx", 0, 0, 0x280, 0x1cc, 0x14);
         draw_race_name_bar();
         draw_course();

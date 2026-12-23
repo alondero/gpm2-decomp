@@ -7,22 +7,20 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
-#include "text.h"
 #include "team.h"
+#include "text.h"
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern unsigned char team_names;
-extern unsigned char engine_names;
-extern unsigned int panel_y;
-extern unsigned char text_buffer[];
 extern short player_team;
+extern unsigned int panel_y;
 extern char text_colour;
-extern unsigned int page_subject;
-extern unsigned int panel_x;
+extern unsigned char text_buffer[];
 extern unsigned int app_instance;
+extern unsigned char engine_names;
+extern unsigned char team_names;
+extern unsigned int panel_x;
+extern unsigned int page_subject;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -31,9 +29,9 @@ int strcpy();
 
 void draw_engine_row(unsigned int engine, int redraw)
 {
+    int selected_8;
     int row_2;
     char this_text[200];
-    int selected_8;
     int the_row_y;
 
     the_row_y = engine * 0x12 + 0x32;

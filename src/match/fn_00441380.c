@@ -5,27 +5,17 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern char chosen_value[];
-extern int page_choice_2;
-extern int page_choice_3;
-extern int panel_control;
-extern int close_panel();
-extern int show_customise_engine_panel();
-extern int draw_swap_team_row();
-extern int find_designer();
-extern int find_engineer();
 extern int find_mechanic();
+extern int panel_control;
+extern int page_choice_3;
 extern int find_commercial_manager();
+extern int page_choice_2;
+extern int show_customise_engine_panel();
+extern int close_panel();
+extern int draw_swap_team_row();
+extern int find_engineer();
+extern int find_designer();
+extern char chosen_value[];
 
 void swap_team_panel_action(void)
 {

@@ -1,11 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00415b20.
 
+#include "network_state.h"
 #include "driver.h"
 #include "team.h"
 
-extern int network_player;
-extern int network_mode;
 extern int page_choice_2;
 extern char unsaved_changes;
 extern unsigned char chosen_seat;
@@ -31,7 +30,7 @@ void driver_new_role_panel_action(void)
     case 0:
         if (chosen_seat == page_choice_2) {
             close_panel(0);
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 show_page(0);
             }
         }
@@ -69,8 +68,8 @@ void driver_new_role_panel_action(void)
             else if (4 < drivers[first].morale) {
                 drivers[first].morale = 4;
             }
-            if (network_mode != 0) {
-                if (network_player != 0) {
+            if (network.mode != 0) {
+                if (network.player != 0) {
                 }
             }
             send_three_numbers(first, 0xb, 1);

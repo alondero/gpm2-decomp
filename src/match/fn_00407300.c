@@ -12,11 +12,10 @@ extern int unused_5;
 extern int unused_6;
 extern int unused_7;
 extern int unused_8;
-extern int unused_9;
 extern int (*panel_handler)();
+extern int panel_control;
 extern int pressed_key;
 extern int panel_control_count;
-extern int panel_control;
 int draw_panel_control(int control, unsigned char flags);
 unsigned int key_matches(unsigned int key, unsigned int shortcut);
 

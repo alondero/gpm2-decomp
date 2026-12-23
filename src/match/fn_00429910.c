@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00429910.
 
+#include "network_state.h"
 #include "team.h"
 #include "staff.h"
 #include "driver.h"
 
-extern int network_mode;
 extern char page_text;
 extern int page_choice_1;
 extern int page_choice_3;
@@ -47,7 +47,7 @@ void sign_contract(void)
         the_other_driver = put_driver_in_seat(page_choice_1, (int)player_team, page_choice_3,
             atol(&page_text + 0x32), atoi(&page_text + 0x64),
             atol(&page_text + 0x96), atol(&page_text + 0xc8));
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             memcpy(the_packet.buffer_2, &drivers[page_choice_1], 0xae);
             the_packet.driver = (unsigned char)page_choice_1;
             the_packet.kind = 0;
@@ -100,7 +100,7 @@ void sign_contract(void)
                 &commercial_manager_names + page_choice_1 * 0x14);
             break;
         }
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             memcpy(this_packet.buffer, &teams[player_team].contracts[staff_kind - 4], 0x34);
             this_packet.team = (unsigned char)player_team;
             this_packet.role = staff_kind - 4;

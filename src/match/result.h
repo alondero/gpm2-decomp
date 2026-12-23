@@ -1,14 +1,16 @@
-/* Results and times of a session: five tables with two kinds of row.
+/* Results and times of a session: six tables with two kinds of row.
  *
- * race_results is 39 records at virtual address 0x0066dc40; the save file writes all
- * 0x222 bytes. race_finishers is 30 records at 0x0069cbb0, saved with the count behind it.
- * FUN_004c5be0 copies one to the other and turns the four time members into thousandths
- * of a second. The podium screen FUN_004a7c00 reads the first three rows, and the
- * result screens FUN_004e8710 and FUN_004eb900 read race_results. Both have rows in finishing order.
+ * race_results is 39 records at virtual address 0x0066dc40; the save file writes all 0x222 bytes. The podium
+ * screen FUN_004a7c00 reads the first three rows of race_finishers, and the result screens FUN_004e8710 and
+ * FUN_004eb900 read race_results. Both have rows in finishing order.
  *
- * qualifying_times is 30 records at 0x006b1ca0 in order of time, saved with the count behind it;
- * FUN_00522da0 fills a row. race_times at 0x00651250 and last_lap_times at 0x00638810 have a row
- * for each of the 39 cars, in the order of cars; FUN_004972e0 fills them when a car ends a lap.
+ * race_finishers at 0x0069cbb0, qualifying_times at 0x006b1ca0 and fastest_pit_times at 0x0069cf30 are 30 records
+ * and the number of rows in use: the save file, the network and add_race_time (FUN_00522da0) treat all 0x30e bytes
+ * as one. record_race_result (FUN_004c5be0) copies race_finishers to race_results and turns the four time members
+ * into thousandths of a second. qualifying_times is in order of time.
+ *
+ * race_times at 0x00651250 and last_lap_times at 0x00638810 have a row for each of the 39 cars, in the order of
+ * cars; FUN_004972e0 fills them when a car ends a lap.
  */
 #ifndef RESULT_H
 #define RESULT_H
@@ -39,17 +41,23 @@ struct finisher {
     char unknown_14[6];                 /* +0x14 */
 };
 
+struct finisher_list {
+    struct finisher rows[30];           /* +0x000 */
+    short count;                        /* +0x30c rows in use */
+};
+
 #pragma pack(pop)
 
 extern struct race_result race_results[39];
-extern struct finisher race_finishers[30];
-extern struct finisher qualifying_times[30];
+extern struct finisher_list race_finishers;
+extern struct finisher_list qualifying_times;
+extern struct finisher_list fastest_pit_times;
 extern struct race_result race_times[39];
 extern struct race_result last_lap_times[39];
 
 /* Unused. They round this header up to a whole number of the compiler's symbol blocks, so that
  * including it leaves operand order alone. `python tools/match_read.py padding` works out how many. */
 extern int result_padding_0, result_padding_1, result_padding_2, result_padding_3, result_padding_4,
-    result_padding_5, result_padding_6, result_padding_7, result_padding_8, result_padding_9;
+    result_padding_5, result_padding_6, result_padding_7;
 
 #endif

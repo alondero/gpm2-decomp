@@ -13,7 +13,6 @@
 
 extern unsigned char roll_length;
 extern unsigned char team_names;
-extern unsigned short qualifying_count;
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
@@ -51,7 +50,7 @@ void show_received_qualifying_times(unsigned char *name)
     draw_picture(this_cursor[1] + 0x4e, 0x140, 0x176, 0x14, 0x14, icon_bar_pictures);
     draw_text(load_text(this_cursor[1] + 0x267b), 0x159, 0x178, 0);
     this_count = (unsigned int)*this_cursor;
-    qualifying_count = (unsigned short)this_count;
+    qualifying_times.count = (unsigned short)this_count;
     for (this_row = 0; this_row < ((int)(unsigned int)this_count); this_row = this_row + 1) {
         this_cursor = this_cursor + 8;
         if (this_row >= 0xd) {
@@ -67,7 +66,7 @@ void show_received_qualifying_times(unsigned char *name)
         else {
             sprintf(text_9, "%.2d.", this_row + 1);
         }
-        qualifying_times[this_row].qualified = (unsigned short)this_cursor[3];
+        qualifying_times.rows[this_row].qualified = (unsigned short)this_cursor[3];
         if (this_cursor[3] == 1) {
             if (teams[(unsigned int)this_cursor[1]].control == 1) {
                 text_colour = 0xdc;
@@ -90,12 +89,12 @@ void show_received_qualifying_times(unsigned char *name)
             sprintf(text_9, "%.2d:%.2d.%.3d", (unsigned int)this_cursor[4], (unsigned int)this_cursor[5],
                 (int)*(short *)(this_cursor + 6));
         }
-        qualifying_times[this_row].driver = (unsigned short)this_cursor[0];
-        qualifying_times[this_row].team = (unsigned short)this_cursor[1];
-        qualifying_times[this_row].minutes = (unsigned short)this_cursor[4];
-        qualifying_times[this_row].seconds = (unsigned short)this_cursor[5];
-        qualifying_times[this_row].fraction = *(unsigned short *)(this_cursor + 6);
-        qualifying_times[this_row].car = (unsigned short)this_cursor[2];
+        qualifying_times.rows[this_row].driver = (unsigned short)this_cursor[0];
+        qualifying_times.rows[this_row].team = (unsigned short)this_cursor[1];
+        qualifying_times.rows[this_row].minutes = (unsigned short)this_cursor[4];
+        qualifying_times.rows[this_row].seconds = (unsigned short)this_cursor[5];
+        qualifying_times.rows[this_row].fraction = *(unsigned short *)(this_cursor + 6);
+        qualifying_times.rows[this_row].car = (unsigned short)this_cursor[2];
         draw_text(text_9, f + 0xe0, g, 0);
     }
     show_area(0, 0, 0x280, 0x1cc);
@@ -106,8 +105,8 @@ void show_received_qualifying_times(unsigned char *name)
             sprintf(text_9, load_text(0x3b10), driver_name((unsigned int)this_cursor[0]), (unsigned int)this_cursor[4], (unsigned int)this_cursor[5],
                 (int)*(short *)(this_cursor + 6));
         }
-        *(unsigned char *)&qualifying_count = (unsigned char)this_count;
-        roll_length = (unsigned char)qualifying_count;
+        *(unsigned char *)&qualifying_times.count = (unsigned char)this_count;
+        roll_length = (unsigned char)qualifying_times.count;
         set_cursor(0x7f00);
     }
 }

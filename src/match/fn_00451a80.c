@@ -3,22 +3,21 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#include "text.h"
 #include "rules.h"
 #include "engine.h"
 #include "team.h"
+#include "text.h"
 
-extern int unused_0;
-extern int page_choice_2;
 extern char team_names;
-extern char engine_names;
-extern short race_index;
-extern char manufacturer_names;
-extern char text_buffer[];
-extern short player_team;
-extern char text_colour;
+extern int page_choice_2;
 extern int page_subject;
 extern int app_instance;
+extern char engine_names;
+extern char text_buffer[];
+extern short race_index;
+extern char text_colour;
+extern short player_team;
+extern char manufacturer_names;
 extern unsigned char *rating_bars;
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
@@ -34,9 +33,9 @@ int draw_contract_details(int supplier, unsigned int text, unsigned int races);
 void draw_engine_details(int redraw)
 {
     int value_4;
-    int this_driverloop;
     char bitmap_3[1024];
     int coord_9;
+    int this_driverloop;
     int p;
     int this_icons;
     char filename_6[152];

@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00539830.
 
-extern char network_players;
+
+#include "network_state.h"
 
 char player_count(void)
 {
-    return network_players;
+    return network.players;
 }

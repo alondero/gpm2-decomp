@@ -1,14 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d0cc0.
 
+#include "network_state.h"
 #include "text.h"
 #include "control.h"
 #include "engine.h"
 #include "chassis.h"
 #include "team.h"
 
-extern int network_player;
-extern int network_mode;
 extern short page_context;
 extern unsigned char season_number;
 extern char text_buffer[];
@@ -69,7 +68,7 @@ void buy_parts_page_action(void)
             show_message(main_window, load_text(0x26f8), load_title(0x26ef), 0);
         }
         if (page_context == 0xa) {
-            if (network_mode != 0 && network_player != 0) {
+            if (network.mode != 0 && network.player != 0) {
                 send_team_details(0xfe, player_team);
             }
             next_event();

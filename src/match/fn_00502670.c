@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502670.
 
+#include "network_state.h"
 #include "text.h"
 
 extern char app_title[];
@@ -8,7 +9,6 @@ extern char draw_illegal_car_letter_page[];
 extern int arriving_sent;
 extern int arriving_done;
 extern int packet_count;
-extern int network_player;
 extern int page_draw;
 extern char stages_to_play;
 extern int illegal_letter_number;
@@ -94,7 +94,7 @@ void finish_network_transfer(int transfer)
             if (transfer_came != 0) {
                 show_message(main_window, load_text(0x3b26), app_title, 0);
                 if (ui_mode == 0xb && page_draw == (int)draw_illegal_car_letter_page && illegal_letter_number == 0xa) {
-                    player_team = network_player;
+                    player_team = network.player;
                     show_main_page();
                 }
             }

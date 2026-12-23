@@ -1,10 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005387b0.
 
+#include "network_state.h"
 #include "network.h"
 
-extern int network_player;
-extern int network_players;
 extern int chosen_session;
 extern int direct_play_options;
 extern int own_direct_play_player;
@@ -32,10 +31,10 @@ int open_direct_play(int session_name, int is_joining)
         if (the_result < 0) {
             return 0;
         }
-        network_player = 0;
+        network.player = 0;
         the_result = create_direct_play_player((int)&own_direct_play_player, (int)(link_players[0].name), 0, 0, 0);
-        link_players[network_player].team = 0;
-        link_players[network_player].is_host = 1;
+        link_players[network.player].team = 0;
+        link_players[network.player].is_host = 1;
     } else {
         set_cursor(0x7f00);
         if (show_sessions_dialog() == 0) {
@@ -51,8 +50,8 @@ int open_direct_play(int session_name, int is_joining)
         return 0;
     }
     link_players[0].connection = own_direct_play_player;
-    network_players++;
-    sprintf(this_text, "num=%d", network_players);
+    network.players++;
+    sprintf(this_text, "num=%d", network.players);
     no_action(this_text);
     start_link_poll_timer(0);
     return 1;

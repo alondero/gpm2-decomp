@@ -2,20 +2,23 @@
 // Oracle function at virtual address 0x00505fb0.
 
 #include "team.h"
+#include "network_state.h"
 
-extern int network_player;
-extern int network_players;
-extern char team_names[];
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
 extern int main_window;
-extern int chat_key;
-extern int chat_key_is_on;
-extern int chat_to_top_on_message;
-extern int chat_ping_on_message;
-extern int chat_centre_on_message;
-extern int chat_to_back_after_sending;
 extern int chat_ping_after_sending;
+extern int chat_ping_on_message;
 extern int chat_is_centred;
+extern char team_names[];
 extern unsigned char chat_targets;
+extern int chat_key_is_on;
+extern int chat_to_back_after_sending;
+extern int chat_centre_on_message;
+extern int chat_key;
+extern int chat_to_top_on_message;
 extern int centre_window();
 __declspec(dllimport) int __stdcall CheckDlgButton(int, int, int);
 __declspec(dllimport) int __stdcall EndDialog(int, int);
@@ -50,7 +53,7 @@ int __stdcall chat_options_dialog(int handle, int message, int wparam, int lpara
     case 0x110:
         centre_window(handle, main_window);
         for (_f.team = 0; _f.team < 4; _f.team++) {
-            if (((&network_players)[0] + 0) <= _f.team || ((&network_player)[0] + 0) == _f.team) {
+            if (network.players <= _f.team || network.player == _f.team) {
                 CheckDlgButton(handle, _f.team + 0x405, 2);
             }
             else {
@@ -61,7 +64,7 @@ int __stdcall chat_options_dialog(int handle, int message, int wparam, int lpara
                     CheckDlgButton(handle, _f.team + 0x405, 0);
                 }
             }
-            if (((&network_players)[0] + 0) > _f.team) {
+            if (network.players > _f.team) {
                 SetWindowTextA(GetDlgItem(handle, _f.team + 0x405), (int)(team_names + teams[_f.team].name * 0x14));
             }
         }
@@ -103,17 +106,17 @@ int __stdcall chat_options_dialog(int handle, int message, int wparam, int lpara
         case 0x406:
         case 0x407:
         case 0x408:
-            if (((&network_player)[0] + 0) == wparam - 0x405) {
+            if (network.player == wparam - 0x405) {
                 return 0;
             }
-            if (((&network_players)[0] + 0u) <= wparam - 0x405) {
+            if ((unsigned int)network.players <= wparam - 0x405) {
                 return 0;
             }
             CheckDlgButton(handle, wparam, IsDlgButtonChecked(handle, wparam) == 0 ? 1 : 0);
             break;
         case 1:
             _f.targets = 0;
-            for (_f.team = 0; ((&network_players)[0] + 0) > _f.team; _f.team++) {
+            for (_f.team = 0; network.players > _f.team; _f.team++) {
                 if (IsDlgButtonChecked(handle, _f.team + 0x405) != 0) {
                     _f.targets = (unsigned char)_f.targets | 1 << _f.team;
                 }

@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005082f0.
 
+#include "network_state.h"
+
 extern int closing_dialog;
 extern int closing_dialog_timer;
 extern int closing_packet_number;
-extern int link_title;
 extern int main_window;
 void centre_window(int handle, int other_handle);
 int send_packet();
@@ -27,7 +28,7 @@ int __stdcall closing_dialog_proc(int dialog, unsigned int message, int wparam, 
     case 0x110:
         closing_dialog = dialog;
         centre_window(dialog, main_window);
-        SetWindowTextA(dialog, link_title);
+        SetWindowTextA(dialog, network.title);
         ShowWindow(dialog, 5);
         closing_dialog_timer = SetTimer(dialog, 1, 0x7d0, 0);
         return 1;

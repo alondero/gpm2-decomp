@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044d1e0.
 
+#include "network_state.h"
+
 extern char window_title_prefix[];
 extern int session_details;
 extern char link_choice[];
-extern char network_player;
 extern int link_teams_dialog_handle;
 extern int main_window;
 extern int run_timer();
@@ -58,7 +59,7 @@ int __stdcall link_teams_dialog(int handle, int param_2, int timer, int param_4)
             switch ((unsigned int)timer >> 0x10 & 0xffff) {
             case 1:
                 packet_n.data = 4;
-                packet_n.player = network_player;
+                packet_n.player = network.player;
                 packet_n.wparam = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
                 packet_n.wparam = SendDlgItemMessageA(handle, 0x3f5, 0x150, packet_n.wparam, 0);
                 send_link_packet(0xfc, (int)&packet_n.data, 3);

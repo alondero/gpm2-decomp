@@ -3,14 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 #include "transport.h"
 #include "car.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern unsigned int network_player;
-extern unsigned int network_mode;
 extern short focus_car;
 extern unsigned char pit_is_busy;
 extern unsigned char session_type;
@@ -52,7 +49,7 @@ void send_car_out(unsigned int seat, int team)
     cars[this_result].hidden = 0;
     cars[this_result].field_506 = 0;
     cars[this_result].pit_request = 0;
-    if ((network_mode != 0) && (network_player != 0)) {
+    if ((network.mode != 0) && (network.player != 0)) {
         send_race_action(0, this_result, 5, (int)cars[this_result].pit_request, 0);
     }
     cars[this_result].flags =
@@ -69,14 +66,14 @@ void send_car_out(unsigned int seat, int team)
     }
 session_flags:
     ;
-    if ((network_mode != 0) && (network_player != team)) goto skip_session;
+    if ((network.mode != 0) && (network.player != team)) goto skip_session;
     if (focus_car == this_result) {
         update_race_panel(0xffff, 1);
         draw_race_buttons(0, 1);
     }
 skip_session:
     ;
-    if ((network_mode != 0) && (network_player == 0)) {
+    if ((network.mode != 0) && (network.player == 0)) {
         send_race_action(1, this_result, 0x70, (int)cars[this_result].state,
             cars[this_result].status);
     }

@@ -1,16 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046f100.
 
+#include "network_state.h"
 #include "chassis.h"
 
-extern int network_mode;
 int send_packet();
 
 void send_tyre_pressure(int team, int seat)
 {
     int data[3];
 
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         data[0] = team;
         data[1] = seat;
         data[2] = *(short *)((char *)&chassis[team][0].tyre_pressure + seat * 144);

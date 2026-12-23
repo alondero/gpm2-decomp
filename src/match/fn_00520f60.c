@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00520f60.
 
-extern int network_player;
-extern int network_mode;
+#include "network_state.h"
+
 extern short teams_to_run_count;
 extern short teams_run;
 extern unsigned char session_type;
@@ -32,7 +32,7 @@ void draw_session_progress(int done, int total, int now)
         if (now != 0) {
             show_area(x, y, 0x8d, 0x1c);
         }
-        if (network_mode != 0 && network_player == 0) {
+        if (network.mode != 0 && network.player == 0) {
             send_race_action(0, 0, 0x67, teams_run, teams_to_run_count);
         }
     }

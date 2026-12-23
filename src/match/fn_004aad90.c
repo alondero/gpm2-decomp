@@ -22,7 +22,7 @@ unsigned int * slowest_allowed_time(unsigned int *result)
         short unread;
     } record_7;
 
-    time_9 = (unsigned int)((int)qualifying_times[0].fraction + (qualifying_times[0].minutes * 0x3c + (int)qualifying_times[0].seconds) * 1000);
+    time_9 = (unsigned int)((int)qualifying_times.rows[0].fraction + (qualifying_times.rows[0].minutes * 0x3c + (int)qualifying_times.rows[0].seconds) * 1000);
     time_9 = time_9 * 0x6b;
     time_9 = time_9 / 100;
     record_7.minutes = (short)((unsigned int)time_9 / 60000);

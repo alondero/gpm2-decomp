@@ -71,7 +71,7 @@ void find_salary_ranges(void)
                 }
                 break;
             case 7:
-                tyre_2 = (int)(char)commercial_managers[the_inner].team;
+                tyre_2 = (int)commercial_managers[the_inner].team;
                 if (outer_3 < 5) {
                     the_value = commercial_managers[the_inner].assistant_salary[outer_3];
                     this_value2 = (int)commercial_managers[the_inner].assistants[outer_3];

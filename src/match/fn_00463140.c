@@ -5,31 +5,23 @@
 #include "part.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
+extern int page_choice_3;
+extern int page_button_pictures;
+extern int panel_y;
+extern char part_count[];
+extern int page_choice_1;
+extern int page_draw;
+extern int panel_control_count;
+extern char text_buffer[];
+extern unsigned char acquire_kind;
+extern char component_names[];
+extern int app_instance;
 extern char draw_driver_aids_page[];
+extern short player_team;
+extern int panel_x;
+extern int page_choice_2;
 extern unsigned char first_listed_component;
 extern unsigned char listed_components;
-extern unsigned char acquire_kind;
-extern int page_draw;
-extern int page_choice_1;
-extern int page_choice_2;
-extern int page_choice_3;
-extern int panel_y;
-extern char text_buffer[];
-extern short player_team;
-extern int page_button_pictures;
-extern int panel_x;
-extern int app_instance;
-extern int panel_control_count;
-extern char part_count[];
-extern char component_names[];
 extern int draw_panel_text();
 extern int draw_shadowed_picture();
 extern int frame_controls();
@@ -43,16 +35,16 @@ extern int sprintf();
 
 void draw_acquire_part_panel(void)
 {
+    char text_9[140];
+    int other_part_m;
+    int this_count;
+    int a;
     int rating_m;
     int c;
-    int this_amount;
-    char part_index[4];
-    int other_part_m;
-    int a;
     int the_colour;
     int x_a;
-    char text_9[140];
-    int this_count;
+    int this_amount;
+    char part_index[4];
 
     c = first_listed_component;
     other_part_m = 0;

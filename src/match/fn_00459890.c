@@ -3,12 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 #include "text.h"
 #include "control.h"
 #include "chassis.h"
 
-extern int unused_0;
-extern int network_mode;
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -124,7 +123,7 @@ void driver_aids_page_action(void)
                     draw_driver_aid(chosen_value(), 1);
                     draw_chassis_weight(page_choice_1, page_choice_2, 0xf, 0x31, 1);
                 }
-                if ((network_mode != 0) && (page_context == 0)) {
+                if ((network.mode != 0) && (page_context == 0)) {
                     row_4 = page_choice_1 * 3 + page_choice_2;
                     the_driver_aids = chassis[page_choice_1][page_choice_2].driver_aids;
                     send_car_action(0, row_4, 0xca, the_driver_aids, 0);

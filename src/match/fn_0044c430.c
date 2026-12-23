@@ -3,14 +3,9 @@
 
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern unsigned int page_choice_1;
 extern unsigned char chosen_link_team;
 extern unsigned char team_names;
+extern unsigned int page_choice_1;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_panel_title(int as_heading);
 int frame_controls(int first, int last, unsigned int flags);

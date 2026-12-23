@@ -1,35 +1,35 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00532e50.
 
+#include "network_state.h"
 #include "result.h"
-#include "car.h"
 #include "chassis.h"
+#include "car.h"
 
-extern char draw_internals_page[];
-extern char draw_externals_page[];
-extern char draw_driver_aids_page[];
-extern char draw_car_setup_page[];
-extern char draw_start_lights_page[];
-extern char light_next_start_light[];
-extern int network_player;
-extern short focus_car;
-extern short leader_lap;
-extern char weather_now;
-extern char lap_time_watchers[];
-extern char player_focus_cars[];
-extern char race_speed;
-extern short teams_to_run_count;
-extern short teams_run;
-extern char target_weather;
-extern char session_type;
-extern short two_cars_view_on;
-extern char session_started;
-extern int page_draw;
-extern int page_choice_1;
-extern int page_choice_2;
-extern char stages_to_play;
 extern char ui_mode;
+extern short teams_run;
+extern char draw_internals_page[];
+extern char lap_time_watchers[];
+extern int page_choice_2;
+extern char session_started;
+extern char player_focus_cars[];
+extern char session_type;
+extern char race_speed;
+extern int page_draw;
+extern char draw_start_lights_page[];
+extern int page_choice_1;
+extern short focus_car;
+extern char draw_driver_aids_page[];
+extern short two_cars_view_on;
 extern int main_window;
+extern short teams_to_run_count;
+extern char light_next_start_light[];
+extern short leader_lap;
+extern char target_weather;
+extern char weather_now;
+extern char draw_externals_page[];
+extern char stages_to_play;
+extern char draw_car_setup_page[];
 extern int start_page_timer();
 extern int show_page();
 extern int load_external_part_pictures();
@@ -58,19 +58,19 @@ extern int send_view_5();
 
 void run_race_action(int buffer)
 {
-    int this_other_team;
     char other_part_l[4];
-    int seat_4;
     int team_3;
-    int seat_6;
-    int other_seat_5;
     int first_value;
+    int seat_6;
+    int this_part;
+    int this_buffer;
+    int other_car_6;
+    int other_seat_5;
+    int this_other_team;
+    int seat_4;
     int car_4;
     int the_component;
     int action_5;
-    int this_buffer;
-    int this_part;
-    int other_car_6;
 
     car_4 = *(int *)(buffer);
     buffer += 4;
@@ -172,7 +172,7 @@ void run_race_action(int buffer)
             this_other_team = car_4 / 3;
             seat_4 = car_4 % 3;
             chassis[this_other_team][seat_4].driver_aids = *(int *)(buffer);
-            if (page_choice_1 == this_other_team && (page_choice_2 + 0) == seat_4 && page_draw == (int)draw_driver_aids_page) {
+            if (page_choice_1 == this_other_team && page_choice_2 == seat_4 && page_draw == (int)draw_driver_aids_page) {
                 show_page(0);
             }
             return;
@@ -285,7 +285,7 @@ void run_race_action(int buffer)
             buffer += 4;
             last_lap_times[car_4].fraction = *(int *)(buffer);
             buffer += 4;
-            if (cars[car_4].team == network_player) {
+            if (cars[car_4].team == network.player) {
             }
             return;
         case 0x6f:
@@ -308,7 +308,7 @@ void run_race_action(int buffer)
             other_car_6 = *(int *)(buffer);
             buffer += 4;
             *(char *)(lap_time_watchers + first_value) = *(unsigned char *)(lap_time_watchers + first_value) | 1 << (char)other_car_6;
-            if (first_value == 0 && network_player == 0) {
+            if (first_value == 0 && network.player == 0) {
                 send_lap_times();
             }
             return;

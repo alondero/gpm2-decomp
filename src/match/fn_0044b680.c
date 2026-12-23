@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044b680.
 
+#include "network_state.h"
 #include "control.h"
 
 extern int link_choice;
-extern int network_players;
 extern int players_connected;
 extern int page_choice_1;
 extern int panel_y;
@@ -43,7 +43,7 @@ void old_link_play_panel_action(void)
                 link_choice = 1;
                 if (connect_to_player(panel_control == 2 ? 1 : 0) != 0) {
                     close_panel(4);
-                    network_players = 2;
+                    network.players = 2;
                     show_link_team_selection_panel();
                 }
                 else {
@@ -84,7 +84,7 @@ void old_link_play_panel_action(void)
         case 1:
             link_choice = 1;
             if (connect_to_player(0) != 0) {
-                network_players = 2;
+                network.players = 2;
                 show_link_team_selection_panel();
             }
             else {

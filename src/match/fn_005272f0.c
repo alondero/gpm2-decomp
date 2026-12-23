@@ -9,13 +9,17 @@
 #undef memcpy
 #undef strcpy
 #undef strlen
+#include "network_state.h"
 #include "popup.h"
 #include "window.h"
 #include "car.h"
 
-extern int network_player;
-extern int network_players;
-extern int network_mode;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern char car_out_text;
 extern int car_out_shown;
 extern short race_view_on;
@@ -46,8 +50,8 @@ void share_waiting_cars(void)
     if (((f.cars_waiting == 0) || (race_view_on == 0))) goto function_end;
     if ((((int)page_draw == (int)draw_pit_stops_page) || (windows[0].page_draw == (int)draw_pit_stops_page))) goto function_end;
     {
-        if ((network_mode != 0) && (network_player == 0)) {
-            for (f.team = 1; f.team < ((int)network_players + (int)sizeof(char) - 1); f.team = f.team + 1) {
+        if ((network.mode != 0) && (network.player == 0)) {
+            for (f.team = 1; f.team < network.players; f.team = f.team + 1) {
                 f.i = 0;
                 f.size = 0xc;
                 f.place = f.records;

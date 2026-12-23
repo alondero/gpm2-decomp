@@ -8,16 +8,15 @@
 #undef WinGBitBlt
 #undef WinGStretchBlt
 
-extern int unused_0;
 extern unsigned int movie_dc;
 extern int movie_script;
 extern int movie_caption_lines[];
-extern int movie_frame;
+extern int movie_script_frame;
 extern int movie_screen_x;
 extern char movie_flags;
 extern int movie_screen_y;
 extern int movie_width;
-extern int movie_script_frame;
+extern int movie_frame;
 extern int movie_height;
 extern unsigned int window_dc;
 unsigned int draw_movie_frame(int buffer, int *chunk);
@@ -65,7 +64,7 @@ int next_movie_frame(void)
                     WinGBitBlt(window_dc, movie_screen_x, movie_screen_y, movie_width, movie_height, movie_dc, 0, 0);
                 }
             }
-            if (movie_frame++ == (movie_script_frame + 0x40000000 - 0x40000000)) {
+            if (movie_frame++ == movie_script_frame) {
                 read_movie_script_line();
             }
         }

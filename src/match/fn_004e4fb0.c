@@ -5,6 +5,17 @@
 #include <windows.h>
 #include "text.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
 extern char high_scores;
 extern short high_score_count;
 extern short page_context;
@@ -54,7 +65,7 @@ void draw_high_scores_page(void)
     if (0xf < lowest_k) {
         lowest_k = 0xf;
     }
-    for (j = 0; j < lowest_k + 0; j = j + 1) {
+    for (j = 0; j < lowest_k; j = j + 1) {
         line_y = line_y + 0x11;
         draw_number((int)*high_score, columns[0], line_y, 0);
         draw_text(high_score + 1, columns[1], line_y, 0);

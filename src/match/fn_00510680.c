@@ -6,31 +6,30 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
 extern unsigned char roll_length;
-extern short first_finisher;
 extern int time_per_point;
+extern short first_finisher;
 extern int distance_ahead();
 extern int add_race_time();
 
 void sort_cars_by_race_time(void)
 {
-    int i;
-    int the_car;
-    int car;
-    int swap;
-    int the_minutes;
     int the_order[39];
+    int i;
     int count;
     int total_times_5[39];
     int car_2;
     int this_time_behind;
     int swap_a;
+    int the_minutes;
     int fraction_5;
     int unread_h;
+    int swap;
+    int the_car;
     int unread_8;
     int the_car_laps[39];
     int extra_seconds_4;
+    int car;
 
     car = 0;
     unread_8 = 0;
@@ -121,6 +120,6 @@ void sort_cars_by_race_time(void)
             cars[car_2].race_fraction = race_times[car_2].fraction;
             race_results[the_car].fraction = cars[car_2].race_fraction;
         }
-        add_race_time((int)race_finishers, car_2, cars[car_2].race_hours, cars[car_2].race_minutes, cars[car_2].race_seconds, cars[car_2].race_fraction, cars[car_2].lap);
+        add_race_time((int)&race_finishers, car_2, cars[car_2].race_hours, cars[car_2].race_minutes, cars[car_2].race_seconds, cars[car_2].race_fraction, cars[car_2].lap);
     }
 }

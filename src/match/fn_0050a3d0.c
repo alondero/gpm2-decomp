@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050a3d0.
 
-extern int network_mode;
+#include "network_state.h"
+
 extern int packet_count;
 extern unsigned char stored_packets[];
 int sprintf();
@@ -21,8 +22,8 @@ void cull_packets(void)
     int the_ptr17;
     int i;
 
-    if (network_mode != 0) {
-        if (network_mode == 2) {
+    if (network.mode != 0) {
+        if (network.mode == 2) {
             cull_dde_packets();
         }
         goto continuation;

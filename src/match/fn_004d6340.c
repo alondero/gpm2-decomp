@@ -2,38 +2,32 @@
 // Oracle function at virtual address 0x004d6340.
 
 #include "team.h"
+#include "network_state.h"
 
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int network_player;
-extern int network_players;
-extern int tag_player_it;
-extern char team_names[];
-extern char text_colour;
+extern int restore_area();
 extern int draw_text();
 extern int show_area();
-extern int restore_area();
+extern char text_colour;
+extern char team_names[];
+extern int tag_player_it;
 
 void draw_tag_names(int redraw)
 {
-    int x;
     int other_team;
     int y;
+    int x;
 
     return;
     x = 0x14;
     y = 0x190;
     restore_area(0, 0x190, 0x27e, 0x26);
-    for (other_team = 0; network_players > other_team; other_team++) {
-        if (network_player == other_team) {
+    for (other_team = 0; network.players > other_team; other_team++) {
+        if (network.player == other_team) {
             text_colour = 0xe0;
         }
         else {

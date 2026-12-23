@@ -1,24 +1,23 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00470100.
 
-extern int unused_0;
+extern char ui_mode;
+extern int panel_control;
+extern int mouse_y;
 extern int text_field_cursor;
-extern int text_field_left;
-extern int text_field_top;
-extern int text_field_right;
-extern int text_field_bottom;
 extern int text_field_text_x;
+extern int text_field_top;
 extern int text_field_flags;
 extern char text_field_is_fresh;
-extern char text_field_text[];
-extern int page_handler;
-extern int panel_handler;
-extern int mouse_x;
-extern int mouse_y;
-extern char ui_mode;
-extern int pressed_key;
-extern int panel_control;
 extern int active_control;
+extern int text_field_right;
+extern int page_handler;
+extern int text_field_bottom;
+extern int mouse_x;
+extern int text_field_left;
+extern int pressed_key;
+extern int panel_handler;
+extern char text_field_text[];
 extern int label_letter_width(char);
 extern int panel_mouse_down();
 extern int page_mouse_down();
@@ -28,9 +27,9 @@ extern int strlen();
 
 void place_text_cursor(void)
 {
-    int letter;
-    int the_length;
     int text_field_text_x_k;
+    int the_length;
+    int letter;
 
     if (text_field_left <= mouse_x && text_field_right >= mouse_x && text_field_top <= mouse_y && text_field_bottom >= mouse_y) {
         the_length = strlen((int)text_field_text);

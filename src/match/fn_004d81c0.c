@@ -7,17 +7,15 @@
 #include "mail.h"
 #include "window.h"
 
-extern int unused_0;
-extern int unused_1;
+extern int main_window;
+extern int active_control;
+extern int app_instance;
+extern unsigned char text_buffer[];
 extern char mail_count;
+extern unsigned char title_buffer[];
+extern short player_team;
 extern int page_choice_2;
 extern int page_choice_3;
-extern unsigned char text_buffer[];
-extern short player_team;
-extern unsigned char title_buffer[];
-extern int main_window;
-extern int app_instance;
-extern int active_control;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_page(int flags);
 int dim_control(int control, int redraw);

@@ -28,16 +28,16 @@ void show_swap_team_panel(void)
     value_2 = 0;
     switch(page_choice_2) {
     case 1:
-        chosen_value = (int)(char)designers[page_choice_3].team;
+        chosen_value = (int)designers[page_choice_3].team;
         break;
     case 2:
-        chosen_value = (int)(char)engineers[page_choice_3].team;
+        chosen_value = (int)engineers[page_choice_3].team;
         break;
     case 3:
-        chosen_value = (int)(char)mechanics[page_choice_3].team;
+        chosen_value = (int)mechanics[page_choice_3].team;
         break;
     case 4:
-        chosen_value = (int)(char)commercial_managers[page_choice_3].team;
+        chosen_value = (int)commercial_managers[page_choice_3].team;
         break;
     }
     open_panel(load_text(0x11f8), 0xfc, 0x168, 8, draw_swap_team_panel, swap_team_panel_action);

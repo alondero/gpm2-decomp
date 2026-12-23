@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c9e00.
 
+#include "network_state.h"
 #include "text.h"
 #include "staff.h"
 #include "team.h"
 
-extern int network_mode;
 extern char mechanic_names[];
 extern short race_index;
 extern char engineer_names[];
@@ -149,7 +149,7 @@ void reassign_staff(void)
             if (old_designers_j[packet.team] != -1 && next_designers[packet.team] == -1) {
                 trim_name((int)(designer_names + designers[old_designers_j[packet.team]].id * 0x14), (int)trimmed_7);
                 sprintf((int)this_text, load_text(0x23fd), (int)trimmed_7);
-                if (network_mode == 0 && teams[packet.team].control == 1) {
+                if (network.mode == 0 && teams[packet.team].control == 1) {
                     show_message_box(main_window, (int)this_text, load_text(0x2201), 0);
                 }
                 *(int *)(next) = 0;
@@ -161,7 +161,7 @@ void reassign_staff(void)
             if (the_old_engineers[packet.team] != -1 && next_engineers[packet.team] == -1) {
                 trim_name((int)(engineer_names + engineers[the_old_engineers[packet.team]].id * 0x14), (int)trimmed_7);
                 sprintf((int)this_text, load_text(0x23fe), (int)trimmed_7);
-                if (network_mode == 0 && teams[packet.team].control == 1) {
+                if (network.mode == 0 && teams[packet.team].control == 1) {
                     show_message_box(main_window, (int)this_text, load_text(0x2201), 0);
                 }
                 *(int *)(next) = 1;
@@ -173,7 +173,7 @@ void reassign_staff(void)
             if (leaving_mechanics[packet.team] != -1 && the_local[packet.team] == -1) {
                 trim_name((int)(mechanic_names + mechanics[leaving_mechanics[packet.team]].id * 0x14), (int)trimmed_7);
                 sprintf((int)this_text, load_text(0x23ff), (int)trimmed_7);
-                if (network_mode == 0 && teams[packet.team].control == 1) {
+                if (network.mode == 0 && teams[packet.team].control == 1) {
                     show_message_box(main_window, (int)this_text, load_text(0x2201), 0);
                 }
                 *(int *)(next) = 2;
@@ -185,7 +185,7 @@ void reassign_staff(void)
             if (packet.leaving_managers[packet.team] != -1 && the_new_managers[packet.team] == -1) {
                 trim_name((int)(commercial_manager_names + commercial_managers[packet.leaving_managers[packet.team]].id * 0x14), (int)trimmed_7);
                 sprintf((int)this_text, load_text(0x2400), (int)trimmed_7);
-                if (network_mode == 0 && teams[packet.team].control == 1) {
+                if (network.mode == 0 && teams[packet.team].control == 1) {
                     show_message_box(main_window, (int)this_text, load_text(0x2201), 0);
                 }
                 *(int *)(next) = 3;
@@ -194,7 +194,7 @@ void reassign_staff(void)
                 next += 4;
                 packet.count++;
             }
-            if (network_mode != 0 && packet.team >= 0) {
+            if (network.mode != 0 && packet.team >= 0) {
                 send_packet(0x54, 0, packet.team, 0, (int)&packet.count, 0x84);
             }
         }
@@ -329,7 +329,7 @@ void reassign_staff(void)
         }
     }
     for (packet.assistant = 0; packet.assistant < 0x20; packet.assistant++) {
-        packet.team = (char)commercial_managers[packet.assistant].team;
+        packet.team = commercial_managers[packet.assistant].team;
         if (packet.team < 0xe && teams[packet.team].control != 1 && commercial_managers[packet.assistant].commission > 5) {
             commercial_managers[packet.assistant].commission = 1;
         }

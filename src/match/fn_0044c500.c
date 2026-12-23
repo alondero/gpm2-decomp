@@ -5,9 +5,8 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "network_state.h"
 
-extern unsigned int network_player;
-extern unsigned int network_mode;
 extern unsigned int page_choice_1;
 extern unsigned char game_folder;
 extern unsigned int panel_control;
@@ -42,7 +41,7 @@ void link_team_selection_panel_action(void)
         show_career_options_page();
         break;
     case 2:
-        if (((save_or_load(8, "") == 0) && (network_mode != 0)) && (network_player == 0)) {
+        if (((save_or_load(8, "") == 0) && (network.mode != 0)) && (network.player == 0)) {
             sprintf(this_text, "%s\\SaveGame.GPS", &game_folder);
             save_or_load(1, this_text);
             send_file(0xfe, this_text, 0x20);

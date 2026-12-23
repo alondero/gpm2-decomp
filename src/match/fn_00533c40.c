@@ -1,5 +1,6 @@
 // MATCH: exact
-extern int network_mode;
+#include "network_state.h"
+
 int send_packet();
 
 void send_view_9()
@@ -9,7 +10,7 @@ void send_view_9()
         int view;
     } this_packet;
 
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         this_packet.data = 9;
         this_packet.view = 0;
         send_packet(0x1d, 0, 0xfe, 0, &this_packet.data, 8);

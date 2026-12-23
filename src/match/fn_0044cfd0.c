@@ -1,10 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044cfd0.
 
+#include "network_state.h"
 #include "network.h"
 
-extern int network_player;
-extern unsigned char network_players;
 extern char link_team_player[];
 void no_action();
 int send_direct_play();
@@ -16,7 +15,7 @@ void send_link_teams()
 
     no_action("DP_MSG_DPLAY_DATA sent");
     data[0] = 2;
-    data[1] = network_players;
+    data[1] = network.players;
     memcpy(&data[2], link_team_player, 0xe);
-    send_direct_play(link_players[network_player].connection, 0, 1, data, 0x10);
+    send_direct_play(link_players[network.player].connection, 0, 1, data, 0x10);
 }

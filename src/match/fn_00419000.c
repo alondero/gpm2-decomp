@@ -3,11 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 #include "text.h"
 #include "driver.h"
 #include "team.h"
 
-extern int network_mode;
 extern int page_choice_1;
 extern char unsaved_changes;
 extern int asking_price;
@@ -51,7 +51,7 @@ void termination_panel_action(void)
         break;
     case 1:
         close_panel(0);
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             show_page(0);
         }
         break;

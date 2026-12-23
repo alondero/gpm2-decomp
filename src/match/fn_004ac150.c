@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ac150.
 
+#include "network_state.h"
 #include "text.h"
 
 extern char last_custom_file_name[];
@@ -8,8 +9,6 @@ extern char app_title[];
 extern char last_file_name[];
 extern int file_dialog_name;
 extern char chosen_short_name[];
-extern int network_player;
-extern int network_mode;
 extern int drive_before_save;
 extern int drive_before_load;
 extern short loaded_game_is_networked;
@@ -217,7 +216,7 @@ int save_or_load(int mode, int name)
                 }
             }
             else {
-                if ((loaded_game_is_networked == 0 && network_mode == 0) || (loaded_game_is_networked == 1 && network_mode != 0)) {
+                if ((loaded_game_is_networked == 0 && network.mode == 0) || (loaded_game_is_networked == 1 && network.mode != 0)) {
                     show_message(main_window, load_text(0x17b3), load_title(0x17b4), 0);
                 }
             }
@@ -240,19 +239,19 @@ int save_or_load(int mode, int name)
         if (*(unsigned char *)session_type != 0) {
             choose_track();
         }
-        if (network_mode != 0 && network_player == 0) {
+        if (network.mode != 0 && network.player == 0) {
             send_packet(0x76, 0, 0xfe, 0, (int)session_type, 1);
         }
         resume_saved_session();
-        if (network_mode != 0 && network_mode == 2 && *(unsigned char *)session_type != 0 && two_cars_view_on != 0) {
+        if (network.mode != 0 && network.mode == 2 && *(unsigned char *)session_type != 0 && two_cars_view_on != 0) {
             stop_race_clock();
         }
-        if (network_mode == 0) {
+        if (network.mode == 0) {
             show_message(main_window, load_text(0x3b86), app_title, 0);
         }
     }
     if (mode == 1 || mode == 4 || mode == 0x80 || mode == 0) {
-        if (network_mode != 0 && network_player == 0 && network_mode == 2 && the_result == 0 && show_errors != 0) {
+        if (network.mode != 0 && network.player == 0 && network.mode == 2 && the_result == 0 && show_errors != 0) {
             send_save_choice(0xfe, 1, 0, 0);
         }
         restart_timers();

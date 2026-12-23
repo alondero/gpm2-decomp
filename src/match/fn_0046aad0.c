@@ -3,13 +3,11 @@
 
 #include "chassis.h"
 
-extern int unused_0;
-extern int unused_1;
-extern unsigned int ballast_marker_y;
-extern unsigned int brake_marker_x;
 extern unsigned char page_text;
-extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
+extern unsigned int ballast_marker_y;
+extern unsigned int page_choice_1;
+extern unsigned int brake_marker_x;
 int find_control(int value);
 int sprintf();
 

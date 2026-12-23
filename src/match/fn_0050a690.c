@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050a690.
 
-extern int network_mode;
+#include "network_state.h"
+
 extern unsigned char session_type;
 int answer_arrived_packets();
 int finish_network_transfer();
@@ -12,7 +13,7 @@ void __stdcall notice_timer(int window, int message, int timer, int time)
 {
     int header[6];
 
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         if (session_type != 0) {
             header[4] = 0x75;
             start_network_transfer(0xfe, 0, header, finish_network_transfer);

@@ -3,14 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 #include "transport.h"
 #include "sponsor.h"
 #include "track.h"
 #include "chassis.h"
 #include "team.h"
 
-extern int network_player;
-extern int network_mode;
 extern unsigned char race_button_set;
 extern unsigned short helicopter_view_on;
 extern unsigned short race_flags;
@@ -71,17 +70,17 @@ void show_transport_page(void)
     button_keys_6[0xf] = 0x69;
     button_keys_6[0x10] = 0x39;
     button_keys_6[0x11] = 0x6f;
-    if ((network_mode == 2) && (network_player != 0)) {
+    if ((network.mode == 2) && (network.player != 0)) {
         SetTimer(main_window, 0x1e, 4000, (TIMERPROC)0x0);
     }
     page_choice_1 = 0;
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         page_choice_1 = (int)player_team;
     }
     else {
         allocate_race();
     }
-    if ((network_mode != 0) && (network_player != 0)) {
+    if ((network.mode != 0) && (network.player != 0)) {
         set_cursor(0x7f02);
         start_session(8);
         control_pictures = common_button_pictures;
@@ -152,7 +151,7 @@ void show_transport_page(void)
         teams[team_4].transport_cost = 0;
     }
     page_choice_1 = -1;
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         if (teams[player_team].absent == 0) {
             page_choice_1 = (int)player_team;
         }
@@ -205,7 +204,7 @@ void show_transport_page(void)
         }
         add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
         add_control(0, "", 500, 0x199, 2, 0x401b, 1, 9, 0);
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             disable_control(control_count - 1);
         }
         show_page(0);

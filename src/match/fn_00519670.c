@@ -1,18 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00519670.
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int network_player;
-extern int network_mode;
+#include "network_state.h"
+
 extern int race_list_owner;
 extern short page_context;
 extern short two_cars_view_on;
@@ -34,7 +24,7 @@ void race_list_page_action(void)
     case 0:
         break;
     case 1:
-        if (network_mode != 0 && network_player == race_list_owner) {
+        if (network.mode != 0 && network.player == race_list_owner) {
             send_packet(0x64, 0, 0xfe, 0, &player_team, 1);
             dim_control(1, 1);
             set_cursor(0x7f02);

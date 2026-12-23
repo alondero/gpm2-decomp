@@ -1,14 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d64d0.
 
+#include "network_state.h"
 #include "popup.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern unsigned int network_player;
 extern unsigned int tag_player_it;
 extern unsigned char tag_player_picture;
 extern char *saved_screen;
@@ -26,7 +21,7 @@ void draw_tag_player(int player, int flags)
     if (((flags & 2) == 0) && (player == tag_player_it)) {
         the_picture = 4;
     }
-    if ((tag_player_touches(player) == 5) && (network_player != player)) {
+    if ((tag_player_touches(player) == 5) && (network.player != player)) {
     }
     else {
         draw_picture(the_picture, tag_players[player].x,

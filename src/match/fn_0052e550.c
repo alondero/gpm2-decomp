@@ -1,12 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052e550.
 
+#include "network_state.h"
 #include "coverage.h"
 #include "window.h"
 #include "car.h"
 
-extern int network_player;
-extern int network_mode;
 extern short race_ticks;
 extern short two_cars_view_on;
 extern short two_cars_message_count;
@@ -18,7 +17,7 @@ void send_race_action();
 
 void add_two_cars_message(int message, int car, int other_car)
 {
-    if (network_mode != 0 && network_player == 0) {
+    if (network.mode != 0 && network.player == 0) {
         send_race_action(0, message, 0x6f, car, other_car);
     }
     if (two_cars_view_on == 0) {
@@ -34,7 +33,7 @@ void add_two_cars_message(int message, int car, int other_car)
     two_cars_message_count++;
     if (car > 2 && cars[car].position != 0) {
     }
-    if (network_mode != 0 && network_player != 0) {
+    if (network.mode != 0 && network.player != 0) {
     } else {
         draw_two_cars_panel(0xffff, 1);
     }

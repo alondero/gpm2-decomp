@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050bab0.
 
-extern int network_mode;
+#include "network_state.h"
+
 extern unsigned char session_type;
 extern int active_control;
 void play_music();
@@ -26,7 +27,7 @@ void start_lights_page_action()
         } else {
             leave_start_lights();
             wait_for_network(0x5dc);
-            if (network_mode != 0 && network_mode == 2) {
+            if (network.mode != 0 && network.mode == 2) {
                 add_system_menu();
             }
         }

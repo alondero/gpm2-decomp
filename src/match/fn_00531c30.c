@@ -1,18 +1,27 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00531c30.
 
+#include "network_state.h"
 #include "lap.h"
 #include "result.h"
 #include "car.h"
 #include "chassis.h"
 
-extern int network_players;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern char player_focus_cars[];
 extern char lap_positions[];
 extern char car_incident[];
 extern char laps_to_run;
 extern char coverage_flags[];
-extern char fastest_pit_times[];
 extern int send_packet();
 extern int choose_race_drivers();
 extern int memcpy();
@@ -39,7 +48,7 @@ void send_race_panel(int target, int team, int car_4)
 
     _f.car_team = car_4 / 3;
     _f.car_seat = car_4 % 3;
-    for (_f.target_2 = 0; ((&network_players)[0] + 0) > _f.target_2; _f.target_2++) {
+    for (_f.target_2 = 0; network.players > _f.target_2; _f.target_2++) {
         _f.target = (char)target;
         _f.car = *(unsigned char *)(player_focus_cars + _f.target_2);
         if (((&target)[0] + 0) == _f.target_2) {
@@ -196,7 +205,7 @@ void send_race_panel(int target, int team, int car_4)
             break;
         case 9:
             _f.data = (int)&_f.target;
-            memcpy((int)&_f.lap_2, (int)fastest_pit_times, 0x30e);
+            memcpy((int)&_f.lap_2, (int)&fastest_pit_times, 0x30e);
             _f.lap = 0x310;
             break;
         case 0xa:

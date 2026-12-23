@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00537620.
 
-extern int network_player;
+#include "network_state.h"
+
 extern int poked_packet;
 extern int dde_conversation;
 extern int can_send_string;
@@ -27,7 +28,7 @@ void receive_dde_packet(int data)
     if (allocate(&the_ptr, data_5) == 0) {
         DdeGetData(data, the_ptr, data_5, 0);
         this_type = *(signed char *)the_ptr;
-        if (network_player != this_type) {
+        if (network.player != this_type) {
             the_scan = the_ptr + 1;
             if (*(int *)(the_scan + 2) != 0x4b && *(int *)(the_scan + 2) != 0x50) {
             } else {
@@ -42,8 +43,8 @@ void receive_dde_packet(int data)
         link_event(this_type + the_ptr, this_type + the_ptr + 0x12);
         release(&the_ptr);
     }
-    if (network_player != 0 && poked_packet == 0) {
-        the_service = network_player;
+    if (network.player != 0 && poked_packet == 0) {
+        the_service = network.player;
         this_zero = 0;
         the_zero2 = 0;
         DdeClientTransaction((int)&the_service, 4, dde_conversation, can_send_string, 1, 0x4090, -1, 0);

@@ -1,31 +1,26 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044bad0.
 
-#include "text.h"
 #include "control.h"
+#include "text.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern char window_title_prefix[];
-extern char app_title[];
-extern int game_identifier;
-extern char chosen_game_identifier[];
-extern int link_choice;
-extern int link_service_kind;
-extern int file_block_size;
-extern int link_service_count;
-extern char link_service_ids[];
 extern int page_choice_1;
-extern char link_service_names[];
+extern char link_service_ids[];
+extern int link_choice;
 extern int panel_y;
+extern char link_service_names[];
 extern char text_buffer[];
-extern char ui_mode;
-extern int main_window;
-extern int app_instance;
+extern char app_title[];
 extern int panel_control;
+extern char chosen_game_identifier[];
+extern char window_title_prefix[];
+extern int file_block_size;
+extern int link_service_kind;
+extern int main_window;
+extern int link_service_count;
+extern char ui_mode;
+extern int game_identifier;
+extern int app_instance;
 extern int active_control;
 struct block_16 { char bytes[16]; };
 extern int close_panel();

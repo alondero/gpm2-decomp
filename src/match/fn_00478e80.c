@@ -1,24 +1,19 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00478e80.
 
-#include "text.h"
 #include "control.h"
+#include "text.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int page_choice_2;
-extern char unsaved_changes;
-extern int mouse_x;
-extern char text_buffer[];
+extern int active_control;
 extern short player_team;
+extern int mouse_x;
+extern int app_instance;
+extern char unsaved_changes;
 extern char title_buffer[];
 extern int main_window;
-extern int app_instance;
-extern int active_control;
+extern char text_buffer[];
+extern int page_choice_2;
 extern int advance_game();
 extern int show_message();
 extern int show_page();
@@ -32,8 +27,8 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void research_project_page_action(void)
 {
-    int line;
     int row;
+    int line;
     int percent_left_n;
     int line_9;
     int unread_h;

@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051bbe0.
 
+#include "network_state.h"
+
 extern int active_control;
-extern int network_mode;
 extern int live_results_context;
 extern int race_list_owner;
-extern int network_player;
 extern char player_team[];
 extern int scratch_buffer;
 extern short page_context;
@@ -29,7 +29,7 @@ void show_pit_stops();
 void live_results_page_action(void)
 {
     if (active_control != 0) {
-        if (network_mode != 0 && live_results_context != 0xc && network_player == race_list_owner) {
+        if (network.mode != 0 && live_results_context != 0xc && network.player == race_list_owner) {
             send_packet(0x64, 0, 0xfe, 0, player_team, 1);
         }
         stop_page_timer();
@@ -48,8 +48,8 @@ void live_results_page_action(void)
         } else {
             give_pit_places();
             line_up_grid();
-            if (network_mode != 0) {
-                if (network_player == 0) {
+            if (network.mode != 0) {
+                if (network.player == 0) {
                     players_on_results = 0;
                     send_all_pit_stops();
                     goto end;

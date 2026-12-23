@@ -1,10 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00520e70.
 
+#include "network_state.h"
 #include "coverage.h"
 
-extern int network_player;
-extern int network_mode;
 extern int coverage_queue_length[];
 void send_packet();
 
@@ -15,7 +14,7 @@ void send_tv_events(void)
     int the_counter;
 
     out_2 = the_buffer;
-    if (network_mode != 0 && network_player == 0) {
+    if (network.mode != 0 && network.player == 0) {
         *out_2 = coverage_queue_length[0];
         out_2 += 1;
         for (the_counter = 0; the_counter < coverage_queue_length[0]; the_counter++) {

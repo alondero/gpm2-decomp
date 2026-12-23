@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00519760.
 
-extern int network_mode;
+#include "network_state.h"
+
 extern unsigned char session_type;
 extern char session_started;
 extern unsigned char page_background;
@@ -10,7 +11,7 @@ void resume_race_clock();
 
 void return_to_race_page()
 {
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         page_background = 0xff;
     }
     open_race_page();

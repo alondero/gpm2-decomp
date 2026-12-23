@@ -1,14 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00506c40.
 
+#include "network_state.h"
 #include "network.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
 extern int outgoing_data;
 extern char unread_packet_bytes[];
 extern char outgoing_blocks[];
@@ -21,12 +16,6 @@ extern int arriving_sent;
 extern int arriving_done;
 extern int packet_count;
 extern char outgoing_event[];
-extern int link_window;
-extern int link_app;
-extern int network_player;
-extern int network_players;
-extern int network_mode;
-extern int link_packet_handler;
 extern int link_is_blocked;
 extern int send_packet_is_running;
 struct block_18 { char bytes[18]; };
@@ -82,8 +71,8 @@ int send_packet(int type, int send_options, int target, int flags, int data)
     int p;
     int the_player;
 
-    the_unread = link_window;
-    if (link_is_blocked == 0 && network_mode == 1) {
+    the_unread = network.window;
+    if (link_is_blocked == 0 && network.mode == 1) {
         return 0;
     }
     if (send_packet_is_running == 0) {
@@ -92,8 +81,8 @@ int send_packet(int type, int send_options, int target, int flags, int data)
     }
 LAB_00506c8e:
     ;
-    if (network_mode == 0x63 || network_mode == 1) {
-        link_app_3 = link_app;
+    if (network.mode == 0x63 || network.mode == 1) {
+        link_app_3 = network.app;
         if (link_app_3 == 0) {
             return 0;
         }
@@ -107,12 +96,12 @@ LAB_00506c8e:
         }
     }
     else {
-        if (network_mode == 2) {
+        if (network.mode == 2) {
         }
     }
     next_argument_3 = (int)&data;
     clear_shown_transfer();
-    if (network_mode == 0x63 || network_mode == 1) {
+    if (network.mode == 0x63 || network.mode == 1) {
         (*(int (__fastcall *)(int))*(int *)(*(int *)(link_app_3 + 0x866) + 0x54))(*(int *)(link_app_3 + 0x866));
     }
     transfer_was_cancelled = 0;
@@ -120,31 +109,31 @@ LAB_00506c8e:
     case 0xfb:
     case 0xfe:
         the_other_player = 0;
-        the_player = network_players - 1;
+        the_player = network.players - 1;
         break;
     case 0xfd:
         the_other_player = 1;
-        the_player = network_players - 1;
+        the_player = network.players - 1;
         break;
     case 0xfc:
         the_player = 0;
         the_other_player = the_player;
         break;
     case 0xff:
-        the_player = network_player;
+        the_player = network.player;
         the_other_player = the_player;
         break;
     default:
         the_player = target;
         the_other_player = the_player;
-        if (target < 0 || network_players <= target) {
+        if (target < 0 || network.players <= target) {
             return 0;
         }
         break;
     }
     packet_k.buffer = 0x1f;
     packet_k.type = type;
-    packet_k.player = network_player;
+    packet_k.player = network.player;
     switch (type) {
     case 0:
         next_argument_3 += 4;
@@ -207,7 +196,7 @@ LAB_00506c8e:
     outgoing_data = this_lparam;
     if (type == 3) {
         for (p = the_other_player; the_player >= p; p++) {
-            if ((network_player == p && target != 0xfe) || network_player != p) {
+            if ((network.player == p && target != 0xfe) || network.player != p) {
                 (*(int *)(transfer + 0x18))++;
                 if (transfer != (int)transfer_header) {
                     transfer_packets_sent++;
@@ -222,7 +211,7 @@ LAB_00506c8e:
     }
     memset((int)unread_packet_bytes, 0, 0x10);
     for (p = the_other_player; the_player >= p; p++) {
-        if (network_player == p) {
+        if (network.player == p) {
             if (target != 0xfe) {
                 no_action("Self-Process msg:");
                 link_event((int)&packet_k.buffer, this_lparam);
@@ -239,9 +228,9 @@ LAB_00506c8e:
             if (packet_k.type == 0x17) {
                 no_action("Send SM_MSG_LOAD_NET_FILE");
             }
-            result_o = send_direct_play(link_players[network_player].connection, link_players[p].connection, 1, (int)outgoing_blocks, packet_k.size + 0x13);
+            result_o = send_direct_play(link_players[network.player].connection, link_players[p].connection, 1, (int)outgoing_blocks, packet_k.size + 0x13);
             goto LAB_005071e3;
-            result_o = send_direct_play(link_players[network_player].connection, link_players[p].connection, 0, (int)outgoing_blocks, packet_k.size + 0x13);
+            result_o = send_direct_play(link_players[network.player].connection, link_players[p].connection, 0, (int)outgoing_blocks, packet_k.size + 0x13);
         LAB_005071e3:
             ;
             if (result_o >= 0) {
@@ -249,13 +238,13 @@ LAB_00506c8e:
                 record_6.data_size = record_6.header_size;
                 record_6.header_size = 0xc;
                 record_6.kind = 1;
-                if (network_player == 0) {
+                if (network.player == 0) {
                     record_6.flag = 1;
                 }
                 else {
                     record_6.flag = 0;
                 }
-                (*(int (*)())link_packet_handler)((int)&record_6.kind, 0);
+                network.packet_handler((int)&record_6.kind, 0);
             }
             else {
                 no_action("Failed to DPlaySend");

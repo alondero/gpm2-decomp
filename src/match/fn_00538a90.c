@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00538a90.
 
+#include "network_state.h"
 #include "text.h"
 
 extern char window_title_prefix[];
@@ -9,7 +10,6 @@ extern int chosen_session_row;
 extern int session_list_box;
 extern char chosen_session[];
 extern char link_choice[];
-extern int link_window;
 extern char text_buffer[];
 extern int app_instance;
 extern int centre_window();
@@ -35,7 +35,7 @@ int __stdcall sessions_dialog(int handle, int message, int wparam, int lparam)
 
     switch (message) {
     case 0x110:
-        centre_window(handle, link_window);
+        centre_window(handle, network.window);
         session_list_box = GetDlgItem(handle, 0x3ee);
         list_result = list_direct_play_sessions(0, (int)add_session_to_list, session_list_box, 0);
         if (list_result < 0) {

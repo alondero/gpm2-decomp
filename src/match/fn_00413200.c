@@ -3,9 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 
-extern int network_player;
-extern int network_mode;
 extern int control_pictures;
 extern short player_team;
 extern int page_subject;
@@ -17,8 +16,8 @@ int show_team_drivers_page(void);
 
 void load_team_drivers_page(void)
 {
-    if (network_mode != 0) {
-        page_subject = network_player;
+    if (network.mode != 0) {
+        page_subject = network.player;
     }
     else {
         page_subject = (int)player_team;

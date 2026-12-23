@@ -3,10 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 #include "text.h"
 #include "team.h"
 
-extern unsigned int network_mode;
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
 extern unsigned char text_buffer[];
@@ -27,7 +27,7 @@ void ask_to_play_on(void)
 {
     int the_index;
 
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         for (the_index = 0; the_index < 4; the_index = the_index + 1) {
             teams[the_index].control = 0;
         }

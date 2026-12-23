@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0048b2a0.
 
+#include "network_state.h"
+
 extern char has_baton;
-extern unsigned int network_mode;
 extern unsigned int ticks_without_baton;
 extern unsigned char baton_idle_steps;
 extern unsigned int allocated_cars;
@@ -19,7 +20,7 @@ void race_timer(void)
     if (race_timer_is_running != 0) {
     }
     else {
-        if ((network_mode == 99) || (network_mode == 1)) {
+        if ((network.mode == 99) || (network.mode == 1)) {
             baton_idle_steps++;
             if ((7 < baton_idle_steps) && (has_baton != 0)) {
                 baton_idle_steps = 0;

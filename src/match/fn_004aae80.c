@@ -9,34 +9,33 @@
 #pragma pack(push, 1)
 typedef struct { unsigned char b[26]; } _copy_26;
 #pragma pack(pop)
-extern short qualifying_count;
 unsigned int * slowest_allowed_time(unsigned int *result);
 unsigned int time_is_longer(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
 
 void remove_failed_qualifiers(void)
 {
+    unsigned char ec_7[28];
+    char unused_4[10];
+    int qualifying_count_a;
+    int the_arr[39];
     struct {
         short s24;
         short s22;
     } this_record;
-    int qualifying_count_a;
-    int this_count;
-    int the_arr[39];
-    short the_s20;
-    int the_car;
     unsigned int the_a2c[2];
+    short the_s20;
+    int this_count;
+    int the_car;
     int n;
-    unsigned char ec_7[28];
     int d0_9;
-    char unused_4[10];
 
     *(_copy_26 *)(the_a2c) = *(_copy_26 *)((unsigned int *)slowest_allowed_time(ec_7));
-    qualifying_count_a = (int)qualifying_count;
+    qualifying_count_a = qualifying_times.count;
     this_count = 0;
-    for (d0_9 = 0; 0 + (int)qualifying_count > d0_9; d0_9++) {
-        if (time_is_longer(0, (int)qualifying_times[d0_9].minutes,
-            (int)qualifying_times[d0_9].seconds,
-            (int)qualifying_times[d0_9].fraction, 0, (int)this_record.s24, (int)this_record.s22,
+    for (d0_9 = 0; 0 + qualifying_times.count > d0_9; d0_9++) {
+        if (time_is_longer(0, (int)qualifying_times.rows[d0_9].minutes,
+            (int)qualifying_times.rows[d0_9].seconds,
+            (int)qualifying_times.rows[d0_9].fraction, 0, (int)this_record.s24, (int)this_record.s22,
             (int)the_s20) != 0) {
             this_count++;
         }
@@ -56,10 +55,10 @@ void remove_failed_qualifiers(void)
     }
     for (n = 0; n < this_count; n++) {
         d0_9 = the_arr[n];
-        the_car = (int)qualifying_times[d0_9].car;
+        the_car = (int)qualifying_times.rows[d0_9].car;
         if (n < 3) {
-            qualifying_count--;
-            qualifying_times[d0_9].field_10 = 0;
+            qualifying_times.count--;
+            qualifying_times.rows[d0_9].field_10 = 0;
             cars[the_car].status =
                 cars[the_car].status + 20;
         }

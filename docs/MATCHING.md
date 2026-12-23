@@ -182,7 +182,8 @@ python tools/match_read.py literals      # strings instead of the variables Ghid
 python tools/match_read.py names         # names instead of addresses
 python tools/match_read.py tidy          # plain C types, indentation, unused declarations
 python tools/match_read.py marks         # x instead of (x + 0) and (&x)[0]; repeat until it rewrites nothing
-python tools/match_read.py unpad         # fewer unused_N declarations, or none
+python tools/match_order.py --functions --padding 17   # an order of the declarations instead of marks and unused_N
+python tools/match_order.py --why 0x4fceb0   # what the code asks of the declarations, and what no order gives
 python tools/match_read.py variables     # parameters and locals named after what they hold
 python tools/match_split.py              # frame structures become ordinary locals
 python tools/match_split.py --join       # one structure for locals that one call sends together
@@ -213,7 +214,17 @@ The byte check proves offsets inside a record, never the number of records. `tes
 
 **The byte check cannot see a misleading member.** `contracts[6].name[component + 15]` and `line_progress[component - 0x13]` are the same address. The finder therefore accepts an index that starts outside a member only when it is close, and refuses it otherwise. Read a sample after changing one of its rules.
 
-**Order marks.** `marks` takes out `(x + 0)`, `(&x)[0]`, `x * 1` and `(x | 0)`, which add no code and only move an operand. It tries the file with every mark gone under several amounts of `unused_N` padding, then under other orders of the local declarations, then with one mark gone. A marked comparison is also tried the other way round: `(team + 0) == other` was often `other == team`. Locals whose names give them different slots can change places without a new name.
+**Where the operand order comes from.** The compiler sorts the operands of comparisons, sums and products by a key, and the key is where it keeps the symbol in its own memory: the address modulo 1024, in 16 classes. Each declaration takes 64 bytes (a variable, an array, a function, each parameter of a prototype), in the order headers, globals, parameters, locals; after 16 of them a new block starts, which moves the classes by one. Names and types do not matter. `tests/test_match_order.py` measures this on the compiler itself.
+
+- Two plain variables: a comparison loads the lower class first, a sum or a product the higher one.
+- Two computed values (a `char` or `short` that is widened, an indexed element): the other way round.
+- In one class the written order decides, and only there does `b > a` for `a < b` change anything.
+- **A member or an array element against a plain variable: the variable loads first, wherever both are declared.** No order of the declarations changes this. So a global that is never loaded first is a member of something. `network.players` stood second in all 38 places and `network.player` in all 13, which is how the structure in `network_state.h` was found; it had been 17 variables, and marks followed two of them through nine files. A local in an invented `_f` structure is a member too, so such a file may need marks only until the structure is split.
+- **A `char` against a plain `short`: the `char` loads first; against a `short` that is a member, the member does.** So one place where a `short` loads before a `char` proves a member. `finisher_count` and `qualifying_count` did so in `count < roll_length ? count : roll_length`, and both turned out to be the last two bytes of `struct finisher_list` in `result.h`. No other plain `short` in the program breaks this rule.
+
+`tools/match_order.py` uses this. It reads from the exact code which variable must be in the lower class, measures the classes of the places with one probe, and compiles only orders that agree. It takes out order marks (`(x + 0)`, `(&x)[0]`, `x * 1`, `(x | 0)`, which add no code and only move an operand) and `unused_N` declarations, and splits a frame structure when that helps. `--why` lists the pairs that no order can give: look there for a missing structure, a wrong type, or a comparison that was written the other way round. To convert many files at once, put the new texts in a folder and use `--drafts FOLDER`; the exact code is read from `src/match/`.
+
+`match_read.py marks` and `unpad` are the older passes, which try orders at random.
 
 **An address inside an array.** `DAT_0071d33c` is `component_names + 3 * 4`: a symbol plus an offset gives the same bytes as a symbol of its own. Give the base array the type the code reads, so that the element is `part_count[14]` and not a cast. If the file stops matching, try `unused_N` padding (`match_read.shifted`).
 
@@ -286,7 +297,7 @@ If it answers "not exact with these names", give one name at a time: the operand
 - Weak evidence names a local only when nothing better exists, and never spreads to other functions: `flag` (only ever 0 or 1), `time`, `unread` (stored and never read), or the global it was copied from. The shape of a value counts too (`SHAPES`): `right - left` is a `width`, and a value that changes places with another is a `swap`.
 - The byte check cannot see a misleading name, so read a sample of the files after changing a rule.
 
-**Why headers carry padding.** The compiler orders the operands of some sums by where their symbols sit in its memory. It allocates symbols in blocks, so a header moves every later symbol unless it fills a whole number of blocks (about 14.5 declarations). The `x_padding_N` line in each header rounds it up, and `padding` works out the count. A file that is still disturbed gets `unused_N` declarations of its own. If no number of those helps, the headers go below the file's own declarations, which then keep their places; a comment in the file says so (`fn_004c5be0.c`).
+**Why headers carry padding.** A header moves every later symbol to another class, unless its declarations take a whole turn of the classes. The `x_padding_N` line in each header rounds it up, and `padding` works out the count. A file that is still disturbed gets `unused_N` declarations of its own. If no number of those helps, the headers go below the file's own declarations, which then keep their places; a comment in the file says so (`fn_004c5be0.c`).
 
 ## Reading unoptimised code
 

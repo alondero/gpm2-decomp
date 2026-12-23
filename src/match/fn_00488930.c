@@ -5,6 +5,7 @@
 #define memset memset_hidden
 #include <windows.h>
 #undef memset
+#include "network_state.h"
 #include "result.h"
 #include "course.h"
 #include "transport.h"
@@ -13,8 +14,6 @@
 #include "chassis.h"
 
 extern unsigned int prefers_two_cars_page;
-extern int network_player;
-extern int network_mode;
 extern unsigned short view_follows_focus;
 extern unsigned short view_car;
 extern unsigned short announced_fastest_car;
@@ -33,7 +32,6 @@ extern short track_path;
 extern unsigned char track_path_y;
 extern unsigned short cars_on_track;
 extern unsigned int time_per_point;
-extern unsigned short pit_time_count;
 extern unsigned short unread_race_number_2;
 extern unsigned short unread_race_number_3;
 extern unsigned short lap_record_broken;
@@ -74,8 +72,8 @@ void place_cars(int keep_qualifying)
     }
     fastest_lap_hundredths = (unsigned int)session_track.fastest_lap_minutes * 6000 + (unsigned int)session_track.fastest_lap_seconds * 100 + session_track.fastest_lap_fraction / 10;
     view_follows_focus = 1;
-    if ((network_mode != 0) && (network_player != 0)) {
-        view_car = network_player * 3;
+    if ((network.mode != 0) && (network.player != 0)) {
+        view_car = network.player * 3;
     }
     else {
         view_car = 0;
@@ -91,7 +89,7 @@ void place_cars(int keep_qualifying)
             team_transport[this_row].cars_sent_out = 0;
         }
     }
-    pit_time_count = 0;
+    fastest_pit_times.count = 0;
     for (this_row = 0; this_row < 0x27; this_row = this_row + 1) {
         cars[this_row].team = (short)((int)this_row / 3);
         cars[this_row].seat = (char)((int)this_row % 3);
@@ -186,7 +184,7 @@ void place_cars(int keep_qualifying)
         memset((void *)((int)cars[this_row].told_beaten_by), 0, 0x4e);
     }
     for (this_row = 0; (int)this_row < 0x1e; this_row = this_row + 1) {
-        qualifying_times[this_row].qualified = 0;
+        qualifying_times.rows[this_row].qualified = 0;
     }
     load_page_picture("racepan.pcx", 0, 0, 0x280, 0x1cc, 0x14);
     start_line_width = track_points / 0xdc / 2;

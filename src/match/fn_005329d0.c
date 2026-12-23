@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005329d0.
 
+#include "network_state.h"
 #include "result.h"
 #include "car.h"
 
-extern int network_player;
 extern int send_packet();
 
 void send_car_action(int to_one, int car, int action, int value, int value_2)
@@ -67,13 +67,13 @@ void send_car_action(int to_one, int car, int action, int value, int value_2)
         break;
     case 0xc:
     case 0xe:
-        the_packet.field_2 = network_player;
+        the_packet.field_2 = network.player;
         break;
     }
     if (action >= 0xc8) {
         send_packet(this_type, 0, 0xfe, 0, (int)&the_packet.car_a, size);
     }
-    if (action >= 0x64 && network_player == 0) {
+    if (action >= 0x64 && network.player == 0) {
         send_packet(this_type, 0, 0xfd, 0, (int)&the_packet.car_a, size);
     }
     else {

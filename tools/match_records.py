@@ -81,6 +81,7 @@ class Headers:
         text = re.sub(r"/\*.*?\*/|//[^\n]*", "", path.read_text(encoding="utf-8"), flags=re.S)
         packed = "#pragma pack(push, 1)" in text
         text = re.sub(r"\s+", " ", text)  # aligned columns make the patterns below backtrack
+        text = re.sub(r"\(\*(\w+)\)\([^();]*\);", r"*\1;", text)  # to a layout, a function pointer is a pointer
         for found in re.finditer(r"struct (\w+) \{(.*?)\};|extern ([^;]*?)(\*?)\s*(\w+)((?:\[\w*\])*);", text, re.S):
             if found[1]:
                 members, offset = [], 0

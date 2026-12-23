@@ -8,7 +8,7 @@ int find_mechanic(int team)
     int mechanic;
 
     for (mechanic = 0; mechanic < 0x20; mechanic++) {
-        if ((char)mechanics[mechanic].team == team) {
+        if (mechanics[mechanic].team == team) {
             return mechanic;
         }
     }

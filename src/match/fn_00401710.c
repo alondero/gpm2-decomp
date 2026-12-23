@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00401710.
 
+#include "network_state.h"
 #include "rect.h"
 #include "text.h"
 #include "window.h"
@@ -14,8 +15,6 @@ extern char no_key_action[];
 extern char draw_car_setup_page[];
 extern char draw_tag_page[];
 extern int activate_flag;
-extern int chat_window;
-extern int network_mode;
 extern int movie_loops;
 extern int current_music;
 extern char music_is_paused;
@@ -167,7 +166,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         (*(int (*)())page_right_click)();
         return 0;
     case 0x44:
-        if (network_mode == 0x63 || network_mode == 1) {
+        if (network.mode == 0x63 || network.mode == 1) {
             poll_serial_link();
         }
         break;
@@ -316,14 +315,14 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
             panel_key_down();
             break;
         }
-        if (network_mode != 0 && chat_key_is_on != 0 && chat_key == wparam) {
+        if (network.mode != 0 && chat_key_is_on != 0 && chat_key == wparam) {
             if (chat_window_is_open() == 0) {
                 create_chat_window();
             }
             if (chat_is_centred != 0) {
-                centre_window(chat_window, main_window);
+                centre_window(network.chat_window, main_window);
             }
-            BringWindowToTop(chat_window);
+            BringWindowToTop(network.chat_window);
             pressed_key = 0;
         }
         return 0;

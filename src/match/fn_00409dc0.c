@@ -1,33 +1,24 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00409dc0.
 
-#include "text.h"
+#include "network_state.h"
 #include "team.h"
+#include "text.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int network_mode;
 extern char new_game_is_open;
 extern short race_index;
 extern int menu_last_line;
-extern char text_buffer[];
-extern char menus_are_on;
-extern char title_buffer[];
-extern int main_window;
-extern int app_instance;
 extern unsigned char developer_mode;
-extern char open_menu_number;
-extern unsigned char team_bar_shown;
-extern int menu_needs_redraw;
+extern char menus_are_on;
 extern int highlighted_line;
+extern int app_instance;
+extern char title_buffer[];
+extern char text_buffer[];
+extern int main_window;
 extern short current_year;
+extern char open_menu_number;
+extern int menu_needs_redraw;
+extern unsigned char team_bar_shown;
 extern int menu_title_at_mouse();
 extern int open_menu(char);
 extern int show_help();
@@ -54,8 +45,8 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void advance_game(char key)
 {
-    int flag;
     char menu;
+    int flag;
     int answer;
 
     answer = 0x270f;
@@ -240,7 +231,7 @@ void advance_game(char key)
                     break;
                 case 1:
                     close_menu();
-                    if (network_mode != 0) {
+                    if (network.mode != 0) {
                         show_message(main_window, load_text(0x3aa5), load_title(0x2404), 0);
                     }
                     else {

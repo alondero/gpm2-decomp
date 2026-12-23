@@ -8,7 +8,7 @@ int find_designer(int team)
     int designer;
 
     for (designer = 0; designer < 0x20; designer++) {
-        if ((char)designers[designer].team == team) {
+        if (designers[designer].team == team) {
             return designer;
         }
     }

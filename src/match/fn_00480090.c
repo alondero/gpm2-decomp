@@ -1,12 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00480090.
 
+#include "network_state.h"
 #include "track.h"
 #include "car.h"
 #include "team.h"
 
-extern int network_player;
-extern int network_mode;
 extern short race_team;
 extern short focus_car;
 extern char weather_now;
@@ -61,7 +60,7 @@ void set_up_session(void)
         weather_interval = 0x14;
         weather_steps = 0;
         race_step_count = 0;
-        if (((network_mode != 0) && (network_player != 0)) && ((race_flags & 8) == 0)) {
+        if (((network.mode != 0) && (network.player != 0)) && ((race_flags & 8) == 0)) {
         }
         else {
             if ((((rand() * 3) / 0x7fff == 0) && (current_track.rain_likely == 1)) &&
@@ -88,7 +87,7 @@ void set_up_session(void)
             }
             weather_now = target_weather;
         }
-        if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
+        if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
             send_car_action(1, 0, 0x66, (int)target_weather, (int)weather_now);
             wait_for_network(0x5dc);
         }

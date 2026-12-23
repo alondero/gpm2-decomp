@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049de50.
 
+#include "network_state.h"
 #include "text.h"
 #include "transport.h"
 #include "result.h"
@@ -10,8 +11,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int network_player;
-extern int network_mode;
 extern char cars_off_track;
 extern short race_team;
 extern short focus_car;
@@ -166,7 +165,7 @@ void update_positions(void)
             *(short *)(car_order + _f.other_car * 2) = _f.sorted_cars[_f.other_car];
             *(int *)((char *)_f.car_9 + _f.other_car * 4) = _f.sorted_cars[_f.other_car];
         }
-        if (network_mode != 0 && network_player == 0 && race_view_on != 0) {
+        if (network.mode != 0 && network.player == 0 && race_view_on != 0) {
             _f.packet_end = (int)_f.places;
             _f.count = 0;
             for (_f.other_car = 3; _f.other_car < 0x1a; _f.other_car++) {

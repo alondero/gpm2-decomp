@@ -3,8 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 
-extern unsigned int network_mode;
 extern unsigned char menus_are_on;
 extern unsigned int main_window;
 extern unsigned int link_is_blocked;
@@ -17,10 +17,10 @@ void confirm_exit(void)
 {
     if (ask_to_exit() == 1) {
         play_silence();
-        if ((link_is_blocked == 0) && (network_mode == 1)) {
+        if ((link_is_blocked == 0) && (network.mode == 1)) {
             DestroyWindow(main_window);
         }
-        else if (network_mode != 0) {
+        else if (network.mode != 0) {
             clear_notice_stack();
             leave_link_game(1);
         }

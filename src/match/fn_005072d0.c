@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005072d0.
 
+#include "network_state.h"
+
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
@@ -8,22 +10,23 @@ extern int unused_3;
 extern int unused_4;
 extern int unused_5;
 extern int unused_6;
-extern char kept_packet_waiting[];
-extern char kept_packet_answered[];
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_12;
+extern int unused_13;
 extern char kept_packet_flags[];
-extern char transfer_header[];
-extern int transfer_packets_sent;
-extern int transfer_packets_done;
-extern char transfer_answers[];
-extern int transfer_finished_call;
 extern char player_question[];
-extern int chat_window;
-extern int log_list;
-extern int network_player;
-extern int link_event_handler;
-extern int link_packet_handler;
-extern int link_extra_handler;
+extern char transfer_answers[];
+extern int transfer_packets_done;
+extern char kept_packet_answered[];
 extern int main_window;
+extern int transfer_finished_call;
+extern char transfer_header[];
+extern char kept_packet_waiting[];
+extern int transfer_packets_sent;
 extern int chat_to_top_on_message;
 extern int chat_ping_on_message;
 extern int chat_centre_on_message;
@@ -38,15 +41,15 @@ __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
 void link_event(int event, int lparam)
 {
-    int lparam_2;
     int this_lparam;
-    int lparam_4;
     int wparam_l;
-    int lparam_5;
     int the_lparam;
-    char unused_1[8];
+    int lparam_5;
     int this_data;
+    int lparam_2;
     int data[3];
+    char unused_1[8];
+    int lparam_4;
 
     the_lparam = lparam;
     lparam_2 = lparam;
@@ -55,17 +58,17 @@ void link_event(int event, int lparam)
     this_lparam = lparam_2;
     switch (*(int *)(event + 2)) {
     case 0:
-        wparam_l = SendMessageA(log_list, 0x180, 0, lparam);
-        SendMessageA(log_list, 0x186, wparam_l, 0);
-        if (((&network_player)[0] + 0) != *(int *)(event + 0xa)) {
+        wparam_l = SendMessageA(network.log_list, 0x180, 0, lparam);
+        SendMessageA(network.log_list, 0x186, wparam_l, 0);
+        if (network.player != *(int *)(event + 0xa)) {
             if (chat_to_top_on_message != 0) {
                 MessageBeep(0);
             }
             if (chat_ping_on_message != 0) {
-                BringWindowToTop(chat_window);
+                BringWindowToTop(network.chat_window);
             }
             if (chat_centre_on_message != 0) {
-                centre_window(chat_window, main_window);
+                centre_window(network.chat_window, main_window);
             }
         }
         return;
@@ -87,8 +90,8 @@ void link_event(int event, int lparam)
     case 1:
         return;
     case 3:
-        if (link_event_handler != 0) {
-            (*(int (*)())link_event_handler)(lparam_2, (int)data);
+        if (network.event_handler != 0) {
+            network.event_handler(lparam_2, (int)data);
         }
         send_packet(4, 0, *(int *)(event + 0xa), 0, (int)data);
         return;
@@ -102,8 +105,8 @@ void link_event(int event, int lparam)
         }
         return;
     case 5:
-        if (link_extra_handler != 0) {
-            (*(int (*)())link_extra_handler)(event, lparam_5 + 4, (int)data);
+        if (network.extra_handler != 0) {
+            network.extra_handler(event, lparam_5 + 4, (int)data);
         }
         send_packet(6, 0, *(int *)(event + 0xa), 0, this_data, data[0]);
         return;
@@ -113,13 +116,13 @@ void link_event(int event, int lparam)
         }
         return;
     case 7:
-        if (link_event_handler != 0) {
-            (*(int (*)())link_event_handler)(lparam_2, (int)data);
+        if (network.event_handler != 0) {
+            network.event_handler(lparam_2, (int)data);
         }
         return;
     default:
-        if (link_packet_handler != 0) {
-            (*(int (*)())link_packet_handler)(event, lparam);
+        if (network.packet_handler != 0) {
+            network.packet_handler(event, lparam);
         }
         return;
     }

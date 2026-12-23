@@ -1,11 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005235a0.
 
+#include "network_state.h"
 #include "car.h"
 #include "chassis.h"
 
-extern unsigned int network_player;
-extern unsigned int network_mode;
 extern unsigned short race_flags;
 
 void copy_performance_to_cars(void)
@@ -18,7 +17,7 @@ void copy_performance_to_cars(void)
     int speed_above;
 
     other_car = 0;
-    if ((network_mode != 0) && (network_player != 0) && ((race_flags & 8) == 0)) {
+    if ((network.mode != 0) && (network.player != 0) && ((race_flags & 8) == 0)) {
         goto function_end;
     }
     {

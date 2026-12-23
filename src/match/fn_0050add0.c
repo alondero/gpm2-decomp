@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050add0.
 
+#include "network_state.h"
 #include "car.h"
 #include "track.h"
 
-extern int network_mode;
 extern unsigned short race_screen;
 extern unsigned short page_context;
 extern unsigned short first_finisher;
@@ -42,7 +42,7 @@ void begin_session(int restored)
     if (restored != 0 && session_type >= 4) {
         grid_is_set = 1;
     }
-    if (network_mode != 0) {
+    if (network.mode != 0) {
     } else {
         set_start_fuel(restored);
     }

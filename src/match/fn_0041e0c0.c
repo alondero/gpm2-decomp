@@ -9,8 +9,6 @@ extern int unused_2;
 extern int unused_3;
 extern int unused_4;
 extern int unused_5;
-extern int unused_6;
-extern int unused_7;
 extern int find_designer();
 extern int find_engineer();
 extern int find_mechanic();
@@ -18,9 +16,9 @@ extern int find_commercial_manager();
 
 int assistants_salaries(int team, int kind)
 {
-    int person;
     int assistant;
     int result_2;
+    int person;
 
     person = find_designer(team);
     assistant = 0;

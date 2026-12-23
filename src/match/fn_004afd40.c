@@ -1,14 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004afd40.
 
+#include "network_state.h"
 #include "driver.h"
 #include "engine.h"
 #include "staff.h"
 #include "team.h"
 #include "network.h"
 
-extern int network_players;
-extern int network_mode;
 extern char mechanic_names[];
 extern char team_names[];
 extern char engine_names[];
@@ -34,14 +33,14 @@ int write_link_game(int file)
     _lwrite(file, (int)&i, 2);
     i = 3;
     _lwrite(file, (int)&i, 2);
-    if (network_mode != 0) {
-        i = network_mode;
+    if (network.mode != 0) {
+        i = network.mode;
     }
     else {
         i = 0;
     }
     _lwrite(file, (int)&i, 2);
-    i = network_players;
+    i = network.players;
     _lwrite(file, (int)&i, 2);
     for (i = 0; i < 4; i++) {
         _lwrite(file, (int)(link_machines[i].name), 0x14);

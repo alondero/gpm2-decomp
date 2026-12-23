@@ -5,15 +5,14 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
 extern short car_ahead;
 extern short car_count;
 extern int points_are_close();
 
 char find_car_in_front(int car, int other_x, int other_y)
 {
-    int the_car;
     int reach;
+    int the_car;
 
     reach = 3;
     if (cars[car].state == 0x8c || cars[car].state == 0x80) {

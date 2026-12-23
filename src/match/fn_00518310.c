@@ -1,11 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00518310.
 
+#include "network_state.h"
 #include "result.h"
 #include "car.h"
 
-extern int network_player;
-extern int network_mode;
 extern unsigned char session_type;
 extern short focus_car;
 extern short race_view_on;
@@ -13,8 +12,8 @@ extern short two_cars_view_on;
 
 int pit_board_is_wanted(int car)
 {
-    if (network_mode != 0 && network_player != 0) {
-        if (*(short *)&((char *)&cars[0])[car * 0x606 + 0x24] != network_player) {
+    if (network.mode != 0 && network.player != 0) {
+        if (*(short *)&((char *)&cars[0])[car * 0x606 + 0x24] != network.player) {
             return 0;
         }
     } else {

@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041f5c0.
 
+#include "network_state.h"
 #include "text.h"
 #include "control.h"
 
 extern char finish_network_transfer[];
-extern int network_mode;
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -87,7 +87,7 @@ void recruitment_panel_action(void)
             show_message(main_window, (int)text, load_title(0x850), 0);
             return;
         }
-        if (network_mode != 0 && person < 0x20) {
+        if (network.mode != 0 && person < 0x20) {
             unread_a = 0x47;
             this_header[0] = staff_kind;
             person_2 = person;

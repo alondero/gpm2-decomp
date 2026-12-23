@@ -5,18 +5,17 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
-#include "text.h"
 #include "window.h"
+#include "text.h"
 #include "team.h"
 
-extern int unused_0;
-extern int page_choice_2;
 extern char text_buffer[];
-extern short player_team;
-extern char text_colour;
-extern char title_buffer[];
 extern int app_instance;
+extern short player_team;
+extern int page_choice_2;
+extern char title_buffer[];
 extern unsigned char *sponsor_names;
+extern char text_colour;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
@@ -26,11 +25,11 @@ int sprintf();
 
 void draw_sponsor_contracts_page(void)
 {
-    int line;
     unsigned int j;
     int i;
     char the_text[232];
     unsigned int this_amount;
+    int line;
 
     line = 0;
     j = page_choice_2;

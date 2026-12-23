@@ -1,32 +1,27 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004dd340.
 
-#include "text.h"
 #include "supplier.h"
 #include "engine.h"
+#include "text.h"
 #include "mail.h"
 #include "staff.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int page_choice_3;
-extern char engine_names[];
+extern int find_engineer();
+extern int sprintf();
 extern char engineer_names[];
-extern char manufacturer_names[];
-extern char text_buffer[];
+extern int draw_money();
+extern int app_instance;
+extern int trim_name();
+extern int draw_text();
 extern char text_colour;
 extern char title_buffer[];
-extern int app_instance;
-extern int draw_text();
+extern char engine_names[];
 extern int draw_coloured_panel_text();
-extern int find_engineer();
-extern int trim_name();
-extern int draw_money();
+extern int page_choice_3;
+extern char manufacturer_names[];
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
-extern int sprintf();
+extern char text_buffer[];
 
 void draw_supplier_mail(int team)
 {

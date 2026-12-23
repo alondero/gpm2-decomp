@@ -5,12 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "network_state.h"
 #include "text.h"
 #include "result.h"
 #include "car.h"
 #include "team.h"
 
-extern int network_mode;
 extern short race_screen;
 extern char race_page_open;
 extern char text_buffer[];
@@ -35,15 +35,15 @@ void finish_qualifying(void)
     enable_control(1, 1);
     set_cursor(0x7f00);
     race_screen = 5;
-    if (network_mode == 0) {
+    if (network.mode == 0) {
         add_system_menu();
     }
     send_qualifying_times();
     if (lap_record_broken != 0) {
-        sprintf(this_text, load_text(0x3b10), driver_name((int)qualifying_times[0].driver),
-            (int)qualifying_times[0].minutes, (int)qualifying_times[0].seconds, (int)qualifying_times[0].fraction);
+        sprintf(this_text, load_text(0x3b10), driver_name((int)qualifying_times.rows[0].driver),
+            (int)qualifying_times.rows[0].minutes, (int)qualifying_times.rows[0].seconds, (int)qualifying_times.rows[0].fraction);
         race_page_open = 0;
-        if (!((network_mode == 0) || ((network_mode != 99) && (network_mode != 1)))) {
+        if (!((network.mode == 0) || ((network.mode != 99) && (network.mode != 1)))) {
         }
         else {
             show_network_message(main_window, this_text, load_title(0x2404), 0);

@@ -9,6 +9,7 @@
 #undef memset
 #undef qsort
 #undef rand
+#include "network_state.h"
 #include "sort.h"
 #include "text.h"
 #include "rules.h"
@@ -18,8 +19,6 @@
 #include "staff.h"
 #include "team.h"
 
-extern unsigned int network_player;
-extern unsigned int network_mode;
 extern short race_index;
 extern unsigned char season_number;
 extern unsigned int marked_driver;
@@ -149,8 +148,8 @@ void start_season(void)
             person = find_designer(team_7);
             if (person == 0xe) {
                 for (person = 0; person < 0x20; person = person + 1) {
-                    if (((char)designers[person].team == 14) ||
-                        (teams[(char)designers[person].team].control == 2)) {
+                    if ((designers[person].team == 14) ||
+                        (teams[designers[person].team].control == 2)) {
                         designers[person].team = (unsigned char)team_7;
                         break;
                     }
@@ -166,8 +165,8 @@ void start_season(void)
             person = find_engineer(team_7);
             if (person == 0xe) {
                 for (person = 0; person < 0x20; person = person + 1) {
-                    if (((char)engineers[person].team == 14) ||
-                        (teams[(char)engineers[person].team].control == 2)) {
+                    if ((engineers[person].team == 14) ||
+                        (teams[engineers[person].team].control == 2)) {
                         engineers[person].team = (unsigned char)team_7;
                         break;
                     }
@@ -183,8 +182,8 @@ void start_season(void)
             person = find_mechanic(team_7);
             if (person == 0xe) {
                 for (person = 0; person < 0x20; person = person + 1) {
-                    if (((char)mechanics[person].team == 14) ||
-                        (teams[(char)mechanics[person].team].control == 2)) {
+                    if ((mechanics[person].team == 14) ||
+                        (teams[mechanics[person].team].control == 2)) {
                         mechanics[person].team = (unsigned char)team_7;
                         break;
                     }
@@ -200,8 +199,8 @@ void start_season(void)
             person = find_commercial_manager(team_7);
             if (person == 0xe) {
                 for (person = 0; person < 0x20; person = person + 1) {
-                    if (((char)commercial_managers[person].team == 14) ||
-                        (teams[(char)commercial_managers[person].team].control == 2)) {
+                    if ((commercial_managers[person].team == 14) ||
+                        (teams[commercial_managers[person].team].control == 2)) {
                         commercial_managers[person].team = (unsigned char)team_7;
                         break;
                     }
@@ -371,8 +370,8 @@ void start_season(void)
             if ((season_number != 9) || (race_index != 0)) {
                 if (teams[team_7].control == 1) {
                     add_event(0x22, team_7, 1, 0xffffffff);
-                    if (network_mode != 0) {
-                        if (network_player == 0) {
+                    if (network.mode != 0) {
+                        if (network.player == 0) {
                             if (0 < team_7) {
                                 send_team_details(team_7, team_7);
                             }
@@ -523,16 +522,16 @@ void start_season(void)
         }
     }
     for (team_7 = 0; team_7 < 0x20; team_7 = team_7 + 1) {
-        if ((char)designers[team_7].team == '\r') {
+        if (designers[team_7].team == '\r') {
             ++designers[team_7].seasons_without_team;
         }
-        if ((char)engineers[team_7].team == '\r') {
+        if (engineers[team_7].team == '\r') {
             ++engineers[team_7].seasons_without_team;
         }
-        if ((char)mechanics[team_7].team == '\r') {
+        if (mechanics[team_7].team == '\r') {
             ++mechanics[team_7].seasons_without_team;
         }
-        if ((char)commercial_managers[team_7].team == '\r') {
+        if (commercial_managers[team_7].team == '\r') {
             ++commercial_managers[team_7].seasons_without_team;
         }
     }

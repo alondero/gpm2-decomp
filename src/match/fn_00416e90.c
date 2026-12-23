@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00416e90.
 
-extern int network_mode;
+#include "network_state.h"
+
 extern int page_choice_1;
 extern char staff_kind;
 int close_panel();
@@ -16,7 +17,7 @@ void open_driver_offer()
     int header[6];
 
     staff_kind = 8;
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         close_panel(4);
         show_area(0, 0, 0x280, 0x1cc);
         wait_for_other_players();

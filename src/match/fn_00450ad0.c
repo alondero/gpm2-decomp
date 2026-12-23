@@ -3,24 +3,22 @@
 
 #include "control.h"
 
-extern int unused_0;
-extern int unused_1;
-extern char last_icon[];
-extern int page_flags;
-extern int icon_label_x;
-extern int icon_label_y;
-extern int icon_at_mouse;
-extern int icon_label;
-extern int page_event;
-extern char ui_mode;
-extern int main_window;
-extern int icon_bar_pictures;
-extern int panel_flags;
-extern int panel_event;
 extern char active_control[];
 extern int icon_label_is_shown;
-extern unsigned char last_icon_button;
+extern int icon_label_x;
+extern int icon_label_y;
+extern int icon_label;
 extern char icon_button;
+extern int page_event;
+extern int icon_bar_pictures;
+extern int panel_flags;
+extern int page_flags;
+extern char ui_mode;
+extern int icon_at_mouse;
+extern int panel_event;
+extern char last_icon[];
+extern unsigned char last_icon_button;
+extern int main_window;
 extern int draw_picture();
 extern int show_area();
 extern int icon_bar_choice();
@@ -29,8 +27,8 @@ __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
 void icon_bar_action(void)
 {
-    int this_flag;
     int first_control;
+    int this_flag;
 
     if (page_controls[*(int *)active_control].value > 0xc8) {
         if (event_is(4)) {

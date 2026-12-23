@@ -1,5 +1,6 @@
 // MATCH: exact
-extern int network_mode;
+#include "network_state.h"
+
 int send_packet();
 
 void send_view_10(int value)
@@ -9,7 +10,7 @@ void send_view_10(int value)
         int the_player;
     } this_packet;
 
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         this_packet.data = 10;
         this_packet.the_player = value;
         send_packet(0x1d, 0, 0xfb, 0, &this_packet.data, 8);

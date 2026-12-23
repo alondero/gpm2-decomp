@@ -1,9 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d6ed0.
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern int saved_screen;
 extern int framebuffer;
 extern int clear_screen();
@@ -19,23 +16,23 @@ extern double sqrt();
 void FUN_004d6ed0(void)
 {
     double root_p;
-    double unread_n;
-    int picture_offset;
-    double x;
     double the_step;
-    double y;
-    double new_y_2;
     double this_step_number;
+    double angle;
+    int picture_offset;
+    double unread_n;
+    int unread_4;
+    double x;
+    double new_x;
+    double down_9;
+    double new_y_2;
+    int unread;
+    int the_screen;
     int the_target;
     double the_dx;
-    int the_screen;
-    double the_middle_x;
     double middle_y_6;
-    double down_9;
-    double angle;
-    int unread_4;
-    double new_x;
-    int unread;
+    double the_middle_x;
+    double y;
 
     the_screen = framebuffer;
     return;
@@ -68,7 +65,7 @@ void FUN_004d6ed0(void)
                 else {
                     the_target = (int)new_y_2 * 0x280;
                     the_target += (int)new_x;
-                    *(char *)((&the_target)[0] + the_screen) = *(char *)((&picture_offset)[0] + saved_screen);
+                    *(char *)(the_target + the_screen) = *(char *)(picture_offset + saved_screen);
                 }
                 picture_offset++;
             }

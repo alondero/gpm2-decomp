@@ -7,7 +7,6 @@
 #undef sprintf
 #include "text.h"
 
-extern int unused_0;
 extern char weather_now;
 extern char target_weather;
 extern short two_cars_view_on;
@@ -25,7 +24,7 @@ void draw_weather_report_panel(void)
 {
     int this_selected;
     char this_name[20];
-    int the_table[25] = {0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2};
+    int the_table[5][5] = {{0, 0, 1, 1, 1}, {0, 0, 1, 1, 1}, {3, 3, 2, 2, 2}, {3, 3, 2, 2, 2}, {3, 3, 2, 2, 2}};
     int i;
     int j;
 
@@ -45,6 +44,6 @@ void draw_weather_report_panel(void)
     fill_area(i, j, 0xa0, 0x10, 0x19);
     draw_bevel(i, j, i + 0xa0, j + 0x10, 0xb, 0xb, 0);
     text_colour = 0xb;
-    this_selected = (the_table + ((int)weather_now + 0))[(int)target_weather * 5];
+    this_selected = the_table[target_weather][weather_now];
     draw_text(load_text(this_selected + 0x26b6), i + 3, j + 1, 0);
 }

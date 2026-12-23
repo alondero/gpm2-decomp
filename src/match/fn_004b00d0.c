@@ -131,7 +131,7 @@ int write_game_data(int file)
     if (_lwrite(file, (int)car_incident, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)race_finishers, 0x30e) == -1) {
+    if (_lwrite(file, (int)&race_finishers, 0x30e) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)driver_incidents, 0x27) == -1) {

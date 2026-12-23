@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00516460.
 
+#include "network_state.h"
+
 extern int pit_stops_expected;
-extern int network_mode;
-extern int network_player;
 extern short player_team;
 extern signed char session_started;
 extern int session_was_resumed;
@@ -30,10 +30,10 @@ void leave_pit_stops_page()
     int result;
 
     pit_stops_expected = 0;
-    if (network_mode != 0 && network_player != 0) {
+    if (network.mode != 0 && network.player != 0) {
         send_team_cars(player_team);
     }
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         if (session_started != 0 || session_was_resumed == 0) {
             send_link_lobby_packet();
             enter_race();

@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00513300.
 
+#include "network_state.h"
 #include "car.h"
 
-extern unsigned int network_mode;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char session_started;
@@ -51,7 +51,7 @@ void send_pit_stops(int target, unsigned int seat, unsigned int stops)
     the_packet.lap = 0;
     the_packet.lap_2 = 0;
     the_packet.lap_3 = 0;
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         send_team_cars(target);
         the_packet.is_fixed = pit_choice_is_fixed(target, 0);
         the_packet.is_fixed_2 = pit_choice_is_fixed(target, 1);

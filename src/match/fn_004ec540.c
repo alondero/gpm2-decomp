@@ -10,17 +10,15 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern unsigned char roll_row;
 extern int roll_y;
-extern struct driver *drivers_by_points[];
-extern int page_choice_1;
+extern int active_control;
+extern unsigned char roll_row;
+extern short current_year;
 extern unsigned char text_buffer[];
 extern int graphics_buffer;
+extern struct driver *drivers_by_points[];
 extern int app_instance;
-extern short current_year;
-extern int active_control;
+extern int page_choice_1;
 unsigned char * driver_name_from_byte(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_aligned_text();

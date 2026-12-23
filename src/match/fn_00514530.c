@@ -1,10 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00514530.
 
+#include "network_state.h"
 #include "car.h"
 
-extern int network_player;
-extern int network_mode;
 
 int laps_to_next_stop(int car)
 {
@@ -12,7 +11,7 @@ int laps_to_next_stop(int car)
     int i;
     int score_8;
 
-    if (network_mode != 0 && network_player != 0) {
+    if (network.mode != 0 && network.player != 0) {
         the_best = *(short *)&((char *)&cars[0])[car * 0x606 + 0x1e] - cars[car].lap;
     } else {
         the_best = *(short *)&((char *)&cars[0])[car * 0x606 + 0x1c];

@@ -99,7 +99,6 @@ extern unsigned char race_seat;
 extern unsigned char time_per_point;
 extern unsigned char race_message_shown;
 extern unsigned char last_driver_message;
-extern unsigned char fastest_pit_times;
 extern unsigned char spare_results;
 extern unsigned char unread_session_flag_1;
 extern unsigned char unread_session_flag_2;
@@ -205,8 +204,8 @@ void read_race_state(HFILE file)
     _lread(file, &race_speed, 1);
     _lread(file, &car_count, 2);
     _lread(file, &teams_to_run, 0xe);
-    _lread(file, &race_finishers[0], 0x30e);
-    _lread(file, &qualifying_times[0], 0x30e);
+    _lread(file, &race_finishers, 0x30e);
+    _lread(file, &qualifying_times, 0x30e);
     _lread(file, &spare_results, 0x30e);
     _lread(file, &fastest_pit_times, 0x30e);
     _lread(file, &unread_race_table, 0x186);

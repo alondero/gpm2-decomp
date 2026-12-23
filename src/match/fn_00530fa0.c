@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00530fa0.
 
+#include "result.h"
 #include "text.h"
 #include "team.h"
 
 extern char team_names[];
-extern short qualifying_count;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -56,7 +56,7 @@ void show_received_failures(int name)
     draw_text(load_text(0x26d3), f, 0x78, 0);
     unread_a = 0;
     this_failures = *(unsigned char *)(name_2);
-    qualifying_count = qualifying_count - this_failures;
+    qualifying_times.count = qualifying_times.count - this_failures;
     name_2 += 8;
     name_2 += 8;
     for (i = 0; i < this_failures; i++) {

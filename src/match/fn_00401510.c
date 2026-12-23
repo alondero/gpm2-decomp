@@ -3,7 +3,8 @@
 
 #include <windows.h>
 
-extern int network_mode;
+#include "network_state.h"
+
 extern int save_to_load;
 int start_game();
 int shut_down();
@@ -33,7 +34,7 @@ int __stdcall win_main(int instance, int previous_instance, int text, int show_c
             DispatchMessageA(&msg);
             always_true();
         } else {
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 poll_link_messages();
             }
             if (always_true() != 0) {

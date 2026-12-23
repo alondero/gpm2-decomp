@@ -22,9 +22,7 @@ season_number	0x006adb1e	season of the career, from 0
 rules	0x0069ced0	rules.h; the technical rules and the calendar, saved as one block of 0x60 bytes
 current_year	0x00716120	year printed on the driver profile screen
 weather_now	0x00645fca	FUN_0048b350 moves it one step towards the target at 0x0066d3b6
-network_mode	0x0057b2ee	not zero in a network game (docs/BOOTABLE-SHELL.md)
-network_player	0x0057b2e6	this machine's player; 0 is the host (docs/BOOTABLE-SHELL.md)
-network_players	0x0057b2ea	number of players (docs/BOOTABLE-SHELL.md)
+network	0x0057b2c0	the network game this computer is in; layout in network_state.h (docs/BOOTABLE-SHELL.md)
 ui_mode	0x006e8ef0	10 while a panel is open, 11 on a full screen (docs/CONTROL-SYSTEM.md)
 active_control	0x00717610	control being handled on a full screen (FUN_0044f520)
 control_count	0x0071760c	controls on a full screen (docs/CONTROL-SYSTEM.md)
@@ -158,7 +156,6 @@ stop_race_clock	0x00487760	docs/RACE-CAR-STATE.md
 resume_race_clock	0x004875a0	docs/RACE-CAR-STATE.md
 race_results	0x0066dc40	result.h
 race_finishers	0x0069cbb0	result.h
-finisher_count	0x0069cebc	rows used in race_finishers (FUN_004c5be0)
 pole_driver	0x00638ba7	index in drivers of who took pole (FUN_004b82a0)
 points_for_place	0x006b37d0	championship points for each finishing place; 21 shorts (FUN_004c5be0)
 points_for_pole	0x006b37fa	championship points pole_driver gets (FUN_004c5be0)
@@ -794,7 +791,6 @@ wait_for_network	0x00507f90	(milliseconds) wait_for_messages with the hourglass,
 log_network_text	0x00509a90	(text) adds a line to a list box
 send_file	0x005068a0	(player, name, kind)
 no_action	0x00509b10	empty
-link_window	0x0057b2c0	window that owns the link play dialogs (FUN_005048f0)
 page_context	0x00645d02	why a screen is open: 5 pit stop, 6 research, 7 testing, 10 event queue, 11 high scores, else 0
 page_subject	0x006e8b04	index of the team, engine or member of staff a contract or personnel screen is about
 staff_kind	0x006e9328	4 designer, 5 engineer, 6 mechanic, 7 commercial manager, 8 driver (FUN_0041b090, FUN_00412a50)
@@ -808,7 +804,6 @@ part_count	0x00715f80	parts that exist for each component (FUN_0042cc20, FUN_004
 component_names	0x0071d330	"Electrical System" and 18 more
 nationality_names	0x0071e958	"Brazilian" and others, indexed by country
 qualifying_times	0x006b1ca0	result.h (docs/RACE-CAR-STATE.md)
-qualifying_count	0x006b1fac	rows used in qualifying_times
 first_finisher	0x0064745c	car that won, -1 before that (docs/RACE-CAR-STATE.md)
 track_path	0x00678a00	track%d.trk: number of steps, then x and y of each (docs/TRACK-FILES.md)
 grid_slots	0x00638bb0	track%d.ttd: five words for each place on the grid (docs/RACE-CAR-STATE.md)
@@ -1033,11 +1028,9 @@ page_background	0x00715080	the background draw_page_background drew last; 0xff m
 link_choice	0x0054e6c0	the way to play on the link play panel; 1 modem, 2 network
 asking_price	0x006b7414	salary or contract value under negotiation
 laps_to_run	0x0066d252	laps of the session
-link_app	0x0057b2ca	structure of the network library
 connection_window	0x005424ec	link_window, kept by the DDE code
 invented_names	0x006b3940	20 bytes each: drivers whose id is negative
 track_picture	0x0067d820	screen memory of the track, 640 bytes a row; cars read its colours
-link_instance	0x0057b2c4	application instance for the link dialogs
 team_logo	0x006daf00	0x400 bytes from compicon.edy (load_team_logo)
 text_field_left	0x006803a0	the text field being edited (FUN_0046f310)
 text_field_top	0x006803a4	the same
@@ -1061,12 +1054,11 @@ debug_window	0x0058aa38	class DebugWin
 teams_topic	0x0054ba50	DDE string handle "AVAILABLE_TEAMS"
 dde_conversation	0x0071c8e4	conversation argument of DdeClientTransaction
 short_team_names	0x0071c810	10 bytes each, for the DDE link
-chat_window	0x0057b2d2	class ChatClass (create_chat_window)
 grouped_text	0x006dbc60	draw_grouped_number writes the digits and separators here
 shading	0x006bd6e0	256 colours for each shade: shading[shade + colour]
 cheats_on	0x006ba644	cheat_panel_action switches it
 last_grand_prix	0x005b0af0	name of the track of the last race announcement
-fastest_pit_times	0x0069cf30	0x30e bytes; draw_fastest_pit_times_page
+fastest_pit_times	0x0069cf30	result.h; 0x30e bytes; draw_fastest_pit_times_page
 menu_mode	0x006e89ef	ui_mode to go back to when the menu closes
 panel_pictures	0x006dfb10	panel.edy: 32 by 32 pieces of panel frames
 font_15	0x006cccd0	font15.edy, font 2
@@ -1166,7 +1158,6 @@ main_picture_file	0x006b4700	backdrop of the main page; saved in scr_cfg.scg
 research_line_names	0x0071e6f8	text of each line of research, by the numbers line_progress uses
 windows_are_shown	0x0071b320	whether show_windows shows the small race windows
 windows_shown_count	0x0071b328	calls that show the small windows less calls that hide them
-link_packet_handler	0x0057b2f6	function that takes each packet that arrives (FUN_00506700)
 link_is_blocked	0x0071b944	1 stops send_packet when this machine is the serial link host
 link_timer_procedure	0x007153f4	function given to SetTimer while an answer is awaited
 link_timer	0x007153f8	SetTimer handle that FUN_004119f0 stops
@@ -1189,8 +1180,6 @@ cars_finished	0x0066d24e	cars that have taken the flag (FUN_004972e0)
 session_over_ticks	0x00651474	counts from 1 once the last car has had its turn
 helicopter_view_on	0x0066d264	1 while the Helicopter View window is wanted
 delayed_call	0x006e8ee0	function that call_after runs
-link_event_handler	0x0057b2f2	first function of set_link_handlers
-log_list	0x0057b2d6	list box that log_network_text adds lines to
 letter_subject	0x006b7578	driver the letter is about, or the team of a staff member
 calendar_race	0x0069c8fc	race marked on the calendar editor
 car_pictures	0x00638d00	8 x 8 cars from tcars16a.edy, one for each heading
@@ -2484,7 +2473,6 @@ own_direct_play_player	0x005487dc	made by create_direct_play_player
 dde_instance_handle	0x005488f8	link_instance; dialogs of the DDE link
 dde_request	0x005498c4	which question dde_callback is answering
 file_being_sent	0x0055dc20	name without its folder, from send_file
-packet_length	0x0057b2fe	add_packet_byte adds one; write_link_packet
 ticks_without_baton	0x0057b3cc	watch_serial_link counts it up
 debug_kinds	0x0058aa20	bits for the kinds of line write_debug_line shows
 race_buttons_held	0x00651108	hold_race_buttons and release_race_buttons
@@ -2506,9 +2494,6 @@ team_name_string	0x0054b950	"GPM_TEAM_NAME"
 pit_stop_choice	0x0054e138	which planned stop the pit job menu changes
 notice_kind	0x0055d5cc	second number of open_notice
 notice_answer	0x0055d69c	function close_notice calls with the answer
-link_title	0x0057b2ce	title of the chat window and the dialogs
-chat_edit_box	0x0057b2da	send_chat_line reads and clears it
-link_extra_handler	0x0057b2fa	third function of set_link_handlers
 players_ready	0x00589fd8	receive_game_packet counts up to network_players
 weather_picture_step	0x00589fe0	dissolve_weather_picture and slide_weather_picture
 file_input_buffer	0x0061b340	compress_file and expand_file read 50000 bytes into it
@@ -2664,8 +2649,6 @@ arriving_header	0x0056c6b0	send_packet copies transfer_header here
 arriving_sent	0x0056c6c8	compared with arriving_done
 arriving_done	0x0056c6cc	compared with arriving_sent
 modal_dialog_proc	0x0056c740	DialogBoxParamA of dialog 0x88
-chat_send_button	0x0057b2de	chat_window_message copies new_chat_send_button here
-old_edit_proc	0x0057b2e2	register_chat_classes keeps it; CallWindowProcA
 modal_title	0x0057b300	SetWindowTextA of dialog 0x88
 baton_hold_ticks	0x0057b3c8	set_baton_times, a tenth of its first parameter
 message_window	0x0057b3d0	show_message_window; the text follows the handle
@@ -2867,7 +2850,6 @@ own_link_team	0x0069c940	team_of_machine(own_machine)
 chosen_nationality	0x0069c9a0	draw_nationality marks it
 nationality_before	0x0069cba8	show_driver_nationality_panel keeps drivers[].country
 chosen_link_team	0x0069cba4	draw_link_team_selection_panel marks this row
-pit_time_count	0x0069d23c	draw_fastest_pit_times_page lists this many rows
 original_driver_names	0x0069e210	keep_original_names
 original_team_names	0x0069e9d0	keep_original_names
 original_engineer_names	0x006b1380	keep_original_names
@@ -3387,7 +3369,6 @@ known_machine_count	0x0054cb88	dde_callback counts link_machines up as each one 
 network_load_is_possible	0x0054e6f4	receive_game_packet: "NET_LOAD_FILE_FROM_MSG"
 unread_packet_bytes	0x0054e9a0	send_packet clears its 16 bytes; never read
 unread_team_panel_flag	0x0055d418	receive_game_packet clears it when the team choice opens; never read
-unread_link_flag	0x0057b2c8	set and cleared by functions nothing calls
 shared_random_seed	0x00589fb4	answer_player_question: the seed of the first player
 debug_line_places	0x0058aa28	clear_debug_lines moves them up by one
 last_window_place	0x005b01fc	find_window_place, after its return

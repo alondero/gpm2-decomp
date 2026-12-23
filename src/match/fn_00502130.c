@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502130.
 
+#include "network_state.h"
 #include "text.h"
 
 extern char app_title[];
-extern int network_player;
 extern short player_team;
 extern unsigned char text_buffer[];
 extern int app_instance;
@@ -25,7 +25,7 @@ void finish_link_wait(int command)
 {
 
     reset_serial_link();
-    player_team = network_player;
+    player_team = network.player;
     load_team_logo();
     close_notice();
     switch (command) {
@@ -37,7 +37,7 @@ void finish_link_wait(int command)
     case 0x6f:
         break;
     case 0x20:
-        if (network_player != 0) {
+        if (network.player != 0) {
             show_message(main_window, load_text(0x3b5e), app_title, 0);
         }
         page_background = 0xff;

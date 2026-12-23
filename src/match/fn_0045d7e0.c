@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045d7e0.
 
+#include "network_state.h"
 #include "text.h"
 #include "speed.h"
 #include "control.h"
@@ -9,7 +10,6 @@
 #include "team.h"
 
 extern char wind_tunnel_step[];
-extern int network_mode;
 extern char tunnel_points[];
 extern char tunnel_points_y[];
 extern short tunnel_last_point;
@@ -57,16 +57,15 @@ extern double atan2();
 void wind_tunnel_page_action(void)
 {
     int the_control_value;
+    int file_2;
+    int top_speed_7;
+    int wing_angle_8;
+    char this_old_wing_angle;
     struct {
-        int file;
-        int top_speed;
-        int wing_angle;
-        char old_wing_angle;
-        char pad_1[3];
         short front_wing;
         short rear_wing;
-        int wing_angle_2;
-    } packet_2;
+    } record_8;
+    int wing_angle_7;
 
     switch (active_control) {
     case 0:
@@ -86,43 +85,43 @@ void wind_tunnel_page_action(void)
     case 2:
         if (wind_tunnel_state == 0) {
             wind_tunnel_was_used = 1;
-            packet_2.old_wing_angle = current_track.wing_angle;
+            this_old_wing_angle = current_track.wing_angle;
             current_track.wing_angle = 1;
-            packet_2.wing_angle_2 = wing_angle_for_weather();
-            packet_2.wing_angle = wing_reference_angle();
-            packet_2.front_wing = chassis[player_team][page_choice_2].front_wing;
-            packet_2.rear_wing = chassis[player_team][page_choice_2].rear_wing;
+            wing_angle_7 = wing_angle_for_weather();
+            wing_angle_8 = wing_reference_angle();
+            record_8.front_wing = chassis[player_team][page_choice_2].front_wing;
+            record_8.rear_wing = chassis[player_team][page_choice_2].rear_wing;
             chassis[player_team][page_choice_2].front_wing = 0;
             chassis[player_team][page_choice_2].rear_wing = 0;
             work_out_performance(0);
-            chassis[player_team][page_choice_2].front_wing = packet_2.front_wing;
-            chassis[player_team][page_choice_2].rear_wing = packet_2.rear_wing;
-            current_track.wing_angle = packet_2.old_wing_angle;
-            packet_2.top_speed = (chassis[player_team][page_choice_2].top_speed / 0x64 + 0x32) * 0x64;
-            if (packet_2.front_wing != packet_2.wing_angle_2) {
-                if (packet_2.front_wing > packet_2.wing_angle_2) {
-                    packet_2.front_wing = packet_2.front_wing - packet_2.wing_angle_2 >> 1;
+            chassis[player_team][page_choice_2].front_wing = record_8.front_wing;
+            chassis[player_team][page_choice_2].rear_wing = record_8.rear_wing;
+            current_track.wing_angle = this_old_wing_angle;
+            top_speed_7 = (chassis[player_team][page_choice_2].top_speed / 0x64 + 0x32) * 0x64;
+            if (record_8.front_wing != wing_angle_7) {
+                if (record_8.front_wing > wing_angle_7) {
+                    record_8.front_wing = record_8.front_wing - wing_angle_7 >> 1;
                 }
                 else {
-                    packet_2.front_wing = packet_2.wing_angle_2 - packet_2.front_wing >> 1;
+                    record_8.front_wing = wing_angle_7 - record_8.front_wing >> 1;
                 }
             }
-            if (packet_2.rear_wing != packet_2.wing_angle) {
-                if (packet_2.rear_wing > packet_2.wing_angle) {
-                    packet_2.rear_wing = packet_2.rear_wing - packet_2.wing_angle >> 1;
+            if (record_8.rear_wing != wing_angle_8) {
+                if (record_8.rear_wing > wing_angle_8) {
+                    record_8.rear_wing = record_8.rear_wing - wing_angle_8 >> 1;
                 }
                 else {
-                    packet_2.rear_wing = packet_2.wing_angle - packet_2.rear_wing >> 1;
+                    record_8.rear_wing = wing_angle_8 - record_8.rear_wing >> 1;
                 }
-                packet_2.front_wing = ((&packet_2.rear_wing)[0]) + packet_2.front_wing;
+                record_8.front_wing = record_8.rear_wing + record_8.front_wing;
             }
-            if (packet_2.front_wing < 0xa) {
-                packet_2.top_speed -= packet_2.front_wing * 0x50;
+            if (record_8.front_wing < 0xa) {
+                top_speed_7 -= record_8.front_wing * 0x50;
             }
             else {
-                packet_2.top_speed -= packet_2.front_wing * 0x3c;
+                top_speed_7 -= record_8.front_wing * 0x3c;
             }
-            straight_speeds[player_team][page_choice_2].speed[0] = packet_2.top_speed / 0x64;
+            straight_speeds[player_team][page_choice_2].speed[0] = top_speed_7 / 0x64;
             corner_speeds[player_team][page_choice_2].speed[0] = ((0xb4 - chassis[player_team][page_choice_2].front_wing) + chassis[player_team][page_choice_2].rear_wing >> 1) + chassis[player_team][page_choice_2].corner_penalty / 0x64 + 0x28;
             if (straight_speeds[player_team][page_choice_2].speed[0] - 0xa <= corner_speeds[player_team][page_choice_2].speed[0]) {
                 corner_speeds[player_team][page_choice_2].speed[0] = straight_speeds[player_team][page_choice_2].speed[0] - 0xa;
@@ -146,10 +145,10 @@ void wind_tunnel_page_action(void)
         *(short *)tunnel_point_count = (short)tunnel_point;
         break;
     case 7:
-        packet_2.file = _lcreat("tunnel1.wtd", 0);
-        _lwrite(packet_2.file, (int)tunnel_point_count, 2);
-        _lwrite(packet_2.file, (int)tunnel_points, 0x960);
-        _lclose(packet_2.file);
+        file_2 = _lcreat("tunnel1.wtd", 0);
+        _lwrite(file_2, (int)tunnel_point_count, 2);
+        _lwrite(file_2, (int)tunnel_points, 0x960);
+        _lclose(file_2);
         break;
     default:
         if (ui_mode == 0xa) {
@@ -174,7 +173,7 @@ void wind_tunnel_page_action(void)
             draw_wing_angles(1, 1);
             break;
         }
-        if ((active_control == 4 || active_control == 5) && (network_mode == 2 || (event_is(4)) != 0)) {
+        if ((active_control == 4 || active_control == 5) && (network.mode == 2 || (event_is(4)) != 0)) {
             send_wing_angles(page_choice_1, page_choice_2);
         }
     }

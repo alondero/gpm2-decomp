@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00514fd0.
 
+#include "network_state.h"
 #include "text.h"
 #include "window.h"
 #include "control.h"
@@ -9,8 +10,6 @@
 extern int tyre_set_before_stop;
 extern int pit_repair_time;
 extern int pit_stop_choice;
-extern int network_player;
-extern int network_mode;
 extern int setup_is_for_testing;
 extern short focus_car;
 extern short page_context;
@@ -130,7 +129,7 @@ void pit_stops_page_action(void)
         cars[page_choice_3].stop_counter = pit_time_to_ticks(cars[page_choice_3].stop_time);
         cars[page_choice_3].stop_time = 0;
         raise_stop_counter(page_choice_3);
-        if (network_mode != 0 && session_type == 5 && network_player != 0) {
+        if (network.mode != 0 && session_type == 5 && network.player != 0) {
             packet_3.control = active_control;
             packet_3.page_choice_3 = page_choice_3;
             packet_3.stop_time_now = *(short *)record_8.stop_time;
@@ -139,7 +138,7 @@ void pit_stops_page_action(void)
             packet_3.stop_time = cars[page_choice_3].stop_time;
             send_packet(0x74, 0, 0xfc, 0, (int)&packet_3.control, 0x18);
         }
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             add_system_menu();
         }
         leave_pit_stops_page();

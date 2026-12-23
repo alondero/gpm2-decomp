@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046daa0.
 
+#include "network_state.h"
 #include "chassis.h"
 #include "team.h"
 
-extern int network_mode;
 extern int fitted_part();
 extern int send_packet();
 
@@ -17,7 +17,7 @@ void send_fitted_parts(int team, int seat)
 
     data_2 = (int)the_data;
     this_part = (int)(chassis[team][seat].part);
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         *(char *)(data_2) = (char)team;
         data_2++;
         *(char *)(data_2) = (char)seat;

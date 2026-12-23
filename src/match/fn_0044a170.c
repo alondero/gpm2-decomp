@@ -6,28 +6,25 @@
 #include "text.h"
 #include "control.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
+extern unsigned short menu_top;
+extern unsigned int menu_chosen_call;
+extern unsigned int toolbar_menu_was_pressed;
+extern unsigned int panel_flags;
+extern unsigned int panel_x;
+extern unsigned char menu_row;
+extern unsigned char text_buffer[];
 extern unsigned int toolbar_menu_first_picture;
 extern int toolbar_menu_width;
-extern unsigned int toolbar_menu_control;
-extern unsigned int menu_chosen_call;
-extern unsigned char drop_down_is_from_icon;
-extern unsigned int toolbar_menu_was_pressed;
-extern unsigned char menu_row;
-extern unsigned short menu_left;
-extern unsigned short menu_top;
 extern unsigned char toolbar_menu_was_entered;
+extern unsigned int toolbar_menu_control;
 extern unsigned char drop_down_menu;
+extern unsigned short menu_left;
+extern unsigned char drop_down_is_from_icon;
+extern unsigned char toolbar_menu_strings;
 extern unsigned int panel_y;
-extern unsigned char text_buffer[];
-extern unsigned int panel_x;
-extern unsigned int app_instance;
-extern unsigned int panel_flags;
 extern unsigned int panel_control;
 extern unsigned char toolbar_menu_lines;
-extern unsigned char toolbar_menu_strings;
+extern unsigned int app_instance;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_hotspot_key(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int key);
 int show_panel(unsigned char flags);
@@ -42,11 +39,11 @@ void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int chose
     int i;
     int unread_a;
     int y;
+    int unread_8;
     int left_8;
+    int right_9;
     int height;
     int line_width;
-    int unread_8;
-    int right_9;
 
     i = 0;
     left_8 = page_controls[control].left;

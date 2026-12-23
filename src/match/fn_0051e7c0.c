@@ -1,13 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051e7c0.
 
+#include "network_state.h"
 #include "text.h"
 #include "car.h"
 #include "driver.h"
 
 extern int orders_before;
-extern int network_player;
-extern int network_mode;
 extern short focus_car;
 extern short page_context;
 extern short two_cars_view_on;
@@ -82,7 +81,7 @@ void driver_orders_panel_action(void)
                 break;
             }
         }
-        if (network_mode != 0 && network_player != 0) {
+        if (network.mode != 0 && network.player != 0) {
             send_race_action(0, focus_car, 4, cars[focus_car].orders, 0);
         }
         if (page_context != 5) {
@@ -114,7 +113,7 @@ void driver_orders_panel_action(void)
         if (show_message(main_window, load_text(0x2304), load_title(0x1bfb), 0x34) == 6) {
             cars[focus_car].pit_request = 2;
             add_driver_message(7);
-            if (network_mode != 0 && network_player != 0) {
+            if (network.mode != 0 && network.player != 0) {
                 send_race_action(0, focus_car, 5, cars[focus_car].pit_request, 0);
             }
         }

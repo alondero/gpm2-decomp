@@ -7,12 +7,12 @@
 #include <windows.h>
 #undef memmove
 #undef sprintf
+#include "network_state.h"
 
 extern unsigned char stored_packets;
 extern unsigned char outgoing_packet;
 extern char has_baton;
 extern int packet_count;
-extern unsigned char packet_length;
 char send_serial_packet(char kind);
 int write_link_packet(unsigned char kind, int size);
 int log_network_text(LPARAM lparam);
@@ -38,9 +38,9 @@ void send_stored_packets(void)
         do {
             out_4 = &outgoing_packet;
             packet_2 = &stored_packets + packet_index_9 * 0x7f;
-            packet_length = *packet_2;
+            network.packet_length = *packet_2;
             tag_4 = packet_2[4];
-            for (the_copy_index = 0; the_copy_index < (int)(unsigned int)packet_length; the_copy_index = the_copy_index + 1) {
+            for (the_copy_index = 0; the_copy_index < (int)(unsigned int)network.packet_length; the_copy_index = the_copy_index + 1) {
                 *out_4 = *packet_2;
                 packet_2 = packet_2 + 1;
                 out_4 = out_4 + 1;

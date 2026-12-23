@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050a8c0.
 
+#include "network_state.h"
+
 extern int notice_stack[];
 extern int notice_stack_count;
-extern int network_player[];
 
 void mark_notice_answered(int answer, int player)
 {
@@ -18,7 +19,7 @@ void mark_notice_answered(int answer, int player)
             *(int *)notice = answer;
             *(int *)(notice + 4) = *(int *)(notice + 4) + 1;
             *(int *)(notice + 8) = *(int *)(notice + 8) + 1;
-            if (network_player[0] == player) {
+            if (network.player == player) {
                 *(int *)(notice + player * 4 + 0xc) = 2;
             } else {
                 *(int *)(notice + player * 4 + 0xc) = 1;

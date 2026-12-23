@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00509060.
 
+#include "network_state.h"
+
 extern char outgoing_packet[];
 extern int outgoing_data;
 extern char outgoing_blocks[];
@@ -9,9 +11,6 @@ extern int packet_write_point;
 extern char file_being_sent[];
 extern char outgoing_event[];
 extern int outgoing_event_size;
-extern int link_app;
-extern int network_mode;
-extern char packet_length;
 extern char link_packet[];
 extern int baton_text;
 extern char file_send_requested;
@@ -29,11 +28,11 @@ void write_link_packet(char kind, int size)
     int port;
     unsigned int check_value;
 
-    port = *(int *)(link_app + 0x866);
-    if (!(network_mode == 0x63 || network_mode == 1 ? 1 : 0) || port == 0) {
+    port = *(int *)(network.app + 0x866);
+    if (!(network.mode == 0x63 || network.mode == 1 ? 1 : 0) || port == 0) {
     }
     else {
-        packet_length = 0;
+        network.packet_length = 0;
         packet_write_point = (int)outgoing_packet;
         switch (kind) {
         case 1:
@@ -86,8 +85,8 @@ void write_link_packet(char kind, int size)
         add_packet_byte(size);
         add_packet_byte(kind);
         add_packet_bytes(the_size, packet_source);
-        *(char *)outgoing_packet = packet_length;
-        check_value = block_checksum((unsigned char)packet_length, 0, (int)outgoing_packet) & 0xffff;
+        *(char *)outgoing_packet = network.packet_length;
+        check_value = block_checksum((unsigned char)network.packet_length, 0, (int)outgoing_packet) & 0xffff;
         outgoing_packet[2] = (char)check_value;
         *(unsigned int *)&check_value >>= 8;
         outgoing_packet[1] = (char)check_value;

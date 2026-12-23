@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00507d60.
 
+#include "network_state.h"
+
 extern int notice_dialog_call;
 extern int notice_window;
 extern int notice_was_cancelled;
 extern int notice_kind;
 extern int notice_shown;
 extern int notice_answer;
-extern int link_window;
-extern int network_player;
 extern unsigned char session_type;
 extern int notice_timer_proc;
 extern int notice_timer_id;
@@ -28,7 +28,7 @@ int open_notice(int text, int kind, int answer)
 {
     int owner;
 
-    owner = link_window;
+    owner = network.window;
     if (serial_transfer_wanted != 0) {
         return 0;
     }
@@ -46,7 +46,7 @@ int open_notice(int text, int kind, int answer)
     }
     set_cursor(0x7f02);
     notice_timer_proc = (int)notice_timer;
-    if (network_player == 0 || session_type != 0) {
+    if (network.player == 0 || session_type != 0) {
         notice_timer_id = SetTimer(0, 1, 0x61a8, notice_timer_proc);
     } else {
         notice_timer_id = SetTimer(0, 1, 0x3a98, notice_timer_proc);

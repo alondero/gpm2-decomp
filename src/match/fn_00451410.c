@@ -9,21 +9,14 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern unsigned int icon_label_x;
-extern unsigned int icon_label_y;
 extern unsigned int icon_label;
-extern unsigned char text_buffer[];
 extern char text_colour;
-extern unsigned int main_window;
 extern unsigned int app_instance;
+extern unsigned int main_window;
 extern unsigned int icon_label_is_shown;
+extern unsigned char text_buffer[];
+extern unsigned int icon_label_y;
+extern unsigned int icon_label_x;
 int draw_text(unsigned char *text, int x, int y, int font);
 int text_width(int text, unsigned int font);
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
@@ -34,9 +27,9 @@ int strcpy();
 
 void show_icon_label(void)
 {
+    int the_width;
     char the_buffer[100];
     int this_oldcolor;
-    int the_width;
 
     this_oldcolor = text_colour;
     strcpy(the_buffer, load_text(icon_label + 0x2580));

@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050a140.
 
+#include "network_state.h"
+
 extern char modal_text[];
 extern int modal_dialog_proc;
 extern int modal_dialog_is_open;
-extern int link_window;
-extern int link_instance;
 extern char modal_title[];
 extern int main_window;
 int modal_message_proc();
@@ -17,8 +17,8 @@ void show_modal_message(int text, int text_2)
     int the_link_instance;
     int unread;
 
-    unread = link_window;
-    the_link_instance = link_instance;
+    unread = network.window;
+    the_link_instance = network.instance;
     if (modal_dialog_is_open != 0) {
     } else {
         strcpy(modal_text, text);

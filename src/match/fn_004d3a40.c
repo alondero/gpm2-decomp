@@ -101,7 +101,7 @@ void draw_developer_values(void)
     case 1:
         y = y + 0xf;
         draw_text(&designer_names + page_choice_3 * 0x14, 0x145, y, 0);
-        draw_text(&team_names + (char)designers[page_choice_3].team * 0x14, 500, y, 0);
+        draw_text(&team_names + designers[page_choice_3].team * 0x14, 500, y, 0);
         sprintf(text, "Salary %ld for %ld races.",
             designers[page_choice_3].salary,
             designers[page_choice_3].contract_length);
@@ -136,7 +136,7 @@ void draw_developer_values(void)
     case 2:
         y = y + 0xf;
         draw_text(&engineer_names + page_choice_3 * 0x14, 0x145, y, 0);
-        draw_text(&team_names + (char)engineers[page_choice_3].team * 0x14, 500, y, 0);
+        draw_text(&team_names + engineers[page_choice_3].team * 0x14, 500, y, 0);
         sprintf(text, "Salary %ld for %ld races.",
             engineers[page_choice_3].salary,
             engineers[page_choice_3].contract_length);
@@ -171,7 +171,7 @@ void draw_developer_values(void)
     case 3:
         y = y + 0xf;
         draw_text(&commercial_manager_names + page_choice_3 * 0x14, 0x145, y, 0);
-        draw_text(&team_names + (char)commercial_managers[page_choice_3].team * 0x14, 500, y, 0);
+        draw_text(&team_names + commercial_managers[page_choice_3].team * 0x14, 500, y, 0);
         sprintf(text, "Salary %ld for %ld races.",
             commercial_managers[page_choice_3].salary,
             commercial_managers[page_choice_3].contract_length);
@@ -206,7 +206,7 @@ void draw_developer_values(void)
     case 4:
         y = y + 0xf;
         draw_text(&mechanic_names + page_choice_3 * 0x14, 0x145, y, 0);
-        draw_text(&team_names + (char)mechanics[page_choice_3].team * 0x14, 500, y, 0);
+        draw_text(&team_names + mechanics[page_choice_3].team * 0x14, 500, y, 0);
         sprintf(text, "Salary %ld for %ld races.",
             mechanics[page_choice_3].salary,
             mechanics[page_choice_3].contract_length);

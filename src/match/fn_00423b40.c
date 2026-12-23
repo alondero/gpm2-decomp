@@ -23,7 +23,7 @@ void hire_department_head(int role, int person, int team, unsigned int salary, u
     } frame;
 
     frame.old_head = find_designer(team);
-    frame.cached = (char)designers[person].team;
+    frame.cached = designers[person].team;
     switch(role) {
     case 4:
         designers[frame.old_head].last_team = designers[frame.old_head].team;
@@ -51,7 +51,7 @@ void hire_department_head(int role, int person, int team, unsigned int salary, u
         break;
     case 5:
         frame.old_head = find_engineer(team);
-        frame.cached = (char)engineers[person].team;
+        frame.cached = engineers[person].team;
         engineers[frame.old_head].last_team = engineers[frame.old_head].team;
         engineers[person].last_team = engineers[person].team;
         engineers[frame.old_head].contract_length = 1;
@@ -76,7 +76,7 @@ void hire_department_head(int role, int person, int team, unsigned int salary, u
         break;
     case 6:
         frame.old_head = find_mechanic(team);
-        frame.cached = (char)mechanics[person].team;
+        frame.cached = mechanics[person].team;
         mechanics[frame.old_head].last_team = mechanics[frame.old_head].team;
         mechanics[person].last_team = mechanics[person].team;
         mechanics[frame.old_head].contract_length = 1;
@@ -101,7 +101,7 @@ void hire_department_head(int role, int person, int team, unsigned int salary, u
         break;
     case 7:
         frame.old_head = find_commercial_manager(team);
-        frame.cached = (char)commercial_managers[person].team;
+        frame.cached = commercial_managers[person].team;
         commercial_managers[frame.old_head].last_team = commercial_managers[frame.old_head].team;
         commercial_managers[person].last_team = commercial_managers[person].team;
         commercial_managers[frame.old_head].contract_length = 1;

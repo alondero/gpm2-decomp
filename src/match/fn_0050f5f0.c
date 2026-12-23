@@ -101,9 +101,9 @@ void play_out_last_laps(int car)
             }
         }
     }
-    clear_result_table((int)race_finishers);
+    clear_result_table((int)&race_finishers);
     for (car_5 = 0; car_5 < count_8; car_5++) {
         car_e = this_car_list[car_5];
-        add_result((int)race_finishers, car_e, cars[car_e].race_hours, cars[car_e].race_minutes, cars[car_e].race_seconds, cars[car_e].race_fraction, cars[car_e].lap);
+        add_result((int)&race_finishers, car_e, cars[car_e].race_hours, cars[car_e].race_minutes, cars[car_e].race_seconds, cars[car_e].race_fraction, cars[car_e].lap);
     }
 }

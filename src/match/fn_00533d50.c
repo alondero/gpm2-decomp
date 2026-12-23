@@ -7,6 +7,7 @@
 #define DdeInitializeA DdeInitializeA_hidden
 #define DdeNameService DdeNameService_hidden
 #include <windows.h>
+#include "network_state.h"
 #include "text.h"
 
 typedef void *HDDEDATA;
@@ -25,8 +26,6 @@ extern int packet_topic_name;
 extern unsigned char dde_service_name;
 extern unsigned char computer_name;
 extern int dde_topic_name;
-extern int link_window;
-extern int link_instance;
 extern unsigned char text_buffer[];
 extern int app_instance;
 extern unsigned char dde_is_ready;
@@ -56,9 +55,9 @@ unsigned int start_dde(void)
         MessageBoxA((HWND)0x0, load_text(0x3e88), app_title, 0);
         return 0;
     }
-    connection_window = link_window;
+    connection_window = network.window;
     dde_share_window = connection_window;
-    dde_instance_handle = link_instance;
+    dde_instance_handle = network.instance;
     dde_connections = 0;
     dde_queue_length = 0;
     dde_queue_place = dde_queue_length;

@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b4010.
 
-extern int network_player;
-extern int network_mode;
+#include "network_state.h"
+
 extern int current_music;
 extern char commentary_has_number;
 extern short race_view_on;
@@ -1060,8 +1060,8 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
                 }
             }
         }
-        if (network_mode != 0 && (flags & 4) == 0) {
-            if (network_player == 0) {
+        if (network.mode != 0 && (flags & 4) == 0) {
+            if (network.player == 0) {
                 packet_2.kind_6 = kind;
                 packet_2.flags_2 = flags;
                 packet_2.this_number = number;

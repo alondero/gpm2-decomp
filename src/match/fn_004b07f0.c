@@ -97,7 +97,6 @@ extern char race_seat[];
 extern char time_per_point[];
 extern char race_message_shown[];
 extern char last_driver_message[];
-extern char fastest_pit_times[];
 extern char spare_results[];
 extern char unread_session_flag_1[];
 extern char unread_session_flag_2[];
@@ -390,16 +389,16 @@ int write_race_state(int file)
     if (_lwrite(file, (int)teams_to_run, 0xe) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)race_finishers, 0x30e) == -1) {
+    if (_lwrite(file, (int)&race_finishers, 0x30e) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)qualifying_times, 0x30e) == -1) {
+    if (_lwrite(file, (int)&qualifying_times, 0x30e) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)spare_results, 0x30e) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)fastest_pit_times, 0x30e) == -1) {
+    if (_lwrite(file, (int)&fastest_pit_times, 0x30e) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)unread_race_table, 0x186) == -1) {

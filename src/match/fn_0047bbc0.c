@@ -1,26 +1,20 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047bbc0.
 
+#include "team.h"
 #include "text.h"
 #include "rules.h"
-#include "team.h"
 
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
 extern short race_index;
-extern char text_buffer[];
-extern short player_team;
-extern char text_colour;
 extern int app_instance;
+extern char text_colour;
+extern short player_team;
+extern char text_buffer[];
 extern short currency_choice;
 extern int draw_number();
 extern int draw_grouped_number();
@@ -34,20 +28,20 @@ extern int sprintf();
 
 void draw_sponsorship_revenue_panel(void)
 {
-    int i;
-    int the_step;
-    char the_text[12];
-    int the_divided_by;
-    int the_height;
-    int the_value;
-    int highest;
-    int highest_value;
-    int whole_thousands;
-    int the_column_height;
     int y_2;
     int goods_total;
+    int highest_value;
     char text_9[20];
+    int whole_thousands;
+    int i;
+    int the_divided_by;
+    int the_height;
+    int the_step;
+    char the_text[12];
+    int the_value;
+    int highest;
     int p;
+    int the_column_height;
 
     i = 0;
     p = 0;

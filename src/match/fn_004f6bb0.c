@@ -1,10 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f6bb0.
 
+#include "network_state.h"
 #include "window.h"
 
-extern int network_player;
-extern int network_mode;
 extern short race_view_on;
 extern unsigned char session_type;
 extern int current_window;
@@ -34,7 +33,7 @@ void update_course_window(int car, int redraw)
         }
         pop_window();
     }
-    if (network_mode != 0 && network_mode == 2 && network_player == 0 && (race_view_on != 0 || session_type == 5)) {
+    if (network.mode != 0 && network.mode == 2 && network.player == 0 && (race_view_on != 0 || session_type == 5)) {
         if (countdown-- == 0) {
             countdown = 4;
             send_race_action(0, car, 0x6a, 0, 0);

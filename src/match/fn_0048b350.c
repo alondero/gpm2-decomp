@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0048b350.
 
+#include "network_state.h"
 #include "text.h"
 #include "course.h"
 #include "transport.h"
@@ -19,8 +20,6 @@ extern int unused_2;
 extern int unused_3;
 extern char no_key_action[];
 extern char draw_race_page[];
-extern int network_player;
-extern int network_mode;
 extern char cars_off_track;
 extern char unread_race_flag_1;
 extern char grid_slots[];
@@ -275,7 +274,7 @@ void race_step(void)
             _f.steps_left = 0x1e;
         }
     }
-    if (network_mode != 0 && session_type == 2 && race_view_on == 0) {
+    if (network.mode != 0 && session_type == 2 && race_view_on == 0) {
         goto LAB_0048b44c;
     }
 LAB_0048b44c:
@@ -334,7 +333,7 @@ LAB_0048b44c:
                         }
                         session_over_ticks = 1;
                         ticks_between_cars = 0;
-                        if (network_mode != 0 && session_type == 2 && network_player == 0) {
+                        if (network.mode != 0 && session_type == 2 && network.player == 0) {
                             send_running_cars();
                         }
                     }
@@ -354,7 +353,7 @@ LAB_0048b44c:
             stop_race_clock();
             leave_qualifying_panel();
             race_page_open = 0;
-            if (network_mode != 0 && (network_mode == 0x63 || network_mode == 1)) {
+            if (network.mode != 0 && (network.mode == 0x63 || network.mode == 1)) {
             }
             else {
                 show_network_message(main_window, load_text(0x2418), load_title(0x2404), 0);
@@ -410,7 +409,7 @@ LAB_0048b44c:
             stop_race_clock();
             race_page_open = 0;
             leave_qualifying_panel();
-            if (network_mode != 0 && (network_mode == 0x63 || network_mode == 1)) {
+            if (network.mode != 0 && (network.mode == 0x63 || network.mode == 1)) {
             }
             else {
                 show_network_message(main_window, load_text(0x2418), load_title(0x2404), 0);
@@ -521,7 +520,7 @@ LAB_0048b44c:
                     cars[_f.other_car].status = cars[_f.other_car].status + 0x14;
                     *(char *)(car_incident + _f.other_car) = 0xe;
                     report_car_incident(_f.other_car, _f.other_car, 0x67, 0);
-                    if (network_mode != 0) {
+                    if (network.mode != 0) {
                         send_race_action(1, _f.other_car, 0x70, cars[_f.other_car].state, cars[_f.other_car].status);
                     }
                     continue;
@@ -544,7 +543,7 @@ LAB_0048b44c:
                         cars[_f.other_car].status = cars[_f.other_car].status + 0x14;
                         *(char *)(car_incident + _f.other_car) = 0x47;
                         report_car_incident(_f.other_car, _f.other_car, 0x67, 0);
-                        if (network_mode != 0) {
+                        if (network.mode != 0) {
                             send_race_action(1, _f.other_car, 0x70, cars[_f.other_car].state, cars[_f.other_car].status);
                         }
                         continue;
@@ -554,7 +553,7 @@ LAB_0048b44c:
                         cars[_f.other_car].status = cars[_f.other_car].status + 0x14;
                         *(char *)(car_incident + _f.other_car) = 1;
                         report_car_incident(_f.other_car, _f.other_car, 0x67, 0);
-                        if (network_mode != 0) {
+                        if (network.mode != 0) {
                             send_race_action(1, _f.other_car, 0x70, cars[_f.other_car].state, cars[_f.other_car].status);
                         }
                         continue;
@@ -849,7 +848,7 @@ LAB_0048b44c:
                                 }
                                 if (session_type == 5 && cars[_f.other_car].status < 8) {
                                     cars[_f.other_car].status = cars[_f.other_car].status + 0x14;
-                                    if (network_mode != 0) {
+                                    if (network.mode != 0) {
                                         send_race_action(1, _f.other_car, 0x70, cars[_f.other_car].state, cars[_f.other_car].status);
                                     }
                                 }
@@ -1626,11 +1625,11 @@ LAB_00492b09:
             redraw_window(find_window(6));
         }
     }
-    if (network_mode != 0 && network_player == 0 && (race_view_on != 0 || session_type == 5)) {
+    if (network.mode != 0 && network.player == 0 && (race_view_on != 0 || session_type == 5)) {
         send_car_places(0, 0xfe, 0);
     }
     pop_window();
-    if (network_mode != 0) {
+    if (network.mode != 0) {
     }
     goto LAB_004939dc;
     add_car_out(1, 0x17, 0);
@@ -1645,7 +1644,7 @@ LAB_004939dc:
         set_grid_from_qualifying();
         mark_qualifiers();
         show_qualifying_news();
-        if (network_mode != 0 && network_mode == 2 && race_view_on == 0 && race_step_count % 2 == 0 && qualifying_times[0].qualified == 1) {
+        if (network.mode != 0 && network.mode == 2 && race_view_on == 0 && race_step_count % 2 == 0 && qualifying_times.rows[0].qualified == 1) {
             send_qualifying_times();
         }
     }
@@ -1657,13 +1656,13 @@ LAB_004939dc:
         unread_race_flag_4 = 0;
         race_step_count++;
         if (race_step_count % 5 == 0) {
-            if (network_mode != 0 && network_player == 0) {
+            if (network.mode != 0 && network.player == 0) {
                 save_or_load(0x80, "Backup.Gps");
             }
             if (session_type == 5 && places_commentary_step == 2) {
                 places_commentary_step = 0;
             }
-            if (network_mode != 0 && network_player != 0) {
+            if (network.mode != 0 && network.player != 0) {
             }
             else {
                 if (weather_now < target_weather) {
@@ -1678,12 +1677,12 @@ LAB_004939dc:
                     }
                 }
                 refresh_weather_button(1);
-                if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {
+                if (network.mode != 0 && network.player == 0 && (race_flags & 8) == 0) {
                     send_car_action(1, 0, 0x66, target_weather, weather_now);
                 }
             }
         }
-        if (network_mode != 0 && network_player != 0) {
+        if (network.mode != 0 && network.player != 0) {
         }
         else {
             weather_steps++;
@@ -1708,7 +1707,7 @@ LAB_004939dc:
                         }
                     }
                     if (_f.other_car == 1) {
-                        if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {
+                        if (network.mode != 0 && network.player == 0 && (race_flags & 8) == 0) {
                             send_car_action(1, 0, 0x66, target_weather, weather_now);
                         }
                         announced_weather = target_weather;
@@ -1741,7 +1740,7 @@ LAB_004939dc:
     if (pit_queue_length() > 0) {
         if (race_view_on != 0 || two_cars_view_on != 0) {
             stop_race_clock();
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 /* An original mistake: the array has four entries, is asked with a team and is marked with a car. Both can be
                  * above 3, and then the loop reads and changes the locals behind it, from roll on. */
                 for (_f.other_car = 0; _f.other_car < 4; _f.other_car++) {

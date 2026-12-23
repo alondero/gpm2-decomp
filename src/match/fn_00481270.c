@@ -2,26 +2,20 @@
 // Oracle function at virtual address 0x00481270.
 
 #include "course.h"
+#include "network_state.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int network_player;
-extern int network_mode;
+extern short track_points;
 extern char track_map_pixels[];
 extern char zone_colours[];
-extern short start_line_width;
-extern short track_points;
 extern short race_view_on;
-extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char track_path[];
-extern char track_path_y[];
-extern int track_picture;
 extern char team_logo[];
+extern int track_picture;
 extern char page_background;
+extern short start_line_width;
+extern char track_path_y[];
+extern unsigned char session_type;
 extern int draw_half_size_picture();
 extern int load_backdrop();
 extern int restore_screen();
@@ -36,9 +30,8 @@ extern int memset();
 
 void draw_track_map(int show)
 {
-    int point;
-    int pixel;
     int speed_zone;
+    int pixel;
     struct {
         int colour;
         int count;
@@ -48,6 +41,7 @@ void draw_track_map(int show)
         char pad_1[3];
         int last_zone;
     } packet_a;
+    int point;
 
     point = 0;
     packet_a.count = 0;
@@ -101,7 +95,7 @@ void draw_track_map(int show)
             load_backdrop("dumrace.pcx", 0x104);
         }
     }
-    if (network_mode != 0 && network_player == 0 && ((session_type != 5 && race_view_on != 0) || session_type == 5)) {
+    if (network.mode != 0 && network.player == 0 && ((session_type != 5 && race_view_on != 0) || session_type == 5)) {
         send_car_places(1, 0xfe, 0);
     }
     if (show == 0) {
@@ -114,8 +108,8 @@ void draw_track_map(int show)
         if ((race_flags & 8) != 0) {
             draw_half_size_picture(0, 0x52, 0x1a9, 0x20, 0x20, (int)team_logo);
         }
-        if (network_mode != 0) {
-            if (network_player == 0) {
+        if (network.mode != 0) {
+            if (network.player == 0) {
                 draw_cars_on_track(0, 0);
             }
             else {

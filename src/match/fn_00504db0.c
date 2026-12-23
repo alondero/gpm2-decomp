@@ -3,9 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 
-extern unsigned int link_window;
-extern unsigned int old_edit_proc;
 extern unsigned int message_window;
 extern unsigned int class_instance;
 extern unsigned int main_window;
@@ -26,12 +25,12 @@ unsigned int register_chat_classes(HINSTANCE instance)
     } s;
 
     if (instance == (HINSTANCE)0x0) {
-        instance = (HINSTANCE)GetWindowLongA(link_window, -6);
+        instance = (HINSTANCE)GetWindowLongA(network.window, -6);
     }
     s.hWnd = CreateWindowExA(0, "EDIT", " ", 0x40000000, 0, 0, 0, 0, main_window, (HMENU)0x0,
         class_instance, (LPVOID)0x0);
     s.temp = GetWindowLongA(s.hWnd, -4);
-    old_edit_proc = s.temp;
+    network.old_edit_proc = s.temp;
     s.window_class.lpfnWndProc = (void *)chat_edit_proc;
     s.window_class.hInstance = class_instance;
     s.window_class.lpszMenuName = (LPCSTR)0x0;
@@ -44,7 +43,7 @@ unsigned int register_chat_classes(HINSTANCE instance)
     s.window_class.hbrBackground = (HBRUSH)GetClassLongA(s.hWnd, -10);
     DestroyWindow(s.hWnd);
     s.atom = RegisterClassA(&s.window_class);
-    s.window_class.hIcon = (HICON)GetClassLongA(link_window, -0xe);
+    s.window_class.hIcon = (HICON)GetClassLongA(network.window, -0xe);
     s.window_class.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_ARROW);
     s.window_class.lpszMenuName = (LPCSTR)0x0;
     s.window_class.lpszClassName = message_class_name;
@@ -56,7 +55,7 @@ unsigned int register_chat_classes(HINSTANCE instance)
     s.window_class.cbClsExtra = 0;
     RegisterClassA(&s.window_class);
     message_window = 0;
-    s.window_class.hIcon = (HICON)GetClassLongA(link_window, -0xe);
+    s.window_class.hIcon = (HICON)GetClassLongA(network.window, -0xe);
     s.window_class.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_WAIT);
     s.window_class.lpszMenuName = (LPCSTR)0x0;
     s.window_class.lpszClassName = "NullClass";
@@ -68,7 +67,7 @@ unsigned int register_chat_classes(HINSTANCE instance)
     s.window_class.cbClsExtra = 0;
     RegisterClassA(&s.window_class);
     s.window_class.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_ARROW);
-    s.window_class.hIcon = (HICON)GetClassLongA(link_window, -0xe);
+    s.window_class.hIcon = (HICON)GetClassLongA(network.window, -0xe);
     s.window_class.lpszMenuName = (LPCSTR)0x0;
     s.window_class.lpszClassName = chat_class_name;
     s.window_class.hbrBackground = GetStockObject(1);

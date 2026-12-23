@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00464bd0.
 
+#include "network_state.h"
 #include "team.h"
 
-extern int network_mode;
 extern int send_packet();
 
 void send_acquired_part(int team, char other_team, int component, char is_bought)
@@ -17,7 +17,7 @@ void send_acquired_part(int team, char other_team, int component, char is_bought
     } the_packet;
 
     i = 0;
-    if (network_mode == 0) {
+    if (network.mode == 0) {
     }
     else {
         the_packet.data = is_bought;

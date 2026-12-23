@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005361a0.
 
+#include "network_state.h"
 #include "network.h"
 
 extern char host_game_dialog[];
@@ -12,7 +13,6 @@ extern int host_dialog_proc;
 extern int master_name_dialog_proc;
 extern char computer_name[];
 extern char dde_dialog_result;
-extern int network_player;
 extern char short_team_names[];
 extern int dde_game_started;
 extern int dde_role;
@@ -33,7 +33,7 @@ int __stdcall master_or_slave_dialog(int handle, int message, int wparam, int lp
         case 0x3ee:
             EndDialog(handle, 0);
             dde_game_started = 0;
-            network_player = 1;
+            network.player = 1;
             master_name_dialog_proc = (int)ask_master_name_dialog;
             DialogBoxParamA(dde_instance_handle, 0x6b, connection_window, master_name_dialog_proc, 0);
             return 1;

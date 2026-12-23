@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f6310.
 
-extern unsigned int network_player;
+#include "network_state.h"
+
 int no_key_action(void);
 int helicopter_view_title(char *text);
 int draw_helicopter_view(void);
@@ -13,6 +14,6 @@ void open_helicopter_view(void)
     unsigned char text [200];
 
     helicopter_view_title(text);
-    send_race_action(0, 0, 0xc, 4, network_player);
+    send_race_action(0, 0, 0xc, 4, network.player);
     open_window(1, 0, text, 3, draw_helicopter_view, no_key_action, no_key_action);
 }

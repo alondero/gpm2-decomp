@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e5330.
 
+#include "network_state.h"
 #include "team.h"
 
-extern unsigned int network_mode;
 extern int high_scores;
 extern unsigned char team_names;
 extern unsigned short current_year;
@@ -37,7 +37,7 @@ void add_high_score(int other_team)
     record->value3 = (unsigned short)teams[other_team].season_wins;
     record->valid = 1;
     _strdate(record->date);
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         send_packet(0x69, 0, 0xfe, 0, record, 0x3c);
     }
     insert_high_score(record);

@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005352d0.
 
+#include "network_state.h"
+
 extern char app_title[];
 extern int game_is_hosted;
 extern int packet_topic;
-extern int network_player;
 extern int dde_instance;
 extern int dde_conversation;
 int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
@@ -19,7 +20,7 @@ int close_dde()
 {
     int service_name;
 
-    if (network_player != 0) {
+    if (network.player != 0) {
         DdeClientTransaction(0, 0, dde_conversation, packet_topic, 1, 0x8040, -1, 0);
     }
     DdeDisconnect(dde_conversation);

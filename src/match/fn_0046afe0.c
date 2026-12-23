@@ -9,15 +9,13 @@
 #include "chassis.h"
 #include "window.h"
 
-extern int unused_0;
-extern int unused_1;
-extern unsigned int brake_marker_x;
 extern unsigned int page_choice_1;
-extern unsigned int page_choice_2;
-extern unsigned char text_buffer[];
+extern unsigned int brake_marker_x;
 extern unsigned char text_colour;
-extern unsigned int page_button_pictures;
+extern unsigned int page_choice_2;
 extern unsigned int app_instance;
+extern unsigned int page_button_pictures;
+extern unsigned char text_buffer[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -26,10 +24,10 @@ int sprintf();
 
 void draw_brake_balance(int redraw)
 {
-    int the_percent;
     int front_share;
-    char the_text[200];
     int brake_balance_4;
+    int the_percent;
+    char the_text[200];
 
     brake_balance_4 = chassis[page_choice_1][page_choice_2].brake_balance;
     if (redraw != 0) {

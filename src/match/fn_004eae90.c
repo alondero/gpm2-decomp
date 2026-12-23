@@ -3,10 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 
 typedef int code();
 
-extern unsigned int network_mode;
 extern char roll_row;
 extern int roll_y;
 extern short page_context;
@@ -32,7 +32,7 @@ void show_results_roll_page(void)
     roll_row = 0;
     results_roll_step = 2;
     roll_y = 0x15e;
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         fade_to_black(no_key_action);
     }
     load_file("resulcar.edy", graphics_buffer, 62000);
@@ -43,14 +43,14 @@ void show_results_roll_page(void)
         add_icon_bar();
     }
     show_page(0);
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         start_page_timer(network_results_roll_step, 1);
         network_results_roll_step();
     }
     else {
         start_page_timer(results_roll_timer_step, 0xf);
     }
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         load_backdrop("dumgame.pcx", 0x104);
     }
 }

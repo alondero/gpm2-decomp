@@ -1,12 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005030d0.
 
+#include "network_state.h"
 #include "text.h"
 
 extern char link_choice[];
 extern int serial_port_choice;
-extern int link_window;
-extern int link_title;
 extern int page_choice_1;
 extern char team_names[];
 extern char text_buffer[];
@@ -71,7 +70,7 @@ int connect_to_player(int as_guest)
         return 0;
     }
     if (connection_is_made((int)&this_link_choice.service) == 0) {
-        MessageBoxA(link_window, load_text(0x3b5c), link_title, 0x30);
+        MessageBoxA(network.window, load_text(0x3b5c), network.title, 0x30);
         return 0;
     }
     else {

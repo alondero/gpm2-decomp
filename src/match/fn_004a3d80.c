@@ -3,9 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 
-extern unsigned int network_player;
-extern unsigned int network_mode;
 extern unsigned int going_to_race;
 extern unsigned int go_to_race_timer_number;
 extern unsigned int page_choice_1;
@@ -21,7 +20,7 @@ void go_to_race(void)
     int the_timeout;
     unsigned char this_packet[16];
 
-    if ((network_mode != 0) && (network_player != 0) && (page_choice_1 == 0)) {
+    if ((network.mode != 0) && (network.player != 0) && (page_choice_1 == 0)) {
         going_to_race = (void *)go_to_race_timer;
         go_to_race_timer_number = SetTimer((HWND)0, 0, 5000, going_to_race);
         wait_for_other_players();

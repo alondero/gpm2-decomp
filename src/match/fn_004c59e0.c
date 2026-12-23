@@ -5,9 +5,9 @@
 #include "car.h"
 
 extern int unused_0;
+extern int unused_1;
 extern unsigned char roll_length;
 extern char car_incident[];
-extern short finisher_count;
 
 void disqualify_team(int team)
 {
@@ -27,11 +27,11 @@ void disqualify_team(int team)
                     cars[this_car].position--;
                 }
             }
-            for (this_car = 0; finisher_count - 1 > this_car; this_car++) {
-                if (race_finishers[this_car].car == this_other_car) {
-                    finisher_9 = race_finishers[this_car];
-                    race_finishers[this_car] = race_finishers[this_car + 1];
-                    race_finishers[this_car + 1] = finisher_9;
+            for (this_car = 0; race_finishers.count - 1 > this_car; this_car++) {
+                if (race_finishers.rows[this_car].car == this_other_car) {
+                    finisher_9 = race_finishers.rows[this_car];
+                    race_finishers.rows[this_car] = race_finishers.rows[this_car + 1];
+                    race_finishers.rows[this_car + 1] = finisher_9;
                 }
             }
             cars[this_other_car].position = roll_length - 1;

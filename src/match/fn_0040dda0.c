@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040dda0.
 
-extern int network_player;
-extern int network_mode;
+#include "network_state.h"
+
 extern unsigned char session_type;
 extern unsigned char stages_to_play;
 extern int panel_control;
@@ -17,7 +17,7 @@ void race_stages_panel_action(void)
 {
     switch (panel_control) {
     case 0:
-        if (network_mode != 0 && network_player == 0) {
+        if (network.mode != 0 && network.player == 0) {
             send_race_action(1, 0, 0x6c, stages_to_play, session_type);
         }
         close_panel(0);

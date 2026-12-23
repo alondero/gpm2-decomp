@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052b4d0.
 
-extern int network_player;
-extern int network_mode;
+#include "network_state.h"
+
 extern short focus_car;
 extern int page_choice_1;
 void show_page();
@@ -14,7 +14,7 @@ void show_lap_times_of(int car)
     int data[3];
 
     page_choice_1 = car;
-    if (network_mode != 0 && network_player != 0) {
+    if (network.mode != 0 && network.player != 0) {
         focus_car = page_choice_1;
         set_cursor(0x7f02);
         data[0] = 7;

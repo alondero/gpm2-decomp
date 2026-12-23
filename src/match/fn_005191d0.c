@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005191d0.
 
+#include "network_state.h"
+
 extern unsigned char race_page_open;
 extern int page_button_pictures;
 extern int control_pictures;
 extern int page_choice_1;
-extern int network_mode;
 extern int race_list_owner;
-extern int network_player;
 extern int control_count;
 extern int main_window;
 int palette_is_black();
@@ -51,7 +51,7 @@ void show_race_list_page(void)
     default:
         open_page((int)draw_race_list_page, (int)race_list_page_action, (int)no_key_action);
         add_control(2, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
-        if (network_mode != 0 && race_list_owner != 0xc8 && network_player != race_list_owner) {
+        if (network.mode != 0 && race_list_owner != 0xc8 && network.player != race_list_owner) {
             disable_control(control_count - 1);
         }
         show_page(0);

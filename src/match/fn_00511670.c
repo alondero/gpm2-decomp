@@ -13,7 +13,6 @@ extern int unused_6;
 extern int unused_7;
 extern int unused_8;
 extern int unused_9;
-extern int unused_10;
 int find_mechanic();
 int compare_unsigned();
 void qsort(void *base, int count, int size, int (*compare)());
@@ -29,8 +28,8 @@ struct team_order_entry {
 void rank_mechanics(int unused, char *out)
 {
     struct team_order_entry entries[39];
-    int index;
     int other_team;
+    int index;
 
     for (other_team = 0; other_team < 0xd; other_team++) {
         index = find_mechanic(other_team);

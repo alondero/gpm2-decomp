@@ -1,20 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00441e90.
 
-#include "control.h"
 #include "engine.h"
+#include "control.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
+extern unsigned int chosen_engine;
+extern unsigned char *rating_bars;
+extern unsigned int graphics_buffer;
+extern unsigned char *long_rating_bars;
 extern unsigned char engine_names;
 extern unsigned char text_colour;
-extern unsigned int graphics_buffer;
-extern unsigned char *rating_bars;
-extern unsigned char *long_rating_bars;
-extern unsigned int chosen_engine;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -23,8 +18,8 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 
 void draw_choose_engine_row(int engine, int redraw)
 {
-    int i;
     int j;
+    int i;
 
     i = panel_controls[2].left + 3;
     j = engine * 0x12 + 0x4e;

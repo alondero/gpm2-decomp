@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044d760.
 
-extern int network_mode;
+#include "network_state.h"
+
 extern int old_message_box_proc;
 extern int main_window;
 extern int open_message_box;
@@ -24,7 +25,7 @@ int show_message(int handle, int text, int title, int flags)
         SendMessageA(open_message_box, 0x112, 0xf060, 0);
         open_message_box = 0;
     }
-    if (network_mode != 0 && ((unsigned short)flags & 0xf) == 0) {
+    if (network.mode != 0 && ((unsigned short)flags & 0xf) == 0) {
         lparam = malloc(strlen(title) + strlen(text) + 2);
         strcpy(lparam, text);
         strcpy(strchr(lparam, 0) + 1, title);

@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00509b20.
 
+#include "network_state.h"
+
 extern char file_send_is_stored;
 extern int notice_kind;
 extern int notice_answer;
@@ -10,9 +12,6 @@ extern int sent_file_kind;
 extern int sent_file_target;
 extern int sent_file_data;
 extern int sent_file_name;
-extern int link_window;
-extern int link_app;
-extern int (*link_packet_handler)();
 extern int page_flags;
 extern int page_event;
 extern int serial_transfer_wanted;
@@ -41,12 +40,12 @@ void send_file_over_serial(void)
     char the_qq[8];
     int the_ptr;
 
-    the_owner = link_window;
+    the_owner = network.window;
     file_send_requested = 0;
     serial_link_is_busy = 1;
     file_transfer_is_open = 1;
     file_send_failures = 0;
-    the_state = link_app;
+    the_state = network.app;
     the_ptr = (int)&file_being_sent;
     sent_file_data = the_ptr;
     notice_kind = 1;
@@ -63,7 +62,7 @@ void send_file_over_serial(void)
     serial_transfer_wanted = 0;
     if (sent_file_target == 0xfb) {
         *(int *)(the_qq + 2) = sent_file_kind;
-        link_packet_handler(the_qq, 0);
+        network.packet_handler(the_qq, 0);
         clear_icon_bar();
         page_flags = 0x10;
         page_event = 3;

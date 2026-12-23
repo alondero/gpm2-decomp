@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049bba0.
 
+#include "network_state.h"
 #include "engine.h"
 #include "track.h"
 #include "car.h"
@@ -8,7 +9,6 @@
 #include "driver.h"
 #include "team.h"
 
-extern int network_mode;
 extern char weather_now;
 extern char car_incident[];
 extern short track_points;
@@ -143,7 +143,7 @@ void wear_car(int car)
             *(char *)(car_incident + car) = 2;
             report_car_incident(car, car, 0x6a, 0);
             update_race_panel(0xffff, 1);
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 send_car_action(1, car, 0x70, cars[car].state, cars[car].status);
             }
         }

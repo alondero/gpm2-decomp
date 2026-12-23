@@ -3,7 +3,6 @@
 
 #include "result.h"
 
-extern char fastest_pit_times[];
 extern int finisher_is_ahead();
 extern int append_result();
 extern int memcpy();
@@ -30,7 +29,7 @@ int insert_result(int times, int buffer)
             else {
                 goes_first_4 = 0;
             }
-            if (times == (int)fastest_pit_times) {
+            if (times == (int)&fastest_pit_times) {
                 goes_first_4 = finisher_is_ahead(buffer, k * 0x1a + times);
             }
             if (goes_first_4 != 0) {
@@ -38,7 +37,7 @@ int insert_result(int times, int buffer)
                     memcpy((j + 1) * 0x1a + times, j * 0x1a + times, 0x1a);
                 }
                 memcpy(k * 0x1a + times, buffer, 0x1a);
-                if (times == (int)qualifying_times) {
+                if (times == (int)&qualifying_times) {
                     *(short *)(k * 0x1a + times + 0x10) = 1;
                 }
                 (*(short *)(times + 0x30c))++;

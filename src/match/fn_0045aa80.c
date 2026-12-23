@@ -5,17 +5,15 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
-#include "rules.h"
 #include "team.h"
+#include "rules.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int marked_part;
-extern int page_choice_3;
-extern char tick_cross_pictures;
-extern short player_team;
-extern int graphics_buffer;
 extern int part_shelf_y[];
+extern char tick_cross_pictures;
+extern int graphics_buffer;
+extern int page_choice_3;
+extern short player_team;
+extern int marked_part;
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -25,13 +23,13 @@ int sprintf();
 
 void draw_shelf_part(unsigned int place)
 {
-    int j;
     int the_cache;
-    unsigned int frame_colour;
-    unsigned int part_owned_2;
     unsigned char x_offsets[216];
     int k;
+    unsigned int frame_colour;
     unsigned char the_offset_y[16];
+    unsigned int part_owned_2;
+    int j;
     unsigned int shade_2;
 
     x_offsets[0] = 3;

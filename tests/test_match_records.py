@@ -55,6 +55,12 @@ def test_a_header_without_pack_is_aligned_like_the_compiler_does_it(tmp_path):
     assert [offset for offset, _, _ in found["tight"].members] == [0, 1, 3, 6, 10] and found["tight"].size == 11
 
 
+def test_a_function_pointer_is_a_member_of_four_bytes(tmp_path):
+    (tmp_path / "link.h").write_text("#pragma pack(push, 1)\nstruct link {\n    char busy;\n    int (*handler)();\n    int mode;\n};\n", encoding="utf-8")
+    link = match_records.Headers(tmp_path).structures["link"]
+    assert [(offset, name, kind.size) for offset, name, kind in link.members] == [(0, "busy", 1), (1, "handler", 4), (5, "mode", 4)]
+
+
 def test_layout_is_read_from_the_header(headers):
     squad = headers.structures["squad"]
     assert squad.size == 0x24
@@ -200,7 +206,7 @@ def test_offsets_in_the_project_headers_are_the_real_ones():
         text = path.read_text(encoding="utf-8")
         for name, body in re.findall(r"struct (\w+) \{(.*?)\n\};", text, re.S):
             written = [(int(offset, 16), member) for member, offset in
-                       re.findall(r"(\w+)(?:\[\w+\])*;\s*/\* \+0x([0-9a-f]+)", body)]
+                       re.findall(r"(\w+)(?:\[\w+\])*(?:\)\(\))?;\s*/\* \+0x([0-9a-f]+)", body)]
             assert written == [(offset, member) for offset, member, _ in headers.structures[name].members], name
     assert headers.structures["team"].size == 0xE78
 

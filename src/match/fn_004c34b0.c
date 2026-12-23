@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c34b0.
 
-#include "rules.h"
 #include "team.h"
+#include "rules.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -14,17 +14,16 @@ extern int unused_6;
 extern int unused_7;
 extern int unused_8;
 extern int unused_9;
-extern int unused_10;
-extern char part_count[];
 extern int aid_is_banned_first();
 extern int team_in_position();
 extern int rand();
+extern char part_count[];
 
 void plan_rule_changes(void)
 {
-    int unread;
     int p;
     int this_team;
+    int unread;
     int roll_j;
 
     p = 0;

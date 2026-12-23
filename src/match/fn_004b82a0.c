@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b82a0.
 
+#include "network_state.h"
 #include "part.h"
 #include "track.h"
 #include "staff.h"
@@ -21,7 +22,6 @@ extern int unused_9;
 extern int unused_10;
 extern int unused_11;
 extern int unused_12;
-extern int network_mode;
 extern char mail_count[];
 extern char raced_track;
 extern char car_was_punished[];
@@ -157,7 +157,7 @@ void finish_race(void)
         add_news(0x37, 0, 0);
     }
     punish_illegal_cars((int)car_was_punished);
-    if (season_number != 9 || rules.races_in_season > race_index + 1 || network_mode != 0) {
+    if (season_number != 9 || rules.races_in_season > race_index + 1 || network.mode != 0) {
         add_event(1, 0, 1, 0x64, -1);
     }
     drivers[pole_driver].poles++;
@@ -786,7 +786,7 @@ void finish_race(void)
     set_cursor(0x7f00);
     send_and_start_events();
     set_computer_wings();
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         set_baton_times(0x1e, 0x1e);
     }
 }

@@ -1,11 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005134f0.
 
+#include "network_state.h"
 #include "car.h"
 
 extern unsigned char pit_choices_fixed[];
-extern int network_player;
-extern int network_mode;
 extern unsigned char session_type;
 extern char session_started;
 int next_running_seat_after();
@@ -17,7 +16,7 @@ int pit_choice_is_fixed(int player, int slot)
 
     unread = player * 3 + slot;
     other_seat = next_running_seat_after(player, slot);
-    if (network_mode != 0 && network_player != 0) {
+    if (network.mode != 0 && network.player != 0) {
         return pit_choices_fixed[slot];
         goto ret1;
     }

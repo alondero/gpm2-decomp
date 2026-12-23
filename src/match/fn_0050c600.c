@@ -1,13 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050c600.
 
+#include "network_state.h"
 #include "car.h"
 #include "team.h"
 
 typedef int code();
 
-extern int network_player;
-extern int network_mode;
 extern short ticks_between_cars;
 extern short ticks_to_next_car;
 extern char target_weather;
@@ -71,7 +70,7 @@ void send_out_qualifiers(void)
     }
     show_qualifying_times_page(1);
     start_race_clock();
-    if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
+    if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
         this_packet.data = 8;
         this_packet.qualifiers = 0;
         send_packet(0x1d, 0, 0xfd, 0, &this_packet.data, 8);

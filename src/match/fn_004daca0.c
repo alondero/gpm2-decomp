@@ -2,15 +2,13 @@
 // Oracle function at virtual address 0x004daca0.
 
 #include "text.h"
-#include "mail.h"
 #include "driver.h"
+#include "mail.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int page_choice_3;
-extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
+extern char text_buffer[];
+extern int page_choice_3;
 extern int draw_text();
 extern int driver_name();
 extern int draw_coloured_panel_text();
@@ -20,10 +18,10 @@ extern int strcpy();
 
 void draw_doctor_mail(int team)
 {
-    int a;
     int p;
     int absence_races_k;
     char text_9[200];
+    int a;
 
     a = 0x68;
     sprintf((int)text_9, load_text(0xfaa));

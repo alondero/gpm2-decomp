@@ -3,6 +3,7 @@
 
 #include <windows.h>
 
+#include "network_state.h"
 #include "text.h"
 
 extern short race_view_on;
@@ -11,8 +12,6 @@ extern int app_instance;
 extern short focus_car;
 extern char text_buffer[];
 extern char race_message_texts[];
-extern int network_mode;
-extern int network_player;
 extern unsigned short race_flags;
 int sprintf();
 int strlen();
@@ -32,7 +31,7 @@ void show_race_message(int kind, int string_id)
         sprintf(buf_2, "%d: %s", car_number(focus_car), load_text(string_id));
     } else {
         strcpy(buf_2, &race_message_texts[string_id * 151]);
-        if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {
+        if (network.mode != 0 && network.player == 0 && (race_flags & 8) == 0) {
             send_packet(0x36, 2, 0xfd, 0, buf_2, strlen(buf_2) + 1);
         }
     }

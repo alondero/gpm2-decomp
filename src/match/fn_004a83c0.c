@@ -1,16 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a83c0.
 
-extern int unused_0;
-extern int unused_1;
-extern short track_path_points;
-extern int track_write_start;
-extern int track_write_point;
-extern char track_path[];
-extern int saved_screen;
 extern char file_name_buffer[];
 extern int framebuffer;
+extern char track_path[];
+extern short track_path_points;
+extern int track_write_start;
 extern short track_number;
+extern int track_write_point;
+extern int saved_screen;
 struct block_19 { char bytes[19]; };
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
@@ -25,13 +23,13 @@ void trace_track(void)
 {
     char the_text[32];
     int y;
-    int y_4;
     int y_3;
+    int x;
     int x_3;
-    int x_2;
+    int y_4;
     int pixel;
     int p;
-    int x;
+    int x_2;
     int x_step_2;
 
     *(struct block_19 *)the_text = *(struct block_19 *)"tracks\\track15.trk";

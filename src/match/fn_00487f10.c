@@ -1,18 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00487f10.
 
-#include "transport.h"
-#include "track.h"
-#include "car.h"
+#include "network_state.h"
 #include "team.h"
+#include "track.h"
+#include "transport.h"
+#include "car.h"
 
-extern int network_mode;
-extern char grid_slots[];
+extern unsigned char session_type;
 extern unsigned char session_was_begun_early;
-extern char grid_is_set;
 extern short laps_to_run;
 extern short car_count;
-extern unsigned char session_type;
+extern char grid_is_set;
+extern char grid_slots[];
 extern int fit_weather_tyres();
 extern int laps_to_next_stop();
 extern int return_stalled_car();
@@ -21,11 +21,11 @@ extern int rand();
 
 void line_up_grid(void)
 {
-    int the_grid_slot;
     int the_count;
     int count_2;
     int car_a;
     int j;
+    int the_grid_slot;
     int n;
 
     car_a = 0;
@@ -122,7 +122,7 @@ void line_up_grid(void)
             }
         }
     }
-    if (network_mode != 0) {
+    if (network.mode != 0) {
     }
     car_count = 0x27;
     if (session_type == 5) {

@@ -1,15 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049fc90.
 
-#include "text.h"
 #include "result.h"
 #include "car.h"
 #include "team.h"
+#include "text.h"
 #include "lap.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char team_names[];
@@ -32,27 +29,27 @@ extern int strcpy();
 
 void draw_race_order(void)
 {
-    int car_m;
-    int split_record_9;
-    int k;
+    int the_time_fields;
+    int split_j;
     int j;
+    int the_car_laps[39];
     int swap_k;
-    int this_position;
-    int this_shown_minutes;
+    int driver_2;
+    int car_m;
+    int car_2;
     int order[39];
     int other_car_m;
-    int sort_times[39];
+    int car_4;
     int d;
     int this_swap;
-    int split_j;
-    int car_4;
-    int this_fraction;
-    int the_time_fields;
-    int driver_2;
+    int split_record_9;
+    int this_shown_minutes;
     struct lap_time lap_time_2;
+    int this_fraction;
+    int k;
     char text_j[100];
-    int the_car_laps[39];
-    int car_2;
+    int this_position;
+    int sort_times[39];
     int the_shown_seconds;
 
     the_time_fields = (int)&lap_time_2.unknown_00;

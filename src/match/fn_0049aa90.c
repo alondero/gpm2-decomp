@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049aa90.
 
-#include "text.h"
+#include "network_state.h"
 #include "course.h"
+#include "text.h"
 #include "car.h"
 #include "driver.h"
 
@@ -11,20 +12,14 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int network_mode;
-extern short car_ahead;
 extern char car_incident[];
-extern short car_count;
 extern short track_points;
-extern short race_view_on;
-extern unsigned char session_type;
-extern short track_path;
+extern short car_count;
 extern int track_picture;
+extern short car_ahead;
+extern unsigned char session_type;
+extern short race_view_on;
+extern short track_path;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
@@ -42,16 +37,16 @@ extern int sprintf();
 
 int car_is_blocked(int car, int other_x, int other_y)
 {
-    int car_a;
-    int track_position_3;
-    int track_position_2;
     struct {
         char place[2];
         short y;
     } this_record;
+    int track_position_3;
     char flag;
-    char text_3[100];
     int this_flag;
+    char text_3[100];
+    int car_a;
+    int track_position_2;
 
     for (car_a = 0; car_count > car_a; car_a++) {
         if (cars[car_a].status >= 8) {
@@ -157,7 +152,7 @@ int car_is_blocked(int car, int other_x, int other_y)
                                 cars[car_a].pit_request = 3;
                                 report_incident(0xa, car_a, -1);
                                 sprintf((int)text_3, load_text(0x230a), driver_name(cars[car_a].driver));
-                                if (network_mode != 0) {
+                                if (network.mode != 0) {
                                     send_race_text(1, 0xfb, main_window, (int)text_3, load_text(0x2308), 0);
                                 }
                                 else {

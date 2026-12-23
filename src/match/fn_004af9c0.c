@@ -9,6 +9,7 @@
 #undef memcpy
 #undef memset
 #undef strcpy
+#include "network_state.h"
 #include "rules.h"
 #include "lap.h"
 #include "supplier.h"
@@ -22,13 +23,7 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern int prefers_two_cars_page;
-extern int network_players;
-extern int network_mode;
 extern char last_grand_prix;
 extern char news_page_stories;
 extern char spare_news;
@@ -88,7 +83,7 @@ unsigned int read_game_data(HFILE file)
     _lread(file, race_time_at_lap[0], 0xa488);
     _lread(file, &shown_cars, 0x126);
     _lread(file, &car_incident, 0x27);
-    _lread(file, &race_finishers[0], 0x30e);
+    _lread(file, &race_finishers, 0x30e);
     if (buffer[0] >= 3) {
         _lread(file, &driver_incidents, 0x27);
     }
@@ -99,8 +94,8 @@ unsigned int read_game_data(HFILE file)
     current_track = tracks[rules.season_tracks[race_index]];
     prefers_two_cars_page = (int)two_cars_view_on;
     set_engine_acceleration();
-    if (network_mode != 0) {
-        for (team = 0; team < network_players; team = 1 + team) {
+    if (network.mode != 0) {
+        for (team = 0; team < network.players; team = 1 + team) {
             strcpy(((char *)&link_players[team]) + 4,
                 &team_names + (unsigned int)teams[team].name * 0x14);
         }

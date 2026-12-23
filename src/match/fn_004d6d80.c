@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d6d80.
 
+#include "network_state.h"
 #include "popup.h"
 
-extern unsigned int network_player;
 extern unsigned int tag_player_it;
 int show_page(unsigned int flags);
 int send_tag_players(void);
@@ -14,7 +14,7 @@ void pass_tag(void)
 {
     int count;
 
-    if (network_player == 0) {
+    if (network.player == 0) {
         count = tag_player_touches(tag_player_it);
         if (count >= 1) {
             if (count <= 4) {

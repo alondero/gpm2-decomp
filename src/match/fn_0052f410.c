@@ -7,11 +7,10 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "network_state.h"
 #include "text.h"
 #include "car.h"
 
-extern int network_player;
-extern int network_mode;
 extern short grid_slots;
 extern short race_team;
 extern short focus_car;
@@ -51,7 +50,7 @@ void send_watched_car_out(void)
         unsigned char second;
     } packet_2;
 
-    if ((network_mode != 0) && (network_player != 0)) {
+    if ((network.mode != 0) && (network.player != 0)) {
         packet_2.first = (unsigned char)race_seat;
         packet_2.second = (unsigned char)race_team;
         send_packet(0x39, 0, 0xfc, 0, &packet_2.first, 2);  }
@@ -74,8 +73,8 @@ void send_watched_car_out(void)
                 }
                 trim_name((int)driver_name((int)cars[focus_car].driver), (int)this_name);
                 sprintf(this_text, load_text(0x1bf5), this_name, message_j);
-                if ((network_mode != 0) && (network_player == 0) &&
-                    (cars[focus_car].team != network_player)) {
+                if ((network.mode != 0) && (network.player == 0) &&
+                    (cars[focus_car].team != network.player)) {
                     send_plain_race_text((int)cars[focus_car].team, main_window,
                         this_text, load_title(0x1bf6), 0);
                 }
@@ -111,7 +110,7 @@ void send_watched_car_out(void)
                 race_flags = race_flags & 0xff7f;
                 refresh_windows();
                 send_car_out((int)race_seat, (int)race_team);
-                if ((network_mode != 0) && (network_player == 0)) {
+                if ((network.mode != 0) && (network.player == 0)) {
                     send_race_action(0, 0, 0x74, (int)focus_car, 0);
                 }
                 set_pit_lap_fields((int)focus_car);

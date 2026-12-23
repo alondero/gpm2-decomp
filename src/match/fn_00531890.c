@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 #include "car.h"
 
-extern unsigned int network_mode;
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int send_fast_packet(unsigned int type, void *data, size_t size, int param_4);
 int car_is_running(int car);
@@ -50,7 +50,7 @@ void send_car_places(int kind, unsigned int target)
             frame.count++;
         }
     }
-    if ((network_mode == 99) || (network_mode == 1)) {
+    if ((network.mode == 99) || (network.mode == 1)) {
         send_fast_packet(0x4c, &frame.count, (int)frame.out - (int)&frame.count, 1);
     }
     else if (kind == 2) {

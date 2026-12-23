@@ -1,12 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00494590.
 
+#include "network_state.h"
 #include "window.h"
 #include "car.h"
 
 extern char draw_race_page[];
-extern int network_player;
-extern int network_mode;
 extern short car_count;
 extern short race_view_on;
 extern int show_area();
@@ -34,7 +33,7 @@ void draw_cars_on_track(int clear_first, int redraw)
     if (race_view_on == 0 || windows[0].page_draw != (int)draw_race_page) {
     }
     else {
-        if (network_mode != 0 && network_player != 0) {
+        if (network.mode != 0 && network.player != 0) {
             restore_track_area();
         }
         else {

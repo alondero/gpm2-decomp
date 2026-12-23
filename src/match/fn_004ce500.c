@@ -1,10 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ce500.
 
+#include "network_state.h"
 #include "team.h"
 
-extern int network_players;
-extern int network_mode;
 extern char career_was_lost;
 extern int page_choice_2;
 extern int page_choice_3;
@@ -18,8 +17,8 @@ void finish_career(void)
 {
     int team;
 
-    if (network_mode != 0) {
-        for (team = 0; network_players > team; team++) {
+    if (network.mode != 0) {
+        for (team = 0; network.players > team; team++) {
             teams[team].total_points = teams[team].total_points + teams[team].points;
             teams[team].points = 0;
         }

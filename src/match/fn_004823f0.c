@@ -3,10 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 #include "control.h"
 
-extern unsigned int network_player;
-extern unsigned int network_mode;
 extern unsigned int race_buttons_held;
 extern unsigned char race_button_pictures;
 extern unsigned int race_buttons_need_draw;
@@ -102,7 +101,7 @@ NEXT3:
     }
 NEXT4:
     the_index = find_control(0x1d);
-    if (!((network_mode == 0) || (network_player == 0))) {
+    if (!((network.mode == 0) || (network.player == 0))) {
     }
     else {
         if (the_index != -1) {

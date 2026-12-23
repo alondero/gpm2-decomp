@@ -1,12 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004569e0.
 
+#include "network_state.h"
 #include "part.h"
 #include "control.h"
 #include "team.h"
 
-extern unsigned int network_player;
-extern int network_mode;
 extern short page_context;
 extern unsigned int kept_choice;
 extern int page_choice_1;
@@ -44,12 +43,12 @@ void pick_internal_part_panel_action(void)
         }
         else {
             unsaved_changes = 1;
-            if ((network_mode != 0) && ((network_player != 0) && (page_context == 5))) {
+            if ((network.mode != 0) && ((network.player != 0) && (page_context == 5))) {
                 car_2 = page_choice_1 * 3 + page_choice_2;
                 send_race_action(0, car_2, 6, page_choice_3, the_part);
             }
             else {
-                if ((network_mode != 0) && (page_context == 0)) {
+                if ((network.mode != 0) && (page_context == 0)) {
                     car_2 = page_choice_1 * 3 + page_choice_2;
                     send_car_action(0, car_2, 0xc9, page_choice_3, the_part);
                 }

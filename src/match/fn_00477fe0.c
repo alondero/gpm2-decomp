@@ -1,21 +1,19 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00477fe0.
 
-#include "text.h"
 #include "team.h"
+#include "text.h"
 
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern char text_buffer[];
-extern short player_team;
-extern char text_colour;
-extern int page_button_pictures;
 extern int app_instance;
+extern char text_colour;
 extern int short_rating_bars;
+extern char text_buffer[];
+extern int page_button_pictures;
+extern short player_team;
 extern int draw_text();
 extern int draw_picture();
 extern int draw_page_background();
@@ -24,15 +22,15 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void draw_research_projects_page(void)
 {
-    int total_work_2;
     int this_finished_work;
-    int p;
-    int line_progress_n;
-    int f;
-    int d;
-    int share_done;
-    int e;
     int c;
+    int line_progress_n;
+    int total_work_2;
+    int share_done;
+    int d;
+    int f;
+    int p;
+    int e;
 
     d = 0x6b;
     draw_page_background(0x62);

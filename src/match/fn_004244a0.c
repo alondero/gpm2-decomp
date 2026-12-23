@@ -9,7 +9,7 @@ void limit_unemployed_staff(unsigned int role, int person)
 {
     switch(role) {
     case 4:
-        if ((char)designers[person].team == '\r') {
+        if (designers[person].team == '\r') {
             if (2 < designers[person].morale) {
                 designers[person].morale = (short)((rand() * 3) / 0x7fff);
             }
@@ -21,7 +21,7 @@ void limit_unemployed_staff(unsigned int role, int person)
         }
         break;
     case 5:
-        if ((char)engineers[person].team == '\r') {
+        if (engineers[person].team == '\r') {
             if (2 < engineers[person].morale) {
                 engineers[person].morale = (short)((rand() * 3) / 0x7fff);
             }
@@ -33,7 +33,7 @@ void limit_unemployed_staff(unsigned int role, int person)
         }
         break;
     case 6:
-        if ((char)mechanics[person].team == '\r') {
+        if (mechanics[person].team == '\r') {
             if (2 < mechanics[person].morale) {
                 mechanics[person].morale = (short)((rand() * 3) / 0x7fff);
             }
@@ -45,7 +45,7 @@ void limit_unemployed_staff(unsigned int role, int person)
         }
         break;
     case 7:
-        if ((char)commercial_managers[person].team == '\r') {
+        if (commercial_managers[person].team == '\r') {
             if (2 < commercial_managers[person].morale) {
                 commercial_managers[person].morale = (short)((rand() * 3) / 0x7fff);
             }

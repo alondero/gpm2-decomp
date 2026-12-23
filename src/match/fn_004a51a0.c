@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a51a0.
 
+#include "network_state.h"
 #include "transport.h"
 #include "car.h"
 
-extern unsigned int network_mode;
 extern unsigned short coverage_follows_focus;
 extern unsigned char coverage_flags;
 int count_assistants(unsigned int team, int role);
@@ -29,7 +29,7 @@ void plan_transport(void)
         transport_plans[the_row].wanted[5] = 100;
         transport_plans[the_row].hospitality = 4;
     }
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         coverage_follows_focus = 0;
         for (other_car = 0; other_car < 0x27; other_car = other_car + 1) {
             cars[other_car].flags =

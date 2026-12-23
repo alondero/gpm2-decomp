@@ -6,20 +6,16 @@
 #include "text.h"
 #include "control.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern unsigned int toolbar_menu_first_picture;
-extern int toolbar_menu_pictures;
 extern char menu_row;
-extern unsigned short menu_left;
+extern unsigned char toolbar_menu_strings;
 extern unsigned short menu_top;
+extern int toolbar_menu_pictures;
 extern unsigned char drop_down_menu;
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern int app_instance;
-extern unsigned char toolbar_menu_strings;
+extern unsigned int toolbar_menu_first_picture;
+extern unsigned short menu_left;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 int shade_area(int x, int y, int width, int height, int shade);
@@ -28,12 +24,12 @@ int show_area(int x, int y, int width, int height);
 
 void draw_toolbar_menu_row(int row, int redraw)
 {
-    int i;
-    int the_string_id;
-    int j;
-    int the_width;
     int this_picture;
+    int i;
+    int j;
+    int the_string_id;
     int the_copy;
+    int the_width;
 
     the_string_id = *(int *)(&toolbar_menu_strings + (unsigned int)drop_down_menu * 4) + row;
     i = (unsigned int)menu_left + 1;

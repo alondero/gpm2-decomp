@@ -5,17 +5,17 @@
 
 extern char show_next_test_picture[];
 extern char page_text[];
+extern char test_picture_number;
 extern int page_choice_1;
+extern char ui_mode;
 extern int page_choice_2;
 extern int page_choice_3;
-extern char ui_mode;
 extern int main_window;
 extern int timer_periods;
 extern int panel_control;
 extern int active_control;
 extern int test_picture_handle;
 extern int test_picture;
-extern char test_picture_number;
 extern int load_file();
 extern int start_page_timer();
 extern int stop_page_timer();
@@ -48,9 +48,9 @@ extern int sprintf();
 void developer_page_action(void)
 {
     char this_name[16];
-    int unread_9;
     int entered_3;
     int k;
+    int unread_9;
     int flag_2;
     int entered_2;
     int i;
@@ -201,7 +201,7 @@ void developer_page_action(void)
             entered_2 = atoi((int)(page_text + 0x64));
             entered_c = atoi((int)(page_text + 0x96));
             entered_3 = atoi((int)(page_text + 0xc8));
-            test_picture_handle = GlobalAlloc(0, (int)((unsigned int)((entered_3 + 0)) * entered_c) * entered_2);
+            test_picture_handle = GlobalAlloc(0, (int)((unsigned int)(entered_3) * entered_c) * entered_2);
             test_picture = GlobalLock(test_picture_handle);
             if (entered_2 == 0 || entered_c == 0 || entered_3 == 0) {
                 MessageBeep(0);
@@ -213,7 +213,7 @@ void developer_page_action(void)
                 else {
                     fill_area(0xe6, 0x3c, 0x168, 0xfa, 0xb);
                     sprintf((int)this_name, "%s.edy", (int)(page_text + 0x32));
-                    load_file((int)this_name, test_picture, (int)((unsigned int)((entered_3 + 0)) * entered_c) * entered_2);
+                    load_file((int)this_name, test_picture, (int)((unsigned int)(entered_3) * entered_c) * entered_2);
                     for (i = 0; (int)((unsigned int)0xfa / entered_c) > i && (unsigned int)(the_count & 0xffff) < entered_3; i++) {
                         for (k = 0; (int)((unsigned int)0x140 / entered_2) > k && (unsigned int)(the_count & 0xffff) < entered_3; k++) {
                             draw_picture(the_count++, entered_2 * k + 0xe6, entered_c * i + 0x3c, entered_2, entered_c, test_picture);

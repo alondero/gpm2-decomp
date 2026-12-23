@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00486220.
 
+#include "network_state.h"
 #include "testing.h"
 #include "transport.h"
 #include "result.h"
@@ -8,8 +9,6 @@
 #include "car.h"
 #include "team.h"
 
-extern int network_player;
-extern int network_mode;
 extern short race_team;
 extern short leader_lap;
 extern char lap_positions[];
@@ -81,8 +80,8 @@ void prepare_session(void)
         teams_to_run_count = 3;
     }
     else {
-        if (network_mode != 0) {
-            race_team = network_player;
+        if (network.mode != 0) {
+            race_team = network.player;
         }
         else {
             race_team = 0;

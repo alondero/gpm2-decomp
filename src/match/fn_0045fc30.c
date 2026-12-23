@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "network_state.h"
 #include "text.h"
 #include "team.h"
 #include "chassis.h"
@@ -16,7 +17,12 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern unsigned int network_mode;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
 extern unsigned char session_type;
 extern unsigned int page_choice_1;
 extern unsigned char text_buffer[];
@@ -80,7 +86,7 @@ unsigned int copy_car_plans(int team, int seat, int other_team, int other_seat)
                 (char *)((int)teams[other_team].setup_name[seat]));
         }
         clear_car_report(other_team, other_seat);
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             send_car_setup(0xfe, other_team, other_seat);
         }
     }

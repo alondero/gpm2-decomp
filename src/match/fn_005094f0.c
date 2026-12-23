@@ -7,14 +7,14 @@
 #include <windows.h>
 #undef memcmp
 #undef memmove
+#include "network_state.h"
 
-extern unsigned char stored_packets;
-extern unsigned char outgoing_packet;
-extern unsigned char outgoing_packet_kind;
 extern int packet_count;
-extern unsigned char packet_length;
-extern unsigned char race_speed;
 extern unsigned char session_type;
+extern unsigned char outgoing_packet;
+extern unsigned char race_speed;
+extern unsigned char stored_packets;
+extern unsigned char outgoing_packet_kind;
 int update_race_panel(unsigned int mask, unsigned int now);
 int log_network_text(LPARAM lparam);
 int cull_packets(void);
@@ -51,7 +51,7 @@ void store_packet(void)
                         log_network_text("Duplicate SPEECH packet, replaced");
                     }
                 }
-                if (memcmp(packet_2, this_source, (unsigned int)packet_length) == 0) {
+                if (memcmp(packet_2, this_source, (unsigned int)network.packet_length) == 0) {
                     log_network_text("Duplicate Stored Packet Prevented");
                     return;
                 }
@@ -60,7 +60,7 @@ void store_packet(void)
         log_network_text("Store Packet");
         this_source = &outgoing_packet;
         packet_2 = &stored_packets + packet_count * 0x7f;
-        for (the_counter = 0; the_counter < (int)(unsigned int)packet_length; the_counter = the_counter + 1) {
+        for (the_counter = 0; the_counter < (int)(unsigned int)network.packet_length; the_counter = the_counter + 1) {
             *packet_2 = *this_source;
             this_source = this_source + 1;
             packet_2 = packet_2 + 1;

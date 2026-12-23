@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004fceb0.
 
+#include "network_state.h"
 #include "text.h"
 #include "event.h"
 #include "popup.h"
@@ -19,6 +20,9 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern char app_title[];
 extern char no_key_action[];
 extern char draw_team_drivers_page[];
@@ -55,10 +59,6 @@ extern char network_load_is_possible;
 extern int unread_team_panel_flag;
 extern char file_being_sent[];
 extern int packet_count;
-extern int link_window;
-extern int network_player;
-extern int network_players;
-extern int network_mode;
 extern unsigned char players_at_announcement;
 extern int race_list_owner;
 extern unsigned char players_leaving;
@@ -93,7 +93,6 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern char chosen_link_team;
-extern char fastest_pit_times[];
 extern char team_names[];
 extern char season_number;
 extern char stages_to_play;
@@ -321,7 +320,7 @@ void receive_game_packet(int packet, int name)
         return;
     case 0x63:
         no_action("SM_MSG_LOAD_FILE_PROMPT");
-        if (network_player != 0 && notice_is_open() == 0) {
+        if (network.player != 0 && notice_is_open() == 0) {
             show_waiting_notice();
         }
         return;
@@ -370,18 +369,18 @@ void receive_game_packet(int packet, int name)
                 case 0:
                     no_action("SM_MSG_LOAD_NET_FILE->NET_LOAD_START:get file");
                     save_or_load(0x400, (int)_f.other_name);
-                    *(short *)player_team = network_player;
+                    *(short *)player_team = network.player;
                     strcpy((int)(link_players[*(short *)player_team].name), (int)(team_names + teams[*(short *)player_team].name * 0x14));
                     load_team_logo();
                     resume_saved_session();
-                    if (network_mode == 2) {
+                    if (network.mode == 2) {
                         send_packet(0x82, 0, 0xfc, 0, (int)player_team, 2);
                     }
                     break;
                 default:
                     _f.sender = *(unsigned char *)(_f.data_2 + 1);
                     receive_game_packet((int)_f.packet_2, (int)_f.other_name);
-                    if ((network_mode == 0x63 || network_mode == 1) && page_draw != (int)draw_transport_page) {
+                    if ((network.mode == 0x63 || network.mode == 1) && page_draw != (int)draw_transport_page) {
                         close_notice();
                     }
                 }
@@ -392,7 +391,7 @@ void receive_game_packet(int packet, int name)
     case 0x62:
         no_action("SM_MSG_LOAD_START_FILE");
         save_or_load(0x400, _f.data_2);
-        *(short *)player_team = network_player;
+        *(short *)player_team = network.player;
         strcpy((int)(link_players[*(short *)player_team].name), (int)(team_names + teams[*(short *)player_team].name * 0x14));
         waiting_for_link_players = 0;
         load_team_logo();
@@ -424,7 +423,7 @@ void receive_game_packet(int packet, int name)
             break;
         }
         players_ready++;
-        if (players_ready == network_players) {
+        if (players_ready == network.players) {
             send_packet_250();
             close_notice();
             switch (_f.data_5) {
@@ -438,7 +437,7 @@ void receive_game_packet(int packet, int name)
             case 0x7b:
                 send_packet(0x7e, 0, 0xfe, 0, (int)player_team, 2);
                 close_notice();
-                *(short *)player_team = network_player;
+                *(short *)player_team = network.player;
                 load_team_logo();
                 next_event();
                 break;
@@ -447,7 +446,7 @@ void receive_game_packet(int packet, int name)
                 close_notice();
                 break;
             }
-            if (network_mode != 0 && network_mode == 2 && session_type != 0 && two_cars_view_on != 0) {
+            if (network.mode != 0 && network.mode == 2 && session_type != 0 && two_cars_view_on != 0) {
                 start_race_clock();
             }
         }
@@ -457,14 +456,14 @@ void receive_game_packet(int packet, int name)
         send_packet(0x84, 0, 0xfd, 0, _f.data_2, 2);
         return;
     case 0x84:
-        if (network_player != 0) {
-            if (*(unsigned char *)(_f.data_2) == network_player && *(unsigned char *)(_f.data_2 + 1) == 1) {
+        if (network.player != 0) {
+            if (*(unsigned char *)(_f.data_2) == network.player && *(unsigned char *)(_f.data_2 + 1) == 1) {
                 send_packet(0x86, 0, 0xfc, 0, _f.data_2, 2);
             }
             else {
                 send_packet(0x85, 0, 0xfc, 0, _f.data_2, 2);
             }
-            if (*(unsigned char *)(_f.data_2) != network_player) {
+            if (*(unsigned char *)(_f.data_2) != network.player) {
                 if (*(unsigned char *)(_f.data_2) != 0) {
                     show_message(main_window, load_text(0x3b50), app_title, 0);
                 }
@@ -477,9 +476,9 @@ void receive_game_packet(int packet, int name)
     case 0x85:
     case 0x86:
         players_leaving++;
-        if (players_leaving == network_players) {
+        if (players_leaving == network.players) {
             leave_network_game();
-            if (*(unsigned char *)(_f.data_2) != network_player) {
+            if (*(unsigned char *)(_f.data_2) != network.player) {
                 if (*(unsigned char *)(_f.data_2) != 0) {
                     show_message(main_window, load_text(0x3b50), app_title, 0);
                 }
@@ -487,7 +486,7 @@ void receive_game_packet(int packet, int name)
                     show_message(main_window, load_text(0x3b52), app_title, 0);
                 }
             }
-            if (*(unsigned char *)(_f.data_2) == network_player && *(unsigned char *)(_f.data_2 + 1) != 0) {
+            if (*(unsigned char *)(_f.data_2) == network.player && *(unsigned char *)(_f.data_2 + 1) != 0) {
                 DestroyWindow(main_window);
             }
             else {
@@ -505,7 +504,7 @@ void receive_game_packet(int packet, int name)
         if (panel_draw == (int)draw_link_team_selection_panel) {
             _f.player = *(int *)(_f.buffer_4);
             _f.buffer_4 += 4;
-            if ((network_player + 0) != _f.player) {
+            if ((network.player + 0) != _f.player) {
                 chosen_link_team = *(char *)(_f.buffer_4);
                 show_panel(0);
             }
@@ -521,7 +520,7 @@ void receive_game_packet(int packet, int name)
             if (*(int *)(_f.buffer_4) == 0xc8) {
             }
             else {
-                if (((&network_player)[0] + 0) == *(int *)(_f.buffer_4)) {
+                if (((&network.player)[0] + 0) == *(int *)(_f.buffer_4)) {
                     _f.data_4 = 0xc8;
                     send_packet(0x5f, 0, 0xfe, 0, (int)&_f.data_4, 4);
                 }
@@ -583,16 +582,16 @@ void receive_game_packet(int packet, int name)
         send_and_start_events();
         return;
     case 0x16:
-        network_player = *(unsigned char *)(packet + 0xe);
-        network_players = (unsigned int)*(unsigned short *)(packet + 0xe) >> 8 & 0xff;
-        network_mode = 2;
-        link_players[network_player].is_host = 0;
-        link_players[network_player].number = *(unsigned char *)(packet + 0xe);
+        network.player = *(unsigned char *)(packet + 0xe);
+        network.players = (unsigned int)*(unsigned short *)(packet + 0xe) >> 8 & 0xff;
+        network.mode = 2;
+        link_players[network.player].is_host = 0;
+        link_players[network.player].number = *(unsigned char *)(packet + 0xe);
         return;
     case 0x67:
         _f.text_18 = _f.data_2;
         log_link_text(load_text(0x3b93));
-        for (_f.car = 0; (network_players + 0) > _f.car; _f.car++) {
+        for (_f.car = 0; (network.players + 0) > _f.car; _f.car++) {
             log_link_text(_f.text_18);
             _f.text_18 = strchr(_f.text_18, 0) + 1;
         }
@@ -605,7 +604,7 @@ void receive_game_packet(int packet, int name)
             case 0x86:
                 stop_link_timer();
                 leave_network_game();
-                DestroyWindow(link_window);
+                DestroyWindow(network.window);
                 break;
             case 0x85:
                 stop_link_timer();
@@ -617,7 +616,7 @@ void receive_game_packet(int packet, int name)
                 break;
             case 0x15:
                 leave_network_game();
-                DestroyWindow(link_window);
+                DestroyWindow(network.window);
                 break;
             case 0x14:
                 leave_network_game();
@@ -644,7 +643,7 @@ void receive_game_packet(int packet, int name)
                 break;
             case 0xe:
                 leave_network_game();
-                DestroyWindow(link_window);
+                DestroyWindow(network.window);
                 break;
             case 0x12:
                 leave_network_game();
@@ -657,7 +656,7 @@ void receive_game_packet(int packet, int name)
                 leave_network_game();
                 break;
             case 0x70:
-                if (network_player == 0) {
+                if (network.player == 0) {
                     close_notice();
                     if (find_ended_team() != -1) {
                         end_careers();
@@ -673,7 +672,7 @@ void receive_game_packet(int packet, int name)
     case 0x46:
         close_notice();
         save_or_load(0x400, (int)_f.name);
-        *(short *)player_team = network_player;
+        *(short *)player_team = network.player;
         load_team_logo();
         show_main_page();
         return;
@@ -748,7 +747,7 @@ void receive_game_packet(int packet, int name)
         goto LAB_004fe386;
     LAB_004fe386:
         ;
-        if (network_player == 0) {
+        if (network.player == 0) {
             show_message(main_window, load_text(0x3b50), app_title, 0);
         }
         else {
@@ -761,14 +760,14 @@ void receive_game_packet(int packet, int name)
         show_career_options_page();
         return;
     case 0x10:
-        if (network_mode == 0x63 || network_mode == 1) {
+        if (network.mode == 0x63 || network.mode == 1) {
             load_team_file((int)_f.name);
         }
         else {
             load_team_file(_f.data_2);
         }
         shared_saves_received++;
-        if (network_players <= shared_saves_received) {
+        if (network.players <= shared_saves_received) {
             wait_for_network(0x5dc);
             send_link_lobby_packet();
             close_notice();
@@ -779,8 +778,8 @@ void receive_game_packet(int packet, int name)
         }
         return;
     case 0x40:
-        if (network_player != 0) {
-            if (network_mode == 0x63 || network_mode == 1) {
+        if (network.player != 0) {
+            if (network.mode == 0x63 || network.mode == 1) {
                 _f.file = _lopen((int)_f.name, 0);
                 _lread(_f.file, (int)&_f.buffer_5, 4);
                 _lread(_f.file, (int)events, 0xdc0);
@@ -800,19 +799,19 @@ void receive_game_packet(int packet, int name)
         close_notice();
         return;
     case 0x41:
-        if (network_player != 0) {
-            if (network_mode == 0x63 || network_mode == 1) {
+        if (network.player != 0) {
+            if (network.mode == 0x63 || network.mode == 1) {
                 strcpy((int)_f.other_name, (int)_f.name);
             }
             else {
                 strcpy((int)_f.other_name, _f.data_2);
             }
             save_or_load(0x400, (int)_f.other_name);
-            *(short *)player_team = network_player;
+            *(short *)player_team = network.player;
             load_team_logo();
             players_ready = 0;
             release_input();
-            if (network_mode == 2) {
+            if (network.mode == 2) {
                 send_packet(0x7b, 0, 0xfc, 0, (int)player_team, 2);
             }
             else {
@@ -823,11 +822,11 @@ void receive_game_packet(int packet, int name)
             }
         }
         else {
-            if (network_mode == 2) {
+            if (network.mode == 2) {
                 players_ready = 1;
             }
             else {
-                *(short *)player_team = network_player;
+                *(short *)player_team = network.player;
                 load_team_logo();
                 next_event();
             }
@@ -875,14 +874,14 @@ void receive_game_packet(int packet, int name)
     case 0x59:
     case 0x6f:
     case 0x70:
-        if (network_mode == 0x63 || network_mode == 1) {
+        if (network.mode == 0x63 || network.mode == 1) {
             strcpy((int)_f.other_name, (int)_f.name);
         }
         else {
             strcpy((int)_f.other_name, _f.data_2);
         }
         save_or_load(0x400, (int)_f.other_name);
-        if (network_mode == 2) {
+        if (network.mode == 2) {
             players_ready = 0;
             open_notice(load_text(0x3b24), 1, 0);
             send_packet(0x7c, 0, 0xfc, 0, (int)&_f.data_5, 4);
@@ -892,7 +891,7 @@ void receive_game_packet(int packet, int name)
         }
         return;
     case 0x21:
-        if (network_mode == 0x63 || network_mode == 1) {
+        if (network.mode == 0x63 || network.mode == 1) {
             load_team_file((int)_f.name);
         }
         else {
@@ -901,7 +900,7 @@ void receive_game_packet(int packet, int name)
         return;
     case 0x4f:
         if (*(int *)(packet + 0xa) != 0) {
-            if (network_mode == 0x63 || network_mode == 1) {
+            if (network.mode == 0x63 || network.mode == 1) {
                 load_team_file((int)_f.name);
             }
             else {
@@ -909,8 +908,8 @@ void receive_game_packet(int packet, int name)
             }
         }
         teams_received++;
-        if (teams_received >= network_players) {
-            for (_f.car = 0; (network_players + 0) > _f.car; _f.car++) {
+        if (teams_received >= network.players) {
+            for (_f.car = 0; (network.players + 0) > _f.car; _f.car++) {
                 focus_on_team(_f.car);
                 *(char *)(player_focus_cars + _f.car) = *(char *)focus_car;
             }
@@ -936,13 +935,13 @@ void receive_game_packet(int packet, int name)
             return;
         }
         pit_stops_expected = 0;
-        if (network_player == 0) {
+        if (network.player == 0) {
             stop_race_clock();
         }
         switch (*(int *)(_f.buffer_4)) {
         case 0:
             if (_f.flag_3 == 0 && two_cars_view_on == 0 && (int)&cars[0] != 0) {
-                _f.team = network_player * 3;
+                _f.team = network.player * 3;
                 _f.buffer_4 += 4;
                 cars[_f.team].position = *(int *)(_f.buffer_4);
                 _f.buffer_4 += 4;
@@ -1005,22 +1004,22 @@ void receive_game_packet(int packet, int name)
                 _f.buffer_4 += 4;
                 session_was_resumed = *(int *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                cars[network_player * 3].state = *(int *)(_f.buffer_4);
+                cars[network.player * 3].state = *(int *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                cars[network_player * 3 + 1].state = *(int *)(_f.buffer_4);
+                cars[network.player * 3 + 1].state = *(int *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                cars[network_player * 3 + 2].state = *(int *)(_f.buffer_4);
+                cars[network.player * 3 + 2].state = *(int *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                cars[network_player * 3].lap = *(char *)(_f.buffer_4);
+                cars[network.player * 3].lap = *(char *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                cars[network_player * 3 + 1].lap = *(char *)(_f.buffer_4);
+                cars[network.player * 3 + 1].lap = *(char *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                cars[network_player * 3 + 2].lap = *(char *)(_f.buffer_4);
+                cars[network.player * 3 + 2].lap = *(char *)(_f.buffer_4);
                 hide_windows();
                 if (ui_mode == 0xa) {
                     close_panel(4);
                 }
-                show_pit_stops(network_player, _f.team, _f.car_index);
+                show_pit_stops(network.player, _f.team, _f.car_index);
             }
             break;
         case 3:
@@ -1029,40 +1028,40 @@ void receive_game_packet(int packet, int name)
             }
             close_windows();
             _f.buffer_4 += 4;
-            race_finishers[0].car = *(int *)(_f.buffer_4);
+            race_finishers.rows[0].car = *(int *)(_f.buffer_4);
             _f.buffer_4 += 4;
-            race_finishers[1].car = *(int *)(_f.buffer_4);
+            race_finishers.rows[1].car = *(int *)(_f.buffer_4);
             _f.buffer_4 += 4;
-            race_finishers[2].car = *(int *)(_f.buffer_4);
+            race_finishers.rows[2].car = *(int *)(_f.buffer_4);
             _f.buffer_4 += 4;
             fade_to_black((int)no_key_action);
             show_after_session();
             break;
         case 0xa:
             _f.buffer_4 += 4;
-            if (((&network_player)[0] + 0) != *(int *)(_f.buffer_4)) {
+            if (((&network.player)[0] + 0) != *(int *)(_f.buffer_4)) {
                 show_notice(load_text(0x3b24), 1, 0);
             }
-            if (network_player == 0 && _f.flag_3 != 0) {
+            if (network.player == 0 && _f.flag_3 != 0) {
                 stop_race_clock();
             }
             break;
         case 5:
             _f.buffer_4 += 4;
-            if (((&network_player)[0] + 0) != *(int *)(_f.buffer_4)) {
+            if (((&network.player)[0] + 0) != *(int *)(_f.buffer_4)) {
                 show_notice(load_text(0x3b24), 1, 0);
             }
             else {
-                if (network_player != 0) {
+                if (network.player != 0) {
                     show_notice(load_text(0x3b25), 1, 0);
                 }
             }
-            if (network_player == 0 && _f.flag_3 != 0) {
+            if (network.player == 0 && _f.flag_3 != 0) {
                 stop_race_clock();
             }
             break;
         case 6:
-            if (network_player == 0 && (_f.flag_3 != 0 || page_draw == (int)draw_two_cars_page || windows[0].page_draw == (int)draw_two_cars_page)) {
+            if (network.player == 0 && (_f.flag_3 != 0 || page_draw == (int)draw_two_cars_page || windows[0].page_draw == (int)draw_two_cars_page)) {
                 resume_race_clock();
             }
             break;
@@ -1075,7 +1074,7 @@ void receive_game_packet(int packet, int name)
             send_race_panel(*(int *)(packet + 0xa), _f.team, _f.car_index);
             break;
         case 9:
-            if (network_player == 0) {
+            if (network.player == 0) {
                 stop_race_clock();
             }
             show_notice(load_text(0x3b24), 1, 0);
@@ -1380,7 +1379,7 @@ void receive_game_packet(int packet, int name)
                 cars[_f.car].status = *(char *)(_f.data_2);
                 _f.data_2++;
             }
-            if (network_player != race_list_owner) {
+            if (network.player != race_list_owner) {
                 set_window_title(1);
             }
             if (windows[0].page_draw == (int)draw_race_page) {
@@ -1391,13 +1390,13 @@ void receive_game_packet(int packet, int name)
             }
             return;
         case 0x2b:
-            memcpy((int)fastest_pit_times, _f.data_2, 0x30e);
+            memcpy((int)&fastest_pit_times, _f.data_2, 0x30e);
             break;
         case 0x2c:
             memcpy((int)coverage_flags, _f.data_2 - 2, 0x27);
             break;
         }
-        if (network_player != race_list_owner && race_list_owner != -1) {
+        if (network.player != race_list_owner && race_list_owner != -1) {
             set_window_title(1);
         }
         cars[*(short *)focus_car].team = *(short *)focus_car / 3;
@@ -1495,7 +1494,7 @@ void receive_game_packet(int packet, int name)
         return;
     case 0x37:
         players_on_results++;
-        if (players_on_results >= network_players) {
+        if (players_on_results >= network.players) {
             send_packet(0x38, 0, 0xfb, 0, (int)player_team, 2);
         }
         return;
@@ -1648,7 +1647,7 @@ void receive_game_packet(int packet, int name)
         return;
     case 0x57:
         players_before_race++;
-        if (network_players == players_before_race) {
+        if (network.players == players_before_race) {
             close_notice();
             sprintf((int)_f.other_name, "%s\\SaveGame.GPS", (int)game_folder);
             save_or_load(1, (int)_f.other_name);
@@ -1657,7 +1656,7 @@ void receive_game_packet(int packet, int name)
         return;
     case 0x5a:
         players_after_race++;
-        if (network_players == players_after_race) {
+        if (network.players == players_after_race) {
             close_notice();
             sprintf((int)_f.other_name, "%s\\SaveGame.GPS", (int)game_folder);
             save_or_load(1, (int)_f.other_name);
@@ -1666,7 +1665,7 @@ void receive_game_packet(int packet, int name)
         return;
     case 0x71:
         players_after_race++;
-        if (network_players == players_after_race) {
+        if (network.players == players_after_race) {
             close_notice();
             sprintf((int)_f.other_name, "%s\\SaveGame.GPS", (int)game_folder);
             save_or_load(1, (int)_f.other_name);
@@ -1799,7 +1798,7 @@ void receive_game_packet(int packet, int name)
         close_notice();
         return;
     case 0xfa:
-        if (network_mode == 2 && network_player != 0) {
+        if (network.mode == 2 && network.player != 0) {
             SetTimer(main_window, 0x1e, 0xfa0, 0);
         }
         return;
@@ -1809,7 +1808,7 @@ void receive_game_packet(int packet, int name)
     case 0x7f:
         *(char *)(player_at_announcement + *(int *)(packet + 0xa)) = 1;
         players_at_announcement++;
-        if (players_at_announcement == network_players) {
+        if (players_at_announcement == network.players) {
             enable_control(1, 1);
             store_window(0, main_window);
         }
@@ -1834,7 +1833,7 @@ void receive_game_packet(int packet, int name)
         receive_tag_packet(_f.buffer_4);
         return;
     case 0xfd:
-        if (network_mode == 0x63 || network_mode == 1) {
+        if (network.mode == 0x63 || network.mode == 1) {
             load_backdrop((int)_f.name, 0);
         }
         else {

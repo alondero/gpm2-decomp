@@ -4,22 +4,20 @@
 #include "team.h"
 
 extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern unsigned char team_names;
-extern unsigned int panel_y;
 extern unsigned int panel_x;
+extern unsigned int panel_y;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_team_driver(unsigned int team, int row, int seat, unsigned char colour, int y, char redraw);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 void draw_team_drivers_row(int team, int highlighted)
 {
+    unsigned int colour_7;
+    int the_count;
     int other_team;
     int colour_4;
     int i;
-    unsigned int colour_7;
-    int the_count;
 
     i = 0x41;
     other_team = 0;

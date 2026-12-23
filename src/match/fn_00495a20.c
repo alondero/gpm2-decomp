@@ -7,14 +7,13 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "network_state.h"
 #include "course.h"
 #include "track.h"
 #include "car.h"
 #include "driver.h"
 #include "team.h"
 
-extern unsigned int network_player;
-extern unsigned int network_mode;
 extern short focus_car;
 extern short car_ahead;
 extern char car_incident;
@@ -148,7 +147,7 @@ LAB_00495e91:
                     if (focus_car == car) {
                         update_race_panel(0xffff, 1);
                     }
-                    if ((network_mode != 0) &&
+                    if ((network.mode != 0) &&
                         (teams[cars[car].team].control == 1))
                     {
                         send_car_action(1, car, 0x70, (int)cars[car].state,
@@ -206,7 +205,7 @@ LAB_00495e91:
             }
             else {
                 cars[car].state = 0x8d;
-                if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
+                if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
                     f.data[0] = (char)car;
                     f.data[1] = 0x8d;
                     send_packet(0x6b, 0, 0xfe, 0, &f.data, 2);
@@ -221,7 +220,7 @@ LAB_00495e91:
                 cars[car].pit_y;
             if (teams[cars[car].team].control == 1) {
                 if (cars[car].pit_request != 3) {
-                    if ((network_mode != 0) && (network_player == 0) && (pit_queue_length() != 0))
+                    if ((network.mode != 0) && (network.player == 0) && (pit_queue_length() != 0))
                     {
                         --cars[car].pit_progress;
                         cars[car].pit_position =
@@ -319,7 +318,7 @@ LAB_00495e91:
                 LoadStringA(app_instance, 0x238f, &text_buffer, 0xff);
                 f.name_format = &text_buffer;
                 sprintf(f.text, f.name_format, driver_name((int)cars[car].driver));
-                if (network_mode != 0) {
+                if (network.mode != 0) {
                     LoadStringA(app_instance, 0x2308, &text_buffer, 0xff);
                     f.race_text = &text_buffer;
                     send_race_text(1, 0xfb, main_window, f.text, f.race_text, 0);
@@ -336,7 +335,7 @@ LAB_00495e91:
                 (int)drivers[cars[car].driver].id, 0, 0, 0);
         }
         update_positions();
-        if ((network_mode != 0) &&
+        if ((network.mode != 0) &&
             (teams[cars[car].team].control == 1)) {
             send_car_action(1, car, 0x70, (int)cars[car].state,
                 cars[car].status);

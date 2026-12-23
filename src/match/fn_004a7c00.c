@@ -34,7 +34,7 @@ void draw_scrutineering_page(void)
     the_row = 0;
     load_backdrop("im0013_3.pcx", 4);
     for (this_loop = 0; this_loop < 3; this_loop = this_loop + 1) {
-        the_row = (int)race_finishers[this_loop].car;
+        the_row = (int)race_finishers.rows[this_loop].car;
         draw_team_car((int)cars[the_row].team,
             cars[the_row].seat, this_loop, 0x7fff);
         the_temp = last_name(driver_name((int)cars[the_row].driver));

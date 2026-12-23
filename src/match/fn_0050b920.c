@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050b920.
 
+#include "network_state.h"
+
 extern int start_lights_lit;
 extern int graphics_buffer;
-extern int network_mode;
-extern int network_player;
 void draw_picture(int, int, int, int, int, int);
 void show_area(int, int, int, int);
 int control_is_disabled(int);
@@ -25,7 +25,7 @@ void light_next_start_light()
     } else if (start_lights_lit > 5) {
         if (control_is_disabled(1) != 0) {
             if (start_lights_lit > 5) {
-                if (network_mode != 0 && network_player != 0) {
+                if (network.mode != 0 && network.player != 0) {
                 } else {
                     stop_page_timer();
                     for (index = 0; index < 5; index++) {
@@ -34,7 +34,7 @@ void light_next_start_light()
                     }
                     show_area(positions[5], 0x7c, positions[1] + 0x18, 0x1c);
                 }
-                if (network_mode != 0 && network_player != 0) {
+                if (network.mode != 0 && network.player != 0) {
                 } else {
                     call_after((int)show_race_session, 0x2bc);
                 }

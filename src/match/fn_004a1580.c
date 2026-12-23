@@ -7,22 +7,15 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "car.h"
 #include "text.h"
 #include "result.h"
-#include "car.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern short focus_car;
 extern short car_count;
+extern int app_instance;
+extern short focus_car;
 extern char text_buffer[];
 extern char text_colour;
-extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int fill_area(int x, int y, int width, int height, int colour);
 int sprintf();

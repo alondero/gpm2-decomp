@@ -1,13 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00508130.
 
-extern int link_app;
+
+#include "network_state.h"
 
 int read_serial_port(int port, int buffer, int size)
 {
     int this_link_app;
     int result;
-    this_link_app = link_app;
+    this_link_app = network.app;
     if (this_link_app == 0) {
         return 0;
     }

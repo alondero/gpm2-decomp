@@ -1,20 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043c260.
 
-#include "control.h"
 #include "team.h"
+#include "control.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int page_choice_1;
 extern char ui_mode;
+extern int active_control;
 extern int panel_control;
 extern char game_difficulty;
-extern int active_control;
 extern short career_length;
+extern int page_choice_1;
 int close_panel(unsigned char flags);
 int show_career_options_page(void);
 int draw_team_selection_row(int row, int redraw);

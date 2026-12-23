@@ -8,29 +8,22 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int panel_y;
-extern char panel_text[];
-extern int panel_x;
 extern int panel_height;
+extern int strcpy();
 extern int panel_width;
+extern int tolower();
+extern char panel_text[];
 extern int panel_control_count;
 extern int label_letter_width(char);
-extern int strcpy();
-extern int tolower();
+extern int panel_x;
+extern int panel_y;
 
 void add_panel_control(int value, int label, int x, int y, int tiles, int key, int key_position, int picture, int flags)
 {
-    int middle_width;
-    int label_a;
-    int this_underline_x;
     int height;
+    int middle_width;
+    int this_underline_x;
+    int label_a;
 
     height = 0x1a;
     this_underline_x = 0;

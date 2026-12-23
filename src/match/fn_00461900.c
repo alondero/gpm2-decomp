@@ -1,19 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00461900.
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int page_choice_1;
 extern int page_choice_2;
+extern int page_choice_1;
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -26,12 +15,12 @@ int show_advice_panel(int advice);
 
 void show_manufacturing_page(void)
 {
+    int the_count;
+    int shown_component;
     int the_value;
     int xbase_2;
-    int ypos_4;
-    int the_count;
     int keys[18];
-    int shown_component;
+    int ypos_4;
 
     the_count = 0;
     shown_component = page_choice_1;

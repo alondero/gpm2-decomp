@@ -11,9 +11,9 @@
 #undef strchr
 #undef strcpy
 #undef strlen
+#include "network_state.h"
 #include "text.h"
 
-extern int network_players;
 extern unsigned char text_buffer[];
 extern int app_instance;
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
@@ -34,7 +34,7 @@ void send_player_list(void)
     data_9[0] = 0;
     this_length = 0;
     log_link_text(load_text(0x3b93));
-    for (i = 0; network_players > i; i = i + 1) {
+    for (i = 0; network.players > i; i = i + 1) {
         log_link_text(this_text);
         strcpy(strchr(data_9, 0) + 1, this_text);
         this_length = strlen(this_text) + 1;

@@ -5,11 +5,11 @@
 #define rand rand_hidden
 #include <windows.h>
 #undef rand
+#include "network_state.h"
 #include "text.h"
 #include "car.h"
 #include "team.h"
 
-extern unsigned int network_mode;
 extern unsigned char text_buffer[];
 extern unsigned char title_buffer[];
 extern unsigned int main_window;
@@ -29,7 +29,7 @@ unsigned int car_passes_check(int car, UINT string_id)
         (10000 < teams[cars[car].team].cash)
         ) && ((rand() * 3) / 0x7fff == 0)) {
         if (teams[cars[car].team].control == 1) {
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 send_plain_race_text((int)cars[car].team, main_window,
                     load_text(string_id), load_title(0x2404), 0);
             }

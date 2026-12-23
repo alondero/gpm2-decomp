@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "network_state.h"
 #include "text.h"
 #include "result.h"
 #include "car.h"
@@ -14,7 +15,6 @@
 
 extern unsigned int car_is_stalled_on_grid;
 extern unsigned int stalled_grid_car;
-extern unsigned int network_mode;
 extern short grid_slots;
 extern unsigned char car_has_stalled;
 extern short race_view_on;
@@ -77,7 +77,7 @@ void stall_cars(void)
                 sprintf(text_9, load_text(0x2346), driver_name((int)cars[loop_4].driver));
             }
             report_incident(0xc, loop_4, 0xffffffff);
-            if (network_mode != 0) {
+            if (network.mode != 0) {
                 send_race_text(1, 0xfb, main_window, text_9, load_text(0x2347), 0);
             }
             else if (race_view_on != 0) {

@@ -1,19 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047e8e0.
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int page_choice_1;
 extern int sponsor_order;
 extern unsigned int control_count;
+extern int page_choice_1;
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -26,11 +16,11 @@ int sponsors_time_page_action(void);
 
 void show_sponsors_time_page(void)
 {
-    int the_count;
     int i;
     int keys[20];
-    int x;
+    int the_count;
     int top;
+    int x;
 
     keys[0] = 0x31;
     keys[1] = 0x71;

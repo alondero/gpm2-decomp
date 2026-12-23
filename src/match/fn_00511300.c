@@ -1,25 +1,28 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00511300.
 
+#include "team.h"
 #include "car.h"
 #include "chassis.h"
 #include "driver.h"
-#include "team.h"
 
-extern char target_weather;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern unsigned char season_number;
-extern int part_can_fail();
+extern char target_weather;
 extern double sqrt();
+extern int part_can_fail();
 
 int race_strength(int car)
 {
-    int other_team;
-    int condition_m;
     int condition;
-    double root_j;
     int the_result;
+    int other_team;
+    double root_j;
     int driver_2;
     int i;
+    int condition_m;
 
     driver_2 = cars[car].driver;
     other_team = cars[car].team;
@@ -45,7 +48,7 @@ int race_strength(int car)
     if (teams[other_team].control == 1) {
         for (i = 0; i < 0x13; i++) {
             if (part_can_fail(other_team, car, i) != 0) {
-                condition = chassis[other_team][car].condition[(&i)[0]];
+                condition = chassis[other_team][car].condition[i];
                 if (condition < condition_m) {
                     condition_m = condition;
                 }

@@ -11,7 +11,6 @@ extern char weather_now;
 extern unsigned char session_type;
 extern char shown_grid_slots[];
 extern char team_names[];
-extern short qualifying_count;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -49,7 +48,7 @@ void draw_session_times_page(void)
     the_entry = (int)lap_records;
     count = 1;
     mark_qualifiers();
-    if (qualifying_count != 0) {
+    if (qualifying_times.count != 0) {
         finisher_o = *(struct finisher *)(slowest_allowed_time((int)this_result));
     }
     page_controls[1].value = 0;
@@ -94,12 +93,12 @@ void draw_session_times_page(void)
             y = (this_count >= 0xd ? this_count - 0xd << 4 : this_count << 4) + 0x98;
             text_colour = 0xb;
             if (cars[car_2].qualifying_minutes != 0x270f) {
-                if (time_is_longer(0, qualifying_times[grid_slot_4].minutes, qualifying_times[grid_slot_4].seconds, qualifying_times[grid_slot_4].fraction, 0, finisher_o.minutes, finisher_o.seconds, finisher_o.fraction) != 0) {
-                    qualifying_times[grid_slot_4].qualified = 2;
+                if (time_is_longer(0, qualifying_times.rows[grid_slot_4].minutes, qualifying_times.rows[grid_slot_4].seconds, qualifying_times.rows[grid_slot_4].fraction, 0, finisher_o.minutes, finisher_o.seconds, finisher_o.fraction) != 0) {
+                    qualifying_times.rows[grid_slot_4].qualified = 2;
                     text_colour = 0x64;
                 }
                 else {
-                    qualifying_times[grid_slot_4].qualified = 1;
+                    qualifying_times.rows[grid_slot_4].qualified = 1;
                 }
             }
             if (text_colour == 0xb) {
@@ -128,7 +127,7 @@ void draw_session_times_page(void)
                 }
             }
             else {
-                sprintf((int)text_9, "%.2d:%.2d.%.3d", qualifying_times[grid_slot_4].minutes, qualifying_times[grid_slot_4].seconds, qualifying_times[grid_slot_4].fraction);
+                sprintf((int)text_9, "%.2d:%.2d.%.3d", qualifying_times.rows[grid_slot_4].minutes, qualifying_times.rows[grid_slot_4].seconds, qualifying_times.rows[grid_slot_4].fraction);
                 if (text_colour == 0x64) {
                     page_controls[1].value = 1;
                 }
@@ -152,7 +151,7 @@ void draw_session_times_page(void)
             count++;
         }
     }
-    if (qualifying_count != 0) {
+    if (qualifying_times.count != 0) {
         sprintf((int)text_9, load_text(0x2670), finisher_o.minutes, finisher_o.seconds, finisher_o.fraction);
         text_colour = 0xdc;
         draw_text((int)text_9, 8, 0x178, 0);

@@ -2,17 +2,16 @@
 // Oracle function at virtual address 0x0043ecc0.
 
 #include "text.h"
-#include "driver.h"
 #include "team.h"
+#include "driver.h"
 
-extern int unused_0;
-extern char driver_name_before[];
 extern int page_choice_2;
-extern char driver_names[];
-extern char text_buffer[];
-extern char panel_text[];
-extern int main_window;
 extern int app_instance;
+extern char panel_text[];
+extern char driver_names[];
+extern char driver_name_before[];
+extern char text_buffer[];
+extern int main_window;
 extern int scratch_buffer;
 extern int panel_control;
 extern int draw_panel_control();
@@ -36,11 +35,11 @@ extern int strcpy();
 
 void customise_driver_panel_action(void)
 {
-    int row;
-    char *changed_rating;
     char the_text[200];
     char the_trimmed[200];
+    char *changed_rating;
     int entered_2;
+    int row;
     int the_driver;
 
     switch (panel_control) {

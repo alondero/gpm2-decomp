@@ -1,10 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a4ed0.
 
+#include "network_state.h"
 #include "team.h"
 
-extern unsigned int network_player;
-extern unsigned int network_mode;
 int no_key_action(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -26,7 +25,7 @@ void show_banned_teams_page(void)
             count = count + 1;
         }
     }
-    if ((network_mode != 0) && (network_player == 0)) {
+    if ((network.mode != 0) && (network.player == 0)) {
         data = 0xc;
         if (count == 0) {
             data = 0xb;
@@ -38,7 +37,7 @@ void show_banned_teams_page(void)
     }
     else {
         open_page(draw_banned_teams_page, banned_teams_page_action, no_key_action);
-        if ((network_mode != 0) && (network_player != 0)) {
+        if ((network.mode != 0) && (network.player != 0)) {
         }
         else {
             add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 5, 0);

@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050bcc0.
 
-extern int network_mode;
+#include "network_state.h"
+
 extern short race_ticks;
 extern short unread_race_flag_4;
 extern unsigned char weather_steps;
@@ -24,7 +25,7 @@ void send_car_action();
 void show_race_session(void)
 {
     cancel_delayed_call();
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         send_car_action(0, 0, 0x73, 0, 0);
     }
     focus_on_players();
@@ -40,7 +41,7 @@ void show_race_session(void)
     } else {
         load_race_pictures();
         open_race_page();
-        if (network_mode != 0 && network_mode == 2) {
+        if (network.mode != 0 && network.mode == 2) {
             add_system_menu();
         }
         if (session_started != 0) {

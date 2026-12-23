@@ -1,9 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d6b20.
 
+#include "network_state.h"
 #include "popup.h"
 
-extern int network_players;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
 extern int saved_screen;
 
 int tag_player_touches(int player)
@@ -17,7 +26,7 @@ int tag_player_touches(int player)
 
     right_3 = tag_players[player].x;
     bottom_3 = tag_players[player].y;
-    for (i = 0; (network_players + 0) > i; i++) {
+    for (i = 0; network.players > i; i++) {
         if ((player + 0) != i) {
             other_x = tag_players[i].x;
             other_y = tag_players[i].y;

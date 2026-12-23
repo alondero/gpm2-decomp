@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052bcb0.
 
+#include "network_state.h"
+
 extern int prefers_two_cars_page;
-extern int network_player;
-extern int network_mode;
 extern short two_cars_view_on;
 void open_race_page();
 void remove_system_menu();
@@ -15,11 +15,11 @@ void open_two_cars_page()
     if (prefers_two_cars_page == 0) {
         open_race_page();
     } else {
-        if (network_mode != 0) {
+        if (network.mode != 0) {
             remove_system_menu();
         }
         send_race_action(0, 0, 0xc, 0, 0);
-        if (network_mode != 0 && network_player != 0) {
+        if (network.mode != 0 && network.player != 0) {
             two_cars_view_on = 0;
             return;
         } else {

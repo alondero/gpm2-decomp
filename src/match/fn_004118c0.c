@@ -3,10 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "network_state.h"
 
-extern unsigned char network_player;
-extern int network_players;
-extern int network_mode;
 extern unsigned char menus_are_on;
 extern int link_timer_procedure;
 extern int link_timer;
@@ -20,8 +18,8 @@ void leave_link_game(int is_leaving_program)
 {
     unsigned char packet[2];
 
-    if ((network_mode == 2) && (network_players >= 2)) {
-        packet[0] = (unsigned char)network_player;
+    if ((network.mode == 2) && (network.players >= 2)) {
+        packet[0] = (unsigned char)network.player;
         packet[1] = (unsigned char)is_leaving_program;
         send_packet(0x83, 0, 0xfc, 0, &packet[0], 2);
     }

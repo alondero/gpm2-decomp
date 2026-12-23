@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050cd80.
 
+#include "network_state.h"
 #include "sort.h"
 #include "rules.h"
 #include "course.h"
@@ -11,16 +12,12 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern char compare_unsigned[];
-extern int network_player;
-extern int network_mode;
-extern short first_finisher;
-extern char car_incident[];
-extern short car_order;
 extern char laps_to_run[];
 extern short car_count;
+extern short car_order;
+extern short first_finisher;
+extern char compare_unsigned[];
+extern char car_incident[];
 extern short race_index;
 extern int FUN_0049d630();
 extern int car_in_place();
@@ -39,38 +36,38 @@ extern int rand();
 void play_out_race(void)
 {
     int seat_m;
-    int roll_9;
     int time_n;
     int time_fraction;
-    int time_6;
-    int total_time_2;
-    int the_time;
-    int car_3;
-    int time_5;
-    int roll_a;
-    int p;
     int difficulty_9;
-    int car_5;
+    int total_time_2;
     int count_n;
+    int car_3;
+    int this_car;
     unsigned char lap_n;
     int other_team;
-    char buffer_5[156];
-    int other_car_k;
-    struct sort_entry the_sort_table[39];
-    int condition_2;
     int laps_driven;
-    unsigned char count_7;
-    int other_car;
-    int car_4;
     int top_speed_l;
-    int this_car;
-    int race_hours_2;
+    int the_time;
+    int car_5;
+    int time_5;
+    int roll_a;
+    struct sort_entry the_sort_table[39];
+    unsigned char count_7;
+    int time_6;
+    int other_car_k;
     int the_random_order[39];
+    int condition_2;
+    int car_4;
+    int roll_9;
+    char buffer_5[156];
+    int race_hours_2;
+    int p;
+    int other_car;
 
     roll_9 = 0;
     this_car = 0;
     count_7 = 0;
-    if (network_mode != 0 && network_player != 0) {
+    if (network.mode != 0 && network.player != 0) {
     }
     else {
         this_car = car_in_place(0);
@@ -471,7 +468,7 @@ void play_out_race(void)
         }
         for (this_car = 0; this_car < 0x27; this_car++) {
             if (cars[this_car].status < 8 || cars[this_car].status == 0x19) {
-                add_race_time((int)race_finishers, this_car, cars[this_car].race_hours, cars[this_car].race_minutes, cars[this_car].race_seconds, cars[this_car].race_fraction, cars[this_car].lap);
+                add_race_time((int)&race_finishers, this_car, cars[this_car].race_hours, cars[this_car].race_minutes, cars[this_car].race_seconds, cars[this_car].race_fraction, cars[this_car].lap);
                 for (p = 0; p < 0x13; p++) {
                     if (part_can_fail(cars[this_car].team, cars[this_car].seat, p) != 0 && teams[cars[this_car].team].control == 1) {
                         condition_2 = (int)(&chassis[cars[this_car].team][cars[this_car].seat].condition[p]);

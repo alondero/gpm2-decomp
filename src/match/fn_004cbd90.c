@@ -4,10 +4,6 @@
 #include "engine.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern short race_index;
 extern unsigned char season_number;
 int add_event(unsigned char kind, unsigned char team, unsigned char next);

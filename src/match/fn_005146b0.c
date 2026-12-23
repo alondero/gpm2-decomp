@@ -7,22 +7,21 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
-#include "text.h"
-#include "car.h"
 #include "chassis.h"
+#include "car.h"
+#include "text.h"
 
-extern int unused_0;
-extern char weather_now;
 extern char target_weather;
-extern unsigned int page_choice_1;
-extern unsigned int page_choice_2;
-extern unsigned int page_choice_3;
-extern unsigned char text_buffer[];
-extern unsigned char text_colour;
-extern unsigned int app_instance;
 extern unsigned char damaged_components;
+extern unsigned char text_buffer[];
 extern unsigned int chosen_repair;
+extern char weather_now;
 extern unsigned char *component_names;
+extern unsigned int page_choice_2;
+extern unsigned int app_instance;
+extern unsigned char text_colour;
+extern unsigned int page_choice_1;
+extern unsigned int page_choice_3;
 int draw_text(unsigned char *text, int x, int y, int font);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 unsigned int compound_for_weather(void);

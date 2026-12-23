@@ -5,20 +5,20 @@
 #include "track.h"
 
 
+
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
 extern int unused_5;
-extern int unused_6;
 
 int top_gear_is_wrong(int first, int second)
 {
-    int gear_ratio;
     int i;
-    int result_2;
+    int gear_ratio;
     int gears_2;
+    int result_2;
 
     i = 0;
     gears_2 = 0x64 / ((int)chassis[first][second].gears - 1);

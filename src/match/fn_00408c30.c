@@ -4,34 +4,30 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int thin_font;
-extern char big_font[];
 extern char font_15[];
-extern int framebuffer;
 extern int glyph_index;
-extern int glyph_x;
-extern int glyph_y;
+extern int thin_font;
+extern int scratch_buffer;
+extern int control_sheet_colour;
+extern int control_sheet_colour_2;
+extern char big_font[];
+extern int control_sheet_mono_2;
+extern char letter_font_2[];
 extern char regular_font[];
 extern int control_sheet_mono;
-extern int control_sheet_colour;
-extern int control_sheet_mono_2;
-extern int control_sheet_colour_2;
-extern char letter_font_2[];
+extern int framebuffer;
+extern int glyph_y;
 extern char letter_font[];
-extern int scratch_buffer;
+extern int glyph_x;
 extern int draw_letter_pixels();
 
 void draw_font_letter(char colour, char font, int width, int height)
 {
-    int screen;
     int this_screen;
+    int screen;
     int the_picture;
-    int j;
     int k;
+    int j;
 
     this_screen = framebuffer;
     the_picture = (int)regular_font;

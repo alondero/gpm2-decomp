@@ -5,11 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "result.h"
 #include "text.h"
 #include "team.h"
 
-extern char fastest_pit_times;
-extern short pit_time_count;
 extern char team_names;
 extern char text_buffer[];
 extern char text_colour;
@@ -47,7 +46,7 @@ void draw_fastest_pit_times_page(void)
     text_colour = 0xb;
     the_record = &fastest_pit_times;
     text_colour = 0xb;
-    for (the_row = 0; the_row < ((int)pit_time_count); the_row = the_row + 1) {
+    for (the_row = 0; the_row < fastest_pit_times.count; the_row = the_row + 1) {
         e = the_row < 0xd ? 7 : 0x145;
         f = (the_row < 0xd ? the_row << 4 : (the_row - 0xd) << 4) + 0x98;
         sprintf(this_text, "%d.", the_row + 1);

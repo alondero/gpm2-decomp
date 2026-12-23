@@ -9,28 +9,28 @@
 #undef memcpy
 #undef sprintf
 #undef strcpy
-#include "text.h"
+#include "network_state.h"
 #include "car.h"
+#include "text.h"
 #include "chassis.h"
 
-extern unsigned int pit_stops_context;
-extern unsigned int network_mode;
 extern unsigned short race_screen;
 extern unsigned char session_type;
-extern unsigned short race_flags;
-extern char session_started;
-extern unsigned int page_choice_1;
-extern unsigned int page_choice_2;
-extern unsigned int page_choice_3;
-extern unsigned char text_buffer[];
 extern unsigned int control_pictures;
+extern unsigned int chosen_repair;
+extern unsigned int page_choice_1;
 extern unsigned int main_window;
+extern unsigned int page_choice_2;
+extern unsigned char text_buffer[];
+extern char session_started;
+extern unsigned short race_flags;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
 extern int control_count;
 extern unsigned char damaged_components;
-extern unsigned int chosen_repair;
+extern unsigned int pit_stops_context;
+extern unsigned int page_choice_3;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int load_team_logo(void);
 int load_backdrop(char *name, unsigned int flags);
@@ -55,19 +55,19 @@ int strcpy();
 
 void show_pit_stops_page(void)
 {
-    int this_dead;
     unsigned int this_loop;
     int saved_4;
-    int f;
     int e;
     char this_text[60];
+    int f;
     int the_threshold;
+    int this_dead;
 
     this_loop = 0;
     this_dead = 0;
     the_threshold = 100;
     saved_4 = pit_stops_context;
-    if (network_mode != 0) {
+    if (network.mode != 0) {
         remove_system_menu();
     }
     stop_waiting_cursor();
