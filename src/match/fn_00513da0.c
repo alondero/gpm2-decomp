@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "car.h"
 #include "team.h"
 
@@ -12,7 +13,7 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern char team_names;
-extern char text_buffer;
+extern char text_buffer[];
 extern char team_logo;
 extern short player_team;
 extern char text_colour;
@@ -40,17 +41,6 @@ int sprintf();
 
 void draw_pit_stops_page(void)
 {
-    int the_c_a4;
-    int c_a0_4;
-    int the_c_9c;
-    int c_98;
-    int c_94;
-    int c_4;
-    int c_8c_6;
-    int c_88;
-    int c;
-    int the_c;
-    int the_c_7c;
     int dead78_8;
     int dead74_8;
     int width_9;
@@ -95,21 +85,15 @@ void draw_pit_stops_page(void)
     draw_picture(0, 0x113, 0x28, 0x40, 0x40, scratch_buffer);
     text_colour = 0xb;
     width_9 = draw_text(driver_name(driver_a), width_9, p, 0);
-    LoadStringA(app_instance, 0x25ea, &text_buffer, 0xff);
-    the_c_7c = (int)&text_buffer;
-    draw_text((char *)the_c_7c, 0x33, 0x29, 4);
+    draw_text((char *)load_text(0x25ea), 0x33, 0x29, 4);
     if (cars[page_choice_3].status >= 8) {
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x2407, &text_buffer, 0xff);
-        the_c = (int)&text_buffer;
-        draw_text((char *)the_c, 0x34, 0x88, 0);
+        draw_text((char *)load_text(0x2407), 0x34, 0x88, 0);
     }
     else {
         p = 0x4e;
         text_colour = 100;
-        LoadStringA(app_instance, 0x23ab, &text_buffer, 0xff);
-        c = (int)&text_buffer;
-        width_9 = draw_text((char *)c, 0xc1, p, 0);
+        width_9 = draw_text((char *)load_text(0x23ab), 0xc1, p, 0);
         if (cars[page_choice_3].lap_target <
             (short)(unsigned short)cars[page_choice_3].lap) {
             cars[page_choice_3].lap =
@@ -119,38 +103,22 @@ void draw_pit_stops_page(void)
         draw_number(cars[page_choice_3].lap, 0xfb, p, 0);
         p = p + 0x12;
         text_colour = 100;
-        LoadStringA(app_instance, 0x1c9f, &text_buffer, 0xff);
-        c_88 = (int)&text_buffer;
-        width_9 = draw_text((char *)c_88, 0xc1, p, 0);
+        width_9 = draw_text((char *)load_text(0x1c9f), 0xc1, p, 0);
         text_colour = 0xb;
         draw_number((int)cars[page_choice_3].lap_target, 0xfb, p, 0);
-        LoadStringA(app_instance, 0x277c, &text_buffer, 0xff);
-        c_8c_6 = (int)&text_buffer;
-        width_9 = draw_text((char *)c_8c_6, 0x33, 0x5a, 0);
+        width_9 = draw_text((char *)load_text(0x277c), 0x33, 0x5a, 0);
         text_colour = 100;
-        LoadStringA(app_instance, 0x25eb, &text_buffer, 0xff);
-        c_4 = (int)&text_buffer;
-        width_9 = draw_text((char *)c_4, 0xc1, 0x72, 0);
+        width_9 = draw_text((char *)load_text(0x25eb), 0xc1, 0x72, 0);
         draw_laps_to_stop(0);
         text_colour = 0xdc;
         p = 0xca;
-        LoadStringA(app_instance, 0x25ec, &text_buffer, 0xff);
-        c_94 = (int)&text_buffer;
-        draw_text((char *)c_94, 0x33, p, 0);
-        LoadStringA(app_instance, 0x1c99, &text_buffer, 0xff);
-        c_98 = (int)&text_buffer;
-        draw_centred_text((char *)c_98, 0xb4, p, 0);
-        LoadStringA(app_instance, 0x1c9a, &text_buffer, 0xff);
-        the_c_9c = (int)&text_buffer;
-        draw_centred_text((char *)the_c_9c, 0xfa, p, 0);
-        LoadStringA(app_instance, 0x1c9b, &text_buffer, 0xff);
-        c_a0_4 = (int)&text_buffer;
-        draw_centred_text((char *)c_a0_4, 0x139, p, 0);
+        draw_text((char *)load_text(0x25ec), 0x33, p, 0);
+        draw_centred_text((char *)load_text(0x1c99), 0xb4, p, 0);
+        draw_centred_text((char *)load_text(0x1c9a), 0xfa, p, 0);
+        draw_centred_text((char *)load_text(0x1c9b), 0x139, p, 0);
         draw_tyre_sets(0);
         text_colour = 0xdc;
-        LoadStringA(app_instance, 0x1c9d, &text_buffer, 0xff);
-        the_c_a4 = (int)&text_buffer;
-        draw_text((char *)the_c_a4, 0x33, 0x97, 0);
+        draw_text((char *)load_text(0x1c9d), 0x33, 0x97, 0);
         draw_driver_comments(0);
         draw_empty_pit_laps(0);
     }

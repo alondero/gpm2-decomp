@@ -11,6 +11,7 @@
 #undef strchr
 #undef strcpy
 #undef strlen
+#include "text.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -21,7 +22,7 @@ extern int unused_5;
 extern int unused_6;
 extern int unused_7;
 extern int network_players;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int app_instance;
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int log_link_text(LPARAM text);
@@ -32,7 +33,6 @@ int strlen();
 
 void send_player_list(void)
 {
-    int the_text;
     int i;
 
     char data_9[500];
@@ -41,9 +41,7 @@ void send_player_list(void)
 
     data_9[0] = 0;
     local_1 = 0;
-    LoadStringA(app_instance, 0x3b93, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    log_link_text(the_text);
+    log_link_text(load_text(0x3b93));
     for (i = 0; network_players > i; i = i + 1) {
         log_link_text(this_text);
         strcpy(strchr(data_9, 0) + 1, this_text);

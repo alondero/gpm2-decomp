@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00443460.
 
+#include "text.h"
 #include "track.h"
 #include "team.h"
 
@@ -37,14 +38,8 @@ extern int sprintf();
 void choose_circuit_page_action(void)
 {
     int local_8;
-    int the_text;
-    int format_6;
-    int this_title;
-    int the_title;
-    int text;
     int local_9;
     int this_amount;
-    int title_3;
     int chosen_circuit_j;
     char text_9[200];
 
@@ -61,22 +56,14 @@ void choose_circuit_page_action(void)
         else {
             this_amount = cost_of_testing(player_team, chosen_circuit);
             if (teams[player_team].cash >= this_amount) {
-                LoadStringA(app_instance, 0x1da6, (int)text_buffer, 0xff);
-                format_6 = (int)text_buffer;
-                sprintf((int)text_9, format_6, (int)(tracks[chosen_circuit].name), money_text(this_amount), money_text_2(0x7d0));
-                LoadStringA(app_instance, 0x1d9c, (int)title_buffer, 0xff);
-                title_3 = (int)title_buffer;
-                if (show_message(main_window, (int)text_9, title_3, 4) == 6) {
+                sprintf((int)text_9, load_text(0x1da6), (int)(tracks[chosen_circuit].name), money_text(this_amount), money_text_2(0x7d0));
+                if (show_message(main_window, (int)text_9, load_title(0x1d9c), 4) == 6) {
                     book_payment(player_team, 0x15, cost_of_testing(player_team, chosen_circuit));
                     start_test_session(1, chosen_circuit);
                 }
             }
             else {
-                LoadStringA(app_instance, 0x21ea, (int)title_buffer, 0xff);
-                the_title = (int)title_buffer;
-                LoadStringA(app_instance, 0x21e9, (int)text_buffer, 0xff);
-                text = (int)text_buffer;
-                show_message(main_window, text, the_title, 0);
+                show_message(main_window, load_text(0x21e9), load_title(0x21ea), 0);
                 start_test_session(0, 0);
             }
             return;
@@ -104,11 +91,7 @@ void choose_circuit_page_action(void)
         return;
     default:
         if (page_context == 7 && can_test_at_circuit(player_team, active_control - 3) == 0) {
-            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            this_title = (int)title_buffer;
-            LoadStringA(app_instance, 0x3b33, (int)text_buffer, 0xff);
-            the_text = (int)text_buffer;
-            show_message(main_window, the_text, this_title, 0);
+            show_message(main_window, load_text(0x3b33), load_title(0x2404), 0);
             return;
         }
         restore_area(local_8 - 4, local_9 - 4, 0x48, 0x48);

@@ -5,10 +5,11 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "text.h"
 #include "team.h"
 
 extern int page_choice_1;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -23,14 +24,11 @@ void draw_department_bar(int department, int x, int y, int redraw, int label)
 {
     int the_saved;
     char the_text[20];
-    int the_cache;
 
     the_saved = (int)text_colour;
     text_colour = 0xb;
     if (label != 0) {
-        LoadStringA(app_instance, 0x3b05, &text_buffer, 0xff);
-        the_cache = (int)&text_buffer;
-        strcpy(the_text, the_cache);
+        strcpy(the_text, load_text(0x3b05));
         draw_text(the_text, x - (text_width(the_text, 0) + 0x19), y + 3, 0);
     }
     if (player_team == page_choice_1) {

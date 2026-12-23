@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502670.
 
+#include "text.h"
+
 extern char app_title[];
 extern char draw_illegal_car_letter_page[];
 extern int arriving_sent;
@@ -29,7 +31,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 void finish_network_transfer(int transfer)
 {
     int local_1;
-    int text_4;
     int k;
     int transfer_came;
     int local_c;
@@ -91,9 +92,7 @@ void finish_network_transfer(int transfer)
             close_waiting_notice();
             stop_go_to_race_timer();
             if (transfer_came != 0) {
-                LoadStringA(app_instance, 0x3b26, (int)text_buffer, 0xff);
-                text_4 = (int)text_buffer;
-                show_message(main_window, text_4, app_title, 0);
+                show_message(main_window, load_text(0x3b26), app_title, 0);
                 if (ui_mode == 0xb && page_draw == (int)draw_illegal_car_letter_page && illegal_letter_number == 0xa) {
                     player_team = network_player;
                     show_main_page();

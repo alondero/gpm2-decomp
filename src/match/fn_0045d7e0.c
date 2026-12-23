@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045d7e0.
 
+#include "text.h"
 #include "speed.h"
 #include "control.h"
 #include "track.h"
@@ -62,7 +63,6 @@ void wind_tunnel_page_action(void)
     char local_34[4];
     char local_10[4];
     int the_unread;
-    int text_8;
     int local_6;
     char local_24[4];
     int local_20;
@@ -78,7 +78,6 @@ void wind_tunnel_page_action(void)
         int wing_angle_2;
     } packet_2;
     int local_2;
-    int title_m;
     char local_1[4];
     char local_44[4];
 
@@ -238,11 +237,7 @@ void wind_tunnel_page_action(void)
     }
     else {
         if (active_control >= 4 && active_control <= 5) {
-            LoadStringA(app_instance, 0x1a93, (int)title_buffer, 0xff);
-            title_m = (int)title_buffer;
-            LoadStringA(app_instance, 0x1a92, (int)text_buffer, 0xff);
-            text_8 = (int)text_buffer;
-            show_message(main_window, text_8, title_m, 0x10);
+            show_message(main_window, load_text(0x1a92), load_title(0x1a93), 0x10);
             active_control = 0x270f;
             restart_timers();
         }

@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern int page_choice_2[];
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -20,7 +21,6 @@ void draw_swap_car_panel(void)
     int the_result;
     int this_loop;
     int f;
-    int the_cache;
 
     this_loop = 0;
     f = 0x6e;
@@ -36,8 +36,6 @@ void draw_swap_car_panel(void)
         if (0 <= the_result) {
             draw_panel_text(driver_name(the_result), f, this_loop * 0x14 + 0x28, 0, (int)text_colour);
         }
-        LoadStringA(app_instance, this_loop + 0x3ae2, &text_buffer, 0xff);
-        the_cache = (int)&text_buffer;
-        draw_panel_text(the_cache, 0x14, this_loop * 0x14 + 0x28, 0, (int)text_colour);
+        draw_panel_text(load_text(this_loop + 0x3ae2), 0x14, this_loop * 0x14 + 0x28, 0, (int)text_colour);
     }
 }

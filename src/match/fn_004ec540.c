@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 
 #include "driver.h"
 #include "team.h"
@@ -17,7 +18,7 @@ extern unsigned char roll_row;
 extern int roll_y;
 extern struct driver *drivers_by_points[];
 extern int page_choice_1;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int graphics_buffer;
 extern int app_instance;
 extern short current_year;
@@ -34,8 +35,6 @@ int sprintf();
 
 void scroll_drivers_roll(void)
 {
-    int the_text;
-    int text;
     int this_roll_row;
     int ww;
     int y_3;
@@ -88,12 +87,8 @@ void scroll_drivers_roll(void)
     else {
         draw_control(1, 0);
     }
-    LoadStringA(app_instance, 0x22fc, &text_buffer, 0xff);
-    text = (int)&text_buffer;
-    draw_aligned_text(text, 0x16, 0x1b, 10, 0, 0);
-    LoadStringA(app_instance, 0x22fc, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    ww = draw_aligned_text(the_text, 0x13, 0x18, 0xdc, 0, 0);
+    draw_aligned_text(load_text(0x22fc), 0x16, 0x1b, 10, 0, 0);
+    ww = draw_aligned_text(load_text(0x22fc), 0x13, 0x18, 0xdc, 0, 0);
     sprintf(this_text, "%d", (int)current_year);
     draw_aligned_text(this_text, ww + 9, 0x1b, 10, 0, 0);
     draw_aligned_text(this_text, ww + 6, 0x18, 0xe0, 0, 0);

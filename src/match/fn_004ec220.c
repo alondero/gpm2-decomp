@@ -5,8 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 
-extern char text_buffer;
+extern char text_buffer[];
 extern unsigned char text_colour;
 extern int app_instance;
 extern short current_year;
@@ -16,14 +17,11 @@ int sprintf();
 
 void draw_season_end_page(void)
 {
-    int format;
 
     char this_text [92];
 
     draw_page_background(0x4a);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x22fb, &text_buffer, 0xff);
-    format = (int)&text_buffer;
-    sprintf(this_text, format, (int)current_year);
+    sprintf(this_text, load_text(0x22fb), (int)current_year);
     draw_aligned_text(this_text, 0x140, 0x24, 0xb, 0, 4);
 }

@@ -5,11 +5,12 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "text.h"
 
 extern unsigned int icon_label_x;
 extern unsigned int icon_label_y;
 extern unsigned int icon_label;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
 extern unsigned int active_control;
@@ -22,13 +23,10 @@ int strcpy();
 void hide_control_label(void)
 {
     int iVar1;
-    int text_6;
     char text [100];
 
     if (icon_label_is_shown == 1) {
-        LoadStringA(app_instance, icon_label + 0x2580, &text_buffer, 0xff);
-        text_6 = (int)&text_buffer;
-        strcpy(text, text_6);
+        strcpy(text, load_text(icon_label + 0x2580));
         iVar1 = text_width(text, 0) + 10;
         save_or_restore_area(icon_label_x, icon_label_y + 0x14, iVar1 + 2, 0x1e, 2);
         icon_label_is_shown = 0;

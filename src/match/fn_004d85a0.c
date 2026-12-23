@@ -5,13 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "mail.h"
 #include "team.h"
 
 extern int unused_0;
 extern unsigned int page_choice_2;
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char *manager_names;
@@ -36,10 +37,7 @@ void draw_mail_message(int team, int message)
 {
     char this_text[200];
     int the_action;
-    char *the_number_format;
-    char *the_negative_format;
     int unused_1;
-    char *the_name_format;
 
     the_action = (int)mail[team][message].kind;
     unused_1 = 0x91;
@@ -47,18 +45,12 @@ void draw_mail_message(int team, int message)
     text_colour = 0xb;
     if (the_action < 0) {
         the_action = -the_action;
-        LoadStringA(app_instance, 0x9fa, &text_buffer, 0xff);
-        the_negative_format = (char *)&text_buffer;
-        draw_text(the_negative_format, 0x186, 0x147, 0);
+        draw_text(load_text(0x9fa), 0x186, 0x147, 0);
     }
-    LoadStringA(app_instance, 0x9fb, &text_buffer, 0xff);
-    the_number_format = (char *)&text_buffer;
-    sprintf(this_text, the_number_format, ((int)page_choice_2 >> 8) + 1, page_choice_2 & 0xff);
+    sprintf(this_text, load_text(0x9fb), ((int)page_choice_2 >> 8) + 1, page_choice_2 & 0xff);
     draw_text(this_text, 0x1a4, 0x37, 0);
     draw_text(&team_names + (unsigned int)teams[team].name * 0x14, 0x78, 0x37, 0);
-    LoadStringA(app_instance, 0x9fc, &text_buffer, 0xff);
-    the_name_format = (char *)&text_buffer;
-    sprintf(this_text, the_name_format,
+    sprintf(this_text, load_text(0x9fc),
         (&manager_names)[teams[team].manager]);
     draw_text(this_text, 0x78, 0x4b, 0);
     switch(the_action) {

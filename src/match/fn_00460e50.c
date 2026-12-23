@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
@@ -18,8 +19,6 @@ void draw_build_facility_panel(void)
 {
     unsigned int the_colour;
     UINT this_string_id;
-    int the_text;
-    int text_2;
     int the_facility;
     int i;
 
@@ -27,9 +26,7 @@ void draw_build_facility_panel(void)
     i = 0x32;
     this_string_id = 0x1cca;
     frame_controls(2, panel_control_count - 1, 1);
-    LoadStringA(app_instance, 0x1cd6, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    draw_panel_text(text_2, 0x14, 0x1e, 0, 0xdc);
+    draw_panel_text(load_text(0x1cd6), 0x14, 0x1e, 0, 0xdc);
     for (; the_facility < 6; the_facility = the_facility + 1) {
         if (teams[player_team].facility_state[the_facility] == 0) {
             if (the_facility == page_choice_1) {
@@ -38,9 +35,7 @@ void draw_build_facility_panel(void)
             else {
                 the_colour = 0xb;
             }
-            LoadStringA(app_instance, this_string_id, &text_buffer, 0xff);
-            the_text = (int)&text_buffer;
-            draw_panel_text(the_text, 0x14, i, 0, the_colour);
+            draw_panel_text(load_text(this_string_id), 0x14, i, 0, the_colour);
             i = i + 0x12;
         }
         this_string_id = this_string_id + 1;

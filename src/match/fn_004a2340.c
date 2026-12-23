@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "car.h"
 
 extern char grid_slots;
@@ -10,7 +11,7 @@ extern short car_count;
 extern short track_points;
 extern short track_path;
 extern char track_path_y;
-extern char text_buffer;
+extern char text_buffer[];
 extern int control_pictures;
 extern int page_button_pictures;
 extern int main_window;
@@ -29,24 +30,15 @@ int load_race_pictures(void);
 void show_grid_editor_page(void)
 {
     int this_count;
-    int the_text1;
-    int the_text3;
-    int the_text5;
-    int the_text4;
     unsigned int car_3;
-    int the_text7;
     unsigned int result_2;
-    int the_text2;
-    int the_text6;
 
     car_3 = 0;
     control_pictures = page_button_pictures;
     load_race_pictures();
     page_background = 0;
     track_points = track_path * 2;
-    LoadStringA(app_instance, 0x1c09, &text_buffer, 0xff);
-    the_text1 = (int)&text_buffer;
-    if (MessageBoxA(main_window, the_text1, "", 4) == 6) {
+    if (MessageBoxA(main_window, load_text(0x1c09), "", 4) == 6) {
         for (; (int)car_3 < 0x1a; car_3 = car_3 + 1) {
             cars[car_3].track_position = track_points - ((int)car_3 * 0xc + 2);
             cars[car_3].x =
@@ -116,24 +108,12 @@ void show_grid_editor_page(void)
     add_control(5, "", 0x1ae, 0x5a, 2, 0x4027, 3, 0, 8);
     add_control(6, "", 500, 0x5a, 2, 0x4026, 3, 0, 0x10);
     add_control(7, "", 0x212, 0x5a, 2, 0x4028, 3, 0, 8);
-    LoadStringA(app_instance, 0x1174, &text_buffer, 0xff);
-    the_text2 = (int)&text_buffer;
-    add_control(8, the_text2, 0xdc, 0x36, 2, 0x6c, 1, 0, 0);
-    LoadStringA(app_instance, 0x1175, &text_buffer, 0xff);
-    the_text3 = (int)&text_buffer;
-    add_control(9, the_text3, 0x122, 0x36, 2, 0x73, 1, 0, 0);
-    LoadStringA(app_instance, 0x1174, &text_buffer, 0xff);
-    the_text4 = (int)&text_buffer;
-    add_control(0x12, the_text4, 0xdc, 0xe, 2, 0x6c, 1, 0, 0);
-    LoadStringA(app_instance, 0x1175, &text_buffer, 0xff);
-    the_text5 = (int)&text_buffer;
-    add_control(0x13, the_text5, 0x122, 0xe, 2, 0x73, 1, 0, 0);
-    LoadStringA(app_instance, 0x1c0a, &text_buffer, 0xff);
-    the_text6 = (int)&text_buffer;
-    add_control(10, the_text6, 0x3c, 0x37, 2, 0x72, 3, 0, 0);
-    LoadStringA(app_instance, 0x1c0b, &text_buffer, 0xff);
-    the_text7 = (int)&text_buffer;
-    add_control(0xb, the_text7, 0x168, 0xf, 2, 0x70, 3, 0, 0);
+    add_control(8, load_text(0x1174), 0xdc, 0x36, 2, 0x6c, 1, 0, 0);
+    add_control(9, load_text(0x1175), 0x122, 0x36, 2, 0x73, 1, 0, 0);
+    add_control(0x12, load_text(0x1174), 0xdc, 0xe, 2, 0x6c, 1, 0, 0);
+    add_control(0x13, load_text(0x1175), 0x122, 0xe, 2, 0x73, 1, 0, 0);
+    add_control(10, load_text(0x1c0a), 0x3c, 0x37, 2, 0x72, 3, 0, 0);
+    add_control(0xb, load_text(0x1c0b), 0x168, 0xf, 2, 0x70, 3, 0, 0);
     add_press_hotspot(999, 0, 0, 6, 4);
     add_control(0xf, "", 500, 0x3c, 2, 0x2d, 3, 0, 0x10);
     add_control(0x10, "", 0x212, 0x3c, 2, 0x3d, 3, 0, 8);

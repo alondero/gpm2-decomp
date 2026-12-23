@@ -5,6 +5,7 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "text.h"
 #include "result.h"
 #include "team.h"
 
@@ -23,7 +24,7 @@ extern int roll_y;
 extern unsigned char roll_length;
 extern short finisher_count;
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int graphics_buffer;
 extern int app_instance;
 extern int scratch_buffer;
@@ -44,12 +45,10 @@ void network_results_roll_step(void)
 {
     int this_participant;
     int i;
-    int this_footer1;
     int the_counter;
     char the_text[52];
     int index_6;
     int this_record;
-    int this_footer2;
     char *the_name;
     int this_width;
 
@@ -112,13 +111,9 @@ counter_reset_done:
     }
     strcpy(the_text, &last_grand_prix);
     upper_case(the_text);
-    LoadStringA(app_instance, 0x7d2, &text_buffer, 0xff);
-    this_footer1 = (int)&text_buffer;
-    this_width = draw_aligned_text(this_footer1, 0x15, 0x1b, 10, 0, 0);
+    this_width = draw_aligned_text(load_text(0x7d2), 0x15, 0x1b, 10, 0, 0);
     draw_aligned_text(the_text, this_width, 0x1b, 10, 0, 0);
-    LoadStringA(app_instance, 0x7d2, &text_buffer, 0xff);
-    this_footer2 = (int)&text_buffer;
-    this_width = draw_aligned_text(this_footer2, 0x13, 0x19, 0xdc, 0, 0);
+    this_width = draw_aligned_text(load_text(0x7d2), 0x13, 0x19, 0xdc, 0, 0);
     draw_aligned_text(the_text, this_width, 0x19, 0xe0, 0, 0);
     show_area(0, 0, 0x280, 0x1e0);
 function_done:

@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00538a90.
 
+#include "text.h"
+
 extern char window_title_prefix[];
 extern char add_session_to_list[];
 extern int chosen_session_row;
@@ -28,7 +30,6 @@ int __stdcall sessions_dialog(int handle, int param_2, int param_3, int param_4)
 {
     int local_1;
     char the_lparam[200];
-    int text_8;
     int local_2;
     int local_d4;
 
@@ -56,9 +57,7 @@ int __stdcall sessions_dialog(int handle, int param_2, int param_3, int param_4)
             EnableWindow(GetDlgItem(handle, 1), 0);
             SetFocus(GetDlgItem(handle, 2));
         }
-        LoadStringA(app_instance, 0x3e82, (int)text_buffer, 0xff);
-        text_8 = (int)text_buffer;
-        SetWindowTextA(handle, text_8);
+        SetWindowTextA(handle, load_text(0x3e82));
         break;
     case 0x111:
         if (((unsigned int)param_3 >> 0x10 & 0xffff) == 1) {

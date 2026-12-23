@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned char small_pictures;
@@ -16,10 +17,6 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 
 void draw_time_control_panel(void)
 {
-    int text_3;
-    int text_2;
-    int the_text;
-    int first_7;
     int counter_2;
     int the_values[6] = {0, 0, 0, 0, 0, 0};
 
@@ -42,9 +39,7 @@ void draw_time_control_panel(void)
                 draw_panel_text("----", 0x8c, counter_2 * 0x19 + 0x46, 0, 0xb);
             }
         }
-        LoadStringA(app_instance, counter_2 + 0x853, &text_buffer, 0xff);
-        first_7 = (int)&text_buffer;
-        draw_panel_text(first_7, 0x2d, counter_2 * 0x19 + 0x46, 0, 0xb);
+        draw_panel_text(load_text(counter_2 + 0x853), 0x2d, counter_2 * 0x19 + 0x46, 0, 0xb);
     }
     if (time_limit_minutes == 0) {
         the_values[4] = 1;
@@ -64,14 +59,8 @@ void draw_time_control_panel(void)
                 draw_panel_text("----", 0x163, counter_2 * 0x19 + 0x46, 0, 0xb);
             }
         }
-        LoadStringA(app_instance, counter_2 + 0x856, &text_buffer, 0xff);
-        the_text = (int)&text_buffer;
-        draw_panel_text(the_text, 0xff, counter_2 * 0x19 + 0x46, 0, 0xb);
+        draw_panel_text(load_text(counter_2 + 0x856), 0xff, counter_2 * 0x19 + 0x46, 0, 0xb);
     }
-    LoadStringA(app_instance, 0x127b, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    draw_panel_text(text_2, 0x32, 0x23, 0, 100);
-    LoadStringA(app_instance, 0x127c, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    draw_panel_text(text_3, 0x10e, 0x23, 0, 100);
+    draw_panel_text(load_text(0x127b), 0x32, 0x23, 0, 100);
+    draw_panel_text(load_text(0x127c), 0x10e, 0x23, 0, 100);
 }

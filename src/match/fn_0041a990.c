@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern int page_choice_1;
 extern int page_choice_2;
-extern char text_buffer;
+extern char text_buffer[];
 extern int control_pictures;
-extern char title_buffer;
+extern char title_buffer[];
 extern int page_button_pictures;
 extern int main_window;
 extern int app_instance;
@@ -27,19 +28,13 @@ int add_icon_bar(void);
 
 void show_injured_drivers_page(void)
 {
-    int the_title;
-    int text;
 
     control_pictures = page_button_pictures;
     load_file("general.edy", control_pictures, 0x7bc0);
     page_choice_1 = 0;
     page_choice_2 = list_injured_drivers();
     if (page_choice_2 == 0) {
-        LoadStringA(app_instance, 0x1922, &title_buffer, 0xff);
-        the_title = (int)&title_buffer;
-        LoadStringA(app_instance, 0xce, &text_buffer, 0xff);
-        text = (int)&text_buffer;
-        show_message(main_window, text, the_title, 0x30);
+        show_message(main_window, load_text(0xce), load_title(0x1922), 0x30);
     }
     else {
         open_page(draw_injured_drivers_page, injured_drivers_page_action, ignore_key);

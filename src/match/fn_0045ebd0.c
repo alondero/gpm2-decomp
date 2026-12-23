@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 #include "team.h"
 
 extern unsigned int kept_choice;
 extern unsigned int page_choice_1;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 extern unsigned int panel_width;
 extern unsigned int panel_control_count;
@@ -27,13 +28,10 @@ void show_other_car_designs_panel(void)
     int the_table[16] = {
         0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
     };
-    int this_address;
 
     kept_choice = page_choice_1;
     cache_9 = page_choice_1;
-    LoadStringA(app_instance, 0x1ac2, &text_buffer, 0xff);
-    this_address = (int)&text_buffer;
-    open_panel(this_address, 0x140, 0x180, 0, draw_other_car_designs_panel, other_car_designs_panel_action);
+    open_panel(load_text(0x1ac2), 0x140, 0x180, 0, draw_other_car_designs_panel, other_car_designs_panel_action);
     add_panel_buttons(2);
     for (; counter_a_4 < 0xd; counter_a_4 = counter_a_4 + 1) {
         if (teams[counter_a_4].control != 2) {

@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005030d0.
 
+#include "text.h"
+
 extern char link_choice[];
 extern int serial_port_choice;
 extern int link_window;
@@ -25,7 +27,6 @@ extern int strcpy();
 
 int connect_to_player(int as_guest)
 {
-    int text_5;
     struct link_choice link_choice_j;
     int local_28;
     struct {
@@ -70,9 +71,7 @@ int connect_to_player(int as_guest)
         return 0;
     }
     if (connection_is_made((int)&link_choice_j.service) == 0) {
-        LoadStringA(app_instance, 0x3b5c, (int)text_buffer, 0xff);
-        text_5 = (int)text_buffer;
-        MessageBoxA(link_window, text_5, link_title, 0x30);
+        MessageBoxA(link_window, load_text(0x3b5c), link_title, 0x30);
         return 0;
     }
     else {

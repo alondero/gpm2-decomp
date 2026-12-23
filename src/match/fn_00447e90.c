@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00447e90.
 
+#include "text.h"
+
 extern char draw_time_control_panel[];
 extern char time_control_panel_action[];
 extern char text_buffer[];
@@ -23,7 +25,6 @@ extern int sprintf();
 int show_time_control_panel(void)
 {
     char this_text[20];
-    int the_title;
 
     return 0;
     stop_time_limit();
@@ -31,9 +32,7 @@ int show_time_control_panel(void)
         start_time_limit();
         return 0;
     }
-    LoadStringA(app_instance, 0x127a, (int)text_buffer, 0xff);
-    the_title = (int)text_buffer;
-    open_panel(the_title, 0x1a4, 0xa8, 0, (int)draw_time_control_panel, (int)time_control_panel_action);
+    open_panel(load_text(0x127a), 0x1a4, 0xa8, 0, (int)draw_time_control_panel, (int)time_control_panel_action);
     panel_flags |= 0x20;
     add_customise_buttons(1);
     add_panel_hotspot(0, 0x14, 0x46, 0x78, 0x14);

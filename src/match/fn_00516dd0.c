@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00516dd0.
 
+#include "text.h"
 #include "staff.h"
 
 extern int page_choice_1;
@@ -21,24 +22,16 @@ extern int strcpy();
 void draw_pit_repair_panel(void)
 {
     int ability_2;
-    int format_8;
-    int the_text;
     char this_text[100];
-    int this_format;
     int local_6c;
-    int text;
 
     ability_2 = mechanics[find_mechanic(page_choice_1)].ability >> 1;
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x1cb9, (int)text_buffer, 0xff);
-    format_8 = (int)text_buffer;
-    sprintf((int)this_text, format_8, *(int *)(component_names + *(unsigned char *)(damaged_components + chosen_repair) * 4));
+    sprintf((int)this_text, load_text(0x1cb9), *(int *)(component_names + *(unsigned char *)(damaged_components + chosen_repair) * 4));
     draw_panel_text((int)this_text, 0x23, 0x1e, 0, 0xb);
     switch (ability_2) {
     case 0:
-        LoadStringA(app_instance, 0x899, (int)text_buffer, 0xff);
-        text = (int)text_buffer;
-        strcpy((int)this_text, text);
+        strcpy((int)this_text, load_text(0x899));
         break;
     case 1:
         local_6c = *(unsigned short *)(repair_times + chosen_repair * 2) * rand() / 0x7fff;
@@ -60,12 +53,8 @@ void draw_pit_repair_panel(void)
         local_6c = 0x64;
     }
     if (ability_2 != 0) {
-        LoadStringA(app_instance, 0x89a, (int)text_buffer, 0xff);
-        this_format = (int)text_buffer;
-        sprintf((int)this_text, this_format, local_6c / 0xa);
+        sprintf((int)this_text, load_text(0x89a), local_6c / 0xa);
     }
     draw_panel_text((int)this_text, 0x23, 0x2e, 0, 0xb);
-    LoadStringA(app_instance, 0x1cba, (int)text_buffer, 0xff);
-    the_text = (int)text_buffer;
-    draw_panel_text(the_text, 0x23, 0x3c, 0, 0x64);
+    draw_panel_text(load_text(0x1cba), 0x23, 0x3c, 0, 0x64);
 }

@@ -5,13 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "control.h"
 #include "team.h"
 
 extern int page_choice_1;
 extern unsigned char team_names;
 extern int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern char text_colour;
 extern int panel_x;
 extern int app_instance;
@@ -23,8 +24,6 @@ int sprintf();
 void draw_other_car_designs_row(unsigned int row, int redraw)
 {
     int team;
-    int this_format;
-    int format_2;
     char this_text [40];
 
     if (redraw != 0) {
@@ -40,14 +39,10 @@ void draw_other_car_designs_row(unsigned int row, int redraw)
     draw_panel_text(&team_names + (unsigned int)teams[team].name * 0x14, 0x14,
         row * 0x12 + 0x32, 0, (int)text_colour);
     if (teams[team].control == 2) {
-        LoadStringA(app_instance, 0x17a5, &text_buffer, 0xff);
-        this_format = (int)&text_buffer;
-        sprintf(this_text, this_format);
+        sprintf(this_text, load_text(0x17a5));
     }
     else {
-        LoadStringA(app_instance, 0x1ac4, &text_buffer, 0xff);
-        format_2 = (int)&text_buffer;
-        sprintf(this_text, format_2, teams[team].position + 1);
+        sprintf(this_text, load_text(0x1ac4), teams[team].position + 1);
     }
     draw_panel_text(this_text, 0xeb, row * 0x12 + 0x32, 0, (int)text_colour);
     if (redraw != 0) {

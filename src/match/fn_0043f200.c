@@ -5,11 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "driver.h"
 
 extern int page_choice_2;
 extern int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int panel_x;
 extern int app_instance;
 extern int panel_flags;
@@ -27,13 +28,10 @@ void show_driver_history_panel(void)
 {
     char title [100];
     int i;
-    char *format_2;
 
     i = 0;
     restore_screen();
-    LoadStringA(app_instance, 0x3b32, &text_buffer, 0xff);
-    format_2 = &text_buffer;
-    sprintf(title, format_2, driver_name(page_choice_2));
+    sprintf(title, load_text(0x3b32), driver_name(page_choice_2));
     open_panel(title, 0x158, 0x12e, 8, draw_driver_history_panel, driver_history_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;

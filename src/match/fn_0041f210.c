@@ -5,9 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern int page_choice_1;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern char staff_kind;
 extern int app_instance;
 extern short current_year;
@@ -18,18 +22,13 @@ int sprintf();
 
 void draw_recruitment_panel(void)
 {
-    char *this_slot0;
     int this_dead_e6;
-    char *this_slot4;
     int loop_index_4;
     int the_base_index;
-    char *this_slot1;
-    char *this_slot2;
     int bound_7;
     int dead_39;
     char text_9[200];
     unsigned int unread_8;
-    char *this_slot3;
 
     the_base_index = 0;
     dead_39 = 0x39;
@@ -38,29 +37,19 @@ void draw_recruitment_panel(void)
     frame_controls(3, 0x12, 1);
     switch(staff_kind) {
     case 4:
-        LoadStringA(app_instance, 0x193e, &text_buffer, 0xff);
-        this_slot0 = &text_buffer;
-        draw_panel_text(this_slot0, 0x14, 0x23, 0, 0xdc);
+        draw_panel_text(load_text(0x193e), 0x14, 0x23, 0, 0xdc);
         break;
     case 5:
-        LoadStringA(app_instance, 0x193f, &text_buffer, 0xff);
-        this_slot1 = &text_buffer;
-        draw_panel_text(this_slot1, 0x14, 0x23, 0, 0xdc);
+        draw_panel_text(load_text(0x193f), 0x14, 0x23, 0, 0xdc);
         break;
     case 6:
-        LoadStringA(app_instance, 0x1940, &text_buffer, 0xff);
-        this_slot2 = &text_buffer;
-        draw_panel_text(this_slot2, 0x14, 0x23, 0, 0xdc);
+        draw_panel_text(load_text(0x1940), 0x14, 0x23, 0, 0xdc);
         break;
     case 7:
-        LoadStringA(app_instance, 0x1941, &text_buffer, 0xff);
-        this_slot3 = &text_buffer;
-        draw_panel_text(this_slot3, 0x14, 0x23, 0, 0xdc);
+        draw_panel_text(load_text(0x1941), 0x14, 0x23, 0, 0xdc);
         break;
     }
-    LoadStringA(app_instance, 0x200a, &text_buffer, 0xff);
-    this_slot4 = &text_buffer;
-    sprintf(text_9, this_slot4, current_year + 1);
+    sprintf(text_9, load_text(0x200a), current_year + 1);
     draw_panel_text(text_9, 0x14, 0x14f, 0, 100);
     if (page_choice_1 == 0) {
         the_base_index = 0;

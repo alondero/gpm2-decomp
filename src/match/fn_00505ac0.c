@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00505ac0.
 
+#include "text.h"
+
 extern char chat_options_dialog[];
 extern int new_chat_edit_box;
 extern int new_chat_send_button;
@@ -33,8 +35,6 @@ extern int strlen();
 
 int __stdcall chat_window_message(int handle, int message, int wparam, int lparam)
 {
-    int format_b;
-    int format_2;
     int text_size;
     char unused_7[4];
     int local_5;
@@ -74,9 +74,7 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
         log_list = new_chat_log_list;
         new_chat_edit_box = create_chat_edit(handle);
         chat_edit_box = new_chat_edit_box;
-        LoadStringA(app_instance, 0x3e80, (int)text_buffer, 0xff);
-        format_2 = (int)text_buffer;
-        sprintf((int)this_text, format_2);
+        sprintf((int)this_text, load_text(0x3e80));
         GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)&text_size_k);
         text_size_9 = text_size_k;
         new_chat_send_button = CreateWindowExA(0, "button", (int)this_text, 0x50000001, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
@@ -92,9 +90,7 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
             local_5 = (unsigned int)lparam >> 0x10 & 0xffff;
             SetWindowPos(new_chat_log_list, 0, 5, 5, local_4 - 0xa, local_5 - (the_metrics * 2 + 0x18) - the_metrics, 4);
             SetWindowPos(new_chat_edit_box, 0, 5, local_5 - (the_metrics * 2 + 0x18), local_4 - 0xa, the_metrics + 0xa, 4);
-            LoadStringA(app_instance, 0x3e80, (int)text_buffer, 0xff);
-            format_b = (int)text_buffer;
-            sprintf((int)this_text, format_b);
+            sprintf((int)this_text, load_text(0x3e80));
             GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)&text_size);
             text_size_9 = text_size + 0x14;
             SetWindowPos(new_chat_send_button, 0, local_4 - (text_size_9 + 0xf), local_5 - (the_metrics + 0xa), text_size_9 + 0xa, the_metrics + 5, 4);

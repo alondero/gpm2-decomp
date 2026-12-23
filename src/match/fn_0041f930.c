@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041f930.
 
+#include "text.h"
+
 extern int page_choice_1;
 extern int page_choice_2;
 extern char text_buffer[];
@@ -17,8 +19,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void open_offer_after_transfer(int worked)
 {
-    int the_title;
-    int the_text;
 
     if (worked != 0) {
         if (staff_kind == 8) {
@@ -32,10 +32,6 @@ void open_offer_after_transfer(int worked)
     }
     else {
         show_area(0, 0, 0x280, 0x1cc);
-        LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-        the_title = (int)title_buffer;
-        LoadStringA(app_instance, 0x3aa3, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        show_message(main_window, the_text, the_title, 0);
+        show_message(main_window, load_text(0x3aa3), load_title(0x2201), 0);
     }
 }

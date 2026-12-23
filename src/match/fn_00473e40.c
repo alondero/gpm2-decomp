@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int active_control;
@@ -20,12 +21,6 @@ int largest_loan(void);
 
 void bank_loans_page_action(void)
 {
-    char *the_caption;
-    char *text2_3;
-    char *this_caption2;
-    char *the_text;
-    char *text3_4;
-    char *this_caption3;
 
     switch(active_control) {
     case 0:
@@ -39,28 +34,16 @@ void bank_loans_page_action(void)
             show_loan_amount_panel(0);
         }
         else {
-            LoadStringA(app_instance, 0x17ca, &title_buffer, 0xff);
-            the_caption = &title_buffer;
-            LoadStringA(app_instance, 0x3acc, &text_buffer, 0xff);
-            the_text = &text_buffer;
-            show_message(main_window, the_text, the_caption, 0);
+            show_message(main_window, load_text(0x3acc), load_title(0x17ca), 0);
         }
         break;
     case 3:
         if (largest_loan() < 1) {
             if (teams[player_team].loan > 0) {
-                LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
-                this_caption2 = &title_buffer;
-                LoadStringA(app_instance, 0x2397, &text_buffer, 0xff);
-                text2_3 = &text_buffer;
-                show_message(main_window, text2_3, this_caption2, 0);
+                show_message(main_window, load_text(0x2397), load_title(0x2264), 0);
             }
             else {
-                LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
-                this_caption3 = &title_buffer;
-                LoadStringA(app_instance, 0x2396, &text_buffer, 0xff);
-                text3_4 = &text_buffer;
-                show_message(main_window, text3_4, this_caption3, 0);
+                show_message(main_window, load_text(0x2396), load_title(0x2264), 0);
             }
         }
         else {

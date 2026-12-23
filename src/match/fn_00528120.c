@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "lap.h"
 #include "result.h"
 #include "car.h"
@@ -16,7 +17,7 @@
 extern short announced_fastest_car;
 extern char car_out_text;
 extern short qualifying_count;
-extern char text_buffer;
+extern char text_buffer[];
 extern int app_instance;
 unsigned char * driver_name(int driver);
 int play_commentary(int kind, unsigned int flags, int phrase, int value_1, int value_2, int value_3, int value_4);
@@ -32,13 +33,7 @@ void show_qualifying_news(void)
     int flag_a;
     int car_2;
     char text_9[200];
-    int format_5;
-    int the_format;
     int b;
-    int format_6;
-    int format;
-    int this_format;
-    int format_2;
 
     flag_a = 0;
     text_9[0] = 0;
@@ -52,26 +47,20 @@ void show_qualifying_news(void)
                     if (((cars[car_2].told_not_qualifying == 0) &&
                         (cars[car_2].grid_slot < 0x1e)) &&
                         (qualifying_times[cars[car_2].grid_slot].qualified == 2)) {
-                        LoadStringA(app_instance, 0x2702, &text_buffer, 0xff);
-                        the_format = (int)&text_buffer;
-                        sprintf(text_9, the_format, driver_name((int)cars[car_2].driver));
+                        sprintf(text_9, load_text(0x2702), driver_name((int)cars[car_2].driver));
                         cars[car_2].told_not_qualifying = 1;
                         flag_a = 1;
                     }
                     else if ((cars[car_2].provisional_grid_slot <
                         cars[car_2].grid_slot) &&
                         (cars[car_2].provisional_grid_slot != 9999)) {
-                        LoadStringA(app_instance, 0x2706, &text_buffer, 0xff);
-                        format_5 = (int)&text_buffer;
-                        sprintf(text_9, format_5, driver_name((int)cars[car_2].driver));
+                        sprintf(text_9, load_text(0x2706), driver_name((int)cars[car_2].driver));
                         flag_a = 1;
                     }
                     else if ((cars[car_2].grid_slot <
                         cars[car_2].provisional_grid_slot) &&
                         (cars[car_2].provisional_grid_slot != 9999)) {
-                        LoadStringA(app_instance, 0x2705, &text_buffer, 0xff);
-                        format = (int)&text_buffer;
-                        sprintf(text_9, format, driver_name((int)cars[car_2].driver));
+                        sprintf(text_9, load_text(0x2705), driver_name((int)cars[car_2].driver));
                         flag_a = 1;
                     }
                     else {
@@ -84,9 +73,7 @@ void show_qualifying_news(void)
                             (cars[car_2].reported_minutes != 9999) &&
                             (0 < cars[car_2].lap) &&
                             (lap_times[car_2][(unsigned int)cars[car_2].lap - 1].is_clean == 1)) {
-                            LoadStringA(app_instance, 0x2704, &text_buffer, 0xff);
-                            format_6 = (int)&text_buffer;
-                            sprintf(text_9, format_6, driver_name((int)cars[car_2].driver));
+                            sprintf(text_9, load_text(0x2704), driver_name((int)cars[car_2].driver));
                             flag_a = 1;
                         }
                     }
@@ -106,9 +93,7 @@ void show_qualifying_news(void)
         }
     }
     if ((3 < qualifying_count) && (qualifying_times[0].car != announced_fastest_car)) {
-        LoadStringA(app_instance, 0x2707, &text_buffer, 0xff);
-        this_format = (int)&text_buffer;
-        sprintf(text_9, this_format, driver_name((int)qualifying_times[0].driver));
+        sprintf(text_9, load_text(0x2707), driver_name((int)qualifying_times[0].driver));
         announced_fastest_car = qualifying_times[0].car;
         flag_a = 1;
         play_commentary(0x49, 0, 9, (int)drivers[qualifying_times[0].driver].id, 0, 0, 0);
@@ -126,9 +111,7 @@ void show_qualifying_news(void)
                         if ((teams[qualifying_times[p].team].control == 0) &&
                             (cars[car_2].told_beaten_by[qualifying_times[p].car] == 0)) {
                             cars[car_2].told_beaten_by[qualifying_times[p].car] = 1;
-                            LoadStringA(app_instance, 0x2703, &text_buffer, 0xff);
-                            format_2 = (int)&text_buffer;
-                            sprintf(text_9, format_2, driver_name((int)qualifying_times[p].driver),
+                            sprintf(text_9, load_text(0x2703), driver_name((int)qualifying_times[p].driver),
                                 driver_name((int)cars[car_2].driver));
                             flag_a = 1;
                         }

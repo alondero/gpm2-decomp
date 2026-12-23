@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00536b90.
 
+#include "text.h"
 #include "network.h"
 
 extern unsigned char computer_name[];
@@ -15,7 +16,6 @@ void list_machines(int handle)
 {
     char buf_2[128];
     int result_2;
-    int the_text;
     int i;
 
     SendDlgItemMessageA(handle, 0x3f4, 0x184, 0, 0);
@@ -24,9 +24,7 @@ void list_machines(int handle)
             continue;
         }
         if (link_machines[i].name[0] != 0) {
-            LoadStringA(app_instance, 0x3e95, (char *)text_buffer, 0xff);
-            the_text = (int)text_buffer;
-            sprintf(buf_2, "%s %s %s", link_machines[i].name, the_text, link_machines[i].team_name);
+            sprintf(buf_2, "%s %s %s", link_machines[i].name, load_text(0x3e95), link_machines[i].team_name);
             result_2 = SendDlgItemMessageA(handle, 0x3f4, 0x180, 0, (int)buf_2);
         }
     }

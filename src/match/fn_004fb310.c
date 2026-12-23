@@ -7,9 +7,10 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "team.h"
 
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -22,11 +23,6 @@ int strcpy();
 
 void draw_test_results_summary(int redraw)
 {
-    int the_empty_format;
-    int this_heading4;
-    int heading3_5;
-    int heading2_5;
-    int heading1_5;
     int row_8;
     struct test_run *the_record;
     int the_box_x;
@@ -42,20 +38,12 @@ void draw_test_results_summary(int redraw)
     time_x_2 = 0xff;
     the_box_x = 0x12c;
     text_colour = 100;
-    LoadStringA(app_instance, 0x2722, &text_buffer, 0xff);
-    heading1_5 = (int)&text_buffer;
-    draw_text(heading1_5, left_x_2, c, 0);
+    draw_text(load_text(0x2722), left_x_2, c, 0);
     c = c + 0x14;
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x272d, &text_buffer, 0xff);
-    heading2_5 = (int)&text_buffer;
-    draw_text(heading2_5, left_x_2, c, 0);
-    LoadStringA(app_instance, 0x272e, &text_buffer, 0xff);
-    heading3_5 = (int)&text_buffer;
-    draw_text(heading3_5, right_x_8, c, 0);
-    LoadStringA(app_instance, 0x2730, &text_buffer, 0xff);
-    this_heading4 = (int)&text_buffer;
-    draw_text(this_heading4, time_x_2, c, 0);
+    draw_text(load_text(0x272d), left_x_2, c, 0);
+    draw_text(load_text(0x272e), right_x_8, c, 0);
+    draw_text(load_text(0x2730), time_x_2, c, 0);
     c = c + 0x12;
     text_colour = 0xb;
     for (row_8 = 0; row_8 < teams[player_team].test_count; row_8 = row_8 + 1) {
@@ -63,9 +51,7 @@ void draw_test_results_summary(int redraw)
         draw_number(row_8 + 1, left_x_2, c, 0);
         draw_text(driver_name(the_record->driver), right_x_8, c, 0);
         if ((*(unsigned short *)&the_record->was_completed == 0) || (the_record->time.minutes == 9999)) {
-            LoadStringA(app_instance, 0x272b, &text_buffer, 0xff);
-            the_empty_format = (int)&text_buffer;
-            strcpy(this_text, the_empty_format);
+            strcpy(this_text, load_text(0x272b));
         }
         else {
             sprintf(this_text, "%d:%.2d:%.3d", the_record->time.minutes,

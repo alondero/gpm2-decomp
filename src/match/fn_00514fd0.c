@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00514fd0.
 
+#include "text.h"
 #include "window.h"
 #include "control.h"
 #include "car.h"
@@ -78,8 +79,6 @@ void pit_stops_page_action(void)
     int unread_8;
     int local_9;
     char text_12[200];
-    int this_text;
-    int title_a;
     struct {
         int control;
         int page_choice_3;
@@ -90,27 +89,6 @@ void pit_stops_page_action(void)
     } packet_3;
     int car_5;
     int pit_lap_7;
-    int the_title;
-    int this_format;
-    int text;
-    int title;
-    int this_title;
-    int text_a;
-    int text_b;
-    int title_g;
-    int text_2;
-    int title_7;
-    int the_text;
-    int title_h;
-    int text_3;
-    int title_8;
-    int title_9;
-    int text_4;
-    int title_j;
-    int text_5;
-    int title_k;
-    int text_6;
-    int text_7;
 
     unread_8 = 0;
     switch (active_control) {
@@ -120,20 +98,12 @@ void pit_stops_page_action(void)
         cars[page_choice_3].fuel_to_add = atoi((int)(page_text + 0x96)) - cars[page_choice_3].fuel_laps;
         car_5 = team_car(0, player_team);
         if (cars[car_5].tyres[cars[car_5].tyre_set].compound == 0) {
-            LoadStringA(app_instance, 0x1cb6, (int)title_buffer, 0xff);
-            title_a = (int)title_buffer;
-            LoadStringA(app_instance, 0x92e, (int)text_buffer, 0xff);
-            this_text = (int)text_buffer;
-            show_message(main_window, this_text, title_a, 0);
+            show_message(main_window, load_text(0x92e), load_title(0x1cb6), 0);
             return;
         }
         car_5 = team_car(1, player_team);
         if (cars[car_5].tyres[cars[car_5].tyre_set].compound == 0) {
-            LoadStringA(app_instance, 0x1cb6, (int)title_buffer, 0xff);
-            the_title = (int)title_buffer;
-            LoadStringA(app_instance, 0x92e, (int)text_buffer, 0xff);
-            text = (int)text_buffer;
-            show_message(main_window, text, the_title, 0);
+            show_message(main_window, load_text(0x92e), load_title(0x1cb6), 0);
             return;
         }
         *(int *)record_8.stop_time = pit_stop_time(cars[page_choice_3].driver, cars[page_choice_3].tyre_set - tyre_set_before_stop == 0 ? 0 : 1, cars[page_choice_3].fuel_to_add);
@@ -148,22 +118,16 @@ void pit_stops_page_action(void)
         if (active_control == 0x16) {
             memcpy((int)&cars[page_choice_3], scratch_buffer + 0x7bc0, 0x606);
         }
-        LoadStringA(app_instance, 0x1cb7, (int)text_buffer, 0xff);
-        this_format = (int)text_buffer;
-        sprintf((int)text_12, this_format, cars[page_choice_3].stop_time / 0x3e8, cars[page_choice_3].stop_time % 0x3e8 / 0x64);
+        sprintf((int)text_12, load_text(0x1cb7), cars[page_choice_3].stop_time / 0x3e8, cars[page_choice_3].stop_time % 0x3e8 / 0x64);
         if (active_control == 1 && session_started != 0 && session_type == 5) {
             if (record_8.local_6 != 0) {
                 strcat((int)text_12, "\n");
-                LoadStringA(app_instance, record_8.local_6 + 0x92f, (int)text_buffer, 0xff);
-                text_a = (int)text_buffer;
-                strcat((int)text_12, text_a);
+                strcat((int)text_12, load_text(record_8.local_6 + 0x92f));
             }
             if (active_control == 1) {
                 record_pit_time(page_choice_3, *(short *)record_8.stop_time);
             }
-            LoadStringA(app_instance, 0x1cb8, (int)text_buffer, 0xff);
-            this_title = (int)text_buffer;
-            show_message_box(main_window, (int)text_12, this_title, 0);
+            show_message_box(main_window, (int)text_12, load_text(0x1cb8), 0);
         }
         else {
             cars[page_choice_3].stop_time = 0;
@@ -195,11 +159,7 @@ void pit_stops_page_action(void)
     case 4:
     case 5:
         if (cars[page_choice_3].status >= 8) {
-            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            title = (int)title_buffer;
-            LoadStringA(app_instance, 0x2407, (int)text_buffer, 0xff);
-            the_text = (int)text_buffer;
-            show_message(main_window, the_text, title, 0);
+            show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
         }
         else {
             local_9 = atoi((int)(page_text + 0x96));
@@ -217,20 +177,12 @@ void pit_stops_page_action(void)
                         draw_control(active_control, 0);
                         stop_page_key_timers();
                         active_control = 0x270f;
-                        LoadStringA(app_instance, 0x1cb8, (int)title_buffer, 0xff);
-                        title_7 = (int)title_buffer;
-                        LoadStringA(app_instance, 0x277d, (int)text_buffer, 0xff);
-                        text_2 = (int)text_buffer;
-                        show_message(main_window, text_2, title_7, 0);
+                        show_message(main_window, load_text(0x277d), load_title(0x1cb8), 0);
                     }
                 }
                 else {
                     if (session_type == 5 && session_started != 0 && cars[page_choice_3].fuel_laps > local_9) {
-                        LoadStringA(app_instance, 0x1cb8, (int)title_buffer, 0xff);
-                        title_g = (int)title_buffer;
-                        LoadStringA(app_instance, 0x277d, (int)text_buffer, 0xff);
-                        text_b = (int)text_buffer;
-                        show_message(main_window, text_b, title_g, 0);
+                        show_message(main_window, load_text(0x277d), load_title(0x1cb8), 0);
                         local_9 = cars[page_choice_3].fuel_laps;
                         sprintf((int)(page_text + active_control * 0x32), "%d", local_9);
                         strcpy((int)windows[0].text[active_control], (int)(page_text + active_control * 0x32));
@@ -252,11 +204,7 @@ void pit_stops_page_action(void)
     case 0xc:
     case 0xd:
         if (cars[page_choice_3].status >= 8) {
-            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            title_8 = (int)title_buffer;
-            LoadStringA(app_instance, 0x2407, (int)text_buffer, 0xff);
-            text_3 = (int)text_buffer;
-            show_message(main_window, text_3, title_8, 0);
+            show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
         }
         else {
             if (active_control == 0xd) {
@@ -293,11 +241,7 @@ void pit_stops_page_action(void)
     case 0x1a:
     case 0x1b:
         if (cars[page_choice_3].status >= 8) {
-            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            title_h = (int)title_buffer;
-            LoadStringA(app_instance, 0x2407, (int)text_buffer, 0xff);
-            text_4 = (int)text_buffer;
-            show_message(main_window, text_4, title_h, 0);
+            show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
         }
         else {
             page_context = 5;
@@ -324,11 +268,7 @@ void pit_stops_page_action(void)
         return;
     case 0x1c:
         if (cars[page_choice_3].status >= 8) {
-            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            title_9 = (int)title_buffer;
-            LoadStringA(app_instance, 0x2407, (int)text_buffer, 0xff);
-            text_5 = (int)text_buffer;
-            show_message(main_window, text_5, title_9, 0);
+            show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
         }
         else {
             page_context = 5;
@@ -338,11 +278,7 @@ void pit_stops_page_action(void)
         return;
     default:
         if (cars[page_choice_3].status >= 8) {
-            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            title_j = (int)title_buffer;
-            LoadStringA(app_instance, 0x2407, (int)text_buffer, 0xff);
-            text_6 = (int)text_buffer;
-            show_message(main_window, text_6, title_j, 0);
+            show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
         }
         else {
             if (active_control != -1) {
@@ -363,11 +299,7 @@ void pit_stops_page_action(void)
                             draw_control(active_control, 0);
                         }
                         else {
-                            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                            title_k = (int)title_buffer;
-                            LoadStringA(app_instance, 0x25ed, (int)text_buffer, 0xff);
-                            text_7 = (int)text_buffer;
-                            show_message(main_window, text_7, title_k, 0);
+                            show_message(main_window, load_text(0x25ed), load_title(0x2404), 0);
                         }
                     }
                     else {

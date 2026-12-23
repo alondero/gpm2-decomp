@@ -5,11 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "mail.h"
 #include "team.h"
 
 extern unsigned int page_choice_3;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char *sponsor_names;
@@ -24,36 +25,21 @@ int sprintf();
 void draw_sponsor_mail(int team)
 {
     char text_9[252];
-    int text_2;
-    int this_format;
-    int this_text;
-    int format_2;
-    int format;
     int row_2;
     unsigned char this_temp[32];
 
     row_2 = 0x7c;
-    LoadStringA(app_instance, 0xfe8, &text_buffer, 0xff);
-    format = (int)&text_buffer;
-    sprintf(text_9, format, trim_name((&manager_names)[teams[team].manager], this_temp));
+    sprintf(text_9, load_text(0xfe8), trim_name((&manager_names)[teams[team].manager], this_temp));
     draw_text(text_9, 0x78, row_2, 0);
     row_2 = row_2 + 0x10;
-    LoadStringA(app_instance, 0xbea, &text_buffer, 0xff);
-    this_text = (int)&text_buffer;
-    draw_text(this_text, 0x78, 100, 0);
-    LoadStringA(app_instance, 0xbeb, &text_buffer, 0xff);
-    this_format = (int)&text_buffer;
-    sprintf(text_9, this_format,
+    draw_text(load_text(0xbea), 0x78, 100, 0);
+    sprintf(text_9, load_text(0xbeb),
         (&sponsor_names)
         [mail[team][page_choice_3].values[0]]);
     draw_text(text_9, 0x78, 0x57, 0);
     row_2 = row_2 + 0x10;
-    LoadStringA(app_instance, 0xbec, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    draw_text(text_2, 0x78, row_2, 0);
-    LoadStringA(app_instance, 0xbed, &text_buffer, 0xff);
-    format_2 = (int)&text_buffer;
-    sprintf(text_9, format_2,
+    draw_text(load_text(0xbec), 0x78, row_2, 0);
+    sprintf(text_9, load_text(0xbed),
         prefixed_money_text("",
         mail[team][page_choice_3].values[2]),
         (unsigned int)(unsigned short)mail[team][page_choice_3].values[3]);

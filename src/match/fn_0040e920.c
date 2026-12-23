@@ -5,13 +5,14 @@
 #define memset memset_hidden
 #include <windows.h>
 #undef memset
+#include "text.h"
 
 extern unsigned char kept_button_x;
 extern unsigned int page_choice_1;
 extern unsigned char icon_bar_icons;
 extern unsigned char toolbar_is_old_style;
 extern unsigned char toolbar_choice_is_on;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int control_pictures;
 extern unsigned int page_button_pictures;
 extern unsigned int app_instance;
@@ -32,8 +33,6 @@ int memset();
 void show_toolbar_options_page(void)
 {
     int i;
-    char *this_label;
-    char *label;
     unsigned int buffer [48];
 
     i = 0;
@@ -48,12 +47,8 @@ void show_toolbar_options_page(void)
     add_control(10, "", 500, 0x199, 0, 0x401b, 0, 3, 0);
     add_control(1, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     add_control(0xb, "", 0x1ae, 0x199, 0, 0x72, 0, 5, 0);
-    LoadStringA(app_instance, 0x1d60, &text_buffer, 0xff);
-    label = &text_buffer;
-    add_control(2, label, 300, 0x172, 4, 0x75, 0xb, 0, 0);
-    LoadStringA(app_instance, 0x1d61, &text_buffer, 0xff);
-    this_label = &text_buffer;
-    add_control(3, this_label, 0x1ae, 0x172, 4, 100, 0xb, 0, 0);
+    add_control(2, load_text(0x1d60), 300, 0x172, 4, 0x75, 0xb, 0, 0);
+    add_control(3, load_text(0x1d61), 0x1ae, 0x172, 4, 100, 0xb, 0, 0);
     add_control(6, "", 0x1e, 0x172, 1, 0, 0, (((toolbar_old_style_choice == 0) ? -1 : 0) & 0xfffffffe) + 0x5b,
         0x8000);
     for (i = 0; i < 3; i = i + 1) {

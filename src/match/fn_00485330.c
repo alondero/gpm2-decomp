@@ -39,8 +39,6 @@ int send_link_lobby_packet();
 void pick_car_on_track_page_action(void)
 {
     int the_control_value;
-    int local_1;
-    int local_c;
 
     switch (active_control) {
     case 1:
@@ -61,24 +59,12 @@ void pick_car_on_track_page_action(void)
         else {
             the_control_value = page_controls[active_control].value;
         }
-        if (ui_mode == '\n') {
-            local_1 = panel_event == 1;
-        }
-        else {
-            local_1 = page_event == 1;
-        }
-        if (local_1) {
+        if ((ui_mode == '\n' ? panel_event == 1 : page_event == 1)) {
             shown_car = the_control_value;
             draw_car_details_panel();
         }
         else {
-            if (ui_mode == '\n') {
-                local_c = panel_event == 3;
-            }
-            else {
-                local_c = page_event == 3;
-            }
-            if (local_c) {
+            if ((ui_mode == '\n' ? panel_event == 3 : page_event == 3)) {
                 restore_screen();
             }
         }

@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int panel_x;
 extern int app_instance;
 extern int panel_flags;
@@ -18,7 +19,6 @@ int choose_seat_panel_action(void);
 
 void show_choose_seat_panel(void)
 {
-    int label;
 
     int the_value;
 
@@ -27,9 +27,7 @@ void show_choose_seat_panel(void)
     panel_flags = panel_flags | 0x20;
     panel_y = 0x61;
     panel_x = panel_y;
-    LoadStringA(app_instance, 0x12f1, &text_buffer, 0xff);
-    label = (int)&text_buffer;
-    add_panel_control(0, label, 0x5a, 0x41, 2, 99, 1, 0, 0);
+    add_panel_control(0, load_text(0x12f1), 0x5a, 0x41, 2, 99, 1, 0, 0);
     for (; the_value < 3; the_value = the_value + 1) {
         add_panel_hotspot(the_value, 8, the_value * 0x10 + 5, 0x8c, 0x10);
     }

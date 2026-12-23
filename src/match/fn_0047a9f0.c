@@ -3,8 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern int app_instance;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
@@ -18,17 +19,11 @@ int sponsorship_income(int team);
 
 void show_race_income_panel(void)
 {
-    char *the_first;
-    char *the_second;
 
-    LoadStringA(app_instance, 0x1892, &text_buffer, 0xff);
-    the_first = &text_buffer;
-    open_panel(the_first, 0x1c4, 0x13a, 0, draw_race_income_panel, race_income_panel_action);
+    open_panel(load_text(0x1892), 0x1c4, 0x13a, 0, draw_race_income_panel, race_income_panel_action);
     add_panel_buttons(1);
     if ((merchandise_income((int)player_team) != 0) || (sponsorship_income((int)player_team) != 0)) {
-        LoadStringA(app_instance, 0x1893, &text_buffer, 0xff);
-        the_second = &text_buffer;
-        add_panel_control(0, the_second, 0, 0, 2, 0x67, 1, 0, 0x5000);
+        add_panel_control(0, load_text(0x1893), 0, 0, 2, 0x67, 1, 0, 0x5000);
     }
     show_panel(0);
 }

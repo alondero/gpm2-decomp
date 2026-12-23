@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern int difficulty_panel_kind;
 extern int page_choice_1;
 extern int panel_y;
-extern char text_buffer;
+extern char text_buffer[];
 extern int panel_x;
 extern int app_instance;
 extern int panel_flags;
@@ -21,15 +22,12 @@ int add_customise_buttons(unsigned char buttons);
 
 void show_difficulty_panel(unsigned int kind)
 {
-    int title;
 
     int value_2;
 
     difficulty_panel_kind = kind;
     page_choice_1 = (int)game_difficulty;
-    LoadStringA(app_instance, 0x3b0f, &text_buffer, 0xff);
-    title = (int)&text_buffer;
-    open_panel(title, 0x118, 0x140, 0, draw_difficulty_panel, difficulty_panel_action);
+    open_panel(load_text(0x3b0f), 0x118, 0x140, 0, draw_difficulty_panel, difficulty_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0x22;
     panel_y = 0x53;

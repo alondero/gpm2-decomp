@@ -5,6 +5,7 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "text.h"
 #include "result.h"
 #include "team.h"
 
@@ -12,7 +13,7 @@ extern unsigned char roll_row;
 extern unsigned char last_grand_prix;
 extern int roll_y;
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int graphics_buffer;
 extern int app_instance;
 extern int scratch_buffer;
@@ -31,8 +32,6 @@ int strcpy();
 
 void results_roll_timer_step(void)
 {
-    int text_3;
-    int text_2;
     int the_picture;
     unsigned int name_2;
     int the_width;
@@ -83,13 +82,9 @@ void results_roll_timer_step(void)
     else {
         draw_control(1, 0);
     }
-    LoadStringA(app_instance, 0x7d2, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    the_width = draw_aligned_text(text_2, 0x15, 0x1b, 10, 0, 0);
+    the_width = draw_aligned_text(load_text(0x7d2), 0x15, 0x1b, 10, 0, 0);
     draw_aligned_text(the_text, the_width, 0x1b, 10, 0, 0);
-    LoadStringA(app_instance, 0x7d2, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    the_width = draw_aligned_text(text_3, 0x13, 0x19, 0xdc, 0, 0);
+    the_width = draw_aligned_text(load_text(0x7d2), 0x13, 0x19, 0xdc, 0, 0);
     draw_aligned_text(the_text, the_width, 0x19, 0xe0, 0, 0);
     show_area(0x13, 0x19, 0x24e, 0x1e);
     show_area(0x32, 0x3c, 0x24e, 300);

@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern unsigned char text_colour;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern int main_window;
 extern int app_instance;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
@@ -19,8 +20,6 @@ int open_research_projects_page(void);
 
 void open_research_page(int icon)
 {
-    int the_title;
-    int text;
 
     text_colour = 0xb;
     load_research_pictures();
@@ -33,11 +32,7 @@ void open_research_page(int icon)
         break;
     case 2:
         if (teams[player_team].technology_enquiries > 0) {
-            LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-            the_title = (int)&title_buffer;
-            LoadStringA(app_instance, 0x1edd, &text_buffer, 0xff);
-            text = (int)&text_buffer;
-            show_message(main_window, text, the_title, 0);
+            show_message(main_window, load_text(0x1edd), load_title(0x1ede), 0);
         }
         else {
             show_acquire_technology_page();

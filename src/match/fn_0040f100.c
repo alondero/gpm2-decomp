@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040f100.
 
+#include "text.h"
 #include "control.h"
 
 extern int page_choice_1;
@@ -35,9 +36,6 @@ void toolbar_options_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int text;
-        int title;
-        int control_value;
         char buffer[87];
         char local_5d;
         char pad_1[32];
@@ -50,13 +48,7 @@ void toolbar_options_page_action(void)
 #pragma pack(pop)
 
     _f.i = 0;
-    if (ui_mode == 0xa) {
-        _f.control_value = panel_controls[panel_control].value;
-    }
-    else {
-        _f.control_value = page_controls[active_control].value;
-    }
-    switch (_f.control_value) {
+    switch (chosen_value()) {
     case 0xa:
         show_main_page();
         return;
@@ -157,11 +149,7 @@ void toolbar_options_page_action(void)
                     draw_control(active_control, 0);
                 }
                 else {
-                    LoadStringA(app_instance, 0x21fb, (int)title_buffer, 0xff);
-                    _f.title = (int)title_buffer;
-                    LoadStringA(app_instance, 0x21fa, (int)text_buffer, 0xff);
-                    _f.text = (int)text_buffer;
-                    show_message(main_window, _f.text, _f.title, 0);
+                    show_message(main_window, load_text(0x21fa), load_title(0x21fb), 0);
                     return;
                 }
             }

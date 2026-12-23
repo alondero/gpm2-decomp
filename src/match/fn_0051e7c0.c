@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051e7c0.
 
+#include "text.h"
 #include "car.h"
 #include "driver.h"
 
@@ -40,8 +41,6 @@ void driver_orders_panel_action(void)
 {
     int value_2;
     int control_2;
-    int the_title;
-    int the_text;
 
     control_2 = panel_control;
     activate_window(0);
@@ -112,11 +111,7 @@ void driver_orders_panel_action(void)
         return;
     case 0xb:
         stop_race_clock();
-        LoadStringA(app_instance, 0x1bfb, (int)title_buffer, 0xff);
-        the_title = (int)title_buffer;
-        LoadStringA(app_instance, 0x2304, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        if (show_message(main_window, the_text, the_title, 0x34) == 6) {
+        if (show_message(main_window, load_text(0x2304), load_title(0x1bfb), 0x34) == 6) {
             cars[focus_car].pit_request = 2;
             add_driver_message(7);
             if (network_mode != 0 && network_player != 0) {

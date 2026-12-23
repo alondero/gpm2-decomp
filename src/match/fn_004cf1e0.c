@@ -3,13 +3,14 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern unsigned int network_mode;
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
-extern unsigned char text_buffer;
-extern unsigned char title_buffer;
+extern unsigned char text_buffer[];
+extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
 int reset_game_data(void);
@@ -25,8 +26,6 @@ unsigned int leave_network_game(void);
 void ask_to_play_on(void)
 {
     int the_index;
-    char *the_second_string;
-    char *this_first_string;
 
     if (network_mode != 0) {
         for (the_index = 0; the_index < 4; the_index = the_index + 1) {
@@ -37,11 +36,7 @@ void ask_to_play_on(void)
     }
     teams[page_choice_2].control = 0;
     if (page_choice_3 == 0x16) {
-        LoadStringA(app_instance, 0x1b59, &title_buffer, 0xff);
-        this_first_string = (char *)&title_buffer;
-        LoadStringA(app_instance, 7000, &text_buffer, 0xff);
-        the_second_string = (char *)&text_buffer;
-        if (show_message(main_window, the_second_string, this_first_string, 4) == 6) {
+        if (show_message(main_window, load_text(7000), load_title(0x1b59), 4) == 6) {
             teams[page_choice_2].scenario = 0;
             teams[page_choice_2].control = 1;
         }

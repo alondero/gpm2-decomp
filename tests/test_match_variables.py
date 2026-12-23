@@ -175,8 +175,8 @@ def test_a_named_declaration_never_repeats_a_name_it_keeps():
 
 @pytest.mark.skipif(not match.ORACLE.is_file(), reason="oracle executable not present")
 def test_renamed_locals_compile_to_the_same_bytes(tmp_path):
-    """fn_004c17b0 has two plain locals. Give them placeholder names in the same slots, then let the pass name them."""
-    source = match.SRC / "fn_004c17b0.c"
+    """fn_00404f90 has two plain locals. Give them placeholder names in the same slots, then let the pass name them."""
+    source = match.SRC / "fn_00404f90.c"
     original = source.read_text(encoding="utf-8")
     function = match_variables.Function(original)
     names = [name for name, _ in function.locals]

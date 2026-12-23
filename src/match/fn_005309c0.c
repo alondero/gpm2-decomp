@@ -7,13 +7,14 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "result.h"
 #include "team.h"
 
 extern unsigned char roll_length;
 extern unsigned char team_names;
 extern unsigned short qualifying_count;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned int icon_bar_pictures;
@@ -31,32 +32,24 @@ void show_received_qualifying_times(unsigned char *name)
 {
     unsigned char *the_base;
     unsigned char *this_cursor;
-    char *slot1_2;
     int this_row;
-    char *slot2_5;
     int f;
     int this_count;
-    char *slot0_2;
     int g;
     char text_9[200];
-    int the_y0;
 
     this_cursor = name;
     the_base = this_cursor;
     close_notice();
     draw_qualifying_times_page();
     if (this_cursor[2] != 0) {
-        LoadStringA(app_instance, 0x2670, &text_buffer, 0xff);
-        slot0_2 = &text_buffer;
-        sprintf(text_9, slot0_2, (unsigned int)this_cursor[4], (unsigned int)this_cursor[5], (int)*(short *)(this_cursor + 6));
+        sprintf(text_9, load_text(0x2670), (unsigned int)this_cursor[4], (unsigned int)this_cursor[5], (int)*(short *)(this_cursor + 6));
         text_colour = 0xdc;
         draw_text(text_9, 8, 0x178, 0);
     }
     text_colour = 0xdc;
     draw_picture(this_cursor[1] + 0x4e, 0x140, 0x176, 0x14, 0x14, icon_bar_pictures);
-    LoadStringA(app_instance, this_cursor[1] + 0x267b, &text_buffer, 0xff);
-    slot1_2 = &text_buffer;
-    draw_text(slot1_2, 0x159, 0x178, 0);
+    draw_text(load_text(this_cursor[1] + 0x267b), 0x159, 0x178, 0);
     this_count = (unsigned int)*this_cursor;
     qualifying_count = (unsigned short)this_count;
     for (this_row = 0; this_row < ((int)(unsigned int)this_count); this_row = this_row + 1) {
@@ -67,13 +60,7 @@ void show_received_qualifying_times(unsigned char *name)
         else {
             f = 7;
         }
-        if (this_row >= 0xd) {
-            the_y0 = (this_row - 0xd) * 0x10;
-        }
-        else {
-            the_y0 = this_row << 4;
-        }
-        g = the_y0 + 0x98;
+        g = (this_row >= 0xd ? (this_row - 0xd) * 0x10 : this_row << 4) + 0x98;
         if (*(short *)(this_cursor + 6) == 9999) {
             strcpy(text_9, "--");
         }
@@ -116,9 +103,7 @@ void show_received_qualifying_times(unsigned char *name)
     if (this_cursor[2] != 0) {
         if (this_cursor[3] != 0) {
             this_cursor = this_cursor + 8;
-            LoadStringA(app_instance, 0x3b10, &text_buffer, 0xff);
-            slot2_5 = &text_buffer;
-            sprintf(text_9, slot2_5, driver_name((unsigned int)this_cursor[0]), (unsigned int)this_cursor[4], (unsigned int)this_cursor[5],
+            sprintf(text_9, load_text(0x3b10), driver_name((unsigned int)this_cursor[0]), (unsigned int)this_cursor[4], (unsigned int)this_cursor[5],
                 (int)*(short *)(this_cursor + 6));
         }
         *(unsigned char *)&qualifying_count = (unsigned char)this_count;

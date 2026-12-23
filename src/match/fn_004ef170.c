@@ -7,8 +7,9 @@
 #include <windows.h>
 #undef strchr
 #undef strcpy
+#include "text.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
@@ -22,13 +23,10 @@ void draw_copyright_text(void)
     int j;
     char *the_newline;
     char the_text[200];
-    int loaded_m;
     char the_copy[200];
 
     j = 400;
-    LoadStringA(app_instance, 0x251c, &text_buffer, 0xff);
-    loaded_m = (int)&text_buffer;
-    strcpy(the_text, loaded_m);
+    strcpy(the_text, load_text(0x251c));
     fill_area(0xf, 0x18b, 0x262, 0x37, 10);
     text_colour = 0xb;
     strcpy(the_copy, the_text);

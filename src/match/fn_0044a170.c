@@ -3,10 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 
 extern int unused_0;
 extern int unused_1;
+extern int unused_2;
 extern unsigned int toolbar_menu_first_picture;
 extern int toolbar_menu_width;
 extern unsigned int toolbar_menu_control;
@@ -19,7 +21,7 @@ extern unsigned short menu_top;
 extern unsigned char toolbar_menu_was_entered;
 extern unsigned char drop_down_menu;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int panel_flags;
@@ -37,7 +39,6 @@ int draw_toolbar_button(int control, unsigned char flags);
 
 void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int chosen_call)
 {
-    char *the_text;
     int i;
     int unread_a;
     int tt;
@@ -55,10 +56,7 @@ void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int chose
     draw_toolbar_button(toolbar_menu_control, 0x42);
     toolbar_menu_width = 0x50;
     for (; i < (int)(unsigned int)(unsigned char)(&toolbar_menu_lines)[menu]; i = i + 1) {
-        LoadStringA(app_instance, *(int *)(&toolbar_menu_strings + (unsigned int)menu * 4) + i, &text_buffer,
-            0xff);
-        the_text = &text_buffer;
-        jj = text_width(the_text, 0) + 0x20;
+        jj = text_width(load_text(*(int *)(&toolbar_menu_strings + (unsigned int)menu * 4) + i), 0) + 0x20;
         if (toolbar_menu_width < jj) {
             toolbar_menu_width = jj;
         }

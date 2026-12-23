@@ -294,6 +294,104 @@ def test_a_copy_that_is_read_again_stays():
     assert match_shapes.with_steps(text) == []
 
 
+STRINGS = """#include "track.h"
+extern unsigned char text_buffer;
+extern char title_buffer[];
+extern int app_instance;
+
+void FUN_00401000(int x)
+{
+    int title;
+    int text_2;
+    struct {
+        int text_3;
+        int row;
+    } _f;
+
+    _f.row = 4;
+    LoadStringA(app_instance, 0x12ef, (int)title_buffer, 0xff);
+    title = (int)title_buffer;
+    LoadStringA(app_instance, x + 3, &text_buffer, 0xff);
+    text_2 = (int)&text_buffer;
+    show_message(1, text_2, title, 0);
+    LoadStringA(app_instance, 7, &text_buffer, 0xff);
+    _f.text_3 = (int)&text_buffer;
+    draw_text(_f.text_3, x, _f.row, 0);
+}
+"""
+
+
+def test_a_string_that_only_one_call_uses_is_loaded_in_the_call():
+    text = match_shapes.with_strings(STRINGS)[0]
+    assert "    show_message(1, load_text(x + 3), load_title(0x12ef), 0);\n    draw_text(load_text(7), x, _f.row, 0);\n" in text
+    assert "text_2" not in text and "text_3" not in text and "int title;" not in text and "LoadStringA(" not in text
+    assert '#include "text.h"' in text and "extern unsigned char text_buffer[];" in text and "int row;" in text
+
+
+def test_a_string_that_is_used_twice_or_later_keeps_its_variable():
+    twice = STRINGS.replace("draw_text(_f.text_3, x", "draw_text(_f.text_3, _f.text_3")
+    assert "_f.text_3 = (int)&text_buffer;" in match_shapes.with_strings(twice)[0]
+    later = STRINGS.replace("    draw_text(_f.text_3", "    if (x) {\n        x = 1;\n    }\n    draw_text(_f.text_3")
+    assert "_f.text_3 = (int)&text_buffer;" in match_shapes.with_strings(later)[0]
+
+
+def test_a_frame_whose_last_member_goes_goes_too():
+    text = match_shapes.with_strings(STRINGS.replace("        int row;\n", "").replace("    _f.row = 4;\n", "").replace("_f.row", "9"))[0]
+    assert "struct {" not in text and "_f" not in text
+
+
+CHOICE = """extern int ui_mode;
+
+void FUN_00401000(int row)
+{
+    int y;
+    int value;
+
+    if (row < 0xd) {
+        y = row << 4;
+    }
+    else {
+        y = (row - 0xd) << 4;
+    }
+    draw(1, y + 3);
+    if (ui_mode == 10) {
+        value = panel_controls[panel_control].value;
+    }
+    else {
+        value = page_controls[active_control].value;
+    }
+    if (value == 4) {
+        draw(2, 0);
+    }
+}
+"""
+
+
+def test_a_value_chosen_for_the_next_statement_is_chosen_in_it():
+    text = match_shapes.with_choices(CHOICE)[0]
+    assert "    draw(1, (row < 0xd ? row << 4 : (row - 0xd) << 4) + 3);\n    if (chosen_value() == 4) {\n" in text
+    assert "int y;" not in text and "int value;" not in text and '#include "control.h"' in text
+
+
+def test_a_chosen_value_that_is_used_again_keeps_its_variable():
+    text = match_shapes.with_choices(CHOICE.replace("draw(2, 0)", "draw(2, y)"))[0]
+    assert "y = row << 4;" in text and "chosen_value() == 4" in text
+
+
+def test_a_chosen_value_that_a_loop_test_uses_keeps_its_variable():
+    assert match_shapes.with_choices(CHOICE.replace("if (value == 4)", "while (value == 4)").replace("draw(1, y + 3)", "while (y + 3)")) == []
+
+
+def test_one_or_zero_is_the_condition_itself():
+    texts = match_shapes.with_choices(CHOICE.replace("row < 0xd", "row < 0xd || row == 20").replace("y = row << 4", "y = 1").replace("y = (row - 0xd) << 4", "y = 0"))
+    assert "draw(1, (row < 0xd || row == 20) + 3);" in texts[0] and "(row < 0xd || row == 20 ? 1 : 0) + 3" in texts[1]
+
+
+def test_a_step_may_stand_inside_any_statement():
+    text = "void FUN_00401000(void)\n{\n    int local_4;\n    int count;\n\n    local_4 = count;\n    count++;\n    copy(rows[local_4], 7);\n}\n"
+    assert "    copy(rows[count++], 7);\n" in match_shapes.with_steps(text)[0]
+
+
 @pytest.mark.skipif(not match.ORACLE.is_file(), reason="oracle executable not present")
 def test_an_initialised_table_compiles_to_the_oracle_bytes():
     """walking_figure_step holds a table of 24 pictures that nothing reads."""

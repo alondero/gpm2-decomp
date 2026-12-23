@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052d820.
 
+#include "text.h"
 #include "control.h"
 #include "car.h"
 
@@ -54,17 +55,11 @@ extern int sprintf();
 void two_cars_page_action(void)
 {
     int h;
-    int title_9;
     int the_control;
     int the_value;
     int unread_a;
-    int text_5;
     int control_value_2;
-    int title_h;
-    int text_3;
-    int title_8;
     int control_3;
-    int text_4;
     int pace_l;
     int the_car;
     int local_15;
@@ -226,11 +221,7 @@ void two_cars_page_action(void)
     switch (control_value_2) {
     case 2:
         stop_race_clock();
-        LoadStringA(app_instance, 0x1bf0, (int)title_buffer, 0xff);
-        title_8 = (int)title_buffer;
-        LoadStringA(app_instance, 0x1bef, (int)text_buffer, 0xff);
-        text_3 = (int)text_buffer;
-        if (show_message(main_window, text_3, title_8, 1) == 1) {
+        if (show_message(main_window, load_text(0x1bef), load_title(0x1bf0), 1) == 1) {
             end_race_session();
         }
         else {
@@ -260,11 +251,7 @@ void two_cars_page_action(void)
         break;
     case 0x1f:
         if (leader_lap < 2) {
-            LoadStringA(app_instance, 0x2303, (int)title_buffer, 0xff);
-            title_h = (int)title_buffer;
-            LoadStringA(app_instance, 0x2302, (int)text_buffer, 0xff);
-            text_4 = (int)text_buffer;
-            show_message(main_window, text_4, title_h, 0);
+            show_message(main_window, load_text(0x2302), load_title(0x2303), 0);
         }
         else {
             page_choice_1 = 1;
@@ -273,11 +260,7 @@ void two_cars_page_action(void)
         break;
     case 0x20:
         if (leader_lap < 2) {
-            LoadStringA(app_instance, 0x2303, (int)title_buffer, 0xff);
-            title_9 = (int)title_buffer;
-            LoadStringA(app_instance, 0x2302, (int)text_buffer, 0xff);
-            text_5 = (int)text_buffer;
-            show_message(main_window, text_5, title_9, 0);
+            show_message(main_window, load_text(0x2302), load_title(0x2303), 0);
         }
         else {
             page_choice_1 = 0;

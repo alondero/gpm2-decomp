@@ -7,12 +7,13 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "result.h"
 #include "team.h"
 
 extern char driver_incidents;
 extern char team_names;
-extern char text_buffer;
+extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 int draw_text();
@@ -25,18 +26,6 @@ int strcpy();
 
 void draw_race_results_page(void)
 {
-    char *the_retired_text;
-    char *gap_text_2;
-    int this_row_offset;
-    char *the_header8;
-    char *the_header7;
-    char *the_header6;
-    char *header5_2;
-    char *this_header4;
-    char *header3_2;
-    char *header2_2;
-    char *header1_2;
-    char *title_format_2;
     int loop_3;
     int b;
     int a;
@@ -45,38 +34,20 @@ void draw_race_results_page(void)
     loop_3 = 0;
     draw_page_background(0x22);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x1b97, &text_buffer, 0xff);
-    title_format_2 = &text_buffer;
-    sprintf(text_9, title_format_2);
+    sprintf(text_9, load_text(0x1b97));
     text_colour = 10;
     draw_centred_text(text_9, 0x142, 0x3f, 9);
     text_colour = 0xe0;
     draw_centred_text(text_9, 0x140, 0x3d, 9);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    header1_2 = &text_buffer;
-    draw_text(header1_2, 7, 0x88, 0);
-    LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    header2_2 = &text_buffer;
-    draw_text(header2_2, 0x145, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    header3_2 = &text_buffer;
-    draw_text(header3_2, 0x8e, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    this_header4 = &text_buffer;
-    draw_text(this_header4, 0x1cc, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9b, &text_buffer, 0xff);
-    header5_2 = &text_buffer;
-    draw_text(header5_2, 0xe4, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9b, &text_buffer, 0xff);
-    the_header6 = &text_buffer;
-    draw_text(the_header6, 0x223, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
-    the_header7 = &text_buffer;
-    draw_text(the_header7, 0x125, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
-    the_header8 = &text_buffer;
-    draw_text(the_header8, 0x263, 0x88, 0);
+    draw_text(load_text(0x1b99), 7, 0x88, 0);
+    draw_text(load_text(0x1b99), 0x145, 0x88, 0);
+    draw_text(load_text(0x1b9a), 0x8e, 0x88, 0);
+    draw_text(load_text(0x1b9a), 0x1cc, 0x88, 0);
+    draw_text(load_text(0x1b9b), 0xe4, 0x88, 0);
+    draw_text(load_text(0x1b9b), 0x223, 0x88, 0);
+    draw_text(load_text(0x1b9c), 0x125, 0x88, 0);
+    draw_text(load_text(0x1b9c), 0x263, 0x88, 0);
     text_colour = 0xb;
     for (; loop_3 < 0x1a; loop_3 = loop_3 + 1) {
         if ((race_results[loop_3].team != -1) &&
@@ -87,13 +58,7 @@ void draw_race_results_page(void)
             else {
                 a = 7;
             }
-            if (loop_3 >= 0xd) {
-                this_row_offset = (loop_3 - 0xd) * 0x10;
-            }
-            else {
-                this_row_offset = loop_3 * 0x10;
-            }
-            b = this_row_offset + 0x98;
+            b = (loop_3 >= 0xd ? (loop_3 - 0xd) * 0x10 : loop_3 * 0x10) + 0x98;
             text_colour = 0xb;
             if (teams[race_results[loop_3].team].control == 1) {
                 text_colour = 0xdc;
@@ -113,14 +78,10 @@ void draw_race_results_page(void)
                     (int)race_results[loop_3].fraction);
             }
             if (race_results[loop_3].laps < race_results[0].laps) {
-                LoadStringA(app_instance, 0x2405, &text_buffer, 0xff);
-                gap_text_2 = &text_buffer;
-                sprintf(text_9, gap_text_2, (int)race_results[0].laps - (int)race_results[loop_3].laps);
+                sprintf(text_9, load_text(0x2405), (int)race_results[0].laps - (int)race_results[loop_3].laps);
             }
             else if ((unsigned char)(&driver_incidents)[loop_3] != 0) {
-                LoadStringA(app_instance, 0x22f9, &text_buffer, 0xff);
-                the_retired_text = &text_buffer;
-                strcpy(text_9, the_retired_text);
+                strcpy(text_9, load_text(0x22f9));
             }
             draw_text(text_9, a + 0xdf, b, 0);
             sprintf(text_9, "%d", (int)race_results[loop_3].laps);

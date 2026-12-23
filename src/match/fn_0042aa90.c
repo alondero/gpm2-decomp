@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0042aa90.
 
+#include "text.h"
 #include "driver.h"
 
 extern char draw_formula_one_drivers_panel[];
@@ -25,21 +26,10 @@ void show_free_drivers_panel(void)
     int count_7;
     int unread_8;
     int driver_2;
-    int label_4;
-    int title_2;
-    int this_title;
-    int the_label;
-    int the_text;
 
-    LoadStringA(app_instance, 0x1914, (int)text_buffer, 0xff);
-    title_2 = (int)text_buffer;
-    open_panel(title_2, 0, 0, 1, (int)draw_formula_one_drivers_panel, (int)formula_one_drivers_panel_action);
-    LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
-    label_4 = (int)text_buffer;
-    add_panel_control(0, label_4, 0, 0, 2, 0x6f, 1, 0, 0x4100);
-    LoadStringA(app_instance, 0x1ef1, (int)text_buffer, 0xff);
-    the_label = (int)text_buffer;
-    add_panel_control(0, the_label, 0, 0, 2, 0x66, 2, 0, 0x5000);
+    open_panel(load_text(0x1914), 0, 0, 1, (int)draw_formula_one_drivers_panel, (int)formula_one_drivers_panel_action);
+    add_panel_control(0, load_text(0x12f0), 0, 0, 2, 0x6f, 1, 0, 0x4100);
+    add_panel_control(0, load_text(0x1ef1), 0, 0, 2, 0x66, 2, 0, 0x5000);
     count_7 = 0;
     marked_driver_row = 2;
     for (driver_2 = 0; driver_2 < 0x4e; driver_2++) {
@@ -50,11 +40,7 @@ void show_free_drivers_panel(void)
         }
     }
     if (count_7 == 0) {
-        LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-        this_title = (int)title_buffer;
-        LoadStringA(app_instance, 0x273a, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        show_message(main_window, the_text, this_title, 0);
+        show_message(main_window, load_text(0x273a), load_title(0x2201), 0);
         close_panel(4);
         show_pick_driver_to_hire_panel();
     }

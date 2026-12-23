@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 #include "team.h"
 
@@ -11,7 +12,7 @@ extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern unsigned int app_instance;
 extern unsigned int panel_width;
@@ -30,25 +31,13 @@ void show_pick_internal_part_panel(int component)
     int this_keys[16] = {
         0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
     };
-    int this_label;
-    int cccc_2;
-    int the_label;
-    int the_title;
 
     page_choice_3 = component;
-    LoadStringA(app_instance, 0x1a0e, &text_buffer, 0xff);
-    the_title = (int)&text_buffer;
-    open_panel(the_title, 0x140, 0x180, 0, draw_pick_internal_part_panel, pick_internal_part_panel_action);
+    open_panel(load_text(0x1a0e), 0x140, 0x180, 0, draw_pick_internal_part_panel, pick_internal_part_panel_action);
     panel_y = panel_y - 8;
-    LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-    the_label = (int)&text_buffer;
-    add_panel_control(0, the_label, 0, 0x156, 2, 0x6f, 1, 0, 0x100);
-    LoadStringA(app_instance, 0x12f1, &text_buffer, 0xff);
-    this_label = (int)&text_buffer;
-    add_panel_control(0, this_label, 0, 0x156, 2, 99, 1, 0, 0x1000);
-    LoadStringA(app_instance, 0x1a0f, &text_buffer, 0xff);
-    cccc_2 = (int)&text_buffer;
-    add_panel_control(0, cccc_2, 0, 0x156, 2, 0x73, 1, 0, 0x2000);
+    add_panel_control(0, load_text(0x12f0), 0, 0x156, 2, 0x6f, 1, 0, 0x100);
+    add_panel_control(0, load_text(0x12f1), 0, 0x156, 2, 99, 1, 0, 0x1000);
+    add_panel_control(0, load_text(0x1a0f), 0, 0x156, 2, 0x73, 1, 0, 0x2000);
     for (; row_2 < 0x10; row_2 = row_2 + 1) {
         if (teams[player_team].part_owned[page_choice_3][row_2] != 16) {
             add_panel_hotspot(teams[player_team].part_owned[page_choice_3][row_2], 0x12,

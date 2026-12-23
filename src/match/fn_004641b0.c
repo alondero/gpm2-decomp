@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004641b0.
 
+#include "text.h"
 #include "team.h"
 
 extern int unused_0;
@@ -17,10 +18,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void stop_making_part(int team, int component)
 {
-    int title_2;
-    int text;
-    int this_title;
-    int the_text;
 
     if (component >= 0x13) {
         if (teams[team].line_share[0].line[component - 0x13] != 0 || teams[team].line_share[1].line[component - 0x13] != 0 || teams[team].line_share[2].line[component - 0x13] != 0) {
@@ -30,11 +27,7 @@ void stop_making_part(int team, int component)
             teams[team].line_done[component - 0x13].design = 0;
             teams[team].line_done[component - 0x13].engineering = 0;
             teams[team].line_done[component - 0x13].mechanics = 0;
-            LoadStringA(app_instance, 0x12d, (int)title_buffer, 0xff);
-            title_2 = (int)title_buffer;
-            LoadStringA(app_instance, 0x2412, (int)text_buffer, 0xff);
-            text = (int)text_buffer;
-            show_message(main_window, text, title_2, 0);
+            show_message(main_window, load_text(0x2412), load_title(0x12d), 0);
         }
     }
     else {
@@ -42,11 +35,7 @@ void stop_making_part(int team, int component)
             teams[team].part_stage[component] = 0;
             teams[team].part_progress[component] = 0;
             teams[team].part_allocation[component] = 0;
-            LoadStringA(app_instance, 0x12d, (int)title_buffer, 0xff);
-            this_title = (int)title_buffer;
-            LoadStringA(app_instance, 0x2412, (int)text_buffer, 0xff);
-            the_text = (int)text_buffer;
-            show_message(main_window, the_text, this_title, 0);
+            show_message(main_window, load_text(0x2412), load_title(0x12d), 0);
         }
     }
 }

@@ -3,10 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern unsigned char page_subject_before;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char page_subject;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
@@ -24,15 +25,12 @@ void show_pick_driver_to_view_panel(void)
     int this_count;
     int this_team;
     int dead_a;
-    int the_title;
 
     this_team = 0;
     this_count = 0;
     dead_a = scratch_buffer;
     page_subject_before = (unsigned char)page_subject;
-    LoadStringA(app_instance, 0x1914, &text_buffer, 0xff);
-    the_title = (int)&text_buffer;
-    open_panel(the_title, 0, 0, 1, draw_pick_driver_to_view_panel, pick_driver_to_view_panel_action);
+    open_panel(load_text(0x1914), 0, 0, 1, draw_pick_driver_to_view_panel, pick_driver_to_view_panel_action);
     add_panel_buttons(2);
     for (; this_team < 0xd; this_team = this_team + 1) {
         if (teams[this_team].control != 2) {

@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "window.h"
 #include "track.h"
 #include "staff.h"
@@ -22,7 +23,7 @@ extern char tunnel_point_count;
 extern int wind_tunnel_state;
 extern short tunnel_point;
 extern char wind_tunnel_was_used;
-extern char text_buffer;
+extern char text_buffer[];
 extern int control_pictures;
 extern short player_team;
 extern int main_window;
@@ -49,19 +50,13 @@ int sprintf();
 
 void show_wind_tunnel_page(void)
 {
-    int the_format;
     HFILE this_hFile;
     char local_14;
     char text_k[200];
-    int the_title;
 
     if (teams[player_team].facility_state[3] != 2) {
-        LoadStringA(app_instance, 0x1d24, &text_buffer, 0xff);
-        the_format = (int)&text_buffer;
-        sprintf(text_k, the_format, money_text(50000));
-        LoadStringA(app_instance, 0x1d25, &text_buffer, 0xff);
-        the_title = (int)&text_buffer;
-        if (show_message(main_window, text_k, the_title, 4) == 7) {
+        sprintf(text_k, load_text(0x1d24), money_text(50000));
+        if (show_message(main_window, text_k, load_text(0x1d25), 4) == 7) {
             return;
         }
     }

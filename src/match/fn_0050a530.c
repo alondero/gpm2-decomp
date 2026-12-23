@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050a530.
 
+#include "text.h"
+
 extern char app_title[];
 extern int packet_count;
 extern unsigned char text_buffer[];
@@ -15,10 +17,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, cha
 
 void link_failed(char reason)
 {
-    int the_first;
-    int this_second;
-    int the_third;
-    int this_fallback;
 
     close_chat_window();
     packet_count = 0;
@@ -26,24 +24,16 @@ void link_failed(char reason)
     close_notice();
     switch (reason) {
     case 2:
-        LoadStringA(app_instance, 0x3b64, (char *)text_buffer, 0xff);
-        this_second = (int)text_buffer;
-        show_message(main_window, this_second, app_title, 0);
+        show_message(main_window, load_text(0x3b64), app_title, 0);
         break;
     case 1:
-        LoadStringA(app_instance, 0x3b65, (char *)text_buffer, 0xff);
-        the_first = (int)text_buffer;
-        show_message(main_window, the_first, app_title, 0);
+        show_message(main_window, load_text(0x3b65), app_title, 0);
         break;
     case 3:
-        LoadStringA(app_instance, 0x3b66, (char *)text_buffer, 0xff);
-        the_third = (int)text_buffer;
-        show_message(main_window, the_third, app_title, 0);
+        show_message(main_window, load_text(0x3b66), app_title, 0);
         break;
     default:
-        LoadStringA(app_instance, 0x3b60, (char *)text_buffer, 0xff);
-        this_fallback = (int)text_buffer;
-        show_message(main_window, this_fallback, app_title, 0);
+        show_message(main_window, load_text(0x3b60), app_title, 0);
         break;
     }
     show_career_options_page();

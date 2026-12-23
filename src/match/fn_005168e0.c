@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005168e0.
 
+#include "text.h"
+
 extern int pit_stop_choice;
 extern int panel_y;
 extern char text_buffer[];
@@ -19,7 +21,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void show_pit_job_menu_panel(int mode)
 {
-    int the_text;
     int the_value;
 
     the_value = 0;
@@ -28,9 +29,7 @@ void show_pit_job_menu_panel(int mode)
     panel_flags |= 0x20;
     panel_y = mode * 0x16 + 0xca;
     panel_x = 0x9c;
-    LoadStringA(app_instance, 0x11de, (int)text_buffer, 0xff);
-    the_text = (int)text_buffer;
-    add_panel_control(0, the_text, 0x57, 0x3d, 2, 0x63, 1, 0, 0);
+    add_panel_control(0, load_text(0x11de), 0x57, 0x3d, 2, 0x63, 1, 0, 0);
     for (; the_value < 4; the_value++) {
         add_panel_hotspot(the_value, 8, the_value * 0x10 + 5, 0x8c, 0x10);
     }

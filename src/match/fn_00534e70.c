@@ -3,6 +3,8 @@
 
 #include <windows.h>
 
+#include "text.h"
+
 extern char app_title[];
 extern int app_instance;
 extern char text_buffer[];
@@ -16,8 +18,6 @@ int share_dde_name(int handle, char *share_name, int application, int topic)
 {
     int zero_3;
     char buf_2[0x70];
-    char *the_error2;
-    char *this_error1;
 
     zero_3 = 0;
     lstrcpyA(buf_2, share_name);
@@ -33,15 +33,11 @@ int share_dde_name(int handle, char *share_name, int application, int topic)
     *(int *)(buf_2 + 0x65) = 0;
     *(int *)(buf_2 + 0x69) = 0;
     if (zero_3 != 0) {
-        LoadStringA(app_instance, 0x3e8b, text_buffer, 0xff);
-        the_error2 = text_buffer;
-        show_dde_error(handle, the_error2, zero_3);
+        show_dde_error(handle, load_text(0x3e8b), zero_3);
         return 0;
     }
     if (start_net_dde() == 0) {
-        LoadStringA(app_instance, 0x3e8c, text_buffer, 0xff);
-        this_error1 = text_buffer;
-        MessageBoxA(handle, this_error1, app_title, 0);
+        MessageBoxA(handle, load_text(0x3e8c), app_title, 0);
         return 0;
     }
     return 1;

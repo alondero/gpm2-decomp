@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef strcpy
 #undef strncmp
+#include "text.h"
 #include "rules.h"
 #include "engine.h"
 #include "staff.h"
@@ -23,8 +24,8 @@ extern unsigned char driver_names;
 extern unsigned char commercial_manager_names;
 extern unsigned char points_for_place;
 extern unsigned char manufacturer_names;
-extern unsigned char text_buffer;
-extern unsigned char title_buffer;
+extern unsigned char text_buffer[];
+extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
 extern unsigned char currency_choice;
@@ -38,20 +39,14 @@ unsigned int read_game(HFILE file)
 {
     int the_total;
     char header_3[252];
-    char *the_message1;
     short tail_2[2];
-    char *the_message2;
     int limit_2;
     short this_loop[2];
 
     _lread(file, header_3, 0xe);
     the_total = 0xe;
     if (strncmp(header_3, "GPM: v2.00-XX", 5) != 0) {
-        LoadStringA(app_instance, 0x17b4, &title_buffer, 0xff);
-        the_message1 = &title_buffer;
-        LoadStringA(app_instance, 0x17b3, &text_buffer, 0xff);
-        the_message2 = &text_buffer;
-        show_message(main_window, the_message2, the_message1, 0);
+        show_message(main_window, load_text(0x17b3), load_title(0x17b4), 0);
         return 0;
     }
     else {

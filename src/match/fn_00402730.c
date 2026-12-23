@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00402730.
 
+#include "text.h"
 #include "window.h"
 
 extern int sound_is_playing;
@@ -33,8 +34,6 @@ int __stdcall movie_window_message(int handle, int message, int wparam, int lpar
 {
     int the_result;
     char the_paint[64];
-    int text_3;
-    int title_8;
     int dc_2;
 
     switch (message & 0xffff) {
@@ -83,11 +82,7 @@ int __stdcall movie_window_message(int handle, int message, int wparam, int lpar
         return 0;
     case 0x10:
         stop_movie_timer();
-        LoadStringA(app_instance, 0x12ef, (int)title_buffer, 0xff);
-        title_8 = (int)title_buffer;
-        LoadStringA(app_instance, 0x12ee, (int)text_buffer, 0xff);
-        text_3 = (int)text_buffer;
-        if (show_message(handle, text_3, title_8, 0x31) == 1) {
+        if (show_message(handle, load_text(0x12ee), load_title(0x12ef), 0x31) == 1) {
             quit_game();
         }
         else {

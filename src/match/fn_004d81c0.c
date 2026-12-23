@@ -3,15 +3,19 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "mail.h"
 #include "window.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern char mail_count;
 extern int page_choice_2;
 extern int page_choice_3;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int active_control;
@@ -26,8 +30,6 @@ int enable_sponsor_reply(int team, int message, unsigned int control);
 
 void new_mail_page_action(void)
 {
-    char *the_title;
-    char *text;
     int team;
 
     team = (int)player_team;
@@ -61,11 +63,7 @@ void new_mail_page_action(void)
             mail[team][page_choice_3].values[4]);
         break;
     case 4:
-        LoadStringA(app_instance, 0x9f9, &title_buffer, 0xff);
-        the_title = &title_buffer;
-        LoadStringA(app_instance, 0x23a3, &text_buffer, 0xff);
-        text = &text_buffer;
-        if (show_message(main_window, text, the_title, 0x31) == 1) {
+        if (show_message(main_window, load_text(0x23a3), load_title(0x9f9), 0x31) == 1) {
             *(unsigned short *)(&mail_count + player_team * 2) = 0;
             show_new_mail_page();
         }

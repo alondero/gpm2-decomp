@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "window.h"
 #include "control.h"
 #include "team.h"
@@ -14,7 +15,7 @@ extern unsigned int page_draw;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_3;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 extern unsigned int panel_width;
 extern unsigned int panel_control_count;
@@ -33,9 +34,6 @@ void show_acquire_part_panel(void)
 {
     int this_count;
     int p = 0;
-    int title_2;
-    int the_label;
-    int the_title;
     unsigned int the_key[16] = {
         0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
     };
@@ -54,20 +52,14 @@ void show_acquire_part_panel(void)
         listed_components = 9;
     }
     if (acquire_kind == 2) {
-        LoadStringA(app_instance, 0x2431, &text_buffer, 0xff);
-        title_2 = (int)&text_buffer;
-        open_panel(title_2, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
+        open_panel(load_text(0x2431), 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
     }
     else {
-        LoadStringA(app_instance, 0x242c, &text_buffer, 0xff);
-        the_title = (int)&text_buffer;
-        open_panel(the_title, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
+        open_panel(load_text(0x242c), 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
     }
     panel_y = panel_y - 8;
     add_panel_buttons(1);
-    LoadStringA(app_instance, 0x12f4, &text_buffer, 0xff);
-    the_label = (int)&text_buffer;
-    add_panel_control(0, the_label, 0, 0, 2, 0x79, 1, 0, 0x5000);
+    add_panel_control(0, load_text(0x12f4), 0, 0, 2, 0x79, 1, 0, 0x5000);
     disable_control(panel_control_count - 1);
     this_count = 0;
     for (; p < (int)(unsigned int)listed_components; p = p + 1) {

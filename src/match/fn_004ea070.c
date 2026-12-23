@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "rules.h"
 #include "driver.h"
 #include "team.h"
@@ -17,7 +18,7 @@ extern int page_choice_3[];
 extern char team_names;
 extern short race_index;
 extern int sponsor_order;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern short current_year;
@@ -32,20 +33,14 @@ int strcpy();
 
 void draw_drivers_points_page(void)
 {
-    char *slot3_2;
     int same_6;
-    char *slot5_3;
     int the_xconst;
     int the_position;
     char text_9[100];
     unsigned int driver_a;
     int local_8;
-    char *slot2_2;
-    char *slot4_3;
     int the_row;
-    char *slot1_2;
     unsigned char this_temp;
-    char *slot0_2;
     int this_dead;
     int f;
     int rowcount_2;
@@ -60,34 +55,22 @@ void draw_drivers_points_page(void)
     }
     text_colour = 0xb;
     if (page_choice_1 == 0) {
-        LoadStringA(app_instance, 0x1bbf, &text_buffer, 0xff);
-        slot0_2 = &text_buffer;
-        sprintf(text_9, slot0_2, (int)current_year);
+        sprintf(text_9, load_text(0x1bbf), (int)current_year);
     }
     else {
-        LoadStringA(app_instance, 0x1bc0, &text_buffer, 0xff);
-        slot1_2 = &text_buffer;
-        sprintf(text_9, slot1_2, (int)current_year);
+        sprintf(text_9, load_text(0x1bc0), (int)current_year);
     }
     draw_aligned_text(text_9, 0x27, 0x37, 10, 0, 0);
     draw_aligned_text(text_9, 0x25, 0x35, 0xe0, 0, 0);
     the_xconst = 0x41;
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    slot2_2 = &text_buffer;
-    draw_text(slot2_2, the_xconst, 100, 0);
-    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    slot3_2 = &text_buffer;
-    draw_text(slot3_2, 0xc9, 100, 0);
+    draw_text(load_text(0x1b99), the_xconst, 100, 0);
+    draw_text(load_text(0x1b9a), 0xc9, 100, 0);
     if (page_choice_1 == 0) {
-        LoadStringA(app_instance, 0x1bc1, &text_buffer, 0xff);
-        slot4_3 = &text_buffer;
-        draw_centred_text(slot4_3, 0x1b6, 0x5e, 0);
+        draw_centred_text(load_text(0x1bc1), 0x1b6, 0x5e, 0);
     }
     else {
-        LoadStringA(app_instance, 0x1bc2, &text_buffer, 0xff);
-        slot5_3 = &text_buffer;
-        draw_centred_text(slot5_3, 0x1b6, 0x5e, 0);
+        draw_centred_text(load_text(0x1bc2), 0x1b6, 0x5e, 0);
     }
     text_colour = 0xb;
     for (the_row = 1; the_row < (int)(rules.races_in_season + 1); the_row = the_row + 1) {

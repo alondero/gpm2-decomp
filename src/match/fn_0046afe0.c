@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "chassis.h"
 #include "window.h"
 
@@ -13,7 +14,7 @@ extern int unused_1;
 extern unsigned int brake_marker_x;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int page_button_pictures;
 extern unsigned int app_instance;
@@ -29,7 +30,6 @@ void draw_brake_balance(int redraw)
     int local_1;
     char the_text[200];
     int brake_balance_2;
-    int format_2;
 
     brake_balance_2 = chassis[page_choice_1][page_choice_2].brake_balance;
     if (redraw != 0) {
@@ -40,9 +40,7 @@ void draw_brake_balance(int redraw)
     the_percent = 100 - local_1;
     draw_picture(0, brake_marker_x, 0x168, 0x10, 0xc, page_button_pictures + 0x9060);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x26b3, &text_buffer, 0xff);
-    format_2 = (int)&text_buffer;
-    sprintf(the_text, format_2, local_1, the_percent);
+    sprintf(the_text, load_text(0x26b3), local_1, the_percent);
     draw_text(the_text, 0xd1, 0x17e, 0);
     if (redraw != 0) {
         show_area(0x16, 0x165, 0x230, 0x28);

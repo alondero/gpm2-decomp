@@ -35,4 +35,8 @@ extern int control_padding_0, control_padding_1, control_padding_2, control_padd
     control_padding_5, control_padding_6, control_padding_7, control_padding_8, control_padding_9,
     control_padding_10, control_padding_11, control_padding_12, control_padding_13;
 
+/* The value of the control that was just used, on a panel or on the page behind it. The compiler keeps the
+ * value of a conditional expression in a stack slot of its own. */
+#define chosen_value() (ui_mode == 10 ? panel_controls[panel_control].value : page_controls[active_control].value)
+
 #endif

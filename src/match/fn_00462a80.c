@@ -5,9 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "team.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
@@ -19,9 +20,6 @@ int sprintf();
 
 void draw_car_design_page(void)
 {
-    int format;
-    int format_2;
-    int this_format;
     char this_text [100];
     int local_8;
 
@@ -31,18 +29,12 @@ void draw_car_design_page(void)
         local_8 = local_8 - 1;
     }
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1d7e, &text_buffer, 0xff);
-    format = (int)&text_buffer;
-    sprintf(this_text, format, local_8);
+    sprintf(this_text, load_text(0x1d7e), local_8);
     draw_text(this_text, 0x14, 0x37, 6);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x1d7f, &text_buffer, 0xff);
-    this_format = (int)&text_buffer;
-    sprintf(this_text, this_format, local_8);
+    sprintf(this_text, load_text(0x1d7f), local_8);
     draw_text(this_text, 0x14, 0x47, 0);
-    LoadStringA(app_instance, 0x1d81, &text_buffer, 0xff);
-    format_2 = (int)&text_buffer;
-    sprintf(this_text, format_2, local_8,
+    sprintf(this_text, load_text(0x1d81), local_8,
         ((int)teams[player_team].chassis_percent < 100 ? (int)teams[player_team].chassis_percent : 100) > 0 ?
         ((int)teams[player_team].chassis_percent < 100 ? (int)teams[player_team].chassis_percent : 100) : 0);
     draw_text(this_text, 0x14, 0x92, 0);

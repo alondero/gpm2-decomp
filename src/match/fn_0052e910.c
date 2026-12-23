@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052e910.
 
+#include "text.h"
 #include "coverage.h"
 #include "window.h"
 #include "car.h"
@@ -39,17 +40,6 @@ extern int strcpy();
 
 void show_two_cars_message(void)
 {
-    int text_8;
-    int text_7;
-    int text_6;
-    int text_e;
-    int text_5;
-    int text_4;
-    int text_c;
-    int text_3;
-    int text_b;
-    int text_2;
-    int the_text;
     int the_car;
     int other_car_o;
     int kind_4;
@@ -96,29 +86,21 @@ void show_two_cars_message(void)
                 switch (kind_4) {
                 case 1:
                 case 2:
-                    LoadStringA(app_instance, 0x3ad3, (int)text_buffer, 0xff);
-                    the_text = (int)text_buffer;
-                    strcpy((int)&this_other_name, the_text);
+                    strcpy((int)&this_other_name, load_text(0x3ad3));
                     if (the_car > 2 && cars[the_car].position != 0) {
                     }
                     sprintf((int)name_2, "tvs\\end%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 3:
                     sprintf((int)name_2, "tvs\\over%c.pcx", teams[cars[the_car].team].livery + 0x41);
-                    LoadStringA(app_instance, 0x3ad4, (int)text_buffer, 0xff);
-                    text_2 = (int)text_buffer;
-                    strcpy((int)&this_other_name, text_2);
+                    strcpy((int)&this_other_name, load_text(0x3ad4));
                     break;
                 case 4:
-                    LoadStringA(app_instance, 0x3ad5, (int)text_buffer, 0xff);
-                    text_b = (int)text_buffer;
-                    strcpy((int)&this_other_name, text_b);
+                    strcpy((int)&this_other_name, load_text(0x3ad5));
                     sprintf((int)name_2, "tvs\\pits%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 5:
-                    LoadStringA(app_instance, 0x3ad6, (int)text_buffer, 0xff);
-                    text_3 = (int)text_buffer;
-                    strcpy((int)&this_other_name, text_3);
+                    strcpy((int)&this_other_name, load_text(0x3ad6));
                     if (rand() * 2 / 0x7fff == 0) {
                         sprintf((int)name_2, "tvs\\spin%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     }
@@ -127,21 +109,15 @@ void show_two_cars_message(void)
                     }
                     break;
                 case 6:
-                    LoadStringA(app_instance, 0x3ad7, (int)text_buffer, 0xff);
-                    text_c = (int)text_buffer;
-                    strcpy((int)&this_other_name, text_c);
+                    strcpy((int)&this_other_name, load_text(0x3ad7));
                     sprintf((int)name_2, "tvs\\end%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 8:
-                    LoadStringA(app_instance, 0x3ad8, (int)text_buffer, 0xff);
-                    text_4 = (int)text_buffer;
-                    strcpy((int)&this_other_name, text_4);
+                    strcpy((int)&this_other_name, load_text(0x3ad8));
                     sprintf((int)name_2, "tvs\\record_%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 0x11:
-                    LoadStringA(app_instance, 0x3b04, (int)text_buffer, 0xff);
-                    text_5 = (int)text_buffer;
-                    strcpy((int)&this_other_name, text_5);
+                    strcpy((int)&this_other_name, load_text(0x3b04));
                     sprintf((int)name_2, "tvs\\record_%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 0x10:
@@ -149,26 +125,18 @@ void show_two_cars_message(void)
                 case 7:
                 case 9:
                 case 0xa:
-                    LoadStringA(app_instance, 0x3ad9, (int)text_buffer, 0xff);
-                    text_e = (int)text_buffer;
-                    strcpy((int)&this_other_name, text_e);
+                    strcpy((int)&this_other_name, load_text(0x3ad9));
                     break;
                 case 0xc:
-                    LoadStringA(app_instance, 0x3adb, (int)text_buffer, 0xff);
-                    text_6 = (int)text_buffer;
-                    strcpy((int)&this_other_name, text_6);
+                    strcpy((int)&this_other_name, load_text(0x3adb));
                     sprintf((int)name_2, "tvs\\stall%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 0xf:
                     if (other_car_o != 0) {
-                        LoadStringA(app_instance, 0x3b36, (int)text_buffer, 0xff);
-                        text_7 = (int)text_buffer;
-                        strcpy((int)&this_other_name, text_7);
+                        strcpy((int)&this_other_name, load_text(0x3b36));
                     }
                     else {
-                        LoadStringA(app_instance, 0x3b37, (int)text_buffer, 0xff);
-                        text_8 = (int)text_buffer;
-                        strcpy((int)&this_other_name, text_8);
+                        strcpy((int)&this_other_name, load_text(0x3b37));
                     }
                     sprintf((int)name_2, "tvs\\over%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;

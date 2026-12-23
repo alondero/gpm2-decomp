@@ -5,11 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "team.h"
 
 extern int page_choice_1;
 extern int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern int panel_x;
 extern int app_instance;
@@ -24,42 +25,24 @@ int sprintf();
 
 void show_loan_amount_panel(int choice)
 {
-    char *this_slot0;
-    char *this_slot1;
-    char *this_slot2;
-    char *this_slot3;
-    char *this_slot4;
-    char *this_slot5;
     char this_text [80];
 
     page_choice_1 = choice;
     if (choice == 1) {
-        LoadStringA(app_instance, 0x2430, &text_buffer, 0xff);
-        this_slot0 = &text_buffer;
-        open_panel(this_slot0, 0x118, 0xb4, 2, (void *)draw_loan_amount_panel, (void *)loan_amount_panel_action);
+        open_panel(load_text(0x2430), 0x118, 0xb4, 2, (void *)draw_loan_amount_panel, (void *)loan_amount_panel_action);
     }
     else {
-        LoadStringA(app_instance, 0x2430, &text_buffer, 0xff);
-        this_slot1 = &text_buffer;
-        open_panel(this_slot1, 0x118, 0xaa, 2, (void *)draw_loan_amount_panel, (void *)loan_amount_panel_action);
+        open_panel(load_text(0x2430), 0x118, 0xaa, 2, (void *)draw_loan_amount_panel, (void *)loan_amount_panel_action);
     }
     panel_y = 0x82;
     panel_x = panel_y;
     if (choice == 1) {
-        LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-        this_slot2 = &text_buffer;
-        add_panel_control(0, this_slot2, 0, 0, 2, 0x6f, 1, 0, 0x4100);
-        LoadStringA(app_instance, 0x225e, &text_buffer, 0xff);
-        this_slot3 = &text_buffer;
-        add_panel_control(0, this_slot3, 0, 0, 3, 0x61, 1, 0, 0x5000);
+        add_panel_control(0, load_text(0x12f0), 0, 0, 2, 0x6f, 1, 0, 0x4100);
+        add_panel_control(0, load_text(0x225e), 0, 0, 3, 0x61, 1, 0, 0x5000);
     }
     else {
-        LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-        this_slot4 = &text_buffer;
-        add_panel_control(0, this_slot4, 0, 0, 2, 0x6f, 1, 0, 0x4100);
-        LoadStringA(app_instance, 0x225f, &text_buffer, 0xff);
-        this_slot5 = &text_buffer;
-        add_panel_control(0, this_slot5, 0, 0, 3, 0x6d, 1, 0, 0x5000);
+        add_panel_control(0, load_text(0x12f0), 0, 0, 2, 0x6f, 1, 0, 0x4100);
+        add_panel_control(0, load_text(0x225f), 0, 0, 3, 0x6d, 1, 0, 0x5000);
     }
     if (choice == 1) {
         sprintf(this_text, "%ld", largest_loan());

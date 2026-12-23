@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004dcd80.
 
+#include "text.h"
 #include "mail.h"
 #include "supplier.h"
 #include "team.h"
@@ -18,20 +19,6 @@ extern int sprintf();
 
 void draw_security_mail(int team)
 {
-    int format_2;
-    int text_7;
-    int text_6;
-    int text_5;
-    int text_4;
-    int format_l;
-    int text_2;
-    int the_text;
-    int this_format;
-    int text;
-    int format_6;
-    int format;
-    int text_l;
-    int this_text;
     int title_a;
     int c;
     char text_10[200];
@@ -40,65 +27,37 @@ void draw_security_mail(int team)
     c = 0x8c;
     switch (mail[team][page_choice_3].values[0]) {
     case 2:
-        LoadStringA(app_instance, 0x1018, (int)text_buffer, 0xff);
-        this_text = (int)text_buffer;
-        draw_text(this_text, 0x78, 0x64, 0);
-        LoadStringA(app_instance, 0x238d, (int)text_buffer, 0xff);
-        text_l = (int)text_buffer;
-        draw_text(text_l, 0x78, c, 0);
-        LoadStringA(app_instance, 0x22ad, (int)text_buffer, 0xff);
-        format = (int)text_buffer;
-        sprintf((int)text_10, format, (int)(security_firms[mail[team][page_choice_3].values[1]].name));
+        draw_text(load_text(0x1018), 0x78, 0x64, 0);
+        draw_text(load_text(0x238d), 0x78, c, 0);
+        sprintf((int)text_10, load_text(0x22ad), (int)(security_firms[mail[team][page_choice_3].values[1]].name));
         c += 0x10;
         p = draw_text((int)text_10, 0x78, c, 0);
         LoadStringA(app_instance, 0xa18, (int)title_buffer, 0xff);
         title_a = (int)title_buffer;
-        LoadStringA(app_instance, 0x22a2, (int)text_buffer, 0xff);
-        format_6 = (int)text_buffer;
-        sprintf((int)text_10, format_6, title_a);
+        sprintf((int)text_10, load_text(0x22a2), title_a);
         draw_text((int)text_10, 0x78, 0x57, 0);
         break;
     case 0:
-        LoadStringA(app_instance, 0x1018, (int)text_buffer, 0xff);
-        text = (int)text_buffer;
-        draw_text(text, 0x78, 0x64, 0);
-        LoadStringA(app_instance, 0x22a8, (int)text_buffer, 0xff);
-        this_format = (int)text_buffer;
-        sprintf((int)text_10, this_format, (int)(security_firms[mail[team][page_choice_3].values[1]].name));
+        draw_text(load_text(0x1018), 0x78, 0x64, 0);
+        sprintf((int)text_10, load_text(0x22a8), (int)(security_firms[mail[team][page_choice_3].values[1]].name));
         p = draw_text((int)text_10, 0x78, c, 0);
-        LoadStringA(app_instance, 0x22ab, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        draw_text(the_text, p, c, 0);
+        draw_text(load_text(0x22ab), p, c, 0);
         c += 0x10;
-        LoadStringA(app_instance, 0x22ac, (int)text_buffer, 0xff);
-        text_2 = (int)text_buffer;
-        draw_text(text_2, 0x78, c, 0);
+        draw_text(load_text(0x22ac), 0x78, c, 0);
         LoadStringA(app_instance, 0xa18, (int)title_buffer, 0xff);
         title_a = (int)title_buffer;
-        LoadStringA(app_instance, 0x22a2, (int)text_buffer, 0xff);
-        format_l = (int)text_buffer;
-        sprintf((int)text_10, format_l, title_a);
+        sprintf((int)text_10, load_text(0x22a2), title_a);
         draw_text((int)text_10, 0x78, 0x57, 0);
         break;
     case 1:
-        LoadStringA(app_instance, 0x1018, (int)text_buffer, 0xff);
-        text_4 = (int)text_buffer;
-        draw_text(text_4, 0x78, 0x64, 0);
-        LoadStringA(app_instance, 0x1019, (int)text_buffer, 0xff);
-        text_5 = (int)text_buffer;
-        draw_text(text_5, 0x78, c - 0x10, 0);
+        draw_text(load_text(0x1018), 0x78, 0x64, 0);
+        draw_text(load_text(0x1019), 0x78, c - 0x10, 0);
         c += 0x10;
-        LoadStringA(app_instance, 0x101a, (int)text_buffer, 0xff);
-        text_6 = (int)text_buffer;
-        draw_text(text_6, 0x78, c, 0);
+        draw_text(load_text(0x101a), 0x78, c, 0);
         c += 0x10;
-        LoadStringA(app_instance, 0x101b, (int)text_buffer, 0xff);
-        text_7 = (int)text_buffer;
-        draw_text(text_7, 0x78, c, 0);
+        draw_text(load_text(0x101b), 0x78, c, 0);
         title_a = *(int *)(security_adviser_names + teams[team].security_adviser * 4);
-        LoadStringA(app_instance, 0x101c, (int)text_buffer, 0xff);
-        format_2 = (int)text_buffer;
-        sprintf((int)text_10, format_2, title_a);
+        sprintf((int)text_10, load_text(0x101c), title_a);
         draw_text((int)text_10, 0x78, 0x57, 0);
         break;
     }

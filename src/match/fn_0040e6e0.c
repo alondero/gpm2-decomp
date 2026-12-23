@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern unsigned short game_options;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -14,24 +15,13 @@ int load_backdrop(char *name, int flags);
 
 void draw_advice_options_panel(void)
 {
-    char *the_slot0;
-    char *the_slot1;
-    char *the_slot2;
-    char *the_slot4;
-    char *this_slot3;
 
     load_backdrop("per_grp.pcx", 0x34);
     load_backdrop("td_pman.pcx", 0x34);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x12c3, &text_buffer, 0xff);
-    the_slot0 = &text_buffer;
-    draw_text(the_slot0, 0x127, 0x113, 0);
-    LoadStringA(app_instance, 0x12c4, &text_buffer, 0xff);
-    the_slot1 = &text_buffer;
-    draw_text(the_slot1, 0x127, 0x122, 0);
-    LoadStringA(app_instance, 0x12c5, &text_buffer, 0xff);
-    the_slot2 = &text_buffer;
-    draw_text(the_slot2, 0x127, 0x131, 0);
+    draw_text(load_text(0x12c3), 0x127, 0x113, 0);
+    draw_text(load_text(0x12c4), 0x127, 0x122, 0);
+    draw_text(load_text(0x12c5), 0x127, 0x131, 0);
     if (palette_is_black() != 0) {
         text_colour = 0x8e;
     }
@@ -39,13 +29,9 @@ void draw_advice_options_panel(void)
         text_colour = 100;
     }
     if ((game_options & 8) != 0) {
-        LoadStringA(app_instance, 0x23fb, &text_buffer, 0xff);
-        the_slot4 = &text_buffer;
-        draw_text(the_slot4, 0x127, 0x145, 0);
+        draw_text(load_text(0x23fb), 0x127, 0x145, 0);
     }
     else {
-        LoadStringA(app_instance, 0x23fc, &text_buffer, 0xff);
-        this_slot3 = &text_buffer;
-        draw_text(this_slot3, 0x127, 0x145, 0);
+        draw_text(load_text(0x23fc), 0x127, 0x145, 0);
     }
 }

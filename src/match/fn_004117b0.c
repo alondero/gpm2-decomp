@@ -3,14 +3,15 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 typedef int code();
 
 extern unsigned int network_mode;
 extern unsigned char session_type;
 extern char session_started;
-extern unsigned char text_buffer;
-extern unsigned char title_buffer;
+extern unsigned char text_buffer[];
+extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
 int no_key_action(void);
@@ -27,14 +28,8 @@ int close_windows(void);
 void confirm_restart(void)
 {
     int iVar1;
-    int title_k;
-    int text_7;
 
-    LoadStringA(app_instance, 0x12ed, &title_buffer, 0xff);
-    title_k = (int)&title_buffer;
-    LoadStringA(app_instance, 0x12ec, &text_buffer, 0xff);
-    text_7 = (int)&text_buffer;
-    if (show_message(main_window, text_7, title_k, 0x31) == 1) {
+    if (show_message(main_window, load_text(0x12ec), load_title(0x12ed), 0x31) == 1) {
         if (network_mode != 0) {
             leave_link_game(0);
         }

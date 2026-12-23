@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a68a0.
 
+#include "text.h"
 #include "transport.h"
 #include "sponsor.h"
 #include "driver.h"
@@ -55,14 +56,6 @@ extern int rand();
 
 void transport_page_action(void)
 {
-    int text_3;
-    int title_8;
-    int text_2;
-    int title_7;
-    int the_text;
-    int title;
-    int text;
-    int title_4;
     unsigned char hospitality_2;
     struct {
         short data;
@@ -138,40 +131,24 @@ void transport_page_action(void)
         return;
     case 0x16:
         if (team_transport[page_choice_1].taken[4] < 2 && team_transport[page_choice_1].available[4] >= 2) {
-            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            title_4 = (int)title_buffer;
-            LoadStringA(app_instance, 0x2401, (int)text_buffer, 0xff);
-            text = (int)text_buffer;
-            show_message(main_window, text, title_4, 0);
+            show_message(main_window, load_text(0x2401), load_title(0x2404), 0);
             return;
         }
         if (team_transport[page_choice_1].taken[3] < 2 && team_transport[page_choice_1].available[3] >= 2) {
-            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            title = (int)title_buffer;
-            LoadStringA(app_instance, 0x2402, (int)text_buffer, 0xff);
-            the_text = (int)text_buffer;
-            show_message(main_window, the_text, title, 0);
+            show_message(main_window, load_text(0x2402), load_title(0x2404), 0);
             return;
         }
         if (team_transport[page_choice_1].available[0] + team_transport[page_choice_1].available[1] + team_transport[page_choice_1].available[2] <= 0xb) {
         }
         else {
             if (team_transport[page_choice_1].taken[0] + team_transport[page_choice_1].taken[1] + team_transport[page_choice_1].taken[2] < 0xb) {
-                LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                title_7 = (int)title_buffer;
-                LoadStringA(app_instance, 0x2403, (int)text_buffer, 0xff);
-                text_2 = (int)text_buffer;
-                show_message(main_window, text_2, title_7, 0);
+                show_message(main_window, load_text(0x2403), load_title(0x2404), 0);
                 return;
             }
         }
         unsaved_changes = 1;
         if (teams[page_choice_1].cash < cost_of_transport(page_choice_1)) {
-            LoadStringA(app_instance, 0x1c5a, (int)title_buffer, 0xff);
-            title_8 = (int)title_buffer;
-            LoadStringA(app_instance, 0x1c59, (int)text_buffer, 0xff);
-            text_3 = (int)text_buffer;
-            show_message_box(main_window, text_3, title_8, 0x30);
+            show_message_box(main_window, load_text(0x1c59), load_title(0x1c5a), 0x30);
             team_transport[page_choice_1].flags = team_transport[page_choice_1].flags | 1;
         }
         share_out_staff();

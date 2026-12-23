@@ -5,9 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 
-extern char text_buffer;
-extern char title_buffer;
+extern char text_buffer[];
+extern char title_buffer[];
 extern int app_instance;
 extern short game_difficulty;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
@@ -18,19 +19,13 @@ int sprintf();
 
 void draw_team_selection_panel(void)
 {
-    int title;
-    int format_2;
     int h;
     char text [300];
 
     h = 0;
     draw_panel_title(0);
     frame_controls(2, 0xe, 1);
-    LoadStringA(app_instance, (int)game_difficulty + 0x1cbb, &title_buffer, 0xff);
-    title = (int)&title_buffer;
-    LoadStringA(app_instance, 0x1ac6, &text_buffer, 0xff);
-    format_2 = (int)&text_buffer;
-    sprintf(text, format_2, title);
+    sprintf(text, load_text(0x1ac6), load_title((int)game_difficulty + 0x1cbb));
     draw_panel_text(text, 0x14, 0x10e, 0, 0xdc);
     for (; h < 0xd; h = h + 1) {
         draw_team_selection_row(h, 0);

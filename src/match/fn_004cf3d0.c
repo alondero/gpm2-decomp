@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "event.h"
 #include "driver.h"
 
 extern unsigned char event_index;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern unsigned int app_instance;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
@@ -21,7 +22,6 @@ int contract_expired_panel_action(void);
 void show_contract_expired_panel(void)
 {
     int driver_index;
-    int title;
 
     driver_index = find_driver((int)player_team, events[(unsigned int)event_index].values[1]) - 1;
     if ((events[(unsigned int)event_index].kind == 17) &&
@@ -29,9 +29,7 @@ void show_contract_expired_panel(void)
         next_event();
     }
     else {
-        LoadStringA(app_instance, 0x1b6c, &text_buffer, 0xff);
-        title = (int)&text_buffer;
-        open_panel(title, 0x1e0, 0x100, 0, draw_contract_expired_panel, contract_expired_panel_action);
+        open_panel(load_text(0x1b6c), 0x1e0, 0x100, 0, draw_contract_expired_panel, contract_expired_panel_action);
         add_panel_buttons(1);
         show_panel(0);
     }

@@ -1,8 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00477fe0.
 
+#include "text.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
@@ -18,47 +25,25 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 void draw_research_projects_page(void)
 {
     int local_8;
-    int text_e;
     int local_9;
-    int text_b;
-    int text_5;
-    int text_2;
-    int text_8;
-    int text_c;
-    int text;
-    int the_text;
     int p;
     int line_progress_n;
     int f;
     int d;
-    int text_3;
-    int text_4;
-    int text_7;
     int local_17;
-    int text_6;
     int e;
     int c;
 
     d = 0x6b;
     draw_page_background(0x62);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x17ed, (int)text_buffer, 0xff);
-    text = (int)text_buffer;
-    c = draw_text(text, 0x28, 0x32, 4) + 0xa;
-    LoadStringA(app_instance, 0x3afd, (int)text_buffer, 0xff);
-    the_text = (int)text_buffer;
-    draw_text(the_text, c, 0x32, 6);
+    c = draw_text(load_text(0x17ed), 0x28, 0x32, 4) + 0xa;
+    draw_text(load_text(0x3afd), c, 0x32, 6);
     text_colour = 0x64;
-    LoadStringA(app_instance, 0x26c6, (int)text_buffer, 0xff);
-    text_2 = (int)text_buffer;
-    draw_text(text_2, 0xad, 0x56, 0);
-    LoadStringA(app_instance, 0x26c7, (int)text_buffer, 0xff);
-    text_b = (int)text_buffer;
-    draw_text(text_b, 0x10e, 0x56, 0);
+    draw_text(load_text(0x26c6), 0xad, 0x56, 0);
+    draw_text(load_text(0x26c7), 0x10e, 0x56, 0);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x26be, (int)text_buffer, 0xff);
-    text_3 = (int)text_buffer;
-    draw_text(text_3, 0x28, 0x46, 0);
+    draw_text(load_text(0x26be), 0x28, 0x46, 0);
     for (f = 0; f < 9; f++) {
         line_progress_n = teams[player_team].line_progress[f] / 0xa;
         if (line_progress_n != 0) {
@@ -73,14 +58,10 @@ void draw_research_projects_page(void)
         else {
             text_colour = 0xb;
             if (((short *)(&teams[player_team].line_share[0].line[0]))[f] != 0 || ((short *)(&teams[player_team].line_share[1].line[0]))[f] != 0 || ((short *)(&teams[player_team].line_share[2].line[0]))[f] != 0) {
-                LoadStringA(app_instance, 0x3b67, (int)text_buffer, 0xff);
-                text_c = (int)text_buffer;
-                draw_text(text_c, 0xae, d - 3, 0);
+                draw_text(load_text(0x3b67), 0xae, d - 3, 0);
             }
             else {
-                LoadStringA(app_instance, 0x26cc, (int)text_buffer, 0xff);
-                text_4 = (int)text_buffer;
-                draw_text(text_4, 0xae, d + 2, 0);
+                draw_text(load_text(0x26cc), 0xae, d + 2, 0);
             }
         }
         c = 0x10e;
@@ -98,15 +79,11 @@ void draw_research_projects_page(void)
             if (p == 0) {
                 text_colour = 0xb;
                 if (local_17 == 0) {
-                    LoadStringA(app_instance, 0x26c8, (int)text_buffer, 0xff);
-                    text_5 = (int)text_buffer;
-                    draw_text(text_5, c + 2, d + 2, 0);
+                    draw_text(load_text(0x26c8), c + 2, d + 2, 0);
                 }
                 else {
                     if ((unsigned int)local_17 <= 0) {
-                        LoadStringA(app_instance, 0x26c9, (int)text_buffer, 0xff);
-                        text_e = (int)text_buffer;
-                        draw_text(text_e, c + 2, d + 2, 0);
+                        draw_text(load_text(0x26c9), c + 2, d + 2, 0);
                     }
                     else {
                         local_17 = (unsigned int)local_17 / 0xa;
@@ -130,13 +107,7 @@ void draw_research_projects_page(void)
     draw_department_bar(2, 0x13b, 0x1ab, 0, 0);
     draw_department_bar(1, 0x1b3, 0x1ab, 0, 0);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x1c53, (int)text_buffer, 0xff);
-    text_6 = (int)text_buffer;
-    draw_text(text_6, 0xc3, 0x19b, 0);
-    LoadStringA(app_instance, 0x1c55, (int)text_buffer, 0xff);
-    text_7 = (int)text_buffer;
-    draw_text(text_7, 0x13b, 0x19b, 0);
-    LoadStringA(app_instance, 0x1c54, (int)text_buffer, 0xff);
-    text_8 = (int)text_buffer;
-    draw_text(text_8, 0x1b3, 0x19b, 0);
+    draw_text(load_text(0x1c53), 0xc3, 0x19b, 0);
+    draw_text(load_text(0x1c55), 0x13b, 0x19b, 0);
+    draw_text(load_text(0x1c54), 0x1b3, 0x19b, 0);
 }

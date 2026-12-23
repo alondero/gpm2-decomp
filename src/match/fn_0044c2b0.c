@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern int notice_window;
@@ -10,7 +11,7 @@ extern int network_player;
 extern int page_choice_1;
 extern unsigned char chosen_link_team;
 extern int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int panel_x;
 extern int main_window;
 extern int app_instance;
@@ -29,24 +30,18 @@ int store_window(int window, unsigned int handle);
 
 void show_link_team_selection_panel(void)
 {
-    int title;
-    int label;
     int value_2;
 
     value_2 = 0;
     chosen_link_team = 0xff;
     page_choice_1 = network_player;
     teams[0].control = 0;
-    LoadStringA(app_instance, 0x1ac3, &text_buffer, 0xff);
-    title = (int)&text_buffer;
-    open_panel(title, 0x158, 0x140, 0, draw_link_team_selection_panel, link_team_selection_panel_action);
+    open_panel(load_text(0x1ac3), 0x158, 0x140, 0, draw_link_team_selection_panel, link_team_selection_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
     add_customise_buttons(2);
-    LoadStringA(app_instance, 0x3b23, &text_buffer, 0xff);
-    label = (int)&text_buffer;
-    add_panel_control(0, label, 0x19, 0x10e, 4, 0x6c, 1, 0, 0);
+    add_panel_control(0, load_text(0x3b23), 0x19, 0x10e, 4, 0x6c, 1, 0, 0);
     if (network_player != 0) {
         disable_control(panel_control_count - 1);
     }

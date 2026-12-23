@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00534030.
 
+#include "text.h"
 #include "network.h"
 
 extern char app_title[];
@@ -80,8 +81,6 @@ __declspec(dllimport) int wsprintfA();
 
 int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, int param_5, int data, int param_7, int param_8)
 {
-    int the_text;
-    int text_2;
     int this_result;
     int this_machine;
 #pragma pack(push, 1)
@@ -125,12 +124,8 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
             case 4:
                 DdeGetData(data, (int)link_machines, link_machine_size << 2, 0);
                 if (link_machines[0].name[0] == 0) {
-                    LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
-                    text_2 = (int)text_buffer;
-                    strcpy((int)text, text_2);
-                    LoadStringA(app_instance, 0x3b53, (int)text_buffer, 0xff);
-                    the_text = (int)text_buffer;
-                    strcpy((int)title_4, the_text);
+                    strcpy((int)text, load_text(0x3b52));
+                    strcpy((int)title_4, load_text(0x3b53));
                     dde_message_window = show_message_window((int)text, (int)title_4);
                     DdeClientTransaction(0, 0, dde_conversation, teams_topic, 1, 0x8048, -1, 0);
                     DdeClientTransaction(0, 0, dde_conversation, here_we_go_topic, 1, 0x8048, -1, 0);

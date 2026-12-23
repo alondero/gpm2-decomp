@@ -7,10 +7,11 @@
 #include <windows.h>
 #undef strchr
 #undef strcpy
+#include "text.h"
 #include "control.h"
 
 extern char text_colour;
-extern char title_buffer;
+extern char title_buffer[];
 extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
@@ -23,7 +24,6 @@ int strcpy();
 
 void draw_signed_driver(unsigned int team, int seat, int redraw)
 {
-    int title_8;
     int first_8;
     int right_3;
     int iVar1c_2;
@@ -43,9 +43,7 @@ void draw_signed_driver(unsigned int team, int seat, int redraw)
     driver_2 = 0xffffffff;
     driver_2 = signed_person(team, seat);
     if (driver_2 == -1) {
-        LoadStringA(app_instance, 0x21ff, &title_buffer, 0xff);
-        title_8 = (int)&title_buffer;
-        draw_text(title_8, iVar1c_2, 0x192, 0);
+        draw_text(load_title(0x21ff), iVar1c_2, 0x192, 0);
     }
     else {
         if (strchr((char *)driver_name(driver_2), 0x20) == (char *)0x0) {

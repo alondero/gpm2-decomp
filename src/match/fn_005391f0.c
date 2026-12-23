@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005391f0.
 
+#include "text.h"
 #include "network.h"
 
 extern char app_title[];
@@ -38,7 +39,6 @@ extern int sprintf();
 
 void receive_link_packet(int packet)
 {
-    int this_format;
     char unused_17[4];
     int local_1a8;
     char unused_16[200];
@@ -64,9 +64,7 @@ void receive_link_packet(int packet)
         release_input();
         local_8 = read_session_details();
         if (local_8 >= 0) {
-            LoadStringA(app_instance, 0x3e98, (int)text_buffer, 0xff);
-            this_format = (int)text_buffer;
-            sprintf((int)packet_2.text, this_format, *(int *)(session_details + 0x30));
+            sprintf((int)packet_2.text, load_text(0x3e98), *(int *)(session_details + 0x30));
             show_message(main_window, (int)packet_2.text, app_title, 0);
         }
         stop_link_play();

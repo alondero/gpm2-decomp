@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00463a80.
 
+#include "text.h"
 #include "part.h"
 #include "control.h"
 #include "team.h"
@@ -49,11 +50,7 @@ void acquire_part_panel_action(void)
 {
     char text_9[200];
     int amount;
-    int this_text;
-    int this_format;
-    int this_title;
     int cost_4;
-    int format;
 
     switch (panel_control) {
     case 0:
@@ -83,14 +80,10 @@ void acquire_part_panel_action(void)
                 }
             }
             asking_price = cost_4;
-            LoadStringA(app_instance, 0x1f38, (int)text_buffer, 0xff);
-            format = (int)text_buffer;
-            sprintf((int)text_9, format, prefixed_money_text("", asking_price));
+            sprintf((int)text_9, load_text(0x1f38), prefixed_money_text("", asking_price));
             text_colour = 0xb;
             draw_text((int)text_9, 0xaf, 0x140, 0);
-            LoadStringA(app_instance, 0x12f5, (int)text_buffer, 0xff);
-            this_text = (int)text_buffer;
-            strcpy((int)panel_text, this_text);
+            strcpy((int)panel_text, load_text(0x12f5));
             panel_controls[0].key = 0x6e;
             enable_control(0, 1);
             enable_control(1, 1);
@@ -107,12 +100,8 @@ void acquire_part_panel_action(void)
                 show_news_flash_page(0x20, amount, (int)return_to_main_page_after_news);
             }
             else {
-                LoadStringA(app_instance, 0x1f39, (int)text_buffer, 0xff);
-                this_format = (int)text_buffer;
-                sprintf((int)text_9, this_format, (int)(team_names + teams[page_choice_1].name * 0x14));
-                LoadStringA(app_instance, 0x1ede, (int)title_buffer, 0xff);
-                this_title = (int)title_buffer;
-                show_message(main_window, (int)text_9, this_title, 0);
+                sprintf((int)text_9, load_text(0x1f39), (int)(team_names + teams[page_choice_1].name * 0x14));
+                show_message(main_window, (int)text_9, load_title(0x1ede), 0);
                 send_news(0x21, page_choice_1, 0);
                 send_mail(page_choice_1, 0, 8, -1);
             }

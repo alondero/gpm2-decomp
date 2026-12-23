@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int panel_x;
 extern unsigned int panel_height;
 extern unsigned int app_instance;
@@ -16,7 +17,6 @@ int fill_area(int x, int y, int width, int height, int colour);
 
 void draw_choose_seat_panel(void)
 {
-    int the_text;
 
     int i;
 
@@ -25,8 +25,6 @@ void draw_choose_seat_panel(void)
     draw_bevel(panel_x, panel_y, panel_width + panel_x, panel_height + panel_y, 10,
         10, 0);
     for (; i < 3; i = i + 1) {
-        LoadStringA(app_instance, i + 0x134, &text_buffer, 0xff);
-        the_text = (int)&text_buffer;
-        draw_panel_text(the_text, 8, i * 0x10 + 5, 0, 0xdc);
+        draw_panel_text(load_text(i + 0x134), 8, i * 0x10 + 5, 0, 0xdc);
     }
 }

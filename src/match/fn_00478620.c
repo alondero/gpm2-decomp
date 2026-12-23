@@ -15,7 +15,6 @@ int show_research_project_page(void);
 
 void research_projects_page_action(void)
 {
-    int control_value;
 
     switch(active_control) {
     case 0:
@@ -34,13 +33,7 @@ void research_projects_page_action(void)
         show_staff_time_panel(1);
         break;
     default:
-        if (ui_mode == '\n') {
-            control_value = panel_controls[panel_control].value;
-        }
-        else {
-            control_value = page_controls[active_control].value;
-        }
-        if (control_value >= 100) {
+        if (chosen_value() >= 100) {
             icon_bar_action();
         }
         else {

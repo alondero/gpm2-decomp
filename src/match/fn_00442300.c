@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "track.h"
 
 extern short page_context;
 extern char tick_cross_pictures;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -23,7 +24,6 @@ char * trim_name(char *name, char *trimmed);
 
 void draw_choose_circuit_page(void)
 {
-    char *slots_k[18];
     int i;
     int the_right;
     int the_counter;
@@ -49,88 +49,52 @@ void draw_choose_circuit_page(void)
     if (page_context == 0) {
         j = 0x28;
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x1220, &text_buffer, 0xff);
-        slots_k[17] = &text_buffer;
-        the_width = draw_text(slots_k[17], 0x21, 0x1b, 4);
-        LoadStringA(app_instance, 0x1221, &text_buffer, 0xff);
-        slots_k[16] = &text_buffer;
-        draw_text(slots_k[16], the_width + 4, 0x1b, 4);
+        the_width = draw_text(load_text(0x1220), 0x21, 0x1b, 4);
+        draw_text(load_text(0x1221), the_width + 4, 0x1b, 4);
         j = 0x46;
-        LoadStringA(app_instance, 0x3b0c, &text_buffer, 0xff);
-        slots_k[15] = &text_buffer;
-        draw_text(slots_k[15], the_right, j, 4);
+        draw_text(load_text(0x3b0c), the_right, j, 4);
         j = j + 0x10;
         text_colour = 0xdc;
         j = j + 0x20;
-        LoadStringA(app_instance, 0x1222, &text_buffer, 0xff);
-        slots_k[14] = &text_buffer;
-        draw_text(slots_k[14], the_right, j, 0);
+        draw_text(load_text(0x1222), the_right, j, 0);
         j = j + 0x20;
-        LoadStringA(app_instance, 0x1223, &text_buffer, 0xff);
-        slots_k[13] = &text_buffer;
-        draw_text(slots_k[13], the_right, j, 0);
+        draw_text(load_text(0x1223), the_right, j, 0);
         j = j + 0x20;
-        LoadStringA(app_instance, 0x1224, &text_buffer, 0xff);
-        slots_k[12] = &text_buffer;
-        draw_text(slots_k[12], the_right, j, 0);
+        draw_text(load_text(0x1224), the_right, j, 0);
         j = j + 0x20;
-        LoadStringA(app_instance, 0x3b00, &text_buffer, 0xff);
-        slots_k[11] = &text_buffer;
-        draw_text(slots_k[11], the_right, j, 0);
+        draw_text(load_text(0x3b00), the_right, j, 0);
         j = j + 0x10;
         j = j + 0x20;
-        LoadStringA(app_instance, 0x1227, &text_buffer, 0xff);
-        slots_k[10] = &text_buffer;
-        draw_text(slots_k[10], the_right, j, 0);
+        draw_text(load_text(0x1227), the_right, j, 0);
         j = j + 0x10;
         j = j + 0x20;
-        LoadStringA(app_instance, 0x1225, &text_buffer, 0xff);
-        slots_k[9] = &text_buffer;
-        draw_text(slots_k[9], the_right, j, 0);
+        draw_text(load_text(0x1225), the_right, j, 0);
         j = j + 0x10;
-        LoadStringA(app_instance, 0x1226, &text_buffer, 0xff);
-        slots_k[8] = &text_buffer;
-        draw_text(slots_k[8], the_right + 0x14, j, 0);
+        draw_text(load_text(0x1226), the_right + 0x14, j, 0);
     }
     else {
         j = 0x26;
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x1d88, &text_buffer, 0xff);
-        slots_k[7] = &text_buffer;
-        draw_text(slots_k[7], 0x21, 0x1b, 4);
+        draw_text(load_text(0x1d88), 0x21, 0x1b, 4);
         j = 0x46;
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x3b0c, &text_buffer, 0xff);
-        slots_k[6] = &text_buffer;
-        draw_text(slots_k[6], the_right, j, 4);
+        draw_text(load_text(0x3b0c), the_right, j, 4);
         j = j + 0x10;
         text_colour = 0xdc;
         j = j + 0x20;
-        LoadStringA(app_instance, 0x1d89, &text_buffer, 0xff);
-        slots_k[5] = &text_buffer;
-        draw_text(slots_k[5], the_right, j, 0);
+        draw_text(load_text(0x1d89), the_right, j, 0);
         j = j + 0x20;
-        LoadStringA(app_instance, 0x1223, &text_buffer, 0xff);
-        slots_k[4] = &text_buffer;
-        draw_text(slots_k[4], the_right, j, 0);
+        draw_text(load_text(0x1223), the_right, j, 0);
         j = j + 0x20;
-        LoadStringA(app_instance, 0x1224, &text_buffer, 0xff);
-        slots_k[3] = &text_buffer;
-        draw_text(slots_k[3], the_right, j, 0);
+        draw_text(load_text(0x1224), the_right, j, 0);
         j = j + 0x20;
-        LoadStringA(app_instance, 0x3b00, &text_buffer, 0xff);
-        slots_k[2] = &text_buffer;
-        draw_text(slots_k[2], the_right, j, 0);
+        draw_text(load_text(0x3b00), the_right, j, 0);
         j = j + 0x10;
         j = j + 0x20;
-        LoadStringA(app_instance, 0x1227, &text_buffer, 0xff);
-        slots_k[1] = &text_buffer;
-        draw_text(slots_k[1], the_right, j, 0);
+        draw_text(load_text(0x1227), the_right, j, 0);
         j = j + 0x10;
         j = j + 0x20;
-        LoadStringA(app_instance, 0x1d8a, &text_buffer, 0xff);
-        slots_k[0] = &text_buffer;
-        draw_text(slots_k[0], the_right, j, 0);
+        draw_text(load_text(0x1d8a), the_right, j, 0);
     }
     redraw_circuit(0);
 }

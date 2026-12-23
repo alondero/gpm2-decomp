@@ -7,26 +7,27 @@
 #include <windows.h>
 #undef atoi
 #undef sprintf
+#include "text.h"
 #include "control.h"
 #include "car.h"
 #include "chassis.h"
 #include "team.h"
 
-extern int testing_car;
-extern int test_seat;
-extern short ticks_between_cars;
-extern short race_view_on;
-extern short cars_on_track;
-extern char page_text;
-extern char text_buffer;
-extern short player_team;
-extern char title_buffer;
-extern int main_window;
-extern int app_instance;
-extern int window_handle;
-extern int control_count;
-extern int current_window;
 extern unsigned char *component_names;
+extern int current_window;
+extern int control_count;
+extern int window_handle;
+extern int app_instance;
+extern int main_window;
+extern char title_buffer[];
+extern short player_team;
+extern char text_buffer[];
+extern char page_text;
+extern short cars_on_track;
+extern short race_view_on;
+extern short ticks_between_cars;
+extern int test_seat;
+extern int testing_car;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int draw_control(int control, unsigned int flags);
 int work_out_performance(int for_race);
@@ -45,19 +46,11 @@ int sprintf();
 void start_test_run(void)
 {
     int best_index_8;
-    char *the_none_body;
-    char *repair_body_6;
     int this_durability;
-    char *high_body_7;
     int the_best;
-    char *low_body_7;
-    char *this_high_caption;
     int other_car;
-    char *the_repair_caption;
-    char *none_caption_2;
     int e;
     char this_text[200];
-    char *the_low_caption;
 
     other_car = (int)player_team;
     the_best = 0x65;
@@ -71,41 +64,25 @@ void start_test_run(void)
         }
     }
     if (this_durability > 100) {
-        LoadStringA(app_instance, 0x68, &title_buffer, 0xff);
-        this_high_caption = &title_buffer;
-        LoadStringA(app_instance, 0x2734, &text_buffer, 0xff);
-        high_body_7 = &text_buffer;
-        show_message(main_window, high_body_7, this_high_caption, 0);
+        show_message(main_window, load_text(0x2734), load_title(0x68), 0);
         this_durability = 100;
     }
     else {
         if (this_durability < 3) {
-            LoadStringA(app_instance, 0x68, &title_buffer, 0xff);
-            the_low_caption = &title_buffer;
-            LoadStringA(app_instance, 0x2746, &text_buffer, 0xff);
-            low_body_7 = &text_buffer;
-            show_message(main_window, low_body_7, the_low_caption, 0);
+            show_message(main_window, load_text(0x2746), load_title(0x68), 0);
             this_durability = 3;
         }
         else {
             if (the_best == 0) {
-                LoadStringA(app_instance, 0x2736, &text_buffer, 0xff);
-                the_none_body = &text_buffer;
-                sprintf(this_text, the_none_body, (&component_names)[best_index_8]);
-                LoadStringA(app_instance, 0x68, &title_buffer, 0xff);
-                none_caption_2 = &title_buffer;
-                show_message(main_window, this_text, none_caption_2, 0);
+                sprintf(this_text, load_text(0x2736), (&component_names)[best_index_8]);
+                show_message(main_window, this_text, load_title(0x68), 0);
                 return;
             }
             else {
                 if (this_durability > the_best) {
-                    LoadStringA(app_instance, 0x2735, &text_buffer, 0xff);
-                    repair_body_6 = &text_buffer;
-                    sprintf(this_text, repair_body_6, (&component_names)[best_index_8], this_durability,
+                    sprintf(this_text, load_text(0x2735), (&component_names)[best_index_8], this_durability,
                         the_best);
-                    LoadStringA(app_instance, 0x68, &title_buffer, 0xff);
-                    the_repair_caption = &title_buffer;
-                    show_message(main_window, this_text, the_repair_caption, 0);
+                    show_message(main_window, this_text, load_title(0x68), 0);
                     this_durability = the_best;
                 }
             }

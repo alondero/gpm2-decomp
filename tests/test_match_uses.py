@@ -23,6 +23,11 @@ class Uses(unittest.TestCase):
     def test_unknown_string_numbers_are_marked(self):
         self.assertIn('<<"?">>', match_uses.annotated("LoadStringA(app_instance, 0x1a90, text_buffer, 0xff);", {}))
 
+    def test_string_numbers_inside_a_call_are_read_too(self):
+        line = match_uses.annotated("    show_message(1, load_text(7), load_title(0x12ef), 0);", {7: "Sure?", 0x12ef: "Quit"})
+        self.assertIn("Sure?", line)
+        self.assertIn("Quit", line)
+
     @unittest.skipUnless((ROOT / "GPM2" / "GPM2.EXE").exists(), "needs the oracle")
     def test_string_table_of_the_oracle(self):
         strings = match_uses.string_table((ROOT / "GPM2" / "GPM2.EXE").read_bytes())

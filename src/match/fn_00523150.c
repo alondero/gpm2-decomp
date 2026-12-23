@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00523150.
 
+#include "text.h"
+
 extern unsigned char text_buffer[];
 extern int main_window;
 extern int app_instance;
@@ -13,23 +15,14 @@ void add_system_menu(void)
 {
     int menu_8;
     int mm;
-    int this_text;
-    int the_text;
-    int text;
 
     menu_8 = GetSystemMenu(main_window, 1);
     menu_8 = GetSystemMenu(main_window, 0);
     InsertMenuA(menu_8, 6, 0xc00, 0, "");
     mm = LoadMenuA(app_instance, 0x84);
-    LoadStringA(app_instance, 0x2524, (char *)text_buffer, 0xff);
-    this_text = (int)text_buffer;
-    InsertMenuA(menu_8, 6, 0x410, mm, this_text);
+    InsertMenuA(menu_8, 6, 0x410, mm, load_text(0x2524));
     mm = LoadMenuA(app_instance, 0x81);
-    LoadStringA(app_instance, 0x2523, (char *)text_buffer, 0xff);
-    text = (int)text_buffer;
-    InsertMenuA(menu_8, 6, 0x410, mm, text);
+    InsertMenuA(menu_8, 6, 0x410, mm, load_text(0x2523));
     mm = LoadMenuA(app_instance, 0x83);
-    LoadStringA(app_instance, 0x2522, (char *)text_buffer, 0xff);
-    the_text = (int)text_buffer;
-    InsertMenuA(menu_8, 6, 0x410, mm, the_text);
+    InsertMenuA(menu_8, 6, 0x410, mm, load_text(0x2522));
 }

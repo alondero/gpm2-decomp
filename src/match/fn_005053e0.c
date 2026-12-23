@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005053e0.
 
+#include "text.h"
+
 extern char message_text_left[];
 extern int message_text_top;
 extern int message_text_right;
@@ -58,8 +60,6 @@ extern int strlen();
 
 int __stdcall message_window_proc(int handle, int message, int wparam, int lparam)
 {
-    int format_2;
-    int text_7;
     int local_50;
     int local_4c;
     int local_2;
@@ -152,9 +152,7 @@ int __stdcall message_window_proc(int handle, int message, int wparam, int lpara
         break;
     case 1:
         centre_window(handle, main_window);
-        LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
-        text_7 = (int)text_buffer;
-        strcpy((int)text_2, text_7);
+        strcpy((int)text_2, load_text(0x12f0));
         message_window_button = CreateWindowExA(0, "button", (int)text_2, 0x40000001, 0, 0, 0x4b, 0x14, handle, 0, GetWindowLongA(main_window, -6), 0);
         GetWindowRect(message_window_button, (int)message_button_left);
         message_button_width = message_button_right - *(int *)message_button_left;
@@ -165,9 +163,7 @@ int __stdcall message_window_proc(int handle, int message, int wparam, int lpara
             GetTextMetricsA(dc_2, (int)message_window_metrics);
             local_2 = lparam & 0xffff;
             local_4c = (unsigned int)lparam >> 0x10 & 0xffff;
-            LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
-            format_2 = (int)text_buffer;
-            sprintf((int)text_2, format_2);
+            sprintf((int)text_2, load_text(0x12f0));
             GetTextExtentPoint32A(dc_2, (int)text_2, strlen((int)text_2), (int)&text_size_8);
             local_50 = text_size_8 * 2 + 0x14;
             SetWindowPos(message_window_button, 0, (local_2 - message_button_width) / 2, local_4c - (*(int *)message_window_metrics + 0xf), local_50 + 0xa, *(int *)message_window_metrics + 0xa, 4);

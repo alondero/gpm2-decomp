@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern unsigned char team_names;
 extern unsigned int common_button_pictures;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int control_pictures;
 extern unsigned short player_team;
 extern int graphics_buffer;
@@ -25,8 +26,6 @@ int add_text_field(int left, int top, int right, int bottom, int text_y, unsigne
 
 void show_quick_start_page(void)
 {
-    int the_label;
-    int label;
 
     player_team = 0;
     load_file("compicon.edy", graphics_buffer, 0xa000);
@@ -37,11 +36,7 @@ void show_quick_start_page(void)
     add_control(3, "", 500, 0x199, 2, 0x401b, 1, 9, 0);
     add_text_field(0x1c, 0x68, 0x9c, 0x7b, 0, 9, &team_names + (unsigned int)teams[0].name * 0x14, 8);
     add_text_field(0xa6, 0x68, 299, 0x7b, 0, 0x11, (&manager_names)[teams[0].manager], 8);
-    LoadStringA(app_instance, 0x125f, &text_buffer, 0xff);
-    the_label = (int)&text_buffer;
-    add_control(3, the_label, 0xa6, 0x8c, 3, 0x6c, 8, 0, 0);
-    LoadStringA(app_instance, 0x1260, &text_buffer, 0xff);
-    label = (int)&text_buffer;
-    add_control(3, label, 0x1c, 0x8c, 4, 0x73, 1, 0, 0);
+    add_control(3, load_text(0x125f), 0xa6, 0x8c, 3, 0x6c, 8, 0, 0);
+    add_control(3, load_text(0x1260), 0x1c, 0x8c, 4, 0x73, 1, 0, 0);
     show_page(0);
 }

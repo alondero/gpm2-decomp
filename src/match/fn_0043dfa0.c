@@ -5,12 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 
 extern char points_for_place;
 extern short points_for_fastest_lap;
 extern short points_for_pole;
 extern int panel_y;
-extern char text_buffer;
+extern char text_buffer[];
 extern int panel_x;
 extern int app_instance;
 extern int scratch_buffer;
@@ -28,12 +29,9 @@ void show_winning_points_panel(void)
     int i;
     int *scratch_buffer_4;
     char the_text[12];
-    int this_address;
 
     scratch_buffer_4 = scratch_buffer;
-    LoadStringA(app_instance, 0x1194, &text_buffer, 0xff);
-    this_address = (int)&text_buffer;
-    open_panel(this_address, 0x158, 0x184, 0, draw_winning_points_panel, winning_points_panel_action);
+    open_panel(load_text(0x1194), 0x158, 0x184, 0, draw_winning_points_panel, winning_points_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;

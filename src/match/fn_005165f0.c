@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005165f0.
 
+#include "text.h"
 #include "car.h"
 
 extern short race_team;
@@ -18,16 +19,13 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void wait_to_enter_race(void)
 {
-    int text;
 
     focus_car = page_choice_3;
     race_team = cars[page_choice_3].team;
     race_seat = cars[page_choice_3].seat;
     load_race_pictures();
     dim_control(1, 1);
-    LoadStringA(app_instance, 0x3b21, (int)text_buffer, 0xff);
-    text = (int)text_buffer;
-    open_notice(text, 1, 0);
+    open_notice(load_text(0x3b21), 1, 0);
     stop_notice_timer();
     send_packet(0x37, 0, 0xfc, 0, &focus_car, 2);
     return;

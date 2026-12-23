@@ -34,7 +34,6 @@ extern int strcpy();
 void customise_teams_panel_action(void)
 {
     int this_team;
-    int this_control_value;
     int d;
 
     this_team = (mouse_y - 0x57) / 0x12;
@@ -77,13 +76,7 @@ void customise_teams_panel_action(void)
         }
         return;
     case 0x1f:
-        if (ui_mode == 0xa) {
-            this_control_value = panel_controls[panel_control].value;
-        }
-        else {
-            this_control_value = page_controls[active_control].value;
-        }
-        if (this_control_value == 1) {
+        if (chosen_value() == 1) {
             close_panel(4);
             page_context = 1;
             show_car_colours_panel();

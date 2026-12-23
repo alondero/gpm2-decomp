@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044bad0.
 
+#include "text.h"
 #include "control.h"
 
 extern int unused_0;
@@ -51,22 +52,13 @@ extern int strstr();
 
 void link_play_panel_action(void)
 {
-    int the_text;
-    int text;
-    int control_value;
     int packet_limit_6;
     int p;
     char text_9[200];
     int service_6;
     int local_4_l;
 
-    if (ui_mode == 0xa) {
-        control_value = panel_controls[panel_control].value;
-    }
-    else {
-        control_value = page_controls[active_control].value;
-    }
-    if (control_value == 0xa) {
+    if (chosen_value() == 0xa) {
         p = page_choice_1;
         p++;
         if (p >= link_service_count) {
@@ -140,9 +132,7 @@ void link_play_panel_action(void)
                 show_career_options_page();
             }
             if (p == 0) {
-                LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
-                text = (int)text_buffer;
-                show_message(main_window, text, app_title, 0);
+                show_message(main_window, load_text(0x3e99), app_title, 0);
             }
             return;
         case 2:
@@ -168,9 +158,7 @@ void link_play_panel_action(void)
                 show_career_options_page();
             }
             if (p == 0) {
-                LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
-                the_text = (int)text_buffer;
-                show_message(main_window, the_text, app_title, 0);
+                show_message(main_window, load_text(0x3e99), app_title, 0);
                 stop_link_play();
             }
             return;

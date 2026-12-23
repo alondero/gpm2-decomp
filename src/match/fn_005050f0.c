@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005050f0.
 
+#include "text.h"
+
 extern char chat_class_name[];
 extern int link_instance;
 extern int link_title;
@@ -19,7 +21,6 @@ int create_chat_window(void)
 {
     int the_result;
     int y;
-    int text_3;
     int h;
     int menu_2;
     int i;
@@ -32,9 +33,7 @@ int create_chat_window(void)
     chat_window = CreateWindowExA(0, chat_class_name, link_title, 0xf0000, j, y, i, h, 0, 0, link_instance, 0);
     menu_2 = GetSystemMenu(chat_window, 0);
     the_result = InsertMenuA(menu_2, 6, 0xc00, 0, "");
-    LoadStringA(app_instance, 0x3b89, (int)text_buffer, 0xff);
-    text_3 = (int)text_buffer;
-    the_result = InsertMenuA(menu_2, 6, 0x400, 1, text_3);
+    the_result = InsertMenuA(menu_2, 6, 0x400, 1, load_text(0x3b89));
     ShowWindow(chat_window, 5);
     DragAcceptFiles(chat_edit_box, 1);
     return chat_window;

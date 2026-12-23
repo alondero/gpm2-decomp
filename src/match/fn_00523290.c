@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00523290.
 
+#include "text.h"
+
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
@@ -12,10 +14,7 @@ void rename_options_menu()
 {
     int menu_8;
     int mm;
-    int text;
 
     menu_8 = GetSystemMenu(main_window, 0);
-    LoadStringA(app_instance, 0x2523, text_buffer, 0xff);
-    text = (int)text_buffer;
-    ModifyMenuA(mm, 7, 0x401, 0, text);
+    ModifyMenuA(mm, 7, 0x401, 0, load_text(0x2523));
 }

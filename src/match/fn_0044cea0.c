@@ -5,19 +5,19 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "network.h"
 #include "team.h"
 
 extern int network_players;
 extern unsigned int link_dialog;
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 int sprintf();
 
 void list_link_players(void)
 {
-    char *the_text;
     HWND handle;
     int h;
     int unread_8;
@@ -26,9 +26,7 @@ void list_link_players(void)
     handle = link_dialog;
     SendMessageA(GetDlgItem(handle, 0x3f4), 0x184, 0, 0);
     for (h = 1; network_players > h; h = h + 1) {
-        LoadStringA(app_instance, 0x3e95, &text_buffer, 0xff);
-        the_text = &text_buffer;
-        sprintf(lparam_2, "%s %s %s", link_players[h].name, the_text,
+        sprintf(lparam_2, "%s %s %s", link_players[h].name, load_text(0x3e95),
             &team_names +
             (unsigned int)teams[(unsigned int)link_players[h].team].name * 0x14
             );

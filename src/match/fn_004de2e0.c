@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004de2e0.
 
+#include "text.h"
 #include "mail.h"
 #include "team.h"
 
@@ -16,8 +17,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 int send_mail(int team, int param_2, int kind, int param_4)
 {
     int this_count;
-    int the_title;
-    int the_text;
     int count;
     int local_8;
     int local_12;
@@ -42,11 +41,7 @@ LAB_004de3c6:
     mail[team][*(short *)(mail_count + team * 2)].kind = kind;
     (*(short *)(mail_count + team * 2))++;
     if (*(short *)(mail_count + team * 2) == 0x46) {
-        LoadStringA(app_instance, 0x101e, (int)title_buffer, 0xff);
-        the_title = (int)title_buffer;
-        LoadStringA(app_instance, 0x101d, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        if (show_message(main_window, the_text, the_title, 0x34) == 6) {
+        if (show_message(main_window, load_text(0x101d), load_title(0x101e), 0x34) == 6) {
             this_count = 0;
             goto LAB_004de4bb;
         LAB_004de48f:

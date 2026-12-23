@@ -3,8 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
@@ -18,7 +19,6 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 void draw_team_driver(unsigned int team, int row, int seat, unsigned char colour, int y, unsigned char redraw)
 {
     int the_index;
-    char *string_j;
     int i;
     int the_width;
 
@@ -39,9 +39,7 @@ void draw_team_driver(unsigned int team, int row, int seat, unsigned char colour
     shade_box(the_width + panel_x, i, 0x6a, 0xf, 0x700);
     the_index = find_driver(team, seat) - 1;
     if (the_index == -1) {
-        LoadStringA(app_instance, 0x125c, &text_buffer, 0xff);
-        string_j = &text_buffer;
-        draw_text(string_j, the_width + panel_x, i, 0);
+        draw_text(load_text(0x125c), the_width + panel_x, i, 0);
     }
     else {
         draw_text(driver_name(the_index), the_width + panel_x, i, 0);

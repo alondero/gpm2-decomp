@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -14,19 +15,13 @@ int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigne
 
 void draw_insurance_costs(void)
 {
-    int text;
-    int the_text;
 
     unsigned int x_2;
 
-    LoadStringA(app_instance, 0x223b, &text_buffer, 0xff);
-    text = (int)&text_buffer;
-    x_2 = draw_panel_text(text, 0x22, 0x100, 0, 0xdc);
+    x_2 = draw_panel_text(load_text(0x223b), 0x22, 0x100, 0, 0xdc);
     text_colour = 0xb;
     draw_money("", 0x3d09, x_2, 0x100, 0);
-    LoadStringA(app_instance, 0x223c, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    x_2 = draw_panel_text(the_text, 0x22, 0x112, 0, 0xdc);
+    x_2 = draw_panel_text(load_text(0x223c), 0x22, 0x112, 0, 0xdc);
     text_colour = 0xb;
     draw_money("", teams[player_team].insurance_cost, x_2, 0x112, 0);
 }

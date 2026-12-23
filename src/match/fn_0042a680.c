@@ -5,11 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "control.h"
 #include "driver.h"
 
 extern unsigned int marked_driver_row;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
@@ -25,11 +26,6 @@ int sprintf();
 
 void draw_formula_one_driver_details(int redraw)
 {
-    int text_4;
-    int text_3;
-    int text_2;
-    int the_text;
-    int text;
     int the_row;
     int this_temp;
     int the_base;
@@ -41,29 +37,21 @@ void draw_formula_one_driver_details(int redraw)
     the_row = panel_controls[marked_driver_row].value;
     the_base = (int)&drivers[the_row];
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x268a, &text_buffer, 0xff);
-    text = (int)&text_buffer;
-    draw_text(text, 0x2d, 0x14a, 6);
+    draw_text(load_text(0x268a), 0x2d, 0x14a, 6);
     c = 0x15e;
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x268c, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    this_temp = draw_text(the_text, 0x2d, c, 0);
+    this_temp = draw_text(load_text(0x268c), 0x2d, c, 0);
     text_colour = 0xb;
     draw_text(driver_name_from_byte((int)*(char *)the_base), this_temp + 5, c, 0);
     c = c + 0x10;
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x268d, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    this_temp = draw_text(text_2, 0x2d, c, 0);
+    this_temp = draw_text(load_text(0x268d), 0x2d, c, 0);
     sprintf(this_text, "%d", (unsigned int)*(unsigned char *)(the_base + 10));
     text_colour = 0xb;
     draw_text(this_text, this_temp + 5, c, 0);
     c = c + 0x10;
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1c13, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    this_temp = draw_text(text_3, 0x2d, c, 0);
+    this_temp = draw_text(load_text(0x1c13), 0x2d, c, 0);
     text_colour = 0xb;
     draw_text((&country_names)[*(unsigned char *)(the_base + 0x69)], this_temp + 5, c, 0);
     c = c + 0x10;
@@ -71,9 +59,7 @@ void draw_formula_one_driver_details(int redraw)
     draw_picture(0, 0xde, 0x14d, 0x40, 0x40, scratch_buffer);
     if ((unsigned int)*(unsigned char *)(the_base + 0x30) != 0){
         text_colour = 0xdc;
-        LoadStringA(app_instance, 0x276a, &text_buffer, 0xff);
-        text_4 = (int)&text_buffer;
-        this_temp = draw_text(text_4, 0x2d, c, 0);
+        this_temp = draw_text(load_text(0x276a), 0x2d, c, 0);
         text_colour = 0xb;
         draw_money("", *(unsigned int *)(the_base + 0x2c), this_temp + 5, c, 0);
         c = c + 0x10;

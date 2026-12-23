@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a9420.
 
+#include "text.h"
 #include "result.h"
 #include "control.h"
 #include "car.h"
@@ -31,12 +32,6 @@ extern int strcpy();
 
 void draw_session_times_page(void)
 {
-    int text_8;
-    int format_b;
-    int format_2;
-    int local_3;
-    int flag;
-    int local_1;
     char this_result[28];
     int grid_slot_4;
     int y;
@@ -72,22 +67,10 @@ void draw_session_times_page(void)
         else {
             x = 7;
         }
-        if (this_count >= 0xd) {
-            local_1 = this_count - 0xd << 4;
-        }
-        else {
-            local_1 = this_count << 4;
-        }
-        y = local_1 + 0x98;
+        y = (this_count >= 0xd ? this_count - 0xd << 4 : this_count << 4) + 0x98;
         for (car_2 = 0; car_2 < 0x27; car_2++) {
             if (cars[car_2].grid_slot == grid_slot_4 && *(int *)(shown_grid_slots + car_2 * 4) == 0) {
-                if (cars[car_2].status == 2 || cars[car_2].status == 0x16) {
-                    flag = 1;
-                }
-                else {
-                    flag = 0;
-                }
-                if (flag != 0) {
+                if ((cars[car_2].status == 2 || cars[car_2].status == 0x16) != 0) {
                     *(int *)(shown_grid_slots + car_2 * 4) = 1;
                     break;
                 }
@@ -108,13 +91,7 @@ void draw_session_times_page(void)
             else {
                 x = 7;
             }
-            if (this_count >= 0xd) {
-                local_3 = this_count - 0xd << 4;
-            }
-            else {
-                local_3 = this_count << 4;
-            }
-            y = local_3 + 0x98;
+            y = (this_count >= 0xd ? this_count - 0xd << 4 : this_count << 4) + 0x98;
             text_colour = 0xb;
             if (cars[car_2].qualifying_minutes != 0x270f) {
                 if (time_is_longer(0, qualifying_times[grid_slot_4].minutes, qualifying_times[grid_slot_4].seconds, qualifying_times[grid_slot_4].fraction, 0, finisher_o.minutes, finisher_o.seconds, finisher_o.fraction) != 0) {
@@ -144,9 +121,7 @@ void draw_session_times_page(void)
             draw_text((int)(team_names + teams[cars[car_2].team].name * 0x14), x + 0x8a, y, 0);
             if (cars[car_2].qualifying_minutes == 0x270f) {
                 if (cars[car_2].best_lap_is_new == 1) {
-                    LoadStringA(app_instance, 0x1c87, (int)text_buffer, 0xff);
-                    format_2 = (int)text_buffer;
-                    sprintf((int)text_9, format_2);
+                    sprintf((int)text_9, load_text(0x1c87));
                 }
                 else {
                     strcpy((int)text_9, "--------");
@@ -178,15 +153,11 @@ void draw_session_times_page(void)
         }
     }
     if (qualifying_count != 0) {
-        LoadStringA(app_instance, 0x2670, (int)text_buffer, 0xff);
-        format_b = (int)text_buffer;
-        sprintf((int)text_9, format_b, finisher_o.minutes, finisher_o.seconds, finisher_o.fraction);
+        sprintf((int)text_9, load_text(0x2670), finisher_o.minutes, finisher_o.seconds, finisher_o.fraction);
         text_colour = 0xdc;
         draw_text((int)text_9, 8, 0x178, 0);
     }
     text_colour = 0xdc;
     draw_picture(weather_now + 0x4e, 0x140, 0x176, 0x14, 0x14, icon_bar_pictures);
-    LoadStringA(app_instance, weather_now + 0x267b, (int)text_buffer, 0xff);
-    text_8 = (int)text_buffer;
-    draw_text(text_8, 0x159, 0x178, 0);
+    draw_text(load_text(weather_now + 0x267b), 0x159, 0x178, 0);
 }

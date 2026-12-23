@@ -21,8 +21,6 @@ extern int leave_results_pages();
 
 void championship_page_action(void)
 {
-    int control_value_2;
-    int the_control_value;
 
     switch (active_control) {
     case 0:
@@ -44,13 +42,7 @@ void championship_page_action(void)
         }
         return;
     case 2:
-        if (ui_mode == 0xa) {
-            control_value_2 = panel_controls[panel_control].value;
-        }
-        else {
-            control_value_2 = page_controls[active_control].value;
-        }
-        if (control_value_2 > 0x64) {
+        if (chosen_value() > 0x64) {
             icon_bar_action();
             return;
         }
@@ -68,13 +60,7 @@ void championship_page_action(void)
         show_page(0);
         return;
     case 3:
-        if (ui_mode == 0xa) {
-            the_control_value = panel_controls[panel_control].value;
-        }
-        else {
-            the_control_value = page_controls[active_control].value;
-        }
-        if (the_control_value > 0x64) {
+        if (chosen_value() > 0x64) {
             icon_bar_action();
             return;
         }

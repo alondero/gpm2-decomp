@@ -1,9 +1,22 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f3110.
 
+#include "text.h"
 #include "supplier.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 extern int supplier_kind;
 extern int page_choice_2;
 extern char team_names[];
@@ -18,13 +31,6 @@ extern int sprintf();
 
 void draw_supplier_offer_panel(void)
 {
-    int the_text;
-    int text_2;
-    int text;
-    int this_format;
-    int format;
-    int format_5;
-    int the_format;
     int team_2;
     int local_ac;
     int count_8;
@@ -41,27 +47,19 @@ void draw_supplier_offer_panel(void)
     text_colour = 0xdc;
     switch (supplier_kind) {
     case 1:
-        LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
-        the_format = (int)text_buffer;
-        sprintf((int)text_k, the_format, (int)(tyre_suppliers[page_choice_2].name));
+        sprintf((int)text_k, load_text(0x22ec), (int)(tyre_suppliers[page_choice_2].name));
         local_ac = teams[team_2].tyre_supplier;
         break;
     case 2:
-        LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
-        format_5 = (int)text_buffer;
-        sprintf((int)text_k, format_5, (int)(fuel_suppliers[page_choice_2].name));
+        sprintf((int)text_k, load_text(0x22ec), (int)(fuel_suppliers[page_choice_2].name));
         local_ac = teams[team_2].fuel_supplier;
         break;
     case 3:
-        LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
-        format = (int)text_buffer;
-        sprintf((int)text_k, format, (int)(parts_suppliers[page_choice_2].name));
+        sprintf((int)text_k, load_text(0x22ec), (int)(parts_suppliers[page_choice_2].name));
         local_ac = teams[team_2].parts_supplier;
         break;
     case 4:
-        LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
-        this_format = (int)text_buffer;
-        sprintf((int)text_k, this_format, (int)(security_firms[page_choice_2].name));
+        sprintf((int)text_k, load_text(0x22ec), (int)(security_firms[page_choice_2].name));
         local_ac = teams[team_2].security_adviser;
         break;
     }
@@ -96,15 +94,9 @@ void draw_supplier_offer_panel(void)
         }
     }
     if (count_8 == 0) {
-        LoadStringA(app_instance, 0x3b7d, (int)text_buffer, 0xff);
-        text = (int)text_buffer;
-        draw_panel_text(text, a, b, 0, 0xb);
+        draw_panel_text(load_text(0x3b7d), a, b, 0, 0xb);
     }
-    LoadStringA(app_instance, 0x270e, (int)text_buffer, 0xff);
-    text_2 = (int)text_buffer;
-    draw_panel_text(text_2, 0x12, 0x78, 0, 0xdc);
-    LoadStringA(app_instance, 0x3aa6, (int)text_buffer, 0xff);
-    the_text = (int)text_buffer;
-    draw_panel_text(the_text, 0x12, 0x9b, 0, 0xdc);
+    draw_panel_text(load_text(0x270e), 0x12, 0x78, 0, 0xdc);
+    draw_panel_text(load_text(0x3aa6), 0x12, 0x9b, 0, 0xdc);
     draw_approximate_price(0);
 }

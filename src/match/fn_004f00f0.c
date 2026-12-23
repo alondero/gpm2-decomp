@@ -5,12 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "supplier.h"
 #include "control.h"
 #include "team.h"
 
 extern char currency_glyph;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -23,13 +24,6 @@ int sprintf();
 
 void draw_tyre_contract_page(void)
 {
-    char *this_format7;
-    char *this_format6;
-    char *format5_2;
-    char *format4_2;
-    char *format3_2;
-    char *format2_2;
-    char *format1_2;
     int inner_loop_6;
     int other_team;
     int i;
@@ -43,30 +37,16 @@ void draw_tyre_contract_page(void)
     other_team = 0;
     draw_page_background(0x1b);
     draw_negotiation_strip();
-    LoadStringA(app_instance, 0x3af6, &text_buffer, 0xff);
-    format1_2 = &text_buffer;
-    g = draw_panel_text(format1_2, 0x1e, 0x35, 4, 0xb) + 10;
-    LoadStringA(app_instance, 0x1a31, &text_buffer, 0xff);
-    format2_2 = &text_buffer;
-    draw_panel_text(format2_2, g, 0x35, 6, 0xb);
+    g = draw_panel_text(load_text(0x3af6), 0x1e, 0x35, 4, 0xb) + 10;
+    draw_panel_text(load_text(0x1a31), g, 0x35, 6, 0xb);
     i = 0x43;
-    LoadStringA(app_instance, 0x1a2d, &text_buffer, 0xff);
-    format3_2 = &text_buffer;
-    draw_panel_text(format3_2, 0xe4, i, 0, 0xdc);
-    LoadStringA(app_instance, 0x1a2e, &text_buffer, 0xff);
-    format4_2 = &text_buffer;
-    sprintf(this_text, format4_2, (unsigned int)(unsigned char)currency_glyph);
+    draw_panel_text(load_text(0x1a2d), 0xe4, i, 0, 0xdc);
+    sprintf(this_text, load_text(0x1a2e), (unsigned int)(unsigned char)currency_glyph);
     draw_panel_text(this_text, 0x140, i, 0, 0xdc);
-    LoadStringA(app_instance, 0x22e5, &text_buffer, 0xff);
-    format5_2 = &text_buffer;
-    draw_panel_text(format5_2, 0x140, i + 0xc, 0, 0xdc);
+    draw_panel_text(load_text(0x22e5), 0x140, i + 0xc, 0, 0xdc);
     g = 0x18b;
-    LoadStringA(app_instance, 0x1a2f, &text_buffer, 0xff);
-    this_format6 = &text_buffer;
-    draw_panel_text(this_format6, g, i, 0, 0xdc);
-    LoadStringA(app_instance, 0x1a30, &text_buffer, 0xff);
-    this_format7 = &text_buffer;
-    draw_panel_text(this_format7, g, i + 0xc, 0, 0xdc);
+    draw_panel_text(load_text(0x1a2f), g, i, 0, 0xdc);
+    draw_panel_text(load_text(0x1a30), g, i + 0xc, 0, 0xdc);
     i = i + 0x18;
     for (the_outer_loop = 0; the_outer_loop < 5; the_outer_loop = the_outer_loop + 1) {
         other_team = page_controls[the_outer_loop + 2].value;

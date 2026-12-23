@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "team.h"
 #include "window.h"
 #include "part.h"
@@ -15,7 +16,7 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern int panel_y;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int panel_x;
@@ -34,11 +35,6 @@ int strcpy();
 
 void draw_part_shelf_message(unsigned int line)
 {
-    char *format3_2;
-    char *format2_2;
-    char *format1_2;
-    char *text2_2;
-    char *the_text;
     int part_9;
     int val_j;
     int the_width;
@@ -51,14 +47,10 @@ void draw_part_shelf_message(unsigned int line)
 
     the_width = 0x15c;
     fill_area(panel_x + 0x1e, 0x15d, 0x109, 0x10, 0x3f);
-    LoadStringA(app_instance, 0x1a4c, &text_buffer, 0xff);
-    the_text = &text_buffer;
-    draw_panel_text(the_text, 0x14, 0x17f - panel_y, 0, 0xb);
+    draw_panel_text(load_text(0x1a4c), 0x14, 0x17f - panel_y, 0, 0xb);
     switch (line) {
     case 0:
-        LoadStringA(app_instance, 0x1a4d, &text_buffer, 0xff);
-        text2_2 = &text_buffer;
-        strcpy(text_2, text2_2);
+        strcpy(text_2, load_text(0x1a4d));
         unread_a = 0;
         break;
     default:
@@ -69,23 +61,17 @@ void draw_part_shelf_message(unsigned int line)
             text_colour = 0xe0;
             val_j = parts[page_choice_3 * 0x10 + line].cost;
             if (val_j == 0) {
-                LoadStringA(app_instance, 900, &text_buffer, 0xff);
-                format1_2 = &text_buffer;
-                draw_text(format1_2, panel_x + 0x82, the_width, 0);
+                draw_text(load_text(900), panel_x + 0x82, the_width, 0);
             }
             else {
                 draw_money("", val_j, panel_x + 0x82, the_width, 0);
             }
             score_a = (int)parts[page_choice_3 * 0x10 + line].score;
             if (page_choice_3 == 10) {
-                LoadStringA(app_instance, 0x26cd, &text_buffer, 0xff);
-                format2_2 = &text_buffer;
-                sprintf(text_2, format2_2, percentage_of_race((unsigned char)fuel_tank_percentages[line]), score_a);
+                sprintf(text_2, load_text(0x26cd), percentage_of_race((unsigned char)fuel_tank_percentages[line]), score_a);
             }
             else {
-                LoadStringA(app_instance, 0x1ae1, &text_buffer, 0xff);
-                format3_2 = &text_buffer;
-                sprintf(text_2, format3_2, part_rating((int)player_team, page_choice_3, part_9), score_a);
+                sprintf(text_2, load_text(0x1ae1), part_rating((int)player_team, page_choice_3, part_9), score_a);
             }
             draw_text(text_2, panel_x + 0xba, the_width, 0);
         }

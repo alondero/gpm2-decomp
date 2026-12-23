@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049aa90.
 
+#include "text.h"
 #include "course.h"
 #include "car.h"
 #include "driver.h"
@@ -41,9 +42,6 @@ extern int sprintf();
 
 int car_is_blocked(int car, int other_x, int other_y)
 {
-    int text_h;
-    int text_8;
-    int format_2;
     int car_a;
     int track_position_3;
     int track_position_2;
@@ -158,19 +156,13 @@ int car_is_blocked(int car, int other_x, int other_y)
                             if (rand() * 0x64 / 0x7fff == 0) {
                                 cars[car_a].pit_request = 3;
                                 report_incident(0xa, car_a, -1);
-                                LoadStringA(app_instance, 0x230a, (int)text_buffer, 0xff);
-                                format_2 = (int)text_buffer;
-                                sprintf((int)text_3, format_2, driver_name(cars[car_a].driver));
+                                sprintf((int)text_3, load_text(0x230a), driver_name(cars[car_a].driver));
                                 if (network_mode != 0) {
-                                    LoadStringA(app_instance, 0x2308, (int)text_buffer, 0xff);
-                                    text_8 = (int)text_buffer;
-                                    send_race_text(1, 0xfb, main_window, (int)text_3, text_8, 0);
+                                    send_race_text(1, 0xfb, main_window, (int)text_3, load_text(0x2308), 0);
                                 }
                                 else {
                                     if (race_view_on != 0) {
-                                        LoadStringA(app_instance, 0x2308, (int)text_buffer, 0xff);
-                                        text_h = (int)text_buffer;
-                                        show_network_message(main_window, (int)text_3, text_h, 0);
+                                        show_network_message(main_window, (int)text_3, load_text(0x2308), 0);
                                     }
                                 }
                             }

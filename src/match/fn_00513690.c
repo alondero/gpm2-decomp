@@ -9,6 +9,7 @@
 #undef memcpy
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "car.h"
 #include "chassis.h"
 
@@ -21,7 +22,7 @@ extern char session_started;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int control_pictures;
 extern unsigned int main_window;
 extern unsigned int graphics_buffer;
@@ -58,7 +59,6 @@ void show_pit_stops_page(void)
     unsigned int this_loop;
     int saved_4;
     int f;
-    int the_label;
     int e;
     char this_text[60];
     int the_threshold;
@@ -91,9 +91,7 @@ void show_pit_stops_page(void)
     }
     open_page(draw_pit_stops_page, pit_stops_page_action, pit_stops_page_key);
     add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
-    LoadStringA(app_instance, 0x1c93, &text_buffer, 0xff);
-    the_label = (int)&text_buffer;
-    add_control(0, the_label, 0x113, 0x6b, 2, 100, 1, 0, 0);
+    add_control(0, load_text(0x1c93), 0x113, 0x6b, 2, 100, 1, 0, 0);
     if (pit_choice_is_fixed(page_choice_1, page_choice_2) == 0) {
         disable_control(control_count - 1);
     }

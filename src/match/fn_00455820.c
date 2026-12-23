@@ -3,15 +3,16 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
@@ -41,11 +42,6 @@ int open_pit_stops_page(int team, int seat, int context);
 
 void internals_page_action(void)
 {
-    char *s4_3;
-    char *s3_7;
-    int sel_a;
-    char *s2_2;
-    char *s1_2;
     struct {
         unsigned char bvar;
         unsigned char _pad1[3];
@@ -83,11 +79,7 @@ void internals_page_action(void)
                 }
             }
             else {
-                LoadStringA(app_instance, 0x1a05, &title_buffer, 0xff);
-                s1_2 = &title_buffer;
-                LoadStringA(app_instance, 0x1a04, &text_buffer, 0xff);
-                s2_2 = &text_buffer;
-                show_message(main_window, s2_2, s1_2, 0);
+                show_message(main_window, load_text(0x1a04), load_title(0x1a05), 0);
             }
         }
         return;
@@ -112,8 +104,7 @@ void internals_page_action(void)
         the_result = choose_next_seat(page_choice_2);
         break;
     default:
-        sel_a = ui_mode == 10 ? panel_controls[panel_control].value : page_controls[active_control].value;
-        if (sel_a >= 100) {
+        if (chosen_value() >= 100) {
             load_large_buttons();
             icon_bar_action();
             return;
@@ -154,11 +145,7 @@ void internals_page_action(void)
         }
     }
     else if (player_team != page_choice_1) {
-        LoadStringA(app_instance, 0x1a07, &title_buffer, 0xff);
-        s3_7 = &title_buffer;
-        LoadStringA(app_instance, 0x1a06, &text_buffer, 0xff);
-        s4_3 = &text_buffer;
-        show_message(main_window, s4_3, s3_7, 0);
+        show_message(main_window, load_text(0x1a06), load_title(0x1a07), 0);
         active_control = 9999;
     }
     if (the_valid == 0) {

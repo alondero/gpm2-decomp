@@ -11,6 +11,7 @@
 #undef memcpy
 #undef rand
 #undef sprintf
+#include "text.h"
 #include "control.h"
 #include "car.h"
 #include "team.h"
@@ -26,9 +27,9 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern unsigned char cheats_on;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int scratch_buffer;
@@ -57,8 +58,6 @@ int sprintf();
 
 void testing_page_action(void)
 {
-    int the_title;
-    int text;
     unsigned int the_entered;
     int seat_7;
     int sVar1;
@@ -91,11 +90,7 @@ void testing_page_action(void)
             start_test_run();
         }
         else {
-            LoadStringA(app_instance, 0x2733, &title_buffer, 0xff);
-            the_title = (int)&title_buffer;
-            LoadStringA(app_instance, 0x2732, &text_buffer, 0xff);
-            text = (int)&text_buffer;
-            show_message(main_window, text, the_title, 0);
+            show_message(main_window, load_text(0x2732), load_title(0x2733), 0);
         }
         break;
     case 8:

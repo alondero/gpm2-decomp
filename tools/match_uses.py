@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
 
 from tools import match, match_records  # noqa: E402
 
-LOAD = re.compile(r"LoadStringA\([^,]+,\s*(0x[0-9a-fA-F]+|\d+)\s*,")
+LOAD = re.compile(r"(?:LoadStringA\([^,]+,\s*|\bload_(?:text|title)\()(0x[0-9a-fA-F]+|\d+)\s*[,)]")
 DECLARATION = re.compile(r"(?:extern\b|#|\w[^{=]*\);\s*$)")
 PLACEHOLDER = re.compile(r"\b_?(DAT|FUN)_([0-9a-f]{8})\b")
 
@@ -57,8 +57,7 @@ def string_table(image):
 
 
 def annotated(line, strings):
-    found = LOAD.search(line)
-    return '%s   <<"%s">>' % (line, strings.get(int(found[1], 0), "?")) if found else line
+    return line + "".join('   <<"%s">>' % strings.get(int(number, 0), "?") for number in LOAD.findall(line))
 
 
 def uses(lines, symbol, context=1):

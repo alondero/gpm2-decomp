@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00507650.
 
+#include "text.h"
+
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
@@ -34,17 +36,12 @@ extern int strlen();
 int __stdcall notice_dialog(int handle, int param_2, int param_3, int param_4)
 {
     char paint_7[64];
-    int text_3;
     int local_9;
-    int the_text;
     int the_rect;
     int local_13;
     int dc_9;
-    int text_4;
-    int text;
     int local_54;
     int file_2;
-    int text_5;
 
     switch ((unsigned int)param_2) {
     case 0x110:
@@ -52,25 +49,15 @@ int __stdcall notice_dialog(int handle, int param_2, int param_3, int param_4)
         notice_dialog_parameter = param_4;
         switch (param_4) {
         case 1:
-            LoadStringA(app_instance, 0x3e86, (int)text_buffer, 0xff);
-            text = (int)text_buffer;
-            SetWindowTextA(handle, text);
-            LoadStringA(app_instance, 0x12f9, (int)text_buffer, 0xff);
-            the_text = (int)text_buffer;
-            SetWindowTextA(GetDlgItem(handle, 2), the_text);
+            SetWindowTextA(handle, load_text(0x3e86));
+            SetWindowTextA(GetDlgItem(handle, 2), load_text(0x12f9));
             break;
         case 0:
-            LoadStringA(app_instance, 0x3e87, (int)text_buffer, 0xff);
-            text_3 = (int)text_buffer;
-            SetWindowTextA(handle, text_3);
-            LoadStringA(app_instance, 0x12f9, (int)text_buffer, 0xff);
-            text_4 = (int)text_buffer;
-            SetWindowTextA(GetDlgItem(handle, 2), text_4);
+            SetWindowTextA(handle, load_text(0x3e87));
+            SetWindowTextA(GetDlgItem(handle, 2), load_text(0x12f9));
             break;
         case 2:
-            LoadStringA(app_instance, 0x3a9f, (int)text_buffer, 0xff);
-            text_5 = (int)text_buffer;
-            SetWindowTextA(handle, text_5);
+            SetWindowTextA(handle, load_text(0x3a9f));
             break;
         }
         file_2 = _lopen("c:\\gpm2\\clear.bat", 0);

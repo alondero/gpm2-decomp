@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int panel_flags;
@@ -24,7 +25,6 @@ void show_customise_drivers_panel(void)
     int this_y1;
     int the_y2;
     int this_dead;
-    int this_title;
     int g;
     int y3_3;
 
@@ -36,9 +36,7 @@ void show_customise_drivers_panel(void)
     page_choice_2 = 0;
     page_choice_3 = 0;
     load_backdrop("custom.pcx", 0x14);
-    LoadStringA(app_instance, 0x242f, &text_buffer, 0xff);
-    this_title = (int)&text_buffer;
-    open_panel(this_title, 0x260, 0x168, 0, draw_customise_drivers_panel, customise_drivers_panel_action);
+    open_panel(load_text(0x242f), 0x260, 0x168, 0, draw_customise_drivers_panel, customise_drivers_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     panel_flags = panel_flags | 0x20;

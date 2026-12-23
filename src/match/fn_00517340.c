@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00517340.
 
+#include "text.h"
 #include "coverage.h"
 #include "car.h"
 #include "driver.h"
@@ -29,13 +30,6 @@ extern int strcpy();
 
 int choose_tv_event(void)
 {
-    int format_b;
-    int format_2;
-    int this_format;
-    int format_8;
-    int format_7;
-    int format_6;
-    int format;
     char this_text[300];
     int car_4;
     int team_2;
@@ -117,39 +111,25 @@ int choose_tv_event(void)
         strcpy((int)shown_tv_text, (int)text_9);
         switch (tv_report) {
         case 6:
-            LoadStringA(app_instance, 0x2420, (int)text_buffer, 0xff);
-            format = (int)text_buffer;
-            sprintf((int)this_text, format, driver_name(cars[car_4].driver), driver_name(cars[other_car_8].driver));
+            sprintf((int)this_text, load_text(0x2420), driver_name(cars[car_4].driver), driver_name(cars[other_car_8].driver));
             break;
         case 1:
-            LoadStringA(app_instance, 0x241e, (int)text_buffer, 0xff);
-            format_6 = (int)text_buffer;
-            sprintf((int)this_text, format_6, driver_name(cars[other_car_8].driver));
+            sprintf((int)this_text, load_text(0x241e), driver_name(cars[other_car_8].driver));
             break;
         case 0xa:
-            LoadStringA(app_instance, 0x2424, (int)text_buffer, 0xff);
-            format_7 = (int)text_buffer;
-            sprintf((int)this_text, format_7, driver_name(cars[car_4].driver));
+            sprintf((int)this_text, load_text(0x2424), driver_name(cars[car_4].driver));
             break;
         case 7:
-            LoadStringA(app_instance, 0x2421, (int)text_buffer, 0xff);
-            format_8 = (int)text_buffer;
-            sprintf((int)this_text, format_8, driver_name(cars[car_4].driver));
+            sprintf((int)this_text, load_text(0x2421), driver_name(cars[car_4].driver));
             break;
         case 8:
-            LoadStringA(app_instance, 0x2422, (int)text_buffer, 0xff);
-            this_format = (int)text_buffer;
-            sprintf((int)this_text, this_format, driver_name(cars[car_4].driver));
+            sprintf((int)this_text, load_text(0x2422), driver_name(cars[car_4].driver));
             break;
         case 9:
-            LoadStringA(app_instance, 0x2423, (int)text_buffer, 0xff);
-            format_2 = (int)text_buffer;
-            sprintf((int)this_text, format_2, driver_name(cars[car_4].driver));
+            sprintf((int)this_text, load_text(0x2423), driver_name(cars[car_4].driver));
             break;
         default:
-            LoadStringA(app_instance, 0x241f, (int)text_buffer, 0xff);
-            format_b = (int)text_buffer;
-            sprintf((int)this_text, format_b, driver_name(cars[car_4].driver));
+            sprintf((int)this_text, load_text(0x241f), driver_name(cars[car_4].driver));
             break;
         }
         text_colour = 0xb;

@@ -18,7 +18,6 @@ int show_retirements_page();
 
 void race_results_page_action(void)
 {
-    int control_value;
 
     switch (active_control) {
     case 0:
@@ -41,13 +40,7 @@ void race_results_page_action(void)
         }
         break;
     case 2:
-        if (ui_mode == '\n') {
-            control_value = panel_controls[panel_control].value;
-        }
-        else {
-            control_value = page_controls[active_control].value;
-        }
-        if (100 < control_value) {
+        if (100 < chosen_value()) {
             icon_bar_action();
         }
         else {

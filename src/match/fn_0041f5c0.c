@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041f5c0.
 
+#include "text.h"
 #include "control.h"
 
 extern char finish_network_transfer[];
@@ -32,18 +33,14 @@ extern int strcpy();
 void recruitment_panel_action(void)
 {
     int person;
-    int text_5;
-    int title_m;
     int this_header;
     char unused_1[4];
-    int format_2;
     char unused_3[4];
     int local_1;
     int person_2;
     char unused_5[4];
     int row_2;
     char text[200];
-    int text_6;
 
     switch (panel_control) {
     case 0:
@@ -55,16 +52,12 @@ void recruitment_panel_action(void)
     case 1:
         panel_controls[1].key = 0x70;
         if (page_choice_1 == 0) {
-            LoadStringA(app_instance, 0x23fa, (int)text_buffer, 0xff);
-            text_5 = (int)text_buffer;
-            strcpy((int)(panel_text + 0x32), text_5);
+            strcpy((int)(panel_text + 0x32), load_text(0x23fa));
             panel_controls[1].underline_width = 7;
             panel_controls[1].underline_x = 0;
         }
         else {
-            LoadStringA(app_instance, 0x12f3, (int)text_buffer, 0xff);
-            text_6 = (int)text_buffer;
-            strcpy((int)(panel_text + 0x32), text_6);
+            strcpy((int)(panel_text + 0x32), load_text(0x12f3));
             panel_controls[1].key = 0x6e;
             panel_controls[1].underline_width = 7;
             panel_controls[1].underline_x = 0;
@@ -91,12 +84,8 @@ void recruitment_panel_action(void)
             if (page_context != 0xa) {
                 person++;
             }
-            LoadStringA(app_instance, 0x2009, (int)text_buffer, 0xff);
-            format_2 = (int)text_buffer;
-            sprintf((int)text, format_2, person);
-            LoadStringA(app_instance, 0x850, (int)title_buffer, 0xff);
-            title_m = (int)title_buffer;
-            show_message(main_window, (int)text, title_m, 0);
+            sprintf((int)text, load_text(0x2009), person);
+            show_message(main_window, (int)text, load_title(0x850), 0);
             return;
         }
         if (network_mode != 0 && person < 0x20) {

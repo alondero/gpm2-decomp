@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00536840.
 
+#include "text.h"
 #include "network.h"
 
 extern char app_title[];
@@ -40,8 +41,6 @@ extern int strcpy();
 
 int __stdcall host_game_dialog(int handle, int param_2, int param_3, int param_4)
 {
-    int the_text;
-    int text_2;
     int local_1;
 
     switch (param_2) {
@@ -55,9 +54,7 @@ int __stdcall host_game_dialog(int handle, int param_2, int param_3, int param_4
         sprintf((int)host_dialog_name, "%s", (int)computer_name);
         host_dialog_name_box = GetDlgItem(handle, 0x3f7);
         SetWindowTextA(host_dialog_name_box, (int)host_dialog_name);
-        LoadStringA(app_instance, 0x3e92, (int)text_buffer, 0xff);
-        text_2 = (int)text_buffer;
-        SetWindowTextA(handle, text_2);
+        SetWindowTextA(handle, load_text(0x3e92));
         return 1;
     case 0x111:
         switch ((unsigned int)param_3) {
@@ -75,9 +72,7 @@ int __stdcall host_game_dialog(int handle, int param_2, int param_3, int param_4
         case 3:
         case 0x3e9:
             if (dde_connections == 0) {
-                LoadStringA(app_instance, 0x3e94, (int)text_buffer, 0xff);
-                the_text = (int)text_buffer;
-                if (MessageBoxA(handle, the_text, app_title, 0x24) == 6) {
+                if (MessageBoxA(handle, load_text(0x3e94), app_title, 0x24) == 6) {
                     EndDialog(handle, 0);
                     dde_dialog_result = 3;
                 }

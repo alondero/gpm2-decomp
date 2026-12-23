@@ -5,10 +5,11 @@
 #define strcat strcat_hidden
 #include <windows.h>
 #undef strcat
+#include "text.h"
 
 extern unsigned char new_game_is_open;
 extern int page_choice_1;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int main_window;
 extern int app_instance;
 extern unsigned char page_background;
@@ -33,10 +34,7 @@ int strcat();
 
 void customise_game_panel_action(void)
 {
-    char *the_text1;
     CHAR other_name[200];
-    char *the_text2;
-    char *the_text3;
 
     switch(panel_control) {
     case 0:
@@ -82,16 +80,12 @@ void customise_game_panel_action(void)
         break;
     case 9:
         if (save_or_load(0x10, "") == 0) {
-            LoadStringA(app_instance, 0x3b86, &text_buffer, 0xff);
-            the_text1 = &text_buffer;
-            show_message(main_window, the_text1, app_title, 0);
+            show_message(main_window, load_text(0x3b86), app_title, 0);
         }
         break;
     case 10:
         if (save_or_load(2, "") == 0) {
-            LoadStringA(app_instance, 0x2409, &text_buffer, 0xff);
-            the_text2 = &text_buffer;
-            show_message(main_window, the_text2, app_title, 0);
+            show_message(main_window, load_text(0x2409), app_title, 0);
         }
         break;
     case 0xb:
@@ -100,9 +94,7 @@ void customise_game_panel_action(void)
             "GPM2MICP.INI");
         strcat(other_name, "\\defaults.gcf");
         if (save_or_load(0x10, other_name) == 0) {
-            LoadStringA(app_instance, 0x3bad, &text_buffer, 0xff);
-            the_text3 = &text_buffer;
-            show_message(main_window, the_text3, app_title, 0);
+            show_message(main_window, load_text(0x3bad), app_title, 0);
         }
         break;
     case 0xc:

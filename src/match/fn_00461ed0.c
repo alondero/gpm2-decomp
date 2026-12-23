@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern int page_choice_1;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -19,8 +20,6 @@ void draw_engineers_free_time(int redraw)
 {
     unsigned int i;
     unsigned int j;
-    unsigned int address2_2;
-    unsigned int address1_2;
 
     if (page_choice_1 != 0) {
         j = 300;
@@ -30,15 +29,11 @@ void draw_engineers_free_time(int redraw)
     }
     restore_area(0x1e, j, 300, 0x12);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x2228, &text_buffer, 0xff);
-    address1_2 = (unsigned int)&text_buffer;
-    i = draw_text((unsigned char *)address1_2, 0x1e, j, 6);
+    i = draw_text((unsigned char *)load_text(0x2228), 0x1e, j, 6);
     text_colour = 0xb;
     i = draw_number(engineers_free_time((int)player_team), i, j, 6);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x2229, &text_buffer, 0xff);
-    address2_2 = (unsigned int)&text_buffer;
-    draw_text((unsigned char *)address2_2, i, j, 6);
+    draw_text((unsigned char *)load_text(0x2229), i, j, 6);
     if (redraw != 0) {
         show_area(0x1e, j, 0x212, 0x12);
     }

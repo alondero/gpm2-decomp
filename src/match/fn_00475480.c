@@ -9,9 +9,10 @@
 #undef sprintf
 #undef strcat
 #undef strcpy
+#include "text.h"
 
 extern short race_index;
-extern char text_buffer;
+extern char text_buffer[];
 extern int app_instance;
 extern char race_days;
 extern char race_months;
@@ -21,36 +22,21 @@ int strcpy();
 
 char * race_of_month_text(char *text)
 {
-    char *defaulttext_3;
-    char *this_case3text;
-    char *this_case2text;
-    char *this_tailtext;
-    char *the_case1text;
 
     switch ((unsigned char)(&race_days)[race_index]) {
     case 1:
-        LoadStringA(app_instance, 0x17df, &text_buffer, 0xff);
-        the_case1text = &text_buffer;
-        strcpy(text, the_case1text);
+        strcpy(text, load_text(0x17df));
         break;
     case 2:
-        LoadStringA(app_instance, 0x17e0, &text_buffer, 0xff);
-        this_case2text = &text_buffer;
-        strcpy(text, this_case2text);
+        strcpy(text, load_text(0x17e0));
         break;
     case 3:
-        LoadStringA(app_instance, 0x17e1, &text_buffer, 0xff);
-        this_case3text = &text_buffer;
-        strcpy(text, this_case3text);
+        strcpy(text, load_text(0x17e1));
         break;
     default:
-        LoadStringA(app_instance, 0x17e2, &text_buffer, 0xff);
-        defaulttext_3 = &text_buffer;
-        sprintf(text, defaulttext_3, (unsigned int)(unsigned char)(&race_days)[race_index]);
+        sprintf(text, load_text(0x17e2), (unsigned int)(unsigned char)(&race_days)[race_index]);
         break;
     }
-    LoadStringA(app_instance, (unsigned char)(&race_months)[race_index] + 0x840, &text_buffer, 0xff);
-    this_tailtext = &text_buffer;
-    strcat(text, this_tailtext);
+    strcat(text, load_text((unsigned char)(&race_months)[race_index] + 0x840));
     return text;
 }

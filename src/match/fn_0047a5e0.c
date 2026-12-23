@@ -5,13 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "team.h"
 
 extern unsigned char offered_sponsor;
 extern unsigned int deal_amount;
 extern unsigned int page_choice_1;
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern unsigned int app_instance;
 extern unsigned char *sponsor_names;
@@ -25,13 +26,9 @@ int sprintf();
 void draw_sponsor_deal_page(void)
 {
     int saved_mode_6;
-    int format4_2;
     char this_text[100];
-    int format3_2;
     int i;
     unsigned char the_team[32];
-    int format2_2;
-    int format1_2;
 
     i = 0xea;
     saved_mode_6 = page_choice_1;
@@ -40,22 +37,14 @@ void draw_sponsor_deal_page(void)
     page_choice_1 = saved_mode_6;
     restore_area(0xd6, 0x136, 0xfa, 0x6b);
     trim_name((&sponsor_names)[offered_sponsor], the_team);
-    LoadStringA(app_instance, 0x1888, &text_buffer, 0xff);
-    format1_2 = (int)&text_buffer;
-    sprintf(this_text, format1_2, the_team);
+    sprintf(this_text, load_text(0x1888), the_team);
     draw_text(this_text, i, 0x13a, 0);
-    LoadStringA(app_instance, 0x1889, &text_buffer, 0xff);
-    format2_2 = (int)&text_buffer;
-    sprintf(this_text, format2_2,
+    sprintf(this_text, load_text(0x1889),
         prefixed_money_text("", deal_amount),
         &team_names + (unsigned int)teams[player_team].name * 0x14);
     draw_text(this_text, i, 0x14a, 0);
-    LoadStringA(app_instance, 0x188a, &text_buffer, 0xff);
-    format3_2 = (int)&text_buffer;
-    sprintf(this_text, format3_2);
+    sprintf(this_text, load_text(0x188a));
     draw_text(this_text, i, 0x15a, 0);
-    LoadStringA(app_instance, 0x188b, &text_buffer, 0xff);
-    format4_2 = (int)&text_buffer;
-    sprintf(this_text, format4_2);
+    sprintf(this_text, load_text(0x188b));
     draw_text(this_text, i, 0x168, 0);
 }

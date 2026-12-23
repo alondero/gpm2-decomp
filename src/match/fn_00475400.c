@@ -7,19 +7,17 @@
 #include <windows.h>
 #undef sprintf
 #undef strchr
+#include "text.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 int sprintf();
 int strchr();
 
 char * date_text(char *text_2, unsigned int day, int month, int year)
 {
-    int text;
 
-    LoadStringA(app_instance, month + 0x834, &text_buffer, 0xff);
-    text = (int)&text_buffer;
-    sprintf(text_2, "%d %s", day, text);
+    sprintf(text_2, "%d %s", day, load_text(month + 0x834));
     sprintf(strchr(text_2, 0), " %.2d", year % 100);
     return text_2;
 }

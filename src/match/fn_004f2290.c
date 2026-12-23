@@ -5,13 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "supplier.h"
 #include "control.h"
 #include "team.h"
 
 extern unsigned char currency_glyph;
 extern unsigned int page_choice_1;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern signed char text_colour;
 extern unsigned int app_instance;
@@ -27,43 +28,23 @@ void draw_security_contract_page(void)
 {
     int the_loop;
     unsigned int value_2;
-    char *this_slot3;
-    char *this_slot2;
-    char *this_slot4;
-    char *this_slot7;
     int row_2;
-    char *this_slot1;
-    char *this_slot5;
     int width_9;
-    char *this_slot6;
     char text_9[152];
     int this_count;
-    char *this_slot0;
     int count_index_2;
 
     value_2 = 0;
     draw_page_background(0x1a);
     draw_negotiation_strip();
-    LoadStringA(app_instance, 0x3af6, &text_buffer, 0xff);
-    this_slot0 = &text_buffer;
-    width_9 = draw_panel_text(this_slot0, 0x1e, 0x35, 4, 0xb) + 10;
-    LoadStringA(app_instance, 0x223f, &text_buffer, 0xff);
-    this_slot1 = &text_buffer;
-    draw_panel_text(this_slot1, width_9, 0x35, 6, 0xb);
+    width_9 = draw_panel_text(load_text(0x3af6), 0x1e, 0x35, 4, 0xb) + 10;
+    draw_panel_text(load_text(0x223f), width_9, 0x35, 6, 0xb);
     row_2 = 0x43;
-    LoadStringA(app_instance, 0x891, &text_buffer, 0xff);
-    this_slot2 = &text_buffer;
-    draw_panel_text(this_slot2, 0xc6, row_2, 0, 0xdc);
-    LoadStringA(app_instance, 0x892, &text_buffer, 0xff);
-    this_slot3 = &text_buffer;
-    sprintf(text_9, this_slot3, (unsigned int)currency_glyph);
+    draw_panel_text(load_text(0x891), 0xc6, row_2, 0, 0xdc);
+    sprintf(text_9, load_text(0x892), (unsigned int)currency_glyph);
     draw_panel_text(text_9, 0x11e, row_2, 0, 0xdc);
-    LoadStringA(app_instance, 0x2240, &text_buffer, 0xff);
-    this_slot4 = &text_buffer;
-    draw_panel_text(this_slot4, 0x15f, row_2, 0, 0xdc);
-    LoadStringA(app_instance, 0x2241, &text_buffer, 0xff);
-    this_slot5 = &text_buffer;
-    draw_panel_text(this_slot5, 0x15f, row_2 + 0xc, 0, 0xdc);
+    draw_panel_text(load_text(0x2240), 0x15f, row_2, 0, 0xdc);
+    draw_panel_text(load_text(0x2241), 0x15f, row_2 + 0xc, 0, 0xdc);
     row_2 = row_2 + 0x18;
     for (the_loop = 0; the_loop < 5; the_loop = the_loop + 1) {
         value_2 = page_controls[the_loop + 2].value;
@@ -99,12 +80,8 @@ void draw_security_contract_page(void)
     else {
         text_colour = 11;
     }
-    LoadStringA(app_instance, 900, &text_buffer, 0xff);
-    this_slot6 = &text_buffer;
-    draw_panel_text(this_slot6, 0xc6, row_2, 0, (int)text_colour);
-    LoadStringA(app_instance, 900, &text_buffer, 0xff);
-    this_slot7 = &text_buffer;
-    draw_panel_text(this_slot7, 0x11e, row_2, 0, (int)text_colour);
+    draw_panel_text(load_text(900), 0xc6, row_2, 0, (int)text_colour);
+    draw_panel_text(load_text(900), 0x11e, row_2, 0, (int)text_colour);
     this_count = 0;
     for (count_index_2 = 0; count_index_2 < 0xd; count_index_2 = count_index_2 + 1) {
         if (teams[count_index_2].security_adviser == 5) {

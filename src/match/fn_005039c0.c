@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005039c0.
 
+#include "text.h"
+
 extern int serial_dialog_kind;
 extern char link_choice[];
 extern int serial_port_choice;
@@ -23,7 +25,6 @@ __declspec(dllimport) int __stdcall ShowWindow(int, int);
 
 int __stdcall serial_settings_dialog(int handle, int param_2, int param_3, int param_4)
 {
-    int text_3;
     int j;
     int dc_2;
 
@@ -36,9 +37,7 @@ int __stdcall serial_settings_dialog(int handle, int param_2, int param_3, int p
             SetWindowTextA(GetDlgItem(handle, 0x3e8), (int)(link_choice + 0x20));
             break;
         case 1:
-            LoadStringA(app_instance, 0x3aa4, (int)text_buffer, 0xff);
-            text_3 = (int)text_buffer;
-            SetWindowTextA(handle, text_3);
+            SetWindowTextA(handle, load_text(0x3aa4));
             ShowWindow(GetDlgItem(handle, -1), 0);
             ShowWindow(GetDlgItem(handle, 0x3e8), 0);
             break;

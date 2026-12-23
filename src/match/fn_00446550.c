@@ -3,10 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern unsigned char team_to_select;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int panel_width;
@@ -20,15 +21,12 @@ int add_customise_buttons(unsigned char buttons);
 
 void show_select_team_panel(void)
 {
-    int title;
 
     int h;
 
     h = 0;
     team_to_select = next_human_team(0);
-    LoadStringA(app_instance, 0x1260, &text_buffer, 0xff);
-    title = (int)&text_buffer;
-    open_panel(title, 0x120, 0x140, 0, draw_select_team_panel, select_team_panel_action);
+    open_panel(load_text(0x1260), 0x120, 0x140, 0, draw_select_team_panel, select_team_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     add_customise_buttons(2);

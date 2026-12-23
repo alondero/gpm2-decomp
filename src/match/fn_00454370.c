@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "chassis.h"
 
 extern int unused_0;
@@ -12,7 +13,7 @@ extern short page_context;
 extern int reported_car;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char text_buffer;
+extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -25,7 +26,6 @@ int sprintf();
 
 void draw_car_name_button(unsigned int redraw)
 {
-    int format_2;
 
     int x;
     char text [40];
@@ -43,9 +43,7 @@ void draw_car_name_button(unsigned int redraw)
     x = draw_text(text, x, 0x1b1, 0);
     text_colour = 100;
     if (driver_number == 0) {
-        LoadStringA(app_instance, 0x19e8, &text_buffer, 0xff);
-        format_2 = (int)&text_buffer;
-        sprintf(text, format_2);
+        sprintf(text, load_text(0x19e8));
     }
     else {
         sprintf(text, "%s", driver_name(driver_number - 1));

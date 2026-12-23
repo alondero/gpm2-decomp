@@ -7,12 +7,13 @@
 #include <windows.h>
 #undef sprintf
 #undef strcat
+#include "text.h"
 
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern unsigned char unsaved_changes;
-extern unsigned char text_buffer;
-extern unsigned char title_buffer;
+extern unsigned char text_buffer[];
+extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
 extern unsigned char exit_was_asked;
@@ -30,10 +31,6 @@ int ask_to_exit(void)
 {
     int result_4;
     char this_text[500];
-    char *this_title3;
-    char *this_title4;
-    char *this_title2;
-    char *this_title1;
 
     if (exit_was_asked != 0) {
         return 2;
@@ -41,22 +38,14 @@ int ask_to_exit(void)
     exit_was_asked = 1;
     hide_windows();
     lower_windows_count();
-    LoadStringA(app_instance, 0x128e, &text_buffer, 0xff);
-    this_title1 = &text_buffer;
-    sprintf(this_text, "%s", this_title1);
+    sprintf(this_text, "%s", load_text(0x128e));
     if (unsaved_changes != 0) {
         strcat(this_text, "\n\n");
-        LoadStringA(app_instance, 0x3b81, &text_buffer, 0xff);
-        this_title2 = &text_buffer;
-        strcat(this_text, this_title2);
+        strcat(this_text, load_text(0x3b81));
     }
     strcat(this_text, "\n\n");
-    LoadStringA(app_instance, 0x251c, &text_buffer, 0xff);
-    this_title3 = &text_buffer;
-    strcat(this_text, this_title3);
-    LoadStringA(app_instance, 0x12ef, &title_buffer, 0xff);
-    this_title4 = &title_buffer;
-    result_4 = show_message(main_window, this_text, this_title4, 0x31);
+    strcat(this_text, load_text(0x251c));
+    result_4 = show_message(main_window, this_text, load_title(0x12ef), 0x31);
     if (result_4 == 2) {
         raise_windows_count();
         show_windows();

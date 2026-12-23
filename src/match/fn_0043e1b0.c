@@ -7,8 +7,9 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -21,35 +22,18 @@ int strcpy();
 void draw_winning_points_panel(void)
 {
     char text_9[12];
-    int this_text;
-    int text_2;
-    int text_4;
-    int text_3;
     int loop_2;
-    int text_6;
     int this_dead;
-    int the_text;
-    int text_5;
 
     loop_2 = 0;
     this_dead = 1;
     draw_page_background(99);
     draw_panel_title(0);
-    LoadStringA(app_instance, 0x1195, &text_buffer, 0xff);
-    this_text = (int)&text_buffer;
-    draw_panel_text(this_text, 0x17, 0xf2, 0, 0xdc);
-    LoadStringA(app_instance, 0x1196, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_panel_text(the_text, 0x17, 0x23, 0, 0xdc);
-    LoadStringA(app_instance, 0x1197, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    draw_panel_text(text_2, 0x49, 0x23, 0, 0xdc);
-    LoadStringA(app_instance, 0x1198, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    draw_panel_text(text_3, 0xba, 0x23, 0, 0xdc);
-    LoadStringA(app_instance, 0x1199, &text_buffer, 0xff);
-    text_4 = (int)&text_buffer;
-    draw_panel_text(text_4, 0xea, 0x23, 0, 0xdc);
+    draw_panel_text(load_text(0x1195), 0x17, 0xf2, 0, 0xdc);
+    draw_panel_text(load_text(0x1196), 0x17, 0x23, 0, 0xdc);
+    draw_panel_text(load_text(0x1197), 0x49, 0x23, 0, 0xdc);
+    draw_panel_text(load_text(0x1198), 0xba, 0x23, 0, 0xdc);
+    draw_panel_text(load_text(0x1199), 0xea, 0x23, 0, 0xdc);
     for (; loop_2 < 10; loop_2 = loop_2 + 1) {
         if (loop_2 == 9) {
             strcpy(text_9, "10.");
@@ -62,11 +46,7 @@ void draw_winning_points_panel(void)
         draw_panel_text(text_9, 0xc1, loop_2 * 0x12 + 0x38, 0, 0xdc);
     }
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x119a, &text_buffer, 0xff);
-    text_5 = (int)&text_buffer;
-    draw_text(text_5, 0x28, 0x139, 0);
+    draw_text(load_text(0x119a), 0x28, 0x139, 0);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x3b0e, &text_buffer, 0xff);
-    text_6 = (int)&text_buffer;
-    draw_text(text_6, 0x28, 0x15d, 0);
+    draw_text(load_text(0x3b0e), 0x28, 0x15d, 0);
 }

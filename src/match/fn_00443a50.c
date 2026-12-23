@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "track.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char *country_names;
@@ -21,20 +22,14 @@ void draw_race_calendar_page(void)
 {
     char buf_2[32];
     int i;
-    int the_ff1;
     int the_counter;
     int j;
-    int the_ff2;
 
     draw_page_background(0x13);
     draw_box(0x1cc, 0x32, 0x98, 0x14a, 0);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x3af3, &text_buffer, 0xff);
-    the_ff1 = (int)&text_buffer;
-    draw_text(the_ff1, 0x1d1, 0x38, 0);
-    LoadStringA(app_instance, 0x3af2, &text_buffer, 0xff);
-    the_ff2 = (int)&text_buffer;
-    draw_text(the_ff2, 0x21, 0x14, 4);
+    draw_text(load_text(0x3af3), 0x1d1, 0x38, 0);
+    draw_text(load_text(0x3af2), 0x21, 0x14, 4);
     text_colour = 0xb;
     for (the_counter = 0; the_counter < 0x14; the_counter = the_counter + 1) {
         i = (the_counter % 5) * 0x51 + 0x21;

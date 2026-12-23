@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef strcpy
 #undef strrchr
+#include "text.h"
 #include "window.h"
 #include "control.h"
 #include "chassis.h"
@@ -16,7 +17,7 @@
 extern char seat_page_drivers;
 extern int page_choice_1;
 extern char tick_cross_pictures;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int graphics_buffer;
@@ -41,7 +42,6 @@ void draw_seat_and_car_page(void)
     int the_driver;
     unsigned int out_2[1];
     int row_n;
-    int this_stringptr;
     int m;
     int this_pit;
     char *split_5;
@@ -125,9 +125,7 @@ void draw_seat_and_car_page(void)
             }
         }
         else {
-            LoadStringA(app_instance, 0x1c01, &text_buffer, 0xff);
-            this_stringptr = (int)&text_buffer;
-            draw_text(this_stringptr, m + 0x46, 0x1a5, 0);
+            draw_text(load_text(0x1c01), m + 0x46, 0x1a5, 0);
         }
         iconx_5 = iconx_5 + 0xd7;
         m = m + 0xd7;

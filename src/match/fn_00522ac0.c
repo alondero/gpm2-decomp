@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00522ac0.
 
+#include "text.h"
 #include "car.h"
 #include "lap.h"
 
@@ -15,8 +16,6 @@ extern int strcpy();
 
 int gap_text(int car, int other_car, int text, int flags)
 {
-    int text_8;
-    int format_2;
     char gap_9[12];
     int this_result;
     int lap_3;
@@ -27,14 +26,10 @@ int gap_text(int car, int other_car, int text, int flags)
     if (lap_time_8.unknown_00 == -1) {
         lap_3 = cars[car].lap - cars[other_car].lap;
         if (lap_3 != 0) {
-            LoadStringA(app_instance, 0x12e0, (int)text_buffer, 0xff);
-            format_2 = (int)text_buffer;
-            sprintf(text, format_2, abs(lap_3));
+            sprintf(text, load_text(0x12e0), abs(lap_3));
         }
         else {
-            LoadStringA(app_instance, 0x2672, (int)text_buffer, 0xff);
-            text_8 = (int)text_buffer;
-            strcpy(text, text_8);
+            strcpy(text, load_text(0x2672));
         }
     }
     else {

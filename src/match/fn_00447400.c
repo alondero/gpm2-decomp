@@ -25,10 +25,6 @@ void car_colours_panel_action(void)
     int this_team;
     int this_livery;
     int scratch_buffer_k;
-    int control_value_7;
-    int local_14;
-    int local_18;
-    int control_value_2;
 
     this_team = 0;
     scratch_buffer_k = scratch_buffer;
@@ -52,13 +48,7 @@ void car_colours_panel_action(void)
     case 2:
         this_livery = page_choice_2;
         page_choice_2 = -1;
-        if (ui_mode == 0xa) {
-            control_value_2 = panel_controls[panel_control].value;
-        }
-        else {
-            control_value_2 = page_controls[active_control].value;
-        }
-        draw_livery_row(control_value_2, 1);
+        draw_livery_row(chosen_value(), 1);
         draw_livery_row(this_livery, 1);
         page_choice_3 = 0;
         draw_livery_prompt(1);
@@ -82,29 +72,11 @@ void car_colours_panel_action(void)
         }
         else {
             this_livery = teams[page_choice_2].livery;
-            if (ui_mode == 0xa) {
-                local_14 = panel_controls[panel_control].value;
-            }
-            else {
-                local_14 = page_controls[active_control].value;
-            }
-            teams[page_choice_2].livery = teams[local_14].livery;
-            if (ui_mode == 0xa) {
-                local_18 = panel_controls[panel_control].value;
-            }
-            else {
-                local_18 = page_controls[active_control].value;
-            }
-            teams[local_18].livery = (char)this_livery;
+            teams[page_choice_2].livery = teams[chosen_value()].livery;
+            teams[chosen_value()].livery = (char)this_livery;
             this_livery = page_choice_2;
             page_choice_2 = -1;
-            if (ui_mode == 0xa) {
-                control_value_7 = panel_controls[panel_control].value;
-            }
-            else {
-                control_value_7 = page_controls[active_control].value;
-            }
-            draw_livery_row(control_value_7, 1);
+            draw_livery_row(chosen_value(), 1);
             draw_livery_row(this_livery, 1);
             page_choice_3 = 0;
             draw_livery_prompt(1);

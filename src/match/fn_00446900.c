@@ -3,10 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern unsigned int page_choice_1;
 extern int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int panel_x;
 extern int app_instance;
 extern int panel_flags;
@@ -19,15 +20,12 @@ int add_customise_buttons(unsigned char buttons);
 
 void show_scenarios_panel(void)
 {
-    int title;
 
     int h;
 
     h = 0;
     page_choice_1 = 0;
-    LoadStringA(app_instance, 0x1266, &text_buffer, 0xff);
-    title = (int)&text_buffer;
-    open_panel(title, 0x1e0, 0x120, 0, draw_scenarios_panel, scenarios_panel_action);
+    open_panel(load_text(0x1266), 0x1e0, 0x120, 0, draw_scenarios_panel, scenarios_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;

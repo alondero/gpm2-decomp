@@ -5,12 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "team.h"
 #include "driver.h"
 
 extern unsigned int page_choice_2;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int panel_flags;
@@ -28,20 +29,15 @@ int sprintf();
 void show_customise_driver_panel(void)
 {
     int x2_3;
-    int this_format;
-    int the_label;
     int x1_3;
     char this_text[72];
     int this_loop;
-    int this_label;
     int f;
 
     x1_3 = 0x82;
     x2_3 = 0x159;
     f = 0x32;
-    LoadStringA(app_instance, 0x11b2, &text_buffer, 0xff);
-    this_format = (int)&text_buffer;
-    sprintf(this_text, this_format, driver_name(page_choice_2));
+    sprintf(this_text, load_text(0x11b2), driver_name(page_choice_2));
     open_panel(this_text, 0x220, 0x140, 8, draw_customise_driver_panel, customise_driver_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
@@ -68,11 +64,7 @@ void show_customise_driver_panel(void)
     add_panel_text_field(0x158, 0xd1, 0x1ec, 0xe2, 0, 2, this_text, 0);
     add_panel_control(0, "", 0x1d8, 0xeb, 1, 0, 0,
         (((drivers[page_choice_2].pays_to_drive == 0) ? -1 : 0) & 0xfffffffe) + 0x5b, 0x8000);
-    LoadStringA(app_instance, 0x3ae5, &text_buffer, 0xff);
-    the_label = (int)&text_buffer;
-    add_panel_control(0, the_label, 0, 0, 2, 0x6e, 1, 0, 0x4100);
-    LoadStringA(app_instance, 0x3ae6, &text_buffer, 0xff);
-    this_label = (int)&text_buffer;
-    add_panel_control(0, this_label, 0xf1, 0, 2, 0x6e, 1, 0, 0x5000);
+    add_panel_control(0, load_text(0x3ae5), 0, 0, 2, 0x6e, 1, 0, 0x4100);
+    add_panel_control(0, load_text(0x3ae6), 0xf1, 0, 2, 0x6e, 1, 0, 0x5000);
     show_panel(0);
 }

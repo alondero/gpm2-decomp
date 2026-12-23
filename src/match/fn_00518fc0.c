@@ -3,15 +3,16 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "testing.h"
 #include "team.h"
 
 extern int page_choice_1;
 extern int page_choice_2;
 extern char test_is_under_way;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
-extern char title_buffer;
+extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern char small_pictures;
@@ -27,8 +28,6 @@ void test_programme_page_action(void)
 {
     int bit_3;
     int state_2;
-    int the_title;
-    int the_text;
 
     state_2 = -1;
     switch (active_control) {
@@ -55,11 +54,7 @@ void test_programme_page_action(void)
             page_choice_2 = page_choice_2 - 1;
         }
         if (state_2 == -1) {
-            LoadStringA(app_instance, 0x1d9c, &title_buffer, 0xff);
-            the_title = (int)&title_buffer;
-            LoadStringA(app_instance, 0x1d9d, &text_buffer, 0xff);
-            the_text = (int)&text_buffer;
-            show_message(main_window, the_text, the_title, 0);
+            show_message(main_window, load_text(0x1d9d), load_title(0x1d9c), 0);
         }
         else {
             page_choice_1 = page_choice_1 ^ 1 << bit_3;

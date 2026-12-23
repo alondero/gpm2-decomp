@@ -34,10 +34,7 @@ int send_car_action(int must_be_kept, int car, int action, unsigned int param_4,
 void pick_internal_part_panel_action(void)
 {
     int car_2;
-    unsigned int the_control_value;
-    unsigned int local_18;
     unsigned int the_part;
-    int control_value_2;
 
     switch (panel_control) {
     case 0:
@@ -80,21 +77,9 @@ void pick_internal_part_panel_action(void)
         show_part_shelf_panel();
         break;
     default:
-        if (ui_mode == '\n') {
-            control_value_2 = panel_controls[panel_control].value;
-        }
-        else {
-            control_value_2 = page_controls[active_control].value;
-        }
-        if (parts[page_choice_3 * 0x10 + control_value_2].cost >= 0) {
+        if (parts[page_choice_3 * 0x10 + chosen_value()].cost >= 0) {
             the_part = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0xffffffff, 2);
-            if (ui_mode == '\n') {
-                the_control_value = panel_controls[panel_control].value;
-            }
-            else {
-                the_control_value = page_controls[active_control].value;
-            }
-            if (the_control_value != the_part) {
+            if (chosen_value() != the_part) {
                 fitted_part(page_choice_1, page_choice_2, page_choice_3, 0xffffffff, 1);
                 car_2 = 0;
                 while ((car_2 < 0x10 &&
@@ -103,13 +88,7 @@ void pick_internal_part_panel_action(void)
                     car_2 = car_2 + 1;
                 }
                 draw_internal_part_row(car_2, 1);
-                if (ui_mode == '\n') {
-                    local_18 = panel_controls[panel_control].value;
-                }
-                else {
-                    local_18 = page_controls[active_control].value;
-                }
-                fitted_part(page_choice_1, page_choice_2, page_choice_3, local_18, 1);
+                fitted_part(page_choice_1, page_choice_2, page_choice_3, chosen_value(), 1);
                 draw_internal_part_row(panel_control - 3, 1);
             }
         }

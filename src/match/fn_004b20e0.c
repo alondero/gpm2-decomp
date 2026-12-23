@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b20e0.
 
+#include "text.h"
 #include "chassis.h"
 #include "team.h"
 
@@ -22,13 +23,9 @@ __declspec(dllimport) int __stdcall _lread(int, int, int);
 
 int read_car_setup(int file)
 {
-    int text;
-    int the_title;
-    int this_title;
     struct chassis *the_part;
     int unread_9;
     struct chassis *this_buffer;
-    int the_text;
     int unread_8;
     int d;
     int work_3;
@@ -45,11 +42,7 @@ int read_car_setup(int file)
     teams[14].mechanics.available = teams[page_choice_1].mechanics.available;
     work_3 = setup_change_work(this_buffer, the_part);
     if (mechanics_have_work(page_choice_1, work_3) == 0) {
-        LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
-        the_title = (int)title_buffer;
-        LoadStringA(app_instance, 0x3b87, (int)text_buffer, 0xff);
-        text = (int)text_buffer;
-        show_message(main_window, text, the_title, 0);
+        show_message(main_window, load_text(0x3b87), load_title(0x1af8), 0);
     }
     else {
         take_mechanics_work(page_choice_1, work_3);
@@ -74,11 +67,7 @@ int read_car_setup(int file)
         chassis[page_choice_1][page_choice_2] = chassis[14][2];
         chassis[page_choice_1][page_choice_2].weight = chassis_parts_score(page_choice_1, page_choice_2);
         clear_car_report(player_team, page_choice_2);
-        LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
-        this_title = (int)title_buffer;
-        LoadStringA(app_instance, 0x3b96, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        show_message(main_window, the_text, this_title, 0);
+        show_message(main_window, load_text(0x3b96), load_title(0x1af8), 0);
     }
     return 1;
 }

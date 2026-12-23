@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005185e0.
 
+#include "text.h"
 #include "track.h"
 #include "result.h"
 #include "car.h"
@@ -22,13 +23,6 @@ extern int sprintf();
 
 void draw_pit_board_panel(void)
 {
-    int format_2;
-    int this_format;
-    int format_7;
-    int format_6;
-    int format;
-    int format_5;
-    int the_format;
     int car_4;
     int other_car_7;
     int the_minutes;
@@ -53,16 +47,12 @@ void draw_pit_board_panel(void)
     load_backdrop("pitboard.pcx", 0x34);
     text_colour = 0xb;
     draw_big_letters((int)session_track.name, a, q);
-    LoadStringA(app_instance, 0x23bd, (int)text_buffer, 0xff);
-    the_format = (int)text_buffer;
-    sprintf((int)text_j, the_format, car_number(page_choice_1));
+    sprintf((int)text_j, load_text(0x23bd), car_number(page_choice_1));
     q += 0x19;
     draw_big_letters((int)text_j, a, q);
     if (session_type == 5) {
         position_6 = cars[page_choice_1].position + 1;
-        LoadStringA(app_instance, 0x23be, (int)text_buffer, 0xff);
-        format_5 = (int)text_buffer;
-        sprintf((int)text_j, format_5, position_6);
+        sprintf((int)text_j, load_text(0x23be), position_6);
         q += 0x1b;
         draw_big_letters((int)text_j, a, q);
     }
@@ -72,9 +62,7 @@ void draw_pit_board_panel(void)
     the_minutes = last_lap_times[page_choice_1].minutes;
     this_seconds = last_lap_times[page_choice_1].seconds;
     fraction_6 = last_lap_times[page_choice_1].fraction;
-    LoadStringA(app_instance, 0x23bf, (int)text_buffer, 0xff);
-    format = (int)text_buffer;
-    sprintf((int)text_j, format, the_minutes, this_seconds, fraction_6);
+    sprintf((int)text_j, load_text(0x23bf), the_minutes, this_seconds, fraction_6);
     q += 0x1a;
     draw_big_letters((int)text_j, a, q);
     position_6 = cars[page_choice_1].position;
@@ -91,26 +79,18 @@ void draw_pit_board_panel(void)
     a = 0xd8;
     q = 0x158;
     if (car_4 != -1 && session_type == 5) {
-        LoadStringA(app_instance, 0x23c0, (int)text_buffer, 0xff);
-        format_6 = (int)text_buffer;
-        sprintf((int)text_j, format_6, car_number(car_4));
+        sprintf((int)text_j, load_text(0x23c0), car_number(car_4));
     }
     else {
-        LoadStringA(app_instance, 0x23c2, (int)text_buffer, 0xff);
-        format_7 = (int)text_buffer;
-        sprintf((int)text_j, format_7);
+        sprintf((int)text_j, load_text(0x23c2));
     }
     q += 0x1b;
     draw_big_letters((int)text_j, a, q);
     if (car_3 != -1 && session_type == 5) {
-        LoadStringA(app_instance, 0x23c1, (int)text_buffer, 0xff);
-        this_format = (int)text_buffer;
-        sprintf((int)text_j, this_format, car_number(car_3));
+        sprintf((int)text_j, load_text(0x23c1), car_number(car_3));
     }
     else {
-        LoadStringA(app_instance, 0x23c3, (int)text_buffer, 0xff);
-        format_2 = (int)text_buffer;
-        sprintf((int)text_j, format_2);
+        sprintf((int)text_j, load_text(0x23c3));
     }
     q += 0x1b;
     draw_big_letters((int)text_j, a, q);

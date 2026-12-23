@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00409dc0.
 
+#include "text.h"
 #include "team.h"
 
 extern int unused_0;
@@ -54,13 +55,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 void advance_game(char key)
 {
     int flag_a;
-    int the_text;
     char the_menu;
-    int title_3;
-    int text;
-    int title;
-    int title_7;
-    int text_2;
     int local_12;
 
     local_12 = 0x270f;
@@ -246,19 +241,11 @@ void advance_game(char key)
                 case 1:
                     close_menu();
                     if (network_mode != 0) {
-                        LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                        title_3 = (int)title_buffer;
-                        LoadStringA(app_instance, 0x3aa5, (int)text_buffer, 0xff);
-                        text = (int)text_buffer;
-                        show_message(main_window, text, title_3, 0);
+                        show_message(main_window, load_text(0x3aa5), load_title(0x2404), 0);
                     }
                     else {
                         if (teams[0].scenario != 0 || count_human_teams() != 1) {
-                            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                            title = (int)title_buffer;
-                            LoadStringA(app_instance, 0x2433, (int)text_buffer, 0xff);
-                            text_2 = (int)text_buffer;
-                            show_message(main_window, text_2, title, 0);
+                            show_message(main_window, load_text(0x2433), load_title(0x2404), 0);
                         }
                         else {
                             if (developer_mode != 0 || (race_index == 0 && current_year == 0x7cc)) {
@@ -267,11 +254,7 @@ void advance_game(char key)
                                 show_customise_game_panel();
                             }
                             else {
-                                LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                                title_7 = (int)title_buffer;
-                                LoadStringA(app_instance, 0x23a2, (int)text_buffer, 0xff);
-                                the_text = (int)text_buffer;
-                                show_message(main_window, the_text, title_7, 0);
+                                show_message(main_window, load_text(0x23a2), load_title(0x2404), 0);
                             }
                         }
                     }

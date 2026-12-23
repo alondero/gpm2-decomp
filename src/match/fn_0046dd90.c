@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "rules.h"
 #include "part.h"
 #include "chassis.h"
@@ -12,29 +13,9 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int unused_12;
-extern int unused_13;
-extern int unused_14;
-extern int unused_15;
-extern int unused_16;
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
 extern unsigned char DAT_0069ced4;
-extern unsigned char text_buffer;
-extern unsigned char title_buffer;
+extern unsigned char text_buffer[];
+extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
 int close_panel(unsigned char flags);
@@ -51,8 +32,6 @@ int sprintf();
 
 void replace_worn_parts(int team, int seat, int first_component, int end_component)
 {
-    int this_cached_title;
-    int cached_format_9;
     int the_work;
     char this_text[200];
     int component_index;
@@ -70,12 +49,8 @@ void replace_worn_parts(int team, int seat, int first_component, int end_compone
         }
     }
     if (can_refit_car(team, the_work, the_amount) != 0) {
-        LoadStringA(app_instance, 0x26fc, &text_buffer, 0xff);
-        cached_format_9 = (int)&text_buffer;
-        sprintf(this_text, (char *)cached_format_9, money_text(the_amount));
-        LoadStringA(app_instance, 0x26fa, &title_buffer, 0xff);
-        this_cached_title = (int)&title_buffer;
-        if (show_message(main_window, this_text, (char *)this_cached_title, 1) == 1) {
+        sprintf(this_text, (char *)load_text(0x26fc), money_text(the_amount));
+        if (show_message(main_window, this_text, (char *)load_title(0x26fa), 1) == 1) {
             for (component_index = first_component; component_index < end_component; component_index = component_index + 1) {
                 if ((part_can_be_changed(team, seat, component_index) != 0) &&
                     (chassis[team][seat].condition[component_index] != 100)) {

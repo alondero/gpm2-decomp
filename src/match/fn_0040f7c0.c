@@ -5,37 +5,26 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int app_instance;
 int sprintf();
 
 char * ordinal_text(int number, char *text)
 {
-    char *the_slot0;
-    char *the_slot1;
-    char *the_slot2;
-    char *the_slot3;
     switch (number) {
     case 1:
-        LoadStringA(app_instance, 0x12ce, &text_buffer, 0xff);
-        the_slot0 = &text_buffer;
-        sprintf(text, the_slot0, number);
+        sprintf(text, load_text(0x12ce), number);
         break;
     case 2:
-        LoadStringA(app_instance, 0x12cf, &text_buffer, 0xff);
-        the_slot1 = &text_buffer;
-        sprintf(text, the_slot1, number);
+        sprintf(text, load_text(0x12cf), number);
         break;
     case 3:
-        LoadStringA(app_instance, 0x12d0, &text_buffer, 0xff);
-        the_slot2 = &text_buffer;
-        sprintf(text, the_slot2, number);
+        sprintf(text, load_text(0x12d0), number);
         break;
     default:
-        LoadStringA(app_instance, 0x12d1, &text_buffer, 0xff);
-        the_slot3 = &text_buffer;
-        sprintf(text, the_slot3, number);
+        sprintf(text, load_text(0x12d1), number);
         break;
     }
     return text;

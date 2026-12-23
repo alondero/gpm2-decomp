@@ -9,6 +9,7 @@
 #undef sprintf
 #undef strcat
 #undef strchr
+#include "text.h"
 #include "supplier.h"
 #include "control.h"
 #include "team.h"
@@ -16,7 +17,7 @@
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char ui_mode;
 extern int main_window;
@@ -39,9 +40,6 @@ int strchr();
 
 void security_contract_page_action(void)
 {
-    char *the_cost_format;
-    char *this_name_format;
-    char *prompt_format_2;
     int value_4;
     char this_text[100];
     int the_cost;
@@ -80,18 +78,12 @@ void security_contract_page_action(void)
                         teams[player_team].security_cost;
                     if (the_cost != 0) {
                         if (0 < teams[player_team].security_races_left) {
-                            LoadStringA(app_instance, 0x22f0, &text_buffer, 0xff);
-                            the_cost_format = &text_buffer;
-                            sprintf(this_text, the_cost_format, money_text(the_cost),
+                            sprintf(this_text, load_text(0x22f0), money_text(the_cost),
                                 security_firms[(unsigned int)teams[page_choice_1].security_adviser].name);
                             strcat(this_text, " ");
-                            LoadStringA(app_instance, 0x22ef, &text_buffer, 0xff);
-                            this_name_format = &text_buffer;
-                            sprintf(strchr(this_text, 0), this_name_format,
+                            sprintf(strchr(this_text, 0), load_text(0x22ef),
                                 security_firms[(unsigned int)teams[page_choice_1].security_adviser].name);
-                            LoadStringA(app_instance, 0x2221, &text_buffer, 0xff);
-                            prompt_format_2 = &text_buffer;
-                            if (show_message(main_window, this_text, prompt_format_2, 1) == 2) {
+                            if (show_message(main_window, this_text, load_text(0x2221), 1) == 2) {
                                 return;
                             }
                             else {

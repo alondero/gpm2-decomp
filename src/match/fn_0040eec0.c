@@ -3,10 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern int page_choice_1;
 extern unsigned char toolbar_choices;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned int icon_bar_pictures;
@@ -17,7 +18,6 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 
 void draw_toolbar_icon_row(int row, int redraw)
 {
-    int text;
 
     if (redraw != 0) {
         shade_box((row / 0xe) * 0xc3 + 0x4e, (row % 0xe) * 0x14 + 0x42, 0x8c, 0x14, 0x700);
@@ -30,9 +30,7 @@ void draw_toolbar_icon_row(int row, int redraw)
     else {
         text_colour = 0xb;
     }
-    LoadStringA(app_instance, (unsigned char)(&toolbar_choices)[row * 2] + 0x2580, &text_buffer, 0xff);
-    text = (int)&text_buffer;
-    draw_text(text, (row / 0xe) * 0xc3 + 0x4e, (row % 0xe) * 0x14 + 0x42, 0);
+    draw_text(load_text((unsigned char)(&toolbar_choices)[row * 2] + 0x2580), (row / 0xe) * 0xc3 + 0x4e, (row % 0xe) * 0x14 + 0x42, 0);
     if (redraw != 0) {
         show_area((row / 0xe) * 0xc3 + 0x1e, (row % 0xe) * 0x14 + 0x42, 0xc3, 0x14);
     }

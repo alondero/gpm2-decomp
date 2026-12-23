@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00478e80.
 
+#include "text.h"
 #include "control.h"
 #include "team.h"
 
@@ -30,12 +31,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void research_project_page_action(void)
 {
-    int the_text;
-    int title_7;
-    int text_2;
-    int title;
-    int text;
-    int the_title;
     int this_page_choice_2;
     int page_choice_2_9;
     int the_line;
@@ -74,11 +69,7 @@ void research_project_page_action(void)
     case 0xa:
         if (teams[player_team].line_progress[page_choice_2] == 0x64) {
             release_control();
-            LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
-            the_title = (int)title_buffer;
-            LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);
-            text = (int)text_buffer;
-            show_message(main_window, text, the_title, 0);
+            show_message(main_window, load_text(0x1f2c), load_title(0x67), 0);
         }
         else {
             role_j = (active_control - 4) / 3;
@@ -95,11 +86,7 @@ void research_project_page_action(void)
     case 0xb:
         if (teams[player_team].line_progress[page_choice_2] == 0x64) {
             release_control();
-            LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
-            title = (int)title_buffer;
-            LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);
-            text_2 = (int)text_buffer;
-            show_message(main_window, text_2, title, 0);
+            show_message(main_window, load_text(0x1f2c), load_title(0x67), 0);
         }
         else {
             role_j = (active_control - 5) / 3;
@@ -116,11 +103,7 @@ void research_project_page_action(void)
     case 0xc:
         if (teams[player_team].line_progress[page_choice_2] == 0x64) {
             release_control();
-            LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
-            title_7 = (int)title_buffer;
-            LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);
-            the_text = (int)text_buffer;
-            show_message(main_window, the_text, title_7, 0);
+            show_message(main_window, load_text(0x1f2c), load_title(0x67), 0);
             return;
         }
         role_j = (active_control - 6) / 3;

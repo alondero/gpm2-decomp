@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d04d0.
 
+#include "text.h"
 #include "engine.h"
 #include "chassis.h"
 #include "team.h"
@@ -27,25 +28,14 @@ extern int strcpy();
 
 void draw_buy_parts_page(void)
 {
-    int format_l;
-    int text_2;
-    int format_a;
-    int the_text;
     int count_o;
     int seat_k;
     char trimmed_2[452];
     int season_c;
     int season_3;
-    int text_5;
-    int text_3;
-    int text_4;
     int amount_4;
-    int format_p;
-    int text_6;
     int local_1;
     int unread_9;
-    int format_2;
-    int format_m;
     int x;
     int local_8;
     int y;
@@ -76,19 +66,13 @@ void draw_buy_parts_page(void)
     local_1 = count_o < local_1 ? count_o : local_1;
     text_colour = 0xb;
     if (engines[teams[player_team].engine].price == 0) {
-        LoadStringA(app_instance, 0x26e7, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        draw_text(the_text, 0x24, 0x3f, 4);
+        draw_text(load_text(0x26e7), 0x24, 0x3f, 4);
     }
     else {
-        LoadStringA(app_instance, 0x26e6, (int)text_buffer, 0xff);
-        text_2 = (int)text_buffer;
-        draw_text(text_2, 0x24, 0x3f, 4);
+        draw_text(load_text(0x26e6), 0x24, 0x3f, 4);
     }
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x270a, (int)text_buffer, 0xff);
-    format_l = (int)text_buffer;
-    sprintf((int)trimmed_2, format_l);
+    sprintf((int)trimmed_2, load_text(0x270a));
     draw_text((int)trimmed_2, x, 0x52, 0);
     y = 0x8f;
     for (seat_k = 0; seat_k < 3; seat_k++) {
@@ -97,28 +81,20 @@ void draw_buy_parts_page(void)
             text_colour = 0xe0;
         }
         if (chassis[player_team][seat_k].season_built >= 0) {
-            LoadStringA(app_instance, 0x26ea, (int)text_buffer, 0xff);
-            format_m = (int)text_buffer;
-            sprintf((int)trimmed_2, format_m, chassis[player_team][seat_k].season_built + 0x7cc);
+            sprintf((int)trimmed_2, load_text(0x26ea), chassis[player_team][seat_k].season_built + 0x7cc);
         }
         else {
-            LoadStringA(app_instance, 0x26ec, (int)text_buffer, 0xff);
-            text_3 = (int)text_buffer;
-            strcpy((int)trimmed_2, text_3);
+            strcpy((int)trimmed_2, load_text(0x26ec));
         }
         draw_text((int)trimmed_2, 0xaa, y + 5, 0);
         text_colour = 0xb;
         if (chassis[player_team][seat_k].engine_fitted != 0) {
             trim_name((int)(engine_names + engines[teams[player_team].engine].name * 0x14), (int)trimmed_2);
             strcat((int)trimmed_2, " ");
-            LoadStringA(app_instance, 0x1770, (int)text_buffer, 0xff);
-            text_4 = (int)text_buffer;
-            strcat((int)trimmed_2, text_4);
+            strcat((int)trimmed_2, load_text(0x1770));
         }
         else {
-            LoadStringA(app_instance, 0x26eb, (int)text_buffer, 0xff);
-            text_5 = (int)text_buffer;
-            strcpy((int)trimmed_2, text_5);
+            strcpy((int)trimmed_2, load_text(0x26eb));
             text_colour = 0xe0;
         }
         draw_text((int)trimmed_2, 0xaa, y + 0x26, 0);
@@ -133,24 +109,16 @@ void draw_buy_parts_page(void)
     }
     text_colour = 0x64;
     y = 0x15e;
-    LoadStringA(app_instance, 0x26f7, (int)text_buffer, 0xff);
-    text_6 = (int)text_buffer;
-    x = draw_text(text_6, 0x28, y, 0) + 5;
+    x = draw_text(load_text(0x26f7), 0x28, y, 0) + 5;
     amount_4 = chassis_order_cost(player_team, 1);
-    LoadStringA(app_instance, 0x26f4, (int)text_buffer, 0xff);
-    format_p = (int)text_buffer;
-    sprintf((int)trimmed_2, format_p, season_c + 0x7cc, money_text(amount_4));
+    sprintf((int)trimmed_2, load_text(0x26f4), season_c + 0x7cc, money_text(amount_4));
     draw_text((int)trimmed_2, x, y, 0);
     amount_4 = engines[teams[player_team].engine].price;
     if (amount_4 == 0) {
-        LoadStringA(app_instance, 0x26f6, (int)text_buffer, 0xff);
-        format_a = (int)text_buffer;
-        sprintf((int)trimmed_2, format_a);
+        sprintf((int)trimmed_2, load_text(0x26f6));
     }
     else {
-        LoadStringA(app_instance, 0x26f5, (int)text_buffer, 0xff);
-        format_2 = (int)text_buffer;
-        sprintf((int)trimmed_2, format_2, money_text(amount_4));
+        sprintf((int)trimmed_2, load_text(0x26f5), money_text(amount_4));
     }
     draw_text((int)trimmed_2, x, y + 0x10, 0);
 }

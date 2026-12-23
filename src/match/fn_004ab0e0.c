@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "result.h"
 #include "car.h"
 #include "team.h"
@@ -12,8 +13,8 @@
 extern int network_mode;
 extern short race_screen;
 extern char race_page_open;
-extern char text_buffer;
-extern char title_buffer;
+extern char text_buffer[];
+extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern short lap_record_broken;
@@ -30,8 +31,6 @@ void finish_qualifying(void)
 {
     char this_text[200];
     int the_index;
-    char *this_caption;
-    char *this_format;
 
     enable_control(1, 1);
     set_cursor(0x7f00);
@@ -41,17 +40,13 @@ void finish_qualifying(void)
     }
     send_qualifying_times();
     if (lap_record_broken != 0) {
-        LoadStringA(app_instance, 0x3b10, &text_buffer, 0xff);
-        this_format = (char *)&text_buffer;
-        sprintf(this_text, this_format, driver_name((int)qualifying_times[0].driver),
+        sprintf(this_text, load_text(0x3b10), driver_name((int)qualifying_times[0].driver),
             (int)qualifying_times[0].minutes, (int)qualifying_times[0].seconds, (int)qualifying_times[0].fraction);
         race_page_open = 0;
         if (!((network_mode == 0) || ((network_mode != 99) && (network_mode != 1)))) {
         }
         else {
-            LoadStringA(app_instance, 0x2404, &title_buffer, 0xff);
-            this_caption = (char *)&title_buffer;
-            show_network_message(main_window, this_text, this_caption, 0);
+            show_network_message(main_window, this_text, load_title(0x2404), 0);
         }
     }
     for (the_index = 0; the_index < 0x27; the_index = the_index + 1) {

@@ -5,11 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "engine.h"
 #include "chassis.h"
 #include "team.h"
 
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern int main_window;
 extern int app_instance;
@@ -25,8 +26,6 @@ int sprintf();
 int offer_new_chassis(int team, int seat)
 {
     char this_text[200];
-    char *title2_3;
-    char *title1_3;
     int the_result;
     unsigned int the_value;
 
@@ -34,12 +33,8 @@ int offer_new_chassis(int team, int seat)
     the_result = 0;
     if ((chassis[team][seat].season_built == -1) ||
         (0xfe <= chassis[team][seat].season_built)) {
-        LoadStringA(app_instance, 0x242b, &text_buffer, 0xff);
-        title1_3 = &text_buffer;
-        sprintf(this_text, title1_3, money_text(the_value));
-        LoadStringA(app_instance, 0x67, &text_buffer, 0xff);
-        title2_3 = &text_buffer;
-        if (show_message(main_window, this_text, title2_3, 4) == 6) {
+        sprintf(this_text, load_text(0x242b), money_text(the_value));
+        if (show_message(main_window, this_text, load_text(0x67), 4) == 6) {
             build_chassis(team, seat, teams[player_team].chassis_year - 0x7cc);
             book_payment((int)player_team, 0xf, chassis_order_cost(team, 1));
             book_payment((int)player_team, 0x10,

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041c8d0.
 
+#include "text.h"
 #include "staff.h"
 #include "team.h"
 
@@ -41,18 +42,8 @@ extern int sprintf();
 
 void staff_page_action(void)
 {
-    int text_3;
-    int title_4;
-    int text_2;
-    int title_m;
-    int title_7;
-    int the_text;
-    int text;
     int flag_2;
-    int the_title;
     char this_text[200];
-    int format_2;
-    int title_8;
 
     flag_2 = 1;
     switch (active_control) {
@@ -162,11 +153,7 @@ void staff_page_action(void)
             if (designers[page_subject].assistants[0xf - active_control] > 0) {
                 if (count_assistants(player_team, staff_kind) == 1) {
                     release_control();
-                    LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
-                    the_title = (int)title_buffer;
-                    LoadStringA(app_instance, 0x1934, (int)text_buffer, 0xff);
-                    text = (int)text_buffer;
-                    show_message(main_window, text, the_title, 0x30);
+                    show_message(main_window, load_text(0x1934), load_title(0x1935), 0x30);
                 }
                 else {
                     take_designers_away(player_team, 0xf - active_control, 1);
@@ -182,11 +169,7 @@ void staff_page_action(void)
             if (engineers[page_subject].assistants[0xf - active_control] > 0) {
                 if (count_assistants(player_team, staff_kind) == 2) {
                     release_control();
-                    LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
-                    title_4 = (int)title_buffer;
-                    LoadStringA(app_instance, 0x1936, (int)text_buffer, 0xff);
-                    the_text = (int)text_buffer;
-                    show_message(main_window, the_text, title_4, 0x30);
+                    show_message(main_window, load_text(0x1936), load_title(0x1935), 0x30);
                 }
                 else {
                     take_engineers_away(player_team, 0xf - active_control, 1);
@@ -202,11 +185,7 @@ void staff_page_action(void)
             if (mechanics[page_subject].assistants[0xf - active_control] > 0) {
                 if (count_assistants(player_team, staff_kind) == 3) {
                     release_control();
-                    LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
-                    title_7 = (int)title_buffer;
-                    LoadStringA(app_instance, 0x1937, (int)text_buffer, 0xff);
-                    text_2 = (int)text_buffer;
-                    show_message(main_window, text_2, title_7, 0x30);
+                    show_message(main_window, load_text(0x1937), load_title(0x1935), 0x30);
                 }
                 else {
                     take_mechanics_away(player_team, 0xf - active_control, 1);
@@ -222,11 +201,7 @@ void staff_page_action(void)
             if (commercial_managers[page_subject].assistants[0xf - active_control] > 0) {
                 if (count_assistants(player_team, staff_kind) == 1) {
                     release_control();
-                    LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
-                    title_8 = (int)title_buffer;
-                    LoadStringA(app_instance, 0x1938, (int)text_buffer, 0xff);
-                    text_3 = (int)text_buffer;
-                    show_message(main_window, text_3, title_8, 0x30);
+                    show_message(main_window, load_text(0x1938), load_title(0x1935), 0x30);
                 }
                 else {
                     unsaved_changes = 1;
@@ -250,12 +225,8 @@ void staff_page_action(void)
             flag_2 = 0;
         }
         if (flag_2 == 1) {
-            LoadStringA(app_instance, 0x2008, (int)text_buffer, 0xff);
-            format_2 = (int)text_buffer;
-            sprintf((int)this_text, format_2, current_year + 1);
-            LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-            title_m = (int)title_buffer;
-            show_message(main_window, (int)this_text, title_m, 0);
+            sprintf((int)this_text, load_text(0x2008), current_year + 1);
+            show_message(main_window, (int)this_text, load_title(0x2201), 0);
         }
         else {
             show_recruitment_panel();

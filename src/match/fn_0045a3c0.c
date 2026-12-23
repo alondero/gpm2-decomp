@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "window.h"
 #include "part.h"
 #include "team.h"
@@ -22,7 +23,7 @@ extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
@@ -40,23 +41,14 @@ void show_part_shelf_panel(void)
 {
     int this_scan;
     int this_second;
-    int this_label;
-    int label_3;
-    int the_label;
 
     this_second = 0;
     open_panel((&component_names)[page_choice_3], 0x140, 0x180, 0, draw_part_shelf_panel,
         part_shelf_panel_action);
     panel_y = panel_y - 8;
-    LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-    label_3 = (int)&text_buffer;
-    add_panel_control(0, label_3, 0, 0x156, 2, 0x6f, 1, 0, 0x100);
-    LoadStringA(app_instance, 0x12f1, &text_buffer, 0xff);
-    the_label = (int)&text_buffer;
-    add_panel_control(0, the_label, 0, 0x156, 2, 99, 1, 0, 0x1000);
-    LoadStringA(app_instance, 0x1ef3, &text_buffer, 0xff);
-    this_label = (int)&text_buffer;
-    add_panel_control(0, this_label, 0, 0x156, 2, 0x6c, 1, 0, 0x2000);
+    add_panel_control(0, load_text(0x12f0), 0, 0x156, 2, 0x6f, 1, 0, 0x100);
+    add_panel_control(0, load_text(0x12f1), 0, 0x156, 2, 99, 1, 0, 0x1000);
+    add_panel_control(0, load_text(0x1ef3), 0, 0x156, 2, 0x6c, 1, 0, 0x2000);
     marked_part = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0, 2);
     for (this_scan = 0; this_scan < 0x10; this_scan++) {
         if (teams[page_choice_1].part_owned[page_choice_3][this_scan] == marked_part) {

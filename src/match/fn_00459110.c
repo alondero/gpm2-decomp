@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00459110.
 
+#include "text.h"
 #include "control.h"
 #include "team.h"
 
@@ -50,8 +51,6 @@ void draw_driver_aids_page(void)
     int line_progress;
     char picture_2;
     int local_1[10] = {0x78, 0x78, 0x78, 0xd7, 0xd7, 0xd7, 0x136, 0x136, 0x136, 0};
-    int text_8;
-    int format_2;
 
     the_record.text_3 = 0;
     the_record.local_43 = 0;
@@ -66,9 +65,7 @@ void draw_driver_aids_page(void)
         draw_text(*(int *)(research_line_names + m * 4), local_8 - (text_width(*(int *)(research_line_names + m * 4), 0) >> 1), local_1[m] - 0x12, 0);
         if (player_team == page_choice_1 || developer_mode != 0 || page_context == 6) {
             value_n = teams[page_choice_1].line_progress[m];
-            LoadStringA(app_instance, 0x23a4, (int)text_buffer, 0xff);
-            format_2 = (int)text_buffer;
-            sprintf((int)text, format_2, value_n / 0xa);
+            sprintf((int)text, load_text(0x23a4), value_n / 0xa);
         }
         else {
             strcpy((int)text, "???");
@@ -122,9 +119,7 @@ void draw_driver_aids_page(void)
     }
     if (page_context != 6) {
         text_colour = 0xdc;
-        LoadStringA(app_instance, 0x1a21, (int)text_buffer, 0xff);
-        text_8 = (int)text_buffer;
-        draw_text(text_8, 0xf5, 0x184, 0);
+        draw_text(load_text(0x1a21), 0xf5, 0x184, 0);
     }
     if (page_context != 6) {
         draw_car_name_button(0);

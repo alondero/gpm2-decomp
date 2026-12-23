@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004cf8e0.
 
+#include "text.h"
 #include "event.h"
 #include "staff.h"
 #include "driver.h"
@@ -27,7 +28,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 void show_vacancy_panel(void)
 {
     int seat_index;
-    int the_title;
 
     switch (events[event_index].kind) {
     case 0xd:
@@ -53,9 +53,7 @@ void show_vacancy_panel(void)
     case 0x11:
         seat_index = events[event_index].values[1];
         if (drivers[find_driver(player_team, seat_index) - 1].contract_races_left == 0) {
-            LoadStringA(app_instance, 0x1b6c, (int)text_buffer, 0xff);
-            the_title = (int)text_buffer;
-            open_panel(the_title, 0x1e0, 0x100, 0, (int)draw_vacancy_panel, (int)vacancy_panel_action);
+            open_panel(load_text(0x1b6c), 0x1e0, 0x100, 0, (int)draw_vacancy_panel, (int)vacancy_panel_action);
             add_panel_buttons(0x10);
             show_panel(0);
         }

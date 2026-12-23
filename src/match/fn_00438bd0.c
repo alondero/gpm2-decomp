@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00438bd0.
 
+#include "text.h"
 #include "track.h"
 
 extern char text_buffer[];
@@ -10,18 +11,6 @@ extern int strcpy();
 
 void set_up_tracks(void)
 {
-    int text_h;
-    int text_8;
-    int text_g;
-    int text_7;
-    int text_f;
-    int text_6;
-    int text_5;
-    int text_4;
-    int text_c;
-    int text_3;
-    int text_b;
-    int text_2;
     int track_8;
     struct track track_h;
 
@@ -548,15 +537,9 @@ void set_up_tracks(void)
     track_h.fastest_lap_seconds = 0x21;
     track_h.fastest_lap_fraction = 0x1a5;
     track_h.lap_length = 0x1681;
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_2 = (int)text_buffer;
-    strcpy((int)track_h.lap_record_driver, text_2);
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_b = (int)text_buffer;
-    strcpy((int)track_h.last_winner, text_b);
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_3 = (int)text_buffer;
-    strcpy((int)track_h.last_winning_team, text_3);
+    strcpy((int)track_h.lap_record_driver, load_text(0x384));
+    strcpy((int)track_h.last_winner, load_text(0x384));
+    strcpy((int)track_h.last_winning_team, load_text(0x384));
     track_h.laps = 0x3a;
     track_h.pit_lap[0] = 0x14;
     track_h.pit_lap[1] = 0x29;
@@ -571,9 +554,7 @@ void set_up_tracks(void)
     track_h.pit_box_side_step = 8;
     track_h.wing_angle = 0x37;
     track_h.rain_likely = 0;
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_c = (int)text_buffer;
-    strcpy((int)track_h.qualifying_record_driver, text_c);
+    strcpy((int)track_h.qualifying_record_driver, load_text(0x384));
     track_h.qualifying_record_minutes = 0x270f;
     track_h.qualifying_record_seconds = 0x270f;
     track_h.qualifying_record_fraction = 0x270f;
@@ -658,15 +639,9 @@ void set_up_tracks(void)
     track_h.fastest_lap_seconds = 0x19;
     track_h.fastest_lap_fraction = 0x28;
     track_h.lap_length = 0x1760;
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_4 = (int)text_buffer;
-    strcpy((int)track_h.lap_record_driver, text_4);
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_5 = (int)text_buffer;
-    strcpy((int)track_h.last_winner, text_5);
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_6 = (int)text_buffer;
-    strcpy((int)track_h.last_winning_team, text_6);
+    strcpy((int)track_h.lap_record_driver, load_text(0x384));
+    strcpy((int)track_h.last_winner, load_text(0x384));
+    strcpy((int)track_h.last_winning_team, load_text(0x384));
     track_h.laps = 0x45;
     track_h.pit_lap[0] = 0x17;
     track_h.pit_lap[1] = 0x2e;
@@ -679,9 +654,7 @@ void set_up_tracks(void)
     track_h.race_fraction = 0x2b1;
     track_h.field_88 = 0x1f4;
     track_h.pit_box_side_step = 0xfb;
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_f = (int)text_buffer;
-    strcpy((int)track_h.qualifying_record_driver, text_f);
+    strcpy((int)track_h.qualifying_record_driver, load_text(0x384));
     track_h.qualifying_record_minutes = 0;
     track_h.qualifying_record_seconds = 0;
     track_h.qualifying_record_fraction = 0;
@@ -700,15 +673,9 @@ void set_up_tracks(void)
     track_h.fastest_lap_seconds = 0x11;
     track_h.fastest_lap_fraction = 0x242;
     track_h.lap_length = 0x154c;
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_7 = (int)text_buffer;
-    strcpy((int)track_h.lap_record_driver, text_7);
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_g = (int)text_buffer;
-    strcpy((int)track_h.last_winner, text_g);
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_8 = (int)text_buffer;
-    strcpy((int)track_h.last_winning_team, text_8);
+    strcpy((int)track_h.lap_record_driver, load_text(0x384));
+    strcpy((int)track_h.last_winner, load_text(0x384));
+    strcpy((int)track_h.last_winning_team, load_text(0x384));
     track_h.laps = 0x48;
     track_h.pit_lap[0] = 0x17;
     track_h.pit_lap[1] = 0x2f;
@@ -723,9 +690,7 @@ void set_up_tracks(void)
     track_h.pit_box_side_step = 0xfb;
     track_h.wing_angle = 0x33;
     track_h.rain_likely = 0;
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_h = (int)text_buffer;
-    strcpy((int)track_h.qualifying_record_driver, text_h);
+    strcpy((int)track_h.qualifying_record_driver, load_text(0x384));
     track_h.qualifying_record_minutes = 0;
     track_h.qualifying_record_seconds = 0;
     track_h.qualifying_record_fraction = 0;

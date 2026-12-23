@@ -5,10 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "team.h"
 
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern unsigned char text_colour;
 extern int app_instance;
@@ -23,30 +24,21 @@ void draw_best_team_vote_page(void)
 {
     unsigned int unread_8;
     char text_9[280];
-    int this_format;
-    int format_2;
-    int format;
     unsigned char this_text[12];
 
     unread_8 = 0;
     draw_page_background(0x5a);
     text_colour = 10;
-    LoadStringA(app_instance, 0x241b, &text_buffer, 0xff);
-    format = (int)&text_buffer;
-    sprintf(text_9, format,
+    sprintf(text_9, load_text(0x241b),
         &team_names + (unsigned int)teams[player_team].name * 0x14, (int)current_year
         );
     draw_centred_text(text_9, 0x140, 0x191, 8);
     if (achievement_level((int)player_team) >= 9) {
-        LoadStringA(app_instance, 0x241d, &text_buffer, 0xff);
-        this_format = (int)&text_buffer;
-        sprintf(text_9, this_format,
+        sprintf(text_9, load_text(0x241d),
             &team_names + (unsigned int)teams[player_team].name * 0x14);
     }
     else {
-        LoadStringA(app_instance, 0x241c, &text_buffer, 0xff);
-        format_2 = (int)&text_buffer;
-        sprintf(text_9, format_2,
+        sprintf(text_9, load_text(0x241c),
             &team_names + (unsigned int)teams[player_team].name * 0x14,
             ordinal_text(10 - achievement_level((int)player_team), this_text));
     }

@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "track.h"
 #include "car.h"
 #include "team.h"
@@ -14,7 +15,7 @@ extern int test_seat;
 extern int test_team;
 extern char weather_now;
 extern char team_names;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -40,11 +41,6 @@ int sprintf();
 
 void draw_testing_page(void)
 {
-    int text_6;
-    int text_5;
-    int text_4;
-    int the_text;
-    int text_2;
     int i;
     int the_width;
     char this_text[200];
@@ -66,22 +62,14 @@ void draw_testing_page(void)
         player_team = (unsigned short)test_team;
         load_team_logo();
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x2321, &text_buffer, 0xff);
-        text_2 = (int)&text_buffer;
-        the_width = draw_text(text_2, i, 0x37, 4);
+        the_width = draw_text(load_text(0x2321), i, 0x37, 4);
         draw_text(session_track.name, the_width + 7, 0x37, 6);
         text_colour = 0xdc;
-        LoadStringA(app_instance, 0x2720, &text_buffer, 0xff);
-        the_text = (int)&text_buffer;
-        draw_text(the_text, i, 0x69, 0);
+        draw_text(load_text(0x2720), i, 0x69, 0);
         text_colour = 0xdc;
-        LoadStringA(app_instance, 0x2721, &text_buffer, 0xff);
-        text_4 = (int)&text_buffer;
-        draw_text(text_4, i, 0x82, 0);
+        draw_text(load_text(0x2721), i, 0x82, 0);
         text_colour = 0xdc;
-        LoadStringA(app_instance, 0x3b2d, &text_buffer, 0xff);
-        text_5 = (int)&text_buffer;
-        draw_text(text_5, i, 0x96, 0);
+        draw_text(load_text(0x3b2d), i, 0x96, 0);
         save_screen();
         page_background = '_';
     }
@@ -99,9 +87,7 @@ void draw_testing_page(void)
         load_helmet(the_local8);
         draw_picture(0, 0x113, 0x4c, 0x40, 0x40, scratch_buffer);
         text_colour = 0xdc;
-        LoadStringA(app_instance, 0x271f, &text_buffer, 0xff);
-        text_6 = (int)&text_buffer;
-        draw_text(text_6, 0x2d, 0x50, 0);
+        draw_text(load_text(0x271f), 0x2d, 0x50, 0);
         text_colour = 0xb;
         draw_text(driver_name(the_local8), 0x82, 0x50, 0);
         draw_test_tyres(0);

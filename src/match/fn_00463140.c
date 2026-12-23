@@ -1,9 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00463140.
 
+#include "text.h"
 #include "part.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern char draw_driver_aids_page[];
 extern unsigned char first_listed_component;
 extern unsigned char listed_components;
@@ -34,16 +43,6 @@ extern int sprintf();
 
 void draw_acquire_part_panel(void)
 {
-    int text_8;
-    int format_2;
-    int text_4;
-    int text_3;
-    int the_text;
-    int text;
-    int this_format;
-    int format_7;
-    int format_6;
-    int format;
     int rating_m;
     int c;
     int this_amount;
@@ -68,15 +67,11 @@ void draw_acquire_part_panel(void)
     }
     if (page_choice_3 != -1) {
         if (page_choice_3 >= 0x13) {
-            LoadStringA(app_instance, 0x1f3e, (int)text_buffer, 0xff);
-            format = (int)text_buffer;
-            sprintf((int)text_9, format, *(int *)(component_names + page_choice_3 * 4), teams[page_choice_1].line_progress[page_choice_3 - 0x13] / 0xa);
+            sprintf((int)text_9, load_text(0x1f3e), *(int *)(component_names + page_choice_3 * 4), teams[page_choice_1].line_progress[page_choice_3 - 0x13] / 0xa);
             draw_panel_text((int)text_9, x_a, 0xe6, 0, 0x64);
         }
         else {
-            LoadStringA(app_instance, 0x1f36, (int)text_buffer, 0xff);
-            format_6 = (int)text_buffer;
-            sprintf((int)text_9, format_6, *(int *)(component_names + page_choice_3 * 4));
+            sprintf((int)text_9, load_text(0x1f36), *(int *)(component_names + page_choice_3 * 4));
             draw_panel_text((int)text_9, a, 0xe6, 0, 0x64);
             other_part_m = newest_part(page_choice_1, page_choice_3);
             draw_shadowed_picture((page_choice_3 - first_listed_component) * 2 + 1, x_a + panel_x, panel_y + 0xe8, 0x3c, 0x2c, page_button_pictures);
@@ -84,9 +79,7 @@ void draw_acquire_part_panel(void)
             if (teams[page_choice_1].part_owned[page_choice_3][other_part_m] == *(unsigned char *)(part_count + page_choice_3) - 1) {
                 other_part_m = *(unsigned char *)(part_count + page_choice_3) - 1;
             }
-            LoadStringA(app_instance, 0x222a, (int)text_buffer, 0xff);
-            format_7 = (int)text_buffer;
-            sprintf((int)text_9, format_7, part_name(page_choice_1, page_choice_2, page_choice_3, other_part_m, (int)part_index), rating_m);
+            sprintf((int)text_9, load_text(0x222a), part_name(page_choice_1, page_choice_2, page_choice_3, other_part_m, (int)part_index), rating_m);
             draw_panel_text((int)text_9, a, 0xf6, 0, 0xdc);
             other_part_m = newest_part(player_team, page_choice_3);
             draw_shadowed_picture((page_choice_3 - first_listed_component) * 2 + 1, x_a + panel_x, panel_y + 0xe6, 0x3c, 0x2c, page_button_pictures);
@@ -94,35 +87,25 @@ void draw_acquire_part_panel(void)
             if (teams[player_team].part_owned[page_choice_3][other_part_m] == *(unsigned char *)(part_count + page_choice_3) - 1) {
                 other_part_m = *(unsigned char *)(part_count + page_choice_3) - 1;
             }
-            LoadStringA(app_instance, 0x222b, (int)text_buffer, 0xff);
-            this_format = (int)text_buffer;
-            sprintf((int)text_9, this_format, part_name(page_choice_1, page_choice_2, page_choice_3, other_part_m, (int)part_index), rating_m);
+            sprintf((int)text_9, load_text(0x222b), part_name(page_choice_1, page_choice_2, page_choice_3, other_part_m, (int)part_index), rating_m);
             draw_panel_text((int)text_9, a, 0x106, 0, 0xdc);
         }
     }
     other_part_m = 0;
-    LoadStringA(app_instance, 0x222c, (int)text_buffer, 0xff);
-    text = (int)text_buffer;
-    draw_panel_text(text, x_a, 0x22, 0, 0x64);
+    draw_panel_text(load_text(0x222c), x_a, 0x22, 0, 0x64);
     if (acquire_kind == 1) {
         if (page_choice_3 < 0x13) {
             a = 0xc8;
-            LoadStringA(app_instance, 0x222d, (int)text_buffer, 0xff);
-            the_text = (int)text_buffer;
-            draw_panel_text(the_text, a, 0x22, 0, 0x64);
+            draw_panel_text(load_text(0x222d), a, 0x22, 0, 0x64);
         }
         else {
             a = 0xc8;
-            LoadStringA(app_instance, 0x222d, (int)text_buffer, 0xff);
-            text_3 = (int)text_buffer;
-            draw_panel_text(text_3, a, 0x22, 0, 0x64);
+            draw_panel_text(load_text(0x222d), a, 0x22, 0, 0x64);
         }
     }
     else {
         a = 0xc8;
-        LoadStringA(app_instance, 0x222e, (int)text_buffer, 0xff);
-        text_4 = (int)text_buffer;
-        draw_panel_text(text_4, a, 0x22, 0, 0x64);
+        draw_panel_text(load_text(0x222e), a, 0x22, 0, 0x64);
     }
     this_count = 0;
     for (c = first_listed_component; listed_components + first_listed_component > c; c++) {
@@ -150,9 +133,7 @@ void draw_acquire_part_panel(void)
             draw_panel_text(*(int *)(component_names + c * 4), x_a, other_part_m * 0x12 + 0x32, 0, the_colour);
             this_count++;
             if (acquire_kind == 1) {
-                LoadStringA(app_instance, 0x1f37, (int)text_buffer, 0xff);
-                format_2 = (int)text_buffer;
-                sprintf((int)text_9, format_2, prefixed_money_text("", this_amount));
+                sprintf((int)text_9, load_text(0x1f37), prefixed_money_text("", this_amount));
                 draw_panel_text((int)text_9, a, other_part_m * 0x12 + 0x32, 0, the_colour);
             }
             else {
@@ -162,8 +143,6 @@ void draw_acquire_part_panel(void)
         }
     }
     if (this_count == 0) {
-        LoadStringA(app_instance, 0x240d, (int)text_buffer, 0xff);
-        text_8 = (int)text_buffer;
-        draw_panel_text(text_8, x_a, 0x40, 0, 0xdc);
+        draw_panel_text(load_text(0x240d), x_a, 0x40, 0, 0xdc);
     }
 }

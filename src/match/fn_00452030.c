@@ -5,12 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "team.h"
 
 extern short page_context;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern short current_year;
@@ -30,11 +31,7 @@ int sprintf();
 void engine_contract_page_action(void)
 {
     int flag_2;
-    char *the_format1;
-    char *the_caption;
     char this_text[200];
-    char *the_format2;
-    char *the_text;
 
     flag_2 = 1;
     switch(active_control) {
@@ -56,12 +53,8 @@ void engine_contract_page_action(void)
         break;
     case 2:
         if (teams[player_team].engine_races_left < 0x10) {
-            LoadStringA(app_instance, 0x2220, &text_buffer, 0xff);
-            the_format1 = &text_buffer;
-            sprintf(this_text, the_format1, current_year + 1);
-            LoadStringA(app_instance, 0x2221, &text_buffer, 0xff);
-            the_format2 = &text_buffer;
-            show_message(main_window, this_text, the_format2, 0);
+            sprintf(this_text, load_text(0x2220), current_year + 1);
+            show_message(main_window, this_text, load_text(0x2221), 0);
             return;
         }
         show_next_engine_panel();
@@ -70,11 +63,7 @@ void engine_contract_page_action(void)
     case 3:
         flag_2 = 0;
         if (teams[player_team].engine_seasons == 0) {
-            LoadStringA(app_instance, 0x1784, &title_buffer, 0xff);
-            the_caption = &title_buffer;
-            LoadStringA(app_instance, 0x92d, &text_buffer, 0xff);
-            the_text = &text_buffer;
-            show_message(main_window, the_text, the_caption, 0);
+            show_message(main_window, load_text(0x92d), load_title(0x1784), 0);
             send_staff_change((int)player_team, 8, 0xe);
             teams[player_team].engine_seasons = 1;
             teams[player_team].engine = 0xe;

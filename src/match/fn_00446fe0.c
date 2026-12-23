@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
 extern unsigned int panel_x;
@@ -32,7 +33,6 @@ void show_car_colours_panel(void)
     int the_saved_x;
     int *out_2;
     int the_team;
-    char *the_text;
     int this_limit;
     int the_saved_y;
 
@@ -49,9 +49,7 @@ void show_car_colours_panel(void)
     control_pictures = page_button_pictures;
     load_file("abort.edy", control_pictures, 0x3de0);
     load_file("resulcar.edy", graphics_buffer, 0xd200);
-    LoadStringA(app_instance, 0x1270, &text_buffer, 0xff);
-    the_text = &text_buffer;
-    open_panel(the_text, 0x184, 0x100, 0, draw_car_colours_panel, car_colours_panel_action);
+    open_panel(load_text(0x1270), 0x184, 0x100, 0, draw_car_colours_panel, car_colours_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     panel_flags = panel_flags | 0x20;

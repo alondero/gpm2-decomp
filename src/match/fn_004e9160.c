@@ -7,15 +7,22 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern int page_choice_2;
 extern int page_choice_3;
 extern unsigned char team_names;
 extern short race_index;
 extern unsigned int sponsor_order;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
@@ -33,17 +40,9 @@ int strcpy();
 void draw_drivers_championship_page(void)
 {
     int the_limit;
-    char *slot6_4;
     unsigned int same_high_4;
     int i;
-    char *slot7_5;
     unsigned int high_3;
-    char *slot3_3;
-    char *slot5_4;
-    char *slot1_2;
-    char *slot0_2;
-    char *slot2_3;
-    char *slot4_4;
     int index_3;
     int row_l;
     int j;
@@ -54,21 +53,13 @@ void draw_drivers_championship_page(void)
     row_l = 0;
     draw_page_background(0x23);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x1bbc, &text_buffer, 0xff);
-    slot0_2 = &text_buffer;
-    sprintf(the_text, slot0_2, (int)current_year);
+    sprintf(the_text, load_text(0x1bbc), (int)current_year);
     draw_aligned_text(the_text, 0x27, 0x37, 10, 0, 0);
     draw_aligned_text(the_text, 0x25, 0x35, 0xe0, 0, 0);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    slot1_2 = &text_buffer;
-    draw_text(slot1_2, 0xac, 100, 0);
-    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    slot2_3 = &text_buffer;
-    draw_text(slot2_3, 0x14f, 100, 0);
-    LoadStringA(app_instance, 0x1197, &text_buffer, 0xff);
-    slot3_3 = &text_buffer;
-    draw_text(slot3_3, 0x1b8, 100, 0);
+    draw_text(load_text(0x1b99), 0xac, 100, 0);
+    draw_text(load_text(0x1b9a), 0x14f, 100, 0);
+    draw_text(load_text(0x1197), 0x1b8, 100, 0);
     text_colour = 0xb;
     the_limit = page_choice_3 <= page_choice_2 + 0x10 ? page_choice_3 : page_choice_2 + 0x10;
     for (index_3 = page_choice_2; index_3 < the_limit; index_3 = index_3 + 1) {
@@ -93,9 +84,7 @@ void draw_drivers_championship_page(void)
         draw_text(the_text, i, j, 0);
         draw_text(driver_name(the_driver), 0xc3, j, 0);
         if (drivers[the_driver].team == 14) {
-            LoadStringA(app_instance, 0x22f9, &text_buffer, 0xff);
-            slot4_4 = &text_buffer;
-            draw_text(slot4_4, 0x14f, j, 0);
+            draw_text(load_text(0x22f9), 0x14f, j, 0);
         }
         else {
             draw_text(&team_names +
@@ -112,23 +101,17 @@ void draw_drivers_championship_page(void)
         load_helmet(the_driver);
         draw_picture(0, 0x48, 0x8c, 0x40, 0x40, scratch_buffer);
         text_colour = 0xdc;
-        LoadStringA(app_instance, 0x2770, &text_buffer, 0xff);
-        slot5_4 = &text_buffer;
-        draw_centred_text(slot5_4, 0x66, 0xd2, 3);
+        draw_centred_text(load_text(0x2770), 0x66, 0xd2, 3);
         draw_centred_text(driver_name(the_driver), 0x66, 0xe6, 0);
         the_driver = (unsigned int)(unsigned short)(&sponsor_order)[1];
         load_helmet(the_driver);
         draw_picture(0, 0x204, 0x8c, 0x40, 0x40, scratch_buffer);
         text_colour = 0xdc;
         if (drivers[row_l].season_points == drivers[the_driver].season_points) {
-            LoadStringA(app_instance, 0x277f, &text_buffer, 0xff);
-            slot6_4 = &text_buffer;
-            draw_centred_text(slot6_4, 0x224, 0xd2, 3);
+            draw_centred_text(load_text(0x277f), 0x224, 0xd2, 3);
         }
         else {
-            LoadStringA(app_instance, 0x2771, &text_buffer, 0xff);
-            slot7_5 = &text_buffer;
-            draw_centred_text(slot7_5, 0x224, 0xd2, 3);
+            draw_centred_text(load_text(0x2771), 0x224, 0xd2, 3);
         }
         draw_centred_text(driver_name(the_driver), 0x224, 0xe6, 0);
     }

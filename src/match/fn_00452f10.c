@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "team.h"
 
 extern int unused_0;
@@ -16,7 +17,7 @@ extern int unused_3;
 extern unsigned char team_names;
 extern unsigned char engine_names;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern unsigned int page_subject;
@@ -32,10 +33,8 @@ void draw_engine_row(unsigned int engine, int redraw)
 {
     int row_2;
     char this_text[200];
-    int this_format;
     int selected_8;
     int the_row_y;
-    int text_2;
 
     the_row_y = engine * 0x12 + 0x32;
     if (redraw != 0) {
@@ -73,14 +72,10 @@ void draw_engine_row(unsigned int engine, int redraw)
     }
     else {
         if (teams[selected_8].control != 2) {
-            LoadStringA(app_instance, 0x17a4, &text_buffer, 0xff);
-            this_format = (int)&text_buffer;
-            sprintf(this_text, this_format, teams[selected_8].position + 1);
+            sprintf(this_text, load_text(0x17a4), teams[selected_8].position + 1);
         }
         else {
-            LoadStringA(app_instance, 0x17a5, &text_buffer, 0xff);
-            text_2 = (int)&text_buffer;
-            strcpy(this_text, text_2);
+            strcpy(this_text, load_text(0x17a5));
         }
     }
     draw_panel_text(this_text, 0xf5, engine * 0x12 + 0x32, 0, text_colour);

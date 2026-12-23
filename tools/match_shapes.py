@@ -12,6 +12,8 @@ groups from the places the original compiler gives the locals (its own debug rec
 - types         a buffer of bytes that every use reads as words
 - initialisers  stores to a whole array at the top of a function
 - records       locals that are copied together through a pointer to a structure of the headers
+- strings       the address of a string that was loaded for one call
+- choices       a value that an if and its else set for the next statement
 - steps         a copy that only serves "test the old value, then add one"
 
     python tools/match_shapes.py                       # every pass over every file
@@ -754,7 +756,7 @@ def with_records(text, offsets, shapes):
 # --------------------------------------------------------------------------
 
 STEP = re.compile(r"(?m)^[ \t]*(?P<copy>[A-Za-z_][\w.]*) = (?P<value>[A-Za-z_][\w.]*);\n[ \t]*(?P=value)(?:(?P<sign>\+\+|--)| = (?P=value) (?P<way>[+-]) 1);\n"
-                  r"(?P<next>[ \t]*(?:if|while|switch|return)\b[^\n]*)")
+                  r"(?P<next>[^\n]*)")
 
 
 def with_steps(text):
@@ -785,10 +787,159 @@ def with_steps(text):
 
 
 # --------------------------------------------------------------------------
+# Strings
+# --------------------------------------------------------------------------
+
+LOADED = re.compile(r"\n[ \t]*LoadStringA\(app_instance,\s*(?P<number>[^;]*?),\s*(?:\((?:int|char \*)\))?&?(?P<buffer>text|title)_buffer,\s*0xff\);"
+                    r"\n[ \t]*(?P<copy>\*\(int \*\)&[\w.]+|[A-Za-z_][\w.]*(?:\[\w+\])?) = (?:\([\w ]+\**\))?\s*&?(?P=buffer)_buffer;(?=\n)")
+
+
+def occurrences(code, place):
+    """How often a variable, a member or one element of an array is named."""
+    return len(re.findall(used(place) if re.fullmatch(r"[\w.]+", place) else r"(?<![\w.])" + re.escape(place), code))
+
+
+def without_locals(text, names):
+    """The text without the declarations of locals and members, and without structures that are empty then; None when one stays."""
+    for name in names:
+        variable, _, member = name.partition(".")
+        function = match_variables.Function(text)
+        start = function.start
+        if not member:
+            line = re.compile(r"(?m)^[ \t]+(?:(?:unsigned|signed)\s+)?\w+\s*\**\s*%s(?:\[\w+\])?;\n" % re.escape(name))
+            if len(line.findall(text, start)) != 1:
+                return None
+            text = text[:start] + line.sub("", text[start:])
+            continue
+        found = next((item for item in match_split.STRUCTURE.finditer(text) if item[3] == variable), None)
+        if not found:
+            return None
+        rest = re.sub(r"(?m)^[ \t]+(?:(?:unsigned|signed)\s+)?\w+\s*\**\s*%s(?:\[\w+\])?;\n" % re.escape(member), "", found[2])
+        if rest == found[2]:
+            return None
+        if rest.strip():
+            text = text[:found.start(2)] + rest + text[found.end(2):]
+        else:
+            text = text[:found.start()] + text[found.end():]
+    return text
+
+
+CHOICE = re.compile(r"\n[ \t]*if \((?P<test>[^\n]*)\) \{\n[ \t]*(?P<copy>[A-Za-z_][\w.]*) = (?P<yes>[^;{}]*);\n[ \t]*\}"
+                    r"\n[ \t]*else \{\n[ \t]*(?P=copy) = (?P<no>[^;{}]*);\n[ \t]*\}(?=\n)"
+                    r"|\n[ \t]*(?P<copy_2>[A-Za-z_][\w.]*) = (?P<test_2>[^;{}?]*) \? (?P<yes_2>[^;{}?]*) : (?P<no_2>[^;{}?]*);(?=\n)")
+CONTROL_VALUE = ("panel_controls[panel_control].value", "page_controls[active_control].value")
+
+
+def with_choices(text):
+    """Versions of the text that choose between two values inside the statement that uses the value.
+
+    The compiler keeps the value of a conditional expression, or of a condition, in a hidden slot, like that of a string.
+    """
+    function = match_variables.Function(text)
+    if not function.name:
+        return []
+    head, body = text[:function.start], text[function.start:]
+    declared = re.compile(r"(?m)^[ \t]+(?:(?:unsigned|signed|struct)\s+)?\w+[ \t]*\**[ \t]*\w+(?:\[\w+\])*;$")
+    code = declared.sub("", body)
+    choices, wanted = list(CHOICE.finditer(body)), collections.Counter()
+    for found in choices:
+        wanted[found["copy"] or found["copy_2"]] += 3 if found["copy"] else 2
+    names = {name for name, count in wanted.items() if occurrences(code, name) == count}
+    versions = []
+    for plain in (True, False):
+        new, taken, kept = body, set(), set()
+        for found in reversed(choices):
+            name = found["copy"] or found["copy_2"]
+            test, yes, no = (found[key] or found[key + "_2"] for key in ("test", "yes", "no"))
+            if name not in names:
+                continue
+            place = found.end()
+            while LOADED.match(new, place):             # strings for the same call are loaded after the choice
+                place = LOADED.match(new, place).end()
+            end = re.compile(r"[;{]").search(match_variables.code_only(new), place)
+            use = re.search(used(name), new[place:end.end()]) if end else None
+            if not use or re.match(r"\s*(?:while|for|do|case|default|else|\})", new[place:]):
+                kept.add(name)
+                continue
+            if (yes, no) == CONTROL_VALUE and re.fullmatch(r"\(?ui_mode == (?:10|0xa|'\\n')\)?", test):
+                value = "chosen_value()"
+            elif plain and (yes, no) == ("1", "0"):
+                value = "(%s)" % test
+            else:
+                value = "(%s ? %s : %s)" % (test, yes, no)
+            new = new[:found.start()] + new[found.end():place + use.start()] + value + new[place + use.end():]
+            taken.add(name)
+        done = without_locals(head + new, sorted(taken - kept)) if taken else None
+        if done:
+            versions.append(match_records.with_header(done, ["control.h"]) if "chosen_value()" in done else done)
+    return list(dict.fromkeys(versions))
+
+
+def with_hidden_values(text):
+    """The text and its versions with fewer locals that stand for a hidden slot, the most thorough first."""
+    chosen = with_choices(text)
+    return list(dict.fromkeys([new for version in chosen for new in with_steps(version)[:1]] + chosen + with_steps(text)[:1] + [text]))
+
+
+def with_strings(text):
+    """Versions of the text that load a string inside the call that uses it, instead of keeping its address in a local.
+
+    The compiler keeps the value of (LoadStringA(...), text_buffer) in a hidden slot, so such a local was never written.
+    """
+    function = match_variables.Function(text)
+    if not function.name or "LoadStringA(app_instance" not in text:
+        return []
+    versions = []
+    for stepped in with_hidden_values(text):
+        head, body = stepped[:match_variables.Function(stepped).start], stepped[match_variables.Function(stepped).start:]
+        taken, at = {}, 0
+        declared = re.compile(r"(?m)^[ \t]+(?:(?:unsigned|signed|struct)\s+)?\w+[ \t]*\**[ \t]*\w+(?:\[\w+\])*;$")
+        count = declared.sub("", body)
+        loads = [found for found in LOADED.finditer(body) if occurrences(count, found["copy"]) == 2 and "(" not in found["copy"]]
+        arrays = collections.defaultdict(set)
+        for found in loads:
+            if "[" in found["copy"]:
+                arrays[found["copy"].split("[")[0]].add(found["copy"])
+        whole = {name for name, cells in arrays.items() if occurrences(count, name) == 2 * len(cells)}
+        out, spans = [], []
+        for found in loads:
+            if "[" in found["copy"] and found["copy"].split("[")[0] not in whole:
+                continue
+            place = found.end()
+            while True:                                 # other strings may be loaded for the same call
+                other = LOADED.match(body, place)
+                if not other:
+                    break
+                place = other.end()
+            end = re.compile(r"[;{]").search(match_variables.code_only(body), place)
+            pattern = used(found["copy"]) if re.fullmatch(r"[\w.]+", found["copy"]) else r"(?<![\w.])" + re.escape(found["copy"])
+            use = re.search(pattern, body[place:end.end()]) if end else None
+            if not use or re.search(r"\n[ \t]*(?:case\b|default:|else\b|\})", body[place:place + use.start()]):
+                continue
+            spans.append((found.start(), found.end(), ""))
+            spans.append((place + use.start(), place + use.end(), "load_%s(%s)" % (found["buffer"], re.sub(r"\s+", " ", found["number"]))))
+            taken[found["copy"].split("[")[0]] = found["buffer"]
+        if not taken:
+            continue
+        for start, stop, new in sorted(spans):
+            out += [body[at:start], new]
+            at = stop
+        new = without_locals(head + "".join(out) + body[at:], list(taken))
+        if not new:
+            continue
+        for buffer in set(taken.values()):
+            new = re.sub(r"(?m)^(extern (?:unsigned )?char %s_buffer);$" % buffer, r"\1[];", new)
+        if re.search(r"(?<![&\w.])(?:%s)_buffer (?:=|==|!=) |\*\(\w+ \*\)&&" % "|".join(set(taken.values())), new):
+            continue
+        versions.append(match_records.with_header(new, ["text.h"]) if '"text.h"' not in new else new)
+    return versions
+
+
+# --------------------------------------------------------------------------
 # Command line
 # --------------------------------------------------------------------------
 
-PASSES = ("records", "arrays", "types", "initialisers", "steps")
+PASSES = ("records", "arrays", "types", "initialisers", "strings", "choices", "steps")
 
 
 def promising(name, text):
@@ -815,6 +966,10 @@ def proposals(name, paths):
             texts = with_types(text)
         elif name == "initialisers":
             texts = with_initialisers(text, shapes)
+        elif name == "strings":
+            texts = with_strings(text)
+        elif name == "choices":
+            texts = with_choices(text)
         else:
             texts = with_steps(text)
         if texts:

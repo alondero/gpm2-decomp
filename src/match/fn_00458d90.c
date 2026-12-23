@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern short page_context;
 extern int page_choice_1;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern int app_instance;
 extern int control_count;
@@ -25,7 +26,6 @@ int show_advice_panel(int advice);
 void show_driver_aids_page(void)
 {
     int value_n;
-    char *label_n;
     unsigned int local_4c [18];
 
     value_n = 0;
@@ -59,9 +59,7 @@ void show_driver_aids_page(void)
     }
     else {
         add_control(0, "", 0x23a, 0x167, 4, 0x6c, 0, 0xfffffff7, 0);
-        LoadStringA(app_instance, 0x19e7, &text_buffer, 0xff);
-        label_n = &text_buffer;
-        add_control(0, label_n, 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
+        add_control(0, load_text(0x19e7), 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
         disable_control(control_count - 1);
     }
     if ((page_context == 5) || (page_context == 7)) {

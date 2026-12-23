@@ -13,15 +13,16 @@
 #undef sprintf
 #undef strcat
 #undef strchr
+#include "text.h"
 #include "supplier.h"
 #include "team.h"
 
 extern int page_choice_1;
 extern int page_choice_2;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern char panel_text;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern int main_window;
 extern int app_instance;
 int close_panel(int flags);
@@ -42,14 +43,9 @@ int strchr();
 
 void agree_spares_contract(void)
 {
-    int this_format;
     int the_entered;
-    int the_ccccc;
     char this_text[300];
     unsigned int the_price;
-    int this_cccc;
-    int format_9;
-    int this_title;
     int this_amount;
     unsigned int amount_a;
 
@@ -62,22 +58,16 @@ void agree_spares_contract(void)
         }
         the_price = spares_price(page_choice_2, the_entered);
         amount_a = atol(&panel_text + 0xfa);
-        LoadStringA(app_instance, 0x270d, &text_buffer, 0xff);
-        format_9 = (int)&text_buffer;
-        sprintf(this_text, format_9, the_entered, money_text(amount_a));
+        sprintf(this_text, load_text(0x270d), the_entered, money_text(amount_a));
         if (((teams[player_team].parts_supplier != 5) && (this_amount != 0)) &&
             (0 < teams[player_team].parts_races_left)) {
             strcat(this_text, "\n");
-            LoadStringA(app_instance, 0x2711, &text_buffer, 0xff);
-            this_format = (int)&text_buffer;
-            sprintf((char *)strchr(this_text, 0), this_format, money_text(this_amount),
+            sprintf((char *)strchr(this_text, 0), load_text(0x2711), money_text(this_amount),
                 (int)(parts_suppliers[(unsigned int)teams[page_choice_1].parts_supplier].name));
         }
         the_price = change_price(the_price, (int)teams[player_team].parts_haggle, 100);
         if (0 + amount_a >= the_price) {
-            LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
-            this_title = (int)&title_buffer;
-            if (show_message(main_window, this_text, this_title, 1) == 1) {
+            if (show_message(main_window, this_text, load_title(0x2221), 1) == 1) {
                 if (this_amount != 0) {
                     change_cash((int)player_team, -this_amount);
                 }
@@ -92,11 +82,7 @@ void agree_spares_contract(void)
             }
         }
         else {
-            LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
-            this_cccc = (int)&title_buffer;
-            LoadStringA(app_instance, 0x3aa8, &text_buffer, 0xff);
-            the_ccccc = (int)&text_buffer;
-            show_message(main_window, the_ccccc, this_cccc, 0);
+            show_message(main_window, load_text(0x3aa8), load_title(0x2221), 0);
         }
     }
 }

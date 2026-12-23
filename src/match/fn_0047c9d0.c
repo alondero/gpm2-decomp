@@ -3,10 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
@@ -18,23 +19,14 @@ unsigned int draw_text_pair(unsigned int label, unsigned int text, unsigned int 
 void draw_merchandise_page(void)
 {
     int g;
-    int title;
-    int text_3;
-    int label;
     int unread_8;
 
     g = 0;
     unread_8 = 0;
     draw_page_background(0x33);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x3b29, &title_buffer, 0xff);
-    title = (int)&title_buffer;
-    LoadStringA(app_instance, 0x3b3c, &text_buffer, 0xff);
-    label = (int)&text_buffer;
-    draw_text_pair(label, title, 0x14, 0x34);
-    LoadStringA(app_instance, 0x3b2b, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    draw_text(text_3, 0xfa, 0xed, 4);
+    draw_text_pair(load_text(0x3b3c), load_title(0x3b29), 0x14, 0x34);
+    draw_text(load_text(0x3b2b), 0xfa, 0xed, 4);
     draw_goods_ticks(0);
     for (; g < 0x14; g = g + 1) {
         draw_goods_row(g, 0, 0);

@@ -5,15 +5,16 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "team.h"
 
 extern int page_choice_1;
 extern int page_choice_3;
 extern char team_names;
 extern int asking_price;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
-extern char title_buffer;
+extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
@@ -34,8 +35,6 @@ int sprintf();
 void buy_designs_panel_action(void)
 {
     char the_text[200];
-    int the_head;
-    int this_tail;
 
     if (panel_control == 1) {
         close_panel(0);
@@ -43,15 +42,11 @@ void buy_designs_panel_action(void)
             copy_better_parts(page_choice_1, (int)player_team, page_choice_3);
             send_acquired_part(page_choice_1, (int)player_team, page_choice_3, 1);
             draw_team_bar(1);
-            LoadStringA(app_instance, 0x1f3c, &text_buffer, 0xff);
-            the_head = (int)&text_buffer;
-            sprintf(the_text, the_head,
+            sprintf(the_text, load_text(0x1f3c),
                 &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
                 (&component_names)[page_choice_3],
                 (&component_names)[page_choice_3]);
-            LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-            this_tail = (int)&title_buffer;
-            show_message(main_window, the_text, this_tail, 0);
+            show_message(main_window, the_text, load_title(0x1ede), 0);
             if ((int)newest_part(page_choice_1, page_choice_3) >= (int)newest_part((int)player_team, page_choice_3)) {
                 stop_making_part((int)player_team, page_choice_3);
             }

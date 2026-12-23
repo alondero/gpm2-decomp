@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041b680.
 
+#include "text.h"
 #include "staff.h"
 
 extern char mechanic_names[];
@@ -31,38 +32,6 @@ void draw_staff_page(void)
 {
 #pragma pack(push, 1)
     struct {
-        int text;
-        int text_2;
-        int text_3;
-        int text_4;
-        int text_5;
-        int text_6;
-        int text_7;
-        int text_8;
-        int text_9;
-        int text_10;
-        int text_11;
-        int text_12;
-        int text_13;
-        int text_14;
-        int text_15;
-        int text_16;
-        int text_17;
-        int text_18;
-        int text_19;
-        int text_20;
-        int text_21;
-        int text_22;
-        int text_23;
-        int text_24;
-        int text_25;
-        int text_26;
-        int text_27;
-        int text_28;
-        int text_29;
-        int text_30;
-        int text_31;
-        int text_32;
         int local_3c;
         int local_38;
         int x;
@@ -95,71 +64,31 @@ void draw_staff_page(void)
         draw_page_background(5);
         break;
     }
-    LoadStringA(app_instance, 0x268a, (int)text_buffer, 0xff);
-    _f.text_32 = (int)text_buffer;
-    _f.x_3 = draw_panel_text(_f.text_32, _f.x_2, 0x4b, 4, 0xb) + 0xa;
-    LoadStringA(app_instance, 0x268c, (int)text_buffer, 0xff);
-    _f.text_31 = (int)text_buffer;
-    _f.x_7 = draw_panel_text(_f.text_31, _f.x_2, 0x69, 0, 0xc1);
-    LoadStringA(app_instance, 0x268b, (int)text_buffer, 0xff);
-    _f.text_30 = (int)text_buffer;
-    _f.x_8 = draw_panel_text(_f.text_30, _f.x_2, 0x76, 0, 0xc1);
-    LoadStringA(app_instance, 0x268d, (int)text_buffer, 0xff);
-    _f.text_29 = (int)text_buffer;
-    _f.x_6 = draw_panel_text(_f.text_29, _f.x_2, 0x83, 0, 0xc1);
-    LoadStringA(app_instance, 0x268e, (int)text_buffer, 0xff);
-    _f.text_28 = (int)text_buffer;
-    _f.x_5 = draw_panel_text(_f.text_28, 0x64, 0x83, 0, 0xc1);
-    LoadStringA(app_instance, 0x268f, (int)text_buffer, 0xff);
-    _f.text_27 = (int)text_buffer;
-    draw_panel_text(_f.text_27, _f.x_2, 0x9b, 0, 0xc1);
-    LoadStringA(app_instance, 0x2690, (int)text_buffer, 0xff);
-    _f.text_26 = (int)text_buffer;
-    draw_panel_text(_f.text_26, 0x97, 0x9b, 0, 0xc1);
-    LoadStringA(app_instance, 0x2691, (int)text_buffer, 0xff);
-    _f.text_25 = (int)text_buffer;
-    _f.x_4 = draw_panel_text(_f.text_25, _f.x_2, 0xb4, 0, 0xc1);
+    _f.x_3 = draw_panel_text(load_text(0x268a), _f.x_2, 0x4b, 4, 0xb) + 0xa;
+    _f.x_7 = draw_panel_text(load_text(0x268c), _f.x_2, 0x69, 0, 0xc1);
+    _f.x_8 = draw_panel_text(load_text(0x268b), _f.x_2, 0x76, 0, 0xc1);
+    _f.x_6 = draw_panel_text(load_text(0x268d), _f.x_2, 0x83, 0, 0xc1);
+    _f.x_5 = draw_panel_text(load_text(0x268e), 0x64, 0x83, 0, 0xc1);
+    draw_panel_text(load_text(0x268f), _f.x_2, 0x9b, 0, 0xc1);
+    draw_panel_text(load_text(0x2690), 0x97, 0x9b, 0, 0xc1);
+    _f.x_4 = draw_panel_text(load_text(0x2691), _f.x_2, 0xb4, 0, 0xc1);
     if (staff_kind == 7) {
         draw_sponsorship_share_label();
     }
     else {
-        LoadStringA(app_instance, 0x2692, (int)text_buffer, 0xff);
-        _f.text_24 = (int)text_buffer;
-        draw_panel_text(_f.text_24, _f.x_4 + 5, 0xb4, 0, 0x64);
-        LoadStringA(app_instance, 0x2693, (int)text_buffer, 0xff);
-        _f.text_23 = (int)text_buffer;
-        draw_panel_text(_f.text_23, _f.x_4 + 5, 0xc8, 0, 0x64);
+        draw_panel_text(load_text(0x2692), _f.x_4 + 5, 0xb4, 0, 0x64);
+        draw_panel_text(load_text(0x2693), _f.x_4 + 5, 0xc8, 0, 0x64);
     }
-    LoadStringA(app_instance, 0x2694, (int)text_buffer, 0xff);
-    _f.text_22 = (int)text_buffer;
-    draw_panel_text(_f.text_22, _f.x_2, 0xec, 0, 0xc1);
-    LoadStringA(app_instance, 0x2695, (int)text_buffer, 0xff);
-    _f.text_21 = (int)text_buffer;
-    draw_panel_text(_f.text_21, 0x8c, 0xec, 0, 0xc1);
-    LoadStringA(app_instance, 0x2696, (int)text_buffer, 0xff);
-    _f.text_20 = (int)text_buffer;
-    draw_panel_text(_f.text_20, _f.x_2, 0xfd, 0, 0x64);
-    LoadStringA(app_instance, 0x2697, (int)text_buffer, 0xff);
-    _f.text_19 = (int)text_buffer;
-    draw_panel_text(_f.text_19, 0x75, 0xfd, 0, 0x64);
-    LoadStringA(app_instance, 0x268f, (int)text_buffer, 0xff);
-    _f.text_18 = (int)text_buffer;
-    draw_panel_text(_f.text_18, 0xe9, 0xfd, 0, 0x64);
-    LoadStringA(app_instance, 0x2698, (int)text_buffer, 0xff);
-    _f.text_17 = (int)text_buffer;
-    draw_panel_text(_f.text_17, _f.x_2, 0x111, 0, 0xc1);
-    LoadStringA(app_instance, 0x2699, (int)text_buffer, 0xff);
-    _f.text_16 = (int)text_buffer;
-    draw_panel_text(_f.text_16, _f.x_2, 0x126, 0, 0xc1);
-    LoadStringA(app_instance, 0x269a, (int)text_buffer, 0xff);
-    _f.text_15 = (int)text_buffer;
-    draw_panel_text(_f.text_15, _f.x_2, 0x13b, 0, 0xc1);
-    LoadStringA(app_instance, 0x269b, (int)text_buffer, 0xff);
-    _f.text_14 = (int)text_buffer;
-    draw_panel_text(_f.text_14, _f.x_2, 0x150, 0, 0xc1);
-    LoadStringA(app_instance, 0x269c, (int)text_buffer, 0xff);
-    _f.text_13 = (int)text_buffer;
-    draw_panel_text(_f.text_13, _f.x_2, 0x164, 0, 0xc1);
+    draw_panel_text(load_text(0x2694), _f.x_2, 0xec, 0, 0xc1);
+    draw_panel_text(load_text(0x2695), 0x8c, 0xec, 0, 0xc1);
+    draw_panel_text(load_text(0x2696), _f.x_2, 0xfd, 0, 0x64);
+    draw_panel_text(load_text(0x2697), 0x75, 0xfd, 0, 0x64);
+    draw_panel_text(load_text(0x268f), 0xe9, 0xfd, 0, 0x64);
+    draw_panel_text(load_text(0x2698), _f.x_2, 0x111, 0, 0xc1);
+    draw_panel_text(load_text(0x2699), _f.x_2, 0x126, 0, 0xc1);
+    draw_panel_text(load_text(0x269a), _f.x_2, 0x13b, 0, 0xc1);
+    draw_panel_text(load_text(0x269b), _f.x_2, 0x150, 0, 0xc1);
+    draw_panel_text(load_text(0x269c), _f.x_2, 0x164, 0, 0xc1);
     text_colour = 0xb;
     switch (staff_kind) {
     case 4:
@@ -175,16 +104,10 @@ void draw_staff_page(void)
         draw_number(designers[page_subject].age, _f.x_6 + 5, 0x83, 0);
         draw_text(*(int *)(rating_bars + designers[page_subject].ability * 4), _f.x_5 + 5, 0x83, 0);
         draw_text((int)(designer_names + designers[page_subject].id * 0x14), _f.x_7 + 5, 0x69, 0);
-        LoadStringA(app_instance, 0x1928, (int)text_buffer, 0xff);
-        _f.text_12 = (int)text_buffer;
-        draw_text(_f.text_12, _f.x_8 + 5, 0x76, 0);
-        LoadStringA(app_instance, 0x3af7, (int)text_buffer, 0xff);
-        _f.text_11 = (int)text_buffer;
-        draw_text(_f.text_11, _f.x_3, 0x4b, 6);
+        draw_text(load_text(0x1928), _f.x_8 + 5, 0x76, 0);
+        draw_text(load_text(0x3af7), _f.x_3, 0x4b, 6);
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x192a, (int)text_buffer, 0xff);
-        _f.text_10 = (int)text_buffer;
-        _f.x = draw_text(_f.text_10, _f.x_2, 0x178, 0);
+        _f.x = draw_text(load_text(0x192a), _f.x_2, 0x178, 0);
         draw_text(*(int *)(morale_names + designers[page_subject].morale * 4), _f.x + 5, 0x177, 0);
         break;
     case 5:
@@ -200,16 +123,10 @@ void draw_staff_page(void)
         draw_number(engineers[page_subject].age, _f.x_6 + 5, 0x83, 0);
         draw_text(*(int *)(rating_bars + engineers[page_subject].ability * 4), _f.x_5 + 5, 0x83, 0);
         draw_text((int)(engineer_names + engineers[page_subject].id * 0x14), _f.x_7 + 5, 0x69, 0);
-        LoadStringA(app_instance, 0x192b, (int)text_buffer, 0xff);
-        _f.text_9 = (int)text_buffer;
-        draw_text(_f.text_9, _f.x_8 + 5, 0x76, 0);
-        LoadStringA(app_instance, 0x3af9, (int)text_buffer, 0xff);
-        _f.text_8 = (int)text_buffer;
-        draw_text(_f.text_8, _f.x_3, 0x4b, 6);
+        draw_text(load_text(0x192b), _f.x_8 + 5, 0x76, 0);
+        draw_text(load_text(0x3af9), _f.x_3, 0x4b, 6);
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x192a, (int)text_buffer, 0xff);
-        _f.text_7 = (int)text_buffer;
-        _f.x = draw_text(_f.text_7, _f.x_2, 0x178, 0);
+        _f.x = draw_text(load_text(0x192a), _f.x_2, 0x178, 0);
         draw_text(*(int *)(morale_names + engineers[page_subject].morale * 4), _f.x + 5, 0x177, 0);
         break;
     case 7:
@@ -223,16 +140,10 @@ void draw_staff_page(void)
         draw_number(commercial_managers[page_subject].age, _f.x_6 + 5, 0x83, 0);
         draw_text(*(int *)(rating_bars + commercial_managers[page_subject].ability * 4), _f.x_5 + 5, 0x83, 0);
         draw_text((int)(commercial_manager_names + commercial_managers[page_subject].id * 0x14), _f.x_7 + 5, 0x69, 0);
-        LoadStringA(app_instance, 0x192e, (int)text_buffer, 0xff);
-        _f.text_6 = (int)text_buffer;
-        draw_text(_f.text_6, _f.x_8 + 5, 0x76, 0);
-        LoadStringA(app_instance, 0x3afa, (int)text_buffer, 0xff);
-        _f.text_5 = (int)text_buffer;
-        draw_text(_f.text_5, _f.x_3, 0x4b, 6);
+        draw_text(load_text(0x192e), _f.x_8 + 5, 0x76, 0);
+        draw_text(load_text(0x3afa), _f.x_3, 0x4b, 6);
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x192a, (int)text_buffer, 0xff);
-        _f.text_4 = (int)text_buffer;
-        _f.x = draw_text(_f.text_4, _f.x_2, 0x178, 0);
+        _f.x = draw_text(load_text(0x192a), _f.x_2, 0x178, 0);
         draw_text(*(int *)(morale_names + commercial_managers[page_subject].morale * 4), _f.x + 5, 0x177, 0);
         break;
     case 6:
@@ -248,16 +159,10 @@ void draw_staff_page(void)
         draw_number(mechanics[page_subject].age, _f.x_6 + 5, 0x83, 0);
         draw_text(*(int *)(rating_bars + mechanics[page_subject].ability * 4), _f.x_5 + 5, 0x83, 0);
         draw_text((int)(mechanic_names + mechanics[page_subject].id * 0x14), _f.x_7 + 5, 0x69, 0);
-        LoadStringA(app_instance, 0x1931, (int)text_buffer, 0xff);
-        _f.text_3 = (int)text_buffer;
-        draw_text(_f.text_3, _f.x_8 + 5, 0x76, 0);
-        LoadStringA(app_instance, 0x3af8, (int)text_buffer, 0xff);
-        _f.text_2 = (int)text_buffer;
-        draw_text(_f.text_2, _f.x_3, 0x4b, 6);
+        draw_text(load_text(0x1931), _f.x_8 + 5, 0x76, 0);
+        draw_text(load_text(0x3af8), _f.x_3, 0x4b, 6);
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x192a, (int)text_buffer, 0xff);
-        _f.text = (int)text_buffer;
-        _f.x = draw_text(_f.text, _f.x_2, 0x178, 0);
+        _f.x = draw_text(load_text(0x192a), _f.x_2, 0x178, 0);
         draw_text(*(int *)(morale_names + mechanics[page_subject].morale * 4), _f.x + 5, 0x177, 0);
         break;
     }

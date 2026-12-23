@@ -7,6 +7,8 @@
 #define DdeInitializeA DdeInitializeA_hidden
 #define DdeNameService DdeNameService_hidden
 #include <windows.h>
+#include "text.h"
+
 typedef void *HDDEDATA;
 typedef void *HSZ;
 #undef DdeCreateStringHandleA
@@ -25,7 +27,7 @@ extern unsigned char computer_name;
 extern int dde_topic_name;
 extern int link_window;
 extern int link_instance;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int app_instance;
 extern unsigned char dde_is_ready;
 extern unsigned char computer_name_size;
@@ -45,18 +47,13 @@ int clear_machine_names();
 
 unsigned int start_dde(void)
 {
-    char *this_slot0;
     HSZ this_hsz1;
-    char *this_slot1;
-    char *this_slot2;
 
     set_cursor(0x7f02);
     network_dde_library = LoadLibraryA("NDDEAPI.DLL");
     if (network_dde_library == (HMODULE)0x0) {
         set_cursor(0x7f00);
-        LoadStringA(app_instance, 0x3e88, &text_buffer, 0xff);
-        this_slot0 = &text_buffer;
-        MessageBoxA((HWND)0x0, this_slot0, app_title, 0);
+        MessageBoxA((HWND)0x0, load_text(0x3e88), app_title, 0);
         return 0;
     }
     connection_window = link_window;
@@ -72,16 +69,12 @@ unsigned int start_dde(void)
     LoadStringA(dde_instance_handle, 0x3b57, &packet_topic_name, 0xff);
     if (share_dde_name(dde_share_window, &dde_service_name, app_title, &dde_topic_name) == 0) {
         set_cursor(0x7f00);
-        LoadStringA(app_instance, 0x3e89, &text_buffer, 0xff);
-        this_slot1 = &text_buffer;
-        MessageBoxA(dde_share_window, this_slot1, app_title, 0x10);
+        MessageBoxA(dde_share_window, load_text(0x3e89), app_title, 0x10);
         return 0;
     }
     if (DdeInitializeA(&dde_instance, (void *)dde_callback, 0x9000, 0) != 0) {
         set_cursor(0x7f00);
-        LoadStringA(app_instance, 0x3e8a, &text_buffer, 0xff);
-        this_slot2 = &text_buffer;
-        MessageBoxA(dde_share_window, this_slot2, app_title, 0x10);
+        MessageBoxA(dde_share_window, load_text(0x3e8a), app_title, 0x10);
         return 0;
     }
     create_dde_strings(dde_instance);

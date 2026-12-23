@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "rules.h"
 #include "team.h"
 #include "part.h"
@@ -16,7 +17,7 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern int panel_y;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern int panel_x;
 extern int app_instance;
@@ -33,10 +34,6 @@ int strcpy();
 
 void draw_internal_part_row(int part, int redraw)
 {
-    int the_cached_385_else;
-    int the_cached_12e0;
-    int the_cached_385_if;
-    int cached;
     int merged_temp_3;
     unsigned int name_number_l;
     int table_value_2;
@@ -55,9 +52,7 @@ void draw_internal_part_row(int part, int redraw)
         if (*this_name != '-') {
             table_value_2 = parts[page_choice_3 * 0x10 + name_number_l].cost;
             if (table_value_2 == 0) {
-                LoadStringA(app_instance, 900, &text_buffer, 0xff);
-                cached = (int)&text_buffer;
-                strcpy(this_text, (char *)cached);
+                strcpy(this_text, (char *)load_text(900));
             }
             else {
                 strcpy(this_text, (char *)prefixed_money_text("", table_value_2));
@@ -73,21 +68,15 @@ void draw_internal_part_row(int part, int redraw)
             }
             draw_panel_text(this_name, 0x14, part * 0x12 + 0x32, 0, the_colour);
             if (page_choice_3 == 10) {
-                LoadStringA(app_instance, 0x385, &text_buffer, 0xff);
-                the_cached_385_if = (int)&text_buffer;
-                sprintf(text_9, (char *)the_cached_385_if,
+                sprintf(text_9, (char *)load_text(0x385),
                     (int)parts[page_choice_3 * 0x10 + name_number_l].score);
                 draw_panel_text(text_9, 0xe6, part * 0x12 + 0x32, 0, the_colour);
                 draw_panel_text(this_text, 0x6e, part * 0x12 + 0x32, 0, the_colour);
-                LoadStringA(app_instance, 0x12e0, &text_buffer, 0xff);
-                the_cached_12e0 = (int)&text_buffer;
-                sprintf(text_9, (char *)the_cached_12e0, percentage_of_race((unsigned int)(unsigned char)fuel_tank_percentages[part]));
+                sprintf(text_9, (char *)load_text(0x12e0), percentage_of_race((unsigned int)(unsigned char)fuel_tank_percentages[part]));
                 draw_panel_text(text_9, 0xaa, part * 0x12 + 0x32, 0, the_colour);
             }
             else {
-                LoadStringA(app_instance, 0x385, &text_buffer, 0xff);
-                the_cached_385_else = (int)&text_buffer;
-                sprintf(text_9, (char *)the_cached_385_else,
+                sprintf(text_9, (char *)load_text(0x385),
                     (int)parts[page_choice_3 * 0x10 + name_number_l].score);
                 draw_panel_text(text_9, 0x104, part * 0x12 + 0x32, 0, the_colour);
                 draw_panel_text(this_text, 0x82, part * 0x12 + 0x32, 0, the_colour);

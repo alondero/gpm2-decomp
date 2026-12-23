@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 #include "chassis.h"
 
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -21,7 +22,6 @@ void draw_suspension_choices(int choice, int redraw)
     int this_start;
     int the_limit;
     int this_loop;
-    char *the_text;
     int the_row;
     int the_base;
 
@@ -39,11 +39,7 @@ void draw_suspension_choices(int choice, int redraw)
     for (this_loop = this_start; the_limit >= this_loop; this_loop = this_loop + 1) {
         draw_box(page_controls[the_row].left + 0x14,
             page_controls[the_row].top, 0x4a, 0x13, 0);
-        LoadStringA(app_instance,
-            chassis[page_choice_1][page_choice_2].suspension[(&this_loop)[0]] +
-            0x3ab7, &text_buffer, 0xff);
-        the_text = &text_buffer;
-        draw_text(the_text, page_controls[the_row].left + 0x18,
+        draw_text(load_text(chassis[page_choice_1][page_choice_2].suspension[(&this_loop)[0]] + 0x3ab7), page_controls[the_row].left + 0x18,
             page_controls[the_row].top + 3, 0);
         the_row = the_row + 1;
     }

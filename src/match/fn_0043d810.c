@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043d810.
 
+#include "text.h"
 #include "control.h"
 #include "team.h"
 
@@ -23,7 +24,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 
 void show_team_logo_panel(void)
 {
-    int string_9;
     int x;
     int h;
 
@@ -31,9 +31,7 @@ void show_team_logo_panel(void)
     h = panel_y + 0x37;
     load_backdrop("custom.pcx", 0x14);
     chosen_value = teams[page_choice_1].logo;
-    LoadStringA(app_instance, 0x118a, text_buffer, 0xff);
-    string_9 = (int)text_buffer;
-    open_panel(string_9, 0x160, 0x140, 8, (int)draw_team_logo_panel, (int)team_logo_panel_action);
+    open_panel(load_text(0x118a), 0x160, 0x140, 8, (int)draw_team_logo_panel, (int)team_logo_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     panel_flags |= 0x20;

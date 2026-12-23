@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004af1d0.
 
+#include "text.h"
 #include "driver.h"
 #include "engine.h"
 #include "staff.h"
@@ -54,25 +55,12 @@ int read_link_game(int file)
     short size_9;
     int p;
     char local_34_b[52];
-    int this_text;
-    int title_a;
     short c;
-    int the_title;
-    int text;
-    int this_format;
-    int title;
-    int this_title;
-    int text_a;
-    int the_text;
 
     size_9 = 0xe;
     _lread(file, (int)text_9, size_9);
     if (strncmp((int)text_9, "GPM: v2.00-XX", 5) != 0) {
-        LoadStringA(app_instance, 0x17b4, (int)title_buffer, 0xff);
-        title_a = (int)title_buffer;
-        LoadStringA(app_instance, 0x17b3, (int)text_buffer, 0xff);
-        this_text = (int)text_buffer;
-        show_message(main_window, this_text, title_a, 0);
+        show_message(main_window, load_text(0x17b3), load_title(0x17b4), 0);
         return 0;
     }
     else {
@@ -84,23 +72,13 @@ int read_link_game(int file)
         _lread(file, (int)&size_9, 2);
         if (c != 0) {
             loaded_game_is_networked = 1;
-            LoadStringA(app_instance, 0x3b1b, (int)title_buffer, 0xff);
-            the_title = (int)title_buffer;
-            LoadStringA(app_instance, 0x3b16, (int)text_buffer, 0xff);
-            this_format = (int)text_buffer;
-            sprintf((int)text_9, this_format, size_9, the_title);
+            sprintf((int)text_9, load_text(0x3b16), size_9, load_title(0x3b1b));
             if ((network_mode + 0) == c && (network_players + 0) == size_9) {
-                LoadStringA(app_instance, 0x3b1e, (int)text_buffer, 0xff);
-                text = (int)text_buffer;
-                strcat((int)text_9, text);
+                strcat((int)text_9, load_text(0x3b1e));
             }
             else {
-                LoadStringA(app_instance, 0x3b1f, (int)text_buffer, 0xff);
-                text_a = (int)text_buffer;
-                strcat((int)text_9, text_a);
-                LoadStringA(app_instance, 0x3b17, (int)title_buffer, 0xff);
-                this_title = (int)title_buffer;
-                show_message(main_window, (int)text_9, this_title, 0);
+                strcat((int)text_9, load_text(0x3b1f));
+                show_message(main_window, (int)text_9, load_title(0x3b17), 0);
                 return 0;
             }
         }
@@ -139,11 +117,7 @@ int read_link_game(int file)
         }
         loaded_game_is_networked = 0;
         if (network_mode != 0 && data_p == 0) {
-            LoadStringA(app_instance, 0x3b17, (int)title_buffer, 0xff);
-            title = (int)title_buffer;
-            LoadStringA(app_instance, 0x3b1c, (int)text_buffer, 0xff);
-            the_text = (int)text_buffer;
-            if (show_message(main_window, the_text, title, 4) == 7) {
+            if (show_message(main_window, load_text(0x3b1c), load_title(0x3b17), 4) == 7) {
                 return 0;
             }
             send_packet(0x73, 0, 0xfe, 0, (int)&data_p, 2);

@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "result.h"
 #include "team.h"
 
 extern char team_names;
-extern char text_buffer;
+extern char text_buffer[];
 extern char text_colour;
 extern int graphics_buffer;
 extern int app_instance;
@@ -19,10 +20,7 @@ void draw_teams_podium_page(void)
 {
     int x3_3;
     int x2_3;
-    int text_2;
     int x1_3;
-    int text_3;
-    int the_text;
     int i;
     x1_3 = 0x7e;
     x2_3 = 0x122;
@@ -30,9 +28,7 @@ void draw_teams_podium_page(void)
     draw_page_background(0x49);
     text_colour = 0xb;
     i = 0x14f;
-    LoadStringA(app_instance, 0x22fa, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_centred_text(the_text, x2_3, i, 4);
+    draw_centred_text(load_text(0x22fa), x2_3, i, 4);
     if (teams[race_results[0].team].control == 1) {
         text_colour = 0xe0;
     }
@@ -43,12 +39,8 @@ void draw_teams_podium_page(void)
         4);
     draw_picture(teams[race_results[0].team].livery, x2_3 - 0x36, 0x18b, 0x80, 0x1e, graphics_buffer);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x2391, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    draw_centred_text(text_2, x1_3, 0x173, 4);
-    LoadStringA(app_instance, 0x2392, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    draw_centred_text(text_3, x3_3, 0x182, 4);
+    draw_centred_text(load_text(0x2391), x1_3, 0x173, 4);
+    draw_centred_text(load_text(0x2392), x3_3, 0x182, 4);
     if (teams[race_results[1].team].control == 1) {
         text_colour = 0xe0;
     }

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00422a10.
 
+#include "text.h"
 #include "window.h"
 #include "staff.h"
 
@@ -33,13 +34,7 @@ extern int strcpy();
 
 void staff_offer_page_action(void)
 {
-    int title;
-    int text_3;
-    int text_2;
-    int title_7;
-    int the_text;
     int the_letter_number;
-    int title_8;
 
     switch (active_control) {
     case -1:
@@ -107,18 +102,10 @@ void staff_offer_page_action(void)
             strcpy((int)(windows[0].text[2]), (int)(page_text + 0x64));
             draw_control(2, 0);
             if (staff_kind == 7) {
-                LoadStringA(app_instance, 0x12c, (int)title_buffer, 0xff);
-                title = (int)title_buffer;
-                LoadStringA(app_instance, 0x1fee, (int)text_buffer, 0xff);
-                the_text = (int)text_buffer;
-                show_message(main_window, the_text, title, 0);
+                show_message(main_window, load_text(0x1fee), load_title(0x12c), 0);
             }
             else {
-                LoadStringA(app_instance, 0x12c, (int)title_buffer, 0xff);
-                title_7 = (int)title_buffer;
-                LoadStringA(app_instance, 0x1fed, (int)text_buffer, 0xff);
-                text_2 = (int)text_buffer;
-                show_message(main_window, text_2, title_7, 0);
+                show_message(main_window, load_text(0x1fed), load_title(0x12c), 0);
             }
         }
         return;
@@ -140,11 +127,7 @@ void staff_offer_page_action(void)
             }
             draw_control(3, 0);
             strcpy((int)(windows[0].text[3]), (int)(page_text + 0x96));
-            LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-            title_8 = (int)title_buffer;
-            LoadStringA(app_instance, 0x1ff3, (int)text_buffer, 0xff);
-            text_3 = (int)text_buffer;
-            show_message(main_window, text_3, title_8, 0);
+            show_message(main_window, load_text(0x1ff3), load_title(0x2201), 0);
         }
         return;
     case 6:

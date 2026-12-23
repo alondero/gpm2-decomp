@@ -3,10 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 
 extern short page_context;
-extern char text_buffer;
+extern char text_buffer[];
 extern char text_colour;
 extern int page_button_pictures;
 extern int app_instance;
@@ -24,14 +25,8 @@ int draw_bar(int x, int y, int width, int height, int value, int maximum, unsign
 void draw_internals_page(void)
 {
     int the_base;
-    int cccc_3;
-    int text_5;
-    int the_text;
-    int text_2;
-    int text_4;
     int the_row;
     int unused_1;
-    int text_3;
 
     unused_1 = 0x1e240;
     the_base = -0x91;
@@ -50,24 +45,12 @@ void draw_internals_page(void)
     }
     redraw_internal_part(0xffffffff, 0);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x19f0, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    draw_text(text_2, 0xf, 0x60, 0);
-    LoadStringA(app_instance, 0x19f1, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_centred_text(the_text, 0x5a, the_base + 0xf0, 0);
-    LoadStringA(app_instance, 0x19f2, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    draw_centred_text(text_3, 0x5a, the_base + 0x12a, 0);
-    LoadStringA(app_instance, 0x19f3, &text_buffer, 0xff);
-    text_4 = (int)&text_buffer;
-    draw_centred_text(text_4, 0x5a, the_base + 0x14a, 0);
-    LoadStringA(app_instance, 0x19f4, &text_buffer, 0xff);
-    text_5 = (int)&text_buffer;
-    draw_text(text_5, 0xf, the_base + 0x102, 0);
-    LoadStringA(app_instance, 0x19f5, &text_buffer, 0xff);
-    cccc_3 = (int)&text_buffer;
-    draw_text(cccc_3, 0xf, the_base + 0x110, 0);
+    draw_text(load_text(0x19f0), 0xf, 0x60, 0);
+    draw_centred_text(load_text(0x19f1), 0x5a, the_base + 0xf0, 0);
+    draw_centred_text(load_text(0x19f2), 0x5a, the_base + 0x12a, 0);
+    draw_centred_text(load_text(0x19f3), 0x5a, the_base + 0x14a, 0);
+    draw_text(load_text(0x19f4), 0xf, the_base + 0x102, 0);
+    draw_text(load_text(0x19f5), 0xf, the_base + 0x110, 0);
     draw_picture(0, 0x34, 0x6f, 5, 0x2c, page_button_pictures + 0xe2e0);
     draw_bar(0x32, 0xac, 0x50, 8, 0x50, 100, 4);
     if (page_context != 6) {

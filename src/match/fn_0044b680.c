@@ -29,8 +29,6 @@ extern int ask_master_or_slave();
 void old_link_play_panel_action(void)
 {
     int local_8;
-    int control_value_2;
-    int the_control_value;
 
     if (panel_control < 3) {
         if (page_choice_1 == 1) {
@@ -63,13 +61,7 @@ void old_link_play_panel_action(void)
             }
         }
     }
-    if (ui_mode == 0xa) {
-        control_value_2 = panel_controls[panel_control].value;
-    }
-    else {
-        control_value_2 = page_controls[active_control].value;
-    }
-    if (control_value_2 == 0xa) {
+    if (chosen_value() == 0xa) {
         if (page_choice_1 == 1) {
             panel_control = 4;
         }
@@ -80,13 +72,7 @@ void old_link_play_panel_action(void)
         return;
     }
     else {
-        if (ui_mode == 0xa) {
-            the_control_value = panel_controls[panel_control].value;
-        }
-        else {
-            the_control_value = page_controls[active_control].value;
-        }
-        if (the_control_value == 0xb) {
+        if (chosen_value() == 0xb) {
             panel_control = 0;
             old_link_play_panel_action();
         }

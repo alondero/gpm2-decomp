@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502a10.
 
+#include "text.h"
 #include "network.h"
 #include "window.h"
 #include "team.h"
@@ -48,7 +49,6 @@ extern int sprintf();
 void answer_player_question(int param_1, int param_2)
 {
     int unread_o;
-    int text_3;
     struct {
         int this_data;
         int local_1;
@@ -160,9 +160,7 @@ void answer_player_question(int param_1, int param_2)
         }
         else {
             *(int *)(param_2) = 0;
-            LoadStringA(app_instance, 0x3b27, (int)text_buffer, 0xff);
-            text_3 = (int)text_buffer;
-            show_message(main_window, text_3, app_title, 0);
+            show_message(main_window, load_text(0x3b27), app_title, 0);
         }
         return;
     }

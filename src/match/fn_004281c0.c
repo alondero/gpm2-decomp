@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004281c0.
 
+#include "text.h"
 #include "staff.h"
 #include "driver.h"
 
@@ -44,17 +45,8 @@ extern int sprintf();
 
 void agree_contract(void)
 {
-    int the_label;
-    int label_5;
-    int label_6;
-    int title_m;
-    int this_label;
-    int format_2;
-    int label;
-    int the_title;
     char this_text[352];
     int contract_left_m;
-    int title_3;
     int unread_l;
 
     switch (staff_kind) {
@@ -114,46 +106,28 @@ void agree_contract(void)
                 contract_person_name = 0;
             }
             if (replaced_driver == -1 && driver_can_be_approached(offered_driver) == 1) {
-                LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
-                title_3 = (int)text_buffer;
-                open_panel(title_3, 0x140, 0xc0, 0, (int)draw_join_now_panel, (int)join_now_panel_action);
+                open_panel(load_text(0x198d), 0x140, 0xc0, 0, (int)draw_join_now_panel, (int)join_now_panel_action);
                 add_panel_buttons(0x10);
                 show_panel(0);
             }
             else {
                 if (replaced_driver != offered_driver) {
-                    LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
-                    the_title = (int)text_buffer;
-                    open_panel(the_title, 0x140, 0xe0, 0, (int)draw_signing_panel, (int)signing_panel_action);
+                    open_panel(load_text(0x198d), 0x140, 0xe0, 0, (int)draw_signing_panel, (int)signing_panel_action);
                     unread_l = contract_length_is_allowed(replaced_driver);
                     if (page_subject != 0xe && driver_can_be_approached(offered_driver) == 1) {
-                        LoadStringA(app_instance, 0x12f4, (int)text_buffer, 0xff);
-                        label_5 = (int)text_buffer;
-                        add_panel_control(0, label_5, 0, 0, 2, 0x79, 1, 0, 0x6000);
-                        LoadStringA(app_instance, 0x12f5, (int)text_buffer, 0xff);
-                        label_6 = (int)text_buffer;
-                        add_panel_control(0, label_6, 0, 0, 2, 0x6e, 1, 0, 0x5000);
-                        LoadStringA(app_instance, 0x12f1, (int)text_buffer, 0xff);
-                        the_label = (int)text_buffer;
-                        add_panel_control(0, the_label, 0, 0, 2, 0x63, 1, 0, 0x4100);
+                        add_panel_control(0, load_text(0x12f4), 0, 0, 2, 0x79, 1, 0, 0x6000);
+                        add_panel_control(0, load_text(0x12f5), 0, 0, 2, 0x6e, 1, 0, 0x5000);
+                        add_panel_control(0, load_text(0x12f1), 0, 0, 2, 0x63, 1, 0, 0x4100);
                     }
                     else {
-                        LoadStringA(app_instance, 0x12f4, (int)text_buffer, 0xff);
-                        label = (int)text_buffer;
-                        add_panel_control(0, label, 0, 0, 2, 0x79, 1, 0, 0x5000);
-                        LoadStringA(app_instance, 0x12f5, (int)text_buffer, 0xff);
-                        this_label = (int)text_buffer;
-                        add_panel_control(0, this_label, 0, 0, 2, 0x6e, 1, 0, 0x4100);
+                        add_panel_control(0, load_text(0x12f4), 0, 0, 2, 0x79, 1, 0, 0x5000);
+                        add_panel_control(0, load_text(0x12f5), 0, 0, 2, 0x6e, 1, 0, 0x4100);
                     }
                     show_panel(0);
                 }
                 else {
-                    LoadStringA(app_instance, 0x238e, (int)text_buffer, 0xff);
-                    format_2 = (int)text_buffer;
-                    sprintf((int)this_text, format_2, driver_name(offered_driver));
-                    LoadStringA(app_instance, 0x1b6c, (int)title_buffer, 0xff);
-                    title_m = (int)title_buffer;
-                    show_message(main_window, (int)this_text, title_m, 0);
+                    sprintf((int)this_text, load_text(0x238e), driver_name(offered_driver));
+                    show_message(main_window, (int)this_text, load_title(0x1b6c), 0);
                     sign_next_contract();
                     load_team_drivers_page();
                 }

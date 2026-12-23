@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "chassis.h"
 
 extern int unused_0;
@@ -10,7 +11,7 @@ extern int unused_1;
 extern int unused_2;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned int large_buttons;
@@ -22,8 +23,6 @@ int restore_area(int x, int y, int width, int height);
 void draw_gear_ratios(int redraw)
 {
     int g;
-    int the_text;
-    int text_2;
     int i;
 
     i = 0;
@@ -37,12 +36,8 @@ void draw_gear_ratios(int redraw)
         draw_picture(0, g, 0x6f, 5, 0x2c, large_buttons + 0x7c10);
     }
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x19f6, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    draw_text(text_2, 0x12, 0x67, 0);
-    LoadStringA(app_instance, 0x1a08, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_text(the_text, 0x12, 0x77, 0);
+    draw_text(load_text(0x19f6), 0x12, 0x67, 0);
+    draw_text(load_text(0x1a08), 0x12, 0x77, 0);
     if (redraw != 0) {
         show_area(99, 0x66, 0x73, 0x41);
     }

@@ -5,6 +5,7 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "text.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -18,7 +19,7 @@ extern int unused_8;
 extern unsigned int current_music;
 extern unsigned int restart_sound;
 extern unsigned short game_options;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 int play_wave_file(unsigned int unused_flag, LPCSTR name);
 int pause_for_sound(void);
@@ -26,7 +27,6 @@ int strcpy();
 
 void play_music(int tune)
 {
-    int the_text;
     char text [20];
 
     tune = tune > 0 ? tune : 0;
@@ -36,9 +36,7 @@ void play_music(int tune)
             return;
         }
         restart_sound = 1;
-        LoadStringA(app_instance, tune + 16999, &text_buffer, 0xff);
-        the_text = (int)&text_buffer;
-        strcpy(text, the_text);
+        strcpy(text, load_text(tune + 16999));
         play_wave_file(0, text);
         current_music = tune;
     }

@@ -5,12 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 
 extern int unused_0;
 extern char weather_now;
 extern char target_weather;
 extern short two_cars_view_on;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -25,7 +26,6 @@ void draw_weather_report_panel(void)
     int this_selected;
     char this_name[20];
     int the_table[25] = {0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2};
-    char *text_3;
     int i;
     int j;
 
@@ -46,7 +46,5 @@ void draw_weather_report_panel(void)
     draw_bevel(i, j, i + 0xa0, j + 0x10, 0xb, 0xb, 0);
     text_colour = 0xb;
     this_selected = (the_table + ((int)weather_now + 0))[(int)target_weather * 5];
-    LoadStringA(app_instance, this_selected + 0x26b6, &text_buffer, 0xff);
-    text_3 = (char *)&text_buffer;
-    draw_text(text_3, i + 3, j + 1, 0);
+    draw_text(load_text(this_selected + 0x26b6), i + 3, j + 1, 0);
 }

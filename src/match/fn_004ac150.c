@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ac150.
 
+#include "text.h"
+
 extern char last_custom_file_name[];
 extern char app_title[];
 extern char last_file_name[];
@@ -52,17 +54,6 @@ extern int strrchr();
 
 int save_or_load(int mode, int name)
 {
-    int text_5;
-    int text_4;
-    int title_9;
-    int text_3;
-    int title_8;
-    int text_2;
-    int title_7;
-    int the_text;
-    int title;
-    int text_a;
-    int title_5;
     int found_l;
     char text[200];
     int the_result;
@@ -186,18 +177,10 @@ int save_or_load(int mode, int name)
         }
         if (show_errors == 1 || mode == 4) {
             if (the_result == 0) {
-                LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
-                title_5 = (int)title_buffer;
-                LoadStringA(app_instance, 0x2409, (int)text_buffer, 0xff);
-                text_a = (int)text_buffer;
-                show_message(main_window, text_a, title_5, 0);
+                show_message(main_window, load_text(0x2409), load_title(0x1175), 0);
             }
             else {
-                LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
-                title = (int)title_buffer;
-                LoadStringA(app_instance, 0x240a, (int)text_buffer, 0xff);
-                the_text = (int)text_buffer;
-                show_message(main_window, the_text, title, 0);
+                show_message(main_window, load_text(0x240a), load_title(0x1175), 0);
             }
             if (mode == 4) {
                 mode = 1;
@@ -210,18 +193,10 @@ int save_or_load(int mode, int name)
         the_result = write_save_file((int)wanted_file_name, mode, show_errors);
         if (show_errors == 1 || mode == 4) {
             if (the_result == 0) {
-                LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
-                title_7 = (int)title_buffer;
-                LoadStringA(app_instance, 0x2409, (int)text_buffer, 0xff);
-                text_2 = (int)text_buffer;
-                show_message(main_window, text_2, title_7, 0);
+                show_message(main_window, load_text(0x2409), load_title(0x1175), 0);
             }
             else {
-                LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
-                title_8 = (int)title_buffer;
-                LoadStringA(app_instance, 0x240a, (int)text_buffer, 0xff);
-                text_3 = (int)text_buffer;
-                show_message(main_window, text_3, title_8, 0);
+                show_message(main_window, load_text(0x240a), load_title(0x1175), 0);
             }
             if (mode == 4) {
                 mode = 1;
@@ -243,11 +218,7 @@ int save_or_load(int mode, int name)
             }
             else {
                 if ((loaded_game_is_networked == 0 && network_mode == 0) || (loaded_game_is_networked == 1 && network_mode != 0)) {
-                    LoadStringA(app_instance, 0x17b4, (int)title_buffer, 0xff);
-                    title_9 = (int)title_buffer;
-                    LoadStringA(app_instance, 0x17b3, (int)text_buffer, 0xff);
-                    text_4 = (int)text_buffer;
-                    show_message(main_window, text_4, title_9, 0);
+                    show_message(main_window, load_text(0x17b3), load_title(0x17b4), 0);
                 }
             }
         }
@@ -277,9 +248,7 @@ int save_or_load(int mode, int name)
             stop_race_clock();
         }
         if (network_mode == 0) {
-            LoadStringA(app_instance, 0x3b86, (int)text_buffer, 0xff);
-            text_5 = (int)text_buffer;
-            show_message(main_window, text_5, app_title, 0);
+            show_message(main_window, load_text(0x3b86), app_title, 0);
         }
     }
     if (mode == 1 || mode == 4 || mode == 0x80 || mode == 0) {

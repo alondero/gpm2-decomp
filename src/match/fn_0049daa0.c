@@ -7,12 +7,13 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "car.h"
 #include "team.h"
 
 extern short race_team;
 extern char team_names;
-extern char text_buffer;
+extern char text_buffer[];
 extern int app_instance;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
@@ -29,7 +30,6 @@ void draw_team_times(void)
     int this_driver;
     char the_text[100];
     int the_dead;
-    int the_cache;
 
     the_dead = (int)race_team;
     i = 0x20;
@@ -43,9 +43,7 @@ void draw_team_times(void)
                 (unsigned int)teams[cars[this_driver].team].name * 0x14, 0x9f,
                 i, 0);
             if (cars[this_driver].qualifying_minutes == 9999) {
-                LoadStringA(app_instance, 0x2672, &text_buffer, 0xff);
-                the_cache = (int)&text_buffer;
-                strcpy(the_text, the_cache);
+                strcpy(the_text, load_text(0x2672));
                 draw_text("--", 0x21, i, 0);
             }
             else {

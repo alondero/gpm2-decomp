@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern unsigned char text_colour;
 extern unsigned int graphics_buffer;
@@ -21,14 +22,6 @@ int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigne
 
 void draw_facilities_page(void)
 {
-    int old_id_5;
-    char *the_loop_string;
-    char *the_string6;
-    char *the_string5;
-    char *the_string4;
-    char *the_string3;
-    char *the_string2;
-    char *the_string1;
     int row_3;
     int state_3;
     int b;
@@ -53,34 +46,18 @@ void draw_facilities_page(void)
     the_xbase[5] = 0x55;
     draw_page_background(0x42);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x3b0d, &text_buffer, 0xff);
-    the_string1 = &text_buffer;
-    width_k = draw_text(the_string1, 0x1e, 0x35, 4);
-    LoadStringA(app_instance, 0x1cd4, &text_buffer, 0xff);
-    the_string2 = &text_buffer;
-    draw_text(the_string2, width_k + 8, 0x35, 6);
+    width_k = draw_text(load_text(0x3b0d), 0x1e, 0x35, 4);
+    draw_text(load_text(0x1cd4), width_k + 8, 0x35, 6);
     b = 0x38;
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1f0f, &text_buffer, 0xff);
-    the_string3 = &text_buffer;
-    draw_centred_text(the_string3, 0x10b, b, 0);
-    LoadStringA(app_instance, 0x1f10, &text_buffer, 0xff);
-    the_string4 = &text_buffer;
-    draw_centred_text(the_string4, 0x14f, b, 0);
-    LoadStringA(app_instance, 0x1f11, &text_buffer, 0xff);
-    the_string5 = &text_buffer;
-    draw_centred_text(the_string5, 0x18e, b, 0);
-    LoadStringA(app_instance, 0x1f14, &text_buffer, 0xff);
-    the_string6 = &text_buffer;
-    draw_centred_text(the_string6, 0x18e, b + 0x10, 0);
+    draw_centred_text(load_text(0x1f0f), 0x10b, b, 0);
+    draw_centred_text(load_text(0x1f10), 0x14f, b, 0);
+    draw_centred_text(load_text(0x1f11), 0x18e, b, 0);
+    draw_centred_text(load_text(0x1f14), 0x18e, b + 0x10, 0);
     text_colour = 0xb;
     for (; row_3 < 6; row_3 = row_3 + 1) {
         b = row_3 * 0x14 + 0x5c;
-        old_id_5 = the_id;
-        the_id = the_id + 1;
-        LoadStringA(app_instance, old_id_5, &text_buffer, 0xff);
-        the_loop_string = &text_buffer;
-        draw_text(the_loop_string, 0x23, b, 0);
+        draw_text(load_text(the_id++), 0x23, b, 0);
         draw_money("", *(unsigned int *)(&facility_build_costs + row_3 * 4), 0xf0, b, 0);
         draw_money("", *(unsigned int *)(&facility_sale_values + row_3 * 4), 0x136, b, 0);
         draw_money("", *(unsigned int *)(&facility_running_costs + row_3 * 4), 0x17c, b, 0);

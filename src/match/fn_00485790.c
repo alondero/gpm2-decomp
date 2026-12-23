@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "car.h"
 #include "team.h"
 
@@ -17,9 +18,12 @@ extern int unused_5;
 extern int unused_6;
 extern int unused_7;
 extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 extern unsigned char session_type;
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern int app_instance;
 extern unsigned int shown_car;
@@ -32,12 +36,9 @@ int sprintf();
 
 void draw_car_details_panel(void)
 {
-    char *slot1_2;
-    char *slot0_2;
     int i;
     int k;
     char this_text[100];
-    char *slot2_3;
     int this_height;
     int the_width;
 
@@ -75,23 +76,17 @@ void draw_car_details_panel(void)
     draw_text(&team_names +
         (unsigned int)teams[cars[shown_car].team].name * 0x14,
         i, k, 0);
-    LoadStringA(app_instance, 0x25e6, &text_buffer, 0xff);
-    slot0_2 = &text_buffer;
-    sprintf(this_text, slot0_2, car_number(shown_car));
+    sprintf(this_text, load_text(0x25e6), car_number(shown_car));
     k = k + 0x10;
     draw_text(this_text, i, k, 0);
     if (session_type == 5) {
         if (((cars[shown_car].state == 0x84) ||
             (cars[shown_car].state == 0x85)) ||
             (cars[shown_car].state == 0x86)) {
-            LoadStringA(app_instance, 0x3b99, &text_buffer, 0xff);
-            slot1_2 = &text_buffer;
-            sprintf(this_text, slot1_2);
+            sprintf(this_text, load_text(0x3b99));
         }
         else {
-            LoadStringA(app_instance, 0x25e7, &text_buffer, 0xff);
-            slot2_3 = &text_buffer;
-            sprintf(this_text, slot2_3, cars[shown_car].position + 1);
+            sprintf(this_text, load_text(0x25e7), cars[shown_car].position + 1);
         }
         k = k + 0x10;
         draw_text(this_text, i, k, 0);

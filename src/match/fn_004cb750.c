@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 
 extern int stand_in_drivers;
 extern int ended_contracts;
@@ -12,8 +13,8 @@ extern unsigned char mechanic_names;
 extern unsigned char engineer_names;
 extern unsigned char designer_names;
 extern unsigned char commercial_manager_names;
-extern unsigned char text_buffer;
-extern unsigned char title_buffer;
+extern unsigned char text_buffer[];
+extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern int app_instance;
 unsigned char * driver_name(int driver);
@@ -30,11 +31,6 @@ void show_contract_changes(void)
         int *local_194;
     } mm;
     struct head_frame {
-        char *title;
-        char *format;
-        char *title_2;
-        char *title_3;
-        char *format_2;
         int driver;
     } ww;
     int c;
@@ -63,12 +59,8 @@ void show_contract_changes(void)
             mm.string_id = 0x2400;
             break;
         }
-        LoadStringA(app_instance, mm.string_id, &text_buffer, 0xff);
-        ww.format_2 = &text_buffer;
-        sprintf(text_9, ww.format_2, mm.trimmed);
-        LoadStringA(app_instance, 0x2201, &title_buffer, 0xff);
-        ww.title_3 = &title_buffer;
-        show_message_box(main_window, text_9, ww.title_3, 0);
+        sprintf(text_9, load_text(mm.string_id), mm.trimmed);
+        show_message_box(main_window, text_9, load_title(0x2201), 0);
     }
     mm.local_194 = &stand_in_drivers + 1;
     for (c = 0; c < stand_in_drivers; c = c + 1) {
@@ -76,14 +68,8 @@ void show_contract_changes(void)
         mm.local_194 = mm.local_194 + 1;
         ww.driver = *mm.local_194;
         mm.local_194 = mm.local_194 + 1;
-        LoadStringA(app_instance, mm.local_19c + 0x134, &title_buffer, 0xff);
-        ww.title_2 = &title_buffer;
-        LoadStringA(app_instance, 0x23a0, &text_buffer, 0xff);
-        ww.format = &text_buffer;
-        sprintf(text_9, ww.format, ww.title_2, driver_name(ww.driver));
-        LoadStringA(app_instance, 0x2201, &title_buffer, 0xff);
-        ww.title = &title_buffer;
-        show_message_box(main_window, text_9, ww.title, 0);
+        sprintf(text_9, load_text(0x23a0), load_title(mm.local_19c + 0x134), driver_name(ww.driver));
+        show_message_box(main_window, text_9, load_title(0x2201), 0);
     }
     stand_in_drivers = 0;
     ended_contracts = stand_in_drivers;

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00414cd0.
 
+#include "text.h"
 #include "control.h"
 #include "driver.h"
 #include "team.h"
@@ -46,30 +47,6 @@ extern int sprintf();
 
 void driver_options_panel_action(void)
 {
-    int the_text;
-    int this_title;
-    int title_6;
-    int format_k;
-    int control_value_9;
-    int title;
-    int format_j;
-    int control_value_8;
-    int text_p;
-    int title_e;
-    int title_5;
-    int format_i;
-    int title_4;
-    int format_9;
-    int this_format;
-    int title_3;
-    int format_8;
-    int the_title;
-    int format_7;
-    int title_2;
-    int format_6;
-    int format;
-    int this_text;
-    int title_a;
     struct {
         char data;
         char local_df;
@@ -90,48 +67,30 @@ void driver_options_panel_action(void)
         page_subject = *(short *)player_team;
         driver_2 = find_driver(*(short *)player_team, page_choice_2) - 1;
         if (driver_2 == -1) {
-            LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-            title_a = (int)title_buffer;
-            LoadStringA(app_instance, 0x2200, (int)text_buffer, 0xff);
-            this_text = (int)text_buffer;
-            show_message(main_window, this_text, title_a, 0);
+            show_message(main_window, load_text(0x2200), load_title(0x2201), 0);
         }
         else {
             if (driver_2 >= 0 && contract_can_be_offered(*(short *)player_team, page_choice_2) == 0) {
                 if (teams[*(short *)player_team].contracts[page_choice_2 + 4].person == driver_2) {
-                    LoadStringA(app_instance, 0x3b71, (int)text_buffer, 0xff);
-                    format = (int)text_buffer;
-                    sprintf((int)text_9, format, driver_name(driver_2));
+                    sprintf((int)text_9, load_text(0x3b71), driver_name(driver_2));
                 }
                 else {
-                    LoadStringA(app_instance, 0x2206, (int)text_buffer, 0xff);
-                    format_6 = (int)text_buffer;
-                    sprintf((int)text_9, format_6, driver_name(driver_2));
+                    sprintf((int)text_9, load_text(0x2206), driver_name(driver_2));
                 }
-                LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-                title_2 = (int)text_buffer;
-                show_message(main_window, (int)text_9, title_2, 0);
+                show_message(main_window, (int)text_9, load_text(0x2201), 0);
             }
             else {
                 if (contract_is_signed(*(short *)player_team, page_choice_2) != 0) {
                     the_races = contract_races_to_come(*(short *)player_team, page_choice_2);
                     driver_2 = signed_person(*(short *)player_team, page_choice_2);
-                    LoadStringA(app_instance, 0x3af4, (int)text_buffer, 0xff);
-                    format_7 = (int)text_buffer;
-                    sprintf((int)text_9, format_7, driver_name(driver_2), the_races);
-                    LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-                    the_title = (int)text_buffer;
-                    if (show_message(main_window, (int)text_9, the_title, 4) == 7) {
+                    sprintf((int)text_9, load_text(0x3af4), driver_name(driver_2), the_races);
+                    if (show_message(main_window, (int)text_9, load_text(0x2201), 4) == 7) {
                         return;
                     }
                 }
                 if (driver_has_next_contract(driver_2) != 0) {
-                    LoadStringA(app_instance, 0x2204, (int)text_buffer, 0xff);
-                    format_8 = (int)text_buffer;
-                    sprintf((int)text_9, format_8, driver_name(driver_2));
-                    LoadStringA(app_instance, 0x2205, (int)title_buffer, 0xff);
-                    title_3 = (int)title_buffer;
-                    show_message(main_window, (int)text_9, title_3, 0);
+                    sprintf((int)text_9, load_text(0x2204), driver_name(driver_2));
+                    show_message(main_window, (int)text_9, load_title(0x2205), 0);
                 }
                 else {
                     page_choice_1 = driver_2;
@@ -145,18 +104,12 @@ void driver_options_panel_action(void)
         driver_2 = find_driver(*(short *)player_team, page_choice_2) - 1;
         if (driver_2 >= 0 && contract_can_be_offered(*(short *)player_team, page_choice_2) == 0) {
             if (teams[*(short *)player_team].contracts[page_choice_2 + 4].person == driver_2) {
-                LoadStringA(app_instance, 0x3b71, (int)text_buffer, 0xff);
-                this_format = (int)text_buffer;
-                sprintf((int)text_9, this_format, driver_name(driver_2));
+                sprintf((int)text_9, load_text(0x3b71), driver_name(driver_2));
             }
             else {
-                LoadStringA(app_instance, 0x2206, (int)text_buffer, 0xff);
-                format_9 = (int)text_buffer;
-                sprintf((int)text_9, format_9, driver_name(driver_2));
+                sprintf((int)text_9, load_text(0x2206), driver_name(driver_2));
             }
-            LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-            title_4 = (int)text_buffer;
-            show_message(main_window, (int)text_9, title_4, 0);
+            show_message(main_window, (int)text_9, load_text(0x2201), 0);
             return;
         }
         else {
@@ -164,12 +117,8 @@ void driver_options_panel_action(void)
                 the_races = contract_races_to_come(*(short *)player_team, page_choice_2);
                 driver_2 = signed_person(*(short *)player_team, page_choice_2);
                 if (the_races != 0) {
-                    LoadStringA(app_instance, 0x3af4, (int)text_buffer, 0xff);
-                    format_i = (int)text_buffer;
-                    sprintf((int)text_9, format_i, driver_name(driver_2), the_races);
-                    LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-                    title_5 = (int)text_buffer;
-                    if (show_message(main_window, (int)text_9, title_5, 4) == 7) {
+                    sprintf((int)text_9, load_text(0x3af4), driver_name(driver_2), the_races);
+                    if (show_message(main_window, (int)text_9, load_text(0x2201), 4) == 7) {
                         return;
                     }
                 }
@@ -180,11 +129,7 @@ void driver_options_panel_action(void)
         return;
     case 3:
         if (page_choice_2 == 2 && find_driver(*(short *)player_team, 2) == 0) {
-            LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-            title_e = (int)title_buffer;
-            LoadStringA(app_instance, 0x23b0, (int)text_buffer, 0xff);
-            text_p = (int)text_buffer;
-            show_message(main_window, text_p, title_e, 0);
+            show_message(main_window, load_text(0x23b0), load_title(0x2201), 0);
         }
         else {
             close_panel(4);
@@ -193,20 +138,10 @@ void driver_options_panel_action(void)
         return;
     case 4:
     case 5:
-        if (ui_mode == 0xa) {
-            control_value_8 = panel_controls[panel_control].value;
-        }
-        else {
-            control_value_8 = page_controls[active_control].value;
-        }
-        if (control_value_8 == 1) {
+        if (chosen_value() == 1) {
             this_amount = next_contract_salary(*(short *)player_team, page_choice_2);
-            LoadStringA(app_instance, 0x1fdf, (int)text_buffer, 0xff);
-            format_j = (int)text_buffer;
-            sprintf((int)text_9, format_j, money_text(this_amount));
-            LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-            title = (int)text_buffer;
-            if (show_message(main_window, (int)text_9, title, 1) == 1) {
+            sprintf((int)text_9, load_text(0x1fdf), money_text(this_amount));
+            if (show_message(main_window, (int)text_9, load_text(0x2201), 1) == 1) {
                 unsaved_changes = 1;
                 book_payment(*(short *)player_team, 0xe, this_amount);
                 (teams[*(short *)player_team].dismissals)++;
@@ -224,21 +159,11 @@ void driver_options_panel_action(void)
             }
         }
         else {
-            if (ui_mode == 0xa) {
-                control_value_9 = panel_controls[panel_control].value;
-            }
-            else {
-                control_value_9 = page_controls[active_control].value;
-            }
-            if (control_value_9 == 2) {
+            if (chosen_value() == 2) {
                 driver_2 = find_driver(*(short *)player_team, 2) - 1;
                 this_amount = contract_value(driver_2);
-                LoadStringA(app_instance, 0x1fde, (int)text_buffer, 0xff);
-                format_k = (int)text_buffer;
-                sprintf((int)text_9, format_k, driver_name(driver_2), money_text(this_amount));
-                LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-                title_6 = (int)text_buffer;
-                if (show_message(main_window, (int)text_9, title_6, 1) == 1) {
+                sprintf((int)text_9, load_text(0x1fde), driver_name(driver_2), money_text(this_amount));
+                if (show_message(main_window, (int)text_9, load_text(0x2201), 1) == 1) {
                     unsaved_changes = 1;
                     book_payment(*(short *)player_team, 0xe, this_amount);
                     (teams[*(short *)player_team].dismissals)++;
@@ -248,11 +173,7 @@ void driver_options_panel_action(void)
                     send_driver_teams();
                     close_panel(4);
                     show_page(0);
-                    LoadStringA(app_instance, 0x12e, (int)title_buffer, 0xff);
-                    this_title = (int)title_buffer;
-                    LoadStringA(app_instance, 0x2768, (int)text_buffer, 0xff);
-                    the_text = (int)text_buffer;
-                    show_message(main_window, the_text, this_title, 0);
+                    show_message(main_window, load_text(0x2768), load_title(0x12e), 0);
                 }
             }
         }

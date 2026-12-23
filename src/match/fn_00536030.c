@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00536030.
 
+#include "text.h"
+
 extern char app_title[];
 extern int connection_window;
 extern int dde_instance_handle;
@@ -19,7 +21,6 @@ __declspec(dllimport) int __stdcall DialogBoxParamA(int instance, int template, 
 int __stdcall machine_name_dialog(int dialog, int message, int wparam, int lparam)
 {
     unsigned short len;
-    char *error;
 
     switch (message) {
     case 0x110:
@@ -32,9 +33,7 @@ int __stdcall machine_name_dialog(int dialog, int message, int wparam, int lpara
             len = SendDlgItemMessageA(dialog, 0x3ed, 0xc4, 0, (int)typed_machine_name);
             typed_machine_name[len] = 0;
             if (typed_machine_name[0] == 0) {
-                LoadStringA(app_instance, 0x3e93, (char *)text_buffer, 0xff);
-                error = (char *)text_buffer;
-                MessageBoxA(dialog, error, app_title, 0x2000);
+                MessageBoxA(dialog, load_text(0x3e93), app_title, 0x2000);
                 break;
             }
             EndDialog(dialog, 0);

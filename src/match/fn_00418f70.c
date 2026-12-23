@@ -5,10 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 
 extern unsigned int contract_person_name;
 extern unsigned int asking_price;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
@@ -18,12 +19,9 @@ int sprintf();
 
 void draw_termination_panel(void)
 {
-    char *format;
     char this_text [200];
 
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x1feb, &text_buffer, 0xff);
-    format = &text_buffer;
-    sprintf(this_text, format, prefixed_money_text("", asking_price), contract_person_name);
+    sprintf(this_text, load_text(0x1feb), prefixed_money_text("", asking_price), contract_person_name);
     draw_text(this_text, panel_x + 0x19, 100, 0);
 }

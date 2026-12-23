@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "text.h"
 #include "staff.h"
 #include "team.h"
 
@@ -19,7 +20,7 @@ extern char designer_names;
 extern char commercial_manager_names;
 extern int letter_y;
 extern int offer_control_count;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern char staff_kind;
@@ -36,16 +37,6 @@ int sprintf();
 
 void draw_staff_letter(int letter_number, unsigned int amount, unsigned int races)
 {
-    char *this_slot9;
-    char *this_slot8;
-    char *slot7_2;
-    char *slot6_2;
-    char *slot5_2;
-    char *slot4_2;
-    char *slot3_2;
-    char *slot2_2;
-    char *slot1_2;
-    char *slot0_2;
     unsigned char *name_2;
     char roll_3;
     int i;
@@ -61,9 +52,7 @@ void draw_staff_letter(int letter_number, unsigned int amount, unsigned int race
     text_colour = 100;
     i = draw_text(&team_names + (unsigned int)teams[player_team].name * 0x14, 0x1e
         , letter_y + 0xf, 0);
-    LoadStringA(app_instance, 0x197b, &text_buffer, 0xff);
-    slot0_2 = &text_buffer;
-    sprintf(the_text, slot0_2, prefixed_money_text("", amount), races);
+    sprintf(the_text, load_text(0x197b), prefixed_money_text("", amount), races);
     letter_y = letter_y + 0xf;
     draw_text(the_text, i + 10, letter_y, 0);
     text_colour = 0xb;
@@ -86,63 +75,45 @@ void draw_staff_letter(int letter_number, unsigned int amount, unsigned int race
     switch(letter_number) {
     case 0xe:
         letter_y = letter_y + 0xf;
-        LoadStringA(app_instance, 0x2cc, &text_buffer, 0xff);
-        slot1_2 = &text_buffer;
-        draw_text(slot1_2, i + 10, letter_y, 0);
+        draw_text(load_text(0x2cc), i + 10, letter_y, 0);
         break;
     default:
         letter_y = letter_y + 0xf;
-        LoadStringA(app_instance, (int)roll_3 + (letter_number - 1) * 4 + 0x2ef, &text_buffer, 0xff);
-        slot2_2 = &text_buffer;
-        draw_text(slot2_2, i + 10, letter_y, 0);
+        draw_text(load_text((int)roll_3 + (letter_number - 1) * 4 + 0x2ef), i + 10, letter_y, 0);
         break;
     }
     switch(letter_number) {
     case 4:
         letter_y = letter_y + 0xf;
-        LoadStringA(app_instance, 0x197c, &text_buffer, 0xff);
-        slot3_2 = &text_buffer;
-        draw_text(slot3_2, i + 10, letter_y, 0);
+        draw_text(load_text(0x197c), i + 10, letter_y, 0);
         break;
     case 6:
         switch(roll_3) {
         case 0:
         case 1:
             letter_y = letter_y + 0xf;
-            LoadStringA(app_instance, 0x197d, &text_buffer, 0xff);
-            slot4_2 = &text_buffer;
-            draw_text(slot4_2, i + 10, letter_y, 0);
+            draw_text(load_text(0x197d), i + 10, letter_y, 0);
             break;
         case 2:
             letter_y = letter_y + 0xf;
-            LoadStringA(app_instance, 0x197e, &text_buffer, 0xff);
-            slot5_2 = &text_buffer;
-            draw_text(slot5_2, i + 10, letter_y, 0);
+            draw_text(load_text(0x197e), i + 10, letter_y, 0);
             break;
         default:
             letter_y = letter_y + 0xf;
-            LoadStringA(app_instance, 0x197f, &text_buffer, 0xff);
-            slot6_2 = &text_buffer;
-            draw_text(slot6_2, i + 10, letter_y, 0);
+            draw_text(load_text(0x197f), i + 10, letter_y, 0);
             break;
         }
         break;
     default:
         letter_y = letter_y + 0xf;
-        LoadStringA(app_instance, 0x1980, &text_buffer, 0xff);
-        slot7_2 = &text_buffer;
-        draw_text(slot7_2, i + 10, letter_y, 0);
+        draw_text(load_text(0x1980), i + 10, letter_y, 0);
         break;
     }
     if (page_choice_2 == 1) {
         letter_y = letter_y + 0xf;
-        LoadStringA(app_instance, 0x1981, &text_buffer, 0xff);
-        this_slot8 = &text_buffer;
-        draw_text(this_slot8, i + 10, letter_y, 0);
+        draw_text(load_text(0x1981), i + 10, letter_y, 0);
         letter_y = letter_y + 0xf;
-        LoadStringA(app_instance, 0x1982, &text_buffer, 0xff);
-        this_slot9 = &text_buffer;
-        draw_text(this_slot9, i + 10, letter_y, 0);
+        draw_text(load_text(0x1982), i + 10, letter_y, 0);
         shade_control(control_count - 1, 0);
         restore_control_area(control_count - 1, 1);
         control_count = offer_control_count - 5;

@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 #include "team.h"
 
 extern unsigned char team_names;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
@@ -24,13 +25,8 @@ void draw_customise_drivers_panel(void)
     int the_position;
     int x1_3;
     int x2_3;
-    int this_text;
     int x3_3;
-    int text_2;
     int row_2;
-    int the_ccccc;
-    int cccc_2;
-    int text_3;
 
     row_2 = 0;
     x1_3 = 0xb4;
@@ -40,21 +36,11 @@ void draw_customise_drivers_panel(void)
     frame_controls(1, 1, 1);
     frame_controls(2, 2, 1);
     frame_controls(3, 3, 1);
-    LoadStringA(app_instance, 0x2689, &text_buffer, 0xff);
-    this_text = (int)&text_buffer;
-    draw_panel_text(this_text, 0x14, 0x14, 0, 0xdc);
-    LoadStringA(app_instance, 0x124c, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    draw_panel_text(text_2, 0x14, 0x28, 0, 0xdc);
-    LoadStringA(app_instance, 0x124d, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    draw_panel_text(text_3, 0xb4, 0x28, 0, 0xdc);
-    LoadStringA(app_instance, 0x124e, &text_buffer, 0xff);
-    cccc_2 = (int)&text_buffer;
-    draw_panel_text(cccc_2, 0x140, 0x28, 0, 0xdc);
-    LoadStringA(app_instance, 0x124f, &text_buffer, 0xff);
-    the_ccccc = (int)&text_buffer;
-    draw_panel_text(the_ccccc, 0x1cc, 0x28, 0, 0xdc);
+    draw_panel_text(load_text(0x2689), 0x14, 0x14, 0, 0xdc);
+    draw_panel_text(load_text(0x124c), 0x14, 0x28, 0, 0xdc);
+    draw_panel_text(load_text(0x124d), 0xb4, 0x28, 0, 0xdc);
+    draw_panel_text(load_text(0x124e), 0x140, 0x28, 0, 0xdc);
+    draw_panel_text(load_text(0x124f), 0x1cc, 0x28, 0, 0xdc);
     for (; row_2 < 0xd; row_2 = row_2 + 1) {
         the_position = row_2 * 0x10 + 0x40 + panel_y;
         text_colour = 0xdc;

@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern unsigned char unread_credits_flag;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_buttons(unsigned char buttons);
@@ -20,15 +21,12 @@ int hide_race_windows(void);
 
 void show_credits_panel(void)
 {
-    char *title;
 
     disable_race_menus();
     hide_race_windows();
     unread_credits_flag = 0;
     find_credits_pages();
-    LoadStringA(app_instance, 0x2520, &text_buffer, 0xff);
-    title = &text_buffer;
-    open_panel(title, 0x11a, 0x130, 0, draw_credits_panel, credits_panel_action);
+    open_panel(load_text(0x2520), 0x11a, 0x130, 0, draw_credits_panel, credits_panel_action);
     add_panel_buttons(1);
     show_panel(0);
     draw_credits_text(0);

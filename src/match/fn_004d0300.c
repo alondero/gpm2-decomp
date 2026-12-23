@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "engine.h"
 #include "team.h"
 
 extern short page_context;
 extern int page_choice_1;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern int graphics_buffer;
 extern int app_instance;
@@ -26,12 +27,10 @@ int buy_parts_page_action(void);
 void show_buy_parts_page(void)
 {
     int this_flag;
-    char *first_8;
     int g;
     int this_row;
     int the_dead14;
     int the_dead8;
-    char *the_second;
 
     the_dead8 = 0;
     the_dead14 = 0;
@@ -46,12 +45,8 @@ void show_buy_parts_page(void)
         this_flag = 1;
     }
     for (this_row = 0; this_row < 3; this_row = this_row + 1) {
-        LoadStringA(app_instance, 0x26e9, &text_buffer, 0xff);
-        first_8 = &text_buffer;
-        add_control(this_row, first_8, 0x10e, g, 3, 0, 0, 0, 0);
-        LoadStringA(app_instance, 0x26e8, &text_buffer, 0xff);
-        the_second = &text_buffer;
-        add_control(this_row, the_second, 0x10e, g + 0x20, 3, 0, 0, 0, 0);
+        add_control(this_row, load_text(0x26e9), 0x10e, g, 3, 0, 0, 0, 0);
+        add_control(this_row, load_text(0x26e8), 0x10e, g + 0x20, 3, 0, 0, 0, 0);
         if (this_flag != 0) {
             disable_control(control_count - 1);
         }

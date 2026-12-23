@@ -11,13 +11,14 @@
 #undef rand
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "news.h"
 #include "engine.h"
 
 extern short race_index;
 extern unsigned char season_number;
 extern char manufacturer_names;
-extern char text_buffer;
+extern char text_buffer[];
 extern int app_instance;
 char * trim_name(char *name, char *trimmed);
 char add_story(int list, void *story);
@@ -28,7 +29,6 @@ int strcpy();
 
 void improve_engines(void)
 {
-    char *this_slot;
     unsigned char buffer_j[16];
     char the_text[200];
     char text_2[20];
@@ -59,9 +59,7 @@ void improve_engines(void)
             engines[other_engine].age = 0;
             if ((season_number != 9) || (race_index != 0)) {
                 trim_name(&manufacturer_names + engines[other_engine].name * 0x14, trimmed_2);
-                LoadStringA(app_instance, 0x25f7, &text_buffer, 0xff);
-                this_slot = &text_buffer;
-                sprintf(the_text, this_slot, trimmed_2);
+                sprintf(the_text, load_text(0x25f7), trimmed_2);
                 add_story(latest_news.stories, the_text);
             }
         }

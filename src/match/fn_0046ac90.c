@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char text_buffer;
+extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern int control_count;
@@ -29,16 +30,8 @@ int draw_suspension_choices(int choice, int redraw);
 
 void draw_car_setup_page(void)
 {
-    int this_text;
     int loop_4;
     int this_temp;
-    int text_7;
-    int the_text;
-    int text_6;
-    int text_3;
-    int text_4;
-    int text_5;
-    int text_2;
 
     draw_page_background(0x5c);
     draw_page_title();
@@ -49,29 +42,13 @@ void draw_car_setup_page(void)
     draw_ballast_marker(0);
     draw_suspension_choices(0xffffffff, 0);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x3aca, &text_buffer, 0xff);
-    this_text = (int)&text_buffer;
-    draw_text(this_text, 0x179, 0x1c, 0);
-    LoadStringA(app_instance, 0x3ac8, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    LoadStringA(app_instance, 0x3ac8, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_text(the_text, 0x1c0 - text_width(text_2, 0), 0x2b, 0);
-    LoadStringA(app_instance, 0x3ac9, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    LoadStringA(app_instance, 0x3ac9, &text_buffer, 0xff);
-    text_4 = (int)&text_buffer;
-    draw_text(text_4, 0x1c0 - text_width(text_3, 0), 0x9f, 0);
+    draw_text(load_text(0x3aca), 0x179, 0x1c, 0);
+    draw_text(load_text(0x3ac8), 0x1c0 - text_width(load_text(0x3ac8), 0), 0x2b, 0);
+    draw_text(load_text(0x3ac9), 0x1c0 - text_width(load_text(0x3ac9), 0), 0x9f, 0);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x1a18, &text_buffer, 0xff);
-    text_5 = (int)&text_buffer;
-    draw_text(text_5, 0x1b, 0x137, 0);
-    LoadStringA(app_instance, 0x1a12, &text_buffer, 0xff);
-    text_6 = (int)&text_buffer;
-    draw_text(text_6, 0x139, 0x137, 0);
-    LoadStringA(app_instance, 0x1a19, &text_buffer, 0xff);
-    text_7 = (int)&text_buffer;
-    draw_text(text_7, 0xb7, 0x137, 0);
+    draw_text(load_text(0x1a18), 0x1b, 0x137, 0);
+    draw_text(load_text(0x1a12), 0x139, 0x137, 0);
+    draw_text(load_text(0x1a19), 0xb7, 0x137, 0);
     draw_car_name_button(0);
     draw_chassis_weight(page_choice_1, page_choice_2, 0x15b, 0x19b, 0);
     draw_mechanics_bar(0x56, 0x3a, 0);

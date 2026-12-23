@@ -5,10 +5,11 @@
 #define memcpy memcpy_hidden
 #include <windows.h>
 #undef memcpy
+#include "text.h"
 
 extern short page_context;
 extern int common_button_pictures;
-extern char text_buffer;
+extern char text_buffer[];
 extern int control_pictures;
 extern int page_button_pictures;
 extern int app_instance;
@@ -25,7 +26,6 @@ int memcpy();
 
 void show_car_report_page(int value)
 {
-    int label;
 
     if (page_context == 7) {
         control_pictures = page_button_pictures;
@@ -63,9 +63,7 @@ void show_car_report_page(int value)
         else {
             memcpy((void *)(control_pictures + 0x14a0), (void *)(common_button_pictures + 0x7bc0), 0x14a0);
         }
-        LoadStringA(app_instance, 0x1c93, &text_buffer, 0xff);
-        label = (int)&text_buffer;
-        add_control(0, label, 0x1d2, 0x43, 2, 100, 1, 0, 0);
+        add_control(0, load_text(0x1c93), 0x1d2, 0x43, 2, 100, 1, 0, 0);
     }
     else {
         add_control(value, "", 0x23a, 0x199, 2, 0x400d, 0, 0xb, 0);

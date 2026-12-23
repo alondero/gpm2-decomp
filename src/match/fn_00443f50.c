@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern unsigned char new_game_is_open;
 extern unsigned char team_names;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int page_button_pictures;
 extern unsigned int panel_x;
 extern unsigned int graphics_buffer;
@@ -28,11 +29,6 @@ char * trim_name(char *name, char *trimmed);
 
 void show_customise_teams_panel(void)
 {
-    char *this_else_text;
-    char *the_third_text;
-    char *this_second_text;
-    char *this_first_text;
-    char *the_menu_text;
     int the_index;
     char this_text[32];
     int row_4;
@@ -44,9 +40,7 @@ void show_customise_teams_panel(void)
     load_file("compicon.edy", graphics_buffer, 0xa000);
     load_file("logo_eng.edy", graphics_buffer + 0xa000, 0x1000);
     load_backdrop("custom.pcx", 0x14);
-    LoadStringA(app_instance, 0x1234, &text_buffer, 0xff);
-    the_menu_text = &text_buffer;
-    open_panel(the_menu_text, 0x260, 0x165, 0, draw_customise_teams_panel, customise_teams_panel_action);
+    open_panel(load_text(0x1234), 0x260, 0x165, 0, draw_customise_teams_panel, customise_teams_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     add_customise_buttons(1);
@@ -64,20 +58,12 @@ void show_customise_teams_panel(void)
     }
     lower_4 = 0x1ce;
     if (new_game_is_open != 0) {
-        LoadStringA(app_instance, 0x114f, &text_buffer, 0xff);
-        this_first_text = &text_buffer;
-        add_panel_control(0, this_first_text, lower_4 - 0x85, 0, 4, 0x73, 1, 0, 0x4000);
-        LoadStringA(app_instance, 0x1150, &text_buffer, 0xff);
-        this_second_text = &text_buffer;
-        add_panel_control(0, this_second_text, lower_4 - 0x10a, 0, 4, 0x6c, 1, 0, 0x4000);
-        LoadStringA(app_instance, 0x1235, &text_buffer, 0xff);
-        the_third_text = &text_buffer;
-        add_panel_control(0, the_third_text, lower_4 - 399, 0, 4, 0x73, 2, 0, 0x4000);
+        add_panel_control(0, load_text(0x114f), lower_4 - 0x85, 0, 4, 0x73, 1, 0, 0x4000);
+        add_panel_control(0, load_text(0x1150), lower_4 - 0x10a, 0, 4, 0x6c, 1, 0, 0x4000);
+        add_panel_control(0, load_text(0x1235), lower_4 - 399, 0, 4, 0x73, 2, 0, 0x4000);
     }
     else {
-        LoadStringA(app_instance, 0x1235, &text_buffer, 0xff);
-        this_else_text = &text_buffer;
-        add_panel_control(1, this_else_text, lower_4 - 0x10, 0, 4, 0x73, 1, 0, 0x4000);
+        add_panel_control(1, load_text(0x1235), lower_4 - 0x10, 0, 4, 0x73, 1, 0, 0x4000);
     }
     show_panel(0);
 }

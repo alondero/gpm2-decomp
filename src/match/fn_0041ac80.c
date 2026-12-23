@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "driver.h"
 #include "team.h"
 
@@ -10,7 +11,7 @@ extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned char team_names;
 extern unsigned int sponsor_order;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -23,11 +24,8 @@ void draw_injured_driver_rows(int clear_first, int redraw)
 {
     int this_end;
     int this_row;
-    int text_3;
     int f;
-    int text_2;
     int g;
-    int the_text;
 
     this_row = page_choice_1;
     g = 0x55;
@@ -46,19 +44,13 @@ void draw_injured_driver_rows(int clear_first, int redraw)
             (unsigned int)teams[(unsigned int)drivers[(&sponsor_order)[this_row]].team].name
             * 0x14, 0x9b, g, 0, 0xb);
         if (drivers[(&sponsor_order)[this_row]].absence_cause == 0) {
-            LoadStringA(app_instance, 0x23b3, &text_buffer, 0xff);
-            the_text = (int)&text_buffer;
-            draw_panel_text(the_text, 0xfa, g, 0, 0xb);
+            draw_panel_text(load_text(0x23b3), 0xfa, g, 0, 0xb);
         }
         else {
-            LoadStringA(app_instance, 0x235e, &text_buffer, 0xff);
-            text_2 = (int)&text_buffer;
-            draw_panel_text(text_2, 0xfa, g, 0, 0xb);
+            draw_panel_text(load_text(0x235e), 0xfa, g, 0, 0xb);
         }
         if (drivers[(&sponsor_order)[this_row]].absence_cause == 'd') {
-            LoadStringA(app_instance, 0xc85, &text_buffer, 0xff);
-            text_3 = (int)&text_buffer;
-            draw_text(text_3, f, g, 0);
+            draw_text(load_text(0xc85), f, g, 0);
         }
         else {
             draw_number((int)drivers[(&sponsor_order)[this_row]].absence_races, f, g, 0);

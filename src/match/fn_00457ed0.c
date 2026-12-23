@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00457ed0.
 
+#include "text.h"
 #include "chassis.h"
 
 extern int page_choice_1;
@@ -31,19 +32,14 @@ void draw_wing_angles(int page_kind, int redraw)
     int local_8;
     int local_9;
     int old_object_n;
-    int format_a;
     int x;
     int local_3;
-    int format_p;
     int x_4;
-    int format_2;
     int height_2;
-    int text_h;
     int x_l;
     char local_4[4];
     char the_cosine[4];
     int m;
-    int text_8;
     int local_13;
     int local_1;
 
@@ -126,30 +122,20 @@ void draw_wing_angles(int page_kind, int redraw)
         local_3 = 0x405b0000;
     }
     else {
-        LoadStringA(app_instance, 0x1a1a, (int)text_buffer, 0xff);
-        format_p = (int)text_buffer;
-        sprintf((int)text, format_p);
+        sprintf((int)text, load_text(0x1a1a));
     }
-    LoadStringA(app_instance, 0x1a1b, (int)text_buffer, 0xff);
-    format_a = (int)text_buffer;
-    sprintf((int)text, format_a, chassis[page_choice_1][page_choice_2].front_wing);
+    sprintf((int)text, load_text(0x1a1b), chassis[page_choice_1][page_choice_2].front_wing);
     if (page_kind == 4) {
         x_l = 0x96;
         m = 0x147;
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x26b4, (int)text_buffer, 0xff);
-        text_8 = (int)text_buffer;
-        draw_text(text_8, x_l, 0xb7, 0);
-        LoadStringA(app_instance, 0x26b5, (int)text_buffer, 0xff);
-        text_h = (int)text_buffer;
-        draw_text(text_h, m, 0xb7, 0);
+        draw_text(load_text(0x26b4), x_l, 0xb7, 0);
+        draw_text(load_text(0x26b5), m, 0xb7, 0);
     }
     else {
         text_colour = 0xb;
         draw_text((int)text, x_4, (int)*(double *)local_4, 0);
-        LoadStringA(app_instance, 0x1a1c, (int)text_buffer, 0xff);
-        format_2 = (int)text_buffer;
-        sprintf((int)text, format_2, chassis[page_choice_1][page_choice_2].rear_wing);
+        sprintf((int)text, load_text(0x1a1c), chassis[page_choice_1][page_choice_2].rear_wing);
         text_colour = 0xb;
         draw_text((int)text, x, (int)*(double *)local_4, 0);
     }

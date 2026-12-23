@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00462210.
 
+#include "text.h"
 #include "control.h"
 #include "part.h"
 #include "team.h"
@@ -37,13 +38,6 @@ extern int sprintf();
 
 void manufacturing_page_action(void)
 {
-    int title_m;
-    int format_2;
-    int the_text;
-    int title;
-    int text;
-    int title_3;
-    int control_value_5;
     int local_158;
     int local_16;
     int this_control_value;
@@ -102,35 +96,21 @@ void manufacturing_page_action(void)
         draw_engineers_split(1);
         return;
     default:
-        if (ui_mode == 0xa) {
-            control_value_5 = panel_controls[panel_control].value;
-        }
-        else {
-            control_value_5 = page_controls[active_control].value;
-        }
-        if (control_value_5 >= 0x64) {
+        if (chosen_value() >= 0x64) {
             icon_bar_action();
         }
         else {
             if (teams[player_team].part_owned[component_4][*(unsigned char *)(part_count + component_4) - 1] == *(unsigned char *)(part_count + component_4) - 1) {
                 release_control();
                 active_control = 0x270f;
-                LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
-                title_3 = (int)title_buffer;
-                LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);
-                text = (int)text_buffer;
-                show_message(main_window, text, title_3, 0);
+                show_message(main_window, load_text(0x1f2c), load_title(0x67), 0);
                 return;
             }
             else {
                 if (teams[player_team].part_stage[component_4] >= 0xa) {
                     release_control();
                     active_control = 0x270f;
-                    LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
-                    title = (int)title_buffer;
-                    LoadStringA(app_instance, 0x23a6, (int)text_buffer, 0xff);
-                    the_text = (int)text_buffer;
-                    show_message(main_window, the_text, title, 0);
+                    show_message(main_window, load_text(0x23a6), load_title(0x67), 0);
                     return;
                 }
             }
@@ -160,15 +140,11 @@ void manufacturing_page_action(void)
                 if ((unsigned int)this_amount < 0x3e8) {
                     this_amount = 0x3e8;
                 }
-                LoadStringA(app_instance, 0x1d27, (int)text_buffer, 0xff);
-                format_2 = (int)text_buffer;
-                sprintf((int)text_9, format_2, money_text(this_amount));
+                sprintf((int)text_9, load_text(0x1d27), money_text(this_amount));
                 control_a = active_control;
                 release_control();
                 active_control = 0x270f;
-                LoadStringA(app_instance, 0x1d28, (int)text_buffer, 0xff);
-                title_m = (int)text_buffer;
-                if (show_message(main_window, (int)text_9, title_m, 4) == 6) {
+                if (show_message(main_window, (int)text_9, load_text(0x1d28), 4) == 6) {
                     book_payment(player_team, 0xf, this_amount);
                     teams[player_team].part_facility_hired[component_4] = 1;
                     draw_team_bar(1);

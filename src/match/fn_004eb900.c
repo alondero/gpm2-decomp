@@ -7,11 +7,12 @@
 #include <windows.h>
 #undef strchr
 #undef strcpy
+#include "text.h"
 #include "result.h"
 #include "driver.h"
 #include "team.h"
 
-extern char text_buffer;
+extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern int scratch_buffer;
@@ -27,23 +28,18 @@ int strcpy();
 void draw_drivers_podium_page(void)
 {
     int the_xright;
-    int text_5;
-    int text_6;
     int the_xmiddle;
     int xleft_2;
     int j;
     char *split_2;
     char the_text[100];
-    int cache22fa_2;
 
     xleft_2 = 0x91;
     the_xmiddle = 0x12f;
     the_xright = 0x1cb;
     draw_page_background(0x48);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x22fa, &text_buffer, 0xff);
-    cache22fa_2 = (int)&text_buffer;
-    draw_centred_text(cache22fa_2, the_xmiddle, 0x11e, 4);
+    draw_centred_text(load_text(0x22fa), the_xmiddle, 0x11e, 4);
     if ((unsigned int)teams[(unsigned int)drivers[race_results[0].driver].team].control == 1) {
         text_colour = 0xe0;
     }
@@ -59,12 +55,8 @@ void draw_drivers_podium_page(void)
     load_helmet((int)race_results[0].driver);
     draw_picture(0, 0x10f, 0x16b, 0x40, 0x40, scratch_buffer);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x2391, &text_buffer, 0xff);
-    text_5 = (int)&text_buffer;
-    draw_centred_text(text_5, xleft_2, 0x144, 4);
-    LoadStringA(app_instance, 0x2392, &text_buffer, 0xff);
-    text_6 = (int)&text_buffer;
-    draw_centred_text(text_6, the_xright, 0x155, 4);
+    draw_centred_text(load_text(0x2391), xleft_2, 0x144, 4);
+    draw_centred_text(load_text(0x2392), the_xright, 0x155, 4);
     if ((unsigned int)teams[(unsigned int)drivers[race_results[1].driver].team].control == 1) {
         text_colour = 0xe0;
     }

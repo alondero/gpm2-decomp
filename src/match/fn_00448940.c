@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 
-extern char text_buffer;
+extern char text_buffer[];
 extern char text_colour;
 extern char panel_pictures;
 extern char ui_mode;
@@ -20,7 +21,6 @@ void draw_drop_down_button(int control, int line)
 {
     int i;
     int x_9;
-    int text_4;
     int the_control_value;
     int the_string_id;
     int j;
@@ -56,8 +56,6 @@ void draw_drop_down_button(int control, int line)
         draw_text((&short_rating_bars)[line], x_9 + 0x2a, j + 6, 0);
     }
     else {
-        LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);
-        text_4 = (int)&text_buffer;
-        draw_text(text_4, x_9 + 0x2a, j + 6, 0);
+        draw_text(load_text(the_string_id), x_9 + 0x2a, j + 6, 0);
     }
 }

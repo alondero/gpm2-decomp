@@ -1,24 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046e920.
 
+#include "text.h"
 #include "rules.h"
 #include "part.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int unused_12;
-extern int unused_13;
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
@@ -38,8 +25,6 @@ extern int sprintf();
 
 void fit_best_parts(int team, int seat, int first_component, int end_component)
 {
-    int title;
-    int format;
     int amount;
     int the_component;
     int work_3;
@@ -56,12 +41,8 @@ void fit_best_parts(int team, int seat, int first_component, int end_component)
         }
     }
     if (can_refit_car(team, work_3, amount) != 0) {
-        LoadStringA(app_instance, 0x2719, (int)text_buffer, 0xff);
-        format = (int)text_buffer;
-        sprintf((int)text_9, format, money_text(amount));
-        LoadStringA(app_instance, 0x26fa, (int)title_buffer, 0xff);
-        title = (int)title_buffer;
-        if (show_message(main_window, (int)text_9, title, 1) == 1) {
+        sprintf((int)text_9, load_text(0x2719), money_text(amount));
+        if (show_message(main_window, (int)text_9, load_title(0x26fa), 1) == 1) {
             for (the_component = first_component; the_component < end_component; the_component++) {
                 if (part_can_be_chosen(team, seat, the_component) != 0) {
                     the_part = newest_part(team, the_component);

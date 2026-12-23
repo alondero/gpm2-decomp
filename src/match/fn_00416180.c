@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 #include "team.h"
 
@@ -10,7 +11,7 @@ extern unsigned char team_names;
 extern unsigned char marked_hire_seat;
 extern unsigned char chosen_seat;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern char text_colour;
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
@@ -22,11 +23,6 @@ int frame_controls(int first, int last, unsigned int flags);
 
 void draw_pick_driver_to_hire_panel(void)
 {
-    char *this_string5;
-    char *this_string4;
-    char *this_string3;
-    char *this_string2;
-    char *this_string1;
     int inner_4;
     int outer_2 = 0;
     unsigned int team_4 = 0;
@@ -34,18 +30,10 @@ void draw_pick_driver_to_hire_panel(void)
     int this_coords[3] = {0xb4, 0x140, 0x1cc};
 
     frame_controls(4, panel_control_count - 1, 1);
-    LoadStringA(app_instance, 0x2203, &text_buffer, 0xff);
-    this_string1 = &text_buffer;
-    draw_panel_text(this_string1, 0x14, 0x24, 0, 0xdc);
-    LoadStringA(app_instance, 0x134, &text_buffer, 0xff);
-    this_string2 = &text_buffer;
-    draw_panel_text(this_string2, 0xb4, 0x24, 0, 0xdc);
-    LoadStringA(app_instance, 0x135, &text_buffer, 0xff);
-    this_string3 = &text_buffer;
-    draw_panel_text(this_string3, 0x140, 0x24, 0, 0xdc);
-    LoadStringA(app_instance, 0x136, &text_buffer, 0xff);
-    this_string4 = &text_buffer;
-    draw_panel_text(this_string4, 0x1cc, 0x24, 0, 0xdc);
+    draw_panel_text(load_text(0x2203), 0x14, 0x24, 0, 0xdc);
+    draw_panel_text(load_text(0x134), 0xb4, 0x24, 0, 0xdc);
+    draw_panel_text(load_text(0x135), 0x140, 0x24, 0, 0xdc);
+    draw_panel_text(load_text(0x136), 0x1cc, 0x24, 0, 0xdc);
     goto outer_test;
 outer_increment:
     outer_2++;
@@ -79,9 +67,7 @@ outer_test:
                     (int)text_colour);
             }
             else {
-                LoadStringA(app_instance, 0x125c, &text_buffer, 0xff);
-                this_string5 = &text_buffer;
-                draw_panel_text(this_string5, this_coords[inner_4],
+                draw_panel_text(load_text(0x125c), this_coords[inner_4],
                     panel_controls[outer_2 + 4].top - panel_y, 0, (int)text_colour);
             }
         }

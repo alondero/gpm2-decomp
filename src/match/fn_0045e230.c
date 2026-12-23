@@ -5,10 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 
 extern unsigned int wind_tunnel_corner_speed;
 extern unsigned int wind_tunnel_straight_speed;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int redraw_text(unsigned int text, int x, int y, unsigned int width, unsigned int font);
@@ -19,8 +20,6 @@ int sprintf();
 
 void draw_wind_tunnel_speeds(unsigned char redraw)
 {
-    int format_a;
-    int format_2;
     unsigned int uVar1;
     char text [40];
 
@@ -31,14 +30,10 @@ void draw_wind_tunnel_speeds(unsigned char redraw)
     draw_bar(0x50, 0x79, 0x96, 0x14, wind_tunnel_corner_speed, 0xeb, 0xc);
     text_colour = 0xb;
     uVar1 = wind_tunnel_straight_speed;
-    LoadStringA(app_instance, 0x1a94, &text_buffer, 0xff);
-    format_a = (int)&text_buffer;
-    sprintf(text, format_a, uVar1);
+    sprintf(text, load_text(0x1a94), uVar1);
     redraw_text(text, 0xec, 0x62, 0x28, 0);
     uVar1 = wind_tunnel_corner_speed;
-    LoadStringA(app_instance, 0x1a94, &text_buffer, 0xff);
-    format_2 = (int)&text_buffer;
-    sprintf(text, format_2, uVar1);
+    sprintf(text, load_text(0x1a94), uVar1);
     redraw_text(text, 0xec, 0x7e, 0x28, 0);
     if (redraw != 0) {
         show_area(0x50, 0x5a, 0xdc, 0x46);

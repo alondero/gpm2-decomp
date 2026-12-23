@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00408400.
 
+#include "text.h"
+
 extern char text_buffer[];
 extern char game_folder;
 extern char title_buffer[];
@@ -22,11 +24,9 @@ int find_media_folder(void)
 {
     unsigned char letter;
     char local_90_a;
-    int title;
     char this_name[200];
     char local_8c_p[16];
     int file;
-    int this_format;
     char buffer_a[20];
     char buffer[4];
     char text_9[100];
@@ -64,12 +64,8 @@ int find_media_folder(void)
             }
         }
         if (local_4_l == 0) {
-            LoadStringA(app_instance, 0x21fc, (int)text_buffer, 0xff);
-            this_format = (int)text_buffer;
-            sprintf((int)text_9, this_format, *(char *)media_folder);
-            LoadStringA(app_instance, 0x21fd, (int)title_buffer, 0xff);
-            title = (int)title_buffer;
-            if (show_message(main_window, (int)text_9, title, 5) == 2) {
+            sprintf((int)text_9, load_text(0x21fc), *(char *)media_folder);
+            if (show_message(main_window, (int)text_9, load_title(0x21fd), 5) == 2) {
                 local_4_l = 1;
                 *(char *)media_folder = 0;
                 return 0;

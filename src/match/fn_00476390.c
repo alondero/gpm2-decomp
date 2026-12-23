@@ -5,8 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -18,8 +19,6 @@ int sprintf();
 
 void draw_unallocated_research(int role, int redraw)
 {
-    int the_text;
-    int text_2;
     int i;
     int the_width;
     char the_buffer[152];
@@ -27,17 +26,13 @@ void draw_unallocated_research(int role, int redraw)
     restore_area(0x28, role * 0x10 + 0x136, 0x14a, 0x10);
     text_colour = 0xdc;
     i = role * 0x10 + 0x136;
-    LoadStringA(app_instance, role + 0x17fc, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    the_width = draw_text(text_2, 0x28, i, 0);
+    the_width = draw_text(load_text(role + 0x17fc), 0x28, i, 0);
     text_colour = 0xb;
     sprintf(the_buffer, "%d", unshared_line_percent((int)player_team, role));
     the_width = draw_text(the_buffer, the_width + 6, i, 0);
     text_colour = 0xdc;
     the_width = draw_text("%", the_width + 2, i, 0);
-    LoadStringA(app_instance, 0x17ff, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    the_width = draw_text(the_text, the_width + 6, i, 0);
+    the_width = draw_text(load_text(0x17ff), the_width + 6, i, 0);
     if (redraw != 0) {
         show_area(0x28, i, 0x14a, 0x10);
     }

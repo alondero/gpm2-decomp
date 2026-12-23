@@ -24,7 +24,6 @@ int restart_teams_panel(void);
 void team_selection_panel_action(void)
 {
     int the_old;
-    int the_value;
 
     switch(panel_control) {
     case 0:
@@ -42,13 +41,7 @@ void team_selection_panel_action(void)
         break;
     default:
         the_old = page_choice_1;
-        if ((int)(char)ui_mode == 10) {
-            the_value = panel_controls[panel_control].value;
-        }
-        else {
-            the_value = page_controls[active_control].value;
-        }
-        page_choice_1 = the_value - 2;
+        page_choice_1 = ((int)(char)ui_mode == 10 ? panel_controls[panel_control].value : page_controls[active_control].value) - 2;
         if (the_old != page_choice_1) {
             draw_team_selection_row(the_old, 1);
             draw_team_selection_row(page_choice_1, 1);

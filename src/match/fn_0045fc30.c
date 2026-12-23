@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "team.h"
 #include "chassis.h"
 
@@ -15,18 +16,11 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
 extern unsigned int network_mode;
 extern unsigned char session_type;
 extern unsigned int page_choice_1;
-extern unsigned char text_buffer;
-extern unsigned char title_buffer;
+extern unsigned char text_buffer[];
+extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
 int show_message_box(unsigned int handle, LPCSTR text, LPCSTR title, unsigned int flags);
@@ -41,45 +35,27 @@ int strcpy();
 
 unsigned int copy_car_plans(int team, int seat, int other_team, int other_seat)
 {
-    int loop_2;
-    int format_6;
-    int this_text;
-    int text_2;
-    int result_2;
-    int title_a;
-    int ret_2;
-    int title_2;
-    int the_title;
-    char text_9[200];
     int the_base;
+    int ret_2;
+    char text_9[200];
+    int loop_2;
+    int result_2;
 
     ret_2 = 1;
     the_base = (int)(chassis[team][seat].part);
     if ((session_type != 0) && (car_is_running(other_team * 3 + other_seat) != 0)) {
         if (other_seat == 2) {
-            LoadStringA(app_instance, 0x1af8, &title_buffer, 0xff);
-            title_a = (int)&title_buffer;
-            LoadStringA(app_instance, 0x3baf, &text_buffer, 0xff);
-            this_text = (int)&text_buffer;
-            show_message_box(main_window, this_text, title_a, 0);
+            show_message_box(main_window, load_text(0x3baf), load_title(0x1af8), 0);
         }
         else {
-            LoadStringA(app_instance, 0x3bae, &text_buffer, 0xff);
-            format_6 = (int)&text_buffer;
-            sprintf(text_9, format_6, other_seat + 1);
-            LoadStringA(app_instance, 0x1af8, &title_buffer, 0xff);
-            title_2 = (int)&title_buffer;
-            show_message_box(main_window, text_9, title_2, 0);
+            sprintf(text_9, load_text(0x3bae), other_seat + 1);
+            show_message_box(main_window, text_9, load_title(0x1af8), 0);
         }
         return 0;
     }
     result_2 = setup_change_work((int)(chassis[other_team][other_seat].part), the_base);
     if (mechanics_have_work(page_choice_1, result_2) == 0) {
-        LoadStringA(app_instance, 0x1af8, &title_buffer, 0xff);
-        the_title = (int)&title_buffer;
-        LoadStringA(app_instance, 0x3b95, &text_buffer, 0xff);
-        text_2 = (int)&text_buffer;
-        show_message_box(main_window, text_2, the_title, 0);
+        show_message_box(main_window, load_text(0x3b95), load_title(0x1af8), 0);
         return 0;
     }
     else {

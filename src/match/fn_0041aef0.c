@@ -17,8 +17,6 @@ int icon_bar_action(void);
 
 void injured_drivers_page_action(void)
 {
-    int the_control_value;
-    int control_value;
 
     switch(active_control) {
     case 0:
@@ -28,13 +26,7 @@ void injured_drivers_page_action(void)
         leave_staff_pages();
         break;
     case 2:
-        if (ui_mode == '\n') {
-            control_value = panel_controls[panel_control].value;
-        }
-        else {
-            control_value = page_controls[active_control].value;
-        }
-        if (control_value > 0x64) {
+        if (chosen_value() > 0x64) {
             icon_bar_action();
         }
         else {
@@ -49,13 +41,7 @@ void injured_drivers_page_action(void)
         }
         break;
     case 3:
-        if (ui_mode == '\n') {
-            the_control_value = panel_controls[panel_control].value;
-        }
-        else {
-            the_control_value = page_controls[active_control].value;
-        }
-        if (the_control_value > 0x64) {
+        if (chosen_value() > 0x64) {
             icon_bar_action();
         }
         else {

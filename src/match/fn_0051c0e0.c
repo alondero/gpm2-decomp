@@ -5,6 +5,7 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "text.h"
 #include "result.h"
 #include "team.h"
 
@@ -18,7 +19,7 @@ extern unsigned char team_names;
 extern unsigned int graphics_buffer;
 extern int roll_y;
 extern unsigned char last_grand_prix;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 unsigned char * driver_name(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
@@ -39,8 +40,6 @@ void scroll_qualifying_times(void)
     int this_temp;
     int g;
     int width_a;
-    int text_2;
-    int the_text;
     int the_driver;
 
     g = roll_y;
@@ -87,13 +86,9 @@ void scroll_qualifying_times(void)
     }
     strcpy(this_text, &last_grand_prix);
     upper_case(this_text);
-    LoadStringA(app_instance, 0x233a, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    width_a = draw_aligned_text(the_text, 0x15, 0x1b, 10, 0, 0);
+    width_a = draw_aligned_text(load_text(0x233a), 0x15, 0x1b, 10, 0, 0);
     draw_aligned_text(this_text, width_a, 0x1b, 10, 0, 0);
-    LoadStringA(app_instance, 0x233a, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    width_a = draw_aligned_text(text_2, 0x13, 0x19, 0xdc, 0, 0);
+    width_a = draw_aligned_text(load_text(0x233a), 0x13, 0x19, 0xdc, 0, 0);
     draw_aligned_text(this_text, width_a, 0x19, 0xe0, 0, 0);
     show_area(0x13, 0x19, 0x24e, 0x1e);
     show_area(0x32, 0x3c, 0x24e, 300);

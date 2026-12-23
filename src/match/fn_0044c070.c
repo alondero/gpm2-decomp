@@ -7,12 +7,13 @@
 #include <windows.h>
 #undef memset
 #undef sprintf
+#include "text.h"
 #include "network.h"
 #include "team.h"
 
 extern int network_players;
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int app_instance;
 extern int network_game;
 int log_link_text(LPARAM text);
@@ -21,16 +22,13 @@ int sprintf();
 
 void log_players(void)
 {
-    int text;
 
     unsigned int ww [50];
     int team;
     int mm;
     char lparam_2 [200];
 
-    LoadStringA(app_instance, 0x3b93, &text_buffer, 0xff);
-    text = (int)&text_buffer;
-    log_link_text(text);
+    log_link_text(load_text(0x3b93));
     for (team = 0; team < network_players; team = team + 1) {
         mm = 200;
         (*(int (__stdcall **)(int, int, unsigned int *, int *))(*(int *)network_game + 0x54))

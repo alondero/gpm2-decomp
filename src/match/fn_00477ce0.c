@@ -5,11 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "team.h"
 
 extern int page_choice_1;
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char page_background;
@@ -21,8 +22,6 @@ int sprintf();
 
 void draw_research_menu_page(void)
 {
-    int the_text;
-    int format_2;
 
     char text [100];
 
@@ -30,12 +29,8 @@ void draw_research_menu_page(void)
     save_screen();
     page_background = 0xff;
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x3b38, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_text(the_text, 0x1e, 0x23, 4);
-    LoadStringA(app_instance, 0x1edc, &text_buffer, 0xff);
-    format_2 = (int)&text_buffer;
-    sprintf(text, format_2,
+    draw_text(load_text(0x3b38), 0x1e, 0x23, 4);
+    sprintf(text, load_text(0x1edc),
         &team_names + (unsigned int)teams[page_choice_1].name * 0x14);
     draw_text(text, 0x1e, 0x118, 0);
     (*(unsigned char *)((char *)&team_bar_shown)) = 0;

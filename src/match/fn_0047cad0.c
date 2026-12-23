@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "rules.h"
 #include "team.h"
 #include "window.h"
 
 extern short race_index;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -21,8 +22,6 @@ void draw_merchandise_income(int redraw)
 {
     unsigned int mm_6;
     int g;
-    int the_text;
-    int text_2;
     int this_amount;
     int i;
 
@@ -43,15 +42,11 @@ void draw_merchandise_income(int redraw)
         restore_area(0x14, 0x19a, 0x15e, 0x20);
     }
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x18cf, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    g = draw_text(text_2, 0x14, 0x19a, 0);
+    g = draw_text(load_text(0x18cf), 0x14, 0x19a, 0);
     text_colour = 0xb;
     g = draw_money("", this_amount, g + 4, 0x19a, 0);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x18d0, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_text(the_text, 0x14, 0x1aa, 0);
+    draw_text(load_text(0x18d0), 0x14, 0x1aa, 0);
     if (redraw != 0) {
         show_area(0x14, 0x19a, 0x15e, 0x20);
     }

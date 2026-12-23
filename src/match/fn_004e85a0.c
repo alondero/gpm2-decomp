@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern short race_index;
 extern unsigned char season_number;
-extern unsigned char text_buffer;
-extern unsigned char title_buffer;
+extern unsigned char text_buffer[];
+extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
 int close_panel(unsigned char flags);
@@ -16,15 +17,9 @@ int show_race_results_page(void);
 
 void open_race_results(void)
 {
-    char *the_title;
-    char *the_message;
 
     if ((race_index == 0) && (season_number == 0)) {
-        LoadStringA(app_instance, 0x1b96, &title_buffer, 0xff);
-        the_title = &title_buffer;
-        LoadStringA(app_instance, 0x1b95, &text_buffer, 0xff);
-        the_message = &text_buffer;
-        show_message(main_window, the_message, the_title, 0x30);
+        show_message(main_window, load_text(0x1b95), load_title(0x1b96), 0x30);
         return;
     }
     else {

@@ -7,11 +7,12 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "window.h"
 #include "transport.h"
 
 extern unsigned int page_choice_1;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int redraw_text(unsigned int text, int x, int y, unsigned int width, unsigned int font);
@@ -30,9 +31,6 @@ void draw_transport_row(int driver, int redraw)
     unsigned int x_3;
     unsigned int value_4;
     char this_text[32];
-    char *ptr;
-    char *ptr_3c_2;
-    char *ptr_40;
     int f;
     int e;
 
@@ -60,9 +58,7 @@ void draw_transport_row(int driver, int redraw)
     draw_bar(e, f, 100, 0x10, value_4, this_maximum, 4);
     text_colour = 0xb;
     if (driver == 6) {
-        LoadStringA(app_instance, value_4 + 600, &text_buffer, 0xff);
-        ptr = &text_buffer;
-        strcpy(this_text, ptr);
+        strcpy(this_text, load_text(value_4 + 600));
         redraw_text(this_text, e + 0x9b, f, 0x28, 0);
     }
     else if (driver < 5) {
@@ -70,9 +66,7 @@ void draw_transport_row(int driver, int redraw)
             (int)team_transport[page_choice_1].taken[driver]);
         x_3 = redraw_text(this_text, e + 0x9b, f, 0x28, 0);
         text_colour = 100;
-        LoadStringA(app_instance, 0x1c1b, &text_buffer, 0xff);
-        ptr_3c_2 = &text_buffer;
-        x_3 = redraw_text(ptr_3c_2, x_3, f, 0x28, 0);
+        x_3 = redraw_text(load_text(0x1c1b), x_3, f, 0x28, 0);
         text_colour = 0xb;
         sprintf(this_text, "%d",
             (int)team_transport[page_choice_1].available[driver]);
@@ -101,9 +95,7 @@ void draw_transport_row(int driver, int redraw)
         redraw_money("", hospitality_cost(page_choice_1), e + 0xd7, f, 0x3c, 0);
     }
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1c1c, &text_buffer, 0xff);
-    ptr_40 = &text_buffer;
-    x_3 = redraw_text(ptr_40, 0x1e, 0x133, 0x82, 0);
+    x_3 = redraw_text(load_text(0x1c1c), 0x1e, 0x133, 0x82, 0);
     text_colour = 0xb;
     redraw_money("", cost_of_transport(page_choice_1), x_3, 0x133, 0x3c, 0);
     if (redraw != 0) {

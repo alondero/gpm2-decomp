@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ce860.
 
+#include "text.h"
 #include "team.h"
 
 extern int network_players;
@@ -38,13 +39,6 @@ void draw_career_end_page(void)
     int d = 0;
     int the_team_6[4] = {0, 0, 0, 0};
     int this_month_6;
-    int text;
-    int this_format;
-    int text_2;
-    int the_text;
-    int text_3;
-    int text_4;
-    int text_5;
 
     draw_page_background(0x36);
     text_colour = 0xa;
@@ -59,34 +53,24 @@ void draw_career_end_page(void)
                 d++;
             }
         }
-        LoadStringA(app_instance, d + 0x3ba8, (int)text_buffer, 0xff);
-        this_format = (int)text_buffer;
-        sprintf((int)text_9, this_format, (int)(team_names + teams[page_choice_2].name * 0x14), (int)(team_names + teams[the_team_6[0]].name * 0x14), (int)(team_names + teams[the_team_6[1]].name * 0x14), (int)(team_names + teams[the_team_6[2]].name * 0x14), (int)(team_names + teams[the_team_6[3]].name * 0x14));
+        sprintf((int)text_9, load_text(d + 0x3ba8), (int)(team_names + teams[page_choice_2].name * 0x14), (int)(team_names + teams[the_team_6[0]].name * 0x14), (int)(team_names + teams[the_team_6[1]].name * 0x14), (int)(team_names + teams[the_team_6[2]].name * 0x14), (int)(team_names + teams[the_team_6[3]].name * 0x14));
         break;
     case 0x16:
         d = teams[page_choice_2].livery + 0x41;
         sprintf((int)other_name, "news\\13%c%c.pcx", d, d);
-        LoadStringA(app_instance, 0x22cb, (int)text_buffer, 0xff);
-        text = (int)text_buffer;
-        sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), text);
+        sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), load_text(0x22cb));
         break;
     case 0x18:
-        LoadStringA(app_instance, 0x22cc, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), the_text);
+        sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), load_text(0x22cc));
         d = teams[page_choice_2].livery + 0x41;
         sprintf((int)other_name, "news\\13%c%c.pcx", d, d);
         break;
     case 0x19:
         sprintf((int)other_name, "news\\leaves%c.pcx", teams[page_choice_2].livery + 0x41);
-        LoadStringA(app_instance, 0x22cd, (int)text_buffer, 0xff);
-        text_2 = (int)text_buffer;
-        sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), text_2);
+        sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), load_text(0x22cd));
         break;
     default:
-        LoadStringA(app_instance, 0x22ce, (int)text_buffer, 0xff);
-        text_3 = (int)text_buffer;
-        sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), text_3);
+        sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), load_text(0x22ce));
         sprintf((int)other_name, "news\\leaves%c.pcx", teams[page_choice_2].livery + 0x41);
         break;
     }
@@ -97,18 +81,14 @@ void draw_career_end_page(void)
     b = 0x1e;
     x_2 = 0xc8;
     text_colour = 0xa;
-    LoadStringA(app_instance, 0x3b83, (int)text_buffer, 0xff);
-    text_4 = (int)text_buffer;
-    draw_text(text_4, b, 0x151, 0);
+    draw_text(load_text(0x3b83), b, 0x151, 0);
     for (d = 0; d < 6; d++) {
         if (d == 3) {
             b = 0xe6;
             x_2 = 0x190;
         }
         c = (d % 3 << 4) + 0x165;
-        LoadStringA(app_instance, d + 0x8c, (int)text_buffer, 0xff);
-        text_5 = (int)text_buffer;
-        draw_text(text_5, b, c, 0);
+        draw_text(load_text(d + 0x8c), b, c, 0);
         switch (d) {
         case 0:
             draw_number(season_number, x_2, c, 0);

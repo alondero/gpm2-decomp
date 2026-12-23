@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040b590.
 
+#include "text.h"
 #include "team.h"
 
 extern char team_names[];
@@ -15,14 +16,6 @@ extern int strcpy();
 
 char ready_to_race(int team, int session)
 {
-    int text_7;
-    int text_6;
-    int text_5;
-    int text_4;
-    int text_3;
-    int text_b;
-    int text_2;
-    int the_text;
     int unread_a;
     char this_format[100];
     int unread_m;
@@ -42,34 +35,18 @@ char ready_to_race(int team, int session)
     unread_a = 0;
     unread_8 = 0;
     if (session == 1) {
-        LoadStringA(app_instance, 0x21f1, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        strcpy((int)this_format, the_text);
-        LoadStringA(app_instance, 0x21f3, (int)text_buffer, 0xff);
-        text_2 = (int)text_buffer;
-        strcpy((int)format, text_2);
-        LoadStringA(app_instance, 0x21f2, (int)text_buffer, 0xff);
-        text_b = (int)text_buffer;
-        strcpy((int)format_3, text_b);
-        LoadStringA(app_instance, 0x21f4, (int)text_buffer, 0xff);
-        text_3 = (int)text_buffer;
-        strcpy((int)the_format, text_3);
+        strcpy((int)this_format, load_text(0x21f1));
+        strcpy((int)format, load_text(0x21f3));
+        strcpy((int)format_3, load_text(0x21f2));
+        strcpy((int)the_format, load_text(0x21f4));
         LoadStringA(app_instance, 0x21f0, (int)title_buffer, 0xff);
         the_title = (int)title_buffer;
     }
     else {
-        LoadStringA(app_instance, 0x21eb, (int)text_buffer, 0xff);
-        text_4 = (int)text_buffer;
-        strcpy((int)this_format, text_4);
-        LoadStringA(app_instance, 0x21ed, (int)text_buffer, 0xff);
-        text_5 = (int)text_buffer;
-        strcpy((int)format, text_5);
-        LoadStringA(app_instance, 0x21ef, (int)text_buffer, 0xff);
-        text_6 = (int)text_buffer;
-        strcpy((int)format_3, text_6);
-        LoadStringA(app_instance, 0x21ee, (int)text_buffer, 0xff);
-        text_7 = (int)text_buffer;
-        strcpy((int)the_format, text_7);
+        strcpy((int)this_format, load_text(0x21eb));
+        strcpy((int)format, load_text(0x21ed));
+        strcpy((int)format_3, load_text(0x21ef));
+        strcpy((int)the_format, load_text(0x21ee));
         LoadStringA(app_instance, 0x21ec, (int)title_buffer, 0xff);
         the_title = (int)title_buffer;
     }

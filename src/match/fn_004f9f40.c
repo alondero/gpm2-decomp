@@ -5,9 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "team.h"
 
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern unsigned int app_instance;
 extern int control_count;
@@ -23,7 +24,6 @@ int sprintf();
 
 void show_testing_page(void)
 {
-    int label;
 
     char text [20];
 
@@ -38,9 +38,7 @@ void show_testing_page(void)
     add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     add_control(0, "", 500, 0x199, 0, 0x72, 0, 5, 0);
     add_control(0, "", 0x1ae, 0x199, 0, 0x73, 0, 0x13, 0);
-    LoadStringA(app_instance, 0x1c93, &text_buffer, 0xff);
-    label = (int)&text_buffer;
-    add_control(0, label, 0x113, 0x90, 2, 100, 1, 0, 0);
+    add_control(0, load_text(0x1c93), 0x113, 0x90, 2, 100, 1, 0, 0);
     sprintf(text, "%d", (unsigned int)teams[player_team].test_laps);
     add_text_field(0x83, 100, 0xab, 0x78, 0, 3, text, 0);
     add_control(0, "", 0xc0, 100, 2, 0, 0, 0, 8);

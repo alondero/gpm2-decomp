@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00442b50.
 
+#include "text.h"
 #include "rules.h"
 #include "track.h"
 
@@ -9,6 +10,11 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern short page_context;
 extern unsigned char chosen_circuit;
 extern char text_buffer[];
@@ -30,11 +36,6 @@ extern int strncmp();
 
 void draw_circuit_details(int redraw)
 {
-    int format_2;
-    int text_7;
-    int text_6;
-    int text_5;
-    int text_4;
     int amount_6;
     int k;
     int j;
@@ -56,9 +57,7 @@ void draw_circuit_details(int redraw)
     draw_shaded_text(*(int *)(country_names + tracks[the_track].country * 4), 0x1f4, k, 0x6a, 0x700);
     k += 0x20;
     draw_shaded_text((int)(tracks[the_track].last_winner), 0x1f4, k, 0x6a, 0x700);
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_4 = (int)text_buffer;
-    if (strncmp((int)(tracks[the_track].qualifying_record_driver), text_4, 0xa) != 0) {
+    if (strncmp((int)(tracks[the_track].qualifying_record_driver), load_text(0x384), 0xa) != 0) {
         sprintf((int)text, "%.2d:%.2d:%.3d", tracks[the_track].qualifying_record_minutes, tracks[the_track].qualifying_record_seconds, tracks[the_track].qualifying_record_fraction);
     }
     else {
@@ -66,9 +65,7 @@ void draw_circuit_details(int redraw)
     }
     k += 0x20;
     draw_shaded_text((int)text, 0x1f4, k, 0x6a, 0x700);
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_5 = (int)text_buffer;
-    if (strncmp((int)(tracks[the_track].lap_record_driver), text_5, 0xa) != 0) {
+    if (strncmp((int)(tracks[the_track].lap_record_driver), load_text(0x384), 0xa) != 0) {
         k += 0x10;
         draw_shaded_text((int)(tracks[the_track].qualifying_record_driver), 0x1f4, k, 0x6a, 0x700);
     }
@@ -76,9 +73,7 @@ void draw_circuit_details(int redraw)
         k += 0x10;
         draw_shaded_text("----", 0x1f4, k, 0x6a, 0x700);
     }
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_6 = (int)text_buffer;
-    if (strncmp((int)(tracks[the_track].lap_record_driver), text_6, 0xa) != 0) {
+    if (strncmp((int)(tracks[the_track].lap_record_driver), load_text(0x384), 0xa) != 0) {
         sprintf((int)text, "%.2d:%.2d:%.3d", tracks[the_track].lap_record_minutes, tracks[the_track].lap_record_seconds, tracks[the_track].lap_record_fraction);
     }
     else {
@@ -86,9 +81,7 @@ void draw_circuit_details(int redraw)
     }
     k += 0x20;
     draw_shaded_text((int)text, 0x1f4, k, 0x6a, 0x700);
-    LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    text_7 = (int)text_buffer;
-    if (strncmp((int)(tracks[the_track].lap_record_driver), text_7, 0xa) != 0) {
+    if (strncmp((int)(tracks[the_track].lap_record_driver), load_text(0x384), 0xa) != 0) {
         k += 0x10;
         draw_shaded_text((int)(tracks[the_track].lap_record_driver), 0x1f4, k, 0x6a, 0x700);
     }
@@ -105,9 +98,7 @@ void draw_circuit_details(int redraw)
     }
     else {
         amount_6 = cost_of_testing(player_team, chosen_circuit);
-        LoadStringA(app_instance, 0x129a, (int)text_buffer, 0xff);
-        format_2 = (int)text_buffer;
-        sprintf((int)text, format_2, prefixed_money_text("", amount_6), prefixed_money_text_2("", 0x7d0));
+        sprintf((int)text, load_text(0x129a), prefixed_money_text("", amount_6), prefixed_money_text_2("", 0x7d0));
         k += 0x20;
         draw_shaded_money("", amount_6, 0x1f4, k, 0x6a, 0x700);
     }

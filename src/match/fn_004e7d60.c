@@ -33,15 +33,8 @@ int memcpy();
 void news_page_action(void)
 {
     HMENU the_menu;
-    int the_control_value;
 
-    if (ui_mode == '\n') {
-        the_control_value = panel_controls[panel_control].value;
-    }
-    else {
-        the_control_value = page_controls[active_control].value;
-    }
-    switch(the_control_value) {
+    switch(chosen_value()) {
     case 1:
         if (more_news_waiting != 0) {
             more_news_waiting = 0;

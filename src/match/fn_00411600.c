@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00411600.
 
+#include "text.h"
+
 extern char app_title[];
 extern int network_player;
 extern int network_mode;
@@ -19,20 +21,14 @@ extern int strcpy();
 void ask_to_save_or_load(int mode)
 {
     char text[200];
-    int the_text;
-    int text_2;
 
     if (network_mode != 0) {
         if (network_player != 0) {
-            LoadStringA(app_instance, 0x3b20, (int)text_buffer, 0xff);
-            text_2 = (int)text_buffer;
-            show_message(main_window, text_2, app_title, 0);
+            show_message(main_window, load_text(0x3b20), app_title, 0);
             return;
             goto LAB_004116d0;
         }
-        LoadStringA(app_instance, 0x3b22, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        strcpy((int)text, the_text);
+        strcpy((int)text, load_text(0x3b22));
         open_notice((int)text, 1, 0);
         request_shared_save(mode);
     }

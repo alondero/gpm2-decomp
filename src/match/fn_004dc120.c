@@ -5,12 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "mail.h"
 #include "team.h"
 
 extern unsigned int page_choice_3;
 extern unsigned char commercial_manager_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char *manager_names;
@@ -24,14 +25,6 @@ int sprintf();
 
 void draw_merchandise_mail(int team)
 {
-    int format_2;
-    int this_format;
-    int format_6;
-    int format;
-    int the_cache100f;
-    int this_text;
-    int the_cache100e;
-    int the_cacheinitial;
     unsigned char temp1_8[32];
     char unused_14[68];
     int ptr_2;
@@ -40,56 +33,40 @@ void draw_merchandise_mail(int team)
     char text_9[252];
 
     row_2 = 0x7c;
-    LoadStringA(app_instance, 0xfe8, &text_buffer, 0xff);
-    the_cacheinitial = (int)&text_buffer;
-    sprintf(text_9, the_cacheinitial, trim_name((&manager_names)[teams[team].manager], temp1_8));
+    sprintf(text_9, load_text(0xfe8), trim_name((&manager_names)[teams[team].manager], temp1_8));
     draw_text(text_9, 0x78, row_2, 0);
     row_2 = row_2 + 0x10;
     switch ((unsigned int)mail[team][page_choice_3].values[0]) {
     case 0:
     case 1:
         if (mail[team][page_choice_3].values[0] == 1) {
-            LoadStringA(app_instance, 0x100e, &text_buffer, 0xff);
-            the_cache100e = (int)&text_buffer;
-            draw_text(the_cache100e, 0x78, 100, 0);
+            draw_text(load_text(0x100e), 0x78, 100, 0);
         }
         else {
-            LoadStringA(app_instance, 0x2411, &text_buffer, 0xff);
-            this_text = (int)&text_buffer;
-            draw_text(this_text, 0x78, 100, 0);
+            draw_text(load_text(0x2411), 0x78, 100, 0);
         }
         goods_name(mail[team][page_choice_3].values[1], the_temp2);
-        LoadStringA(app_instance, 0x100f, &text_buffer, 0xff);
-        the_cache100f = (int)&text_buffer;
-        sprintf(text_9, the_cache100f, the_temp2);
+        sprintf(text_9, load_text(0x100f), the_temp2);
         row_2 = row_2 + 0x10;
         draw_text(text_9, 0x78, row_2, 0);
-        LoadStringA(app_instance, 0x1010, &text_buffer, 0xff);
-        format = (int)&text_buffer;
-        sprintf(text_9, format,
+        sprintf(text_9, load_text(0x1010),
             mail[team][page_choice_3].values[3]);
         row_2 = row_2 + 0x10;
         draw_text(text_9, 0x78, row_2, 0);
         if (mail[team][page_choice_3].values[0] == 1) {
-            LoadStringA(app_instance, 0x1011, &text_buffer, 0xff);
-            format_6 = (int)&text_buffer;
-            sprintf(text_9, format_6,
+            sprintf(text_9, load_text(0x1011),
                 prefixed_money_text("",
                 mail[team][page_choice_3].values[2]));
         }
         else {
-            LoadStringA(app_instance, 0x1015, &text_buffer, 0xff);
-            this_format = (int)&text_buffer;
-            sprintf(text_9, this_format,
+            sprintf(text_9, load_text(0x1015),
                 prefixed_money_text("",
                 mail[team][page_choice_3].values[2]));
         }
         row_2 = row_2 + 0x10;
         draw_text(text_9, 0x78, row_2, 0);
         ptr_2 = (int)(&commercial_manager_names + find_commercial_manager(team) * 0x14);
-        LoadStringA(app_instance, 0x1012, &text_buffer, 0xff);
-        format_2 = (int)&text_buffer;
-        sprintf(text_9, format_2, ptr_2);
+        sprintf(text_9, load_text(0x1012), ptr_2);
         draw_text(text_9, 0x78, 0x57, 0);
         row_2 = row_2 + 0x20;
         break;

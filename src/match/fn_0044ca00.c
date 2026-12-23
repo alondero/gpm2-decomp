@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044ca00.
 
+#include "text.h"
 #include "network.h"
 
 extern char app_title[];
@@ -33,8 +34,6 @@ int __stdcall waiting_players_dialog(int handle, int param_2, int param_3, int p
 {
     int this_wparam;
     int local_8;
-    int the_text;
-    int text_2;
     int the_item_handle;
 
     switch (param_2) {
@@ -45,9 +44,7 @@ int __stdcall waiting_players_dialog(int handle, int param_2, int param_3, int p
         link_dialog = handle;
         waiting_player_name_box = GetDlgItem(handle, 0x3f7);
         SetWindowTextA(waiting_player_name_box, (int)(link_players[0].name));
-        LoadStringA(app_instance, 0x3e92, (int)text_buffer, 0xff);
-        text_2 = (int)text_buffer;
-        SetWindowTextA(handle, text_2);
+        SetWindowTextA(handle, load_text(0x3e92));
         the_item_handle = GetDlgItem(handle, 0x3f5);
         list_link_teams(the_item_handle);
         return 1;
@@ -70,9 +67,7 @@ int __stdcall waiting_players_dialog(int handle, int param_2, int param_3, int p
         case 3:
         case 0x3e9:
             if (network_players == 1) {
-                LoadStringA(app_instance, 0x3e94, (int)text_buffer, 0xff);
-                the_text = (int)text_buffer;
-                if (MessageBoxA(handle, the_text, app_title, 0x24) == 6) {
+                if (MessageBoxA(handle, load_text(0x3e94), app_title, 0x24) == 6) {
                     EndDialog(handle, 0);
                     stop_link_play();
                     show_career_options_page();

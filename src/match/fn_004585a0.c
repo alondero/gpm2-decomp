@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "control.h"
 #include "chassis.h"
 
@@ -14,9 +15,9 @@ extern char page_text;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
@@ -49,16 +50,7 @@ int sprintf();
 
 void externals_page_action(void)
 {
-    int sel_j;
-    char *the_s6;
-    char *the_s2;
-    char *the_s3;
-    char *the_s8;
-    char *this_s1;
-    char *the_s7;
-    char *the_s5;
     int the_result;
-    char *the_s4;
     int the_valid;
 
     the_result = 0;
@@ -90,11 +82,7 @@ void externals_page_action(void)
                 }
             }
             else {
-                LoadStringA(app_instance, 0x1a1e, &title_buffer, 0xff);
-                this_s1 = &title_buffer;
-                LoadStringA(app_instance, 0x1a1d, &text_buffer, 0xff);
-                the_s2 = &text_buffer;
-                show_message(main_window, the_s2, this_s1, 0);
+                show_message(main_window, load_text(0x1a1d), load_title(0x1a1e), 0);
             }
         }
         return;
@@ -122,9 +110,8 @@ void externals_page_action(void)
             (int)chassis[page_choice_1][page_choice_2].ballast);
         break;
     default:
-        sel_j = (ui_mode == '\n') ? panel_controls[panel_control].value
-            : page_controls[active_control].value;
-        if (sel_j >= 100) {
+        if (((ui_mode == '\n') ? panel_controls[panel_control].value
+            : page_controls[active_control].value) >= 100) {
             load_large_buttons();
             icon_bar_action();
             return;
@@ -151,18 +138,10 @@ void externals_page_action(void)
             break;
         case 0xe:
             if (page_context == 5) {
-                LoadStringA(app_instance, 0x1aff, &title_buffer, 0xff);
-                the_s3 = &title_buffer;
-                LoadStringA(app_instance, 0x2395, &text_buffer, 0xff);
-                the_s4 = &text_buffer;
-                show_message(main_window, the_s4, the_s3, 0);
+                show_message(main_window, load_text(0x2395), load_title(0x1aff), 0);
             }
             else if (page_context == 7) {
-                LoadStringA(app_instance, 0x1aff, &title_buffer, 0xff);
-                the_s5 = &title_buffer;
-                LoadStringA(app_instance, 0x26ff, &text_buffer, 0xff);
-                the_s6 = &text_buffer;
-                show_message(main_window, the_s6, the_s5, 0);
+                show_message(main_window, load_text(0x26ff), load_title(0x1aff), 0);
             }
             else {
                 if (mechanics_have_work((int)player_team, 0x32) == 1) {
@@ -180,11 +159,7 @@ void externals_page_action(void)
         }
     }
     else if (player_team != page_choice_1) {
-        LoadStringA(app_instance, 0x1a20, &title_buffer, 0xff);
-        the_s7 = &title_buffer;
-        LoadStringA(app_instance, 0x1a1f, &text_buffer, 0xff);
-        the_s8 = &text_buffer;
-        show_message(main_window, the_s8, the_s7, 0);
+        show_message(main_window, load_text(0x1a1f), load_title(0x1a20), 0);
         active_control = 9999;
     }
     if (the_valid == 0) {

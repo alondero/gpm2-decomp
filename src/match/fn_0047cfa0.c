@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047cfa0.
 
+#include "text.h"
 #include "control.h"
 #include "window.h"
 #include "team.h"
@@ -43,10 +44,8 @@ void merchandise_page_action(void)
 {
     char races_2;
     int this_flag;
-    int text_4;
     int this_control_value;
     int row_2;
-    int title_9;
     int flag_6;
     int local_3;
     int this_amount;
@@ -137,11 +136,7 @@ void merchandise_page_action(void)
                     ReleaseCapture();
                     if (teams[player_team].goods_state[page_choice_3] != 0xff) {
                         draw_goods_details(1);
-                        LoadStringA(app_instance, 0x18c8, (int)title_buffer, 0xff);
-                        title_9 = (int)title_buffer;
-                        LoadStringA(app_instance, 0x18c7, (int)text_buffer, 0xff);
-                        text_4 = (int)text_buffer;
-                        show_message(main_window, text_4, title_9, 0);
+                        show_message(main_window, load_text(0x18c7), load_title(0x18c8), 0);
                     }
                     else {
                         races_2 = *(char *)(goods_licence_races + page_choice_3);

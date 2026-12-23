@@ -26,24 +26,10 @@ extern int draw_toolbar_button();
 void toolbar_menu_panel_action(void)
 {
     int row_a;
-    int control_value_2;
-    int the_control_value;
 
     row_a = menu_row;
-    if (ui_mode == 0xa) {
-        control_value_2 = panel_controls[panel_control].value;
-    }
-    else {
-        control_value_2 = page_controls[active_control].value;
-    }
-    if (control_value_2 > 0x14) {
-        if (ui_mode == 0xa) {
-            the_control_value = panel_controls[panel_control].value;
-        }
-        else {
-            the_control_value = page_controls[active_control].value;
-        }
-        switch (the_control_value) {
+    if (chosen_value() > 0x14) {
+        switch (chosen_value()) {
         case 0x15:
             if (menu_row == -1) {
                 menu_row = *(unsigned char *)(toolbar_menu_lines + drop_down_menu) - 1;

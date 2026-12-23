@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "team.h"
 
 extern unsigned int page_choice_1;
@@ -12,7 +13,7 @@ extern unsigned char team_names;
 extern unsigned char season_number;
 extern unsigned char driver_names;
 extern unsigned char invented_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char past_winning_teams;
@@ -27,13 +28,6 @@ int sprintf();
 
 void draw_past_winners_page(void)
 {
-    int pointer_9;
-    int text_6;
-    int text_5;
-    int text_4;
-    int text_3;
-    int text_2;
-    int the_text;
     int the_bytevalue;
     int i;
     int this_index;
@@ -45,24 +39,12 @@ void draw_past_winners_page(void)
     the_rows = 0;
     draw_page_background(0x3c);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1bc3, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_text(the_text, 0x43, 0x59, 0);
-    LoadStringA(app_instance, 0x102f, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    draw_text(text_2, 0x6b, 0x59, 0);
-    LoadStringA(app_instance, 0x1bc4, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    draw_text(text_3, 0xf0, 0x59, 0);
-    LoadStringA(app_instance, 0x102e, &text_buffer, 0xff);
-    text_4 = (int)&text_buffer;
-    draw_text(text_4, 0x106, 0x59, 0);
-    LoadStringA(app_instance, 0x1bc5, &text_buffer, 0xff);
-    text_5 = (int)&text_buffer;
-    draw_text(text_5, 0x1ab, 0x59, 0);
-    LoadStringA(app_instance, 0x1bc4, &text_buffer, 0xff);
-    text_6 = (int)&text_buffer;
-    draw_text(text_6, 0x22f, 0x59, 0);
+    draw_text(load_text(0x1bc3), 0x43, 0x59, 0);
+    draw_text(load_text(0x102f), 0x6b, 0x59, 0);
+    draw_text(load_text(0x1bc4), 0xf0, 0x59, 0);
+    draw_text(load_text(0x102e), 0x106, 0x59, 0);
+    draw_text(load_text(0x1bc5), 0x1ab, 0x59, 0);
+    draw_text(load_text(0x1bc4), 0x22f, 0x59, 0);
     while ((int)(unsigned int)season_number > this_index && the_rows < 0x10) {
         the_bytevalue = (unsigned int)(unsigned char)(&past_winning_teams)[this_index];
         if ((unsigned int)teams[the_bytevalue].control == 1) {
@@ -84,13 +66,7 @@ void draw_past_winners_page(void)
         else {
             text_colour = 0xb;
         }
-        if ((char)(&past_winning_drivers)[this_index] >= 0) {
-            pointer_9 = (int)(&driver_names + (char)(&past_winning_drivers)[this_index] * 0x15);
-        }
-        else {
-            pointer_9 = (int)(&invented_names + (-(char)(&past_winning_drivers)[this_index] - 1) * 0x14);
-        }
-        sprintf(this_text, "%s", pointer_9);
+        sprintf(this_text, "%s", ((char)(&past_winning_drivers)[this_index] >= 0 ? (int)(&driver_names + (char)(&past_winning_drivers)[this_index] * 0x15) : (int)(&invented_names + (-(char)(&past_winning_drivers)[this_index] - 1) * 0x14)));
         draw_text((int)this_text, 0x106, i, 0);
         sprintf(this_text, "%s", (int)(&team_names + the_bytevalue * 0x14));
         draw_text((int)this_text, 0x1ab, i, 0);

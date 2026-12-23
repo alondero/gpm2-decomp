@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern unsigned char text_colour;
 extern int app_instance;
@@ -15,12 +16,9 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 
 void draw_training_area(int redraw)
 {
-    int text;
 
     text_colour = 0xb;
-    LoadStringA(app_instance, teams[player_team].training_area + 0x1d93, &text_buffer, 0xff);
-    text = (int)&text_buffer;
-    redraw_text(text, 0x9d, 0x99, 100, 0);
+    redraw_text(load_text(teams[player_team].training_area + 0x1d93), 0x9d, 0x99, 100, 0);
     draw_bevel(0x99, 0x96, 0x104, 0xa9, 10, 0xb, 0);
     if (redraw != 0) {
         show_area(0x99, 0x98, 0x69, 0x16);

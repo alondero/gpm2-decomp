@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ad4e0.
 
+#include "text.h"
 #include "team.h"
 
 extern char last_custom_file_name[];
@@ -34,8 +35,6 @@ int read_save_file(int name, int mode, int show_errors)
 {
     int local_9;
     char the_buffer[100];
-    int this_title;
-    int the_text;
     int the_file;
     char text[64];
 
@@ -90,11 +89,7 @@ int read_save_file(int name, int mode, int show_errors)
     if (mode != 0x20 && mode != 0x200) {
         _lread(the_file, (int)the_buffer, strlen((int)text) + 1);
         if (strcmp((int)the_buffer, (int)text) != 0) {
-            LoadStringA(app_instance, 0x17b2, (int)title_buffer, 0xff);
-            this_title = (int)title_buffer;
-            LoadStringA(app_instance, 0x17b1, (int)text_buffer, 0xff);
-            the_text = (int)text_buffer;
-            show_message(main_window, the_text, this_title, 0);
+            show_message(main_window, load_text(0x17b1), load_title(0x17b2), 0);
             _lclose(the_file);
             return 2;
         }

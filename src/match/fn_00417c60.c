@@ -7,13 +7,14 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "driver.h"
 #include "team.h"
 
 extern int page_choice_1;
 extern unsigned int page_choice_3;
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern unsigned char text_colour;
 extern int app_instance;
@@ -40,36 +41,6 @@ int strcpy();
 
 void draw_driver_offer_page(void)
 {
-    char *this_slot29;
-    char *this_slot28;
-    char *this_slot27;
-    char *this_slot26;
-    char *this_slot25;
-    char *slot24_2;
-    char *slot23_2;
-    char *slot22_2;
-    char *slot21_2;
-    char *slot20_2;
-    char *this_slot19;
-    char *slot18_2;
-    char *slot17_2;
-    char *slot16_2;
-    char *slot15_2;
-    char *slot14_2;
-    char *slot13_2;
-    char *slot12_2;
-    char *slot11_2;
-    char *slot10_2;
-    char *slot9_2;
-    char *this_slot8;
-    char *slot7_2;
-    char *slot6_2;
-    char *slot5_2;
-    char *slot4_2;
-    char *slot3_2;
-    char *slot2_2;
-    char *slot1_2;
-    char *slot0_2;
     int k;
     int dead_c994_6;
     unsigned int the_unread;
@@ -98,70 +69,34 @@ void draw_driver_offer_page(void)
     else {
         draw_page_background(8);
     }
-    LoadStringA(app_instance, 0x26aa, &text_buffer, 0xff);
-    slot0_2 = &text_buffer;
-    draw_panel_text(slot0_2, x_2, 0xf4, 0, 0xb);
+    draw_panel_text(load_text(0x26aa), x_2, 0xf4, 0, 0xb);
     if (drivers[page_choice_1].pays_to_drive != 0) {
-        LoadStringA(app_instance, 0x276b, &text_buffer, 0xff);
-        slot1_2 = &text_buffer;
-        draw_panel_text(slot1_2, x_2, 0x105, 0, 0xc1);
+        draw_panel_text(load_text(0x276b), x_2, 0x105, 0, 0xc1);
     }
     else {
-        LoadStringA(app_instance, 0x26a9, &text_buffer, 0xff);
-        slot2_2 = &text_buffer;
-        draw_panel_text(slot2_2, x_2, 0x105, 0, 0xc1);
+        draw_panel_text(load_text(0x26a9), x_2, 0x105, 0, 0xc1);
     }
-    LoadStringA(app_instance, 0x26a5, &text_buffer, 0xff);
-    slot3_2 = &text_buffer;
-    draw_panel_text(slot3_2, x_2, 0x11f, 0, 0xc1);
+    draw_panel_text(load_text(0x26a5), x_2, 0x11f, 0, 0xc1);
     if (drivers[page_choice_1].pays_to_drive == 0) {
-        LoadStringA(app_instance, 0x2691, &text_buffer, 0xff);
-        slot4_2 = &text_buffer;
-        x_3 = draw_panel_text(slot4_2, x_2, 0x138, 0, 0xc1);
-        LoadStringA(app_instance, 0x26a7, &text_buffer, 0xff);
-        slot5_2 = &text_buffer;
-        draw_panel_text(slot5_2, x_3 + 2, 0x138, 0, 100);
-        LoadStringA(app_instance, 0x26a8, &text_buffer, 0xff);
-        slot6_2 = &text_buffer;
-        draw_panel_text(slot6_2, x_2, 0x14e, 0, 100);
+        x_3 = draw_panel_text(load_text(0x2691), x_2, 0x138, 0, 0xc1);
+        draw_panel_text(load_text(0x26a7), x_3 + 2, 0x138, 0, 100);
+        draw_panel_text(load_text(0x26a8), x_2, 0x14e, 0, 100);
     }
     draw_negotiation_strip();
     draw_offered_seat(4);
     draw_replaced_driver(4);
-    LoadStringA(app_instance, 0x268a, &text_buffer, 0xff);
-    slot7_2 = &text_buffer;
-    draw_panel_text(slot7_2, the_x, 0x3c, 4, 0xb);
-    LoadStringA(app_instance, 0x26a3, &text_buffer, 0xff);
-    this_slot8 = &text_buffer;
-    k = draw_panel_text(this_slot8, the_x, 100, 0, 0xc1);
-    LoadStringA(app_instance, 0x268c, &text_buffer, 0xff);
-    slot9_2 = &text_buffer;
-    x_3 = draw_panel_text(slot9_2, the_x, 0x73, 0, 0xc1);
-    LoadStringA(app_instance, 0x268d, &text_buffer, 0xff);
-    slot10_2 = &text_buffer;
-    x_4 = draw_panel_text(slot10_2, the_x, 0x82, 0, 0xc1);
-    LoadStringA(app_instance, 0x26a4, &text_buffer, 0xff);
-    slot11_2 = &text_buffer;
-    x_9 = draw_panel_text(slot11_2, the_x + 0x48, 0x82, 0, 0xc1);
-    LoadStringA(app_instance, 0x268f, &text_buffer, 0xff);
-    slot12_2 = &text_buffer;
-    x_6 = draw_panel_text(slot12_2, the_x, 0xa1, 0, 0xc1);
-    LoadStringA(app_instance, 0x26a5, &text_buffer, 0xff);
-    slot13_2 = &text_buffer;
-    x = draw_panel_text(slot13_2, the_x + 0x7e, 0xa1, 0, 0xc1);
-    LoadStringA(app_instance, 0x2679, &text_buffer, 0xff);
-    slot14_2 = &text_buffer;
-    x_7 = draw_panel_text(slot14_2, the_x, 0x91, 0, 0xc1);
+    draw_panel_text(load_text(0x268a), the_x, 0x3c, 4, 0xb);
+    k = draw_panel_text(load_text(0x26a3), the_x, 100, 0, 0xc1);
+    x_3 = draw_panel_text(load_text(0x268c), the_x, 0x73, 0, 0xc1);
+    x_4 = draw_panel_text(load_text(0x268d), the_x, 0x82, 0, 0xc1);
+    x_9 = draw_panel_text(load_text(0x26a4), the_x + 0x48, 0x82, 0, 0xc1);
+    x_6 = draw_panel_text(load_text(0x268f), the_x, 0xa1, 0, 0xc1);
+    x = draw_panel_text(load_text(0x26a5), the_x + 0x7e, 0xa1, 0, 0xc1);
+    x_7 = draw_panel_text(load_text(0x2679), the_x, 0x91, 0, 0xc1);
     if (drivers[page_choice_1].pays_to_drive == 0) {
-        LoadStringA(app_instance, 0x2691, &text_buffer, 0xff);
-        slot15_2 = &text_buffer;
-        x_8 = draw_panel_text(slot15_2, the_x, 0xb4, 0, 0xc1);
-        LoadStringA(app_instance, 0x2692, &text_buffer, 0xff);
-        slot16_2 = &text_buffer;
-        draw_panel_text(slot16_2, x_8 + 5, 0xb4, 0, 100);
-        LoadStringA(app_instance, 0x2693, &text_buffer, 0xff);
-        slot17_2 = &text_buffer;
-        x_8 = draw_panel_text(slot17_2, x_8 + 5, 0xc4, 0, 100);
+        x_8 = draw_panel_text(load_text(0x2691), the_x, 0xb4, 0, 0xc1);
+        draw_panel_text(load_text(0x2692), x_8 + 5, 0xb4, 0, 100);
+        x_8 = draw_panel_text(load_text(0x2693), x_8 + 5, 0xc4, 0, 100);
     }
     else {
         restore_area(0x216, 0x134, 0x4f, 0x2a);
@@ -172,17 +107,11 @@ void draw_driver_offer_page(void)
     draw_text((&country_names)[drivers[page_choice_1].country], x_7 + 5, 0x91, 0
         );
     if (drivers[page_choice_1].team == player_team) {
-        LoadStringA(app_instance, 0x1920, &text_buffer, 0xff);
-        slot18_2 = &text_buffer;
-        draw_text(slot18_2, x24_3, 0x51, 6);
+        draw_text(load_text(0x1920), x24_3, 0x51, 6);
     }
     else {
-        LoadStringA(app_instance, 0x1920, &text_buffer, 0xff);
-        this_slot19 = &text_buffer;
-        draw_text(this_slot19, x24_3, 0x51, 6);
-        LoadStringA(app_instance, 0x1921, &text_buffer, 0xff);
-        slot20_2 = &text_buffer;
-        draw_text(slot20_2, the_x, 0x51, 6);
+        draw_text(load_text(0x1920), x24_3, 0x51, 6);
+        draw_text(load_text(0x1921), the_x, 0x51, 6);
     }
     load_helmet(page_choice_1);
     draw_picture(0, the_x + 0xc9, 0x38, 0x40, 0x40, scratch_buffer);
@@ -201,9 +130,7 @@ void draw_driver_offer_page(void)
             draw_text(&team_names + 0x104, x_9 + 5, 0x82, 0);
         }
         else {
-            LoadStringA(app_instance, 0x2737, &text_buffer, 0xff);
-            slot21_2 = &text_buffer;
-            draw_text(slot21_2, x_9 + 5, 0x82, 0);
+            draw_text(load_text(0x2737), x_9 + 5, 0x82, 0);
         }
     }
     else {
@@ -213,19 +140,13 @@ void draw_driver_offer_page(void)
     }
     switch (page_choice_3) {
     case 0:
-        LoadStringA(app_instance, 0x13e, &text_buffer, 0xff);
-        slot22_2 = &text_buffer;
-        strcpy(this_text, slot22_2);
+        strcpy(this_text, load_text(0x13e));
         break;
     case 1:
-        LoadStringA(app_instance, 0x13f, &text_buffer, 0xff);
-        slot23_2 = &text_buffer;
-        strcpy(this_text, slot23_2);
+        strcpy(this_text, load_text(0x13f));
         break;
     case 2:
-        LoadStringA(app_instance, 0x136, &text_buffer, 0xff);
-        slot24_2 = &text_buffer;
-        strcpy(this_text, slot24_2);
+        strcpy(this_text, load_text(0x136));
         break;
     }
     if (drivers[page_choice_1].team != player_team) {
@@ -234,31 +155,21 @@ void draw_driver_offer_page(void)
     if (drivers[page_choice_1].absence_races != 0) {
         k = draw_text(", ", k, 100, 0) + 4;
         if (drivers[page_choice_1].absence_cause == 0) {
-            LoadStringA(app_instance, 0x23b3, &text_buffer, 0xff);
-            this_slot25 = &text_buffer;
-            draw_text(this_slot25, k, 100, 0);
+            draw_text(load_text(0x23b3), k, 100, 0);
         }
         else {
-            LoadStringA(app_instance, 0x235e, &text_buffer, 0xff);
-            this_slot26 = &text_buffer;
-            draw_text(this_slot26, k, 100, 0);
+            draw_text(load_text(0x235e), k, 100, 0);
         }
     }
     if (driver_will_not_talk((int)(short)player_team, page_choice_1) != 0) {
         text_colour = 0xdc;
-        LoadStringA(app_instance, 0x1969, &text_buffer, 0xff);
-        this_slot27 = &text_buffer;
-        x_3 = draw_text(this_slot27, 0x1e, 0xf4, 0);
+        x_3 = draw_text(load_text(0x1969), 0x1e, 0xf4, 0);
         text_colour = 0xb;
         draw_text(driver_name(page_choice_1), x_3 + 4, 0xf4, 0);
     }
     else {
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x143, &text_buffer, 0xff);
-        this_slot28 = &text_buffer;
-        draw_text(this_slot28, 0x41, 0xf4, 0);
-        LoadStringA(app_instance, 0x144, &text_buffer, 0xff);
-        this_slot29 = &text_buffer;
-        draw_text(this_slot29, 0x41, 0x103, 0);
+        draw_text(load_text(0x143), 0x41, 0xf4, 0);
+        draw_text(load_text(0x144), 0x41, 0x103, 0);
     }
 }

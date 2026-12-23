@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043fca0.
 
+#include "text.h"
 #include "driver.h"
 
 extern char draw_driver_nationality_panel[];
@@ -29,13 +30,10 @@ void show_driver_nationality_panel(void)
     int x;
     int i;
     int local_1;
-    int format_2;
 
     i = 0;
     load_file("flagpics.edy", graphics_buffer, 0xc000);
-    LoadStringA(app_instance, 0x11b2, (int)text_buffer, 0xff);
-    format_2 = (int)text_buffer;
-    sprintf((int)the_title, format_2, driver_name(page_choice_2));
+    sprintf((int)the_title, load_text(0x11b2), driver_name(page_choice_2));
     nationality_before = drivers[page_choice_2].country;
     chosen_nationality = nationality_before;
     open_panel((int)the_title, 0x1a8, 0x180, 8, (int)draw_driver_nationality_panel, (int)driver_nationality_panel_action);

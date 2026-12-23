@@ -3,14 +3,15 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "sponsor.h"
 #include "team.h"
 
 extern unsigned char zone_class_is_open;
 extern unsigned int page_choice_2;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern int app_instance;
 extern unsigned int pressed_key;
@@ -32,14 +33,6 @@ int show_advice_panel(int advice);
 
 void show_sponsor_zones_page(int transfer_came)
 {
-    char *this_slot3;
-    char *the_title;
-    char *this_slot2;
-    char *title_3;
-    char *this_slot1;
-    char *title_2;
-    char *this_slot0;
-    char *title_a;
     int the_money_left;
     unsigned int a;
     int local_y;
@@ -50,11 +43,7 @@ void show_sponsor_zones_page(int transfer_came)
     a = 0;
     this_count = 0;
     if (transfer_came == 0) {
-        LoadStringA(app_instance, 0x18bb, &title_buffer, 0xff);
-        title_a = &title_buffer;
-        LoadStringA(app_instance, 0x3b15, &text_buffer, 0xff);
-        this_slot0 = &text_buffer;
-        show_message(main_window, this_slot0, title_a, 0);
+        show_message(main_window, load_text(0x3b15), load_title(0x18bb), 0);
     }
     else {
         (&zone_class_is_open)[4] = 0;
@@ -101,25 +90,13 @@ void show_sponsor_zones_page(int transfer_came)
         add_icon_bar();
         show_page(0);
         if ((&zone_class_is_open)[4] == 0) {
-            LoadStringA(app_instance, 0x1ef1, &title_buffer, 0xff);
-            title_2 = &title_buffer;
-            LoadStringA(app_instance, 0x1fa9, &text_buffer, 0xff);
-            this_slot1 = &text_buffer;
-            show_message(main_window, this_slot1, title_2, 0);
+            show_message(main_window, load_text(0x1fa9), load_title(0x1ef1), 0);
         }
         else if (this_count == 0) {
-            LoadStringA(app_instance, 0x1ef1, &title_buffer, 0xff);
-            title_3 = &title_buffer;
-            LoadStringA(app_instance, 0x2390, &text_buffer, 0xff);
-            this_slot2 = &text_buffer;
-            show_message(main_window, this_slot2, title_3, 0);
+            show_message(main_window, load_text(0x2390), load_title(0x1ef1), 0);
         }
         else {
-            LoadStringA(app_instance, 0x1ef1, &title_buffer, 0xff);
-            the_title = &title_buffer;
-            LoadStringA(app_instance, 0x1faa, &text_buffer, 0xff);
-            this_slot3 = &text_buffer;
-            show_message(main_window, this_slot3, the_title, 0);
+            show_message(main_window, load_text(0x1faa), load_title(0x1ef1), 0);
         }
         show_advice_panel(0x22);
         pressed_key = 0;

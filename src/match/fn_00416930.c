@@ -3,10 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int page_subject;
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
@@ -20,27 +21,14 @@ void draw_pick_driver_to_view_panel(void)
     int colour_2;
     int count_8;
     int team_2;
-    int text_3;
-    int text_4;
-    int text_5;
-    int the_text;
-    int text_2;
 
     team_2 = 0;
     count_8 = 0;
     frame_controls(2, panel_control_count - 1, 1);
-    LoadStringA(app_instance, 0x1915, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    draw_panel_text(text_2, 0x14, 0x24, 0, 0xdc);
-    LoadStringA(app_instance, 0x134, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_panel_text(the_text, 0xb4, 0x24, 0, 0xdc);
-    LoadStringA(app_instance, 0x135, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    draw_panel_text(text_3, 0x140, 0x24, 0, 0xdc);
-    LoadStringA(app_instance, 0x136, &text_buffer, 0xff);
-    text_4 = (int)&text_buffer;
-    draw_panel_text(text_4, 0x1cc, 0x24, 0, 0xdc);
+    draw_panel_text(load_text(0x1915), 0x14, 0x24, 0, 0xdc);
+    draw_panel_text(load_text(0x134), 0xb4, 0x24, 0, 0xdc);
+    draw_panel_text(load_text(0x135), 0x140, 0x24, 0, 0xdc);
+    draw_panel_text(load_text(0x136), 0x1cc, 0x24, 0, 0xdc);
     for (; team_2 < 0xd; team_2 = team_2 + 1) {
         if (teams[team_2].control != 2) {
             if (team_2 == page_subject) {
@@ -59,7 +47,5 @@ void draw_pick_driver_to_view_panel(void)
             count_8 = count_8 + 1;
         }
     }
-    LoadStringA(app_instance, 0x1916, &text_buffer, 0xff);
-    text_5 = (int)&text_buffer;
-    draw_panel_text(text_5, 0x14, 0x154, 0, 0xdc);
+    draw_panel_text(load_text(0x1916), 0x14, 0x154, 0, 0xdc);
 }

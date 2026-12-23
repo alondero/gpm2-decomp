@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005274b0.
 
+#include "text.h"
 #include "popup.h"
 
 extern char draw_car_out_panel[];
@@ -26,8 +27,6 @@ extern int strcpy();
 void show_car_out_panel(void)
 {
     char the_title[200];
-    int the_text;
-    int text_2;
 
     if (cars_out_waiting() <= car_out_shown) {
         clear_cars_out();
@@ -57,14 +56,10 @@ void show_car_out_panel(void)
             goto LAB_00527671;
             switch (cars_out[car_out_shown].kind) {
             case 0x1b:
-                LoadStringA(app_instance, 0x2701, (int)text_buffer, 0xff);
-                text_2 = (int)text_buffer;
-                strcpy((int)the_title, text_2);
+                strcpy((int)the_title, load_text(0x2701));
                 break;
             default:
-                LoadStringA(app_instance, 0x26da, (int)text_buffer, 0xff);
-                the_text = (int)text_buffer;
-                strcpy((int)the_title, the_text);
+                strcpy((int)the_title, load_text(0x26da));
                 break;
             }
             open_panel((int)the_title, 0x140, 0x100, 0, (int)draw_car_out_panel, (int)car_out_panel_action);

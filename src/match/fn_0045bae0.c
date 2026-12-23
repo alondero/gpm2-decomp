@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045bae0.
 
+#include "text.h"
 #include "rules.h"
 #include "part.h"
 #include "chassis.h"
@@ -32,16 +33,10 @@ extern int sprintf();
 int fit_part(int team, int seat, int component, int other_part, int show_picture)
 {
     int result_2;
-    int this_format;
     int cost_5;
-    int format;
     int the_component;
-    int this_title;
     int part_index;
-    int title_3;
-    int title;
     char other_name[232];
-    int the_text;
 
     result_2 = 0;
     if (component_has_choice(component) == 0) {
@@ -57,22 +52,14 @@ int fit_part(int team, int seat, int component, int other_part, int show_picture
         return 0;
     }
     if (rules.newest_legal_part[component] < part_index && teams[team].control == 1) {
-        LoadStringA(app_instance, 0x1a50, (int)text_buffer, 0xff);
-        format = (int)text_buffer;
-        sprintf((int)other_name, format, *(int *)(component_names + component * 4));
-        LoadStringA(app_instance, 0x1a51, (int)title_buffer, 0xff);
-        title_3 = (int)title_buffer;
-        if (show_message(main_window, (int)other_name, title_3, 0x104) == 7) {
+        sprintf((int)other_name, load_text(0x1a50), *(int *)(component_names + component * 4));
+        if (show_message(main_window, (int)other_name, load_title(0x1a51), 0x104) == 7) {
             return 0;
         }
     }
     if (take_spare_parts(team, other_part) == 0) {
-        LoadStringA(app_instance, 0x3bb1, (int)text_buffer, 0xff);
-        this_format = (int)text_buffer;
-        sprintf((int)other_name, this_format, *(int *)(component_names + component * 4));
-        LoadStringA(app_instance, 0x1a51, (int)title_buffer, 0xff);
-        title = (int)title_buffer;
-        show_message_box(main_window, (int)other_name, title, 0);
+        sprintf((int)other_name, load_text(0x3bb1), *(int *)(component_names + component * 4));
+        show_message_box(main_window, (int)other_name, load_title(0x1a51), 0);
         return 0;
     }
     cost_5 = parts[(component << 4) + other_part].cost;
@@ -101,11 +88,7 @@ int fit_part(int team, int seat, int component, int other_part, int show_picture
         if (teams[team].control == 1) {
             cost_5 = parts[(component << 4) + other_part].cost;
             if (teams[team].cash < cost_5) {
-                LoadStringA(app_instance, 0x1a53, (int)title_buffer, 0xff);
-                this_title = (int)title_buffer;
-                LoadStringA(app_instance, 0x1a52, (int)text_buffer, 0xff);
-                the_text = (int)text_buffer;
-                show_message(main_window, the_text, this_title, 0);
+                show_message(main_window, load_text(0x1a52), load_title(0x1a53), 0);
             }
         }
     }

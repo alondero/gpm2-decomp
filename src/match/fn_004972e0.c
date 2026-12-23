@@ -9,6 +9,7 @@
 #undef rand
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "rules.h"
 #include "coverage.h"
 #include "lap.h"
@@ -24,8 +25,6 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
-extern int unused_6;
 extern int network_player;
 extern int network_mode;
 extern short focus_car;
@@ -43,7 +42,7 @@ extern short cars_on_track;
 extern short two_cars_view_on;
 extern short DAT_0069cf0e;
 extern short race_index;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern int main_window;
 extern int app_instance;
@@ -81,17 +80,6 @@ int strcpy();
 
 char finish_lap(int car)
 {
-    char *this_slot9;
-    char *slot10_2;
-    char *this_slot8;
-    char *slot7_2;
-    char *slot5_2;
-    char *slot6_2;
-    char *slot4_2;
-    char *slot3_2;
-    char *slot2_2;
-    char *slot1_2;
-    char *slot0_2;
     char text_d[100];
     char text_4[100];
     int k;
@@ -268,20 +256,14 @@ char finish_lap(int car)
                 if ((rand() * this_other_car) / 0x7fff == 0) {
                     cars[this_car].pit_request = 3;
                     report_incident(9, this_car, 0xffffffff);
-                    LoadStringA(app_instance, 0x2309, &text_buffer, 0xff);
-                    slot0_2 = &text_buffer;
-                    sprintf(this_text, slot0_2,
+                    sprintf(this_text, load_text(0x2309),
                         driver_name((int)cars[this_car].driver));
                     if (network_mode != 0) {
-                        LoadStringA(app_instance, 0x2308, &text_buffer, 0xff);
-                        slot1_2 = &text_buffer;
-                        send_race_text(1, 0xfb, main_window, this_text, slot1_2, 0);
+                        send_race_text(1, 0xfb, main_window, this_text, load_text(0x2308), 0);
                     }
                     else {
                         if (race_view_on != 0) {
-                            LoadStringA(app_instance, 0x2308, &text_buffer, 0xff);
-                            slot2_2 = &text_buffer;
-                            show_network_message(main_window, this_text, slot2_2, 0);
+                            show_network_message(main_window, this_text, load_text(0x2308), 0);
                         }
                     }
                     play_commentary(0x3f, 0, 1, (int)drivers[cars[this_car].driver].id, 0, 0, 0);
@@ -468,32 +450,24 @@ lap_valid_done:
             }
             report_incident(8, car, 0xffffffff);
             if (session_track.lap_record_minutes == 9999) {
-                LoadStringA(app_instance, 0x3b98, &text_buffer, 0xff);
-                slot3_2 = &text_buffer;
-                sprintf(text_4, slot3_2, driver_name((int)cars[car].driver),
+                sprintf(text_4, load_text(0x3b98), driver_name((int)cars[car].driver),
                     (int)cars[car].best_minutes,
                     (int)cars[car].best_seconds,
                     (int)cars[car].best_fraction);
             }
             else {
-                LoadStringA(app_instance, 0x23ac, &text_buffer, 0xff);
-                slot4_2 = &text_buffer;
-                sprintf(text_4, slot4_2, driver_name((int)cars[car].driver),
+                sprintf(text_4, load_text(0x23ac), driver_name((int)cars[car].driver),
                     (int)session_track.lap_record_minutes, (int)session_track.lap_record_seconds, (int)session_track.lap_record_fraction,
                     (int)cars[car].best_minutes,
                     (int)cars[car].best_seconds,
                     (int)cars[car].best_fraction);
             }
             if (network_mode != 0) {
-                LoadStringA(app_instance, 0x23ad, &text_buffer, 0xff);
-                slot6_2 = &text_buffer;
-                send_race_text(1, 0xfb, main_window, text_4, slot6_2, 0);
+                send_race_text(1, 0xfb, main_window, text_4, load_text(0x23ad), 0);
             }
             else {
                 if (race_view_on != 0) {
-                    LoadStringA(app_instance, 0x23ad, &text_buffer, 0xff);
-                    slot5_2 = &text_buffer;
-                    show_network_message(main_window, text_4, slot5_2, 0);
+                    show_network_message(main_window, text_4, load_text(0x23ad), 0);
                 }
             }
             current_track.lap_record_minutes = cars[car].best_minutes;
@@ -521,17 +495,13 @@ lap_valid_done:
             (int)session_track.qualifying_record_minutes, (int)session_track.qualifying_record_seconds, (int)session_track.qualifying_record_fraction) != 0)) {
             report_incident(0x11, car, 0xffffffff);
             if (session_track.qualifying_record_minutes == 9999) {
-                LoadStringA(app_instance, 0x3b97, &text_buffer, 0xff);
-                slot7_2 = &text_buffer;
-                sprintf(text_d, slot7_2, driver_name((int)cars[car].driver),
+                sprintf(text_d, load_text(0x3b97), driver_name((int)cars[car].driver),
                     (int)cars[car].best_minutes,
                     (int)cars[car].best_seconds,
                     (int)cars[car].best_fraction);
             }
             else {
-                LoadStringA(app_instance, 0x3b03, &text_buffer, 0xff);
-                this_slot8 = &text_buffer;
-                sprintf(text_d, this_slot8, driver_name((int)cars[car].driver),
+                sprintf(text_d, load_text(0x3b03), driver_name((int)cars[car].driver),
                     (int)session_track.qualifying_record_minutes, (int)session_track.qualifying_record_seconds, (int)session_track.qualifying_record_fraction,
                     (int)cars[car].best_minutes,
                     (int)cars[car].best_seconds,
@@ -539,18 +509,14 @@ lap_valid_done:
             }
             lap_record_broken = 1;
             if (network_mode != 0) {
-                LoadStringA(app_instance, 0x23ad, &text_buffer, 0xff);
-                slot10_2 = &text_buffer;
-                send_race_text(1, 0xfb, main_window, text_d, slot10_2, 0);
+                send_race_text(1, 0xfb, main_window, text_d, load_text(0x23ad), 0);
             }
             else {
                 if (race_view_on != 0) {
                     play_commentary(0x49, 0, 0xb,
                         (int)drivers[cars[car].driver].id, 0, 0, 0
                         );
-                    LoadStringA(app_instance, 0x23ad, &text_buffer, 0xff);
-                    this_slot9 = &text_buffer;
-                    show_network_message(main_window, text_d, this_slot9, 0);
+                    show_network_message(main_window, text_d, load_text(0x23ad), 0);
                 }
             }
             current_track.qualifying_record_minutes = cars[car].best_minutes;

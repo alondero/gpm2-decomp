@@ -18,7 +18,6 @@ int sprintf();
 
 void draw_focus_car_row(int row, int redraw)
 {
-    int columnbase_7;
     int this_carid;
     int shade_a;
     int j;
@@ -32,13 +31,7 @@ void draw_focus_car_row(int row, int redraw)
     else {
         i = 0x23;
     }
-    if (row >= 0xd) {
-        columnbase_7 = (row - 0xd) * 0x10;
-    }
-    else {
-        columnbase_7 = row << 4;
-    }
-    j = columnbase_7 + 0x24;
+    j = (row >= 0xd ? (row - 0xd) * 0x10 : row << 4) + 0x24;
     sprintf(the_text, "%d", car_number(this_carid));
     if (focus_choice == row) {
         text_colour = 'd';

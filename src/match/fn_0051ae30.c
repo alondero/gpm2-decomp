@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051ae30.
 
+#include "text.h"
 #include "car.h"
 #include "team.h"
 
@@ -20,19 +21,6 @@ extern int strcpy();
 
 void draw_qualifying_list(void)
 {
-    int flag_p;
-    int local_7;
-    int text_h;
-    int text_8;
-    int text_g;
-    int text_7;
-    int text_f;
-    int text_6;
-    int text_e;
-    int text_5;
-    int text_d;
-    int text_4;
-    int flag;
     int j;
     int this_car;
     int this_other_car;
@@ -48,13 +36,7 @@ void draw_qualifying_list(void)
 
     for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
         local_1[this_other_car] = this_other_car;
-        if (cars[this_other_car].status == session_type || cars[this_other_car].status == session_type + 0x14) {
-            flag = 1;
-        }
-        else {
-            flag = 0;
-        }
-        if (flag == 0) {
+        if ((cars[this_other_car].status == session_type || cars[this_other_car].status == session_type + 0x14) == 0) {
             local_d8[this_other_car] = 0x7fffffff;
         }
         else {
@@ -80,39 +62,19 @@ void draw_qualifying_list(void)
         }
     }
     text_colour = 0xa;
-    LoadStringA(app_instance, 0x2339, (int)text_buffer, 0xff);
-    text_4 = (int)text_buffer;
-    draw_centred_text(text_4, 0x140, 0x3f, 9);
+    draw_centred_text(load_text(0x2339), 0x140, 0x3f, 9);
     text_colour = 0xe0;
-    LoadStringA(app_instance, 0x2339, (int)text_buffer, 0xff);
-    text_d = (int)text_buffer;
-    draw_centred_text(text_d, 0x140, 0x3d, 9);
+    draw_centred_text(load_text(0x2339), 0x140, 0x3d, 9);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1b99, (int)text_buffer, 0xff);
-    text_5 = (int)text_buffer;
-    draw_text(text_5, 7, 0x88, 0);
-    LoadStringA(app_instance, 0x1b99, (int)text_buffer, 0xff);
-    text_e = (int)text_buffer;
-    draw_text(text_e, 0x145, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9a, (int)text_buffer, 0xff);
-    text_6 = (int)text_buffer;
-    draw_text(text_6, 0x8e, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9a, (int)text_buffer, 0xff);
-    text_f = (int)text_buffer;
-    draw_text(text_f, 0x1cc, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9b, (int)text_buffer, 0xff);
-    text_7 = (int)text_buffer;
-    draw_text(text_7, 0xe4, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9b, (int)text_buffer, 0xff);
-    text_g = (int)text_buffer;
-    draw_text(text_g, 0x223, 0x88, 0);
+    draw_text(load_text(0x1b99), 7, 0x88, 0);
+    draw_text(load_text(0x1b99), 0x145, 0x88, 0);
+    draw_text(load_text(0x1b9a), 0x8e, 0x88, 0);
+    draw_text(load_text(0x1b9a), 0x1cc, 0x88, 0);
+    draw_text(load_text(0x1b9b), 0xe4, 0x88, 0);
+    draw_text(load_text(0x1b9b), 0x223, 0x88, 0);
     if (session_type == 5) {
-        LoadStringA(app_instance, 0x1b9c, (int)text_buffer, 0xff);
-        text_8 = (int)text_buffer;
-        draw_text(text_8, 0x125, 0x88, 0);
-        LoadStringA(app_instance, 0x1b9c, (int)text_buffer, 0xff);
-        text_h = (int)text_buffer;
-        draw_text(text_h, 0x263, 0x88, 0);
+        draw_text(load_text(0x1b9c), 0x125, 0x88, 0);
+        draw_text(load_text(0x1b9c), 0x263, 0x88, 0);
     }
     if (session_type < 5) {
     }
@@ -124,24 +86,12 @@ void draw_qualifying_list(void)
         else {
             a = 7;
         }
-        if (this_other_car >= 0xd) {
-            local_7 = this_other_car - 0xd << 4;
-        }
-        else {
-            local_7 = this_other_car << 4;
-        }
-        h = local_7 + 0x98;
+        h = (this_other_car >= 0xd ? this_other_car - 0xd << 4 : this_other_car << 4) + 0x98;
         this_car = local_1[this_other_car];
         if ((race_flags & 8) != 0 && (this_car < 0 || this_car > 0xb)) {
             continue;
         }
-        if (cars[this_car].status == session_type || cars[this_car].status == session_type + 0x14) {
-            flag_p = 1;
-        }
-        else {
-            flag_p = 0;
-        }
-        if (flag_p == 0) {
+        if ((cars[this_car].status == session_type || cars[this_car].status == session_type + 0x14) == 0) {
             continue;
         }
         text_colour = 0xb;

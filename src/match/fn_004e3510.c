@@ -9,6 +9,7 @@
 #undef sprintf
 #undef strcat
 #undef strcpy
+#include "text.h"
 #include "engine.h"
 #include "track.h"
 #include "staff.h"
@@ -21,9 +22,9 @@ extern unsigned char engineer_names;
 extern unsigned char designer_names;
 extern unsigned char commercial_manager_names;
 extern unsigned char manufacturer_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern unsigned char *country_names;
@@ -47,27 +48,6 @@ int strcpy();
 
 void draw_personnel_summary_page(void)
 {
-    char *slot18_2;
-    char *this_slot19;
-    char *slot17_2;
-    char *slot16_2;
-    char *slot15_2;
-    char *slot14_2;
-    char *slot13_2;
-    char *slot12_2;
-    char *slot11_2;
-    char *slot10_2;
-    char *slot9_2;
-    char *this_slot8;
-    char *slot7_2;
-    char *slot6_2;
-    char *slot5_2;
-    char *slot4_2;
-    char *slot3_2;
-    char *slot2_2;
-    char *slot1_2;
-    char *slot0_2;
-    char *slot20_2;
     int local_2;
     unsigned int unread_2;
     int this_loopj;
@@ -81,57 +61,31 @@ void draw_personnel_summary_page(void)
     switchi_2 = 0;
     draw_page_background(0x39);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x3b3b, &title_buffer, 0xff);
-    slot20_2 = &title_buffer;
-    LoadStringA(app_instance, 0x3b3a, &text_buffer, 0xff);
-    slot0_2 = &text_buffer;
-    draw_text_pair(slot0_2, slot20_2, 0x2d, 0x38);
+    draw_text_pair(load_text(0x3b3a), load_title(0x3b3b), 0x2d, 0x38);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x22c3, &text_buffer, 0xff);
-    slot1_2 = &text_buffer;
-    draw_text(slot1_2, 0xa7, 0x79, 0);
-    LoadStringA(app_instance, 0x22c4, &text_buffer, 0xff);
-    slot2_2 = &text_buffer;
-    draw_text(slot2_2, 0x14e, 0x79, 0);
-    LoadStringA(app_instance, 0x22c5, &text_buffer, 0xff);
-    slot3_2 = &text_buffer;
-    draw_text(slot3_2, 0x7e, 0xf8, 0);
-    LoadStringA(app_instance, 0x22c6, &text_buffer, 0xff);
-    slot4_2 = &text_buffer;
-    draw_text(slot4_2, 0x13e, 0xf8, 0);
-    LoadStringA(app_instance, 0x22c7, &text_buffer, 0xff);
-    slot5_2 = &text_buffer;
-    draw_text(slot5_2, 0x129, 0x177, 0);
-    LoadStringA(app_instance, 100, &text_buffer, 0xff);
-    slot6_2 = &text_buffer;
-    draw_text(slot6_2, 0x32, 0x5a, 0);
-    LoadStringA(app_instance, 0x65, &text_buffer, 0xff);
-    slot7_2 = &text_buffer;
-    draw_text(slot7_2, 0x121, 0x5a, 0);
+    draw_text(load_text(0x22c3), 0xa7, 0x79, 0);
+    draw_text(load_text(0x22c4), 0x14e, 0x79, 0);
+    draw_text(load_text(0x22c5), 0x7e, 0xf8, 0);
+    draw_text(load_text(0x22c6), 0x13e, 0xf8, 0);
+    draw_text(load_text(0x22c7), 0x129, 0x177, 0);
+    draw_text(load_text(100), 0x32, 0x5a, 0);
+    draw_text(load_text(0x65), 0x121, 0x5a, 0);
     the_ypos = 0x78;
     for (this_loopj = 0; this_loopj < 5; this_loopj = this_loopj + 1) {
         the_ypos = the_ypos + 0x14;
-        LoadStringA(app_instance, this_loopj + 0x66, &text_buffer, 0xff);
-        this_slot8 = &text_buffer;
-        draw_text(this_slot8, 0x31, the_ypos, 0);
+        draw_text(load_text(this_loopj + 0x66), 0x31, the_ypos, 0);
     }
     the_ypos = 0xf8;
     for (this_loopj = 0; this_loopj < 3; this_loopj = this_loopj + 1) {
         the_ypos = the_ypos + 0x14;
-        LoadStringA(app_instance, this_loopj + 0x6b, &text_buffer, 0xff);
-        slot9_2 = &text_buffer;
-        draw_text(slot9_2, 0x31, the_ypos, 0);
+        draw_text(load_text(this_loopj + 0x6b), 0x31, the_ypos, 0);
     }
     the_ypos = 0x146;
     for (this_loopj = 0; this_loopj < 3; this_loopj = this_loopj + 1) {
         the_ypos = the_ypos + 0x14;
-        LoadStringA(app_instance, this_loopj + 0x6e, &text_buffer, 0xff);
-        slot10_2 = &text_buffer;
-        draw_text(slot10_2, 0x31, the_ypos, 0);
+        draw_text(load_text(this_loopj + 0x6e), 0x31, the_ypos, 0);
     }
-    LoadStringA(app_instance, 0x71, &text_buffer, 0xff);
-    slot11_2 = &text_buffer;
-    draw_text(slot11_2, 0x129, 0x158, 0);
+    draw_text(load_text(0x71), 0x129, 0x158, 0);
     text_colour = 0xdc;
     for (switchi_2 = 0; switchi_2 < 0xf; switchi_2 = switchi_2 + 1) {
         engine_seasons_8 = -1;
@@ -157,9 +111,7 @@ void draw_personnel_summary_page(void)
             if (0 < designers[local_2].contract_left) {
                 local_2 = (unsigned int)teams[page_choice_1].contracts[0].person;
                 if (local_2 == 0x21) {
-                    LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
-                    slot12_2 = &text_buffer;
-                    strcpy(trimmed_2, slot12_2);
+                    strcpy(trimmed_2, load_text(0x21ff));
                 }
                 else if (local_2 == 0x20) {
                     strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x3c6);
@@ -180,9 +132,7 @@ void draw_personnel_summary_page(void)
             if (0 < engineers[local_2].contract_left) {
                 local_2 = (unsigned int)teams[page_choice_1].contracts[1].person;
                 if (local_2 == 0x21) {
-                    LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
-                    slot13_2 = &text_buffer;
-                    strcpy(trimmed_2, slot13_2);
+                    strcpy(trimmed_2, load_text(0x21ff));
                 }
                 else if (local_2 == 0x20) {
                     strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x3fa);
@@ -203,9 +153,7 @@ void draw_personnel_summary_page(void)
             if (0 < mechanics[local_2].contract_left) {
                 local_2 = (unsigned int)teams[page_choice_1].contracts[2].person;
                 if (local_2 == 0x21) {
-                    LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
-                    slot14_2 = &text_buffer;
-                    strcpy(trimmed_2, slot14_2);
+                    strcpy(trimmed_2, load_text(0x21ff));
                 }
                 else if (local_2 == 0x20) {
                     strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x42e);
@@ -226,9 +174,7 @@ void draw_personnel_summary_page(void)
             if (0 < commercial_managers[local_2].contract_left) {
                 local_2 = (unsigned int)teams[page_choice_1].contracts[3].person;
                 if (local_2 == 0x21) {
-                    LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
-                    slot15_2 = &text_buffer;
-                    strcpy(trimmed_2, slot15_2);
+                    strcpy(trimmed_2, load_text(0x21ff));
                 }
                 else if (local_2 == 0x20) {
                     strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x462);
@@ -259,9 +205,7 @@ void draw_personnel_summary_page(void)
                     [engines[(unsigned int)teams[page_choice_1].engine_races_left].country]);
             }
             else if (0 <= engine_seasons_8) {
-                LoadStringA(app_instance, 0x106a, &text_buffer, 0xff);
-                slot16_2 = &text_buffer;
-                sprintf(trimmed_2, slot16_2, (unsigned int)engine_seasons_8);
+                sprintf(trimmed_2, load_text(0x106a), (unsigned int)engine_seasons_8);
             }
             draw_text(trimmed_3, 0xa5, 0xde, 0);
             draw_text(trimmed_2, 0x14d, 0xde, 0);
@@ -271,25 +215,19 @@ void draw_personnel_summary_page(void)
         case 9:
             local_2 = find_driver(page_choice_1, switchi_2 - 7) - 1;
             if (local_2 < 0) break;
-            LoadStringA(app_instance, 0x22c8, &text_buffer, 0xff);
-            slot17_2 = &text_buffer;
-            sprintf(trimmed_3, slot17_2, driver_name(local_2),
+            sprintf(trimmed_3, load_text(0x22c8), driver_name(local_2),
                 (unsigned int)drivers[local_2].contract_races_left);
             draw_text(trimmed_3, 0x7c, (switchi_2 - 7) * 0x14 + 0x10c, 0);
             the_contract = (unsigned char *)next_contract(page_choice_1, switchi_2 - 7);
             if (the_contract[0x30] != 0) {
                 local_2 = (unsigned int)*the_contract;
                 if (local_2 < 0x4e) {
-                    LoadStringA(app_instance, 0x22c8, &text_buffer, 0xff);
-                    this_slot19 = &text_buffer;
-                    sprintf(trimmed_3, this_slot19, driver_name(local_2), (unsigned int)the_contract[6]);
+                    sprintf(trimmed_3, load_text(0x22c8), driver_name(local_2), (unsigned int)the_contract[6]);
                     draw_text(trimmed_3, 0x143, (switchi_2 - 7) * 0x14 + 0x10c, 0);
                 }
             }
             else {
-                LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
-                slot18_2 = &text_buffer;
-                draw_text(slot18_2, 0x143, (switchi_2 - 7) * 0x14 + 0x10c, 0);
+                draw_text(load_text(0x21ff), 0x143, (switchi_2 - 7) * 0x14 + 0x10c, 0);
             }
             break;
         case 10:

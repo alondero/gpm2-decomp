@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "part.h"
 #include "control.h"
 #include "team.h"
@@ -17,7 +18,7 @@ extern int page_choice_3;
 extern char team_names;
 extern int asking_price;
 extern int panel_handler;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern char panel_text;
@@ -41,15 +42,10 @@ int strcpy();
 void ask_for_technology(void)
 {
     int the_component;
-    int the_text;
     int local_1;
     char text_2[200];
-    int format_b;
-    int format_2;
 
-    LoadStringA(app_instance, 0x12f5, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    strcpy(&panel_text, the_text);
+    strcpy(&panel_text, load_text(0x12f5));
     panel_controls[0].key = 0x6e;
     panel_controls[0].underline_width = label_letter_width(panel_text);
     enable_control(0, 0);
@@ -63,9 +59,7 @@ void ask_for_technology(void)
         else {
             local_1 = parts[(unsigned int)(unsigned char)(&part_count)[page_choice_3] + page_choice_3 * 0x10 - 1].cost;
         }
-        LoadStringA(app_instance, 0x1f3b, &text_buffer, 0xff);
-        format_2 = (int)&text_buffer;
-        sprintf(text_2, format_2,
+        sprintf(text_2, load_text(0x1f3b),
             &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
             prefixed_money_text("", local_1));
         text_colour = 0xb;
@@ -74,9 +68,7 @@ void ask_for_technology(void)
         asking_price = local_1;
     }
     else {
-        LoadStringA(app_instance, 0x1f3d, &text_buffer, 0xff);
-        format_b = (int)&text_buffer;
-        sprintf(text_2, format_b,
+        sprintf(text_2, load_text(0x1f3d),
             &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
             (&component_names)[the_component]);
         text_colour = 0xb;

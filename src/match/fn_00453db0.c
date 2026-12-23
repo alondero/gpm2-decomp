@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern short page_context;
 extern short race_index;
 extern unsigned char season_number;
-extern char text_buffer;
+extern char text_buffer[];
 extern int control_pictures;
 extern short player_team;
 extern int page_button_pictures;
@@ -30,7 +31,6 @@ void show_internals_page(void)
 {
     HCURSOR local_pad;
     int i;
-    char *hCursor;
 
     local_pad = SetCursor(LoadCursorA((HINSTANCE)0x0, (LPCSTR)0x7f02));
     control_pictures = page_button_pictures;
@@ -46,9 +46,7 @@ void show_internals_page(void)
     }
     else {
         add_control(0, "", 0x23a, 0x167, 4, 0x6c, 0, 0xfffffff7, 0);
-        LoadStringA(app_instance, 0x19e7, &text_buffer, 0xff);
-        hCursor = &text_buffer;
-        add_control(0, hCursor, 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
+        add_control(0, load_text(0x19e7), 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
         disable_control(control_count - 1);
     }
     if ((page_context == 5) || (page_context == 7)) {

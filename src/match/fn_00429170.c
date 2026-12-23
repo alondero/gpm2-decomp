@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00429170.
 
+#include "text.h"
 #include "driver.h"
 #include "team.h"
 
@@ -33,14 +34,6 @@ extern int sprintf();
 
 void signing_panel_action(void)
 {
-    int the_text;
-    int this_title;
-    int title;
-    int this_format;
-    int text;
-    int title_3;
-    int the_title;
-    int format;
     int team_3;
     int this_amount;
     char this_text[352];
@@ -49,12 +42,8 @@ void signing_panel_action(void)
     if (panel_control == 0) {
         if (driver_can_be_approached(offered_driver) == 0) {
             sign_next_contract();
-            LoadStringA(app_instance, 0x220f, (int)text_buffer, 0xff);
-            format = (int)text_buffer;
-            sprintf((int)this_text, format, driver_name(offered_driver));
-            LoadStringA(app_instance, 0x1b6c, (int)title_buffer, 0xff);
-            the_title = (int)title_buffer;
-            show_message(main_window, (int)this_text, the_title, 0);
+            sprintf((int)this_text, load_text(0x220f), driver_name(offered_driver));
+            show_message(main_window, (int)this_text, load_title(0x1b6c), 0);
             close_panel(4);
             load_team_drivers_page();
             return;
@@ -89,11 +78,7 @@ void signing_panel_action(void)
         }
         else {
             close_panel(0);
-            LoadStringA(app_instance, 0x2264, (int)title_buffer, 0xff);
-            title_3 = (int)title_buffer;
-            LoadStringA(app_instance, 0x2419, (int)text_buffer, 0xff);
-            text = (int)text_buffer;
-            show_message(main_window, text, title_3, 0);
+            show_message(main_window, load_text(0x2419), load_title(0x2264), 0);
         }
     }
     else {
@@ -110,19 +95,11 @@ void signing_panel_action(void)
                     if (teams[team_3].cash > this_amount) {
                         book_payment(team_3, 0xe, this_amount);
                         sign_next_contract();
-                        LoadStringA(app_instance, 0x220f, (int)text_buffer, 0xff);
-                        this_format = (int)text_buffer;
-                        sprintf((int)this_text, this_format, driver_name(offered_driver));
-                        LoadStringA(app_instance, 0x1b6c, (int)title_buffer, 0xff);
-                        title = (int)title_buffer;
-                        show_message(main_window, (int)this_text, title, 0);
+                        sprintf((int)this_text, load_text(0x220f), driver_name(offered_driver));
+                        show_message(main_window, (int)this_text, load_title(0x1b6c), 0);
                     }
                     else {
-                        LoadStringA(app_instance, 0x2264, (int)title_buffer, 0xff);
-                        this_title = (int)title_buffer;
-                        LoadStringA(app_instance, 0x2419, (int)text_buffer, 0xff);
-                        the_text = (int)text_buffer;
-                        show_message(main_window, the_text, this_title, 0);
+                        show_message(main_window, load_text(0x2419), load_title(0x2264), 0);
                     }
                 }
                 else {

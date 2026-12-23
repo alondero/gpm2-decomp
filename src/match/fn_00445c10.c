@@ -3,10 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern int page_choice_1;
 extern int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int panel_x;
 extern int app_instance;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
@@ -15,19 +16,13 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 
 void draw_swap_drivers_prompt(void)
 {
-    int text;
-    int the_text;
 
     shade_area(panel_x + 0x14, panel_y + 0x20, 400, 0xf, 0x400);
     if (page_choice_1 == 0) {
-        LoadStringA(app_instance, 0x1250, &text_buffer, 0xff);
-        text = (int)&text_buffer;
-        draw_panel_text(text, 0x14, 0x20, 0, 0xdc);
+        draw_panel_text(load_text(0x1250), 0x14, 0x20, 0, 0xdc);
     }
     else {
-        LoadStringA(app_instance, 0x1251, &text_buffer, 0xff);
-        the_text = (int)&text_buffer;
-        draw_panel_text(the_text, 0x14, 0x20, 0, 0xdc);
+        draw_panel_text(load_text(0x1251), 0x14, 0x20, 0, 0xdc);
     }
     show_area(panel_x + 0x14, panel_y + 0x20, 400, 0xf);
 }

@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "team.h"
 #include "window.h"
 
@@ -12,7 +13,7 @@ extern char currency_glyph;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -25,16 +26,6 @@ int sprintf();
 
 void draw_insurance_page(void)
 {
-    char *this_row_format;
-    char *row3_7;
-    char *this_row2;
-    char *this_row1;
-    char *the_fallback;
-    char *the_label3;
-    char *the_label2;
-    char *the_label1;
-    char *the_heading2;
-    char *the_heading1;
     int the_loop;
     int the_position;
     int width_9;
@@ -42,43 +33,23 @@ void draw_insurance_page(void)
 
     the_position = 0x172;
     draw_page_background(0x19);
-    LoadStringA(app_instance, 0x3afe, &text_buffer, 0xff);
-    the_heading1 = &text_buffer;
-    width_9 = draw_panel_text(the_heading1, 0x1e, 0x40, 4, 0xb) + 10;
-    LoadStringA(app_instance, 0x17c0, &text_buffer, 0xff);
-    the_heading2 = &text_buffer;
-    draw_panel_text(the_heading2, width_9, 0x40, 6, 0xb);
-    LoadStringA(app_instance, 0x2234, &text_buffer, 0xff);
-    the_label1 = &text_buffer;
-    draw_panel_text(the_label1, 0x22, 0x68, 0, 100);
-    LoadStringA(app_instance, 0x2235, &text_buffer, 0xff);
-    the_label2 = &text_buffer;
-    draw_panel_text(the_label2, 0x22, 0x9a, 0, 100);
-    LoadStringA(app_instance, 0x2236, &text_buffer, 0xff);
-    the_label3 = &text_buffer;
-    draw_panel_text(the_label3, 0x22, 0xcc, 0, 100);
+    width_9 = draw_panel_text(load_text(0x3afe), 0x1e, 0x40, 4, 0xb) + 10;
+    draw_panel_text(load_text(0x17c0), width_9, 0x40, 6, 0xb);
+    draw_panel_text(load_text(0x2234), 0x22, 0x68, 0, 100);
+    draw_panel_text(load_text(0x2235), 0x22, 0x9a, 0, 100);
+    draw_panel_text(load_text(0x2236), 0x22, 0xcc, 0, 100);
     draw_panel_text(driver_name(page_choice_1), 0x22, 0x7c, 0, 100);
     draw_panel_text(driver_name(page_choice_2), 0x22, 0xae, 0, 100);
     if (0 <= page_choice_3) {
         draw_panel_text(driver_name(page_choice_3), 0x22, 0xe0, 0, 100);
     }
     else {
-        LoadStringA(app_instance, 0x85c, &text_buffer, 0xff);
-        the_fallback = &text_buffer;
-        draw_panel_text(the_fallback, 0x22, 0xe0, 0, 100);
+        draw_panel_text(load_text(0x85c), 0x22, 0xe0, 0, 100);
     }
-    LoadStringA(app_instance, 0x2237, &text_buffer, 0xff);
-    this_row1 = &text_buffer;
-    draw_panel_text(this_row1, 0x56, 0x54, 0, 0xdc);
-    LoadStringA(app_instance, 0x2238, &text_buffer, 0xff);
-    this_row2 = &text_buffer;
-    draw_panel_text(this_row2, 0xb5, 0x54, 0, 0xdc);
-    LoadStringA(app_instance, 0x2239, &text_buffer, 0xff);
-    row3_7 = &text_buffer;
-    draw_panel_text(row3_7, 0x10b, 0x54, 0, 0xdc);
-    LoadStringA(app_instance, 0x223a, &text_buffer, 0xff);
-    this_row_format = &text_buffer;
-    sprintf(text_9, this_row_format, (unsigned int)(unsigned char)currency_glyph);
+    draw_panel_text(load_text(0x2237), 0x56, 0x54, 0, 0xdc);
+    draw_panel_text(load_text(0x2238), 0xb5, 0x54, 0, 0xdc);
+    draw_panel_text(load_text(0x2239), 0x10b, 0x54, 0, 0xdc);
+    sprintf(text_9, load_text(0x223a), (unsigned int)(unsigned char)currency_glyph);
     draw_panel_text(text_9, 0x161, 0x54, 0, 0xdc);
     the_position = 0x36;
     text_colour = 0xb;

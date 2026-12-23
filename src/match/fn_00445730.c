@@ -3,13 +3,14 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "driver.h"
 
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
 extern unsigned int panel_x;
@@ -31,7 +32,6 @@ void show_swap_drivers_panel(void)
     int the_right;
     int this_loop;
     unsigned char *out_2;
-    char *the_title_format;
     int top_6;
     int the_saved_type;
 
@@ -50,9 +50,7 @@ void show_swap_drivers_panel(void)
     }
     control_pictures = page_button_pictures;
     load_file("abort.edy", control_pictures, 0x3de0);
-    LoadStringA(app_instance, 0x1249, &text_buffer, 0xff);
-    the_title_format = &text_buffer;
-    open_panel(the_title_format, 0x260, 0x168, 0, draw_swap_drivers_panel, swap_drivers_panel_action);
+    open_panel(load_text(0x1249), 0x260, 0x168, 0, draw_swap_drivers_panel, swap_drivers_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     panel_flags = panel_flags | 0x20;

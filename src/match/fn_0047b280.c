@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "sponsor.h"
 #include "control.h"
 #include "team.h"
@@ -12,9 +13,9 @@ extern char chosen_offer;
 extern unsigned char offer_sponsors;
 extern char offer_amounts;
 extern int page_choice_3;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
-extern char title_buffer;
+extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int panel_width;
@@ -41,10 +42,7 @@ int restore_area(int x, int y, int width, int height);
 void show_sponsor_offers_panel(void)
 {
     int i = 0;
-    int text_3;
-    unsigned int title_8;
     int local_8;
-    int title_9;
     int this_count = 0;
     unsigned int key[16] = {
         0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
@@ -84,11 +82,7 @@ void show_sponsor_offers_panel(void)
         }
     }
     if (this_count == 0) {
-        LoadStringA(app_instance, 0x1ef1, &title_buffer, 0xff);
-        title_8 = (int)&title_buffer;
-        LoadStringA(app_instance, 0x1f72, &text_buffer, 0xff);
-        text_3 = (int)&text_buffer;
-        show_message(main_window, text_3, title_8, 0);
+        show_message(main_window, load_text(0x1f72), load_title(0x1ef1), 0);
         disable_control(find_control(page_choice_3));
         restore_area(*(unsigned int *)(&sponsor_zone_x + page_choice_3 * 4),
             *(unsigned int *)(&sponsor_zone_y + page_choice_3 * 4),
@@ -101,9 +95,7 @@ void show_sponsor_offers_panel(void)
     }
     else {
         chosen_offer = 0;
-        LoadStringA(app_instance, 0x18a6, &text_buffer, 0xff);
-        title_9 = (int)&text_buffer;
-        open_panel(title_9, 0x140, 0x180, 4, draw_sponsor_offers_panel, sponsor_offers_panel_action);
+        open_panel(load_text(0x18a6), 0x140, 0x180, 4, draw_sponsor_offers_panel, sponsor_offers_panel_action);
         add_panel_buttons(2);
         for (i = 0; i < 10; i = i + 1) {
             add_panel_hotspot((&offer_sponsors)[i], 0x12, i * 0x12 + 0x32, panel_width - 0x24, 0x12);

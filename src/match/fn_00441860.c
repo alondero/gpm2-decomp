@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "engine.h"
 #include "staff.h"
 
@@ -11,7 +12,7 @@ extern int unused_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int panel_x;
 extern int app_instance;
 extern int panel_width;
@@ -25,7 +26,6 @@ int add_customise_buttons(unsigned char buttons);
 
 void show_quality_ratings_panel(void)
 {
-    int title;
 
     int value_2;
 
@@ -47,9 +47,7 @@ void show_quality_ratings_panel(void)
         chosen_value = (int)engines[page_choice_3].quality;
         break;
     }
-    LoadStringA(app_instance, 0x1202, &text_buffer, 0xff);
-    title = (int)&text_buffer;
-    open_panel(title, 0x120, 0x120, 8, draw_quality_ratings_panel, quality_ratings_panel_action);
+    open_panel(load_text(0x1202), 0x120, 0x120, 8, draw_quality_ratings_panel, quality_ratings_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     add_customise_buttons(2);

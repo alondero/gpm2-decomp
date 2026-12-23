@@ -3,13 +3,14 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern int page_choice_1;
 extern int page_choice_3;
 extern int asking_price;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
-extern char title_buffer;
+extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
@@ -28,16 +29,10 @@ int send_news(unsigned int story, unsigned int subject, unsigned int other_subje
 
 void buy_technology_panel_action(void)
 {
-    int the_title;
-    int text;
 
     if (panel_control == 1) {
         close_panel(0);
-        LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-        the_title = (int)&title_buffer;
-        LoadStringA(app_instance, 0x960, &text_buffer, 0xff);
-        text = (int)&text_buffer;
-        show_message(main_window, text, the_title, 0);
+        show_message(main_window, load_text(0x960), load_title(0x1ede), 0);
         if (book_payment((int)player_team, 0x16, asking_price) != 3) {
             copy_better_parts(page_choice_1, (int)player_team, page_choice_3);
             send_acquired_part(page_choice_1, (int)player_team, page_choice_3, 1);

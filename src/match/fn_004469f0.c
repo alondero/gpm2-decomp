@@ -3,11 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern int unused_0;
+extern int unused_1;
 extern unsigned int page_choice_1;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -17,7 +19,6 @@ int draw_scenario_text(int redraw);
 
 void draw_scenarios_panel(void)
 {
-    int the_text;
 
     int i;
 
@@ -28,7 +29,5 @@ void draw_scenarios_panel(void)
             1, i, 0);
     }
     draw_scenario_text(0);
-    LoadStringA(app_instance, 0x1267, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_text(the_text, panel_x + 0x14, panel_y + 0x14, 0);
+    draw_text(load_text(0x1267), panel_x + 0x14, panel_y + 0x14, 0);
 }

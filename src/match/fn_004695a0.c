@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern char seat_page_drivers;
 extern int page_choice_1;
-extern char text_buffer;
+extern char text_buffer[];
 extern int control_pictures;
 extern short player_team;
 extern int page_button_pictures;
@@ -30,14 +31,8 @@ int seat_and_car_page_action(void);
 void show_seat_and_car_page(void)
 {
     int this_graphics;
-    char *this_slot0;
     int the_index;
-    char *this_slot1;
     int result_2;
-    char *this_slot2;
-    char *this_slot4;
-    char *this_slot5;
-    char *this_slot3;
 
     control_pictures = page_button_pictures;
     page_choice_1 = (int)player_team;
@@ -47,24 +42,12 @@ void show_seat_and_car_page(void)
     open_page(draw_seat_and_car_page, seat_and_car_page_action, ignore_key);
     add_control(2, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     add_control(2, "", 0x23a, 0x167, 2, 0x400d, 1, 5, 0);
-    LoadStringA(app_instance, 0x1bfb, &text_buffer, 0xff);
-    this_slot0 = &text_buffer;
-    add_control(2, this_slot0, 6, 0x1a3, 2, 0x31, 0, 0, 0);
-    LoadStringA(app_instance, 0x1bfb, &text_buffer, 0xff);
-    this_slot1 = &text_buffer;
-    add_control(2, this_slot1, 200, 0x1a3, 2, 0x32, 0, 0, 0);
-    LoadStringA(app_instance, 0x1bfb, &text_buffer, 0xff);
-    this_slot2 = &text_buffer;
-    add_control(2, this_slot2, 0x1a4, 0x1a3, 2, 0x33, 0, 0, 0);
-    LoadStringA(app_instance, 0x3ae0, &text_buffer, 0xff);
-    this_slot3 = &text_buffer;
-    add_control(2, this_slot3, 6, 0x182, 2, 0x71, 0, 0, 0);
-    LoadStringA(app_instance, 0x3ae0, &text_buffer, 0xff);
-    this_slot4 = &text_buffer;
-    add_control(2, this_slot4, 200, 0x182, 2, 0x77, 0, 0, 0);
-    LoadStringA(app_instance, 0x3ae0, &text_buffer, 0xff);
-    this_slot5 = &text_buffer;
-    add_control(2, this_slot5, 0x1a4, 0x182, 2, 0x65, 0, 0, 0);
+    add_control(2, load_text(0x1bfb), 6, 0x1a3, 2, 0x31, 0, 0, 0);
+    add_control(2, load_text(0x1bfb), 200, 0x1a3, 2, 0x32, 0, 0, 0);
+    add_control(2, load_text(0x1bfb), 0x1a4, 0x1a3, 2, 0x33, 0, 0, 0);
+    add_control(2, load_text(0x3ae0), 6, 0x182, 2, 0x71, 0, 0, 0);
+    add_control(2, load_text(0x3ae0), 200, 0x182, 2, 0x77, 0, 0, 0);
+    add_control(2, load_text(0x3ae0), 0x1a4, 0x182, 2, 0x65, 0, 0, 0);
     this_graphics = graphics_buffer;
     for (the_index = 0; the_index < 3; the_index = the_index + 1) {
         load_file_block("redbloks.edy", the_index * 0x441 + scratch_buffer, 0x441,

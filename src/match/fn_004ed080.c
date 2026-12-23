@@ -7,12 +7,13 @@
 #include <windows.h>
 #undef sprintf
 #undef strchr
+#include "text.h"
 #include "rules.h"
 #include "track.h"
 
 extern unsigned char roll_row;
 extern int roll_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 extern short current_year;
 extern unsigned int active_control;
@@ -31,11 +32,9 @@ void scroll_calendar_roll(void)
 {
     int zero_2;
     char this_text[52];
-    int format2_2;
     int f;
     int this_row;
     int g;
-    int format1_2;
     f = roll_y;
     this_row = (unsigned int)roll_row;
     zero_2 = 0;
@@ -65,15 +64,11 @@ void scroll_calendar_roll(void)
         draw_control(1, 0);
     }
     sprintf(this_text, "%d ", current_year + 1);
-    LoadStringA(app_instance, 0x22fe, &text_buffer, 0xff);
-    format1_2 = (int)&text_buffer;
-    sprintf(strchr(this_text, 0), "%s", format1_2);
+    sprintf(strchr(this_text, 0), "%s", load_text(0x22fe));
     g = 0x140 - (text_width((int)this_text, 9) >> 1);
     sprintf(this_text, "%d ", current_year + 1);
     g = draw_aligned_text(this_text, g, 0x24, 0xe0, 0, 0);
-    LoadStringA(app_instance, 0x22fe, &text_buffer, 0xff);
-    format2_2 = (int)&text_buffer;
-    draw_aligned_text(format2_2, g, 0x24, 0xb, 0, 0);
+    draw_aligned_text(load_text(0x22fe), g, 0x24, 0xb, 0, 0);
     show_area(0x13, 0x14, 0x24e, 0x28);
     show_area(0x32, 0x3c, 0x24e, 300);
 }

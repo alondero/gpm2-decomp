@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 
 extern int unused_0;
@@ -15,7 +16,7 @@ extern char menu_row;
 extern unsigned short menu_left;
 extern unsigned short menu_top;
 extern unsigned char drop_down_menu;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern int app_instance;
 extern unsigned char toolbar_menu_strings;
@@ -31,7 +32,6 @@ void draw_toolbar_menu_row(int row, int redraw)
     int the_string_id;
     int j;
     int the_width;
-    int text_5;
     int this_picture;
     int the_copy;
 
@@ -51,9 +51,7 @@ void draw_toolbar_menu_row(int row, int redraw)
         draw_shadowed_picture(this_picture, i, j, 0x10, 0x10, &toolbar_menu_pictures);
         text_colour = 10;
     }
-    LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);
-    text_5 = (int)&text_buffer;
-    draw_text(text_5, i + 0x15, j, 0);
+    draw_text(load_text(the_string_id), i + 0x15, j, 0);
     if (redraw != 0) {
         show_area(i, j, the_width, 0x10);
     }

@@ -1,11 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00483730.
 
+#include "text.h"
 #include "track.h"
 #include "course.h"
 #include "control.h"
 #include "car.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern char next_session[];
 extern int prefers_two_cars_page;
 extern int network_player;
@@ -107,26 +111,14 @@ void race_page_action(void)
         int race_speed;
     } packet_2;
     char name_n[100];
-    int text_5;
-    int title_8;
-    int title;
-    int text_a;
     int local_14;
     int unread_9;
     int value_5;
-    int title_9;
     int lap_target_a;
     int control_value;
-    int title_7;
     int local_98;
-    int control_value_j;
-    int control_value_n;
     int the_pace;
     int car_3;
-    int text_3;
-    int title_5;
-    int the_text;
-    int text_4;
 
     unread_9 = 0;
     if (active_control >= 0) {
@@ -282,11 +274,7 @@ void race_page_action(void)
         break;
     case 0x16:
         stop_race_clock();
-        LoadStringA(app_instance, 0x1bf0, (int)title_buffer, 0xff);
-        title_5 = (int)title_buffer;
-        LoadStringA(app_instance, 0x1bef, (int)text_buffer, 0xff);
-        text_a = (int)text_buffer;
-        if (show_message(main_window, text_a, title_5, 1) == 1) {
+        if (show_message(main_window, load_text(0x1bef), load_title(0x1bf0), 1) == 1) {
             close_windows();
             if (session_type == 2) {
                 send_out_qualifiers();
@@ -366,11 +354,7 @@ void race_page_action(void)
     case 0x2a:
         if (leader_lap < 2) {
             stop_race_clock();
-            LoadStringA(app_instance, 0x2303, (int)title_buffer, 0xff);
-            title = (int)title_buffer;
-            LoadStringA(app_instance, 0x2302, (int)text_buffer, 0xff);
-            the_text = (int)text_buffer;
-            show_message(main_window, the_text, title, 0);
+            show_message(main_window, load_text(0x2302), load_title(0x2303), 0);
             if (session_type == 5 && session_started == 0) {
                 break;
             }
@@ -380,13 +364,7 @@ void race_page_action(void)
     case 0x2b:
     case 0x2c:
         stop_race_clock();
-        if (ui_mode == 0xa) {
-            control_value_j = panel_controls[panel_control].value;
-        }
-        else {
-            control_value_j = page_controls[active_control].value;
-        }
-        page_choice_1 = control_value_j - 0x29;
+        page_choice_1 = chosen_value() - 0x29;
         page_context = 1;
         request_race_list_page();
         break;
@@ -457,11 +435,7 @@ void race_page_action(void)
     case 0x19:
     case 0x1c:
         if (cars[focus_car].status >= 8) {
-            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            title_7 = (int)title_buffer;
-            LoadStringA(app_instance, 0x2407, (int)text_buffer, 0xff);
-            text_3 = (int)text_buffer;
-            show_message(main_window, text_3, title_7, 0);
+            show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
             return;
         }
     case 0x2d:
@@ -504,18 +478,10 @@ void race_page_action(void)
                 else {
                     if (cars[focus_car].lap == cars[focus_car].lap_target) {
                         if ((race_flags & 8) != 0) {
-                            LoadStringA(app_instance, 0x1bf2, (int)title_buffer, 0xff);
-                            title_8 = (int)title_buffer;
-                            LoadStringA(app_instance, 0x1bf1, (int)text_buffer, 0xff);
-                            text_4 = (int)text_buffer;
-                            show_message(main_window, text_4, title_8, 0x30);
+                            show_message(main_window, load_text(0x1bf1), load_title(0x1bf2), 0x30);
                         }
                         else {
-                            LoadStringA(app_instance, 0x1bf4, (int)title_buffer, 0xff);
-                            title_9 = (int)title_buffer;
-                            LoadStringA(app_instance, 0x1bf3, (int)text_buffer, 0xff);
-                            text_5 = (int)text_buffer;
-                            show_message(main_window, text_5, title_9, 0x30);
+                            show_message(main_window, load_text(0x1bf3), load_title(0x1bf4), 0x30);
                         }
                         break;
                     }
@@ -532,13 +498,7 @@ void race_page_action(void)
         case 0x2d:
         case 0x2e:
             stop_race_clock();
-            if (ui_mode == 0xa) {
-                control_value_n = panel_controls[panel_control].value;
-            }
-            else {
-                control_value_n = page_controls[active_control].value;
-            }
-            page_choice_1 = control_value_n - 0x29;
+            page_choice_1 = chosen_value() - 0x29;
             page_context = 1;
             request_race_list_page();
             break;

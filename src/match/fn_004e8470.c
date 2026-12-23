@@ -3,13 +3,14 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern short page_context;
 extern int page_choice_1;
-extern char text_buffer;
+extern char text_buffer[];
 extern int control_pictures;
 extern short player_team;
-extern char title_buffer;
+extern char title_buffer[];
 extern int page_button_pictures;
 extern int main_window;
 extern int app_instance;
@@ -25,8 +26,6 @@ int show_past_winners_page(void);
 
 void open_results_page(unsigned int icon)
 {
-    int the_title;
-    int the_message;
 
     control_pictures = page_button_pictures;
     load_file("general.edy", control_pictures, 0x7bc0);
@@ -43,11 +42,7 @@ void open_results_page(unsigned int icon)
         break;
     case 3:
         if ((int)(short)current_year == 0x7cc) {
-            LoadStringA(app_instance, 0x9c5, &title_buffer, 0xff);
-            the_title = (int)&title_buffer;
-            LoadStringA(app_instance, 0x1b92, &text_buffer, 0xff);
-            the_message = (int)&text_buffer;
-            show_message(main_window, the_message, the_title, 0x30);
+            show_message(main_window, load_text(0x1b92), load_title(0x9c5), 0x30);
         }
         else {
             page_context = 0xffff;

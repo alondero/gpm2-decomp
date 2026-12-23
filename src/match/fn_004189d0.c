@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004189d0.
 
+#include "text.h"
 #include "control.h"
 #include "driver.h"
 
@@ -47,11 +48,6 @@ void driver_offer_page_action(void)
 {
     int letter_number_6;
     int the_control_value;
-    int this_label;
-    int title_2;
-    int title_7;
-    int the_text;
-    int label;
 
     if (active_control >= 0) {
         the_control_value = page_controls[active_control].value;
@@ -69,11 +65,7 @@ void driver_offer_page_action(void)
         break;
     case 2:
         if (atoi((int)(page_text + 0x64)) <= 0) {
-            LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-            title_2 = (int)title_buffer;
-            LoadStringA(app_instance, 0x1ff3, (int)text_buffer, 0xff);
-            the_text = (int)text_buffer;
-            show_message(main_window, the_text, title_2, 0);
+            show_message(main_window, load_text(0x1ff3), load_title(0x2201), 0);
             sprintf((int)(page_text + 0x64), "%d", drivers[page_choice_1].contract_races);
             draw_control(2, 0);
         }
@@ -122,15 +114,9 @@ void driver_offer_page_action(void)
         case 4:
             asking_price = contract_value(page_choice_1);
             contract_person_name = driver_name(page_choice_1);
-            LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
-            title_7 = (int)text_buffer;
-            open_panel(title_7, 0x140, 0x100, 0, (int)draw_termination_panel, (int)termination_panel_action);
-            LoadStringA(app_instance, 0x12f4, (int)text_buffer, 0xff);
-            label = (int)text_buffer;
-            add_panel_control(0, label, 0, 0, 2, 0x79, 1, 0, 0x5000);
-            LoadStringA(app_instance, 0x12f5, (int)text_buffer, 0xff);
-            this_label = (int)text_buffer;
-            add_panel_control(0, this_label, 0, 0, 2, 0x6e, 1, 0, 0x4100);
+            open_panel(load_text(0x198d), 0x140, 0x100, 0, (int)draw_termination_panel, (int)termination_panel_action);
+            add_panel_control(0, load_text(0x12f4), 0, 0, 2, 0x79, 1, 0, 0x5000);
+            add_panel_control(0, load_text(0x12f5), 0, 0, 2, 0x6e, 1, 0, 0x4100);
             show_panel(0);
             return;
         }

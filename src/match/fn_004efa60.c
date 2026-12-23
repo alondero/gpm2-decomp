@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004efa60.
 
+#include "text.h"
 #include "control.h"
 #include "team.h"
 
@@ -33,10 +34,6 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 void spares_contract_page_action(void)
 {
     int supplier_2;
-    int control_value_4;
-    int this_text;
-    int this_control_value;
-    int title_a;
 
     switch (active_control) {
     case 0:
@@ -46,11 +43,7 @@ void spares_contract_page_action(void)
         return;
     case 1:
         if (teams[player_team].parts_supplier == 5) {
-            LoadStringA(app_instance, 0x2221, (int)title_buffer, 0xff);
-            title_a = (int)title_buffer;
-            LoadStringA(app_instance, 0x22e3, (int)text_buffer, 0xff);
-            this_text = (int)text_buffer;
-            show_message(main_window, this_text, title_a, 0);
+            show_message(main_window, load_text(0x22e3), load_title(0x2221), 0);
         }
         else {
             if (page_context == 0xa) {
@@ -62,13 +55,7 @@ void spares_contract_page_action(void)
         }
         return;
     default:
-        if (ui_mode == 0xa) {
-            control_value_4 = panel_controls[panel_control].value;
-        }
-        else {
-            control_value_4 = page_controls[active_control].value;
-        }
-        if (control_value_4 > 0x64) {
+        if (chosen_value() > 0x64) {
             icon_bar_action();
         }
         else {
@@ -95,13 +82,7 @@ void spares_contract_page_action(void)
             show_page(0);
             return;
         }
-        if (ui_mode == 0xa) {
-            this_control_value = panel_controls[panel_control].value;
-        }
-        else {
-            this_control_value = page_controls[active_control].value;
-        }
-        if (this_control_value < 0x64) {
+        if (chosen_value() < 0x64) {
             supplier_2 = active_control - 2;
             if (can_afford_spares(page_choice_1, supplier_2) != 0) {
                 teams[page_choice_1].parts_supplier = (char)supplier_2;

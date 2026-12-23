@@ -5,6 +5,7 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "text.h"
 #include "staff.h"
 #include "team.h"
 
@@ -16,7 +17,7 @@ extern char engineer_names;
 extern char designer_names;
 extern char commercial_manager_names;
 extern int panel_y;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern int panel_x;
 extern char staff_kind;
@@ -36,7 +37,6 @@ void draw_recruitment_row(int row, int redraw)
     int this_color;
     int a;
     int the_row;
-    int the_cache;
     int value_4;
     int c;
     int this_name;
@@ -46,9 +46,7 @@ void draw_recruitment_row(int row, int redraw)
     c = 0x49;
     the_y2 = 0x99;
     a = 0xe6;
-    LoadStringA(app_instance, 0x25e4, &text_buffer, 0xff);
-    the_cache = (int)&text_buffer;
-    strcpy(this_text, (char *)the_cache);
+    strcpy(this_text, (char *)load_text(0x25e4));
     c = c + (row << 4);
     if ((row == -1) && (page_choice_1 == 0)) {
         LoadStringA(app_instance, 0x1942, &text_buffer, 0xff);

@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "text.h"
 #include "rules.h"
 #include "driver.h"
 #include "team.h"
@@ -23,8 +24,8 @@ extern int network_players;
 extern int network_mode;
 extern unsigned char DAT_0069cf0c;
 extern short race_index;
-extern unsigned char text_buffer;
-extern unsigned char title_buffer;
+extern unsigned char text_buffer[];
+extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
 unsigned char * driver_name(int driver);
@@ -39,9 +40,6 @@ int sprintf();
 
 void fill_empty_seats(int team, int other_team)
 {
-    int the_caption_string;
-    int the_format_string;
-    int this_name_string;
     int row_2;
     struct {
         int count_7;
@@ -93,16 +91,10 @@ void fill_empty_seats(int team, int other_team)
                     record_8[9] = (unsigned char)durability_2;
                     record_8[8] = record_8[9];
                     if (teams[row_2].control == 1) {
-                        LoadStringA(app_instance, session_n + 0x134, &title_buffer, 0xff);
-                        this_name_string = (int)&title_buffer;
-                        LoadStringA(app_instance, 0x23a0, &text_buffer, 0xff);
-                        the_format_string = (int)&text_buffer;
-                        sprintf(text_9, the_format_string, this_name_string, driver_name(slot_9));
+                        sprintf(text_9, load_text(0x23a0), load_title(session_n + 0x134), driver_name(slot_9));
                         if (network_mode != 0) goto message_done;
                     message_body:
-                        LoadStringA(app_instance, 0x2201, &text_buffer, 0xff);
-                        the_caption_string = (int)&text_buffer;
-                        show_message_box(main_window, text_9, the_caption_string, 0);
+                        show_message_box(main_window, text_9, load_text(0x2201), 0);
                     message_done:
                         ;
                         *out_2 = session_n;

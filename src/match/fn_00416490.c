@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00416490.
 
+#include "text.h"
 #include "control.h"
 
 extern int network_mode;
@@ -34,13 +35,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 void pick_driver_to_hire_panel_action(void)
 {
     int other_seat;
-    int the_text;
-    int text;
     int driver_2;
-    int title_3;
-    int title;
-    int title_7;
-    int text_2;
     int local_9;
     int local_14;
     int unread_8;
@@ -63,19 +58,11 @@ void pick_driver_to_hire_panel_action(void)
             driver_2 = find_driver(page_subject, marked_hire_seat) - 1;
             local_9 = find_driver(player_team, page_choice_2) - 1;
             if (local_9 == -1 && driver_2 >= 0 && driver_can_be_approached(driver_2) == 0) {
-                LoadStringA(app_instance, 0x2205, (int)title_buffer, 0xff);
-                title_3 = (int)title_buffer;
-                LoadStringA(app_instance, 0x2204, (int)text_buffer, 0xff);
-                text = (int)text_buffer;
-                show_message(main_window, text, title_3, 0);
+                show_message(main_window, load_text(0x2204), load_title(0x2205), 0);
             }
             else {
                 if (driver_2 >= 0 && driver_has_next_contract(driver_2) == 1) {
-                    LoadStringA(app_instance, 0x2205, (int)title_buffer, 0xff);
-                    title = (int)title_buffer;
-                    LoadStringA(app_instance, 0x2204, (int)text_buffer, 0xff);
-                    text_2 = (int)text_buffer;
-                    show_message(main_window, text_2, title, 0);
+                    show_message(main_window, load_text(0x2204), load_title(0x2205), 0);
                 }
                 else {
                     if (driver_2 >= 0) {
@@ -117,11 +104,7 @@ void pick_driver_to_hire_panel_action(void)
         driver_2 = find_driver(local_14, other_seat);
         if (driver_2 != 0 || local_14 == 0xd) {
             if (driver_2 > 0 && driver_has_next_contract(driver_2 - 1) != 0) {
-                LoadStringA(app_instance, 0x2205, (int)title_buffer, 0xff);
-                title_7 = (int)title_buffer;
-                LoadStringA(app_instance, 0x2204, (int)text_buffer, 0xff);
-                the_text = (int)text_buffer;
-                show_message(main_window, the_text, title_7, 0);
+                show_message(main_window, load_text(0x2204), load_title(0x2205), 0);
             }
             else {
                 chosen_seat = (char)local_14;

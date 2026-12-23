@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051b890.
 
+#include "text.h"
 #include "car.h"
 
 extern short focus_car;
@@ -18,10 +19,6 @@ extern int sprintf();
 
 void draw_lap_chart(void)
 {
-    int text_5;
-    int text_4;
-    int text_3;
-    int the_text;
     int unread_a;
     int x;
     int h;
@@ -43,12 +40,8 @@ void draw_lap_chart(void)
     unread_k = 0;
     unread_j = 0;
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x2335, (int)text_buffer, 0xff);
-    the_text = (int)text_buffer;
-    draw_text(the_text, 0x1e, 0x12, 9);
-    LoadStringA(app_instance, 0x2336, (int)text_buffer, 0xff);
-    text_3 = (int)text_buffer;
-    x = draw_text(text_3, 0x1e, 0x32, 9);
+    draw_text(load_text(0x2335), 0x1e, 0x12, 9);
+    x = draw_text(load_text(0x2336), 0x1e, 0x32, 9);
     text_colour = 0xe0;
     draw_text(driver_name(cars[focus_car].driver), x, 0x32, 9);
     draw_line(local_48 - 6, this_y + 1, 0x212, this_y + 1, 0xa);
@@ -69,10 +62,6 @@ void draw_lap_chart(void)
         }
     }
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x2337, (int)text_buffer, 0xff);
-    text_4 = (int)text_buffer;
-    draw_text(text_4, 0x12c, 0x179, 0);
-    LoadStringA(app_instance, 0x2338, (int)text_buffer, 0xff);
-    text_5 = (int)text_buffer;
-    draw_vertical_text(text_5, 0xb, 0xaa, 0);
+    draw_text(load_text(0x2337), 0x12c, 0x179, 0);
+    draw_vertical_text(load_text(0x2338), 0xb, 0xaa, 0);
 }

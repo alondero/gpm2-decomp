@@ -5,13 +5,14 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "text.h"
 #include "track.h"
 
 typedef int code();
 
 extern char target_weather;
 extern unsigned char session_type;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
@@ -35,7 +36,6 @@ void draw_start_lights_page(void)
     int the_string_id;
     int j;
     int first_y_2;
-    int format_2;
     int step_a;
 
     j = 0x80;
@@ -59,9 +59,7 @@ void draw_start_lights_page(void)
     the_string_id = (unsigned int)session_type * 3 + 0x912;
     for (step_a = 0; step_a < 2; step_a = step_a + 1) {
         i = i + 0x1a;
-        LoadStringA(app_instance, the_string_id++, &text_buffer, 0xff);
-        format_2 = (int)&text_buffer;
-        draw_big_letters(format_2, j, i);
+        draw_big_letters(load_text(the_string_id++), j, i);
     }
     fill_area(j, i + 0x16, 0x14, 0x14, 0xb);
     draw_picture(target_weather + 0x4e, j, i + 0x16, 0x14, 0x14, icon_bar_pictures);

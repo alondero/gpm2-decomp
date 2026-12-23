@@ -5,10 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "car.h"
 
 extern unsigned int page_choice_3;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -22,10 +23,6 @@ int sprintf();
 
 void draw_tyre_sets(int redraw)
 {
-    int text_8;
-    int text_7;
-    int format_a;
-    int text_4;
     int this_loop;
     int f;
     int this_temp;
@@ -55,27 +52,19 @@ void draw_tyre_sets(int redraw)
             this_color = (int)text_colour;
         }
         if (this_loop == 7) {
-            LoadStringA(app_instance, 0x1ca5, &text_buffer, 0xff);
-            text_4 = (int)&text_buffer;
-            draw_text(text_4, 0x33, f, 0);
+            draw_text(load_text(0x1ca5), 0x33, f, 0);
         }
         else {
-            LoadStringA(app_instance, 0x1ca6, &text_buffer, 0xff);
-            format_a = (int)&text_buffer;
-            sprintf(this_text, format_a, this_loop + 1);
+            sprintf(this_text, load_text(0x1ca6), this_loop + 1);
             this_temp = draw_text(this_text, 0x33, f, 0);
         }
         if ((unsigned int)cars[page_choice_3].tyres[this_loop].compound != 0) {
             if (this_loop == 7) {
-                LoadStringA(app_instance, 0x1ca7, &text_buffer, 0xff);
-                text_7 = (int)&text_buffer;
-                draw_text(text_7, 0x9c, f, 0);
+                draw_text(load_text(0x1ca7), 0x9c, f, 0);
             }
             else {
                 uid_4 = tyre_name_string((unsigned int)cars[page_choice_3].tyres[this_loop].compound);
-                LoadStringA(app_instance, uid_4, &text_buffer, 0xff);
-                text_8 = (int)&text_buffer;
-                this_temp = draw_text(text_8, 0x9c, f, 0);
+                this_temp = draw_text(load_text(uid_4), 0x9c, f, 0);
             }
             sprintf(this_text, "%d",
                 (unsigned int)cars[page_choice_3].tyres[this_loop].laps);

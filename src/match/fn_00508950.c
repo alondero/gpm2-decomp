@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00508950.
 
+#include "text.h"
+
 extern int unused_0;
 extern char app_title[];
 extern char incoming_packet[];
@@ -50,7 +52,6 @@ void read_serial_link(void)
     int local_12;
     int local_1;
     int received;
-    int text_6;
 #pragma pack(push, 1)
     struct {
         char local_28[2];
@@ -183,9 +184,7 @@ LAB_005089ce:
                                 connecting_ticks = 0;
                                 connection_check_ticks = 0;
                                 close_notice();
-                                LoadStringA(app_instance, 0x3b63, (int)text_buffer, 0xff);
-                                text_6 = (int)text_buffer;
-                                show_message(main_window, text_6, app_title, 0);
+                                show_message(main_window, load_text(0x3b63), app_title, 0);
                                 link_is_blocked = 1;
                                 set_baton_times(0x64, 0x64);
                                 if (*(int *)network_player != 0) {

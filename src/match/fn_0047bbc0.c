@@ -1,11 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047bbc0.
 
+#include "text.h"
 #include "rules.h"
 #include "team.h"
 
 extern int unused_0;
 extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern short race_index;
 extern char text_buffer[];
 extern short player_team;
@@ -24,10 +28,6 @@ extern int sprintf();
 
 void draw_sponsorship_revenue_panel(void)
 {
-    int format_2;
-    int text_3;
-    int the_text;
-    int text_2;
     int i;
     int local_4c_a;
     char text_j[12];
@@ -121,16 +121,10 @@ void draw_sponsorship_revenue_panel(void)
         }
     }
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x18ba, (int)text_buffer, 0xff);
-    text_2 = (int)text_buffer;
-    draw_text(text_2, 0x145, this_y + 0x11, 0);
+    draw_text(load_text(0x18ba), 0x145, this_y + 0x11, 0);
     text_colour = 0x64;
-    LoadStringA(app_instance, 0x18bb, (int)text_buffer, 0xff);
-    the_text = (int)text_buffer;
-    draw_text(the_text, 0xd2, this_y + 0x13, 0);
-    LoadStringA(app_instance, 0x18bc, (int)text_buffer, 0xff);
-    text_3 = (int)text_buffer;
-    draw_text(text_3, 0xd2, this_y + 0x28, 0);
+    draw_text(load_text(0x18bb), 0xd2, this_y + 0x13, 0);
+    draw_text(load_text(0x18bc), 0xd2, this_y + 0x28, 0);
     fill_area(0x6e, this_y + 0x13, 0x5a, 0xf, 0xca);
     fill_area(0x6e, this_y + 0x28, 0x5a, 0xf, 0xe0);
     text_colour = 0xdc;
@@ -139,9 +133,7 @@ void draw_sponsorship_revenue_panel(void)
         sprintf((int)text_9, "%s", (int)text_j);
     }
     else {
-        LoadStringA(app_instance, 0x18bd, (int)text_buffer, 0xff);
-        format_2 = (int)text_buffer;
-        sprintf((int)text_9, format_2, local_4c_a, (int)text_j);
+        sprintf((int)text_9, load_text(0x18bd), local_4c_a, (int)text_j);
     }
     draw_text((int)text_9, 0x6e, 0x4e, 0);
 }

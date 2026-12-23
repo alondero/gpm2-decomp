@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 #include "team.h"
 
@@ -17,9 +18,9 @@ extern int unused_7;
 extern int kept_choice;
 extern int page_draw;
 extern int page_choice_1;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
-extern char title_buffer;
+extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
@@ -36,9 +37,7 @@ int draw_other_car_designs_row(int row, int redraw);
 
 void other_car_designs_panel_action(void)
 {
-    int this_title;
     int this_previous;
-    int the_text;
 
     switch (panel_control) {
     case 1:
@@ -47,11 +46,7 @@ void other_car_designs_panel_action(void)
         break;
     case 0:
         if (teams[panel_controls[page_choice_1 + 2].value].control == 2) {
-            LoadStringA(app_instance, 0x1ac5, &title_buffer, 0xff);
-            this_title = (int)&title_buffer;
-            LoadStringA(app_instance, 0x8ac, &text_buffer, 0xff);
-            the_text = (int)&text_buffer;
-            show_message(main_window, the_text, this_title, 0);
+            show_message(main_window, load_text(0x8ac), load_title(0x1ac5), 0);
         }
         else {
             page_choice_1 = panel_controls[page_choice_1 + 2].value;

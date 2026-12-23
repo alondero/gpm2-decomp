@@ -7,9 +7,10 @@
 #include <windows.h>
 #undef sprintf
 #undef strlen
+#include "text.h"
 
 extern unsigned int shown_transfer_bytes;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 extern unsigned int transfer_dialog;
 extern unsigned int sent_file_data;
@@ -21,7 +22,6 @@ void __fastcall show_transfer_progress(int param_1)
     char the_text[200];
     RECT rect;
     RECT rect_3;
-    int string_ptr_5;
     TEXTMETRICA the_metrics;
     HDC dc_2;
 
@@ -41,9 +41,7 @@ void __fastcall show_transfer_progress(int param_1)
                 FillRect(dc_2, &rect, GetStockObject(2));
             }
         }
-        LoadStringA(app_instance, 0x3e83, &text_buffer, 0xff);
-        string_ptr_5 = (int)&text_buffer;
-        sprintf(the_text, string_ptr_5, *(unsigned int *)(param_1 + 0xc), *(unsigned int *)(param_1 + 0x10));
+        sprintf(the_text, load_text(0x3e83), *(unsigned int *)(param_1 + 0xc), *(unsigned int *)(param_1 + 0x10));
         TextOutA(dc_2, rect.left, (rect.top - the_metrics.tmHeight) - 0x14, the_text, strlen(the_text));
     }
     ReleaseDC(transfer_dialog, dc_2);

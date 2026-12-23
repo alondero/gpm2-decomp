@@ -3,11 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
+
 typedef unsigned long SIZE_T;
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int buffer_handles;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern unsigned int app_instance;
 int lock_buffers(void);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
@@ -18,8 +20,6 @@ unsigned int allocate_buffers(void)
     int sizes_8[14] = {
         0x47b80, 0xce40, 0xa4cc, 0xf610, 0x9790, 64000, 0x6780, 0xd480, 62000, 62000, 60000, 62000, 62000, 0
     };
-    int the_title;
-    int this_caption;
 
     for (; counter_9 < 0xe; counter_9 = counter_9 + 1) {
         if (sizes_8[counter_9] != 0) {
@@ -29,11 +29,7 @@ unsigned int allocate_buffers(void)
                     counter_9 = counter_9 - 1;
                     GlobalFree((HGLOBAL)(&buffer_handles)[counter_9]);
                 }
-                LoadStringA(app_instance, 0x12f8, &title_buffer, 0xff);
-                the_title = (int)&title_buffer;
-                LoadStringA(app_instance, 0x12f7, &text_buffer, 0xff);
-                this_caption = (int)&text_buffer;
-                show_message(0, this_caption, the_title, 0);
+                show_message(0, load_text(0x12f7), load_title(0x12f8), 0);
                 return 0;
             }
         }

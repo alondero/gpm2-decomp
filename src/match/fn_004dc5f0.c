@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004dc5f0.
 
+#include "text.h"
 #include "mail.h"
 #include "team.h"
 
@@ -20,92 +21,56 @@ extern int sprintf();
 
 void draw_bank_mail(int team)
 {
-    int this_title_buffer;
-    int text_8;
-    int format_b;
-    int format_2;
-    int format_a;
-    int text_2;
-    int title_buffer_a;
-    int this_format;
-    int format;
-    int format_6;
-    int this_text;
-    int the_format;
     char trimmed_2[32];
     int text_i;
     int p;
     char text_9[200];
 
     p = 0x7c;
-    LoadStringA(app_instance, 0xfe8, (int)text_buffer, 0xff);
-    the_format = (int)text_buffer;
-    sprintf((int)text_9, the_format, trim_name(*(int *)(manager_names + teams[team].manager * 4), (int)trimmed_2));
+    sprintf((int)text_9, load_text(0xfe8), trim_name(*(int *)(manager_names + teams[team].manager * 4), (int)trimmed_2));
     draw_text((int)text_9, 0x78, p, 0);
     p += 0x10;
     switch (mail[team][page_choice_3].values[0]) {
     case 0x14:
-        LoadStringA(app_instance, 0x229e, (int)text_buffer, 0xff);
-        this_text = (int)text_buffer;
-        draw_text(this_text, 0x78, 0x64, 0);
+        draw_text(load_text(0x229e), 0x78, 0x64, 0);
         if (teams[team].loan_races_left < 0x20) {
-            LoadStringA(app_instance, 0x229f, (int)text_buffer, 0xff);
-            format_6 = (int)text_buffer;
-            sprintf((int)text_9, format_6, prefixed_money_text("", mail[team][page_choice_3].values[1]));
+            sprintf((int)text_9, load_text(0x229f), prefixed_money_text("", mail[team][page_choice_3].values[1]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
         }
         else {
-            LoadStringA(app_instance, 0x22a0, (int)text_buffer, 0xff);
-            format = (int)text_buffer;
-            sprintf((int)text_9, format, prefixed_money_text("", mail[team][page_choice_3].values[1]));
+            sprintf((int)text_9, load_text(0x22a0), prefixed_money_text("", mail[team][page_choice_3].values[1]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
         }
-        LoadStringA(app_instance, 0x22a1, (int)text_buffer, 0xff);
-        this_format = (int)text_buffer;
-        sprintf((int)text_9, this_format, prefixed_money_text("", mail[team][page_choice_3].values[2]), mail[team][page_choice_3].values[3], prefixed_money_text_2("", mail[team][page_choice_3].values[4]));
+        sprintf((int)text_9, load_text(0x22a1), prefixed_money_text("", mail[team][page_choice_3].values[2]), mail[team][page_choice_3].values[3], prefixed_money_text_2("", mail[team][page_choice_3].values[4]));
         p += 0x10;
         draw_text((int)text_9, 0x78, p, 0);
         LoadStringA(app_instance, 0xa18, (int)text_buffer, 0xff);
         text_i = (int)text_buffer;
-        LoadStringA(app_instance, 0x22a2, (int)title_buffer, 0xff);
-        title_buffer_a = (int)title_buffer;
-        sprintf((int)text_9, title_buffer_a, text_i);
+        sprintf((int)text_9, load_title(0x22a2), text_i);
         draw_text((int)text_9, 0x78, 0x57, 0);
         break;
     case 0x15:
-        LoadStringA(app_instance, 0x22a3, (int)text_buffer, 0xff);
-        text_2 = (int)text_buffer;
-        draw_text(text_2, 0x78, 0x64, 0);
+        draw_text(load_text(0x22a3), 0x78, 0x64, 0);
         if (teams[team].loan_races_left > 0) {
-            LoadStringA(app_instance, 0x22a4, (int)text_buffer, 0xff);
-            format_a = (int)text_buffer;
-            sprintf((int)text_9, format_a, prefixed_money_text("", mail[team][page_choice_3].values[1]));
+            sprintf((int)text_9, load_text(0x22a4), prefixed_money_text("", mail[team][page_choice_3].values[1]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
-            LoadStringA(app_instance, 0x22a5, (int)text_buffer, 0xff);
-            format_2 = (int)text_buffer;
-            sprintf((int)text_9, format_2, prefixed_money_text("", mail[team][page_choice_3].values[2]), mail[team][page_choice_3].values[4], prefixed_money_text_2("", mail[team][page_choice_3].values[3]));
+            sprintf((int)text_9, load_text(0x22a5), prefixed_money_text("", mail[team][page_choice_3].values[2]), mail[team][page_choice_3].values[4], prefixed_money_text_2("", mail[team][page_choice_3].values[3]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
         }
         else {
-            LoadStringA(app_instance, 0x22a6, (int)text_buffer, 0xff);
-            format_b = (int)text_buffer;
-            sprintf((int)text_9, format_b, prefixed_money_text("", mail[team][page_choice_3].values[1]));
+            sprintf((int)text_9, load_text(0x22a6), prefixed_money_text("", mail[team][page_choice_3].values[1]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
             p += 0x10;
-            LoadStringA(app_instance, 0x22a7, (int)text_buffer, 0xff);
-            text_8 = (int)text_buffer;
-            draw_text(text_8, 0x78, p, 0);
+            draw_text(load_text(0x22a7), 0x78, p, 0);
         }
         LoadStringA(app_instance, 0xa18, (int)text_buffer, 0xff);
         text_i = (int)text_buffer;
-        LoadStringA(app_instance, 0x22a2, (int)title_buffer, 0xff);
-        this_title_buffer = (int)title_buffer;
-        sprintf((int)text_9, this_title_buffer, text_i);
+        sprintf((int)text_9, load_title(0x22a2), text_i);
         draw_text((int)text_9, 0x78, 0x57, 0);
         break;
     }

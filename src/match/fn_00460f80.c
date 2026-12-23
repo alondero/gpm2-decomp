@@ -5,14 +5,15 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "control.h"
 #include "team.h"
 
 extern int page_choice_1;
 extern char unsaved_changes;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
-extern char title_buffer;
+extern char title_buffer[];
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
@@ -32,12 +33,7 @@ int sprintf();
 void build_facility_panel_action(void)
 {
     int zero_5;
-    int this_caption;
-    int this_format;
-    int entity_a;
     char this_text[200];
-    int low_format_7;
-    int this_low_entity;
 
     zero_5 = 0;
     switch (panel_control) {
@@ -56,22 +52,12 @@ void build_facility_panel_action(void)
     case 1:
         if (teams[player_team].cash <
             *(unsigned int *)(&facility_build_costs + page_choice_1 * 4)) {
-            LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
-            this_low_entity = (int)&title_buffer;
-            LoadStringA(app_instance, 0x2419, &text_buffer, 0xff);
-            low_format_7 = (int)&text_buffer;
-            show_message(main_window, low_format_7, this_low_entity, 0);
+            show_message(main_window, load_text(0x2419), load_title(0x2264), 0);
         }
         else {
-            LoadStringA(app_instance, page_choice_1 + 0x1cca, &title_buffer, 0xff);
-            entity_a = (int)&title_buffer;
-            LoadStringA(app_instance, 0x1cd5, &text_buffer, 0xff);
-            this_format = (int)&text_buffer;
-            sprintf(this_text, this_format, entity_a,
+            sprintf(this_text, load_text(0x1cd5), load_title(page_choice_1 + 0x1cca),
                 money_text(*(int *)(&facility_build_costs + page_choice_1 * 4)), &title_buffer);
-            LoadStringA(app_instance, 0x1cd4, &text_buffer, 0xff);
-            this_caption = (int)&text_buffer;
-            if (show_message(main_window, this_text, this_caption, 4) == 6) {
+            if (show_message(main_window, this_text, load_text(0x1cd4), 4) == 6) {
                 book_payment((int)player_team, 0x1b, *(int *)(&facility_build_costs + page_choice_1 * 4));
                 if (teams[player_team].cash != 0) {
                     teams[player_team].facility_state[page_choice_1] = 1;

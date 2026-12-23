@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00457b20.
 
+#include "text.h"
 #include "chassis.h"
 
 extern int page_choice_1;
@@ -27,7 +28,6 @@ extern double sin();
 
 void draw_tyre_pressure(int page_kind, int redraw)
 {
-    int text_6;
     int m;
     int k;
     int local_3;
@@ -60,9 +60,7 @@ void draw_tyre_pressure(int page_kind, int redraw)
         draw_bevel(k, m, k + 0x54, m + 0x13, 0xb, 0xa, 0);
         *(short *)&local_14 = tyre_pressure_string(tyre_pressure_step(tyre_pressure_p));
         text_colour = 0xb;
-        LoadStringA(app_instance, local_14 & 0xffff, (int)text_buffer, 0xff);
-        text_6 = (int)text_buffer;
-        draw_text(text_6, k + 4, m + 2, 0);
+        draw_text(load_text(local_14 & 0xffff), k + 4, m + 2, 0);
         if (redraw != 0) {
             show_area(k, m, 0x55, 0x14);
         }

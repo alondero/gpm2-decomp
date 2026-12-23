@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern char high_scores;
 extern short high_score_count;
 extern short page_context;
-extern char text_buffer;
+extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern char app_title[];
@@ -20,11 +21,8 @@ int draw_title_text(unsigned int text);
 void draw_high_scores_page(void)
 {
     int i;
-    int text_5;
-    int text_4;
     short *local_1;
     int local_24[8];
-    int text_3;
     int local_34;
     int j;
 
@@ -41,18 +39,12 @@ void draw_high_scores_page(void)
     }
     local_24[7] = 0x50;
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x3b7c, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    i = draw_text(text_3, local_24[0], local_24[7], 4);
-    LoadStringA(app_instance, 0x3b7b, &text_buffer, 0xff);
-    text_4 = (int)&text_buffer;
-    draw_text(text_4, i + 4, local_24[7], 6);
+    i = draw_text(load_text(0x3b7c), local_24[0], local_24[7], 4);
+    draw_text(load_text(0x3b7b), i + 4, local_24[7], 6);
     local_24[7] = local_24[7] + 0x17;
     text_colour = 0xdc;
     for (j = 0; j < 7; j = j + 1) {
-        LoadStringA(app_instance, j + 0x3b74, &text_buffer, 0xff);
-        text_5 = (int)&text_buffer;
-        draw_text(text_5, local_24[j], local_24[7], 0);
+        draw_text(load_text(j + 0x3b74), local_24[j], local_24[7], 0);
     }
     local_1 = &high_scores;
     text_colour = 0xb;

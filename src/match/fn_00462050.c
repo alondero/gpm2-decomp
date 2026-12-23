@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00462050.
 
+#include "text.h"
 #include "team.h"
 
 extern int unused_0;
@@ -30,7 +31,6 @@ extern int sprintf();
 
 void draw_manufacturing_row(int row, int redraw)
 {
-    int the_text;
     int y;
     int i;
     int the_value;
@@ -55,9 +55,7 @@ void draw_manufacturing_row(int row, int redraw)
     draw_text((int)text_2, i + 0x96, y, 0);
     if (teams[player_team].part_stage[row + page_choice_1] >= 0xa) {
         text_colour = 0xb;
-        LoadStringA(app_instance, 0x23a5, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        draw_centred_text(the_text, i + 0x32, y + 1, 0);
+        draw_centred_text(load_text(0x23a5), i + 0x32, y + 1, 0);
     }
     if (redraw != 0) {
         show_area(i, y, 0xc8, 0x11);

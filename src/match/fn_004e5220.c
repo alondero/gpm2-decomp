@@ -3,10 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern char high_scores;
 extern short page_context;
-extern char text_buffer;
+extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int active_control;
@@ -23,7 +24,6 @@ int show_past_winners_page(void);
 
 void high_scores_page_action(void)
 {
-    int text;
 
     switch (active_control) {
     case 0:
@@ -40,9 +40,7 @@ void high_scores_page_action(void)
         }
         break;
     case 2:
-        LoadStringA(app_instance, 0x3b84, &text_buffer, 0xff);
-        text = (int)&text_buffer;
-        if (show_message(main_window, text, app_title, 1) == 1) {
+        if (show_message(main_window, load_text(0x3b84), app_title, 1) == 1) {
             shade_control(2, 0);
             clear_high_scores();
             save_file("records.dat", &high_scores, 0x3c2);

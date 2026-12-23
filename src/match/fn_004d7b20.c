@@ -4,6 +4,9 @@
 #include "control.h"
 #include "mail.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -28,7 +31,6 @@ extern int abs();
 
 void mail_message_page_action(void)
 {
-    int the_control_value;
     int other_message;
     int this_team;
 
@@ -37,13 +39,7 @@ void mail_message_page_action(void)
         advance_game(0);
     }
     else {
-        if (ui_mode == 0xa) {
-            the_control_value = panel_controls[panel_control].value;
-        }
-        else {
-            the_control_value = page_controls[active_control].value;
-        }
-        switch (the_control_value) {
+        switch (chosen_value()) {
         case 2:
             if (abs(mail[player_team][page_choice_3].kind) == 0) {
                 delete_mail(player_team, page_choice_3);

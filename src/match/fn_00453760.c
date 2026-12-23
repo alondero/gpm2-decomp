@@ -3,13 +3,14 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern short page_context;
 extern int page_choice_2;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
-extern char title_buffer;
+extern char title_buffer[];
 extern int page_subject;
 extern int main_window;
 extern int app_instance;
@@ -27,8 +28,6 @@ int send_staff_change();
 void engine_terms_panel_action(void)
 {
     int the_saved;
-    int this_title;
-    int the_text;
 
     switch (panel_control) {
     case 1:
@@ -38,11 +37,7 @@ void engine_terms_panel_action(void)
     case 0:
         close_panel(0);
         send_mail((int)player_team, 0, 0xe, 6, page_subject, 0xffffffff);
-        LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
-        this_title = (int)&title_buffer;
-        LoadStringA(app_instance, 0x2227, &text_buffer, 0xff);
-        the_text = (int)&text_buffer;
-        show_message(main_window, the_text, this_title, 0);
+        show_message(main_window, load_text(0x2227), load_title(0x2221), 0);
         if (page_context == 10) {
             change_engine((int)player_team, page_subject);
             next_event();

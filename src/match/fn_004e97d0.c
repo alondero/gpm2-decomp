@@ -7,10 +7,11 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "team.h"
 
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern short current_year;
@@ -24,36 +25,24 @@ int strcpy();
 void draw_constructors_championship_page(void)
 {
     int this_inner;
-    int text_4;
-    int the_text;
     int the_rows;
     int outer_3;
     int seen_5;
     int d;
     int c;
-    int this_format;
-    int text_3;
     char this_text[100];
 
     outer_3 = 0;
     the_rows = 0;
     draw_page_background(0x24);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x1bbd, &text_buffer, 0xff);
-    this_format = (int)&text_buffer;
-    sprintf(this_text, this_format, (int)current_year);
+    sprintf(this_text, load_text(0x1bbd), (int)current_year);
     draw_aligned_text(this_text, 0x27, 0x37, 10, 0, 0);
     draw_aligned_text(this_text, 0x25, 0x35, 0xe0, 0, 0);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1bbe, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_text(the_text, 0xa8, 0x78, 0);
-    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    text_3 = (int)&text_buffer;
-    draw_text(text_3, 0xcf, 0x78, 0);
-    LoadStringA(app_instance, 0x1197, &text_buffer, 0xff);
-    text_4 = (int)&text_buffer;
-    draw_text(text_4, 0x1b8, 0x78, 0);
+    draw_text(load_text(0x1bbe), 0xa8, 0x78, 0);
+    draw_text(load_text(0x1b9a), 0xcf, 0x78, 0);
+    draw_text(load_text(0x1197), 0x1b8, 0x78, 0);
     text_colour = 0xb;
     for (; (int)outer_3 < 0x10; outer_3 = outer_3 + 1) {
         seen_5 = 0;

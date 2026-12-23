@@ -3,8 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -15,7 +16,6 @@ int draw_main_button(int button);
 
 void draw_main_picture_page(void)
 {
-    int the_text;
 
     int i;
 
@@ -27,7 +27,5 @@ void draw_main_picture_page(void)
         draw_main_button(i);
     }
     text_colour = 10;
-    LoadStringA(app_instance, 0x1248, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_text(the_text, 10, 3, 7);
+    draw_text(load_text(0x1248), 10, 3, 7);
 }

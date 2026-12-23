@@ -44,7 +44,6 @@ extern int send_car_action();
 
 void part_shelf_panel_action(void)
 {
-    int local_4;
     int the_car;
     int this_place;
     int flag;
@@ -144,13 +143,7 @@ void part_shelf_panel_action(void)
                 draw_part_shelf_message(panel_control - 1, 1);
             }
             else {
-                if (ui_mode == 0xa) {
-                    local_4 = panel_flags & 1;
-                }
-                else {
-                    local_4 = page_flags & 1;
-                }
-                if (local_4 != 0) {
+                if ((ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) != 0) {
                     draw_part_shelf_message(panel_control - 1, 1);
                     for (i = 0; i < 0x10; i++) {
                         if (teams[page_choice_1].part_owned[page_choice_3][i] == local_1) {

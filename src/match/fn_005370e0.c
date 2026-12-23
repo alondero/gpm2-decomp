@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005370e0.
 
+#include "text.h"
+
 extern char app_title[];
 extern char join_game_dialog[];
 extern int connection_window;
@@ -53,11 +55,6 @@ extern int strcpy();
 
 int __stdcall ask_master_name_dialog(int handle, int param_2, int param_3, int param_4)
 {
-    int format;
-    int this_text;
-    int format_2;
-    int this_format;
-    int the_text;
 
     switch (param_2) {
     case 0x110:
@@ -75,17 +72,13 @@ int __stdcall ask_master_name_dialog(int handle, int param_2, int param_3, int p
             SendDlgItemMessageA(handle, 0x3f0, 0xd, *(unsigned short *)master_name_length, (int)master_computer_name);
             *(char *)((team_name_string + 15) + *(int *)master_name_length) = 0;
             if (*(char *)master_computer_name == 0) {
-                LoadStringA(app_instance, 0x3e96, (int)text_buffer, 0xff);
-                this_text = (int)text_buffer;
-                MessageBoxA(handle, this_text, app_title, 0x2000);
+                MessageBoxA(handle, load_text(0x3e96), app_title, 0x2000);
                 break;
             }
             dde_conversation = connect_dde((int)master_computer_name);
             *(int *)kept_cursor = SetCursor(LoadCursorA(0, 0x7f02));
             SetClassLongA(handle, -0xc, LoadCursorA(0, 0x7f02) & 0xffff);
-            LoadStringA(app_instance, 0x3e97, (int)text_buffer, 0xff);
-            format = (int)text_buffer;
-            sprintf((int)master_name_title, format, (int)master_computer_name);
+            sprintf((int)master_name_title, load_text(0x3e97), (int)master_computer_name);
             SetWindowTextA(handle, (int)master_name_title);
             EnableWindow(GetDlgItem(handle, 1), 0);
             EnableWindow(GetDlgItem(handle, 2), 0);
@@ -99,25 +92,19 @@ int __stdcall ask_master_name_dialog(int handle, int param_2, int param_3, int p
                 if (dde_conversation != 0) {
                     DdeDisconnect(dde_conversation);
                 }
-                LoadStringA(app_instance, 0x3e98, (int)text_buffer, 0xff);
-                this_format = (int)text_buffer;
-                sprintf((int)master_name_title, this_format, (int)master_computer_name);
+                sprintf((int)master_name_title, load_text(0x3e98), (int)master_computer_name);
                 SetWindowTextA(handle, (int)master_name_title);
                 add_window_menu(handle);
                 EnableWindow(GetDlgItem(handle, 1), 1);
                 EnableWindow(GetDlgItem(handle, 2), 1);
-                LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
-                the_text = (int)text_buffer;
-                MessageBoxA(handle, the_text, app_title, 0);
+                MessageBoxA(handle, load_text(0x3e99), app_title, 0);
                 break;
             }
             else {
                 add_window_menu(handle);
                 EnableWindow(GetDlgItem(handle, 1), 1);
                 EnableWindow(GetDlgItem(handle, 2), 1);
-                LoadStringA(app_instance, 0x3e9a, (int)text_buffer, 0xff);
-                format_2 = (int)text_buffer;
-                sprintf((int)master_name_title, format_2, (int)master_computer_name);
+                sprintf((int)master_name_title, load_text(0x3e9a), (int)master_computer_name);
                 SetWindowTextA(handle, (int)master_name_title);
                 strcpy((int)(link_choice + 0xfc), (int)master_computer_name);
                 dde_role = 3;

@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00521d40.
 
+#include "text.h"
+
 extern char text_buffer[];
 extern int app_instance;
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -8,115 +10,61 @@ extern int strcpy();
 
 void retirement_reason(int incident, int text)
 {
-    int text_e;
-    int text_16;
-    int text_b;
-    int text_d;
-    int text_4;
-    int text_h;
-    int text_9;
-    int text_g;
-    int text_a;
-    int text_f;
-    int this_text;
-    int text_6;
-    int text_8;
-    int text_3;
-    int the_text;
-    int text_2;
-    int text_5;
-    int text_7;
 
     switch (incident) {
     case 1:
-        LoadStringA(app_instance, 0x2324, (int)text_buffer, 0xff);
-        text_9 = (int)text_buffer;
-        strcpy(text, text_9);
+        strcpy(text, load_text(0x2324));
         return;
     case 2:
-        LoadStringA(app_instance, 0x2325, (int)text_buffer, 0xff);
-        this_text = (int)text_buffer;
-        strcpy(text, this_text);
+        strcpy(text, load_text(0x2325));
         return;
     case 0xa:
-        LoadStringA(app_instance, 0x2357, (int)text_buffer, 0xff);
-        text_16 = (int)text_buffer;
-        strcpy(text, text_16);
+        strcpy(text, load_text(0x2357));
         return;
     case 0xb:
-        LoadStringA(app_instance, 0x2326, (int)text_buffer, 0xff);
-        text_a = (int)text_buffer;
-        strcpy(text, text_a);
+        strcpy(text, load_text(0x2326));
         return;
     case 0xc:
-        LoadStringA(app_instance, 0x2327, (int)text_buffer, 0xff);
-        text_2 = (int)text_buffer;
-        strcpy(text, text_2);
+        strcpy(text, load_text(0x2327));
         return;
     case 3:
-        LoadStringA(app_instance, 0x2328, (int)text_buffer, 0xff);
-        the_text = (int)text_buffer;
-        strcpy(text, the_text);
+        strcpy(text, load_text(0x2328));
         return;
     case 4:
-        LoadStringA(app_instance, 0x2329, (int)text_buffer, 0xff);
-        text_b = (int)text_buffer;
-        strcpy(text, text_b);
+        strcpy(text, load_text(0x2329));
         return;
     case 5:
-        LoadStringA(app_instance, 0x232a, (int)text_buffer, 0xff);
-        text_3 = (int)text_buffer;
-        strcpy(text, text_3);
+        strcpy(text, load_text(0x232a));
         return;
     case 6:
-        LoadStringA(app_instance, 0x232b, (int)text_buffer, 0xff);
-        text_4 = (int)text_buffer;
-        strcpy(text, text_4);
+        strcpy(text, load_text(0x232b));
         return;
     case 7:
-        LoadStringA(app_instance, 0x232c, (int)text_buffer, 0xff);
-        text_d = (int)text_buffer;
-        strcpy(text, text_d);
+        strcpy(text, load_text(0x232c));
         return;
     case 8:
-        LoadStringA(app_instance, 0x232d, (int)text_buffer, 0xff);
-        text_5 = (int)text_buffer;
-        strcpy(text, text_5);
+        strcpy(text, load_text(0x232d));
         return;
     case 9:
-        LoadStringA(app_instance, 0x232e, (int)text_buffer, 0xff);
-        text_e = (int)text_buffer;
-        strcpy(text, text_e);
+        strcpy(text, load_text(0x232e));
         return;
     case 0xd:
-        LoadStringA(app_instance, 0x232f, (int)text_buffer, 0xff);
-        text_6 = (int)text_buffer;
-        strcpy(text, text_6);
+        strcpy(text, load_text(0x232f));
         return;
     case 0xe:
-        LoadStringA(app_instance, 0x2330, (int)text_buffer, 0xff);
-        text_f = (int)text_buffer;
-        strcpy(text, text_f);
+        strcpy(text, load_text(0x2330));
         return;
     case 0xf:
-        LoadStringA(app_instance, 0x2331, (int)text_buffer, 0xff);
-        text_7 = (int)text_buffer;
-        strcpy(text, text_7);
+        strcpy(text, load_text(0x2331));
         return;
     case 0x46:
-        LoadStringA(app_instance, 0x2408, (int)text_buffer, 0xff);
-        text_g = (int)text_buffer;
-        strcpy(text, text_g);
+        strcpy(text, load_text(0x2408));
         return;
     case 0x11:
-        LoadStringA(app_instance, 0x276e, (int)text_buffer, 0xff);
-        text_8 = (int)text_buffer;
-        strcpy(text, text_8);
+        strcpy(text, load_text(0x276e));
         return;
     default:
-        LoadStringA(app_instance, 0x2332, (int)text_buffer, 0xff);
-        text_h = (int)text_buffer;
-        strcpy(text, text_h);
+        strcpy(text, load_text(0x2332));
         return;
     }
 }

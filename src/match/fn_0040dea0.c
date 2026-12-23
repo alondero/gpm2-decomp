@@ -3,10 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern unsigned short game_options;
 extern int common_button_pictures;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int control_pictures;
 extern int app_instance;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
@@ -20,7 +21,6 @@ int hide_race_windows(void);
 
 void show_race_news_options_panel(void)
 {
-    int title;
 
     int h;
 
@@ -28,9 +28,7 @@ void show_race_news_options_panel(void)
     disable_race_menus();
     hide_race_windows();
     control_pictures = common_button_pictures;
-    LoadStringA(app_instance, 0x12ac, &text_buffer, 0xff);
-    title = (int)&text_buffer;
-    open_panel(title, 0x180, 0x100, 0, draw_race_news_options_panel, race_news_options_panel_action);
+    open_panel(load_text(0x12ac), 0x180, 0x100, 0, draw_race_news_options_panel, race_news_options_panel_action);
     add_panel_buttons(1);
     for (; h < 4; h = h + 1) {
         add_panel_control(0, "", 0xb4, h * 0x30 + 0x1e, 0x3c, 0x6d, 0,

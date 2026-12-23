@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern int unused_0;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned char panel_pictures;
 extern int glyph_x;
@@ -18,7 +19,6 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 
 void draw_wide_button(int x, int y, int tiles, int pressed, int first_text, int text_number, int redraw)
 {
-    int the_text;
 
     int i;
 
@@ -40,9 +40,7 @@ void draw_wide_button(int x, int y, int tiles, int pressed, int first_text, int 
     glyph_x = glyph_x + 0x20;
     draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     text_colour = 0xb;
-    LoadStringA(app_instance, text_number + first_text, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    draw_centred_text(the_text, (unsigned int)(pressed != 0) - tiles * 0x10 + glyph_x,
+    draw_centred_text(load_text(text_number + first_text), (unsigned int)(pressed != 0) - tiles * 0x10 + glyph_x,
         (unsigned int)(pressed != 0) + glyph_y + 6, 0);
     if (redraw != 0) {
         show_area(x, y, 0xc0, 0x20);

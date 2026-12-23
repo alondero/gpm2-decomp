@@ -7,12 +7,13 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "supplier.h"
 
 extern unsigned int supplier_kind;
 extern unsigned int page_choice_2;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
@@ -26,51 +27,33 @@ int strcpy();
 
 void show_supplier_offer_panel(unsigned int kind)
 {
-    int this_text;
     unsigned int this_price;
     char title_a[52];
-    int this_label;
-    int text_2;
-    int text_3;
-    int the_text;
-    int cccc_2;
 
     supplier_kind = kind;
     switch(supplier_kind) {
     case 1:
-        LoadStringA(app_instance, 0x22eb, &text_buffer, 0xff);
-        this_text = (int)&text_buffer;
-        strcpy(title_a, this_text);
+        strcpy(title_a, load_text(0x22eb));
         this_price = tyre_suppliers[page_choice_2].price;
         break;
     case 2:
-        LoadStringA(app_instance, 0x22f8, &text_buffer, 0xff);
-        the_text = (int)&text_buffer;
-        strcpy(title_a, the_text);
+        strcpy(title_a, load_text(0x22f8));
         this_price = fuel_suppliers[page_choice_2].price;
         break;
     case 3:
-        LoadStringA(app_instance, 0x3aaa, &text_buffer, 0xff);
-        text_2 = (int)&text_buffer;
-        strcpy(title_a, text_2);
+        strcpy(title_a, load_text(0x3aaa));
         this_price = parts_suppliers[page_choice_2].price;
         break;
     case 4:
-        LoadStringA(app_instance, 0x277e, &text_buffer, 0xff);
-        text_3 = (int)&text_buffer;
-        strcpy(title_a, text_3);
+        strcpy(title_a, load_text(0x277e));
         this_price = security_firms[page_choice_2].price;
         break;
     }
     open_panel(title_a, 0x140, 0x118, 0, draw_supplier_offer_panel, supplier_offer_panel_action);
     panel_x = 200;
     panel_y = 0x34;
-    LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-    this_label = (int)&text_buffer;
-    add_panel_control(0, this_label, 0, 0, 2, 0x6f, 1, 0, 0x4100);
-    LoadStringA(app_instance, 0x1ef1, &text_buffer, 0xff);
-    cccc_2 = (int)&text_buffer;
-    add_panel_control(0, cccc_2, 0, 0, 2, 99, 2, 0, 0x5000);
+    add_panel_control(0, load_text(0x12f0), 0, 0, 2, 0x6f, 1, 0, 0x4100);
+    add_panel_control(0, load_text(0x1ef1), 0, 0, 2, 99, 2, 0, 0x5000);
     add_panel_control(0, "", 0x119, 0x78, 2, 99, 0, 0, 8);
     add_panel_control(0, "", 0x105, 0x78, 2, 99, 0, 0, 0x10);
     add_panel_text_field(0xd7, 0x78, 0x104, 0x8c, 0, 3, "16", 0);

@@ -3,11 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 
 extern char team_names;
 extern unsigned int panel_y;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -17,13 +18,10 @@ int draw_panel_title(int as_heading);
 
 void draw_team_to_play_panel(void)
 {
-    int text;
 
     draw_panel_title(0);
     draw_aligned_text(&team_names + (unsigned int)teams[player_team].name * 0x14, 0x140,
         panel_y + 0x23, 0xb, 0, 4);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x127e, &text_buffer, 0xff);
-    text = (int)&text_buffer;
-    draw_centred_text(text, 0x140, panel_y + 0x41, 0);
+    draw_centred_text(load_text(0x127e), 0x140, panel_y + 0x41, 0);
 }

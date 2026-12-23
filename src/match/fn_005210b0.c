@@ -5,13 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "result.h"
 #include "car.h"
 #include "team.h"
 
 extern char car_incident;
 extern unsigned char team_names;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern int app_instance;
 int draw_text();
@@ -24,18 +25,6 @@ int sprintf();
 
 void draw_retirements_page(void)
 {
-    char *the_slot10;
-    int local_3;
-    char *slot9_2;
-    char *this_slot8;
-    char *slot7_2;
-    char *slot6_2;
-    char *slot5_2;
-    char *slot4_2;
-    char *slot3_2;
-    char *slot2_2;
-    char *slot1_2;
-    char *slot0_2;
     int this_car;
     int j;
     int i;
@@ -46,38 +35,18 @@ void draw_retirements_page(void)
     unread_8 = 0;
     draw_page_background(0x68);
     text_colour = 10;
-    LoadStringA(app_instance, 0x23ae, &text_buffer, 0xff);
-    slot0_2 = &text_buffer;
-    draw_centred_text(slot0_2, 0x13e, 0x3f, 9);
+    draw_centred_text(load_text(0x23ae), 0x13e, 0x3f, 9);
     text_colour = 0xe0;
-    LoadStringA(app_instance, 0x23ae, &text_buffer, 0xff);
-    slot1_2 = &text_buffer;
-    draw_centred_text(slot1_2, 0x140, 0x3d, 9);
+    draw_centred_text(load_text(0x23ae), 0x140, 0x3d, 9);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    slot2_2 = &text_buffer;
-    draw_text(slot2_2, 7, 0x88, 0);
-    LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    slot3_2 = &text_buffer;
-    draw_text(slot3_2, 0x145, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    slot4_2 = &text_buffer;
-    draw_text(slot4_2, 0x8e, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    slot5_2 = &text_buffer;
-    draw_text(slot5_2, 0x1cc, 0x88, 0);
-    LoadStringA(app_instance, 0x22f9, &text_buffer, 0xff);
-    slot6_2 = &text_buffer;
-    draw_text(slot6_2, 0xe4, 0x88, 0);
-    LoadStringA(app_instance, 0x22f9, &text_buffer, 0xff);
-    slot7_2 = &text_buffer;
-    draw_text(slot7_2, 0x223, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
-    this_slot8 = &text_buffer;
-    draw_text(this_slot8, 0x125, 0x88, 0);
-    LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
-    slot9_2 = &text_buffer;
-    draw_text(slot9_2, 0x263, 0x88, 0);
+    draw_text(load_text(0x1b99), 7, 0x88, 0);
+    draw_text(load_text(0x1b99), 0x145, 0x88, 0);
+    draw_text(load_text(0x1b9a), 0x8e, 0x88, 0);
+    draw_text(load_text(0x1b9a), 0x1cc, 0x88, 0);
+    draw_text(load_text(0x22f9), 0xe4, 0x88, 0);
+    draw_text(load_text(0x22f9), 0x223, 0x88, 0);
+    draw_text(load_text(0x1b9c), 0x125, 0x88, 0);
+    draw_text(load_text(0x1b9c), 0x263, 0x88, 0);
     for (; j < 0x1a; j++) {
         if (race_results[j].team != -1) {
             if (j >= 0xd) {
@@ -86,13 +55,7 @@ void draw_retirements_page(void)
             else {
                 g = 7;
             }
-            if (j >= 0xd) {
-                local_3 = (j - 0xd) * 0x10;
-            }
-            else {
-                local_3 = j << 4;
-            }
-            i = local_3 + 0x98;
+            i = (j >= 0xd ? (j - 0xd) * 0x10 : j << 4) + 0x98;
             for (this_car = 0; this_car < 0x27; this_car++) {
                 if (cars[this_car].driver == race_results[j].driver) {
                     break;
@@ -123,9 +86,7 @@ void draw_retirements_page(void)
                     retirement_reason((int)(char)(&car_incident)[this_car], this_text);
                 }
                 else {
-                    LoadStringA(app_instance, 0x2333, &text_buffer, 0xff);
-                    the_slot10 = &text_buffer;
-                    sprintf(this_text, the_slot10);
+                    sprintf(this_text, load_text(0x2333));
                 }
                 draw_text(this_text, g + 0xdf, i, 0);
                 sprintf(this_text, "%d", (int)race_results[j].laps);

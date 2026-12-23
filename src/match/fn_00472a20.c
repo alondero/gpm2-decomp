@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "team.h"
 #include "driver.h"
 
@@ -10,9 +11,9 @@ extern char insurance_before;
 extern char insurance_before_2;
 extern char insurance_before_3;
 extern char unsaved_changes;
-extern char text_buffer;
+extern char text_buffer[];
 extern short player_team;
-extern char title_buffer;
+extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int active_control;
@@ -30,13 +31,7 @@ unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 
 void insurance_page_action(void)
 {
-    int the_title2;
-    int the_text4;
-    int the_title3;
-    int the_title4;
     int result_2;
-    int the_text2;
-    int the_text3;
 
     switch(active_control) {
     case 0:
@@ -56,11 +51,7 @@ void insurance_page_action(void)
     case 5:
     case 8:
         if (find_driver((int)player_team, (active_control - 2) / 3) != 0) {
-            LoadStringA(app_instance, 0x223e, &title_buffer, 0xff);
-            the_title2 = (int)&title_buffer;
-            LoadStringA(app_instance, 0x223d, &text_buffer, 0xff);
-            the_text2 = (int)&text_buffer;
-            show_message(main_window, (char *)the_text2, (char *)the_title2, 0);
+            show_message(main_window, (char *)load_text(0x223d), (char *)load_title(0x223e), 0);
         }
         break;
     case 3:
@@ -68,11 +59,7 @@ void insurance_page_action(void)
     case 9:
         result_2 = find_driver((int)player_team, (active_control + 1) / 5);
         if ((result_2 != 0) && (drivers[result_2 - 1].absence_races != 0)) {
-            LoadStringA(app_instance, 0x223e, &title_buffer, 0xff);
-            the_title3 = (int)&title_buffer;
-            LoadStringA(app_instance, 0x2413, &text_buffer, 0xff);
-            the_text3 = (int)&text_buffer;
-            show_message(main_window, (char *)the_text3, (char *)the_title3, 0);
+            show_message(main_window, (char *)load_text(0x2413), (char *)load_title(0x223e), 0);
         }
         else {
             if ((result_2 != 0) ||
@@ -90,11 +77,7 @@ void insurance_page_action(void)
     case 10:
         result_2 = find_driver((int)player_team, active_control / 5);
         if ((result_2 != 0) && (drivers[result_2 - 1].absence_races != 0)) {
-            LoadStringA(app_instance, 0x223e, &title_buffer, 0xff);
-            the_title4 = (int)&title_buffer;
-            LoadStringA(app_instance, 0x2413, &text_buffer, 0xff);
-            the_text4 = (int)&text_buffer;
-            show_message(main_window, (char *)the_text4, (char *)the_title4, 0);
+            show_message(main_window, (char *)load_text(0x2413), (char *)load_title(0x223e), 0);
         }
         else {
             if ((result_2 != 0) ||

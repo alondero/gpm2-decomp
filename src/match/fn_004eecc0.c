@@ -5,10 +5,11 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "text.h"
 
 extern unsigned char credits_line;
 extern unsigned short roll_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
 int upper_case(unsigned char *text);
@@ -17,7 +18,6 @@ int strcpy();
 
 void credits_roll_step(void)
 {
-    int text;
 
     int credits_line_8;
     int this_y;
@@ -26,9 +26,7 @@ void credits_roll_step(void)
     this_y = (unsigned int)roll_y;
     credits_line_8 = (unsigned int)credits_line;
     while ((this_y < 0x168) && (credits_line_8 < 0x6a)) {
-        LoadStringA(app_instance, credits_line_8 + 5000, &text_buffer, 0xff);
-        text = (int)&text_buffer;
-        strcpy(text_9, text);
+        strcpy(text_9, load_text(credits_line_8 + 5000));
         upper_case(text_9);
         draw_aligned_text(text_9, 0x14, this_y, 0xdc, 0, 0);
         this_y = this_y + 0x23;

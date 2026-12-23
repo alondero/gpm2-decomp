@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 #include "chassis.h"
 
@@ -12,9 +13,9 @@ extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char unsaved_changes;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
@@ -43,14 +44,6 @@ int send_car_action(int must_be_kept, int car, int action, unsigned int param_4,
 
 void driver_aids_page_action(void)
 {
-    unsigned int control_value_8;
-    int control_value_7;
-    unsigned int control_value_6;
-    char *this_text2;
-    char *caption2_8;
-    int control_value_4;
-    char *this_text;
-    char *caption_4;
     int row_4;
     int the_driver_aids;
     int seat_index;
@@ -83,11 +76,7 @@ void driver_aids_page_action(void)
             }
         }
         else {
-            LoadStringA(app_instance, 0x1a1e, &title_buffer, 0xff);
-            caption_4 = &title_buffer;
-            LoadStringA(app_instance, 0x1a1d, &text_buffer, 0xff);
-            this_text = &text_buffer;
-            show_message(main_window, this_text, caption_4, 0);
+            show_message(main_window, load_text(0x1a1d), load_title(0x1a1e), 0);
         }
         break;
     case 3:
@@ -113,54 +102,26 @@ void driver_aids_page_action(void)
         seat_index = choose_next_seat(page_choice_2);
         break;
     default:
-        if (ui_mode == '\n') {
-            control_value_4 = panel_controls[panel_control].value;
-        }
-        else {
-            control_value_4 = page_controls[active_control].value;
-        }
-        if (control_value_4 >= 100) {
+        if (chosen_value() >= 100) {
             icon_bar_action();
             return;
         }
         else {
             if (player_team != page_choice_1) {
-                LoadStringA(app_instance, 0x19d7, &title_buffer, 0xff);
-                caption2_8 = &title_buffer;
-                LoadStringA(app_instance, 0x1a04, &text_buffer, 0xff);
-                this_text2 = &text_buffer;
-                show_message(main_window, this_text2, caption2_8, 0);
+                show_message(main_window, load_text(0x1a04), load_title(0x19d7), 0);
             }
             else {
                 if (offer_new_chassis(page_choice_1, page_choice_2) != 0) {
                     unsaved_changes = 1;
-                    if (ui_mode == '\n') {
-                        control_value_6 = panel_controls[panel_control].value;
-                    }
-                    else {
-                        control_value_6 = page_controls[active_control].value;
-                    }
-                    if (aid_wears_out(control_value_6) != 0) {
+                    if (aid_wears_out(chosen_value()) != 0) {
                         chassis[page_choice_1][page_choice_2].laps_used[6] = 0;
-                    }
-                    if (ui_mode == '\n') {
-                        control_value_7 = panel_controls[panel_control].value;
-                    }
-                    else {
-                        control_value_7 = page_controls[active_control].value;
                     }
                     chassis[page_choice_1][page_choice_2].driver_aids =
                         chassis[page_choice_1][page_choice_2].driver_aids ^
-                        (1 << control_value_7);
+                        (1 << chosen_value());
                     chassis[page_choice_1][page_choice_2].weight =
                         chassis_parts_score(page_choice_1, page_choice_2);
-                    if (ui_mode == '\n') {
-                        control_value_8 = panel_controls[panel_control].value;
-                    }
-                    else {
-                        control_value_8 = page_controls[active_control].value;
-                    }
-                    draw_driver_aid(control_value_8, 1);
+                    draw_driver_aid(chosen_value(), 1);
                     draw_chassis_weight(page_choice_1, page_choice_2, 0xf, 0x31, 1);
                 }
                 if ((network_mode != 0) && (page_context == 0)) {

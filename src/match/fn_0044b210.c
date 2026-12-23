@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 
 extern unsigned int link_choice;
 extern unsigned int link_service_count;
 extern unsigned int page_choice_1;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
 extern unsigned int panel_x;
@@ -32,16 +33,13 @@ void show_link_play_panel(void)
     int the_center;
     int the_zero;
     int this_saved_be744;
-    int the_cache;
 
     the_zero = 0;
     tell_players_leaving();
     page_choice_1 = link_choice;
     control_pictures = page_button_pictures;
     load_file("callcanc.edy", control_pictures, 0x5280);
-    LoadStringA(app_instance, 15000, &text_buffer, 0xff);
-    the_cache = (int)&text_buffer;
-    open_panel(the_cache, 0x120, 0xe0, 0, draw_link_play_panel, link_play_panel_action);
+    open_panel(load_text(15000), 0x120, 0xe0, 0, draw_link_play_panel, link_play_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00525ae0.
 
+#include "text.h"
 #include "team.h"
 
 extern char no_key_action[];
@@ -35,9 +36,7 @@ void show_tv_coverage_page(void)
     int race_driver_9;
     int flag_j;
     int count_2;
-    int local_6;
     int i;
-    int label_n;
     int count_3;
     int h;
     int local_5;
@@ -59,9 +58,7 @@ void show_tv_coverage_page(void)
     disable_control(control_count - 1);
     add_control(-2, "", 0xaa, 0x1a6, 1, 0, 0, (view_follows_focus == 0 ? 0 : 2) + 0xb, 0x8000);
     add_control(-3, "", 0x10e, 0x1a6, 1, 0, 0, view_follows_focus == 0 ? 0xd : 0xb, 0x8000);
-    LoadStringA(app_instance, 0x2684, (int)text_buffer, 0xff);
-    label_n = (int)text_buffer;
-    add_control(-4, label_n, 0x168, 0x1a4, 2, 1, 1, 0, 0);
+    add_control(-4, load_text(0x2684), 0x168, 0x1a4, 2, 1, 1, 0, 0);
     add_control(-5, "", 0xaa, 0x16a, 1, 0, 0, (coverage_follows_focus == 0 ? 0 : 2) + 0xb, 0x8000);
     disable_control(control_count - 1);
     local_5 = 0xd;
@@ -96,13 +93,7 @@ void show_tv_coverage_page(void)
                             flag_j = 1;
                         }
                     }
-                    if (count_3 >= count_2) {
-                        local_6 = (count_3 - count_2) * 0x14;
-                    }
-                    else {
-                        local_6 = count_3 * 0x14;
-                    }
-                    add_control((race_driver_9 << 8) + h, "", i, local_6 + 0x57, 1, 0, 0, the_picture, 0x8000);
+                    add_control((race_driver_9 << 8) + h, "", i, (count_3 >= count_2 ? (count_3 - count_2) * 0x14 : count_3 * 0x14) + 0x57, 1, 0, 0, the_picture, 0x8000);
                 }
                 count_3++;
             }

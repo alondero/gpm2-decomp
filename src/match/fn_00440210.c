@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "engine.h"
 #include "staff.h"
 
@@ -14,7 +15,7 @@ extern unsigned char designer_names;
 extern unsigned char commercial_manager_names;
 extern unsigned char manufacturer_names;
 extern int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int panel_x;
 extern int app_instance;
 extern int panel_width;
@@ -38,7 +39,6 @@ void show_customise_engine_panel(int choice)
     int this_step;
     char *this_second;
     char this_text[32];
-    int this_title;
     int c;
     int height_2;
     int this_selected;
@@ -56,9 +56,7 @@ void show_customise_engine_panel(int choice)
         this_selected = 1;
         count_8 = 0x10;
     }
-    LoadStringA(app_instance, page_choice_2 + 0x11e3, &text_buffer, 0xff);
-    this_title = (int)&text_buffer;
-    open_panel(this_title, 0x260, c, this_selected, (void *)draw_customise_engine_panel, (void *)customise_engine_panel_action);
+    open_panel(load_text(page_choice_2 + 0x11e3), 0x260, c, this_selected, (void *)draw_customise_engine_panel, (void *)customise_engine_panel_action);
     if (page_choice_2 != 5) {
         panel_width = panel_width - 0xa4;
     }

@@ -21,7 +21,6 @@ void car_design_page_action(void)
 {
     short *this_line_share;
     int x_a;
-    int the_control_value;
 
     this_line_share = (short *)(teams[player_team].line_share);
     switch(active_control) {
@@ -52,13 +51,7 @@ void car_design_page_action(void)
         draw_designers_split(1);
         break;
     default:
-        if (ui_mode == '\n') {
-            the_control_value = panel_controls[panel_control].value;
-        }
-        else {
-            the_control_value = page_controls[active_control].value;
-        }
-        if (the_control_value >= 100) {
+        if (chosen_value() >= 100) {
             icon_bar_action();
         }
         break;

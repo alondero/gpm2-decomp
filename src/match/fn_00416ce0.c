@@ -17,7 +17,6 @@ int show_page(unsigned int flags);
 
 void pick_driver_to_view_panel_action(void)
 {
-    unsigned int control_value;
 
     switch (panel_control) {
     case 0:
@@ -34,13 +33,7 @@ void pick_driver_to_view_panel_action(void)
         }
         break;
     default:
-        if (ui_mode == '\n') {
-            control_value = panel_controls[panel_control].value;
-        }
-        else {
-            control_value = page_controls[active_control].value;
-        }
-        if (page_subject != control_value) {
+        if (page_subject != chosen_value()) {
             draw_team_drivers_row(page_subject, 0);
             if (ui_mode == '\n') {
                 page_subject = panel_controls[panel_control].value;

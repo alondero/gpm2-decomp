@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043da90.
 
+#include "text.h"
 #include "team.h"
 
 extern int page_choice_1;
@@ -21,7 +22,6 @@ void draw_team_logo_panel(void)
     int local_8;
     int this_logo;
     int h;
-    int the_text;
     int the_picture;
     int i;
     int local_12;
@@ -33,9 +33,7 @@ void draw_team_logo_panel(void)
     local_12 = panel_y + 0x37;
     draw_panel_title(0);
     frame_controls(2, 6, 1);
-    LoadStringA(app_instance, 0x118b, (int)text_buffer, 0xff);
-    the_text = (int)text_buffer;
-    draw_panel_text(the_text, 0x14, 0x23, 0, 0xdc);
+    draw_panel_text(load_text(0x118b), 0x14, 0x23, 0, 0xdc);
     for (; i < 5; i++) {
         for (h = 0; h < 8; h++) {
             the_picture++;

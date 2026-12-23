@@ -3,12 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "staff.h"
 
 extern int page_choice_2;
 extern unsigned int page_choice_3;
 extern unsigned int panel_y;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int chosen_value;
@@ -21,7 +22,6 @@ int add_customise_buttons(unsigned char buttons);
 
 void show_swap_team_panel(void)
 {
-    int title;
 
     int value_2;
 
@@ -40,9 +40,7 @@ void show_swap_team_panel(void)
         chosen_value = (int)(char)commercial_managers[page_choice_3].team;
         break;
     }
-    LoadStringA(app_instance, 0x11f8, &text_buffer, 0xff);
-    title = (int)&text_buffer;
-    open_panel(title, 0xfc, 0x168, 8, draw_swap_team_panel, swap_team_panel_action);
+    open_panel(load_text(0x11f8), 0xfc, 0x168, 8, draw_swap_team_panel, swap_team_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     add_customise_buttons(2);

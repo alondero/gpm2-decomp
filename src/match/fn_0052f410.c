@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "text.h"
 #include "car.h"
 
 extern int network_player;
@@ -17,8 +18,8 @@ extern short focus_car;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern short race_seat;
-extern char text_buffer;
-extern char title_buffer;
+extern char text_buffer[];
+extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 unsigned char * driver_name(int driver);
@@ -41,12 +42,6 @@ int strcpy();
 
 void send_watched_car_out(void)
 {
-    int title_8;
-    int title_7;
-    int format_l;
-    int text_2;
-    int the_text;
-    int this_cccc;
     int sprite_3;
     char this_name[52];
     char message_j[52];
@@ -69,35 +64,23 @@ void send_watched_car_out(void)
                 ((cars[focus_car].state == 0x82 ||
                 (cars[focus_car].lap >= cars[focus_car].lap_limit)))) {
                 if ((session_type == 1) || ((race_flags & 8) != 0)) {
-                    LoadStringA(app_instance, 0x240f, &text_buffer, 0xff);
-                    this_cccc = (int)&text_buffer;
-                    strcpy(message_j, this_cccc);
+                    strcpy(message_j, load_text(0x240f));
                 }
                 else if (session_type == 2) {
-                    LoadStringA(app_instance, 0x240e, &text_buffer, 0xff);
-                    the_text = (int)&text_buffer;
-                    strcpy(message_j, the_text);
+                    strcpy(message_j, load_text(0x240e));
                 }
                 else {
-                    LoadStringA(app_instance, 0x2410, &text_buffer, 0xff);
-                    text_2 = (int)&text_buffer;
-                    strcpy(message_j, text_2);
+                    strcpy(message_j, load_text(0x2410));
                 }
                 trim_name((int)driver_name((int)cars[focus_car].driver), (int)this_name);
-                LoadStringA(app_instance, 0x1bf5, &text_buffer, 0xff);
-                format_l = (int)&text_buffer;
-                sprintf(this_text, format_l, this_name, message_j);
+                sprintf(this_text, load_text(0x1bf5), this_name, message_j);
                 if ((network_mode != 0) && (network_player == 0) &&
                     (cars[focus_car].team != network_player)) {
-                    LoadStringA(app_instance, 0x1bf6, &title_buffer, 0xff);
-                    title_7 = (int)&title_buffer;
                     send_plain_race_text((int)cars[focus_car].team, main_window,
-                        this_text, title_7, 0);
+                        this_text, load_title(0x1bf6), 0);
                 }
                 else {
-                    LoadStringA(app_instance, 0x1bf6, &title_buffer, 0xff);
-                    title_8 = (int)&title_buffer;
-                    show_message_over_race(main_window, this_text, title_8, 0);
+                    show_message_over_race(main_window, this_text, load_title(0x1bf6), 0);
                 }
             }
             else if ((cars[focus_car].state == 0x8d) &&

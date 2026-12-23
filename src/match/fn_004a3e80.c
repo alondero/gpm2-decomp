@@ -5,6 +5,7 @@
 #define memset memset_hidden
 #include <windows.h>
 #undef memset
+#include "text.h"
 
 extern unsigned int network_player;
 extern unsigned int network_mode;
@@ -19,7 +20,7 @@ extern unsigned int page_choice_1;
 extern short race_index;
 extern unsigned char stages_to_play;
 extern unsigned int common_button_pictures;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int control_pictures;
 extern unsigned int main_window;
 extern unsigned int app_instance;
@@ -47,7 +48,6 @@ void show_race_announcement_page(void)
 {
     int the_loop;
     int the_row_y;
-    char *the_backup_text;
 
     the_loop = 0;
     if ((network_mode != 0) && (page_choice_1 == 0)) {
@@ -102,9 +102,7 @@ void show_race_announcement_page(void)
         show_page(0);
         if (((network_mode != 0) && (network_player == 0)) && (page_choice_1 == 0)) {
             save_or_load(1, "Backup.Gps");
-            LoadStringA(app_instance, 0x3b4d, &text_buffer, 0xff);
-            the_backup_text = &text_buffer;
-            send_plain_race_text(0xfe, main_window, the_backup_text, app_title, 0);
+            send_plain_race_text(0xfe, main_window, load_text(0x3b4d), app_title, 0);
             for (the_loop = 0; the_loop < 8; the_loop = the_loop + 1) {
                 (&lap_time_watchers)[the_loop] = 0;
             }

@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "text.h"
 #include "result.h"
 #include "car.h"
 #include "driver.h"
@@ -18,7 +19,7 @@ extern short grid_slots;
 extern unsigned char car_has_stalled;
 extern short race_view_on;
 extern unsigned char session_type;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
 unsigned char * driver_name(int driver);
@@ -34,13 +35,9 @@ int sprintf();
 void stall_cars(void)
 {
     int counter_9;
-    int this_format;
-    int format;
     char text_9[100];
     int flag_2;
     int loop_4;
-    int text_2;
-    int the_text;
     int the_random;
 
     flag_2 = 0;
@@ -56,9 +53,7 @@ void stall_cars(void)
         if ((the_random == 0) && (!flag_2)) {
             if (session_type == 5) {
                 cars[loop_4].state = 0x8f;
-                LoadStringA(app_instance, 0x2345, &text_buffer, 0xff);
-                format = (int)&text_buffer;
-                sprintf(text_9, format, driver_name((int)cars[loop_4].driver));
+                sprintf(text_9, load_text(0x2345), driver_name((int)cars[loop_4].driver));
                 race_times[loop_4].driver =
                     cars[loop_4].driver;
                 race_times[loop_4].team =
@@ -79,20 +74,14 @@ void stall_cars(void)
                 restore_area((int)cars[loop_4].x,
                     (int)cars[loop_4].y, 8, 8);
                 put_car_in_pit(loop_4, 10);
-                LoadStringA(app_instance, 0x2346, &text_buffer, 0xff);
-                this_format = (int)&text_buffer;
-                sprintf(text_9, this_format, driver_name((int)cars[loop_4].driver));
+                sprintf(text_9, load_text(0x2346), driver_name((int)cars[loop_4].driver));
             }
             report_incident(0xc, loop_4, 0xffffffff);
             if (network_mode != 0) {
-                LoadStringA(app_instance, 0x2347, &text_buffer, 0xff);
-                the_text = (int)&text_buffer;
-                send_race_text(1, 0xfb, main_window, text_9, the_text, 0);
+                send_race_text(1, 0xfb, main_window, text_9, load_text(0x2347), 0);
             }
             else if (race_view_on != 0) {
-                LoadStringA(app_instance, 0x2347, &text_buffer, 0xff);
-                text_2 = (int)&text_buffer;
-                show_network_message(main_window, text_9, text_2, 0);
+                show_network_message(main_window, text_9, load_text(0x2347), 0);
             }
             flag_2 = 1;
         }

@@ -5,6 +5,7 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "text.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -18,7 +19,7 @@ extern int unused_8;
 extern unsigned int icon_label_x;
 extern unsigned int icon_label_y;
 extern unsigned int icon_label;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern char text_colour;
 extern unsigned int main_window;
 extern unsigned int app_instance;
@@ -36,12 +37,9 @@ void show_icon_label(void)
     char the_buffer[100];
     int this_oldcolor;
     int the_width;
-    int the_hidden;
 
     this_oldcolor = text_colour;
-    LoadStringA(app_instance, icon_label + 0x2580, &text_buffer, 0xff);
-    the_hidden = (int)&text_buffer;
-    strcpy(the_buffer, the_hidden);
+    strcpy(the_buffer, load_text(icon_label + 0x2580));
     the_width = text_width(the_buffer, 0) + 10;
     save_or_restore_area(icon_label_x, icon_label_y + 0x14, the_width + 2, 0x1e, 1);
     shade_area(icon_label_x, icon_label_y + 0x14, the_width, 0x12, 0);

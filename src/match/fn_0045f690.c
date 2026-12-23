@@ -1,20 +1,22 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045f690.
 
-extern char draw_internals_page[];
-extern char draw_externals_page[];
+#include "text.h"
+
+extern int app_instance;
 extern int network_mode;
-extern short page_context;
-extern int page_draw;
-extern int page_choice_1;
-extern int page_choice_2;
-extern char unsaved_changes;
 extern char text_buffer[];
+extern char unsaved_changes;
+extern char draw_externals_page[];
 extern short player_team;
+extern int page_choice_1;
+extern int page_draw;
+extern short page_context;
+extern char draw_internals_page[];
+extern int panel_control;
 extern char title_buffer[];
 extern int main_window;
-extern int app_instance;
-extern int panel_control;
+extern int page_choice_2;
 extern int close_panel();
 extern int draw_team_bar();
 extern int show_message();
@@ -28,23 +30,13 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void copy_plans_panel_action(void)
 {
-    int title_8;
     int count_9;
     int control_a;
-    int text_5;
     int count_7;
-    int title_9;
     int flag_3;
-    int text_3;
-    int title_7;
     int local_13;
     int this_team;
-    int the_title;
-    int text_4;
-    int the_text;
     int c;
-    int title;
-    int text;
 
     control_a = panel_control;
     local_13 = page_choice_2;
@@ -86,19 +78,11 @@ void copy_plans_panel_action(void)
             }
         }
         if (count_9 == count_7) {
-            LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
-            the_title = (int)title_buffer;
-            LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
-            text = (int)text_buffer;
-            show_message(main_window, text, the_title, 0);
+            show_message(main_window, load_text(0x3bac), load_title(0x1af8), 0);
         }
         else {
             if (count_9 != 0) {
-                LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
-                title = (int)title_buffer;
-                LoadStringA(app_instance, 0x3bb0, (int)text_buffer, 0xff);
-                the_text = (int)text_buffer;
-                show_message(main_window, the_text, title, 0);
+                show_message(main_window, load_text(0x3bb0), load_title(0x1af8), 0);
                 goto LAB_0045f8ab;
             }
         }
@@ -119,11 +103,7 @@ void copy_plans_panel_action(void)
             break;
         }
         if (copy_car_plans(page_choice_1, page_choice_2, this_team, c) != 0) {
-            LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
-            title_7 = (int)title_buffer;
-            LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
-            text_3 = (int)text_buffer;
-            show_message(main_window, text_3, title_7, 0);
+            show_message(main_window, load_text(0x3bac), load_title(0x1af8), 0);
         }
         draw_mechanics_bar(0x56, 0x3a, 1);
         break;
@@ -140,22 +120,14 @@ void copy_plans_panel_action(void)
             break;
         }
         if (copy_car_plans(page_choice_1, page_choice_2, this_team, c) != 0) {
-            LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
-            title_8 = (int)title_buffer;
-            LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
-            text_4 = (int)text_buffer;
-            show_message(main_window, text_4, title_8, 0);
+            show_message(main_window, load_text(0x3bac), load_title(0x1af8), 0);
         }
         flag_3 = 1;
         break;
     case 4:
         if (page_context == 6) {
             if (copy_car_plans(page_choice_1, page_choice_2, this_team, 2) != 0) {
-                LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
-                title_9 = (int)title_buffer;
-                LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
-                text_5 = (int)text_buffer;
-                show_message(main_window, text_5, title_9, 0);
+                show_message(main_window, load_text(0x3bac), load_title(0x1af8), 0);
             }
         }
         else {

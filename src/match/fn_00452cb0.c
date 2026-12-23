@@ -3,9 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "text.h"
 #include "control.h"
 
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 extern unsigned int panel_width;
 extern unsigned int panel_control_count;
@@ -22,19 +23,10 @@ void show_next_engine_panel(void)
     int this_keys[16] = {
         0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
     };
-    char *the_thirdtext;
-    char *the_firsttext;
-    char *this_secondtext;
 
-    LoadStringA(app_instance, 0x221f, &text_buffer, 0xff);
-    the_firsttext = &text_buffer;
-    open_panel(the_firsttext, 0x140, 0x180, 0, draw_next_engine_panel, next_engine_panel_action);
-    LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-    this_secondtext = &text_buffer;
-    add_panel_control(0, this_secondtext, 0x50, 0x1a9, 2, 0x6f, 1, 0, 0x4100);
-    LoadStringA(app_instance, 0x1ef1, &text_buffer, 0xff);
-    the_thirdtext = &text_buffer;
-    add_panel_control(0, the_thirdtext, 0x9a, 0x1a9, 4, 100, 7, 0, 0x5000);
+    open_panel(load_text(0x221f), 0x140, 0x180, 0, draw_next_engine_panel, next_engine_panel_action);
+    add_panel_control(0, load_text(0x12f0), 0x50, 0x1a9, 2, 0x6f, 1, 0, 0x4100);
+    add_panel_control(0, load_text(0x1ef1), 0x9a, 0x1a9, 4, 100, 7, 0, 0x5000);
     panel_controls[1].top = panel_controls[1].top + 2;
     panel_controls[1].bottom = panel_controls[1].bottom + 2;
     panel_controls[0].top = panel_controls[0].top + 2;

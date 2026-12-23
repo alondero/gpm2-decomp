@@ -23,7 +23,6 @@ void race_calendar_page_action(void)
 {
     int row_j;
     int i;
-    int control_value_o;
     int local_c;
     int local_10;
 
@@ -42,13 +41,7 @@ void race_calendar_page_action(void)
         show_customise_game_panel();
         return;
     default:
-        if (ui_mode == 0xa) {
-            control_value_o = panel_controls[panel_control].value;
-        }
-        else {
-            control_value_o = page_controls[active_control].value;
-        }
-        if (control_value_o == 1) {
+        if (chosen_value() == 1) {
             row_j = calendar_race;
             calendar_race = active_control - 0x17;
             if (calendar_race != row_j) {

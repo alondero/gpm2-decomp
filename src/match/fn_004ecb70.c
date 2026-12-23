@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 
 extern unsigned char rolled_teams;
 extern unsigned char roll_row;
@@ -13,7 +14,7 @@ extern int teams_by_points[];
 extern unsigned int page_choice_1;
 extern unsigned char team_names;
 extern unsigned char season_number;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern short current_year;
@@ -32,9 +33,7 @@ void scroll_teams_roll(void)
 {
     int unused;
     int this_xwidth;
-    int the_textptr2;
     char this_text[52];
-    int the_textptr1;
     int the_ypos;
     int this_index;
 
@@ -96,12 +95,8 @@ LAB_004ecdd8:
         draw_control(1, 0);
     }
     this_xwidth = 0x16;
-    LoadStringA(app_instance, 0x22fd, &text_buffer, 0xff);
-    the_textptr1 = (int)&text_buffer;
-    draw_aligned_text(the_textptr1, this_xwidth, 0x1b, 10, 0, 0);
-    LoadStringA(app_instance, 0x22fd, &text_buffer, 0xff);
-    the_textptr2 = (int)&text_buffer;
-    this_xwidth = draw_aligned_text(the_textptr2, this_xwidth - 3, 0x18, 0xdc, 0, 0);
+    draw_aligned_text(load_text(0x22fd), this_xwidth, 0x1b, 10, 0, 0);
+    this_xwidth = draw_aligned_text(load_text(0x22fd), this_xwidth - 3, 0x18, 0xdc, 0, 0);
     sprintf(this_text, "%d", (int)current_year);
     draw_aligned_text(this_text, this_xwidth + 9, 0x1b, 10, 0, 0);
     draw_aligned_text(this_text, this_xwidth + 6, 0x18, 0xe0, 0, 0);

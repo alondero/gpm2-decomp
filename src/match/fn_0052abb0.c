@@ -1,9 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052abb0.
 
+#include "text.h"
 #include "lap.h"
 #include "car.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern int page_choice_1;
 extern char text_buffer[];
 extern char text_colour;
@@ -20,12 +24,6 @@ extern int strcpy();
 
 void draw_lap_times_page(void)
 {
-    int format_2;
-    int text_h;
-    int text_8;
-    int text_g;
-    int text_7;
-    int format_a;
     int local_6;
     int local_5;
     int local_4;
@@ -77,24 +75,14 @@ void draw_lap_times_page(void)
     load_backdrop("dumgame.pcx", 0x104);
     draw_page_background(0x60);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x2766, (int)text_buffer, 0xff);
-    format_a = (int)text_buffer;
-    sprintf((int)text_j, format_a, driver_name(cars[car_n].driver));
+    sprintf((int)text_j, load_text(0x2766), driver_name(cars[car_n].driver));
     draw_text((int)text_j, local_9[0] - 0x12, 0x12, 4);
-    LoadStringA(app_instance, 0x2764, (int)text_buffer, 0xff);
-    text_7 = (int)text_buffer;
-    strcpy((int)text_3, text_7);
-    LoadStringA(app_instance, 0x3b6f, (int)text_buffer, 0xff);
-    text_g = (int)text_buffer;
-    strcpy((int)text, text_g);
+    strcpy((int)text_3, load_text(0x2764));
+    strcpy((int)text, load_text(0x3b6f));
     text_colour = 0xdc;
     for (k = 0; k < 4; k++) {
-        LoadStringA(app_instance, 0x1b9c, (int)text_buffer, 0xff);
-        text_8 = (int)text_buffer;
-        draw_text(text_8, local_9[k] - 0x12, 0x28, 0);
-        LoadStringA(app_instance, 0x1b9b, (int)text_buffer, 0xff);
-        text_h = (int)text_buffer;
-        draw_text(text_h, local_9[k] + 0x19, 0x28, 0);
+        draw_text(load_text(0x1b9c), local_9[k] - 0x12, 0x28, 0);
+        draw_text(load_text(0x1b9b), local_9[k] + 0x19, 0x28, 0);
     }
     for (k = 0; cars[car_n].lap > k; k++) {
         if (*(unsigned char *)(local_80 + 0xb) == 1 && time_is_faster(0, *(short *)(local_80 + 4), *(short *)(local_80 + 6), *(short *)(local_80 + 8), 0, lap_time_6.minutes, lap_time_6.seconds, lap_time_6.fraction) != 0) {
@@ -186,8 +174,6 @@ void draw_lap_times_page(void)
         record_j.count_3 = record_i.count_4;
     }
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x2765, (int)text_buffer, 0xff);
-    format_2 = (int)text_buffer;
-    sprintf((int)text_j, format_2, record_j.count_3, record_i.count_4, record_i.count_5, record_9.local_48);
+    sprintf((int)text_j, load_text(0x2765), record_j.count_3, record_i.count_4, record_i.count_5, record_9.local_48);
     draw_text((int)text_j, 0x1bc, 0x186, 0);
 }

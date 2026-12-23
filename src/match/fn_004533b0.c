@@ -5,10 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "engine.h"
 
 extern int page_choice_3;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern int page_subject;
 extern int app_instance;
 extern unsigned char *nationality_names;
@@ -17,16 +18,13 @@ int sprintf();
 
 void draw_engine_reply_panel(void)
 {
-    int format_2;
 
     int i;
     UINT the_string_id;
     char text [200];
 
     for (i = 0, the_string_id = page_choice_3 * 3 + 0x8c6; i < 3; i = i + 1) {
-        LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);
-        format_2 = (int)&text_buffer;
-        sprintf(text, format_2,
+        sprintf(text, load_text(the_string_id),
             (&nationality_names)[engines[page_subject].country]);
         draw_panel_text(text, 0x12, i * 0x10 + 0x20, 0, 0xdc);
         the_string_id = the_string_id + 1;

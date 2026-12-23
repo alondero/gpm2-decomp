@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "driver.h"
 #include "team.h"
 
@@ -13,7 +14,7 @@ extern int page_choice_2;
 extern char team_names;
 extern int letter_y;
 extern int offer_control_count;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
@@ -30,11 +31,6 @@ int sprintf();
 
 void draw_driver_letter(int letter_number, unsigned int amount, unsigned int races)
 {
-    char *slot4_2;
-    char *slot3_2;
-    char *slot2_2;
-    char *slot0_2;
-    char *slot1_2;
     int i;
     unsigned int this_races;
     int this_name;
@@ -47,14 +43,10 @@ void draw_driver_letter(int letter_number, unsigned int amount, unsigned int rac
         i = draw_text(&team_names + (unsigned int)teams[player_team].name * 0x14,
             0x1e, letter_y + 0xf, 0);
         if (drivers[page_choice_1].pays_to_drive != 0) {
-            LoadStringA(app_instance, 0x2769, &text_buffer, 0xff);
-            slot1_2 = &text_buffer;
-            sprintf(this_text, slot1_2, prefixed_money_text("", amount), races);
+            sprintf(this_text, load_text(0x2769), prefixed_money_text("", amount), races);
         }
         else {
-            LoadStringA(app_instance, 0x19aa, &text_buffer, 0xff);
-            slot0_2 = &text_buffer;
-            sprintf(this_text, slot0_2, prefixed_money_text("", amount), races);
+            sprintf(this_text, load_text(0x19aa), prefixed_money_text("", amount), races);
         }
         letter_y = letter_y + 0xf;
         draw_text(this_text, i + 10, letter_y, 0);
@@ -63,23 +55,17 @@ void draw_driver_letter(int letter_number, unsigned int amount, unsigned int rac
         i = draw_text(last_name(this_name), 0x1e, letter_y + 0xf, 0);
         if (letter_number == 0x4b) {
             this_races = contract_races_to_come((int)player_team, page_choice_2);
-            LoadStringA(app_instance, 0x3af5, &text_buffer, 0xff);
-            slot2_2 = &text_buffer;
-            sprintf(this_text, slot2_2, this_races);
+            sprintf(this_text, load_text(0x3af5), this_races);
             letter_y = letter_y + 0xf;
             draw_text(this_text, i + 10, letter_y, 0);
         }
         else {
             letter_y = letter_y + 0xf;
-            LoadStringA(app_instance, letter_number + 700, &text_buffer, 0xff);
-            slot3_2 = &text_buffer;
-            draw_text(slot3_2, i + 10, letter_y, 0);
+            draw_text(load_text(letter_number + 700), i + 10, letter_y, 0);
         }
         if (driver_will_not_talk((int)player_team, page_choice_1) == 0) {
             letter_y = letter_y + 0xf;
-            LoadStringA(app_instance, 0x19ab, &text_buffer, 0xff);
-            slot4_2 = &text_buffer;
-            draw_text(slot4_2, i + 10, letter_y, 0);
+            draw_text(load_text(0x19ab), i + 10, letter_y, 0);
             shade_control(offer_control_count - 1, 0);
             restore_control_area(offer_control_count - 1, 1);
         }

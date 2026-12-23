@@ -5,14 +5,15 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "control.h"
 #include "team.h"
 
 extern int page_choice_1;
 extern char unsaved_changes;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern short player_team;
-extern unsigned char title_buffer;
+extern unsigned char title_buffer[];
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
@@ -34,9 +35,6 @@ void sell_facility_panel_action(void)
 {
     int unread_k;
     char this_text[200];
-    int this_title;
-    int title_2;
-    int this_format;
 
     unread_k = 0;
     switch (panel_control) {
@@ -53,14 +51,8 @@ void sell_facility_panel_action(void)
         show_panel(0);
         break;
     case 1:
-        LoadStringA(app_instance, page_choice_1 + 0x1cca, &title_buffer, 0xff);
-        title_2 = (int)&title_buffer;
-        LoadStringA(app_instance, 0x1cdb, &text_buffer, 0xff);
-        this_format = (int)&text_buffer;
-        sprintf(this_text, this_format, title_2, money_text(*(unsigned int *)(&facility_sale_values + page_choice_1 * 4)));
-        LoadStringA(app_instance, 0x1cd4, &text_buffer, 0xff);
-        this_title = (int)&text_buffer;
-        if (show_message(main_window, this_text, this_title, 4) == 6) {
+        sprintf(this_text, load_text(0x1cdb), load_title(page_choice_1 + 0x1cca), money_text(*(unsigned int *)(&facility_sale_values + page_choice_1 * 4)));
+        if (show_message(main_window, this_text, load_text(0x1cd4), 4) == 6) {
             unsaved_changes = 1;
             book_payment((int)player_team, 0x1c, *(unsigned int *)(&facility_sale_values + page_choice_1 * 4));
             teams[player_team].facility_state[page_choice_1] = 0;

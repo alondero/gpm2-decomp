@@ -1,8 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00530fa0.
 
+#include "text.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
 extern char team_names[];
 extern short qualifying_count;
 extern char text_buffer[];
@@ -19,15 +29,6 @@ extern int sprintf();
 
 void show_received_failures(int name)
 {
-    int format_b;
-    int format_2;
-    int text_7;
-    int text_6;
-    int text_5;
-    int text_4;
-    int text_3;
-    int the_text;
-    int text_2;
     int i;
     int y;
     int name_2;
@@ -54,26 +55,14 @@ void show_received_failures(int name)
     return;
     draw_page_background(0x5e);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x26ce, (int)text_buffer, 0xff);
-    text_2 = (int)text_buffer;
-    draw_text(text_2, 0x32, 0x32, 6);
+    draw_text(load_text(0x26ce), 0x32, 0x32, 6);
     text_colour = 0xdc;
-    LoadStringA(app_instance, 0x26cf, (int)text_buffer, 0xff);
-    the_text = (int)text_buffer;
-    draw_text(the_text, 0x32, 0x46, 0);
+    draw_text(load_text(0x26cf), 0x32, 0x46, 0);
     text_colour = 0xb;
-    LoadStringA(app_instance, 0x26d0, (int)text_buffer, 0xff);
-    text_3 = (int)text_buffer;
-    draw_text(text_3, x_2, 0x78, 0);
-    LoadStringA(app_instance, 0x26d1, (int)text_buffer, 0xff);
-    text_4 = (int)text_buffer;
-    draw_text(text_4, x_3, 0x78, 0);
-    LoadStringA(app_instance, 0x26d2, (int)text_buffer, 0xff);
-    text_5 = (int)text_buffer;
-    draw_text(text_5, x_4, 0x78, 0);
-    LoadStringA(app_instance, 0x26d3, (int)text_buffer, 0xff);
-    text_6 = (int)text_buffer;
-    draw_text(text_6, f, 0x78, 0);
+    draw_text(load_text(0x26d0), x_2, 0x78, 0);
+    draw_text(load_text(0x26d1), x_3, 0x78, 0);
+    draw_text(load_text(0x26d2), x_4, 0x78, 0);
+    draw_text(load_text(0x26d3), f, 0x78, 0);
     unread_a = 0;
     local_19 = *(unsigned char *)(name_2);
     qualifying_count = qualifying_count - local_19;
@@ -86,9 +75,7 @@ void show_received_failures(int name)
             draw_text(driver_name(*(unsigned char *)(name_2)), x_2, y, 0);
             draw_text((int)(team_names + teams[*(unsigned char *)(name_2 + 1)].name * 0x14), x_3, y, 0);
             if (*(unsigned char *)(name_2 + 4) < 0 || *(unsigned char *)(name_2 + 4) > 3) {
-                LoadStringA(app_instance, 0x26d4, (int)text_buffer, 0xff);
-                text_7 = (int)text_buffer;
-                draw_text(text_7, f, y, 0);
+                draw_text(load_text(0x26d4), f, y, 0);
             }
             else {
                 sprintf((int)text, "%.2d:%.2d.%.3d", *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
@@ -102,14 +89,10 @@ void show_received_failures(int name)
     }
     name_2 = other_name_a;
     text_colour = 0x64;
-    LoadStringA(app_instance, 0x2670, (int)text_buffer, 0xff);
-    format_2 = (int)text_buffer;
-    sprintf((int)text, format_2, *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
+    sprintf((int)text, load_text(0x2670), *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
     draw_text((int)text, 0x32, y + 0x20, 0);
     name_2 += 8;
-    LoadStringA(app_instance, 0x26d5, (int)text_buffer, 0xff);
-    format_b = (int)text_buffer;
-    sprintf((int)text, format_b, *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
+    sprintf((int)text, load_text(0x26d5), *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
     draw_text((int)text, 0x32, y + 0x30, 0);
     show_area(0, 0, 0x280, 0x1cc);
 }

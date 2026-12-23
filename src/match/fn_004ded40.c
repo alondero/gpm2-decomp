@@ -16,7 +16,6 @@ int leave_office_pages();
 
 void diary_page_action(void)
 {
-    int control_value;
 
     switch (active_control) {
     case 0:
@@ -26,13 +25,7 @@ void diary_page_action(void)
         leave_office_pages();
         break;
     default:
-        if (ui_mode == '\n') {
-            control_value = panel_controls[panel_control].value;
-        }
-        else {
-            control_value = page_controls[active_control].value;
-        }
-        if (control_value >= 100) {
+        if (chosen_value() >= 100) {
             icon_bar_action();
         }
         else {

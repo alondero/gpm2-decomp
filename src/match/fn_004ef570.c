@@ -5,12 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "text.h"
 #include "supplier.h"
 #include "team.h"
 
 extern unsigned char currency_glyph;
 extern unsigned int page_choice_1;
-extern unsigned char text_buffer;
+extern unsigned char text_buffer[];
 extern unsigned short player_team;
 extern char text_colour;
 extern unsigned int app_instance;
@@ -28,39 +29,21 @@ void draw_spares_contract_page(void)
     int this_temp;
     int this_count;
     char this_text[200];
-    int text_7;
-    int text_8;
-    int format_a;
-    int text_2;
-    int the_text;
-    int text_4;
     int the_outer;
     int e;
 
     the_outer = 0;
     draw_page_background(0x1c);
     draw_negotiation_strip();
-    LoadStringA(app_instance, 0x3af6, &text_buffer, 0xff);
-    the_text = (int)&text_buffer;
-    this_temp = draw_panel_text(the_text, 0x1e, 0x35, 4, 0xb) + 10;
-    LoadStringA(app_instance, 0x1a2c, &text_buffer, 0xff);
-    text_2 = (int)&text_buffer;
-    draw_panel_text(text_2, this_temp, 0x35, 6, 0xb);
+    this_temp = draw_panel_text(load_text(0x3af6), 0x1e, 0x35, 4, 0xb) + 10;
+    draw_panel_text(load_text(0x1a2c), this_temp, 0x35, 6, 0xb);
     e = 0x43;
-    LoadStringA(app_instance, 0x1a2d, &text_buffer, 0xff);
-    text_4 = (int)&text_buffer;
-    draw_panel_text(text_4, 199, e, 0, 0xdc);
-    LoadStringA(app_instance, 0x1a2e, &text_buffer, 0xff);
-    format_a = (int)&text_buffer;
-    sprintf(this_text, format_a, (unsigned int)currency_glyph);
+    draw_panel_text(load_text(0x1a2d), 199, e, 0, 0xdc);
+    sprintf(this_text, load_text(0x1a2e), (unsigned int)currency_glyph);
     draw_panel_text(this_text, 0x122, e, 0, 0xdc);
     this_temp = 0x15e;
-    LoadStringA(app_instance, 0x1a2f, &text_buffer, 0xff);
-    text_7 = (int)&text_buffer;
-    draw_panel_text(text_7, this_temp, e, 0, 0xdc);
-    LoadStringA(app_instance, 0x1a30, &text_buffer, 0xff);
-    text_8 = (int)&text_buffer;
-    draw_panel_text(text_8, this_temp, e + 0xc, 0, 0xdc);
+    draw_panel_text(load_text(0x1a2f), this_temp, e, 0, 0xdc);
+    draw_panel_text(load_text(0x1a30), this_temp, e + 0xc, 0, 0xdc);
     e = e + 0x19;
     for (; the_outer < 5; the_outer = the_outer + 1) {
         if (teams[page_choice_1].parts_supplier == the_outer) {

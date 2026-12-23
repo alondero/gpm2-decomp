@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043ecc0.
 
+#include "text.h"
 #include "driver.h"
 #include "team.h"
 
@@ -41,8 +42,6 @@ void customise_driver_panel_action(void)
     char the_trimmed[200];
     int entered_2;
     int the_driver;
-    int title_m;
-    int format_2;
 
     switch (panel_control) {
     case -1:
@@ -82,12 +81,8 @@ void customise_driver_panel_action(void)
         }
         else {
             trim_name(driver_name(the_driver), (int)the_trimmed);
-            LoadStringA(app_instance, 0x235d, (int)text_buffer, 0xff);
-            format_2 = (int)text_buffer;
-            sprintf((int)the_text, format_2, (int)the_trimmed);
-            LoadStringA(app_instance, 0x116d, (int)text_buffer, 0xff);
-            title_m = (int)text_buffer;
-            show_message(main_window, (int)the_text, title_m, 0);
+            sprintf((int)the_text, load_text(0x235d), (int)the_trimmed);
+            show_message(main_window, (int)the_text, load_text(0x116d), 0);
             sprintf((int)(panel_text + 0x578), "%d", teams[drivers[page_choice_2].team].car_number[drivers[page_choice_2].seat]);
             draw_panel_control(0x1c, 0);
         }
