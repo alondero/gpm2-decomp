@@ -50,14 +50,14 @@ void set_up_new_game(void)
         if (result_2 != 0) {
             result_2 = result_2 - 1;
             for (the_values[10] = 0; the_values[10] < 5; the_values[10] = the_values[10] + 1) {
-                (&drivers[(&result_2)[0]].character)[the_values[10]] = 4;
+                ((unsigned char *)&drivers[result_2].character)[the_values[10]] = 4;
             }
         }
         result_2 = find_driver(8, 1);
         if (result_2 != 0) {
             result_2 = result_2 - 1;
             for (the_values[10] = 0; the_values[10] < 5; the_values[10] = the_values[10] + 1) {
-                (&drivers[(&result_2)[0]].character)[the_values[10]] = 4;
+                ((unsigned char *)&drivers[result_2].character)[the_values[10]] = 4;
             }
         }
     }
