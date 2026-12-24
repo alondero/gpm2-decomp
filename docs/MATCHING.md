@@ -165,8 +165,8 @@ Give a global the type its instructions imply: `mov eax, dword ptr [X]` is a 4-b
 
 Every function is exact, so this work changes only how the C reads. The byte check decides: a rewrite that changes one byte is thrown away.
 
-1. **Find what a value means.** On-screen labels are the best evidence: the string number in a `LoadStringA` call beside the use names it. `open_page` and `open_panel` take the functions that draw a screen and answer its clicks, so one title names several functions at once: `show_X_panel`, `draw_X_panel`, `X_panel_action`. Next come `docs/` and the developer page `FUN_004d3a40`. Keep `field_XXX` for a member whose meaning is not proven.
-2. **Record it once.** A name goes in `src/match/names.tsv` (name, address, evidence). A table goes in a header: the structure, `extern struct x table[n];`, and a row in `names.tsv`. The `+0x` comments beside the members are tested against the layout. Give the table the shape the code indexes: the parts are one row of 304 because the game adds the component and part numbers before it multiplies. To name a member, edit the header and every `table[...].field_XXX`, then run `check`.
+1. **Find what a value means.** On-screen labels are the best evidence: the string number in a `LoadStringA` call beside the use names it. `open_page` and `open_panel` take the functions that draw a screen and answer its clicks, so one title names several functions at once: `show_X_panel`, `draw_X_panel`, `X_panel_action`. Next come `docs/` and the developer page `FUN_004d3a40`. A member whose meaning is not proven is `unread_XXX` when code only stores it and `unknown_XXX` when no code uses it by name; a test refuses any other kind.
+2. **Record it once.** A name goes in `src/match/names.tsv` (name, address, evidence). A table goes in a header: the structure, `extern struct x table[n];`, and a row in `names.tsv`. The `+0x` comments beside the members are tested against the layout. Give the table the shape the code indexes: the parts are one row of 304 because the game adds the component and part numbers before it multiplies. To name a member, edit the header and every `table[...].unread_XXX`, then run `check`.
 3. **Apply it everywhere:**
 
 ```powershell
@@ -191,7 +191,9 @@ python tools/match_rows.py               # a local with the address of a table r
 python tools/match_rows.py 0x4c33b0 --as finisher=finisher other=finisher   # the same where a reader knows what a parameter or the result of a call points at
 python tools/match_pointers.py           # an int that holds an address becomes a pointer: *data instead of *(char *)(data)
 python tools/match_pointers.py --structures   # the ones whose reads lie at fixed distances; they need a structure
+python tools/match_globals.py            # a global declared as one element, or read through a cast, becomes the table it is
 python tools/match_read.py variables     # parameters and locals named after what they hold
+python tools/match_variables.py --conflicts   # locals whose name states a meaning that the code contradicts
 python tools/match_split.py              # frame structures become ordinary locals
 python tools/match_split.py --join       # one structure for locals that one call sends together
 python tools/match_reach.py              # calls that reach past the local they are given
@@ -219,6 +221,7 @@ The byte check proves offsets inside a record, never the number of records. `tes
 
 - Two operands load in the wrong order: mark the one that must load later or earlier, `(&seat)[0]` for an index, `(x + 0)` for a value in a sum or comparison.
 - A comparison is mirrored (`jle` for `jge`): mark one side.
+- The sign of a declaration can take the place of marks: `extern unsigned int panel_y` removed three from `fn_00456520.c`, because the comparison then loads the operands in the other order.
 - A whole record is copied, or a pointer walks over records: give the local a pointer to the header's structure.
 
 **The byte check cannot see a misleading member.** `contracts[6].name[component + 15]` and `line_progress[component - 0x13]` are the same address. The finder therefore accepts an index that starts outside a member only when it is close, and refuses it otherwise. Read a sample after changing one of its rules.
@@ -228,7 +231,7 @@ The byte check proves offsets inside a record, never the number of records. `tes
 - Two plain variables: a comparison loads the lower class first, a sum or a product the higher one.
 - Two computed values (a `char` or `short` that is widened, an indexed element): the other way round.
 - In one class the written order decides, and only there does `b > a` for `a < b` change anything.
-- **A member or an array element against a plain variable: the variable loads first, wherever both are declared.** No order of the declarations changes this. So a global that is never loaded first is a member of something. `network.players` stood second in all 38 places and `network.player` in all 13, which is how the structure in `network_state.h` was found; it had been 17 variables, and marks followed two of them through nine files. A local in an invented `_f` structure is a member too, so such a file may need marks only until the structure is split.
+- **A member or an array element against a plain variable: the variable loads first, wherever both are declared.** No order of the declarations changes this. So a global that is never loaded first is a member of something. `network.players` stood second in all 38 places and `network.player` in all 13, which is how the structure in `network_state.h` was found; it had been 17 variables, and marks followed two of them through nine files. The same sign found `struct settings` in `settings.h`: ten loose globals from 0x006b4700 are one record of 0x76 bytes, which the game saves whole in `scr_cfg.scg`. A local in an invented `_f` structure is a member too, so such a file may need marks only until the structure is split.
 - **A `char` against a plain `short`: the `char` loads first; against a `short` that is a member, the member does.** So one place where a `short` loads before a `char` proves a member. `finisher_count` and `qualifying_count` did so in `count < roll_length ? count : roll_length`, and both turned out to be the last two bytes of `struct finisher_list` in `result.h`. No other plain `short` in the program breaks this rule.
 
 `tools/match_order.py` uses this. It reads from the exact code which variable must be in the lower class, measures the classes of the places with one probe, and compiles only orders that agree. It takes out order marks (`(x + 0)`, `(&x)[0]`, `x * 1`, `(x | 0)`, which add no code and only move an operand) and `unused_N` declarations, and splits a frame structure when that helps. `--why` lists the pairs that no order can give: look there for a missing structure, a wrong type, or a comparison that was written the other way round. To convert many files at once, put the new texts in a folder and use `--drafts FOLDER`; the exact code is read from `src/match/`.
@@ -271,7 +274,9 @@ A structure or union inside the frame becomes one local, so put the bytes of one
 
 **A `short` read as an `int`.** `*(short *)&price = ...` followed by `price & 0xffff` is `unsigned short price`: the compiler reads all four bytes of the slot and masks them. In `expand_file` two such locals also explained marks that no order could remove.
 
-**Numbers of messages.** `message_type.h` names the types of the network messages (`MSG_...`, or `SM_MSG_...` where the program still holds the developers' name) and the targets of `send_packet` (`TO_HOST`, `TO_OTHERS`). They are macros: an `enum` takes room in the symbol table. `tests/test_message_types.py` refuses a message that is sent by number.
+**Numbers of messages.** `message_type.h` names the types of the network messages (`MSG_...`, or `SM_MSG_...` where the program still holds the developers' name) and the targets of `send_packet` (`TO_HOST`, `TO_OTHERS`). They are macros: an `enum` takes room in the symbol table. `tests/test_message_types.py` refuses a message that is sent by number. `race_action.h` (`ACTION_...`), `question.h` (`QUESTION_...`), `message_type.h` (`PAGE_...`) and `car.h` (`CAR_...`) do the same for race actions, network questions, pages and car states; `tests/test_race_numbers.py` refuses the raw numbers.
+
+**The marks that are left.** Eight files keep 19 marks. Each says after its `Oracle function` line what the exact code asks and which types and spellings failed to give it. Start from that note.
 
 **A new structure in a header moves its users.** The type itself takes room in the symbol table, so new structures in `car.h` and `chassis.h` broke 55 files although no declaration changed. Put a small type that few files need in a header of its own (`place.h`, `packet.h`, `score.h`), or work out the padding again and run `check`.
 
