@@ -10,7 +10,7 @@
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned char team_names;
-extern unsigned int sponsor_order;
+extern unsigned int sponsor_order[];
 extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
@@ -39,21 +39,21 @@ void draw_injured_driver_rows(int clear_first, int redraw)
     }
     for (; this_row < this_end; this_row = this_row + 1) {
         g = g + 0x14;
-        draw_panel_text(driver_name((&sponsor_order)[this_row]), 0x23, g, 0, 0xb);
+        draw_panel_text(driver_name(sponsor_order[this_row]), 0x23, g, 0, 0xb);
         draw_panel_text(&team_names +
-            (unsigned int)teams[(unsigned int)drivers[(&sponsor_order)[this_row]].team].name
+            (unsigned int)teams[(unsigned int)drivers[sponsor_order[this_row]].team].name
             * 0x14, 0x9b, g, 0, 0xb);
-        if (drivers[(&sponsor_order)[this_row]].absence_cause == 0) {
+        if (drivers[sponsor_order[this_row]].absence_cause == 0) {
             draw_panel_text(load_text(0x23b3), 0xfa, g, 0, 0xb);
         }
         else {
             draw_panel_text(load_text(0x235e), 0xfa, g, 0, 0xb);
         }
-        if (drivers[(&sponsor_order)[this_row]].absence_cause == 'd') {
+        if (drivers[sponsor_order[this_row]].absence_cause == 'd') {
             draw_text(load_text(0xc85), f, g, 0);
         }
         else {
-            draw_number((int)drivers[(&sponsor_order)[this_row]].absence_races, f, g, 0);
+            draw_number((int)drivers[sponsor_order[this_row]].absence_races, f, g, 0);
         }
     }
     if (redraw != 0) {

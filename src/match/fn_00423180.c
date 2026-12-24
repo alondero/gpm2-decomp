@@ -17,7 +17,7 @@ extern int unused_9;
 extern char staff_kind;
 extern short player_team;
 extern int page_choice_2;
-extern int sponsor_order;
+extern int sponsor_order[];
 extern int count_assistants();
 extern int find_salary_ranges();
 
@@ -103,10 +103,10 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         if ((salary_4 + 0) < salary_2) {
             staff_kind = (char)role;
             find_salary_ranges();
-            worth_j = (&sponsor_order)[32] >> 2;
+            worth_j = sponsor_order[32] >> 2;
             worth_j = (teams[the_team].position >> 2) * worth_j;
             worth_j = worth_j / 0x20;
-            worth_j += (&sponsor_order)[30];
+            worth_j += sponsor_order[30];
             if (salary_2 < worth_j) {
                 return 7;
             }
@@ -190,13 +190,13 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
             if (race_bonus_2 > 9) {
             }
             else {
-                if ((unsigned int)((unsigned int)(teams[the_team].sponsor_income * race_bonus_2) / 0x64) < (&sponsor_order)[34] * 0x4b / 0x64) {
+                if ((unsigned int)((unsigned int)(teams[the_team].sponsor_income * race_bonus_2) / 0x64) < sponsor_order[34] * 0x4b / 0x64) {
                     return 5;
                 }
             }
         }
         else {
-            if ((&sponsor_order)[34] * 0x4b / 0x64 > race_bonus_2 || (&sponsor_order)[40] * 0x4b / 0x64 > championship_bonus_2) {
+            if (sponsor_order[34] * 0x4b / 0x64 > race_bonus_2 || sponsor_order[40] * 0x4b / 0x64 > championship_bonus_2) {
                 return 5;
             }
         }

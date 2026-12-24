@@ -13,8 +13,8 @@ extern int packet_count;
 extern unsigned char session_type;
 extern unsigned char outgoing_packet;
 extern unsigned char race_speed;
-extern unsigned char stored_packets;
-extern unsigned char outgoing_packet_kind;
+extern unsigned char stored_packets[];
+extern unsigned char outgoing_packet_kind[];
 int update_race_panel(unsigned int mask, unsigned int now);
 int log_network_text(LPARAM lparam);
 int cull_packets(void);
@@ -27,27 +27,27 @@ void store_packet(void)
     unsigned char *this_source;
     int the_counter;
 
-    if ((outgoing_packet_kind == 1) || (outgoing_packet_kind == 7)) {
+    if ((outgoing_packet_kind[0] == 1) || (outgoing_packet_kind[0] == 7)) {
     }
     else {
         if (0 < packet_count) {
             this_source = &outgoing_packet;
             for (the_counter = 0; the_counter < packet_count; the_counter = the_counter + 1) {
-                packet_2 = &stored_packets + the_counter * 0x7f;
-                if (outgoing_packet_kind == 3) {
+                packet_2 = stored_packets + the_counter * 0x7f;
+                if (outgoing_packet_kind[0] == 3) {
                 }
                 else {
-                    if (outgoing_packet_kind == 6) {
-                        if (((char)(&stored_packets + 4)[the_counter * 0x7f] == 6) &&
-                            ((int)(char)(&stored_packets + 5)[the_counter * 0x7f] == (unsigned int)(unsigned char)(&outgoing_packet_kind)[1])) {
-                            memmove(&stored_packets + the_counter * 0x7f, &outgoing_packet, 0x7f);
+                    if (outgoing_packet_kind[0] == 6) {
+                        if (((char)(stored_packets + 4)[the_counter * 0x7f] == 6) &&
+                            ((int)(char)(stored_packets + 5)[the_counter * 0x7f] == (unsigned int)(unsigned char)outgoing_packet_kind[1])) {
+                            memmove(stored_packets + the_counter * 0x7f, &outgoing_packet, 0x7f);
                             log_network_text("Duplicate FAST packet, replaced");
                             return;
                         }
                     }
-                    else if ((outgoing_packet_kind == 2) &&
-                        (*(char *)((int)&(&stored_packets)[7] + the_counter * 0x7f) == 'R')) {
-                        memmove(&stored_packets + the_counter * 0x7f, &outgoing_packet, 0x7f);
+                    else if ((outgoing_packet_kind[0] == 2) &&
+                        (*(char *)((int)&stored_packets[7] + the_counter * 0x7f) == 'R')) {
+                        memmove(stored_packets + the_counter * 0x7f, &outgoing_packet, 0x7f);
                         log_network_text("Duplicate SPEECH packet, replaced");
                     }
                 }
@@ -59,7 +59,7 @@ void store_packet(void)
         }
         log_network_text("Store Packet");
         this_source = &outgoing_packet;
-        packet_2 = &stored_packets + packet_count * 0x7f;
+        packet_2 = stored_packets + packet_count * 0x7f;
         for (the_counter = 0; the_counter < (int)(unsigned int)network.packet_length; the_counter = the_counter + 1) {
             *packet_2 = *this_source;
             this_source = this_source + 1;

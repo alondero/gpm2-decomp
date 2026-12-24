@@ -15,7 +15,7 @@ extern short player_team;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
-extern unsigned char *country_names;
+extern unsigned char * country_names[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
@@ -80,7 +80,7 @@ void draw_replaced_driver(int flags)
             draw_money("", drivers[driver_j].salary, salary_x + 5, 0xa1, 0);
             draw_number(drivers[driver_j].age, age_x + 5, 0x83, 0);
             draw_text(driver_name(driver_j), this_name_x + 5, 0x73, 0);
-            draw_text((&country_names)[drivers[driver_j].country], country_x_k + 5, 0x91, 0);
+            draw_text(country_names[drivers[driver_j].country], country_x_k + 5, 0x91, 0);
             if (drivers[driver_j].seat == 0) {
                 draw_text(load_text(0x13e), this_seat_x + 5, 100, 0);
             }

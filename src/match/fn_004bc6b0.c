@@ -26,13 +26,13 @@ extern unsigned char text_buffer[];
 extern unsigned char title_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
-extern unsigned char part_count;
+extern unsigned char part_count[];
 extern short current_year;
-extern unsigned char past_winning_teams;
-extern unsigned char past_winning_drivers;
-extern unsigned char past_winning_driver_teams;
-extern unsigned char race_days;
-extern char season_day_shifts;
+extern unsigned char past_winning_teams[];
+extern unsigned char past_winning_drivers[];
+extern unsigned char past_winning_driver_teams[];
+extern unsigned char race_days[];
+extern char season_day_shifts[];
 extern short game_difficulty;
 unsigned int set_points_in_season(int team, int season, unsigned int points);
 unsigned int set_winning_team_points(int season, unsigned int points);
@@ -101,14 +101,14 @@ void start_season(void)
     qualities[15] = 9;
     for (item = 0; item < 0x4e; item = item + 1) {
         if (drivers[item].position == 0) {
-            (&past_winning_drivers)[season_number] = drivers[item].id;
-            (&past_winning_driver_teams)[season_number] =
+            past_winning_drivers[season_number] = drivers[item].id;
+            past_winning_driver_teams[season_number] =
                 teams[(unsigned int)drivers[item].team].name;
             set_winning_driver_points(season_number, drivers[item].season_points);
         }
         if (((item < 0xd) && (teams[item].position == 0)) &&
             (teams[item].control != 2)) {
-            (&past_winning_teams)[season_number] = teams[item].name;
+            past_winning_teams[season_number] = teams[item].name;
             set_winning_team_points(season_number, teams[item].points);
         }
     }
@@ -362,7 +362,7 @@ void start_season(void)
                 this_part = newest_part(team_7, component_k);
                 for (other_team_2 = 0; other_team_2 < 3; other_team_2 = other_team_2 + 1) {
                     person = fitted_part(team_7, other_team_2, component_k, 0, 2);
-                    if ((unsigned char)(&part_count)[component_k] - 1 == person) {
+                    if ((unsigned char)part_count[component_k] - 1 == person) {
                         fitted_part(team_7, other_team_2, component_k, this_part, 1);
                     }
                 }
@@ -492,7 +492,7 @@ void start_season(void)
     }
     other_team_2 = ((int)current_year & 3U) * 0xc;
     for (team_7 = 0; team_7 < (int)(unsigned int)rules.races_in_season; team_7 = team_7 + 1) {
-        (&race_days)[team_7] = (&race_days)[team_7] + *(char *)(other_team_2 + (int)&season_day_shifts);
+        race_days[team_7] = race_days[team_7] + season_day_shifts[other_team_2];
         other_team_2 = other_team_2 + 1;
     }
     if ((rand() * 10) / 0x7fff < 8) {

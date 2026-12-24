@@ -25,8 +25,8 @@ extern char staff_kind;
 extern int app_instance;
 extern short current_year;
 extern int control_count;
-extern unsigned char *ability_names;
-extern unsigned char *morale_names;
+extern unsigned char * ability_names[];
+extern unsigned char * morale_names[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
@@ -146,16 +146,16 @@ void draw_staff_offer_page(void)
         draw_money("", designers[page_subject].salary, x_d + 5,
             0x9c, 0);
         draw_number((int)designers[page_subject].age, x_4 + 5, 0x83, 0);
-        draw_text((&ability_names)[designers[page_subject].ability], x_j + 5, 0x83, 0
+        draw_text(ability_names[designers[page_subject].ability], x_j + 5, 0x83, 0
             );
         draw_text(&designer_names + designers[page_subject].id * 0x14, x_b + 5, 0x75
             , 0);
-        draw_text((&morale_names)[designers[page_subject].morale],
+        draw_text(morale_names[designers[page_subject].morale],
             x_8 + 5, 0x83, 0);
         draw_text(load_text(0x1951), x_9 + 5, 0x69, 0);
         draw_number((int)designers[page_choice_1].age, x_4 + x_c + 5, 0x83, 0
             );
-        draw_text((&ability_names)[designers[page_choice_1].ability],
+        draw_text(ability_names[designers[page_choice_1].ability],
             x_j + x_c + 5, 0x83, 0);
         text_4 = &designer_names + designers[page_choice_1].id * 0x14;
         draw_text(text_4, x_b + x_c + 5, 0x75, 0);
@@ -187,7 +187,7 @@ void draw_staff_offer_page(void)
             x_7 + x_c + 6, 0xb5, 0);
         draw_money("", designers[page_choice_1].championship_bonus,
             x_7 + x_c + 6, 0xc9, 0);
-        draw_text((&morale_names)[designers[page_choice_1].morale],
+        draw_text(morale_names[designers[page_choice_1].morale],
             x_8 + x_c + 5, 0x83, 0);
         if (teams[player_team].staff_talks[0][page_choice_1] == 3) {
             flag_2 = 1;
@@ -202,16 +202,16 @@ void draw_staff_offer_page(void)
         draw_money("", engineers[page_subject].salary, x_d + 5,
             0x9c, 0);
         draw_number((int)engineers[page_subject].age, x_4 + 5, 0x83, 0);
-        draw_text((&ability_names)[engineers[page_subject].ability], x_j + 5, 0x83, 0
+        draw_text(ability_names[engineers[page_subject].ability], x_j + 5, 0x83, 0
             );
         draw_text(&engineer_names + engineers[page_subject].id * 0x14, x_b + 5, 0x75
             , 0);
-        draw_text((&morale_names)[engineers[page_subject].morale],
+        draw_text(morale_names[engineers[page_subject].morale],
             x_8 + 5, 0x83, 0);
         draw_text(load_text(0x1956), x_9 + 5, 0x68, 0);
         draw_number((int)engineers[page_choice_1].age, x_4 + x_c + 5, 0x83, 0
             );
-        draw_text((&ability_names)[engineers[page_choice_1].ability],
+        draw_text(ability_names[engineers[page_choice_1].ability],
             x_j + x_c + 5, 0x83, 0);
         text_4 = &engineer_names + engineers[page_choice_1].id * 0x14;
         draw_text(text_4, x_b + x_c + 5, 0x75, 0);
@@ -243,7 +243,7 @@ void draw_staff_offer_page(void)
             x_7 + x_c + 5, 0xb5, 0);
         draw_money("", engineers[page_choice_1].championship_bonus,
             x_7 + x_c + 5, 0xc9, 0);
-        draw_text((&morale_names)[engineers[page_choice_1].morale],
+        draw_text(morale_names[engineers[page_choice_1].morale],
             x_8 + x_c + 5, 0x83, 0);
         if (teams[player_team].staff_talks[2][page_choice_1] == 3) {
             flag_2 = 1;
@@ -257,17 +257,17 @@ void draw_staff_offer_page(void)
             0xc9, 0);
         draw_money("", mechanics[page_subject].salary, x_d + 5,
             0x9c, 0);
-        draw_text((&morale_names)[mechanics[page_subject].morale],
+        draw_text(morale_names[mechanics[page_subject].morale],
             x_8 + 5, 0x83, 0);
         draw_number((int)mechanics[page_subject].age, x_4 + 5, 0x83, 0);
-        draw_text((&ability_names)[mechanics[page_subject].ability], x_j + 5, 0x83, 0
+        draw_text(ability_names[mechanics[page_subject].ability], x_j + 5, 0x83, 0
             );
         draw_text(&mechanic_names + mechanics[page_subject].id * 0x14, x_b + 5, 0x75
             , 0);
         draw_text(load_text(0x195b), x_9 + 5, 0x68, 0);
         draw_number((int)mechanics[page_choice_1].age, x_4 + x_c + 5, 0x83, 0
             );
-        draw_text((&ability_names)[mechanics[page_choice_1].ability],
+        draw_text(ability_names[mechanics[page_choice_1].ability],
             x_j + x_c + 5, 0x83, 0);
         text_4 = &mechanic_names + mechanics[page_choice_1].id * 0x14;
         draw_text(text_4, x_b + x_c + 5, 0x75, 0);
@@ -299,7 +299,7 @@ void draw_staff_offer_page(void)
             x_7 + x_c + 5, 0xb5, 0);
         draw_money("", mechanics[page_choice_1].championship_bonus,
             x_7 + x_c + 5, 0xc9, 0);
-        draw_text((&morale_names)[mechanics[page_choice_1].morale],
+        draw_text(morale_names[mechanics[page_choice_1].morale],
             x_8 + x_c + 6, 0x83, 0);
         if (teams[player_team].staff_talks[1][page_choice_1] == 3) {
             flag_2 = 1;
@@ -313,16 +313,16 @@ void draw_staff_offer_page(void)
         draw_money("", commercial_managers[page_subject].salary, x_d + 5,
             0x9c, 0);
         draw_number((int)commercial_managers[page_subject].age, x_4 + 5, 0x83, 0);
-        draw_text((&ability_names)[commercial_managers[page_subject].ability], x_j + 5, 0x83, 0
+        draw_text(ability_names[commercial_managers[page_subject].ability], x_j + 5, 0x83, 0
             );
         draw_text(&commercial_manager_names + commercial_managers[page_subject].id * 0x14, x_b + 5, 0x75
             , 0);
-        draw_text((&morale_names)[commercial_managers[page_subject].morale],
+        draw_text(morale_names[commercial_managers[page_subject].morale],
             x_8 + 5, 0x83, 0);
         draw_text(load_text(0x1960), x_9 + 5, 0x68, 0);
         draw_number((int)commercial_managers[page_choice_1].age, x_4 + x_c + 5, 0x83, 0
             );
-        draw_text((&ability_names)[commercial_managers[page_choice_1].ability],
+        draw_text(ability_names[commercial_managers[page_choice_1].ability],
             x_j + x_c + 5, 0x83, 0);
         text_4 = &commercial_manager_names + commercial_managers[page_choice_1].id * 0x14;
         draw_text(text_4, x_b + x_c + 5, 0x75, 0);
@@ -351,7 +351,7 @@ void draw_staff_offer_page(void)
         draw_number(commercial_managers[page_choice_1].contract_length, x_5 + x_c + 5, 0x9c, 0
             );
         draw_text("%", draw_number(commercial_managers[page_choice_1].commission, x_7 + x_c + 5, 0xb5, 0) + 2, 0xb5, 0);
-        draw_text((&morale_names)[commercial_managers[page_choice_1].morale],
+        draw_text(morale_names[commercial_managers[page_choice_1].morale],
             x_8 + x_c + 5, 0x83, 0);
         restore_area(0x1cc, 0x14a, 0x96, 0x16);
         restore_area(0x1f0, 0x137, 0x24, 0x16);

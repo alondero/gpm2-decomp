@@ -14,7 +14,7 @@ extern unsigned char commercial_manager_names;
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
 int find_commercial_manager(int team);
@@ -33,7 +33,7 @@ void draw_merchandise_mail(int team)
     char text_9[252];
 
     row_2 = 0x7c;
-    sprintf(text_9, load_text(0xfe8), trim_name((&manager_names)[teams[team].manager], manager));
+    sprintf(text_9, load_text(0xfe8), trim_name(manager_names[teams[team].manager], manager));
     draw_text(text_9, 0x78, row_2, 0);
     row_2 = row_2 + 0x10;
     switch ((unsigned int)mail[team][page_choice_3].values[0]) {

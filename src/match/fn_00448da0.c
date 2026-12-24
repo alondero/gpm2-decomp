@@ -13,9 +13,9 @@ extern unsigned char drop_down_menu;
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char drop_down_menu_lines;
+extern unsigned short drop_down_menu_lines[];
 extern unsigned char drop_down_menu_strings;
-extern unsigned char *short_rating_bars;
+extern unsigned char * short_rating_bars[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
 int shade_area(int x, int y, int width, int height, int shade);
@@ -36,7 +36,7 @@ void draw_drop_down_panel(void)
     j = (unsigned int)menu_top;
     the_width = panel_controls[0].right - i;
     the_top = j;
-    for (; row_k < (int)(unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)drop_down_menu * 2);
+    for (; row_k < (int)(unsigned int)drop_down_menu_lines[(unsigned int)drop_down_menu];
         row_k = row_k + 1) {
         if (menu_row == row_k) {
             fill_area(i, j, the_width, 0x10, 0xb);
@@ -47,7 +47,7 @@ void draw_drop_down_panel(void)
             text_colour = 0xb;
         }
         if (*(int *)(&drop_down_menu_strings + (unsigned int)drop_down_menu * 4) == 0) {
-            draw_text((&short_rating_bars)[row_k], i + 0x2a, j, 0);
+            draw_text(short_rating_bars[row_k], i + 0x2a, j, 0);
         }
         else if (drop_down_menu == 0xe) {
             draw_text(load_text(the_string_id), i + 0x16, j, 0);

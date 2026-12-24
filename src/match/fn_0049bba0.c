@@ -107,7 +107,7 @@ void wear_car(int car)
                 the_tyre_set->condition = 0;
                 cars[car].incident_point = rand() * (track_points - 4) / 0x7fff + 2;
                 cars[car].pit_wish = 0x64;
-                *(char *)(car_incident + car) = 3;
+                car_incident[car] = 3;
                 report_car_incident(car, car, 0x68, 0);
             }
             else {
@@ -141,7 +141,7 @@ void wear_car(int car)
         if (cars[car].fuel_laps <= 0 && cars[car].state != CAR_IN_PIT_LANE && cars[car].state != CAR_IN_PIT && cars[car].state != CAR_IN_PITS_UNUSED && ((session_type == 5 && cars[car].lap < cars[car].lap_target) || session_type != 5)) {
             cars[car].fuel_laps = 0;
             cars[car].state = CAR_OUT;
-            *(char *)(car_incident + car) = 2;
+            car_incident[car] = 2;
             report_car_incident(car, car, 0x6a, 0);
             update_race_panel(0xffff, 1);
             if (network.mode != 0) {

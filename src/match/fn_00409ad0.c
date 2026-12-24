@@ -27,7 +27,7 @@ void shade_area(int x, int y, int width, int height, int shade)
     screen_2 += y * 0x280 + x;
     for (j = 0; j < height; j++) {
         for (i = 0; i < width; i++) {
-            *screen_2 = *(char *)(shading + *the_saved + shade);
+            *screen_2 = shading[*the_saved + shade];
             the_saved++;
             screen_2++;
         }

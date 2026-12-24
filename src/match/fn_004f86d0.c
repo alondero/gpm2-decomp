@@ -5,11 +5,11 @@
 #include <windows.h>
 #include "window.h"
 
-extern unsigned char window_stack;
-extern unsigned char window_stack_dc;
-extern unsigned char window_stack_framebuffer;
-extern unsigned char window_stack_saved_screen;
-extern unsigned char window_stack_handle;
+extern int window_stack[];
+extern unsigned int window_stack_dc[];
+extern unsigned int window_stack_framebuffer[];
+extern unsigned int window_stack_saved_screen[];
+extern unsigned int window_stack_handle[];
 extern int saved_screen;
 extern int framebuffer;
 extern int memory_dc;
@@ -26,11 +26,11 @@ int push_window(unsigned int window)
         }
         return -1;
     }
-    *(unsigned int *)(&window_stack_handle + (unsigned int)window_stack_depth * 4) = window_handle;
-    *(unsigned int *)(&window_stack_dc + (unsigned int)window_stack_depth * 4) = memory_dc;
-    *(unsigned int *)(&window_stack_framebuffer + (unsigned int)window_stack_depth * 4) = framebuffer;
-    *(unsigned int *)(&window_stack_saved_screen + (unsigned int)window_stack_depth * 4) = saved_screen;
-    *(int *)(&window_stack + (unsigned int)window_stack_depth * 4) = current_window;
+    window_stack_handle[(unsigned int)window_stack_depth] = window_handle;
+    window_stack_dc[(unsigned int)window_stack_depth] = memory_dc;
+    window_stack_framebuffer[(unsigned int)window_stack_depth] = framebuffer;
+    window_stack_saved_screen[(unsigned int)window_stack_depth] = saved_screen;
+    window_stack[(unsigned int)window_stack_depth] = current_window;
     current_window = window;
     window_handle = windows[window].handle;
     memory_dc = windows[window].memory_dc;

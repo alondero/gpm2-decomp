@@ -19,8 +19,8 @@
 
 extern short focus_car;
 extern short car_ahead;
-extern char car_incident;
-extern char pit_is_busy;
+extern char car_incident[];
+extern char pit_is_busy[];
 extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
@@ -127,7 +127,7 @@ LAB_00495e91:
                     queue_tv_event(car, 0, 8);
                 }
                 cars[car].stop_counter = 0;
-                (&pit_is_busy)[cars[car].team] = 0;
+                pit_is_busy[cars[car].team] = 0;
                 cars[car].field_506 = 0;
                 cars[car].pit_request = 0;
                 cars[car].x =
@@ -140,7 +140,7 @@ LAB_00495e91:
                 if (cars[car].fuel_laps <= 0) {
                     cars[car].fuel_laps = 0;
                     cars[car].state = CAR_OUT;
-                    (&car_incident)[car] = 2;
+                    car_incident[car] = 2;
                     if ((cars[car].status < STATUS_NOT_RUNNING) && (session_type == 5)) {
                         cars[car].status =
                             cars[car].status + 0x14;
@@ -164,10 +164,10 @@ LAB_00495e91:
         (course.pit_places[cars[car].team] <=
         cars[car].pit_position)) {
         finish_lap(car);
-        if ((&pit_is_busy)[cars[car].team] == 1) {
+        if (pit_is_busy[cars[car].team] == 1) {
             cars[car].state = CAR_IN_PIT;
             cars[car].field_506 = 0;
-            (&pit_is_busy)[cars[car].team] = 0;
+            pit_is_busy[cars[car].team] = 0;
             cars[car].laps_since_pit = 0xffff;
             if (session_type == 5) {
                 play_commentary(0x3e, 0, 0x18,
@@ -179,14 +179,14 @@ LAB_00495e91:
             if (session_type == 5) {
                 if (cars[car].pit_request == 2) {
                     cars[car].state = CAR_OUT;
-                    (&car_incident)[car] = 0xd;
+                    car_incident[car] = 0xd;
                     report_car_incident(car, car, 0x69, 0);
                     play_commentary(0x3d, 0, 0xb,
                         (int)drivers[cars[car].driver].id, 0, 0, 0);
                     return;
                 }
                 report_car_incident(car, car, 0x6c, 0);
-                (&pit_is_busy)[cars[car].team] = 1;
+                pit_is_busy[cars[car].team] = 1;
                 cars[car].state = CAR_IN_PIT;
                 if (cars[car].pit_request == 3) {
                     cars[car].stop_counter = 0x23;
@@ -235,7 +235,7 @@ LAB_00495e91:
                             course.pit_points[cars[car].pit_position].y - 4;
                         cars[car].y =
                             cars[car].pit_y;
-                        (&pit_is_busy)[cars[car].team] = 0;
+                        pit_is_busy[cars[car].team] = 0;
                         cars[car].state = CAR_IN_PIT_LANE;
                         cars[car].stop_counter = 0;
                     }
@@ -297,18 +297,18 @@ LAB_00495e91:
                 cars[car].lap_target)) || (session_type != 5)) {
                 cars[car].fuel_laps = 0;
                 cars[car].state = CAR_OUT;
-                (&car_incident)[car] = 2;
+                car_incident[car] = 2;
                 report_car_incident(car, car, 0x6a, 0);
             }
         }
         else {
-            if (((&car_incident)[car] == 2) &&
+            if ((car_incident[car] == 2) &&
                 (0 < cars[car].fuel_laps)) goto LAB_00496fcd;
-            if ((&car_incident)[car] != 0) {
+            if (car_incident[car] != 0) {
                 cars[car].pit_wish = 99;
             }
         LAB_00496fcd:
-            (&car_incident)[car] = 0;
+            car_incident[car] = 0;
             the_reliability = drivers[cars[car].driver].reliability *
                 0x14 + 0xb;
             if (((rand() * the_reliability) / 0x7fff == 0) && (session_type == 5)) {

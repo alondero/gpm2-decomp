@@ -15,7 +15,7 @@ extern short player_team;
 extern unsigned char text_colour;
 extern unsigned char title_buffer[];
 extern unsigned int app_instance;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int load_backdrop(char *name, unsigned int flags);
 int sprintf();
@@ -32,7 +32,7 @@ void draw_vacancy_panel(void)
     this_loop = 0;
     load_backdrop("td_pman2.pcx", 0x34);
     text_colour = 0xb;
-    draw_text((&manager_names)[teams[player_team].manager], e,
+    draw_text(manager_names[teams[player_team].manager], e,
         f, 0);
     f = f + 0x14;
     if (events[(unsigned int)event_index].kind == 17) {

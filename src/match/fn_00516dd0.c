@@ -11,7 +11,7 @@ extern int app_instance;
 extern char damaged_components[];
 extern unsigned short repair_times[];
 extern int chosen_repair;
-extern char component_names[];
+extern int component_names[];
 extern int draw_panel_text();
 extern int find_mechanic();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -27,7 +27,7 @@ void draw_pit_repair_panel(void)
 
     ability_2 = mechanics[find_mechanic(page_choice_1)].ability >> 1;
     text_colour = 0xb;
-    sprintf((int)this_text, load_text(0x1cb9), *(int *)(component_names + *(unsigned char *)(damaged_components + chosen_repair) * 4));
+    sprintf((int)this_text, load_text(0x1cb9), component_names[*(unsigned char *)(damaged_components + chosen_repair)]);
     draw_panel_text((int)this_text, 0x23, 0x1e, 0, 0xb);
     switch (ability_2) {
     case 0:

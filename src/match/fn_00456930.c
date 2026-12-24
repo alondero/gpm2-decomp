@@ -11,7 +11,7 @@ extern unsigned int page_choice_3;
 extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
-extern unsigned char *component_names;
+extern unsigned char * component_names[];
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int frame_controls(int first, int last, unsigned int flags);
 int draw_internal_part_row(int part, int redraw);
@@ -24,7 +24,7 @@ void draw_pick_internal_part_panel(void)
 
     i = 0;
     frame_controls(3, panel_control_count - 1, 1);
-    sprintf(text_2, load_text(0x1a10), (&component_names)[page_choice_3]);
+    sprintf(text_2, load_text(0x1a10), component_names[page_choice_3]);
     draw_panel_text(text_2, 0x14, 0x1e, 0, 0xdc);
     for (; i < 0x10; i = i + 1) {
         draw_internal_part_row(i, 0);

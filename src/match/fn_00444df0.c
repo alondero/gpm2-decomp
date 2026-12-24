@@ -12,8 +12,8 @@
 
 #define b (((unsigned int)(a) << 8) | (unsigned char)(b))
 
-extern char kept_button_x;
-extern char kept_button_y;
+extern unsigned short kept_button_x[];
+extern unsigned short kept_button_y[];
 extern char main_picture_file_before;
 extern char main_picture_file;
 extern short main_picture_number;
@@ -64,8 +64,8 @@ void main_picture_page_choice(void)
         break;
     case 8:
         for (this_loop = 0; this_loop < 0xb; this_loop = this_loop + 1) {
-            main_button_x[this_loop] = *(unsigned short *)(&kept_button_x + this_loop * 4);
-            main_button_y[this_loop] = *(unsigned short *)(&kept_button_y + this_loop * 4);
+            main_button_x[this_loop] = kept_button_x[this_loop * 2];
+            main_button_y[this_loop] = kept_button_y[this_loop * 2];
         }
         strcpy(&main_picture_file, &main_picture_file_before);
     case 7:

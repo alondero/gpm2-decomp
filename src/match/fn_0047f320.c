@@ -5,7 +5,7 @@
 
 extern int unused_0;
 extern int page_choice_1;
-extern int sponsor_order;
+extern int sponsor_order[];
 extern short player_team;
 extern char text_colour;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -23,7 +23,7 @@ void draw_sponsor_time(int row, int redraw)
 
     this_left = 0x131;
     the_row = row * 0x14 + 0x9b;
-    sponsor_seconds = (unsigned int)teams[player_team].sponsor_time[(&sponsor_order)[page_choice_1 + row]][0];
+    sponsor_seconds = (unsigned int)teams[player_team].sponsor_time[sponsor_order[page_choice_1 + row]][0];
     restore_area(this_left, the_row, 100, 0x10);
     restore_area(this_left + 0x96, the_row, 0x22, 0x10);
     draw_bar(this_left, the_row, 100, 0x10, sponsor_seconds, 100, 4);

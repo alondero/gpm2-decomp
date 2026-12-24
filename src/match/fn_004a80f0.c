@@ -4,7 +4,7 @@
 #include "car.h"
 #include "chassis.h"
 
-extern char car_incident;
+extern char car_incident[];
 int part_can_fail(int team, int seat, int component);
 int rand();
 
@@ -23,9 +23,9 @@ void apply_car_incidents(void)
         else {
             the_flag = 0;
         }
-        if (the_flag && ((&car_incident)[the_counter] != 0)) {
+        if (the_flag && (car_incident[the_counter] != 0)) {
             the_car_chassis = &chassis[cars[the_counter].team][cars[the_counter].seat];
-            switch((&car_incident)[the_counter]) {
+            switch(car_incident[the_counter]) {
             case 4:
                 do {
                     this_random = (rand() * 0x13) / 0x7fff;

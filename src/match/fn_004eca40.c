@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern unsigned char rolled_teams;
+extern unsigned char rolled_teams[];
 extern unsigned char teams_by_points;
 extern unsigned int page_choice_1;
 unsigned int compare_unsigned(unsigned int *param_1, unsigned int *param_2);
@@ -30,6 +30,6 @@ void sort_teams_by_points(void)
     for (the_team = 0; the_team < ((int)page_choice_1); the_team = the_team + 1) {
         *(unsigned char **)(&teams_by_points + the_team * 4) =
             &teams[(unsigned int)table_7[the_team * 6 + 4]];
-        (&rolled_teams)[the_team] = table_7[the_team * 6 + 4];
+        rolled_teams[the_team] = table_7[the_team * 6 + 4];
     }
 }

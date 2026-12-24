@@ -7,8 +7,8 @@
 #include "driver.h"
 #include "team.h"
 
-extern char news_page_stories[];
-extern char news_page_teams[];
+extern unsigned char news_page_stories[];
+extern unsigned char news_page_teams[];
 extern int page_choice_1;
 extern char team_names[];
 extern unsigned char season_number;
@@ -164,7 +164,7 @@ void write_news_story(int list, int story, int driver, int team)
         flags_9 = 1;
         break;
     case 0xd:
-        trim_name((int)(manufacturer_names + engines[*(unsigned char *)(news_page_teams + page_choice_1 * 3)].name * 0x14), (int)trimmed);
+        trim_name((int)(manufacturer_names + engines[news_page_teams[page_choice_1 * 3]].name * 0x14), (int)trimmed);
         sprintf((int)this_text, load_text(0x10d9), (int)trimmed);
         strcpy((int)picture_7, "img28.pcx");
         break;
@@ -357,7 +357,7 @@ void write_news_story(int list, int story, int driver, int team)
         strcpy((int)picture_7, "imgd316.pcx");
         break;
     default:
-        sprintf((int)this_text, "Story %d not implemented!", *(unsigned char *)(news_page_stories + page_choice_1 * 3));
+        sprintf((int)this_text, "Story %d not implemented!", news_page_stories[page_choice_1 * 3]);
     }
     story_4 = (struct news_story *)&new_story_2;
     strcpy((int)story_4->text, (int)this_text);

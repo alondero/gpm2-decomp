@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern unsigned char part_count;
+extern unsigned char part_count[];
 unsigned char * newest_part(int team, int component);
 
 int part_rating(int team, int component, int other_part)
@@ -14,18 +14,18 @@ int part_rating(int team, int component, int other_part)
 
     the_result = 0;
     this_part = (unsigned int)teams[team].part_owned[component][other_part];
-    if ((unsigned int)(unsigned char)(&part_count)[component] - 1 == this_part) {
+    if ((unsigned int)(unsigned char)part_count[component] - 1 == this_part) {
         part = newest_part(team, component);
-        if ((unsigned int)(unsigned char)(&part_count)[component] - 1 == part) {
+        if ((unsigned int)(unsigned char)part_count[component] - 1 == part) {
             ++part;
         }
-        the_result = (part * 100) / (int)(unsigned int)(unsigned char)(&part_count)[component];
+        the_result = (part * 100) / (int)(unsigned int)(unsigned char)part_count[component];
         the_result = the_result + 5;
     }
     else {
         if (other_part != 0) {
             the_result = ((other_part + 1) * 100) /
-                (int)(unsigned int)(unsigned char)(&part_count)[component];
+                (int)(unsigned int)(unsigned char)part_count[component];
         }
         else {
             if (other_part == 0) {

@@ -27,7 +27,7 @@ extern int unused_11;
 extern int unused_12;
 extern char text_colour;
 extern short page_context;
-extern char car_incident;
+extern char car_incident[];
 extern char session_started;
 extern int app_instance;
 extern char text_buffer[];
@@ -159,7 +159,7 @@ void draw_retirements_list(void)
             (unsigned int)teams[race_times[the_car].team].name * 0x14
             , b + 0x87, r, 0);
         if (cars[the_car].state == CAR_OUT) {
-            retirement_reason((int)(char)(&car_incident)[the_car], text_j);
+            retirement_reason((int)(char)car_incident[the_car], text_j);
         }
         else {
             sprintf(text_j, load_text(0x2333));

@@ -14,7 +14,7 @@ extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
-extern unsigned char *country_names;
+extern unsigned char * country_names[];
 int draw_text();
 unsigned char * driver_name_from_byte(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -53,7 +53,7 @@ void draw_formula_one_driver_details(int redraw)
     text_colour = 0xdc;
     this_temp = draw_text(load_text(0x1c13), 0x2d, c, 0);
     text_colour = 0xb;
-    draw_text((&country_names)[driver_4->country], this_temp + 5, c, 0);
+    draw_text(country_names[driver_4->country], this_temp + 5, c, 0);
     c = c + 0x10;
     load_helmet(driver);
     draw_picture(0, 0xde, 0x14d, 0x40, 0x40, scratch_buffer);

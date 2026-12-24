@@ -7,8 +7,8 @@
 #undef strcpy
 #include "window_place.h"
 
-extern unsigned char kept_button_x;
-extern unsigned char kept_button_y;
+extern unsigned short kept_button_x[];
+extern unsigned short kept_button_y[];
 extern unsigned char main_picture_file_before;
 extern unsigned int page_choice_1;
 extern unsigned char main_picture_file;
@@ -40,8 +40,8 @@ void show_main_picture_page(void)
     RECT this_rect;
 
     for (k = 0; k < 0xb; k = k + 1) {
-        *(unsigned short *)(&kept_button_x + k * 4) = main_button_x[k];
-        *(unsigned short *)(&kept_button_y + k * 4) = main_button_y[k];
+        kept_button_x[k * 2] = main_button_x[k];
+        kept_button_y[k * 2] = main_button_y[k];
     }
     strcpy(&main_picture_file_before, &main_picture_file);
     control_pictures = page_button_pictures;

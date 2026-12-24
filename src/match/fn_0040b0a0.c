@@ -14,7 +14,7 @@ extern unsigned char test_is_under_way;
 extern char secret_letters_typed;
 extern int main_button_pictures;
 extern int control_pictures;
-extern unsigned char toolbar_menu_lines;
+extern unsigned char toolbar_menu_lines[];
 extern int control_count;
 int save_or_restore_area(int x, int y, int width, int height, unsigned char flags);
 int draw_main_page();
@@ -47,7 +47,7 @@ void show_main_page(void)
     page_context = 0;
     open_page((void *)draw_main_page, (void *)main_page_action, (void *)main_page_key);
     for (; i < 9; i = i + 1) {
-        if ((unsigned char)(&toolbar_menu_lines)[i] > 1) {
+        if ((unsigned char)toolbar_menu_lines[i] > 1) {
             add_menu_button_hotspot(i, (int)main_button_x[i],
                 (int)main_button_y[i], 0x3c, 0x2c, i + 0x31);
         }
@@ -58,12 +58,12 @@ void show_main_page(void)
         }
     }
     i = 9;
-    if (1 < (unsigned char)(&toolbar_menu_lines)[i]) {
+    if (1 < (unsigned char)toolbar_menu_lines[i]) {
         add_menu_button_hotspot(0xfffffffe, (int)main_button_x[i],
             (int)main_button_y[i], 0x3c, 0x2c, 0x3d);
     }
     i = 10;
-    if (1 < (unsigned char)(&toolbar_menu_lines)[i]) {
+    if (1 < (unsigned char)toolbar_menu_lines[i]) {
         add_menu_button_hotspot(0xfffffffd, (int)main_button_x[i],
             (int)main_button_y[i], 0x3c, 0x2c, 0x2d);
     }

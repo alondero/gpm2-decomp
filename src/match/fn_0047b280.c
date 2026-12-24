@@ -8,9 +8,9 @@
 #include "control.h"
 #include "team.h"
 
-extern char offer_races;
+extern char offer_races[];
 extern char chosen_offer;
-extern unsigned char offer_sponsors;
+extern unsigned char offer_sponsors[];
 extern unsigned int offer_amounts[];
 extern int page_choice_3;
 extern char text_buffer[];
@@ -49,7 +49,7 @@ void show_sponsor_offers_panel(void)
     };
 
     for (i = 0; i < 10; i = i + 1) {
-        (&offer_sponsors)[i] = 0xff;
+        offer_sponsors[i] = 0xff;
     }
     for (i = 0; i < 0x1a; i = i + 1) {
         if (sponsor_is_available((int)player_team, i, 1) == 1) {
@@ -71,11 +71,11 @@ void show_sponsor_offers_panel(void)
             lowest_a >>= 1;
             lowest_a <<= 1;
             lowest_a = 0x14 - lowest_a;
-            (&offer_races)[this_count] = (unsigned char)lowest_a;
+            offer_races[this_count] = (unsigned char)lowest_a;
             offer_amounts[this_count] = offer_amounts[this_count] * lowest_a;
             offer_amounts[this_count] = offer_amounts[this_count] >> 4;
             if (1000 < offer_amounts[this_count]) {
-                (&offer_sponsors)[this_count] = (unsigned char)i;
+                offer_sponsors[this_count] = (unsigned char)i;
                 this_count = this_count + 1;
                 if (this_count == 10) break;
             }
@@ -98,7 +98,7 @@ void show_sponsor_offers_panel(void)
         open_panel(load_text(0x18a6), 0x140, 0x180, 4, draw_sponsor_offers_panel, sponsor_offers_panel_action);
         add_panel_buttons(2);
         for (i = 0; i < 10; i = i + 1) {
-            add_panel_hotspot((&offer_sponsors)[i], 0x12, i * 0x12 + 0x32, panel_width - 0x24, 0x12);
+            add_panel_hotspot(offer_sponsors[i], 0x12, i * 0x12 + 0x32, panel_width - 0x24, 0x12);
             panel_controls[panel_control_count - 1].key = key[i];
         }
         show_panel(0);

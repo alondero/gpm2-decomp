@@ -6,7 +6,7 @@
 
 extern unsigned int saved_screen;
 extern unsigned char mixed_picture;
-extern unsigned char shading;
+extern unsigned char shading[];
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int palette_is_black(void);
 
@@ -45,7 +45,7 @@ void draw_shadowed_picture(int picture, int x, int y, int width, int height, int
     for (a = 0; a < height; a = a + 1) {
         for (p = 0; p < width; p = p + 1) {
             if ((*this_pictures <= 6) && (*this_pictures != 0)) {
-                *target_7 = (&shading)[(unsigned int)*saved_n + row_table[*this_pictures]];
+                *target_7 = shading[(unsigned int)*saved_n + row_table[*this_pictures]];
             }
             else {
                 *target_7 = *this_pictures;

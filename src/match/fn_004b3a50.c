@@ -10,7 +10,7 @@ typedef DWORD MCIERROR;
 extern int current_music;
 extern int sound_is_playing;
 extern int effect_repeats;
-extern int restart_sound;
+extern int restart_sound[];
 extern int main_window;
 extern unsigned char sound_after_speech;
 extern unsigned char sound_after_effect;
@@ -32,7 +32,7 @@ void sound_finished(void)
             name = (char *)&sound_after_effect + 0xb;
             play_wave_file(1, name);
         }
-        else if (restart_sound == 1) {
+        else if (restart_sound[0] == 1) {
             if (strcmp(&sound_after_speech, "none") != 0) {
                 if ((current_music == 0x24) || (current_music == 0x25)) {
                     play_music(0x23, 0);
@@ -55,7 +55,7 @@ void sound_finished(void)
         else {
             stop_wave();
         }
-        if ((&restart_sound)[1] == current_music) {
+        if (restart_sound[1] == current_music) {
             play_with_mci(0, main_window, &sound_after_speech);
         }
     }

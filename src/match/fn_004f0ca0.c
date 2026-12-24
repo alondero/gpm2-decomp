@@ -12,7 +12,7 @@
 extern int page_choice_2;
 extern int panel_y;
 extern unsigned char text_buffer[];
-extern unsigned char panel_text;
+extern unsigned char panel_text[];
 extern int panel_x;
 extern int app_instance;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
@@ -31,7 +31,7 @@ void draw_tyre_price(int redraw)
     if (redraw != 0) {
         shade_area(panel_x + 0x12, panel_y + 0xab, 0xc3, 0x10, 0x700);
     }
-    amount = tyre_price(page_choice_2, atoi(&(&panel_text)[200]));
+    amount = tyre_price(page_choice_2, atoi(&panel_text[200]));
     sprintf(the_buffer, load_text(0x3aa7), money_text(amount));
     draw_panel_text(the_buffer, 0x12, 0xab, 0, 0xdc);
     if (redraw != 0) {

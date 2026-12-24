@@ -166,12 +166,12 @@ int car_is_blocked(int car, int other_x, int other_y)
                         if (cars[car_a].gear > 0) {
                             cars[car_a].gear--;
                         }
-                        if (cars[car_ahead].position > 5 && *(char *)(car_incident + car_ahead) == 0 && rand() * 0x1f / 0x7fff == 0 && cars[car_ahead].state != CAR_IN_PIT_LANE && cars[car_ahead].state != CAR_IN_PIT && cars[car_ahead].lap > 0xa) {
+                        if (cars[car_ahead].position > 5 && car_incident[car_ahead] == 0 && rand() * 0x1f / 0x7fff == 0 && cars[car_ahead].state != CAR_IN_PIT_LANE && cars[car_ahead].state != CAR_IN_PIT && cars[car_ahead].lap > 0xa) {
                             play_commentary(0x3d, 0, 2, drivers[cars[car_ahead].driver].id, 0, 0, 0);
                         }
                     }
                     else {
-                        if (session_type == 5 && rand() * 0x33 / 0x7fff == 0 && cars[car].lap > 0xa && *(char *)(car_incident + car) == 0 && *(char *)(car_incident + car_a) == 0) {
+                        if (session_type == 5 && rand() * 0x33 / 0x7fff == 0 && cars[car].lap > 0xa && car_incident[car] == 0 && car_incident[car_a] == 0) {
                             play_commentary(0x43, 0, 5, drivers[cars[car].driver].id, drivers[cars[car_a].driver].id, 0, 0);
                         }
                     }

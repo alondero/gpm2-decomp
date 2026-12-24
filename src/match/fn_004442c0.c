@@ -11,7 +11,7 @@ extern unsigned char text_colour;
 extern unsigned int page_button_pictures;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
-extern unsigned char *country_names;
+extern unsigned char * country_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_half_size_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -46,6 +46,6 @@ void draw_customise_teams_panel(void)
         draw_picture(teams[this_loop].engine, 0x1db, f, 0x10, 0x10, graphics_buffer + 0xa000);
         draw_picture(teams[this_loop].control + 2, 0x23f, f, 0x10, 0x10, page_button_pictures);
         draw_box(0x181, f, 0x4f, 0x11, 1);
-        draw_text((&country_names)[teams[this_loop].home_country], 0x184, f + 1, 0);
+        draw_text(country_names[teams[this_loop].home_country], 0x184, f + 1, 0);
     }
 }

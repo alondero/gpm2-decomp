@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x004b2b00.
 
 extern int packed_run_length;
-extern char file_input_buffer[];
-extern char packed_block[];
-extern char file_output_buffer[];
+extern unsigned char file_input_buffer[];
+extern unsigned char packed_block[];
+extern unsigned char file_output_buffer[];
 
 int compress_block(void)
 {
@@ -25,12 +25,12 @@ int compress_block(void)
     while ((unsigned int)count < 0xc350) {
         switch (state) {
         case 0:
-            if (*(unsigned char *)(packed_block + count) == *(unsigned char *)(file_input_buffer + count)) {
+            if (packed_block[count] == file_input_buffer[count]) {
                 state = 1;
                 packed_run_length = 2;
                 count_7 = this_count;
-                byte = *(unsigned char *)(file_input_buffer + count);
-                *(char *)(file_output_buffer + count_7) = 2;
+                byte = file_input_buffer[count];
+                file_output_buffer[count_7] = 2;
                 *(char *)((file_output_buffer + 1) + count_7) = (char)byte;
                 this_count++;
                 this_count++;
@@ -41,26 +41,26 @@ int compress_block(void)
                 state = 2;
                 packed_run_length = 3;
                 count_7 = this_count;
-                *(char *)(file_output_buffer + count_7) = 2;
+                file_output_buffer[count_7] = 2;
                 *(char *)((file_output_buffer + 1) + this_count) = *(char *)(file_input_buffer + count);
-                *(char *)((file_output_buffer + 2) + this_count) = *(char *)(packed_block + count);
+                *(char *)((file_output_buffer + 2) + this_count) = packed_block[count];
                 this_count += 3;
                 count++;
                 count++;
             }
             break;
         case 2:
-            if (*(unsigned char *)(file_output_buffer + this_count - 1) == *(unsigned char *)(file_input_buffer + count)) {
-                (*(char *)(file_output_buffer + count_7))--;
+            if (file_output_buffer[this_count - 1] == file_input_buffer[count]) {
+                (file_output_buffer[count_7])--;
                 count--;
                 this_count--;
                 state = 0;
             }
             else {
-                *(char *)(file_output_buffer + this_count) = *(char *)(file_input_buffer + count);
+                file_output_buffer[this_count] = *(char *)(file_input_buffer + count);
                 this_count++;
                 count++;
-                (*(char *)(file_output_buffer + count_7))++;
+                (file_output_buffer[count_7])++;
                 packed_run_length++;
                 if (packed_run_length == 0x7f) {
                     state = 0;
@@ -68,24 +68,24 @@ int compress_block(void)
             }
             break;
         case 1:
-            if (*(unsigned char *)(file_input_buffer + count) == byte) {
-                (*(char *)(file_output_buffer + count_7))++;
+            if (file_input_buffer[count] == byte) {
+                (file_output_buffer[count_7])++;
                 count++;
                 packed_run_length++;
                 if (packed_run_length == 0x7f) {
-                    *(char *)(file_output_buffer + count_7) = *(unsigned char *)(file_output_buffer + count_7) + 0x7f;
+                    file_output_buffer[count_7] = file_output_buffer[count_7] + 0x7f;
                     state = 0;
                 }
             }
             else {
-                *(char *)(file_output_buffer + count_7) = *(unsigned char *)(file_output_buffer + count_7) + 0x7f;
+                file_output_buffer[count_7] = file_output_buffer[count_7] + 0x7f;
                 state = 0;
             }
             break;
         }
     }
     if (state == 1) {
-        *(char *)(file_output_buffer + count_7) = *(unsigned char *)(file_output_buffer + count_7) + 0x7f;
+        file_output_buffer[count_7] = file_output_buffer[count_7] + 0x7f;
     }
     this_count++;
     this_count++;

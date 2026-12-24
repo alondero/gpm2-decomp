@@ -25,7 +25,7 @@ extern char driver_names[];
 extern char numbered_part_names[];
 extern char numbered_part_values[];
 extern short points_for_place[];
-extern char part_count[];
+extern unsigned char part_count[];
 extern short current_year;
 extern int advice_seen;
 extern int advice_seen_2;
@@ -198,7 +198,7 @@ void reset_game_data(void)
     add_news(0x1a, 0, 0);
     race_results[0].driver = 0xffff;
     for (i_18 = 0; i_18 < 0x13; i_18++) {
-        rules.newest_legal_part[i_18] = *(unsigned char *)(part_count + i_18) - 1;
+        rules.newest_legal_part[i_18] = part_count[i_18] - 1;
     }
     rules.banned_driver_aids = 0x1df;
     rules.next_banned_driver_aids = DAT_0069cefc;
@@ -319,8 +319,8 @@ void reset_game_data(void)
         drivers[i_18].absence_cause = 0;
         drivers[i_18].absence_races = 0;
         for (m = 0x13; m > 0; m--) {
-            if (*(char *)(driver_names + i_18 * 0x15 + m) == 0x20) {
-                *(char *)(driver_names + i_18 * 0x15 + m) = 0;
+            if (driver_names[i_18 * 0x15 + m] == 0x20) {
+                driver_names[i_18 * 0x15 + m] = 0;
             }
             else {
                 m = 0;
@@ -416,7 +416,7 @@ void reset_game_data(void)
             do {
                 teams[i_18].part_owned[m][this_component] = (char)this_component;
                 this_component++;
-            } while (this_component < part_9 && *(unsigned char *)(part_count + m) > this_component);
+            } while (this_component < part_9 && part_count[m] > this_component);
         LAB_0042f12b:
             ;
             teams[i_18].best_part[m] = newest_part(i_18, m);
@@ -635,7 +635,7 @@ void reset_game_data(void)
                         break;
                     }
                     part_9 = newest_part(i_18, this_component);
-                    if (*(unsigned char *)(part_count + this_component) - 1 > part_9) {
+                    if (part_count[this_component] - 1 > part_9) {
                         part_9++;
                         teams[i_18].part_owned[this_component][part_9] = (char)part_9;
                         switch (this_component) {

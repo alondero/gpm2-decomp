@@ -18,7 +18,7 @@ extern short race_index;
 extern char text_colour;
 extern short player_team;
 extern char manufacturer_names;
-extern unsigned char *rating_bars;
+extern unsigned char * rating_bars[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -65,7 +65,7 @@ void draw_engine_details(int redraw)
     if (this_count == 0) {
         redraw_text(" ------", 0x11d, 0x69, 100, 0);
     }
-    draw_text((&rating_bars)[engines[page_subject].quality], 0xfa, 0xb9, 0)
+    draw_text(rating_bars[engines[page_subject].quality], 0xfa, 0xb9, 0)
         ;
     x = 0xaa;
     trim_name(&manufacturer_names + engines[page_subject].manufacturer * 0x14, trimmed_text);

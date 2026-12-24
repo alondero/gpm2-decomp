@@ -11,7 +11,7 @@ extern short page_context;
 extern int letter_staff_kind;
 extern int illegal_letter_number;
 extern short player_team;
-extern char part_count;
+extern char part_count[];
 extern int active_control;
 int load_team_drivers_page(void);
 int show_pick_driver_to_hire_panel(void);
@@ -40,7 +40,7 @@ void illegal_car_letter_page_action(void)
             for (component = 0; component < 0x13; component = component + 1) {
                 part_name((int)player_team, events[(unsigned int)event_index].values[1],
                     component, 0, &the_part);
-                if ((unsigned char)(&part_count)[component] - 1 == the_part) {
+                if ((unsigned char)part_count[component] - 1 == the_part) {
                     the_part = newest_part((int)player_team, component);
                 }
                 if (rules.newest_legal_part[component] < the_part) {

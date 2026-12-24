@@ -73,7 +73,7 @@ void direct_play_system_message(struct direct_play_message *message)
                     leave_message_2 = message;
                     for (n = 0; network.players > n; n++) {
                         if (link_players[n].connection == leave_message_2->player) {
-                            *(char *)(link_team_player + link_players[n].team) = 0x64;
+                            link_team_player[link_players[n].team] = 0x64;
                             this_packet.kind = 7;
                             this_packet.player = (char)n;
                             memcpy((int)this_packet.teams, (int)link_team_player, 0xe);

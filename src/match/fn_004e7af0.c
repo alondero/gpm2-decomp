@@ -14,8 +14,8 @@ extern int page_choice_1;
 extern short race_index;
 extern char text_colour;
 extern short current_year;
-extern char race_days;
-extern char race_months;
+extern char race_days[];
+extern char race_months[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int draw_number(int number, int x, int y, int font);
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -59,8 +59,8 @@ void draw_news_page(void)
         sprintf(this_name, "news\\%s", this_text->picture);
         load_page_picture(this_name, 0x1a, 0x40, 0x24e, 200, 0x27);
     }
-    day = (unsigned char)(&race_days)[race_index] - 3;
-    month = (unsigned int)(unsigned char)(&race_months)[race_index];
+    day = (unsigned char)race_days[race_index] - 3;
+    month = (unsigned int)(unsigned char)race_months[race_index];
     if (day < 0) {
         day = day + 0x1f;
         month = month - 1;

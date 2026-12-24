@@ -41,10 +41,10 @@ extern short race_index;
 extern unsigned char season_number;
 extern unsigned char DAT_0069cf0c;
 extern short player_team;
-extern char part_count[];
+extern unsigned char part_count[];
 extern short current_year;
 extern int facility_running_costs[];
-extern char goods_interest[];
+extern unsigned char goods_interest[];
 extern int has_setup_ideas;
 extern int change_cash();
 extern int load_team_logo();
@@ -281,7 +281,7 @@ void finish_race(void)
                         book_payment(player_team, 0x1d, teams[player_team].goods_value[the_index] / teams[player_team].goods_races[the_index]);
                         for (c = 0; c < 0x1a; c++) {
                             if (teams[player_team].sponsor_time[c][0] != 0) {
-                                teams[player_team].sponsor_interest[c] = teams[player_team].sponsor_interest[c] + *(unsigned char *)(goods_interest + c * 0x14 + the_index);
+                                teams[player_team].sponsor_interest[c] = teams[player_team].sponsor_interest[c] + goods_interest[c * 0x14 + the_index];
                             }
                         }
                     }
@@ -455,8 +455,8 @@ void finish_race(void)
                     replace_removed_part(player_team, the_index);
                     for (facility_l = 0; facility_l < 0x10; facility_l++) {
                         if (parts[(the_index << 4) + facility_l].cost >= 0 && ((unsigned char (*)[16])(&teams[player_team].part_owned[0][facility_l]))[the_index][0] == 0x10) {
-                            ((char (*)[16])(&teams[player_team].part_owned[0][facility_l]))[the_index][0] = *(unsigned char *)(part_count + the_index) - 1;
-                            parts[(*(unsigned char *)(part_count + the_index) + (the_index << 4)) - 1].score = parts[(the_index << 4) + facility_l].score;
+                            ((char (*)[16])(&teams[player_team].part_owned[0][facility_l]))[the_index][0] = part_count[the_index] - 1;
+                            parts[(part_count[the_index] + (the_index << 4)) - 1].score = parts[(the_index << 4) + facility_l].score;
                             break;
                         }
                     }
@@ -465,9 +465,9 @@ void finish_race(void)
                     teams[player_team].part_progress_needed[the_index] = teams[player_team].part_progress_needed[the_index] + 0xc8;
                     if (the_index == 0xf) {
                         replace_removed_part(player_team, the_index);
-                        if (*(unsigned char *)(part_count + the_index) - 2 == newest_part(player_team, the_index)) {
-                            teams[player_team].part_owned[the_index][*(unsigned char *)(part_count + the_index) - 1] = *(unsigned char *)(part_count + the_index) - 1;
-                            parts[(*(unsigned char *)(part_count + the_index) + (the_index << 4)) - 1].score = parts[(the_index << 4) + facility_l].score;
+                        if (part_count[the_index] - 2 == newest_part(player_team, the_index)) {
+                            teams[player_team].part_owned[the_index][part_count[the_index] - 1] = part_count[the_index] - 1;
+                            parts[(part_count[the_index] + (the_index << 4)) - 1].score = parts[(the_index << 4) + facility_l].score;
                         }
                         else {
                             teams[player_team].part_stage[15] = 0;

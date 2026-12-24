@@ -23,8 +23,8 @@ extern short player_team;
 extern char text_colour;
 extern char panel_text;
 extern int app_instance;
-extern char part_count;
-extern unsigned char *component_names;
+extern char part_count[];
+extern unsigned char * component_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int label_letter_width(unsigned char letter);
 int refresh_panel(void);
@@ -57,7 +57,7 @@ void ask_for_technology(void)
             cost = technology_cost(page_choice_1, page_choice_3 - 0x13);
         }
         else {
-            cost = parts[(unsigned int)(unsigned char)(&part_count)[page_choice_3] + page_choice_3 * 0x10 - 1].cost;
+            cost = parts[(unsigned int)(unsigned char)part_count[page_choice_3] + page_choice_3 * 0x10 - 1].cost;
         }
         sprintf(text_2, load_text(0x1f3b),
             &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
@@ -70,7 +70,7 @@ void ask_for_technology(void)
     else {
         sprintf(text_2, load_text(0x1f3d),
             &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
-            (&component_names)[the_component]);
+            component_names[the_component]);
         text_colour = 0xb;
         draw_text(text_2, 0xaf, 0x140, 0);
         panel_handler = swap_technology_panel_action;

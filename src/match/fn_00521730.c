@@ -5,7 +5,7 @@
 #include "result.h"
 
 extern short laps_to_run;
-extern char car_incident;
+extern char car_incident[];
 extern short car_count;
 int rand();
 
@@ -87,9 +87,9 @@ void sort_running_order(void)
     }
     for (this_final_loop = 0; this_final_loop < car_count; this_final_loop = this_final_loop + 1) {
         if ((cars[this_final_loop].state == CAR_PLAYED_OUT) && ((int)race_times[this_final_loop].laps < laps_to_run - 4)) {
-            (&car_incident)[this_final_loop] = (char)((rand() << 4) / 0x7fff);
-            if (((&car_incident)[this_final_loop] == 0) || ((((&car_incident)[this_final_loop] == '\r' || ((&car_incident)[this_final_loop] == 14)) || ((&car_incident)[this_final_loop] == 'G')))) {
-                (&car_incident)[this_final_loop] = 10;
+            car_incident[this_final_loop] = (char)((rand() << 4) / 0x7fff);
+            if ((car_incident[this_final_loop] == 0) || (((car_incident[this_final_loop] == '\r' || (car_incident[this_final_loop] == 14)) || (car_incident[this_final_loop] == 'G')))) {
+                car_incident[this_final_loop] = 10;
             }
             cars[this_final_loop].state = CAR_OUT;
         }

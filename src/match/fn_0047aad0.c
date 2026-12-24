@@ -14,8 +14,8 @@ extern int panel_y;
 extern char text_buffer[];
 extern short player_team;
 extern int app_instance;
-extern unsigned char *sponsor_names;
-extern unsigned char *country_names;
+extern unsigned char * sponsor_names[];
+extern unsigned char * country_names[];
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int sprintf();
@@ -37,12 +37,12 @@ void draw_race_income_panel(void)
     group_a = 0;
     g = 0x46;
     draw_panel_text(load_text(0x1894), 0x14, 0x20, 0, 0xdc);
-    draw_panel_text((&country_names)[current_track.country], 0x14, 0x2e, 0, 100);
+    draw_panel_text(country_names[current_track.country], 0x14, 0x2e, 0, 100);
     draw_panel_text(load_text(0x1895), 0x14, 0x3c, 0, 0xdc);
     for (the_scan = 0; the_scan < 0x1a; the_scan = the_scan + 1) {
         if (sponsors[the_scan].country == current_track.country) {
             g = g + 0xe;
-            draw_panel_text((&sponsor_names)[sponsors[the_scan].id], 0x14,
+            draw_panel_text(sponsor_names[sponsors[the_scan].id], 0x14,
                 g, 0, 0xb);
             if (sponsors[the_scan].team == player_team) {
                 draw_panel_text("*", 0xb9, g, 0, 0xb);
@@ -74,7 +74,7 @@ void draw_race_income_panel(void)
                     flag_8 = 1;
                     if (this_pairs[the_scan * 2 + 1] == group_a) {
                         g = g + 0xe;
-                        draw_panel_text((&sponsor_names)
+                        draw_panel_text((sponsor_names)
                             [sponsors[this_pairs[the_scan * 2]].id], 0xd7,
                             g, 0, 0xb);
                         this_displayed = this_displayed + 1;

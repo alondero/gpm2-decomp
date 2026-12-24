@@ -14,7 +14,7 @@ extern int control_pictures;
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
-extern char part_count[];
+extern unsigned char part_count[];
 extern int component_names[];
 extern int load_file_block();
 extern int show_message();
@@ -41,7 +41,7 @@ int fit_part(int team, int seat, int component, int other_part, int show_picture
     if (component_has_choice(component) == 0) {
         return 0;
     }
-    if (*(unsigned char *)(part_count + component) - 1 == other_part) {
+    if (part_count[component] - 1 == other_part) {
         part_index = newest_part(team, component);
     }
     else {

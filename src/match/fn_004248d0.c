@@ -23,7 +23,7 @@ extern char text_colour;
 extern int panel_x;
 extern char staff_kind;
 extern int app_instance;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int load_backdrop(char *name, unsigned int flags);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
@@ -53,7 +53,7 @@ void draw_letter_page(void)
     text_colour = 0xb;
     load_backdrop("peracc.pcx", 0x34);
     strcpy(this_text, load_text(0x1979));
-    trim_name((&manager_names)[teams[player_team].manager],
+    trim_name(manager_names[teams[player_team].manager],
         strchr(this_text, 0));
     strcat(this_text, ",");
     text_colour = 0xb;

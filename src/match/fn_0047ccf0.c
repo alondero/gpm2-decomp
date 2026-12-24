@@ -8,7 +8,7 @@
 #include "text.h"
 #include "team.h"
 
-extern unsigned char goods_wanted;
+extern unsigned char goods_wanted[];
 extern unsigned char text_buffer[];
 extern short player_team;
 extern unsigned char text_colour;
@@ -39,7 +39,7 @@ void draw_goods_row(int row, int highlighted, int redraw)
             text_colour = 0xdc;
         }
         else {
-            if ((&goods_wanted)[row] == 0) {
+            if (goods_wanted[row] == 0) {
                 text_colour = 0xb;
             }
             else {
@@ -48,7 +48,7 @@ void draw_goods_row(int row, int highlighted, int redraw)
         }
         next_x = draw_number(row + 1, x, row_y_2, 0);
         draw_text(load_text(row + 0x901), 0x23, row_y_2, 0);
-        if ((&goods_wanted)[row] == 0) {
+        if (goods_wanted[row] == 0) {
         }
         else {
             if (teams[player_team].goods_state[row] == 0xff) {

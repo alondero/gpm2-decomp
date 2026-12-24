@@ -20,7 +20,7 @@ extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int panel_y;
 extern int part_shelf_y[];
-extern unsigned char *component_names;
+extern unsigned char * component_names[];
 extern unsigned int page_choice_3;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
@@ -36,7 +36,7 @@ void show_part_shelf_panel(void)
     int part;
 
     part = 0;
-    open_panel((&component_names)[page_choice_3], 0x140, 0x180, 0, draw_part_shelf_panel,
+    open_panel(component_names[page_choice_3], 0x140, 0x180, 0, draw_part_shelf_panel,
         part_shelf_panel_action);
     panel_y = panel_y - 8;
     add_panel_control(0, load_text(0x12f0), 0, 0x156, 2, 0x6f, 1, 0, 0x100);

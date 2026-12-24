@@ -8,7 +8,7 @@ extern char invented_names[];
 extern char tick_cross_pictures[];
 extern short player_team;
 extern char menu_mode;
-extern unsigned char part_count;
+extern unsigned char part_count[];
 extern int short_rating_bars[];
 extern int rating_bars[];
 extern int long_rating_bars[];
@@ -209,7 +209,7 @@ void prepare_game_data(void)
         }
         parts[j * 16 + 15].cost = parts[j * 16 + 14].cost * last_multiple;
     }
-    parts[(&part_count)[15] + 239].cost = 0;
+    parts[part_count[15] + 239].cost = 0;
     set_part_scores();
     for (i = 0; i < 0x10; i++) {
         if (*(char *)(side_pod_names[i]) == 0x2d) {

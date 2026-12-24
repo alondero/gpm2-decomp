@@ -17,7 +17,7 @@ extern char ui_mode;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-extern char part_count[];
+extern unsigned char part_count[];
 extern int active_control;
 extern int advance_game();
 extern int draw_team_bar();
@@ -100,7 +100,7 @@ void manufacturing_page_action(void)
             icon_bar_action();
         }
         else {
-            if (teams[player_team].part_owned[component_4][*(unsigned char *)(part_count + component_4) - 1] == *(unsigned char *)(part_count + component_4) - 1) {
+            if (teams[player_team].part_owned[component_4][part_count[component_4] - 1] == part_count[component_4] - 1) {
                 release_control();
                 active_control = 0x270f;
                 show_message(main_window, load_text(0x1f2c), load_title(0x67), 0);
@@ -136,7 +136,7 @@ void manufacturing_page_action(void)
                 }
             }
             if (change == 2) {
-                amount_2 = parts[(*(unsigned char *)(part_count + component_4) + (component_4 << 4)) - 1].cost * 2;
+                amount_2 = parts[(part_count[component_4] + (component_4 << 4)) - 1].cost * 2;
                 if ((unsigned int)amount_2 < 0x3e8) {
                     amount_2 = 0x3e8;
                 }

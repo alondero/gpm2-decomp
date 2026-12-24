@@ -11,7 +11,7 @@
 
 extern unsigned char players_at_announcement;
 extern unsigned char teams_received;
-extern unsigned char lap_time_watchers;
+extern unsigned char lap_time_watchers[];
 extern unsigned char car_incident;
 extern unsigned char player_at_announcement;
 extern unsigned short car_count;
@@ -97,7 +97,7 @@ void show_race_announcement_page(void)
             save_or_load(1, "Backup.Gps");
             send_plain_race_text(0xfe, main_window, load_text(0x3b4d), app_title, 0);
             for (the_loop = 0; the_loop < 8; the_loop = the_loop + 1) {
-                (&lap_time_watchers)[the_loop] = 0;
+                lap_time_watchers[the_loop] = 0;
             }
         }
     }

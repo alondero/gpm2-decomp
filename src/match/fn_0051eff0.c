@@ -16,8 +16,8 @@
 
 extern unsigned int car_is_stalled_on_grid;
 extern unsigned int stalled_grid_car;
-extern short grid_slots;
-extern unsigned char car_has_stalled;
+extern short grid_slots[];
+extern unsigned char car_has_stalled[];
 extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned char text_buffer[];
@@ -67,10 +67,10 @@ void stall_cars(void)
             else if (session_type == 4) {
                 car_is_stalled_on_grid = 1;
                 stalled_grid_car = car;
-                (&car_has_stalled)[car] = 1;
+                car_has_stalled[car] = 1;
                 cars[car].state = CAR_ON_GRID;
                 counter_9 = 0x82;
-                cars[car].track_position = (&grid_slots)[counter_9];
+                cars[car].track_position = grid_slots[counter_9];
                 counter_9 = counter_9 + 1;
                 restore_area((int)cars[car].x,
                     (int)cars[car].y, 8, 8);

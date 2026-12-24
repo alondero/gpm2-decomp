@@ -11,7 +11,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned int sponsor_order;
+extern unsigned int sponsor_order[];
 extern unsigned int app_instance;
 extern short current_year;
 extern short race_index;
@@ -57,8 +57,8 @@ void draw_drivers_championship_page(void)
     text_colour = 0xb;
     the_limit = page_choice_3 <= page_choice_2 + 0x10 ? page_choice_3 : page_choice_2 + 0x10;
     for (index_3 = page_choice_2; index_3 < the_limit; index_3 = index_3 + 1) {
-        the_driver = (unsigned int)(unsigned short)(&sponsor_order)[index_3];
-        high_3 = (unsigned int)(unsigned short)((&sponsor_order)[index_3] >> 0x10);
+        the_driver = (unsigned int)(unsigned short)sponsor_order[index_3];
+        high_3 = (unsigned int)(unsigned short)(sponsor_order[index_3] >> 0x10);
         i = 0xac;
         j = driver * 0x10 + 0x74;
         if ((same_high_4 == 0) || (page_choice_2 == index_3)) {
@@ -67,7 +67,7 @@ void draw_drivers_championship_page(void)
         else {
             strcpy(the_text, "==.");
         }
-        same_high_4 = (unsigned int)((unsigned int)(unsigned short)((&sponsor_order)[index_3 + 1] >> 0x10) == high_3);
+        same_high_4 = (unsigned int)((unsigned int)(unsigned short)(sponsor_order[index_3 + 1] >> 0x10) == high_3);
         if ((drivers[the_driver].team < 0xe) &&
             (teams[(unsigned int)drivers[the_driver].team].control == 1)) {
             text_colour = 0xdc;
@@ -90,14 +90,14 @@ void draw_drivers_championship_page(void)
         driver = driver + 1;
     }
     if (race_index != 0) {
-        the_driver = (unsigned int)(unsigned short)sponsor_order;
+        the_driver = (unsigned int)(unsigned short)sponsor_order[0];
         driver = the_driver;
         load_helmet(the_driver);
         draw_picture(0, 0x48, 0x8c, 0x40, 0x40, scratch_buffer);
         text_colour = 0xdc;
         draw_centred_text(load_text(0x2770), 0x66, 0xd2, 3);
         draw_centred_text(driver_name(the_driver), 0x66, 0xe6, 0);
-        the_driver = (unsigned int)(unsigned short)(&sponsor_order)[1];
+        the_driver = (unsigned int)(unsigned short)sponsor_order[1];
         load_helmet(the_driver);
         draw_picture(0, 0x204, 0x8c, 0x40, 0x40, scratch_buffer);
         text_colour = 0xdc;

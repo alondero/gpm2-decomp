@@ -7,7 +7,7 @@
 #undef sprintf
 #include "text.h"
 
-extern unsigned char rolled_teams;
+extern unsigned char rolled_teams[];
 extern unsigned char roll_row;
 extern int roll_y;
 extern int teams_by_points[];
@@ -69,7 +69,7 @@ void scroll_teams_roll(void)
         }
         else {
             sprintf(this_text, "%d",
-                points_in_season((unsigned int)(&rolled_teams)[this_index], (unsigned int)season_number));
+                points_in_season((unsigned int)rolled_teams[this_index], (unsigned int)season_number));
         }
         draw_aligned_text(this_text, 0x21e, the_ypos + 2, 10, 0, 0);
         draw_aligned_text(this_text, 0x21c, the_ypos, 0xdc, 0, 0);

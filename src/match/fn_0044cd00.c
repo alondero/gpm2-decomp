@@ -6,7 +6,7 @@
 #include "direct_play.h"
 
 extern int link_dialog;
-extern char link_team_player[];
+extern unsigned char link_team_player[];
 extern int list_link_players();
 extern int send_link_teams();
 extern int list_link_teams();
@@ -25,8 +25,8 @@ int add_link_player(struct direct_play_message *message)
     int i;
 
     for (i = 0; i < 0xe; i++) {
-        if (*(unsigned char *)(link_team_player + i) >= 0x64) {
-            *(char *)(link_team_player + i) = (char)network.players;
+        if (link_team_player[i] >= 0x64) {
+            link_team_player[i] = (char)network.players;
             break;
         }
     }

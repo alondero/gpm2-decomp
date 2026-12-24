@@ -10,7 +10,7 @@
 #include "car.h"
 #include "team.h"
 
-extern char car_incident;
+extern char car_incident[];
 extern unsigned char team_names;
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
@@ -66,7 +66,7 @@ void draw_retirements_page(void)
             }
             {
                 if ((cars[this_car].state == CAR_OUT) ||
-                    ((&car_incident)[this_car] != 0)) {
+                    (car_incident[this_car] != 0)) {
                     text_colour = 100;
                 }
                 else {
@@ -82,8 +82,8 @@ void draw_retirements_page(void)
                     (unsigned int)teams[race_results[j].team].name *
                     0x14, g + 0x87, i, 0);
                 if ((cars[this_car].state == CAR_OUT) ||
-                    ((&car_incident)[this_car] != 0)) {
-                    retirement_reason((int)(char)(&car_incident)[this_car], this_text);
+                    (car_incident[this_car] != 0)) {
+                    retirement_reason((int)(char)car_incident[this_car], this_text);
                 }
                 else {
                     sprintf(this_text, load_text(0x2333));

@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern short race_index;
-extern char part_count[];
+extern unsigned char part_count[];
 extern int fitted_part();
 extern int newest_part();
 extern int memset();
@@ -56,7 +56,7 @@ void help_computer_teams(void)
                     if (*(int *)(buffer_2 + the_component * 4) != 0) {
                         part_index = newest_part(the_team, the_component);
                         if (teams[the_team].part_owned[the_component][part_index] == part_index) {
-                            teams[the_team].part_owned[the_component][part_index + 1] = *(unsigned char *)(part_count + the_component) - 1;
+                            teams[the_team].part_owned[the_component][part_index + 1] = part_count[the_component] - 1;
                             fitted_part(the_team, 0, the_component, teams[the_team].part_owned[the_component][part_index + 1], 1);
                             fitted_part(the_team, 1, the_component, teams[the_team].part_owned[the_component][part_index + 1], 1);
                             fitted_part(the_team, 2, the_component, teams[the_team].part_owned[the_component][part_index + 1], 1);

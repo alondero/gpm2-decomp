@@ -18,7 +18,7 @@ extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-extern unsigned char *component_names;
+extern unsigned char * component_names[];
 int close_panel(unsigned char flags);
 int refresh_panel(void);
 int draw_team_bar(int redraw);
@@ -44,8 +44,8 @@ void buy_designs_panel_action(void)
             draw_team_bar(1);
             sprintf(the_text, load_text(0x1f3c),
                 &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
-                (&component_names)[page_choice_3],
-                (&component_names)[page_choice_3]);
+                component_names[page_choice_3],
+                component_names[page_choice_3]);
             show_message(main_window, the_text, load_title(0x1ede), 0);
             if ((int)newest_part(page_choice_1, page_choice_3) >= (int)newest_part((int)player_team, page_choice_3)) {
                 stop_making_part((int)player_team, page_choice_3);

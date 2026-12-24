@@ -17,8 +17,8 @@
 
 extern short page_context;
 extern int page_choice_1;
-extern unsigned char *component_names;
-extern unsigned char part_count;
+extern unsigned char * component_names[];
+extern unsigned char part_count[];
 extern int page_choice_2;
 extern short player_team;
 extern int page_button_pictures;
@@ -74,7 +74,7 @@ void draw_component(int component)
             text_colour = 0xb;
             this_control = this_control - 2;
         }
-        strcpy(this_text, (&component_names)[component]);
+        strcpy(this_text, component_names[component]);
         draw_text(this_text,
             (page_controls[this_control].left + 0x1e) - (text_width((int)this_text, 0) >> 1),
             page_controls[this_control].top - 0xe, 0);
@@ -102,12 +102,12 @@ void draw_component(int component)
             }
             else {
                 part_name((int)player_team, page_choice_2, component, 0, (unsigned int *)&part_5);
-                for (scan_part = 0; (int)scan_part < (int)(unsigned int)(unsigned char)(&part_count)[component]; scan_part = scan_part + 1) {
+                for (scan_part = 0; (int)scan_part < (int)(unsigned int)(unsigned char)part_count[component]; scan_part = scan_part + 1) {
                     if (teams[(int)player_team].part_owned[component][(unsigned int)scan_part] == part_5) break;
                 }
                 part_5 = scan_part;
                 part_name(page_choice_1, page_choice_2, component, 0, (unsigned int *)&other_part_index);
-                for (scan_part = 0; (int)scan_part < (int)(unsigned int)(unsigned char)(&part_count)[component]; scan_part = scan_part + 1) {
+                for (scan_part = 0; (int)scan_part < (int)(unsigned int)(unsigned char)part_count[component]; scan_part = scan_part + 1) {
                     if (teams[page_choice_1].part_owned[component][(unsigned int)scan_part] == other_part_index) break;
                 }
                 other_part_index = scan_part;

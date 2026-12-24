@@ -41,7 +41,7 @@ void draw_tinted_picture(int picture, int x, int y, int width, int height, int p
     for (a = 0; a < height; a++) {
         for (p = 0; p < width; p++) {
             if (*picture_data_p <= 6 && *picture_data_p != 0) {
-                *mixed_picture_n = *(char *)(shading + row_table[*picture_data_p] + shade);
+                *mixed_picture_n = shading[row_table[*picture_data_p] + shade];
             }
             else {
                 *mixed_picture_n = *picture_data_p;

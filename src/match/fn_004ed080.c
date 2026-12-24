@@ -17,7 +17,7 @@ extern unsigned char text_buffer[];
 extern unsigned int app_instance;
 extern short current_year;
 extern unsigned int active_control;
-extern unsigned char *country_names;
+extern unsigned char * country_names[];
 int text_width(int text, unsigned int font);
 int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
 int restore_screen(void);
@@ -41,7 +41,7 @@ void scroll_calendar_roll(void)
     restore_screen();
     while ((f < 0x168) && (this_row < (int)(unsigned int)rules.races_in_season)) {
         draw_aligned_text(tracks[rules.season_tracks[this_row]].name, 100, f, 0x19, 0, 0);
-        draw_aligned_text((&country_names)[tracks[rules.season_tracks[this_row]].country], 0x15e,
+        draw_aligned_text(country_names[tracks[rules.season_tracks[this_row]].country], 0x15e,
             f, 0xe0, 0, 0);
         f = f + 0x23;
         this_row = this_row + 1;

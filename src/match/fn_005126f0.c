@@ -6,7 +6,7 @@
 #include "team.h"
 
 extern char car_incident[];
-extern char car_incident_was_reported[];
+extern unsigned char car_incident_was_reported[];
 extern short race_view_on;
 extern unsigned char session_type;
 extern char text_buffer[];
@@ -38,21 +38,21 @@ void report_car_incident(int car, int other_car, int incident, int component)
     case 0x69:
     case 0x6a:
     case 0x71:
-        if (session_type != 5 && teams[cars[car].team].control == 1 && *(unsigned char *)(car_incident_was_reported + car) == 0) {
+        if (session_type != 5 && teams[cars[car].team].control == 1 && car_incident_was_reported[car] == 0) {
             sprintf((int)text_9, load_text(0x242d), name_9);
-            if (*(char *)(car_incident + car) == 0) {
-                *(char *)(car_incident + car) = 1;
-                retirement_reason(*(char *)(car_incident + car), strchr((int)text_9, 0));
+            if (car_incident[car] == 0) {
+                car_incident[car] = 1;
+                retirement_reason(car_incident[car], strchr((int)text_9, 0));
             }
             else {
-                retirement_reason(*(char *)(car_incident + car), strchr((int)text_9, 0));
+                retirement_reason(car_incident[car], strchr((int)text_9, 0));
             }
-            if (session_type == 2 && race_view_on == 0 && *(char *)(car_incident + car) == 2) {
+            if (session_type == 2 && race_view_on == 0 && car_incident[car] == 2) {
             }
             else {
                 show_network_message(main_window, (int)text_9, load_text(0x2404), 0);
             }
-            *(char *)(car_incident_was_reported + car) = 1;
+            car_incident_was_reported[car] = 1;
         }
     case 0x68:
         break;

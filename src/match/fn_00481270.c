@@ -78,7 +78,7 @@ void draw_track_map(int show)
                 packet_a.count_2 = 0;
                 speed_zone = (course.points[point >> 1].speed - 0x7d0) / 0x1388;
                 speed_zone = (speed_zone < 4 ? speed_zone : 4) > 0 ? (speed_zone < 4 ? speed_zone : 4) : 0;
-                *(char *)(zone_colours + packet_a.count) = (char)packet_a.zone_shades[speed_zone];
+                zone_colours[packet_a.count] = (char)packet_a.zone_shades[speed_zone];
                 packet_a.count++;
             }
             speed_zone = (course.points[point >> 1].speed - 0x7d0) / 0x1388;

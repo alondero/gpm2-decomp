@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-extern int sponsor_order;
+extern int sponsor_order[];
 
 int list_injured_drivers(void)
 {
@@ -13,7 +13,7 @@ int list_injured_drivers(void)
     for (driver = 0, result = 0; driver < 0x4e; driver = driver + 1) {
         if ((drivers[driver].absence_races != 0) && (drivers[driver].team < 0xd))
         {
-            (&sponsor_order)[result] = driver;
+            sponsor_order[result] = driver;
             result = result + 1;
         }
     }

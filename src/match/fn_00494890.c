@@ -9,7 +9,7 @@
 
 extern unsigned int car_is_stalled_on_grid;
 extern unsigned int stalled_grid_car;
-extern char car_has_stalled;
+extern char car_has_stalled[];
 extern unsigned char session_type;
 int rand();
 
@@ -71,7 +71,7 @@ int car_speed_now(int car)
                             (int)cars[the_car].grid_slot) break;
                     }
                 }
-                if (((&car_has_stalled)[the_car] == 0) && (the_car < 0x26)) {
+                if ((car_has_stalled[the_car] == 0) && (the_car < 0x26)) {
                     if (cars[the_car].laps_since_pit ==
                         cars[car].laps_since_pit) {
                         if ((int)cars[the_car].track_position <=

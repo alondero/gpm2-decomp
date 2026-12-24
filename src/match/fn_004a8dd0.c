@@ -9,7 +9,7 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern unsigned char part_count;
+extern unsigned char part_count[];
 int chassis_parts_score(int team, int seat);
 unsigned char * part_name(int team, int seat, unsigned int component, int name_number, unsigned int *part);
 unsigned char * newest_part(int team, int component);
@@ -30,7 +30,7 @@ int car_is_legal(int team, int seat, unsigned int *problems)
     }
     for (the_counter = 0; the_counter < 0x13; the_counter = the_counter + 1) {
         part_name(team, seat, the_counter, 0, &part_7);
-        if ((unsigned char)(&part_count)[the_counter] - 1 == part_7) {
+        if ((unsigned char)part_count[the_counter] - 1 == part_7) {
             part_7 = newest_part(team, the_counter);
         }
         if (rules.newest_legal_part[the_counter] < part_7) {

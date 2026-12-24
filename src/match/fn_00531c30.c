@@ -9,7 +9,7 @@
 #include "message_type.h"
 
 extern char lap_positions[];
-extern char player_focus_cars[];
+extern unsigned char player_focus_cars[];
 extern char coverage_flags[];
 extern char laps_to_run;
 extern char car_incident[];
@@ -39,7 +39,7 @@ void send_race_panel(int target, int page, int car_4)
     car_seat = car_4 % 3;
     for (target_7 = 0; network.players > target_7; target_7++) {
         packet_2.target = (char)target;
-        this_car = *(unsigned char *)(player_focus_cars + target_7);
+        this_car = player_focus_cars[target_7];
         if (target == target_7) {
             this_car = car_4;
         }
@@ -76,7 +76,7 @@ void send_race_panel(int target, int page, int car_4)
                 buffer_5++;
                 *buffer_5 = cars[this_other_car].lap;
                 buffer_5++;
-                *buffer_5 = *(char *)(car_incident + this_other_car);
+                *buffer_5 = car_incident[this_other_car];
                 buffer_5++;
                 *buffer_5 = race_times[this_other_car].time[MINUTES];
                 buffer_5++;
@@ -162,7 +162,7 @@ void send_race_panel(int target, int page, int car_4)
             buffer_5++;
             *buffer_5 = cars[this_car].pit_lap[3];
             buffer_5++;
-            *buffer_5 = *(char *)(car_incident + this_car);
+            *buffer_5 = car_incident[this_car];
             buffer_5++;
             memcpy(buffer_5, (int)(chassis[cars[this_car].team][cars[this_car].seat].condition), 0x28);
             buffer_5 += 40;

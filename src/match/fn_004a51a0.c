@@ -6,7 +6,7 @@
 #include "car.h"
 
 extern unsigned short coverage_follows_focus;
-extern unsigned char coverage_flags;
+extern unsigned char coverage_flags[];
 int count_assistants(unsigned int team, int role);
 int find_driver(unsigned int team, unsigned int seat);
 
@@ -40,6 +40,6 @@ void plan_transport(void)
         coverage_follows_focus = 1;
     }
     for (the_team = 0; the_team < 0x27; the_team = the_team + 1) {
-        (&coverage_flags)[the_team] = 0xff;
+        coverage_flags[the_team] = 0xff;
     }
 }

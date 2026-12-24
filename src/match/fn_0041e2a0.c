@@ -4,7 +4,7 @@
 #include "staff.h"
 #include "team.h"
 
-extern int sponsor_order;
+extern int sponsor_order[];
 extern char staff_kind;
 
 void find_salary_ranges(void)
@@ -106,17 +106,17 @@ void find_salary_ranges(void)
                 max2_8 = this_value2;
             }
         }
-        (&sponsor_order)[out_2] = this_min1;
+        sponsor_order[out_2] = this_min1;
         out_2++;
-        (&sponsor_order)[out_2] = max1_k;
+        sponsor_order[out_2] = max1_k;
         out_2++;
-        (&sponsor_order)[out_2] = max1_k - this_min1;
+        sponsor_order[out_2] = max1_k - this_min1;
         out_2++;
-        (&sponsor_order)[out_2] = this_min2;
+        sponsor_order[out_2] = this_min2;
         out_2++;
-        (&sponsor_order)[out_2] = max2_8;
+        sponsor_order[out_2] = max2_8;
         out_2++;
-        (&sponsor_order)[out_2] = max2_8 - this_min2;
+        sponsor_order[out_2] = max2_8 - this_min2;
         out_2++;
     }
 }

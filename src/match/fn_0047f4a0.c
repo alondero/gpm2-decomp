@@ -7,7 +7,7 @@
 extern int mouse_x;
 extern char unsaved_changes;
 extern int active_control;
-extern char sponsor_order[];
+extern int sponsor_order[];
 extern int sponsors_time_opened;
 extern short player_team;
 extern int panel_control;
@@ -88,7 +88,7 @@ void sponsors_time_page_action(void)
             unsaved_changes = 1;
             slider = (mouse_x - page_controls[active_control].left) - 0x19;
             row_2 = (active_control - 0xa) / 3;
-            clicked_sponsor = *(int *)(sponsor_order + (page_choice_1 + row_2) * 4);
+            clicked_sponsor = sponsor_order[(page_choice_1 + row_2)];
             time_spent = teams[player_team].sponsor_time[clicked_sponsor];
             unread_8 = *time_spent;
             switch (active_control % 3) {

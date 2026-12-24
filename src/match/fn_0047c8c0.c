@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern unsigned char goods_wanted;
+extern unsigned char goods_wanted[];
 extern unsigned char tick_cross_pictures;
 extern unsigned char team_logo;
 extern short player_team;
@@ -17,7 +17,7 @@ void draw_goods_ticks(unsigned int redraw)
     int i;
 
     for (i = 0; i < 0x14; i = i + 1) {
-        if ((&goods_wanted)[i] == 0) {
+        if (goods_wanted[i] == 0) {
             draw_picture(0, (&goods_x[0])[i] - 4, (&goods_y[0])[i] - 2, 0x28, 0x24,
                 &tick_cross_pictures);
         }

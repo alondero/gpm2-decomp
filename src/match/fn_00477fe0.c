@@ -10,7 +10,7 @@ extern int unused_2;
 extern int unused_3;
 extern int app_instance;
 extern char text_colour;
-extern int short_rating_bars;
+extern int short_rating_bars[];
 extern char text_buffer[];
 extern int page_button_pictures;
 extern short player_team;
@@ -46,11 +46,11 @@ void draw_research_projects_page(void)
         line_progress_n = teams[player_team].line_progress[f] / 0xa;
         if (line_progress_n != 0) {
             if (line_progress_n > 5) {
-                draw_text((&short_rating_bars)[4], 0xae, d, 0);
-                draw_text((&short_rating_bars)[line_progress_n - 6], 0xae, d + 0xe, 0);
+                draw_text(short_rating_bars[4], 0xae, d, 0);
+                draw_text(short_rating_bars[line_progress_n - 6], 0xae, d + 0xe, 0);
             }
             else {
-                draw_text((&short_rating_bars)[line_progress_n - 1], 0xae, d, 0);
+                draw_text(short_rating_bars[line_progress_n - 1], 0xae, d, 0);
             }
         }
         else {

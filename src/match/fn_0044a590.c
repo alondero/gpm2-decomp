@@ -7,7 +7,7 @@
 #include "control.h"
 
 extern char menu_row;
-extern unsigned char toolbar_menu_strings;
+extern int toolbar_menu_strings[];
 extern unsigned short menu_top;
 extern int toolbar_menu_pictures;
 extern unsigned char drop_down_menu;
@@ -31,7 +31,7 @@ void draw_toolbar_menu_row(int row, int redraw)
     int the_copy;
     int the_width;
 
-    the_string_id = *(int *)(&toolbar_menu_strings + (unsigned int)drop_down_menu * 4) + row;
+    the_string_id = toolbar_menu_strings[(unsigned int)drop_down_menu] + row;
     i = (unsigned int)menu_left + 1;
     j = (row * 0x10) + (unsigned int)menu_top + 1;
     the_width = (panel_controls[0].right - i) - 2;

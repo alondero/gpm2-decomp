@@ -16,7 +16,7 @@ extern short player_team;
 extern char text_colour;
 extern int page_button_pictures;
 extern int app_instance;
-extern unsigned char *research_line_names;
+extern unsigned char * research_line_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -39,7 +39,7 @@ void draw_research_project_page(void)
     unsigned int j;
 
     draw_page_background(0x14);
-    strcpy(this_text, (&research_line_names)[page_choice_2]);
+    strcpy(this_text, research_line_names[page_choice_2]);
     upper_case(this_text);
     text_colour = 0xb;
     g = draw_text(load_text(0x17ed), 0x28, 0x32, 4) + 10;

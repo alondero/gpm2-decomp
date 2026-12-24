@@ -55,7 +55,7 @@ void receive_car_places(unsigned char *data)
         push_window(0);
     }
     for (the_other_car = 0; the_other_car < 0x27; the_other_car++) {
-        *(char *)(car_was_in_packet + the_other_car * 4) = 0;
+        car_was_in_packet[the_other_car * 4] = 0;
     }
     cars_listed = *data;
     data++;
@@ -98,10 +98,10 @@ void receive_car_places(unsigned char *data)
             cars[the_other_car].heading = heading;
             cars[the_other_car].state = *data;
             data++;
-            *(char *)(car_was_in_packet + the_other_car * 4) = 1;
-            *(char *)(kept_car_x + the_other_car * 4) = cars[the_other_car].x;
-            *(char *)(kept_car_y + the_other_car * 4) = cars[the_other_car].y;
-            *(char *)(kept_car_heading + the_other_car * 4) = cars[the_other_car].heading;
+            car_was_in_packet[the_other_car * 4] = 1;
+            kept_car_x[the_other_car * 4] = cars[the_other_car].x;
+            kept_car_y[the_other_car * 4] = cars[the_other_car].y;
+            kept_car_heading[the_other_car * 4] = cars[the_other_car].heading;
             if (redraw_a != 0 && ui_mode == 0xb) {
                 draw_car_on_track(the_other_car);
             }

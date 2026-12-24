@@ -10,8 +10,8 @@
 #include "team.h"
 
 extern char wind_tunnel_step[];
-extern char tunnel_points[];
-extern char tunnel_points_y[];
+extern short tunnel_points[];
+extern short tunnel_points_y[];
 extern short tunnel_last_point;
 extern short tunnel_point_count;
 extern unsigned char tunnel_opened_from_setup;
@@ -139,8 +139,8 @@ void wind_tunnel_page_action(void)
         show_page(0);
         break;
     case 6:
-        *(short *)(tunnel_points + tunnel_point * 4) = mouse_x;
-        *(short *)(tunnel_points_y + tunnel_point * 4) = mouse_y;
+        tunnel_points[tunnel_point * 2] = mouse_x;
+        tunnel_points_y[tunnel_point * 2] = mouse_y;
         tunnel_point++;
         tunnel_point_count = (short)tunnel_point;
         break;

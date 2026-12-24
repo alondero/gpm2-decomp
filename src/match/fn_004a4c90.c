@@ -6,7 +6,7 @@
 #include "network_state.h"
 #include "track.h"
 
-extern unsigned char player_at_announcement;
+extern unsigned char player_at_announcement[];
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern int page_choice_1;
@@ -80,7 +80,7 @@ void race_announcement_page_action(void)
             the_data[2] = (unsigned int)stages_to_play;
             the_data[3] = (unsigned int)session_type;
             for (target = 1; target < network.players; target = target + 1) {
-                if ((&player_at_announcement)[target] != 0) {
+                if (player_at_announcement[target] != 0) {
                     send_packet(MSG_CAR_ACTION, 0, target, 0, the_data, 0x20);
                 }
             }

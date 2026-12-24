@@ -15,7 +15,7 @@ extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char *sponsor_names;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 extern unsigned char *sponsor_contact_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
@@ -29,7 +29,7 @@ void draw_sponsor_letter(int team)
     char this_text[200];
 
     y = 0x7c;
-    sprintf(this_text, load_text(0xfe8), trim_name((&manager_names)[teams[team].manager], the_temp));
+    sprintf(this_text, load_text(0xfe8), trim_name(manager_names[teams[team].manager], the_temp));
     draw_text(this_text, 0x78, y, 0);
     y = y + 0x10;
     switch (mail[team][page_choice_3].values[0]) {

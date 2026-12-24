@@ -15,7 +15,7 @@ extern short player_team;
 extern char text_colour;
 extern int app_instance;
 extern int scratch_buffer;
-extern unsigned char *component_names;
+extern unsigned char * component_names[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
 int text_width();
@@ -90,7 +90,7 @@ void draw_test_report_page(void)
                 the_lines_shown = 1;
             }
             for (g = 0; g < ((int)the_lines_shown); g = g + 1) {
-                sprintf(the_text, load_text(shown_remark->text), (&component_names)[shown_remark->component]);
+                sprintf(the_text, load_text(shown_remark->text), component_names[shown_remark->component]);
                 draw_text(the_text, col3_3, i, 0);
                 shown_remark = shown_remark + 1;
                 i = i + 0x10;

@@ -13,7 +13,7 @@ extern short player_team;
 extern char text_colour;
 extern int graphics_buffer;
 extern int app_instance;
-extern unsigned char *component_names;
+extern unsigned char * component_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
@@ -45,7 +45,7 @@ void draw_manufacturing_page(void)
         if ((((this_page_choice_1 != 8) && (this_page_choice_1 != 9)) && (this_page_choice_1 != 10)) && (this_page_choice_1 != 0x10)) {
             draw_manufacturing_row(row_k, 0);
             text_colour = 100;
-            draw_text((&component_names)[this_page_choice_1], 0x32, row_k * 0x14 + 0x91, 0);
+            draw_text(component_names[this_page_choice_1], 0x32, row_k * 0x14 + 0x91, 0);
             draw_picture(min(teams[player_team].part_stage[this_page_choice_1], 9), 0x1e, row_k * 0x14 + 0x8f, 0x10, 0x10, graphics_buffer);
             row_k = row_k + 1;
         }

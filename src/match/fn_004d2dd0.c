@@ -12,9 +12,9 @@ extern char driver_names;
 extern char commercial_manager_names;
 extern short player_team;
 extern char text_colour;
-extern unsigned char *research_line_names;
-extern unsigned char *component_names;
-extern unsigned char *manager_names;
+extern unsigned char * research_line_names[];
+extern unsigned char * component_names[];
+extern unsigned char * manager_names[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
 int fill_area(int x, int y, int width, int height, int colour);
@@ -37,7 +37,7 @@ void draw_developer_screen(unsigned int screen)
         draw_text("---->", 0x122, 0x8c, 0);
         draw_text(&team_names + (unsigned int)teams[player_team].name * 0x14, 0x15e, 0x50
             , 0);
-        draw_text((&manager_names)[teams[player_team].manager],
+        draw_text(manager_names[teams[player_team].manager],
             0x15e, 0x6e, 0);
         draw_text("Please enter your password:", 0x96, 0xd7, 0);
         break;
@@ -53,7 +53,7 @@ void draw_developer_screen(unsigned int screen)
         draw_text("OPTION 13 - DRIVER AIDS", 0xfa, 0x23, 0);
         for (; team < 9; team = team + 1) {
             draw_number(team + 1, 200, team * 0x14 + 0x50, 0);
-            draw_text((&research_line_names)[team], 0xdc, team * 0x14 + 0x50, 0);
+            draw_text(research_line_names[team], 0xdc, team * 0x14 + 0x50, 0);
             show_developer_row(team, 0);
         }
         draw_text("Return to main menu", 0x1b8, 300, 0);
@@ -66,7 +66,7 @@ void draw_developer_screen(unsigned int screen)
                 draw_text("Ballast", 0xdc, team * 0x14 + 0x50, 0);
             }
             else {
-                draw_text((&component_names)[team], 0xdc, team * 0x14 + 0x50, 0);
+                draw_text(component_names[team], 0xdc, team * 0x14 + 0x50, 0);
             }
             show_developer_row(team, 0);
         }
@@ -76,7 +76,7 @@ void draw_developer_screen(unsigned int screen)
         draw_text("OPTION 13 - CAR EXTERNALS", 0xfa, 0x23, 0);
         for (; team < 6; team = team + 1) {
             draw_number(team + 1, 200, team * 0x14 + 0x50, 0);
-            draw_text((&component_names)[team + 11], 0xdc, team * 0x14 + 0x50, 0);
+            draw_text(component_names[team + 11], 0xdc, team * 0x14 + 0x50, 0);
             show_developer_row(team, 0);
         }
         draw_text("Return to main menu", 0x1b8, 300, 0);

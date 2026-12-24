@@ -81,7 +81,7 @@ void play_out_race(void)
                     this_car = first_finisher;
                     cars[this_car].track_position = course.point_count * 2;
                     cars[this_car].state = CAR_FINISHED;
-                    *(char *)(car_incident + this_car) = 0;
+                    car_incident[this_car] = 0;
                 }
                 play_out_last_laps(this_car);
                 return;
@@ -331,9 +331,9 @@ void play_out_race(void)
                     }
                     cars[car_4].lap = cars[car_4].lap - roll_a;
                     if (roll_a < 4) {
-                        *(char *)(car_incident + car_4) = (rand() << 4) / 0x7fff;
-                        if (*(char *)(car_incident + car_4) == 0 || *(char *)(car_incident + car_4) == 0xd || *(char *)(car_incident + car_4) == 0xe || *(char *)(car_incident + car_4) == 0x47 || *(char *)(car_incident + car_4) == 0x10) {
-                            *(char *)(car_incident + car_4) = 0xa;
+                        car_incident[car_4] = (rand() << 4) / 0x7fff;
+                        if (car_incident[car_4] == 0 || car_incident[car_4] == 0xd || car_incident[car_4] == 0xe || car_incident[car_4] == 0x47 || car_incident[car_4] == 0x10) {
+                            car_incident[car_4] = 0xa;
                         }
                         cars[car_4].state = CAR_OUT;
                     }

@@ -15,7 +15,7 @@ extern int unused_4;
 extern int unused_5;
 extern short car_count;
 extern short race_index;
-extern unsigned char part_count;
+extern unsigned char part_count[];
 unsigned char * part_name(int team, int seat, unsigned int component, int name_number, unsigned int *part);
 void add_event(unsigned char kind, unsigned char team, unsigned char next, ...);
 int newest_part(int team, int component);
@@ -52,7 +52,7 @@ void punish_illegal_cars(unsigned char *teams_done)
                     component = inner_9;
                 }
                 part_name(team, seat, component, 0, &the_part);
-                if ((unsigned char)(&part_count)[component] - 1 == the_part) {
+                if ((unsigned char)part_count[component] - 1 == the_part) {
                     the_part = newest_part(team, component);
                 }
                 if ((int)rules.newest_legal_part[component] < (int)the_part) {

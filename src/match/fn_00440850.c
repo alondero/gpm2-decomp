@@ -10,7 +10,7 @@ extern unsigned int page_choice_2;
 extern unsigned char team_names;
 extern unsigned char text_colour;
 extern unsigned int panel_x;
-extern unsigned char *ability_names;
+extern unsigned char * ability_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -27,25 +27,25 @@ void draw_customise_engine_row(int row, int redraw)
     case 1:
         text_2 = &team_names +
             (unsigned int)teams[designers[row].team].name * 0x14;
-        the_text = (&ability_names)[designers[row].ability];
+        the_text = ability_names[designers[row].ability];
         break;
     case 2:
         text_2 = &team_names +
             (unsigned int)teams[engineers[row].team].name * 0x14;
-        the_text = (&ability_names)[engineers[row].ability];
+        the_text = ability_names[engineers[row].ability];
         break;
     case 3:
         text_2 = &team_names +
             (unsigned int)teams[mechanics[row].team].name * 0x14;
-        the_text = (&ability_names)[mechanics[row].ability];
+        the_text = ability_names[mechanics[row].ability];
         break;
     case 4:
         text_2 = &team_names +
             (unsigned int)teams[commercial_managers[row].team].name * 0x14;
-        the_text = (&ability_names)[commercial_managers[row].ability];
+        the_text = ability_names[commercial_managers[row].ability];
         break;
     case 5:
-        the_text = (&ability_names)[engines[row].quality];
+        the_text = ability_names[engines[row].quality];
         break;
     }
     text_colour = 0xb;

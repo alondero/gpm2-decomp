@@ -14,7 +14,7 @@ extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
@@ -35,7 +35,7 @@ void draw_mannings_mail(int team)
     line_2 = 0x7c;
     sprintf(the_text, load_text(0xc09));
     draw_text(the_text, 0x78, 0x57, 0);
-    sprintf(the_text, load_text(0xfe8), trim_name((&manager_names)[teams[team].manager],
+    sprintf(the_text, load_text(0xfe8), trim_name(manager_names[teams[team].manager],
         trimmed));
     draw_text(the_text, 0x78, line_2, 0);
     line_2 = line_2 + 0x10;

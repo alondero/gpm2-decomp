@@ -19,7 +19,7 @@ extern short player_team;
 extern unsigned char text_colour;
 extern int app_instance;
 extern unsigned int scratch_buffer;
-extern unsigned char *country_names;
+extern unsigned char * country_names[];
 int draw_number(int number, int x, int y, int font);
 int draw_text();
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
@@ -104,7 +104,7 @@ void draw_driver_offer_page(void)
     text_colour = 0xb;
     draw_number(drivers[page_choice_1].age, x_4 + 5, 0x82, 0);
     draw_text(driver_name(page_choice_1), x_3 + 5, 0x73, 0);
-    draw_text((&country_names)[drivers[page_choice_1].country], x_7 + 5, 0x91, 0
+    draw_text(country_names[drivers[page_choice_1].country], x_7 + 5, 0x91, 0
         );
     if (drivers[page_choice_1].team == player_team) {
         draw_text(load_text(0x1920), x24_3, 0x51, 6);

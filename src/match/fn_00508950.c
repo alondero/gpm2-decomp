@@ -128,7 +128,7 @@ LAB_005089ce:
                 memcpy((int)packet_buffer, (int)serial_input, this_size);
             }
             if ((unsigned int)this_port[6] > 0) {
-                *(char *)(packet_buffer + this_port[6]) = 0;
+                packet_buffer[this_port[6]] = 0;
             }
             the_checksum_sent <<= 8;
             this_second_byte &= 0xff;
@@ -145,7 +145,7 @@ LAB_005089ce:
             }
             else {
                 for (i = 0; i < this_size; i++) {
-                    *(char *)(incoming_packet_data + i) = *(char *)(packet_buffer + i);
+                    incoming_packet_data[i] = packet_buffer[i];
                 }
                 own_checksum = block_checksum(this_size + 5, 0, (int)incoming_packet) & 0xffff;
                 if (the_checksum_sent != own_checksum) {

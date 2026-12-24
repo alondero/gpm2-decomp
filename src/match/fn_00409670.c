@@ -49,7 +49,7 @@ void draw_see_through_picture(int picture, int x, int y, int width, int height, 
     for (a = 0; a < height; a++) {
         for (p = 0; p < width; p++) {
             if (*this_pictures <= 6 && *this_pictures != 0) {
-                *mixed_picture_n = *(char *)(shading + *saved_n + shade);
+                *mixed_picture_n = shading[*saved_n + shade];
             }
             else {
                 *mixed_picture_n = *this_pictures;

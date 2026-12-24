@@ -15,7 +15,7 @@ extern unsigned char team_names;
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int restore_area(int x, int y, int width, int height);
 int draw_number_letter(int team);
@@ -51,7 +51,7 @@ void draw_mail_message(int team, int message)
     draw_text(this_text, 0x1a4, 0x37, 0);
     draw_text(&team_names + (unsigned int)teams[team].name * 0x14, 0x78, 0x37, 0);
     sprintf(this_text, load_text(0x9fc),
-        (&manager_names)[teams[team].manager]);
+        manager_names[teams[team].manager]);
     draw_text(this_text, 0x78, 0x4b, 0);
     switch(the_action) {
     case 0:

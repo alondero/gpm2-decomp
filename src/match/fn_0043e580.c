@@ -15,7 +15,7 @@ extern unsigned char text_buffer[];
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int panel_flags;
-extern unsigned char *country_names;
+extern unsigned char * country_names[];
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 int show_panel(unsigned char flags);
@@ -54,7 +54,7 @@ void show_customise_driver_panel(void)
         add_panel_control(2, "", x2_3 + 100, y, 2, 0, 0xe, 0, 8);
         y = y + 0x14;
     }
-    add_panel_control(0, (&country_names)[drivers[page_choice_2].country], 0x81, 0xd1, 4, 0,
+    add_panel_control(0, country_names[drivers[page_choice_2].country], 0x81, 0xd1, 4, 0,
         0, 0, 0);
     add_panel_text_field(0x158, 0xb1, 0x1ec, 0xc2, 0, 0x13, driver_name(page_choice_2), 8);
     sprintf(this_text, "%d",

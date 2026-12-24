@@ -7,11 +7,11 @@
 #undef memset
 #include "text.h"
 
-extern unsigned char kept_button_x;
+extern unsigned short kept_button_x[];
 extern unsigned int page_choice_1;
-extern unsigned char icon_bar_icons;
+extern unsigned char icon_bar_icons[];
 extern unsigned char toolbar_is_old_style;
-extern unsigned char toolbar_choice_is_on;
+extern unsigned char toolbar_choice_is_on[];
 extern unsigned char text_buffer[];
 extern int control_pictures;
 extern unsigned int page_button_pictures;
@@ -38,7 +38,7 @@ void show_toolbar_options_page(void)
     i = 0;
     toolbar_old_style_choice = toolbar_is_old_style;
     for (; i < 10; i = i + 1) {
-        *(unsigned short *)(&kept_button_x + i * 4) = (unsigned short)(unsigned char)(&icon_bar_icons)[i];
+        kept_button_x[i * 2] = (unsigned short)(unsigned char)icon_bar_icons[i];
     }
     list_toolbar_icons();
     control_pictures = page_button_pictures;
@@ -61,7 +61,7 @@ void show_toolbar_options_page(void)
     toolbar_first_control = control_count;
     for (i = 0; i < 0x2a; i = i + 1) {
         add_control(5, "", (i / 0xe) * 0xc3 + 0x32, (i % 0xe) * 0x14 + 0x42, 1, 0, 0
-            , ((((&toolbar_choice_is_on)[i * 2] == 0) ? -1 : 0) & 0xfffffffe) + 0x5b, 0x8000);
+            , (((toolbar_choice_is_on[i * 2] == 0) ? -1 : 0) & 0xfffffffe) + 0x5b, 0x8000);
     }
     page_choice_1 = 0;
     show_page(0);

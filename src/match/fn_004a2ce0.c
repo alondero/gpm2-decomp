@@ -18,9 +18,9 @@ extern char ui_mode;
 extern int mouse_y;
 extern char track_path_y[];
 extern int active_control;
-extern char track_path[];
+extern short track_path[];
 extern short car_count;
-extern char grid_slots[];
+extern short grid_slots[];
 extern int mouse_x;
 extern struct map_point point_beside_car();
 extern int save_or_load_grid();
@@ -80,29 +80,29 @@ void grid_editor_page_action(void)
         car_count = 0x1a;
         count = 0x82;
         for (car = 0; car < 3; car++) {
-            *(short *)(grid_slots + count * 2) = cars[car].track_position;
+            grid_slots[count] = cars[car].track_position;
             count++;
-            *(short *)(grid_slots + count * 2) = cars[car].x;
+            grid_slots[count] = cars[car].x;
             count++;
-            *(short *)(grid_slots + count * 2) = cars[car].y;
+            grid_slots[count] = cars[car].y;
             count++;
-            *(short *)(grid_slots + count * 2) = cars[car].heading;
+            grid_slots[count] = cars[car].heading;
             count++;
-            *(short *)(grid_slots + count * 2) = cars[car].lane_offset;
+            grid_slots[count] = cars[car].lane_offset;
             count++;
         }
         count = 0;
-        if (*(short *)(grid_slots + count * 2) != 0) {
+        if (grid_slots[count] != 0) {
             for (car = 0; car < 3; car++) {
-                cars[car].track_position = *(short *)(grid_slots + count * 2);
+                cars[car].track_position = grid_slots[count];
                 count++;
-                cars[car].x = *(short *)(grid_slots + count * 2);
+                cars[car].x = grid_slots[count];
                 count++;
-                cars[car].y = *(short *)(grid_slots + count * 2);
+                cars[car].y = grid_slots[count];
                 count++;
-                cars[car].heading = *(short *)(grid_slots + count * 2);
+                cars[car].heading = grid_slots[count];
                 count++;
-                cars[car].lane_offset = *(short *)(grid_slots + count * 2);
+                cars[car].lane_offset = grid_slots[count];
                 count++;
             }
         }
@@ -113,29 +113,29 @@ void grid_editor_page_action(void)
         car_count = 3;
         count = 0;
         for (car = 0; car < 0x1a; car++) {
-            *(short *)(grid_slots + count * 2) = cars[car].track_position;
+            grid_slots[count] = cars[car].track_position;
             count++;
-            *(short *)(grid_slots + count * 2) = cars[car].x;
+            grid_slots[count] = cars[car].x;
             count++;
-            *(short *)(grid_slots + count * 2) = cars[car].y;
+            grid_slots[count] = cars[car].y;
             count++;
-            *(short *)(grid_slots + count * 2) = cars[car].heading;
+            grid_slots[count] = cars[car].heading;
             count++;
-            *(short *)(grid_slots + count * 2) = cars[car].lane_offset;
+            grid_slots[count] = cars[car].lane_offset;
             count++;
         }
         count = 0x82;
-        if (*(short *)(grid_slots + count * 2) != 0) {
+        if (grid_slots[count] != 0) {
             for (car = 0; car < 3; car++) {
-                cars[car].track_position = *(short *)(grid_slots + count * 2);
+                cars[car].track_position = grid_slots[count];
                 count++;
-                cars[car].x = *(short *)(grid_slots + count * 2);
+                cars[car].x = grid_slots[count];
                 count++;
-                cars[car].y = *(short *)(grid_slots + count * 2);
+                cars[car].y = grid_slots[count];
                 count++;
-                cars[car].heading = *(short *)(grid_slots + count * 2);
+                cars[car].heading = grid_slots[count];
                 count++;
-                cars[car].lane_offset = *(short *)(grid_slots + count * 2);
+                cars[car].lane_offset = grid_slots[count];
                 count++;
             }
         }
@@ -146,7 +146,7 @@ void grid_editor_page_action(void)
         track_position_2 = 2;
         unread = 0x3e7;
         for (; track_points > track_position_2; track_position_2 += 2) {
-            if (*(short *)(track_path + track_position_2 * 2) - 2 <= cars[focus_car].x && cars[focus_car].y >= *(short *)(track_path_y + track_position_2 * 2) - 2 && cars[focus_car].x <= *(short *)(track_path + track_position_2 * 2) + 2 && *(short *)(track_path_y + track_position_2 * 2) + 2 >= cars[focus_car].y) {
+            if (track_path[track_position_2] - 2 <= cars[focus_car].x && cars[focus_car].y >= *(short *)(track_path_y + track_position_2 * 2) - 2 && cars[focus_car].x <= track_path[track_position_2] + 2 && *(short *)(track_path_y + track_position_2 * 2) + 2 >= cars[focus_car].y) {
                 cars[focus_car].track_position = track_position_2;
                 flag_a = 1;
                 break;
@@ -169,7 +169,7 @@ void grid_editor_page_action(void)
         cars[focus_car].track_position = cars[focus_car].track_position - 4;
     case 0x1a:
         cars[focus_car].track_position = cars[focus_car].track_position + 2;
-        cars[focus_car].x = *(short *)(track_path + cars[focus_car].track_position * 2);
+        cars[focus_car].x = track_path[cars[focus_car].track_position];
         cars[focus_car].y = *(short *)(track_path_y + cars[focus_car].track_position * 2);
         flag_a = 1;
         break;
@@ -185,22 +185,22 @@ void grid_editor_page_action(void)
     case 0x13:
         count = 0x82;
         for (car = 0; car < 3; car++) {
-            *(short *)(grid_slots + count * 2) = cars[car].track_position;
+            grid_slots[count] = cars[car].track_position;
             count++;
-            *(short *)(grid_slots + count * 2) = cars[car].x;
+            grid_slots[count] = cars[car].x;
             count++;
-            *(short *)(grid_slots + count * 2) = cars[car].y;
+            grid_slots[count] = cars[car].y;
             count++;
-            *(short *)(grid_slots + count * 2) = cars[car].heading;
+            grid_slots[count] = cars[car].heading;
             count++;
-            *(short *)(grid_slots + count * 2) = cars[car].lane_offset;
+            grid_slots[count] = cars[car].lane_offset;
             count++;
         }
         save_or_load_grid(4);
         break;
     }
     if (flag_a != 0) {
-        cars[focus_car].x = *(short *)(track_path + cars[focus_car].track_position * 2);
+        cars[focus_car].x = track_path[cars[focus_car].track_position];
         cars[focus_car].y = *(short *)(track_path_y + cars[focus_car].track_position * 2);
         place = point_beside_car(focus_car, cars[focus_car].lane_offset);
         cars[focus_car].x = place.x;

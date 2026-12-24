@@ -12,7 +12,7 @@ extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern unsigned char *country_names;
+extern unsigned char * country_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -38,7 +38,7 @@ void draw_choose_circuit_page(void)
         text_colour = 0xb;
         i = (the_counter % 5) * 0x51 + 0x21;
         j = (the_counter / 5 & 3U) * 100 + 0x32;
-        trim_name((&country_names)[tracks[the_counter].country], text);
+        trim_name(country_names[tracks[the_counter].country], text);
         draw_centred_text(text, i + 0x22, j + 0x46, 0);
         if (page_context == 7) {
             if (can_test_at_circuit((int)player_team, the_counter) == 0) {

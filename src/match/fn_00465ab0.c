@@ -14,7 +14,7 @@ extern short player_team;
 extern char text_colour;
 extern int app_instance;
 extern int scratch_buffer;
-extern char part_count[];
+extern unsigned char part_count[];
 extern int component_names[];
 extern int draw_text();
 extern int draw_line();
@@ -228,7 +228,7 @@ void draw_mechanics_report_page(void)
                 if (n < 0x64) {
                     for (n = 0; n < 4; n++) {
                         this_component = shown_components_4[n];
-                        if (teams[player_team].part_owned[this_component][*(unsigned char *)(part_count + this_component) - 1] != *(unsigned char *)(part_count + this_component) - 1) {
+                        if (teams[player_team].part_owned[this_component][part_count[this_component] - 1] != part_count[this_component] - 1) {
                             sprintf(strchr((int)this_text, 0), load_text(0x265f), component_names[this_component]);
                             entry_4 = 0;
                             n = 0x64;
@@ -379,7 +379,7 @@ void draw_mechanics_report_page(void)
                         if (part_can_be_changed(page_choice_1, page_choice_2, this_component) != 0) {
                             part_name(page_choice_1, page_choice_2, this_component, 0, (int)&part_9);
                             for (entry_4 = 0xf; entry_4 >= 0; entry_4--) {
-                                if (((unsigned char (*)[16])(&teams[player_team].part_owned[0][entry_4]))[this_component][0] < *(unsigned char *)(part_count + this_component) && parts[(this_component << 4) + part_9].score > parts[(this_component << 4) + entry_4].score) {
+                                if (((unsigned char (*)[16])(&teams[player_team].part_owned[0][entry_4]))[this_component][0] < part_count[this_component] && parts[(this_component << 4) + part_9].score > parts[(this_component << 4) + entry_4].score) {
                                     strcpy((int)((char *)reasons_5 + count_8++ * 100), component_names[this_component]);
                                     entry_4 = 0;
                                 }

@@ -10,7 +10,7 @@
 #include "race_action.h"
 
 extern short focus_car;
-extern unsigned char pit_is_busy;
+extern unsigned char pit_is_busy[];
 extern unsigned char session_type;
 extern unsigned short cars_on_track;
 int draw_race_buttons(unsigned int unused_button, int redraw);
@@ -46,7 +46,7 @@ void send_car_out(unsigned int seat, int team)
     put_car_in_pit(this_result, (int)cars[this_result].team);
     cars_on_track++;
 
-    (&pit_is_busy)[cars[this_result].team] = 0;
+    pit_is_busy[cars[this_result].team] = 0;
     cars[this_result].hidden = 0;
     cars[this_result].field_506 = 0;
     cars[this_result].pit_request = 0;

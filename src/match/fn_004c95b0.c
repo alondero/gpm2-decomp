@@ -4,7 +4,7 @@
 #include "rules.h"
 #include "chassis.h"
 
-extern char part_count[];
+extern unsigned char part_count[];
 extern int fitted_part();
 extern int car_parts_cost();
 extern int book_payment();
@@ -33,24 +33,24 @@ void give_teams_parts(void)
         teams_p++;
         for (the_component = 0; the_component < 0x13; the_component++) {
             if (i < 3) {
-                the_part = *(unsigned char *)(part_count + the_component);
+                the_part = part_count[the_component];
                 if (rand() * 0xa / 0x7fff == 1) {
                     the_part -= rand() * 3 / 0x7fff;
                 }
             }
             else {
                 if (i < 6) {
-                    the_part = *(unsigned char *)(part_count + the_component);
+                    the_part = part_count[the_component];
                     if (rand() * 2 / 0x7fff == 1) {
                         the_part -= rand() * 5 / 0x7fff;
                     }
                 }
                 else {
                     if (i < 0xb) {
-                        the_part = *(unsigned char *)(part_count + the_component) - rand() * 7 / 0x7fff;
+                        the_part = part_count[the_component] - rand() * 7 / 0x7fff;
                     }
                     else {
-                        the_part = *(unsigned char *)(part_count + the_component) - rand() * 6 / 0x7fff;
+                        the_part = part_count[the_component] - rand() * 6 / 0x7fff;
                     }
                 }
             }

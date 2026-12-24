@@ -11,7 +11,7 @@
 #include "result.h"
 #include "team.h"
 
-extern char driver_incidents;
+extern char driver_incidents[];
 extern char team_names;
 extern char text_buffer[];
 extern char text_colour;
@@ -80,7 +80,7 @@ void draw_race_results_page(void)
             if (race_results[loop_3].laps < race_results[0].laps) {
                 sprintf(text_9, load_text(0x2405), (int)race_results[0].laps - (int)race_results[loop_3].laps);
             }
-            else if ((unsigned char)(&driver_incidents)[loop_3] != 0) {
+            else if ((unsigned char)driver_incidents[loop_3] != 0) {
                 strcpy(text_9, load_text(0x22f9));
             }
             draw_text(text_9, a + 0xdf, b, 0);

@@ -8,7 +8,7 @@
 typedef unsigned long SIZE_T;
 
 extern unsigned char text_buffer[];
-extern unsigned int buffer_handles;
+extern unsigned int buffer_handles[];
 extern unsigned char title_buffer[];
 extern unsigned int app_instance;
 int lock_buffers(void);
@@ -23,18 +23,18 @@ unsigned int allocate_buffers(void)
 
     for (; counter_9 < 0xe; counter_9 = counter_9 + 1) {
         if (sizes_8[counter_9] != 0) {
-            (&buffer_handles)[counter_9] = GlobalAlloc(0, sizes_8[counter_9]);
-            if ((&buffer_handles)[counter_9] == 0) {
+            buffer_handles[counter_9] = GlobalAlloc(0, sizes_8[counter_9]);
+            if (buffer_handles[counter_9] == 0) {
                 while (0 < counter_9) {
                     counter_9 = counter_9 - 1;
-                    GlobalFree((HGLOBAL)(&buffer_handles)[counter_9]);
+                    GlobalFree((HGLOBAL)buffer_handles[counter_9]);
                 }
                 show_message(0, load_text(0x12f7), load_title(0x12f8), 0);
                 return 0;
             }
         }
         else {
-            (&buffer_handles)[counter_9] = 0;
+            buffer_handles[counter_9] = 0;
         }
     }
     lock_buffers();

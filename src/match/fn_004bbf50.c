@@ -3,7 +3,7 @@
 
 #include "sponsor.h"
 
-extern unsigned int sponsor_order;
+extern unsigned int sponsor_order[];
 int sort_sponsors(void);
 
 void find_wealth_groups(void)
@@ -17,7 +17,7 @@ void find_wealth_groups(void)
     the_wealth = 0;
     wealth_groups[count].first = the_wealth;
     for (i = 0; i < 0x1a; i = i + 1) {
-        if (sponsors[(&sponsor_order)[i]].wealth != the_wealth) {
+        if (sponsors[sponsor_order[i]].wealth != the_wealth) {
             wealth_groups[count].last = i - 1;
             count = count + 1;
             wealth_groups[count].first = i;

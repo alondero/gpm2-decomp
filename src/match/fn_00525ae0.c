@@ -10,7 +10,7 @@ extern char tv_coverage_page_action[];
 extern unsigned short view_follows_focus;
 extern unsigned short coverage_follows_focus;
 extern short helicopter_view_on;
-extern char coverage_flags[];
+extern unsigned char coverage_flags[];
 extern char text_buffer[];
 extern int control_pictures;
 extern int page_button_pictures;
@@ -88,7 +88,7 @@ void show_tv_coverage_page(void)
                     }
                     else {
                         the_picture = 0xb;
-                        if ((1 << h & *(unsigned char *)(coverage_flags + race_driver_9)) != 0) {
+                        if ((1 << h & coverage_flags[race_driver_9]) != 0) {
                             the_picture += 2;
                             flag_j = 1;
                         }

@@ -3,8 +3,8 @@
 
 #include "sponsor.h"
 
-extern unsigned int letter_y;
-extern unsigned int sponsor_order;
+extern unsigned int letter_y[];
+extern unsigned int sponsor_order[];
 
 void sort_sponsors(void)
 {
@@ -16,16 +16,16 @@ void sort_sponsors(void)
 
     last = 0x19;
     for (i = 0; i < 0x1a; i = i + 1) {
-        (&sponsor_order)[i] = i;
+        sponsor_order[i] = i;
     }
     for (j = 4; j >= 0; j = j - 1) {
         for (i = 0x19; i >= 0; i = i - 1) {
-            if (sponsors[(&sponsor_order)[i]].wealth == j) {
-                moved = (&sponsor_order)[i];
+            if (sponsors[sponsor_order[i]].wealth == j) {
+                moved = sponsor_order[i];
                 for (k = i + 1; last >= k; k = k + 1) {
-                    (&letter_y)[k] = (&sponsor_order)[k];
+                    letter_y[k] = sponsor_order[k];
                 }
-                (&sponsor_order)[last] = moved;
+                sponsor_order[last] = moved;
                 last = last - 1;
             }
         }

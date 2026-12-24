@@ -47,14 +47,14 @@ void draw_lap_chart(void)
     draw_line(the_left - 6, this_y + 1, 0x212, this_y + 1, 0xa);
     draw_line(the_left - 6, this_y - the_chart_height, the_left - 6, this_y + 1, 0xa);
     for (h = 1; h < 0x53; h++) {
-        if (*(char *)(lap_positions + h + focus_car * 0x5a) > 0x1b || cars[focus_car].lap <= h) {
+        if (lap_positions[h + focus_car * 0x5a] > 0x1b || cars[focus_car].lap <= h) {
             break;
         }
-        bar_3 = 0x1b - *(char *)(lap_positions + h + focus_car * 0x5a) << 3;
+        bar_3 = 0x1b - lap_positions[h + focus_car * 0x5a] << 3;
         draw_3d_bar(h * 7 + 0x18, this_y, 4, -bar_3, 4, 6, 0xdc, 0xca, 0xbc);
         if ((h - 1) / 5 * 5 == h - 1) {
             text_colour = 0xdc;
-            sprintf((int)text_9, "%d", *(char *)(lap_positions + h + focus_car * 0x5a) + 1);
+            sprintf((int)text_9, "%d", lap_positions[h + focus_car * 0x5a] + 1);
             draw_text((int)text_9, h * 7 + 0x1b, 0x6e, 0);
             text_colour = 0xb;
             sprintf((int)text_9, "%d", h);

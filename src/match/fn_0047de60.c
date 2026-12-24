@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern int goods_values[];
-extern char goods_licence_races[];
+extern unsigned char goods_licence_races[];
 extern int merchandise_income();
 
 int licence_is_not_needed(int team, int goods)
@@ -16,7 +16,7 @@ int licence_is_not_needed(int team, int goods)
     int whole_income;
 
     position_a = teams[team].position;
-    licence_income = *(unsigned char *)(goods_licence_races + goods) * goods_values[goods] * 0x3e8;
+    licence_income = goods_licence_races[goods] * goods_values[goods] * 0x3e8;
     whole_income = licence_income + merchandise_income(team);
     if (position_a < 3) {
         income_limit = 5;

@@ -11,7 +11,7 @@
 #include "car.h"
 
 extern unsigned short grid_slots[];
-extern short track_path;
+extern short track_path[];
 extern unsigned short track_path_y[];
 extern char file_name_buffer;
 extern short track_number;
@@ -76,7 +76,7 @@ void save_or_load_grid(int choice)
                 grid_slots[the_unpack_index];
             the_unpack_index = the_unpack_index + 1;
             cars[car_a].x =
-                (&track_path)[cars[car_a].track_position];
+                track_path[cars[car_a].track_position];
             cars[car_a].y =
                 track_path_y[cars[car_a].track_position];
             the_unpack_index = the_unpack_index + 2;

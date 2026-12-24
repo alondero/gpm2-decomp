@@ -8,7 +8,7 @@
 extern int page_choice_3;
 extern int page_button_pictures;
 extern int panel_y;
-extern char part_count[];
+extern unsigned char part_count[];
 extern int page_choice_1;
 extern int page_draw;
 extern int panel_control_count;
@@ -68,16 +68,16 @@ void draw_acquire_part_panel(void)
             other_part_m = newest_part(page_choice_1, page_choice_3);
             draw_shadowed_picture((page_choice_3 - first_listed_component) * 2 + 1, x_a + panel_x, panel_y + 0xe8, 0x3c, 0x2c, page_button_pictures);
             rating_m = part_rating(page_choice_1, page_choice_3, other_part_m);
-            if (teams[page_choice_1].part_owned[page_choice_3][other_part_m] == *(unsigned char *)(part_count + page_choice_3) - 1) {
-                other_part_m = *(unsigned char *)(part_count + page_choice_3) - 1;
+            if (teams[page_choice_1].part_owned[page_choice_3][other_part_m] == part_count[page_choice_3] - 1) {
+                other_part_m = part_count[page_choice_3] - 1;
             }
             sprintf((int)text_9, load_text(0x222a), part_name(page_choice_1, page_choice_2, page_choice_3, other_part_m, (int)part_index), rating_m);
             draw_panel_text((int)text_9, a, 0xf6, 0, 0xdc);
             other_part_m = newest_part(player_team, page_choice_3);
             draw_shadowed_picture((page_choice_3 - first_listed_component) * 2 + 1, x_a + panel_x, panel_y + 0xe6, 0x3c, 0x2c, page_button_pictures);
             rating_m = part_rating(player_team, page_choice_3, other_part_m);
-            if (teams[player_team].part_owned[page_choice_3][other_part_m] == *(unsigned char *)(part_count + page_choice_3) - 1) {
-                other_part_m = *(unsigned char *)(part_count + page_choice_3) - 1;
+            if (teams[player_team].part_owned[page_choice_3][other_part_m] == part_count[page_choice_3] - 1) {
+                other_part_m = part_count[page_choice_3] - 1;
             }
             sprintf((int)text_9, load_text(0x222b), part_name(page_choice_1, page_choice_2, page_choice_3, other_part_m, (int)part_index), rating_m);
             draw_panel_text((int)text_9, a, 0x106, 0, 0xdc);
@@ -112,14 +112,14 @@ void draw_acquire_part_panel(void)
         }
         else {
             if (acquire_kind == 1) {
-                this_amount = parts[(*(unsigned char *)(part_count + c) + (c << 4)) - 1].cost;
+                this_amount = parts[(part_count[c] + (c << 4)) - 1].cost;
             }
             else {
-                this_amount = parts[(*(unsigned char *)(part_count + c) + (c << 4)) - 1].cost >> 3;
+                this_amount = parts[(part_count[c] + (c << 4)) - 1].cost >> 3;
             }
         }
         if (c == 0xf) {
-            this_amount = parts[(*(unsigned char *)(part_count + c) + (c << 4)) - 2].cost >> 3;
+            this_amount = parts[(part_count[c] + (c << 4)) - 2].cost >> 3;
         }
         if ((first_listed_component != 0x13 || teams[page_choice_1].line_progress[c - first_listed_component] != 0) && c != 0x12 && c != 0x10) {
             draw_panel_text(component_names[c], x_a, other_part_m * 0x12 + 0x32, 0, the_colour);

@@ -8,7 +8,7 @@
 
 extern unsigned char main_picture_file;
 extern unsigned short main_picture_number;
-extern unsigned char icon_bar_icons;
+extern unsigned char icon_bar_icons[];
 extern unsigned short game_options;
 extern unsigned char stages_to_play;
 extern unsigned char toolbar_is_old_style;
@@ -58,10 +58,10 @@ void set_default_options(void)
     place_main_buttons(0);
     load_icon_bar();
     for (i = 0; i < 0xc; i = i + 1) {
-        (&icon_bar_icons)[i] = 0xfa;
+        icon_bar_icons[i] = 0xfa;
     }
     for (i = 0; i < 10; i = i + 1) {
-        (&icon_bar_icons)[i] = *(unsigned char *)(default_icons + i);
+        icon_bar_icons[i] = *(unsigned char *)(default_icons + i);
     }
     toolbar_is_old_style = 1;
     load_file("scr_cfg.scg", &main_picture_file, 0x76);

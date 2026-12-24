@@ -47,7 +47,7 @@ extern char draw_supplier_offer_panel[];
 extern char draw_start_lights_page[];
 extern char draw_live_results_page[];
 extern char draw_two_cars_page[];
-extern char pit_choices_fixed;
+extern char pit_choices_fixed[];
 extern int unread_team_panel_flag;
 extern char file_being_sent[];
 extern int packet_count;
@@ -890,7 +890,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
         if (teams_received >= network.players) {
             for (index = 0; network.players > index; index++) {
                 focus_on_team(index);
-                *(char *)(player_focus_cars + index) = *(char *)&focus_car;
+                player_focus_cars[index] = *(char *)&focus_car;
             }
             send_packet(MSG_START_SESSION, 0, TO_EVERYONE, 0, (int)&player_team, 2);
         }
@@ -962,11 +962,11 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 pit_stops_expected = 1;
                 session_type = (char)first;
                 message_words++;
-                pit_choices_fixed = *message_words;
+                pit_choices_fixed[0] = *message_words;
                 message_words++;
-                (&pit_choices_fixed)[1] = *message_words;
+                pit_choices_fixed[1] = *message_words;
                 message_words++;
-                (&pit_choices_fixed)[2] = *message_words;
+                pit_choices_fixed[2] = *message_words;
                 message_words++;
                 first = *message_words;
                 message_words++;
@@ -1249,7 +1249,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 cars[index].lap = *message_bytes;
                 message_bytes++;
                 race_times[index].laps = cars[index].lap;
-                *(char *)(car_incident + index) = *message_bytes;
+                car_incident[index] = *message_bytes;
                 message_bytes++;
                 race_times[index].time[MINUTES] = *message_bytes;
                 message_bytes++;
@@ -1334,7 +1334,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             message_bytes++;
             cars[focus_car].pit_lap[3] = *message_bytes;
             message_bytes++;
-            *(char *)(car_incident + focus_car) = *message_bytes;
+            car_incident[focus_car] = *message_bytes;
             message_bytes++;
             cars[focus_car].team = focus_car / 3;
             cars[focus_car].seat = focus_car % 3;
@@ -1785,7 +1785,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
         KillTimer(main_window, 0x1e);
         return;
     case MSG_AT_ANNOUNCEMENT:
-        *(char *)(player_at_announcement + packet->player) = 1;
+        player_at_announcement[packet->player] = 1;
         players_at_announcement++;
         if (players_at_announcement == network.players) {
             enable_control(1, 1);

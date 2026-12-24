@@ -12,7 +12,7 @@ extern char commentary_text;
 extern char cheats_on;
 extern short player_team;
 extern int panel_control;
-extern char part_count;
+extern char part_count[];
 extern char mixer_loaded;
 int draw_panel_control(int control, unsigned char flags);
 int close_panel(unsigned char flags);
@@ -48,7 +48,7 @@ void cheat_panel_action(void)
         for (; the_row < 0x13; the_row = the_row + 1) {
             if (replace_removed_part((int)player_team, the_row) == 0) {
                 this_inner = newest_part((int)player_team, the_row);
-                if (this_inner < (int)((unsigned char)(&part_count)[the_row] - 1)) {
+                if (this_inner < (int)((unsigned char)part_count[the_row] - 1)) {
                     teams[player_team].part_owned[the_row][this_inner + 1] = this_inner + 1;
                 }
             }
@@ -56,7 +56,7 @@ void cheat_panel_action(void)
         break;
     case 2:
         for (; the_row < 0x13; the_row = the_row + 1) {
-            for (this_inner = 0; this_inner < (int)(unsigned int)(unsigned char)(&part_count)[the_row]; this_inner = this_inner + 1) {
+            for (this_inner = 0; this_inner < (int)(unsigned int)(unsigned char)part_count[the_row]; this_inner = this_inner + 1) {
                 *(&teams[player_team].part_owned[the_row][this_inner]) = this_inner;
             }
         }
@@ -68,7 +68,7 @@ void cheat_panel_action(void)
         break;
     case 4:
         for (; the_row < 0x13; the_row = the_row + 1) {
-            rules.newest_legal_part[the_row] = (unsigned char)(&part_count)[the_row] - 1;
+            rules.newest_legal_part[the_row] = (unsigned char)part_count[the_row] - 1;
             rules.next_legal_part[the_row] = rules.newest_legal_part[the_row];
         }
         rules.minimum_weight = 0;

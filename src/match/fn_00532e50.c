@@ -10,7 +10,7 @@
 extern char ui_mode;
 extern short teams_run;
 extern char draw_internals_page[];
-extern char lap_time_watchers[];
+extern unsigned char lap_time_watchers[];
 extern int page_choice_2;
 extern char session_started;
 extern char player_focus_cars[];
@@ -308,7 +308,7 @@ void run_race_action(int *buffer)
             buffer++;
             other_car_6 = *buffer;
             buffer++;
-            *(char *)(lap_time_watchers + first_value) = *(unsigned char *)(lap_time_watchers + first_value) | 1 << (char)other_car_6;
+            lap_time_watchers[first_value] = lap_time_watchers[first_value] | 1 << (char)other_car_6;
             if (first_value == 0 && network.player == 0) {
                 send_lap_times();
             }
@@ -318,13 +318,13 @@ void run_race_action(int *buffer)
             buffer++;
             other_car_6 = *buffer;
             buffer++;
-            *(char *)(lap_time_watchers + first_value) = *(unsigned char *)(lap_time_watchers + first_value) & ~(1 << (char)other_car_6);
+            lap_time_watchers[first_value] = lap_time_watchers[first_value] & ~(1 << (char)other_car_6);
             if (first_value == 0) {
                 cull_waiting_packets();
             }
             return;
         case ACTION_FOCUS_CAR:
-            *(char *)(player_focus_cars + *buffer) = (char)car_4;
+            player_focus_cars[*buffer] = (char)car_4;
             return;
         case ACTION_START_LIGHTS:
             start_page_timer((int)light_next_start_light, 8);

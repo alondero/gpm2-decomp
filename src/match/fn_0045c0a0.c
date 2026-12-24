@@ -63,7 +63,7 @@ void work_out_performance(int for_race)
             for (component_7 = 0; component_7 < 0x13; component_7++) {
                 part_p = fitted_part(team_4, seat, component_7, 0, 2);
                 if (((unsigned char (*)[16])(&teams[team_4].part_owned[0][part_p]))[component_7][0] != part_p) {
-                    for (the_part = 0; *(unsigned char *)(part_count + component_7) > the_part; the_part++) {
+                    for (the_part = 0; part_count[component_7] > the_part; the_part++) {
                         if (((unsigned char (*)[16])(&teams[team_4].part_owned[0][the_part]))[component_7][0] != the_part) {
                             break;
                         }

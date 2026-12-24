@@ -57,7 +57,7 @@ void prepare_session(void)
     }
     if ((race_flags & 8) != 0) {
         for (this_car = 0; this_car < 3; this_car++) {
-            *(char *)(teams_to_run + this_car) = test_results[this_car + 1].team;
+            teams_to_run[this_car] = test_results[this_car + 1].team;
         }
         running_team = *(unsigned char *)teams_to_run;
         first_running_team = running_team;
@@ -66,7 +66,7 @@ void prepare_session(void)
         count = 0;
         for (this_car = 0; this_car < 0xd; this_car++) {
             if (teams[this_car].control == 0) {
-                *(char *)(teams_to_run + count) = (char)this_car;
+                teams_to_run[count] = (char)this_car;
                 count++;
             }
         }
@@ -90,7 +90,7 @@ void prepare_session(void)
         teams_to_run_count = count;
     }
     for (this_car = 0; this_car < 0x10; this_car++) {
-        *(char *)(pit_is_busy + this_car) = 0;
+        pit_is_busy[this_car] = 0;
     }
     if ((session_type != 5 && session_type != 4) || (race_flags & 8) != 0) {
         for (this_car = 0; this_car < 0x27; this_car++) {
@@ -209,9 +209,9 @@ void prepare_session(void)
     if (session_type == 2) {
         for (this_car = 0; this_car < 0x27; this_car++) {
             for (k = 0; k < 0x5a; k++) {
-                *(char *)(lap_positions + k + this_car * 0x5a) = 0x63;
+                lap_positions[k + this_car * 0x5a] = 0x63;
             }
-            *(char *)(car_incident + this_car) = 0;
+            car_incident[this_car] = 0;
             race_times[this_car].driver = cars[this_car].driver;
             race_times[this_car].team = cars[this_car].team;
             race_times[this_car].laps = 0;

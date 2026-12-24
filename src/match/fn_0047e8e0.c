@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047e8e0.
 
-extern int sponsor_order;
+extern int sponsor_order[];
 extern unsigned int control_count;
 extern int page_choice_1;
 int ignore_key(void);
@@ -62,11 +62,11 @@ void show_sponsors_time_page(void)
     for (i = 0; (i < 10 && (page_choice_1 + i < 0x1a)); i = i + 1) {
         x = 0xd2;
         top = the_count * 0x14 + 0x9b;
-        add_control((&sponsor_order)[i], "", 0xdc + x, top - 2, 0,
+        add_control(sponsor_order[i], "", 0xdc + x, top - 2, 0,
             keys[the_count * 2], 0, 0, 8);
-        add_control((&sponsor_order)[i], "", x + 200, top - 2, 0,
+        add_control(sponsor_order[i], "", x + 200, top - 2, 0,
             keys[the_count * 2 + 1], 0, 0, 0x10);
-        add_press_hotspot((&sponsor_order)[i], x + 0x46, top, 0x82, 0x10);
+        add_press_hotspot(sponsor_order[i], x + 0x46, top, 0x82, 0x10);
         the_count = the_count + 1;
     }
     add_icon_bar();

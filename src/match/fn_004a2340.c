@@ -10,7 +10,7 @@
 extern unsigned short grid_slots[];
 extern short car_count;
 extern short track_points;
-extern short track_path;
+extern short track_path[];
 extern short track_path_y[];
 extern char text_buffer[];
 extern int control_pictures;
@@ -38,12 +38,12 @@ void show_grid_editor_page(void)
     control_pictures = page_button_pictures;
     load_race_pictures();
     page_background = 0;
-    track_points = track_path * 2;
+    track_points = track_path[0] * 2;
     if (MessageBoxA(main_window, load_text(0x1c09), "", 4) == 6) {
         for (; (int)car < 0x1a; car = car + 1) {
             cars[car].track_position = track_points - ((int)car * 0xc + 2);
             cars[car].x =
-                (&track_path)[cars[car].track_position] - 4;
+                track_path[cars[car].track_position] - 4;
             cars[car].y =
                 track_path_y[cars[car].track_position] - 0xd;
             cars[car].heading = 4;

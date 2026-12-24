@@ -10,10 +10,10 @@
 #include "text.h"
 #include "staff.h"
 
-extern unsigned char offer_races;
+extern unsigned char offer_races[];
 extern unsigned char chosen_offer;
-extern unsigned char offer_sponsors;
-extern char offer_amounts;
+extern unsigned char offer_sponsors[];
+extern unsigned int offer_amounts[];
 extern int page_choice_3;
 extern char unsaved_changes;
 extern unsigned char text_buffer[];
@@ -47,14 +47,14 @@ void sponsor_offers_panel_action(void)
     switch (panel_control) {
     case 0:
         sprintf(question, load_text(0x1f73),
-            money_text(*(unsigned int *)(&offer_amounts + (unsigned int)chosen_offer * 4)),
-            (&offer_races)[chosen_offer]);
+            money_text(offer_amounts[(unsigned int)chosen_offer]),
+            offer_races[chosen_offer]);
         if (show_message(main_window, question, load_text(0x1ef1), 4) == 6) {
             close_panel(0);
             disable_control(find_control(page_choice_3 + 0x14));
-            sign_sponsor((&offer_sponsors)[chosen_offer], (int)player_team, page_choice_3,
-                *(unsigned int *)(&offer_amounts + (unsigned int)chosen_offer * 4),
-                (&offer_races)[chosen_offer]);
+            sign_sponsor(offer_sponsors[chosen_offer], (int)player_team, page_choice_3,
+                offer_amounts[(unsigned int)chosen_offer],
+                offer_races[chosen_offer]);
             unsaved_changes = 1;
             restore_area(sponsor_zone_x[page_choice_3],
                 sponsor_zone_y[page_choice_3],

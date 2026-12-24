@@ -31,10 +31,10 @@ extern int unused_4;
 extern short track_number;
 extern short focus_car;
 extern short first_finisher;
-extern char car_incident;
+extern char car_incident[];
 extern int main_window;
 extern short track_points;
-extern char lap_positions;
+extern char lap_positions[];
 extern short race_view_on;
 extern short cars_on_track;
 extern int app_instance;
@@ -326,7 +326,7 @@ char finish_lap(int car)
             race_times[car].time[SECONDS];
         cars[car].race_fraction =
             race_times[car].time[FRACTION];
-        (&lap_positions)[car * 0x5a + (unsigned int)cars[car].lap - 1] =
+        lap_positions[car * 0x5a + (unsigned int)cars[car].lap - 1] =
             cars[car].position;
     }
     record_split_time(car, 0);
@@ -598,7 +598,7 @@ lap_valid_done:
                         cars[this_car].previous_state =
                             cars[this_car].state;
                         cars[this_car].state = CAR_FINISHED;
-                        (&car_incident)[this_car] = 0;
+                        car_incident[this_car] = 0;
                     }
                 }
             }

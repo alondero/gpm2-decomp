@@ -6,7 +6,7 @@
 
 extern int page_choice_1[1];
 extern char team_names;
-extern int sponsor_order;
+extern int sponsor_order[];
 extern int panel_y;
 extern int panel_x;
 extern short game_difficulty;
@@ -29,7 +29,7 @@ void draw_team_selection_row(int row, int redraw)
     if (redraw != 0) {
         shade_area(panel_x + 0x16, row * 0x11 - -0x1e + panel_y, 0x42, 0x10, 0x700);
     }
-    the_team = (&sponsor_order)[row];
+    the_team = sponsor_order[row];
     if (((int)(unsigned int)the_table[game_difficulty] >= row) &&
         (row >= (int)(the_table[game_difficulty] - 2))) {
         this_colour = 100;

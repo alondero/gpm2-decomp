@@ -4,7 +4,7 @@
 extern unsigned short race_view_on;
 extern unsigned char session_type;
 extern unsigned char new_game_is_open;
-extern unsigned short currency_choice;
+extern unsigned short currency_choice[];
 extern unsigned int active_control;
 extern unsigned short career_length;
 int show_main_page(void);
@@ -17,8 +17,8 @@ void career_options_page_action(void)
     career_length = 10;
     switch(active_control) {
     case 1:
-        currency_choice = 0;
-        (&currency_choice)[1] = 0x1a;
+        currency_choice[0] = 0;
+        currency_choice[1] = 0x1a;
         career_length = 10;
         show_difficulty_panel(0);
         break;

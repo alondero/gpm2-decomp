@@ -23,8 +23,8 @@ extern int panel_x;
 extern char staff_kind;
 extern int app_instance;
 extern int panel_width;
-extern unsigned char *ability_names;
-extern unsigned char *long_rating_bars;
+extern unsigned char * ability_names[];
+extern unsigned char * long_rating_bars[];
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int team_with_next_staff(int kind, unsigned int person);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -129,10 +129,10 @@ void draw_recruitment_row(int row, int redraw)
         draw_panel_text("???", a, c, 0, this_color);
     }
     else if (this_color == 0xdc) {
-        draw_panel_text((&long_rating_bars)[ability], a, c, 0, this_color);
+        draw_panel_text(long_rating_bars[ability], a, c, 0, this_color);
     }
     else {
-        draw_panel_text((&ability_names)[ability], a, c, 0, this_color);
+        draw_panel_text(ability_names[ability], a, c, 0, this_color);
     }
     if (redraw != 0) {
         show_area(panel_x, c + panel_y, panel_width, 0x10);

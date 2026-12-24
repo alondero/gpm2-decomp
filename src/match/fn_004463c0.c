@@ -8,7 +8,7 @@ extern int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned char team_names;
 extern int active_control;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 int close_panel(int flags);
 int show_main_page(void);
 int name_every_chassis(void);
@@ -26,7 +26,7 @@ int strcpy();
 void quick_start_page_action(void)
 {
     strcpy(&team_names + (unsigned int)teams[0].name * 0x14, (char *)&page_text + 0x96);
-    strcpy((&manager_names)[teams[0].manager], (char *)&page_text + 0xc8);
+    strcpy(manager_names[teams[0].manager], (char *)&page_text + 0xc8);
     switch(active_control) {
     case 0:
         break;
@@ -56,7 +56,7 @@ void quick_start_page_action(void)
         break;
     case 6:
         if (_stricmp(&team_names, "flitest") == 0) {
-            play_movie(manager_names, "NULL", 10, 0x9b, 0x7e, 0, (void *)play_next_test_movie);
+            play_movie(manager_names[0], "NULL", 10, 0x9b, 0x7e, 0, (void *)play_next_test_movie);
         }
         else {
             close_panel(4);

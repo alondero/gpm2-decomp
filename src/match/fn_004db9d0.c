@@ -16,7 +16,7 @@ extern unsigned int page_choice_3;
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
 char * trim_name(char *name, char *trimmed);
@@ -31,7 +31,7 @@ void draw_prize_money_mail(int team)
 
     p = 0x7c;
     sprintf(text_9, load_text(0xfe8),
-        trim_name((&manager_names)[teams[team].manager],
+        trim_name(manager_names[teams[team].manager],
         trimmed_2));
     draw_text(text_9, 0x78, p, 0);
     p = p + 0x10;

@@ -9,8 +9,8 @@
 #include "team.h"
 
 extern int page_choice_1;
-extern int marked_driver;
-extern int sponsor_order;
+extern int marked_driver[];
+extern int sponsor_order[];
 extern int panel_y;
 extern char text_buffer;
 extern int panel_x;
@@ -51,9 +51,9 @@ void show_team_selection_panel(void)
     }
     qsort(s.entries, 0xd, 6, compare_unsigned);
     for (s.team = 0; s.team < 0xd; s.team = s.team + 1) {
-        (&sponsor_order)[s.team] = (unsigned int)s.entries[s.team].item;
+        sponsor_order[s.team] = (unsigned int)s.entries[s.team].item;
     }
-    page_choice_1 = (&marked_driver)[s.pay_place[game_difficulty]];
+    page_choice_1 = marked_driver[s.pay_place[game_difficulty]];
     LoadStringA(app_instance, 0x1ac3, &text_buffer, 0xff);
     s.ff = (int)&text_buffer;
     open_panel(s.ff, 0x158, 0x186, 0, draw_team_selection_panel, team_selection_panel_action);
@@ -62,7 +62,7 @@ void show_team_selection_panel(void)
     panel_y = 0x22;
     add_customise_buttons(2);
     for (s.team = 0; s.team < 0xd; s.team = s.team + 1) {
-        add_panel_hotspot((&sponsor_order)[s.team] + 2, 0x12, s.team * 0x11 + 0x1e, panel_width - 0x24, 0x10
+        add_panel_hotspot(sponsor_order[s.team] + 2, 0x12, s.team * 0x11 + 0x1e, panel_width - 0x24, 0x10
             );
     }
     show_panel(0);

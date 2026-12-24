@@ -8,7 +8,7 @@
 
 extern unsigned char team_names;
 extern unsigned short current_year;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 int load_high_scores(void);
 int insert_high_score(unsigned short *data);
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
@@ -23,7 +23,7 @@ void add_high_score(int other_team)
     score = &high_scores.rows[15];
     score->year = current_year;
     strcpy(score->team, &team_names + (unsigned int)teams[other_team].name * 0x14);
-    strcpy(score->manager, (&manager_names)[teams[other_team].manager]);
+    strcpy(score->manager, manager_names[teams[other_team].manager]);
     score->position = teams[other_team].position;
     score->points = teams[other_team].points;
     score->wins = teams[other_team].season_wins;

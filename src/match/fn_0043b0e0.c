@@ -18,7 +18,7 @@ extern unsigned char manufacturer_names;
 extern unsigned char original_engine_names;
 extern unsigned char original_designer_names;
 extern unsigned char original_commercial_manager_names;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 int strcpy();
 
 void restore_original_names(void)
@@ -48,6 +48,6 @@ void restore_original_names(void)
         strcpy(&manufacturer_names + i * 0x14, &original_manufacturer_names + i * 0x14);
     }
     for (i = 0; i < 0xd; i = i + 1) {
-        strcpy((&manager_names)[i], &original_manager_names + i * 0x14);
+        strcpy(manager_names[i], &original_manager_names + i * 0x14);
     }
 }

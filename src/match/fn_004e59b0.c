@@ -6,7 +6,7 @@
 extern unsigned char shown_news_count;
 extern unsigned char more_news_waiting;
 extern unsigned char waiting_news_count;
-extern unsigned short spare_news;
+extern unsigned short spare_news[];
 int write_news_story(unsigned int list, unsigned int kind, int subject, unsigned int other_subject);
 unsigned int news_is_new(int list, unsigned char kind);
 
@@ -16,7 +16,7 @@ void add_news(unsigned int story, unsigned int driver, unsigned int team)
     case 0:
         latest_news.count = 0;
         race_news.count = 0;
-        (&spare_news)[6960] = 0;
+        spare_news[6960] = 0;
         news_flash.count = 0;
         shown_news_count = 0;
         waiting_news_count = 0;

@@ -6,7 +6,7 @@
 #include "message_type.h"
 
 extern char outgoing_packet[];
-extern unsigned char outgoing_packet_kind;
+extern unsigned char outgoing_packet_kind[];
 extern char packet_buffer[];
 extern int serial_transfer_wanted;
 extern unsigned char serial_send_is_running;
@@ -32,7 +32,7 @@ char send_serial_packet(char kind)
         return 0;
     }
     question = (int *)(outgoing_packet + 0x17);
-    if (outgoing_packet_kind == 2 && (&outgoing_packet_kind)[3] == 3 && notice_is_open() == 0 && question[4] == 0x75) {
+    if (outgoing_packet_kind[0] == 2 && outgoing_packet_kind[3] == 3 && notice_is_open() == 0 && question[4] == 0x75) {
         return 1;
     }
     serial_send_is_running = 1;
@@ -42,7 +42,7 @@ LAB_00508617:
     (*(int (__fastcall *)(int, int))*(int *)((int)this_port + 0x24))(this_port, start_mark);
     read_serial_buffer(this_port, (int)packet_buffer, 1, 0xc8);
     if ((unsigned int)this_port[6] > 0) {
-        *(char *)(packet_buffer + this_port[6]) = 0;
+        packet_buffer[this_port[6]] = 0;
     }
     if (*(unsigned char *)packet_buffer != 0x83) {
         if (*(unsigned char *)packet_buffer == 0xab) {
@@ -67,7 +67,7 @@ LAB_00508617:
     (*(int (__fastcall *)(int, int, int))*(int *)((int)this_port + 0x58))(this_port, (int)outgoing_packet, network.packet_length);
     read_serial_buffer(this_port, (int)packet_buffer, 2, 0xc8);
     if ((unsigned int)this_port[6] > 0) {
-        *(char *)(packet_buffer + this_port[6]) = 0;
+        packet_buffer[this_port[6]] = 0;
     }
     if (*(unsigned char *)packet_buffer != 0x97) {
     LAB_0050873d:
@@ -91,14 +91,14 @@ LAB_00508617:
         goto LAB_0050873d;
     }
     serial_send_is_running = 0;
-    switch (outgoing_packet_kind) {
+    switch (outgoing_packet_kind[0]) {
     case 1:
         break;
     case 2:
     case 4:
     case 5:
     case 6:
-        if (outgoing_packet_kind == 4) {
+        if (outgoing_packet_kind[0] == 4) {
             wait_for_network(0x7d0);
             serial_transfer_wanted = 1;
             send_file_over_serial();

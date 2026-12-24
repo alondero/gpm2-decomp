@@ -13,7 +13,7 @@
 #include "message_type.h"
 #include "race_action.h"
 
-extern short grid_slots;
+extern short grid_slots[];
 extern short race_team;
 extern short focus_car;
 extern unsigned char session_type;
@@ -91,15 +91,15 @@ void send_watched_car_out(void)
                     (int)cars[focus_car].y, 0xc, 0xc);
                 if ((cars[focus_car].lap == 0) &&
                     (cars[focus_car].status < STATUS_NOT_RUNNING)) {
-                    cars[focus_car].track_position = (&grid_slots)[sprite_k];
+                    cars[focus_car].track_position = grid_slots[sprite_k];
                     sprite_k = sprite_k + 1;
-                    cars[focus_car].x = (&grid_slots)[sprite_k];
+                    cars[focus_car].x = grid_slots[sprite_k];
                     sprite_k = sprite_k + 1;
-                    cars[focus_car].y = (&grid_slots)[sprite_k];
+                    cars[focus_car].y = grid_slots[sprite_k];
                     sprite_k = sprite_k + 1;
-                    cars[focus_car].heading = (&grid_slots)[sprite_k] * 2;
+                    cars[focus_car].heading = grid_slots[sprite_k] * 2;
                     sprite_k = sprite_k + 1;
-                    cars[focus_car].lane_target = (&grid_slots)[sprite_k];
+                    cars[focus_car].lane_target = grid_slots[sprite_k];
                     sprite_k = sprite_k + 1;
                     cars[focus_car].lane_offset =
                         cars[focus_car].lane_target;

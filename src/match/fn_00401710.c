@@ -207,7 +207,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
                         found_6++;
                         *found_6 = 0;
                         for (a = 0; a < 0x14; a++) {
-                            *(char *)(commentary_text + a) = *(char *)((commentary_text + 16) + a);
+                            commentary_text[a] = *(char *)((commentary_text + 16) + a);
                         }
                         current_music = 0;
                         play_speech(0x32, 0);

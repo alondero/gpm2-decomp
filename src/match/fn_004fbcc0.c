@@ -13,7 +13,7 @@
 #include "chassis.h"
 #include "team.h"
 
-extern unsigned char *component_names;
+extern unsigned char * component_names[];
 extern int current_window;
 extern int control_count;
 extern int window_handle;
@@ -74,13 +74,13 @@ void start_test_run(void)
         }
         else {
             if (the_best == 0) {
-                sprintf(this_text, load_text(0x2736), (&component_names)[best_index_8]);
+                sprintf(this_text, load_text(0x2736), component_names[best_index_8]);
                 show_message(main_window, this_text, load_title(0x68), 0);
                 return;
             }
             else {
                 if (this_durability > the_best) {
-                    sprintf(this_text, load_text(0x2735), (&component_names)[best_index_8], this_durability,
+                    sprintf(this_text, load_text(0x2735), component_names[best_index_8], this_durability,
                         the_best);
                     show_message(main_window, this_text, load_title(0x68), 0);
                     this_durability = the_best;

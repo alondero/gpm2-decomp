@@ -36,7 +36,7 @@ void disqualify_team(int team)
             }
             cars[this_other_car].position = roll_length - 1;
             cars[this_other_car].state = CAR_OUT;
-            *(char *)(car_incident + this_other_car) = 0x46;
+            car_incident[this_other_car] = 0x46;
         }
     }
 }

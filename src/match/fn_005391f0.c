@@ -12,7 +12,7 @@ extern int session_details;
 extern int own_direct_play_player;
 extern int link_teams_dialog_handle;
 extern int link_dialog;
-extern char link_team_player[];
+extern unsigned char link_team_player[];
 extern char difficulty_choice;
 extern char text_buffer[];
 extern int main_window;
@@ -75,9 +75,9 @@ void receive_link_packet(unsigned char *packet)
         reading.cursor++;
         team_3 = *(unsigned char *)(reading.cursor);
         reading.cursor++;
-        if (*(unsigned char *)(link_team_player + team_3) >= 0x64) {
-            *(char *)(link_team_player + team_3) = (char)this_player;
-            *(char *)(link_team_player + link_players[this_player].team) = 0x64;
+        if (link_team_player[team_3] >= 0x64) {
+            link_team_player[team_3] = (char)this_player;
+            link_team_player[link_players[this_player].team] = 0x64;
             link_players[this_player].team = (char)team_3;
         }
         else {

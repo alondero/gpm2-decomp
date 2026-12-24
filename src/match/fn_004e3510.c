@@ -28,7 +28,7 @@ extern unsigned char title_buffer[];
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern unsigned char *country_names;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -93,7 +93,7 @@ void draw_personnel_summary_page(void)
         trimmed_2[0] = 0;
         switch(switchi_2) {
         case 0:
-            strcpy(trimmed_3, (&manager_names)[teams[page_choice_1].manager]
+            strcpy(trimmed_3, manager_names[teams[page_choice_1].manager]
                 );
             draw_text(trimmed_3, 0x9e, 0x5a, 0);
             break;

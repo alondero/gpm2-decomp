@@ -9,7 +9,7 @@ extern unsigned char team_names;
 extern unsigned int panel_y;
 extern unsigned int panel_x;
 extern unsigned int panel_width;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int shade_area(int x, int y, int width, int height, int shade);
@@ -31,7 +31,7 @@ void draw_select_team_row(unsigned int team, int redraw)
     }
     draw_panel_text(&team_names + (unsigned int)teams[team].name * 0x14, 0x14,
         team * 0x10 + 0x20, 0, colour);
-    draw_panel_text((&manager_names)[teams[team].manager], 0x96,
+    draw_panel_text(manager_names[teams[team].manager], 0x96,
         team * 0x10 + 0x20, 0, colour);
     if (team != 0xc) {
         draw_line(panel_controls[2].left, team * 0x10 + panel_y + 0x2e, panel_controls[2].right,

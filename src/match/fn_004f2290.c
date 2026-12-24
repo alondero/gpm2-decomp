@@ -16,7 +16,7 @@ extern unsigned char text_buffer[];
 extern short player_team;
 extern signed char text_colour;
 extern unsigned int app_instance;
-extern unsigned char *supplier_bars;
+extern unsigned char * supplier_bars[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int draw_page_background(char background);
@@ -54,7 +54,7 @@ void draw_security_contract_page(void)
         else {
             text_colour = 11;
         }
-        draw_panel_text((&supplier_bars)[security_firms[security_firm].quality], 0xc6, row_2, 0,
+        draw_panel_text(supplier_bars[security_firms[security_firm].quality], 0xc6, row_2, 0,
             text_colour);
         if (teams[player_team].security_adviser == security_firm) {
             sprintf(text_9, "%ld", teams[player_team].security_cost);

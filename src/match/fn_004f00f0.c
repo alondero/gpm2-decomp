@@ -15,7 +15,7 @@ extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern unsigned char *supplier_bars;
+extern unsigned char * supplier_bars[];
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int draw_page_background(char background);
 int draw_negotiation_strip(void);
@@ -56,7 +56,7 @@ void draw_tyre_contract_page(void)
         else {
             text_colour = 0xb;
         }
-        draw_panel_text((&supplier_bars)[tyre_suppliers[supplier].quality], 0xe4, i, 0,
+        draw_panel_text(supplier_bars[tyre_suppliers[supplier].quality], 0xe4, i, 0,
             (int)text_colour);
         if (teams[player_team].tyre_supplier == supplier) {
             sprintf(this_text, "%ld", teams[player_team].tyre_cost);

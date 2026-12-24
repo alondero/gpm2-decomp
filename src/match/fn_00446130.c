@@ -13,7 +13,7 @@ extern int control_pictures;
 extern unsigned short player_team;
 extern int graphics_buffer;
 extern int app_instance;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int load_team_logo(void);
@@ -35,7 +35,7 @@ void show_quick_start_page(void)
     add_control(3, "", 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
     add_control(3, "", 500, 0x199, 2, 0x401b, 1, 9, 0);
     add_text_field(0x1c, 0x68, 0x9c, 0x7b, 0, 9, &team_names + (unsigned int)teams[0].name * 0x14, 8);
-    add_text_field(0xa6, 0x68, 299, 0x7b, 0, 0x11, (&manager_names)[teams[0].manager], 8);
+    add_text_field(0xa6, 0x68, 299, 0x7b, 0, 0x11, manager_names[teams[0].manager], 8);
     add_control(3, load_text(0x125f), 0xa6, 0x8c, 3, 0x6c, 8, 0, 0);
     add_control(3, load_text(0x1260), 0x1c, 0x8c, 4, 0x73, 1, 0, 0);
     show_page(0);

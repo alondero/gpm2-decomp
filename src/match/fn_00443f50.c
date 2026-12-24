@@ -14,7 +14,7 @@ extern unsigned int page_button_pictures;
 extern unsigned int panel_x;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
-extern unsigned char *manager_names;
+extern unsigned char * manager_names[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
@@ -52,7 +52,7 @@ void show_customise_teams_panel(void)
         y = index_2 * 0x12 + 0x37;
         trim_name(&team_names + (unsigned int)teams[index_2].name * 0x14, the_text);
         add_panel_text_field(0x14, y, 0xd2, y + 0x10, 0, 9, the_text, 8);
-        trim_name((&manager_names)[teams[index_2].manager], the_text
+        trim_name(manager_names[teams[index_2].manager], the_text
             );
         add_panel_text_field(0xe0, y, 0x168, y + 0x10, 0, 0x11, the_text, 8);
     }

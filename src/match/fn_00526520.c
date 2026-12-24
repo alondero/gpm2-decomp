@@ -7,7 +7,7 @@
 #include "message_type.h"
 
 extern short view_follows_focus;
-extern char coverage_flags[];
+extern unsigned char coverage_flags[];
 extern short two_cars_view_on;
 extern char session_started;
 extern char ui_mode;
@@ -87,11 +87,11 @@ void tv_coverage_page_action(void)
             if (player == 3) {
                 if (page_controls[active_control].picture == 0x63) {
                     the_picture = 0xb;
-                    *(char *)(coverage_flags + the_car) = 0;
+                    coverage_flags[the_car] = 0;
                 }
                 else {
                     the_picture = 0xd;
-                    *(char *)(coverage_flags + the_car) = 0xff;
+                    coverage_flags[the_car] = 0xff;
                 }
                 for (i = 1; i <= 3; i++) {
                     page_controls[active_control - i].pressed_picture = the_picture - 1;
@@ -100,7 +100,7 @@ void tv_coverage_page_action(void)
                 }
             }
             else {
-                *(char *)(coverage_flags + the_car) = *(unsigned char *)(coverage_flags + the_car) ^ 1 << (char)player;
+                coverage_flags[the_car] = coverage_flags[the_car] ^ 1 << (char)player;
             }
             if ((the_control_value & 0xff) == 3) {
                 the_picture += 0x56;

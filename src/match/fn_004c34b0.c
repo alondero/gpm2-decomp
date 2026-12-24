@@ -17,7 +17,7 @@ extern int unused_9;
 extern int aid_is_banned_first();
 extern int team_in_position();
 extern int rand();
-extern char part_count[];
+extern unsigned char part_count[];
 
 void plan_rule_changes(void)
 {
@@ -68,8 +68,8 @@ void plan_rule_changes(void)
         } while (roll_j == 8);
     } while (roll_j == 9);
     rules.next_legal_part[roll_j] = rand() * 3 / 0x7fff + rules.next_legal_part[roll_j] + 1;
-    if (rules.next_legal_part[roll_j] >= *(unsigned char *)(part_count + roll_j) - 1) {
-        rules.next_legal_part[roll_j] = *(unsigned char *)(part_count + roll_j) - 1;
+    if (rules.next_legal_part[roll_j] >= part_count[roll_j] - 1) {
+        rules.next_legal_part[roll_j] = part_count[roll_j] - 1;
     }
     rules.next_minimum_weight = rules.minimum_weight;
     if (rand() * 6 / 0x7fff == 1 && rules.next_minimum_weight > 0x1f4) {

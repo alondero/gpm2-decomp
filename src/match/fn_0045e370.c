@@ -5,8 +5,8 @@
 #include "chassis.h"
 
 extern unsigned char wind_tunnel_target_drop;
-extern char tunnel_points[];
-extern char tunnel_points_y[];
+extern unsigned short tunnel_points[];
+extern unsigned short tunnel_points_y[];
 extern unsigned short tunnel_point;
 extern int wind_tunnel_straight_speed;
 extern unsigned short tunnel_last_point;
@@ -106,10 +106,10 @@ void wind_tunnel_step(void)
     the_area_bottom = 0;
     glyph_index = 0xb;
     for (tunnel_point_7 = tunnel_point; tunnel_last_point - 0x18 > tunnel_point_7; tunnel_point_7 += 0x18) {
-        left_2 = *(unsigned short *)(tunnel_points + tunnel_point_7 * 4);
-        top_6 = *(unsigned short *)(tunnel_points_y + tunnel_point_7 * 4);
-        this_right = *(unsigned short *)(tunnel_points + (tunnel_point_7 + 8) * 4);
-        this_bottom = *(unsigned short *)(tunnel_points_y + (tunnel_point_7 + 8) * 4);
+        left_2 = tunnel_points[tunnel_point_7 * 2];
+        top_6 = tunnel_points_y[tunnel_point_7 * 2];
+        this_right = tunnel_points[(tunnel_point_7 + 8) * 2];
+        this_bottom = tunnel_points_y[(tunnel_point_7 + 8) * 2];
         i = (left_2 < this_right ? left_2 : this_right) < i ? (left_2 < this_right ? left_2 : this_right) : i;
         j = (top_6 < this_bottom ? top_6 : this_bottom) < j ? (top_6 < this_bottom ? top_6 : this_bottom) : j;
         last_x = (last_x > this_right ? last_x : this_right) > left_2 ? (last_x > this_right ? last_x : this_right) : left_2;
@@ -120,10 +120,10 @@ void wind_tunnel_step(void)
     }
     show_area(0x1e, 0x8c, 0x258, 0xc8);
     for (tunnel_point_7 = tunnel_point; tunnel_last_point - 0x18 > tunnel_point_7; tunnel_point_7 += 0x18) {
-        left_2 = *(unsigned short *)(tunnel_points + tunnel_point_7 * 4);
-        top_6 = *(unsigned short *)(tunnel_points_y + tunnel_point_7 * 4);
-        this_right = *(unsigned short *)(tunnel_points + (tunnel_point_7 + 8) * 4);
-        this_bottom = *(unsigned short *)(tunnel_points_y + (tunnel_point_7 + 8) * 4);
+        left_2 = tunnel_points[tunnel_point_7 * 2];
+        top_6 = tunnel_points_y[tunnel_point_7 * 2];
+        this_right = tunnel_points[(tunnel_point_7 + 8) * 2];
+        this_bottom = tunnel_points_y[(tunnel_point_7 + 8) * 2];
         i = left_2 < this_right ? left_2 : this_right;
         j = (top_6 < this_bottom ? top_6 : this_bottom) - 0xa;
         last_x = (left_2 > this_right ? left_2 : this_right) + 5;

@@ -8,17 +8,17 @@
 #include "team.h"
 
 extern int page_choice_1;
-extern int sponsor_order;
+extern int sponsor_order[];
 extern char text_buffer[];
 extern int control_pictures;
 extern short player_team;
 extern char text_colour;
 extern char title_buffer[];
 extern int app_instance;
-extern char interest_wanted;
-extern unsigned char *sponsor_names;
+extern int interest_wanted[];
+extern unsigned char * sponsor_names[];
 extern unsigned char *country_names;
-extern unsigned char *rating_bars;
+extern unsigned char * rating_bars[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
@@ -54,25 +54,23 @@ void draw_sponsors_time_page(void)
         draw_sponsor_time(row_j, 0);
         y = row_j * 0x14 + 0x9b;
         text_colour = 0xb;
-        draw_text((&sponsor_names)[(&sponsor_order)[i]], 0x32, y, 0);
+        draw_text(sponsor_names[sponsor_order[i]], 0x32, y, 0);
         a = 0x89;
         this_top = row_j * 0x14 + 0x9c;
-        for (p = 0; p < 5 - sponsors[(&sponsor_order)[i]].wealth;
+        for (p = 0; p < 5 - sponsors[sponsor_order[i]].wealth;
             p = p + 1) {
             draw_picture(0, a, this_top, 0x10, 0x10, control_pictures + 0xa500);
             a = a + 0xe;
         }
         draw_text((&country_names)
-            [sponsors[(&sponsor_order)[i]].country], 0xdc, y, 0);
-        if (sponsor_is_available((int)player_team, (&sponsor_order)[i], 0x10) != 0) {
-            if (*(int *)(&interest_wanted +
-                sponsors[(&sponsor_order)[i]].wealth * 4) != 0) {
+            [sponsors[sponsor_order[i]].country], 0xdc, y, 0);
+        if (sponsor_is_available((int)player_team, sponsor_order[i], 0x10) != 0) {
+            if (interest_wanted[sponsors[sponsor_order[i]].wealth] != 0) {
                 interest = (int)((int)
                     (unsigned int)
-                    ((unsigned int)teams[player_team].sponsor_interest[(&sponsor_order)[i]] * 10) /
+                    ((unsigned int)teams[player_team].sponsor_interest[sponsor_order[i]] * 10) /
                     (int)
-                    *(int *)(&interest_wanted +
-                    sponsors[(&sponsor_order)[i]].wealth * 4));
+                    interest_wanted[sponsors[sponsor_order[i]].wealth]);
                 interest = ((interest < 9 ? interest : 9) > 0) ?
                     (interest < 9 ? interest : 9) : 0;
             }
@@ -83,7 +81,7 @@ void draw_sponsors_time_page(void)
         else {
             interest = 0;
         }
-        draw_text((&rating_bars)[interest], 0x1eb, row_j * 0x14 + 0x9d, 0);
+        draw_text(rating_bars[interest], 0x1eb, row_j * 0x14 + 0x9d, 0);
     }
     text_colour = 0xb;
     draw_text_pair(load_text(0x3b3c), load_title(0x26a2), 0x1e, 0x40);

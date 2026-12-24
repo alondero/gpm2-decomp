@@ -19,7 +19,7 @@ extern char text_buffer[];
 extern char team_names;
 extern short focus_car;
 extern int graphics_buffer;
-extern char car_incident;
+extern char car_incident[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
@@ -215,7 +215,7 @@ void draw_cars_near_page(void)
     }
     if (this_picture < 0x19) {
         car_m = car_in_place((this_picture + 1) - (int)cars_finished);
-        if ((&car_incident)[car_m] == 0) {
+        if (car_incident[car_m] == 0) {
             driver_4 = (int)cars[car_m].driver;
             the_name = last_name(driver_name(driver_4));
             team_l = (int)cars[car_m].team;
@@ -243,7 +243,7 @@ void draw_cars_near_page(void)
     }
     if (own_place_4 < 0x19) {
         car_m = car_order[own_place_4 + 1];
-        if ((&car_incident)[car_m] == 0) {
+        if (car_incident[car_m] == 0) {
             driver_4 = (int)cars[car_m].driver;
             the_name = last_name(driver_name(driver_4));
             team_l = (int)cars[car_m].team;

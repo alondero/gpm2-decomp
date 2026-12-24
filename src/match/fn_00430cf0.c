@@ -11,7 +11,7 @@ extern int unused_3;
 extern int unused_4;
 extern int unused_5;
 extern int unused_6;
-extern unsigned char part_count;
+extern unsigned char part_count[];
 int reset_sponsors(void);
 int work_out_insurance(unsigned int team);
 unsigned char * newest_part(int team, int component);
@@ -30,7 +30,7 @@ void clear_team_season(void)
             teams[team].part_allocation[component] = 0;
             teams[team].part_facility_hired[component] = 0;
             if (teams[team].part_stage[component] == teams[team].part_stages_needed[component]) {
-                if ((&part_count)[component] - 1 == newest_part(team, component)) {
+                if (part_count[component] - 1 == newest_part(team, component)) {
                 }
                 else {
                     teams[team].part_stage[component] = 0;

@@ -10,7 +10,7 @@ extern int panel_control;
 extern char icon_bar_icons[];
 extern int main_window;
 extern char ui_mode;
-extern char toolbar_choice_is_on[];
+extern unsigned char toolbar_choice_is_on[];
 extern char text_buffer[];
 extern int mouse_y;
 extern unsigned char icons_on_toolbar;
@@ -57,7 +57,7 @@ void toolbar_options_page_action(void)
         load_file("scr_cfg.scg", (int)&saved_settings, 0x76);
         icons_on_toolbar = 0;
         for (i = 0; i < 0x30; i++) {
-            *(char *)(toolbar_choice_is_on + i * 2) = 0;
+            toolbar_choice_is_on[i * 2] = 0;
         }
         memset((int)buffer_2, 0, 0x30);
         icons_on_toolbar = 0;
@@ -65,7 +65,7 @@ void toolbar_options_page_action(void)
         for (i = 0; i < 0x30; i++) {
             if (*(unsigned char *)(buffer_2 + i) == 0) {
                 set_controls_on(count + toolbar_first_control, count + toolbar_first_control, 0, 0);
-                *(char *)(toolbar_choice_is_on + count * 2) = 0;
+                toolbar_choice_is_on[count * 2] = 0;
                 count++;
             }
         }
@@ -111,13 +111,13 @@ void toolbar_options_page_action(void)
     case 1:
         this_count = 0;
         for (i = 0; i < 0x30; i++) {
-            if (*(unsigned char *)(toolbar_choice_is_on + i * 2) != 0) {
-                *(char *)(icon_bar_icons + this_count) = *(char *)(toolbar_choices + i * 2);
+            if (toolbar_choice_is_on[i * 2] != 0) {
+                icon_bar_icons[this_count] = toolbar_choices[i * 2];
                 this_count++;
             }
         }
         for (i = this_count; i < 0xc; i++) {
-            *(char *)(icon_bar_icons + i) = 0xfa;
+            icon_bar_icons[i] = 0xfa;
         }
         toolbar_is_old_style = toolbar_old_style_choice;
         show_main_page();
@@ -136,15 +136,15 @@ void toolbar_options_page_action(void)
     case 5:
         this_count = active_control - 0xa;
         if (this_count < 0x2a) {
-            if (*(unsigned char *)(toolbar_choice_is_on + this_count * 2) != 0) {
-                *(char *)(toolbar_choice_is_on + this_count * 2) = *(unsigned char *)(toolbar_choice_is_on + this_count * 2) ^ 1;
+            if (toolbar_choice_is_on[this_count * 2] != 0) {
+                toolbar_choice_is_on[this_count * 2] = toolbar_choice_is_on[this_count * 2] ^ 1;
                 icons_on_toolbar--;
                 toggle_control(active_control, 0);
                 draw_control(active_control, 0);
             }
             else {
                 if (icons_on_toolbar < 0xa) {
-                    *(char *)(toolbar_choice_is_on + this_count * 2) = *(unsigned char *)(toolbar_choice_is_on + this_count * 2) ^ 1;
+                    toolbar_choice_is_on[this_count * 2] = toolbar_choice_is_on[this_count * 2] ^ 1;
                     icons_on_toolbar++;
                     toggle_control(active_control, 0);
                     draw_control(active_control, 0);

@@ -9,7 +9,7 @@
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char *country_names;
+extern unsigned char * country_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_page_background(char background);
@@ -34,7 +34,7 @@ void draw_race_calendar_page(void)
     for (the_counter = 0; the_counter < 0x14; the_counter = the_counter + 1) {
         i = (the_counter % 5) * 0x51 + 0x21;
         j = (the_counter / 5 & 3U) * 100 + 0x32;
-        trim_name((&country_names)[tracks[the_counter].country], the_country);
+        trim_name(country_names[tracks[the_counter].country], the_country);
         draw_centred_text(the_country, i + 0x22, j + 0x46, 0);
     }
     for (the_counter = 0; the_counter < 0x10; the_counter = the_counter + 2 - 1) {

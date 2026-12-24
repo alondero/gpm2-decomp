@@ -12,11 +12,11 @@
 #include "text.h"
 
 extern char target_weather;
-extern unsigned char damaged_components;
+extern unsigned char damaged_components[];
 extern unsigned char text_buffer[];
 extern unsigned int chosen_repair;
 extern char weather_now;
-extern unsigned char *component_names;
+extern unsigned char * component_names[];
 extern unsigned int page_choice_2;
 extern unsigned int app_instance;
 extern unsigned char text_colour;
@@ -46,7 +46,7 @@ void draw_driver_comments(int redraw)
     else {
         if (chosen_repair != -1) {
             sprintf(the_text, load_text(0x1c9e),
-                (&component_names)[(unsigned char)(&damaged_components)[chosen_repair]]);
+                component_names[(unsigned char)damaged_components[chosen_repair]]);
             draw_text(the_text, 0x6e, 0x1a5, 0);
             draw_text(load_text((rand() * 3) / 0x7fff + 0x896), 0x6e, 0x1b5, 0);
         }

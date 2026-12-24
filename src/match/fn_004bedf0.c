@@ -6,7 +6,7 @@
 #include "team.h"
 
 extern unsigned char season_number;
-extern unsigned char part_count;
+extern unsigned char part_count[];
 int name_chassis(int team, int seat);
 unsigned int copy_better_parts(int team, int other_team, int component);
 int team_in_position(unsigned int position);
@@ -59,7 +59,7 @@ void renew_computer_teams(void)
             driver_2 = driver_2 + 1) {
             component_k = rand() * 0x13 / 0x7fff;
             part_index = (int)newest_part(the_team, component_k);
-            if (part_index < (int)((unsigned char)(&part_count)[component_k] - 1)) {
+            if (part_index < (int)((unsigned char)part_count[component_k] - 1)) {
                 part_index = part_index + 1;
                 teams[the_team].part_owned[component_k][part_index] = (unsigned char)part_index;
             }

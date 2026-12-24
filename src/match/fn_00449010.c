@@ -17,7 +17,7 @@ extern char ui_mode;
 extern unsigned int panel_flags;
 extern int panel_control;
 extern unsigned int panel_event;
-extern unsigned char drop_down_menu_lines;
+extern unsigned short drop_down_menu_lines[];
 extern int active_control;
 int close_panel(int flags);
 int panel_control_under_mouse(void);
@@ -31,7 +31,7 @@ void drop_down_panel_action(void)
 
     if (event_is(1)) {
         panel_control = panel_control_under_mouse();
-        if (panel_control < (int)(unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)drop_down_menu * 2)) {
+        if (panel_control < (int)(unsigned int)drop_down_menu_lines[(unsigned int)drop_down_menu]) {
             if (ui_mode == '\n') {
                 menu_row = panel_controls[panel_control].value;
             }
@@ -62,7 +62,7 @@ void drop_down_panel_action(void)
     }
     draw_drop_down_panel();
     show_area(menu_left, menu_top, panel_controls[0].right - (unsigned int)menu_left,
-        (unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)drop_down_menu * 2) << 4);
+        (unsigned int)drop_down_menu_lines[(unsigned int)drop_down_menu] << 4);
     if ((flag_is_set(4) == 0) && (is_closing == 1)) {
         close_panel(0);
         if (drop_down_is_from_icon != 0) {

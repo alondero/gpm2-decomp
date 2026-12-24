@@ -16,7 +16,7 @@ extern unsigned char text_buffer[];
 extern short player_team;
 extern signed char text_colour;
 extern int app_instance;
-extern unsigned char *supplier_bars;
+extern unsigned char * supplier_bars[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int draw_page_background(char background);
@@ -58,7 +58,7 @@ void draw_fuel_contract_page(void)
         else {
             text_colour = 11;
         }
-        draw_panel_text((&supplier_bars)[fuel_suppliers[the_outer].quality], 0xe4, e, 0,
+        draw_panel_text(supplier_bars[fuel_suppliers[the_outer].quality], 0xe4, e, 0,
             (int)(signed char)text_colour);
         if (teams[player_team].fuel_supplier == the_outer) {
             sprintf(text_9, "%ld", teams[player_team].fuel_cost);

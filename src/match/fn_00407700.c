@@ -4,11 +4,11 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int delayed_call;
+extern unsigned int delayed_call[];
 extern unsigned int main_window;
 
 void call_after_in_slot(unsigned int callback, UINT milliseconds, int slot)
 {
     SetTimer(main_window, 3, milliseconds, (TIMERPROC)0x0);
-    (&delayed_call)[slot] = callback;
+    delayed_call[slot] = callback;
 }

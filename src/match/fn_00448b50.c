@@ -15,7 +15,7 @@ extern char panel_pictures;
 extern char ui_mode;
 extern int panel_flags;
 extern int panel_control;
-extern char drop_down_menu_lines;
+extern unsigned short drop_down_menu_lines[];
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int show_panel(unsigned char flags);
 int close_panel(unsigned char flags);
@@ -74,12 +74,12 @@ void show_drop_down_panel(int control, unsigned char menu, unsigned int chosen_c
         menu_top = (short)(j + 0x14);
         j = j - 0xc;
     }
-    for (; line < (int)(unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)menu * 2);
+    for (; line < (int)(unsigned int)drop_down_menu_lines[(unsigned int)menu];
         line = line + 1) {
         add_panel_drag_hotspot(line, menu_left - 0x10, j, the_width, 0x10);
         j = j + 0x10;
     }
     add_panel_drag_hotspot(0xffffffff, 0, 0, 0x280, 0x1cc);
     show_panel(0);
-    panel_control = (unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)menu * 2);
+    panel_control = (unsigned int)drop_down_menu_lines[(unsigned int)menu];
 }

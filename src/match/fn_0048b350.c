@@ -59,7 +59,7 @@ extern char qualifying_places_read;
 extern int main_window;
 extern short car_order[];
 extern short running_cars;
-extern char pit_queue[];
+extern unsigned char pit_queue[];
 extern unsigned char weather_steps;
 extern int held_up_car;
 extern short teams_run;
@@ -70,7 +70,7 @@ extern short race_view_on;
 extern unsigned char session_type;
 extern short unread_race_flag_4;
 extern int announced_weather;
-extern char coverage_flags[];
+extern unsigned char coverage_flags[];
 extern short points_for_place[];
 extern short track_path[];
 extern short track_path_y[];
@@ -472,11 +472,11 @@ LAB_0048b44c:
             if (this_other_car >= 0x27 || this_other_car < 0) {
                 continue;
             }
-            if (*(char *)(car_was_stepped + this_other_car) == 1) {
+            if (car_was_stepped[this_other_car] == 1) {
                 continue;
             }
             else {
-                *(char *)(car_was_stepped + this_other_car) = 1;
+                car_was_stepped[this_other_car] = 1;
             }
             if (cars[this_other_car].status >= STATUS_NOT_RUNNING) {
                 continue;
@@ -510,7 +510,7 @@ LAB_0048b44c:
                 if (cars[this_other_car].state == CAR_STALLED && (cars[this_other_car].lap_fraction >= 2 || cars[this_other_car].lap_seconds != 0)) {
                     cars[this_other_car].state = CAR_OUT;
                     cars[this_other_car].status = cars[this_other_car].status + STATUS_DROPPED_OUT;
-                    *(char *)(car_incident + this_other_car) = 0xe;
+                    car_incident[this_other_car] = 0xe;
                     report_car_incident(this_other_car, this_other_car, 0x67, 0);
                     if (network.mode != 0) {
                         send_race_action(1, this_other_car, ACTION_CAR_STATE, cars[this_other_car].state, cars[this_other_car].status);
@@ -533,7 +533,7 @@ LAB_0048b44c:
                         race_times[this_other_car].time[FRACTION] = cars[this_other_car].lap_fraction;
                         cars[this_other_car].state = CAR_OUT;
                         cars[this_other_car].status = cars[this_other_car].status + STATUS_DROPPED_OUT;
-                        *(char *)(car_incident + this_other_car) = 0x47;
+                        car_incident[this_other_car] = 0x47;
                         report_car_incident(this_other_car, this_other_car, 0x67, 0);
                         if (network.mode != 0) {
                             send_race_action(1, this_other_car, ACTION_CAR_STATE, cars[this_other_car].state, cars[this_other_car].status);
@@ -543,7 +543,7 @@ LAB_0048b44c:
                     if (cars[this_other_car].lap_minutes > 4) {
                         cars[this_other_car].state = CAR_OUT;
                         cars[this_other_car].status = cars[this_other_car].status + STATUS_DROPPED_OUT;
-                        *(char *)(car_incident + this_other_car) = 1;
+                        car_incident[this_other_car] = 1;
                         report_car_incident(this_other_car, this_other_car, 0x67, 0);
                         if (network.mode != 0) {
                             send_race_action(1, this_other_car, ACTION_CAR_STATE, cars[this_other_car].state, cars[this_other_car].status);
@@ -603,7 +603,7 @@ LAB_0048b44c:
                 if (cars[this_other_car].state == CAR_IN_PIT) {
                     continue;
                 }
-                if (*(char *)(car_has_stalled + this_other_car) == 0 && cars[this_other_car].laps_since_pit == 0 && said_formation_driver == 0 && rand() * 0x93 / 0x7fff == 0 && wanted_music == 0) {
+                if (car_has_stalled[this_other_car] == 0 && cars[this_other_car].laps_since_pit == 0 && said_formation_driver == 0 && rand() * 0x93 / 0x7fff == 0 && wanted_music == 0) {
                     play_commentary(0x48, 0, 1, drivers[cars[this_other_car].driver].id, 0, 0, 0);
                     said_formation_driver = 1;
                 }
@@ -644,17 +644,17 @@ LAB_0048b44c:
                 cars[this_other_car].state = CAR_OFF_TRACK;
                 cars[this_other_car].lane_offset = cars[this_other_car].heading;
                 report_car_incident(this_other_car, this_other_car, 0x67, 0);
-                if (*(char *)(car_incident + this_other_car) == 0) {
-                    *(char *)(car_incident + this_other_car) = 0xc;
+                if (car_incident[this_other_car] == 0) {
+                    car_incident[this_other_car] = 0xc;
                 }
                 if (teams[cars[this_other_car].team].control == 1) {
-                    add_car_out(this_other_car, *(char *)(car_incident + this_other_car), 0);
+                    add_car_out(this_other_car, car_incident[this_other_car], 0);
                 }
-                if (cars[this_other_car].tyres[cars[this_other_car].tyre_set].condition < 1 || *(char *)(car_incident + this_other_car) == 3 || *(char *)(car_incident + this_other_car) == 6) {
+                if (cars[this_other_car].tyres[cars[this_other_car].tyre_set].condition < 1 || car_incident[this_other_car] == 3 || car_incident[this_other_car] == 6) {
                     queue_tv_event(this_other_car, -1, 5);
                 }
                 else {
-                    if (*(char *)(car_incident + this_other_car) == 0x47) {
+                    if (car_incident[this_other_car] == 0x47) {
                         queue_tv_event(this_other_car, -1, 4);
                     }
                     else {
@@ -714,8 +714,8 @@ LAB_0048b44c:
                     m = the_moved_car->x - 9;
                     n = *y_address - 9;
                     cars[this_other_car].state = CAR_OUT;
-                    if (*(char *)(car_incident + this_other_car) == 0) {
-                        *(char *)(car_incident + this_other_car) = 0xc;
+                    if (car_incident[this_other_car] == 0) {
+                        car_incident[this_other_car] = 0xc;
                         queue_tv_event(this_other_car, -1, 2);
                     }
                     teams[cars[this_other_car].team].test_went_wrong = 1;
@@ -978,14 +978,14 @@ LAB_0048b44c:
                                         cars[this_other_car].state = CAR_OFF_TRACK;
                                         cars[this_other_car].spin_ticks = 0;
                                         cars[this_other_car].lane_offset = cars[this_other_car].heading;
-                                        *(char *)(car_incident + this_other_car) = rand() * 3 / 0x7fff + 0xa;
+                                        car_incident[this_other_car] = rand() * 3 / 0x7fff + 0xa;
                                         report_car_incident(this_other_car, this_other_car, 0x67, 0);
                                         if (rand() * 3 / 0x7fff == 0) {
                                             cars[car_ahead].state = CAR_OFF_TRACK;
                                             cars[car_ahead].spin_ticks = 0;
                                             cars[car_ahead].lane_offset = cars[car_ahead].heading;
-                                            *(char *)(car_incident + car_ahead) = rand() * 3 / 0x7fff + 0xa;
-                                            *(char *)(car_incident + this_other_car) = rand() * 3 / 0x7fff + 0xa;
+                                            car_incident[car_ahead] = rand() * 3 / 0x7fff + 0xa;
+                                            car_incident[this_other_car] = rand() * 3 / 0x7fff + 0xa;
                                             report_car_incident(this_other_car, car_ahead, 0x67, 0);
                                             queue_tv_event(car_ahead, this_other_car, 6);
                                         }
@@ -1021,14 +1021,14 @@ LAB_0048b44c:
                                         cars[this_other_car].state = CAR_OFF_TRACK;
                                         cars[this_other_car].spin_ticks = 0;
                                         cars[this_other_car].lane_offset = cars[this_other_car].heading;
-                                        *(char *)(car_incident + this_other_car) = rand() * 3 / 0x7fff + 0xa;
+                                        car_incident[this_other_car] = rand() * 3 / 0x7fff + 0xa;
                                         report_car_incident(this_other_car, this_other_car, 0x67, 0);
                                         if (rand() * 3 / 0x7fff == 0) {
                                             cars[car_ahead].spin_ticks = 0;
                                             cars[car_ahead].state = CAR_OFF_TRACK;
                                             cars[car_ahead].lane_offset = cars[car_ahead].heading;
-                                            *(char *)(car_incident + car_ahead) = rand() * 3 / 0x7fff + 0xa;
-                                            *(char *)(car_incident + this_other_car) = rand() * 3 / 0x7fff + 0xa;
+                                            car_incident[car_ahead] = rand() * 3 / 0x7fff + 0xa;
+                                            car_incident[this_other_car] = rand() * 3 / 0x7fff + 0xa;
                                             report_car_incident(this_other_car, car_ahead, 0x67, 0);
                                             queue_tv_event(car_ahead, this_other_car, 6);
                                         }
@@ -1251,7 +1251,7 @@ LAB_0048b44c:
                             *y_address = track_path_y[cars[this_other_car].track_position] - 4;
                             if (session_type == 5) {
                                 queue_tv_event(this_other_car, -1, 7);
-                                if (wanted_music == 0 && (*(unsigned char *)(coverage_flags + this_other_car) & 2) == 0) {
+                                if (wanted_music == 0 && (coverage_flags[this_other_car] & 2) == 0) {
                                     switch (k) {
                                     case 1:
                                         play_commentary(0x3e, 0, 0xb, drivers[cars[this_other_car].driver].id, 0, 0, 0);
@@ -1740,10 +1740,10 @@ LAB_004939dc:
                 }
                 this_seat = pit_queue_length();
                 for (this_other_car = 0; this_seat > this_other_car; this_other_car++) {
-                    if (*(unsigned char *)(stop_was_sent_4 + cars[*(unsigned char *)(pit_queue + this_other_car)].team) == 0) {
-                        send_wait_for_team(cars[*(unsigned char *)(pit_queue + this_other_car)].team);
-                        send_pit_stops(cars[*(unsigned char *)(pit_queue + this_other_car)].team, cars[*(unsigned char *)(pit_queue + this_other_car)].seat, 1);
-                        *(char *)(stop_was_sent_4 + *(unsigned char *)(pit_queue + this_other_car)) = 1;
+                    if (*(unsigned char *)(stop_was_sent_4 + cars[pit_queue[this_other_car]].team) == 0) {
+                        send_wait_for_team(cars[pit_queue[this_other_car]].team);
+                        send_pit_stops(cars[pit_queue[this_other_car]].team, cars[pit_queue[this_other_car]].seat, 1);
+                        *(char *)(stop_was_sent_4 + pit_queue[this_other_car]) = 1;
                     }
                     return;
                 }

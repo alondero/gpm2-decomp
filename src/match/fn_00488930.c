@@ -18,18 +18,18 @@ extern unsigned int prefers_two_cars_page;
 extern unsigned short view_follows_focus;
 extern unsigned short view_car;
 extern unsigned short announced_fastest_car;
-extern unsigned char car_incident;
-extern unsigned char pit_is_busy;
+extern unsigned char car_incident[];
+extern unsigned char pit_is_busy[];
 extern unsigned char grid_is_set;
 extern unsigned short track_step_length;
 extern unsigned short start_line_width;
 extern short car_count;
-extern unsigned char said_past_half_distance;
+extern unsigned char said_past_half_distance[];
 extern short grid_from_file;
 extern unsigned char picking_car_on_track;
 extern short track_points;
 extern unsigned char session_type;
-extern short track_path;
+extern short track_path[];
 extern short track_path_y[];
 extern unsigned short cars_on_track;
 extern unsigned int time_per_point;
@@ -62,14 +62,14 @@ void place_cars(int keep_qualifying)
     car = 0;
     initial_seed = (int)car_count;
     load_race_track();
-    track_step_length = (unsigned short)(((unsigned int)session_track.lap_length * 100) / (unsigned int)(int)track_path);
+    track_step_length = (unsigned short)(((unsigned int)session_track.lap_length * 100) / (unsigned int)(int)track_path[0]);
     total_time_6 = (unsigned int)session_track.fastest_lap_minutes * 60000;
     total_time_6 += (unsigned int)session_track.fastest_lap_seconds * 1000 + 5000;
     total_time_6 += (unsigned int)session_track.fastest_lap_fraction;
-    total_time_6 = total_time_6 / (unsigned int)(int)track_path;
+    total_time_6 = total_time_6 / (unsigned int)(int)track_path[0];
     time_per_point = total_time_6;
     for (car = 0; (int)car < 0x10; car = car + 1) {
-        (&pit_is_busy)[car] = 0;
+        pit_is_busy[car] = 0;
     }
     fastest_lap_hundredths = (unsigned int)session_track.fastest_lap_minutes * 6000 + (unsigned int)session_track.fastest_lap_seconds * 100 + session_track.fastest_lap_fraction / 10;
     view_follows_focus = 1;
@@ -110,7 +110,7 @@ void place_cars(int keep_qualifying)
             chassis[cars[car].team][(unsigned int)cars[car].seat].weight;
         cars[car].incident_point = 0;
         cars[car].pit_wish = 0;
-        (&car_incident)[car] = 0;
+        car_incident[car] = 0;
         cars[car].stop_counter = 0;
         cars[car].pit_request = 0;
         cars[car].fuel_laps = 5;
@@ -125,7 +125,7 @@ void place_cars(int keep_qualifying)
         if (grid_from_file == 0) {
             cars[car].track_position = track_points - (car * 10 + 2);
             cars[car].x =
-                (&track_path)[cars[car].track_position] - 4;
+                track_path[cars[car].track_position] - 4;
             cars[car].y =
                 track_path_y[cars[car].track_position] - 4;
             cars[car].heading =
@@ -196,7 +196,7 @@ void place_cars(int keep_qualifying)
     unread_race_number_2 = 0;
     unread_race_number_3 = 0;
     for (car = 0; (int)car < 0x32; car = car + 1) {
-        (&said_past_half_distance)[car] = 0;
+        said_past_half_distance[car] = 0;
     }
     draw_track_map(0);
 }

@@ -20,10 +20,10 @@ extern char text_colour;
 extern char title_buffer[];
 extern int app_instance;
 extern char small_pictures;
-extern char part_count;
+extern char part_count[];
 extern short current_year;
-extern unsigned char *research_line_names;
-extern unsigned char *component_names;
+extern unsigned char * research_line_names[];
+extern unsigned char * component_names[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
@@ -82,12 +82,12 @@ void draw_rules_page(void)
             if (((jjj != 0x10) && (jjj != 0x12)) && (jjj != 10)) {
                 change_bit_6 = 1 << (jjj + 9);
                 text_colour = 0xb;
-                draw_text((&component_names)[jjj], x_a, y_3, 0);
+                draw_text(component_names[jjj], x_a, y_3, 0);
                 if ((rules.newest_legal_part[jjj] == 0) &&
                     ((jjj == 0x11 || (jjj == 0xf)))) {
                     draw_text(load_text(0x104d), iii, y_3, 0);
                 }
-                else if ((unsigned char)(&part_count)[jjj] - 1 ==
+                else if ((unsigned char)part_count[jjj] - 1 ==
                     (int)rules.newest_legal_part[jjj]) {
                     draw_text(load_text(0x104e), iii, y_3, 0);
                 }
@@ -102,7 +102,7 @@ void draw_rules_page(void)
                 }
 
                 part_name((int)player_team, 0, jjj, 0, &part_index);
-                if ((unsigned char)(&part_count)[jjj] - 1 == part_index) {
+                if ((unsigned char)part_count[jjj] - 1 == part_index) {
                     part_index = newest_part((int)player_team, jjj);
                 }
                 if (rules.newest_legal_part[jjj] < part_index) {
@@ -144,7 +144,7 @@ void draw_rules_page(void)
             text_colour = 0xb;
             ban_4 = (unsigned int)rules.banned_driver_aids & (1 << jjj);
             changed_2 = (unsigned int)((rules.changed_rules & 1 << jjj) != 0);
-            draw_text((&research_line_names)[jjj], x_a, y_3, 0);
+            draw_text(research_line_names[jjj], x_a, y_3, 0);
             if (ban_4 != 0) {
                 draw_text(load_text(0x1054), iii, y_3, 0);
             }
@@ -171,12 +171,12 @@ void draw_rules_page(void)
             if ((jjj != 0x12) && (jjj != 0x10)) {
                 change_bit_6 = 1 << (jjj + 9);
                 text_colour = 0xb;
-                draw_text((&component_names)[jjj], x_a, y_3, 0);
+                draw_text(component_names[jjj], x_a, y_3, 0);
                 if ((rules.newest_legal_part[jjj] == 0) &&
                     ((jjj == 0x11 || (jjj == 0xf)))) {
                     draw_text(load_text(0x1054), iii, y_3, 0);
                 }
-                else if ((unsigned char)(&part_count)[jjj] - 1 ==
+                else if ((unsigned char)part_count[jjj] - 1 ==
                     (int)rules.newest_legal_part[jjj]) {
                     draw_text(load_text(0x1056), iii, y_3, 0);
                 }
@@ -192,7 +192,7 @@ void draw_rules_page(void)
                 }
 
                 part_name((int)player_team, 0, jjj, 0, &part_index);
-                if ((unsigned char)(&part_count)[jjj] - 1 == part_index) {
+                if ((unsigned char)part_count[jjj] - 1 == part_index) {
                     part_index = newest_part((int)player_team, jjj);
                 }
                 if (rules.newest_legal_part[jjj] < part_index) {

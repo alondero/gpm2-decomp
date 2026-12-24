@@ -7,7 +7,7 @@
 
 extern char compare_unsigned[];
 extern unsigned char raced_track;
-extern char car_was_punished[];
+extern unsigned char car_was_punished[];
 extern char finished_track[];
 extern unsigned char finished_race;
 extern unsigned char pole_driver;
@@ -101,7 +101,7 @@ void record_race_result(void)
         race_results[driver_2].time[MINUTES] = race_finishers.rows[driver_2].minutes;
         race_results[driver_2].time[SECONDS] = race_finishers.rows[driver_2].seconds;
         race_results[driver_2].time[FRACTION] = race_finishers.rows[driver_2].fraction;
-        *(char *)(driver_incidents + driver_2) = *(char *)(car_incident + finished_car_2);
+        driver_incidents[driver_2] = car_incident[finished_car_2];
         drivers[driver_a].latest_position = cars[finished_car_2].position;
         drivers[driver_a].latest_points = 0;
         drivers[driver_a].races++;
@@ -347,7 +347,7 @@ void record_race_result(void)
         }
         if (drivers[driver_2].absence_races != 0) {
             this_chosen_one = drivers[driver_2].team;
-            if (*(unsigned char *)(car_was_punished + this_chosen_one) != 0) {
+            if (car_was_punished[this_chosen_one] != 0) {
                 send_mail(this_chosen_one, 0, 0xa, driver_2, 0, -1);
             }
             else {

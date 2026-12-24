@@ -16,9 +16,9 @@ extern unsigned char invented_names;
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char past_winning_teams;
-extern unsigned char past_winning_drivers;
-extern unsigned char past_winning_driver_teams;
+extern unsigned char past_winning_teams[];
+extern unsigned char past_winning_drivers[];
+extern unsigned char past_winning_driver_teams[];
 int draw_text(int text, int x, int y, int font);
 int draw_page_background(char background);
 int winning_team_points(int place);
@@ -46,7 +46,7 @@ void draw_past_winners_page(void)
     draw_text(load_text(0x1bc5), 0x1ab, 0x59, 0);
     draw_text(load_text(0x1bc4), 0x22f, 0x59, 0);
     while ((int)(unsigned int)season_number > this_index && the_rows < 0x10) {
-        the_bytevalue = (unsigned int)(unsigned char)(&past_winning_teams)[this_index];
+        the_bytevalue = (unsigned int)(unsigned char)past_winning_teams[this_index];
         if ((unsigned int)teams[the_bytevalue].control == 1) {
             text_colour = 0xdc;
         }
@@ -59,14 +59,14 @@ void draw_past_winners_page(void)
         draw_text((int)this_text, 0x6b, i, 0);
         sprintf(this_text, "%d", winning_team_points(this_index));
         draw_text((int)this_text, 0xee, i, 0);
-        the_bytevalue = (unsigned int)(unsigned char)(&past_winning_driver_teams)[this_index];
+        the_bytevalue = (unsigned int)(unsigned char)past_winning_driver_teams[this_index];
         if ((unsigned int)teams[the_bytevalue].control == 1) {
             text_colour = 0xdc;
         }
         else {
             text_colour = 0xb;
         }
-        sprintf(this_text, "%s", ((char)(&past_winning_drivers)[this_index] >= 0 ? (int)(&driver_names + (char)(&past_winning_drivers)[this_index] * 0x15) : (int)(&invented_names + (-(char)(&past_winning_drivers)[this_index] - 1) * 0x14)));
+        sprintf(this_text, "%s", ((char)past_winning_drivers[this_index] >= 0 ? (int)(&driver_names + (char)past_winning_drivers[this_index] * 0x15) : (int)(&invented_names + (-(char)past_winning_drivers[this_index] - 1) * 0x14)));
         draw_text((int)this_text, 0x106, i, 0);
         sprintf(this_text, "%s", (int)(&team_names + the_bytevalue * 0x14));
         draw_text((int)this_text, 0x1ab, i, 0);

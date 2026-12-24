@@ -17,7 +17,7 @@ extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
 extern unsigned short current_year;
-extern unsigned char *short_rating_bars;
+extern unsigned char * short_rating_bars[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_grouped_number(long number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
@@ -123,9 +123,9 @@ void draw_team_drivers_page(void)
                 if (4 < (char)(&drivers[this_driver].character)[inner_3 + 6]) {
                     (&drivers[this_driver].character)[inner_3 + 6] = 4;
                 }
-                draw_text((&short_rating_bars)[(char)(&drivers[this_driver].character)[inner_3]],
+                draw_text(short_rating_bars[(char)(&drivers[this_driver].character)[inner_3]],
                     k + 0x12, inner_3 * 0xf + 0xcd, 0);
-                draw_text((&short_rating_bars)[(char)(&drivers[this_driver].character)[inner_3 + 6]],
+                draw_text(short_rating_bars[(char)(&drivers[this_driver].character)[inner_3 + 6]],
                     k + 0x76, inner_3 * 0xf + 0xcd, 0);
             }
             text_colour = 0xb;

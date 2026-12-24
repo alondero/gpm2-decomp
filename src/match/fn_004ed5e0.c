@@ -8,10 +8,10 @@
 
 extern unsigned int movie_dc;
 extern unsigned char movie_palette_shift;
-extern unsigned char movie_palette;
-extern unsigned char movie_palette_green;
-extern char movie_palette_red;
-extern unsigned char movie_palette_reserved;
+extern unsigned char movie_palette[];
+extern unsigned char movie_palette_green[];
+extern char movie_palette_red[];
+extern unsigned char movie_palette_reserved[];
 extern unsigned int window_dc;
 extern unsigned int memory_dc;
 extern unsigned int palette;
@@ -44,22 +44,22 @@ void read_movie_palette(short *chunk)
             run_2 = 0x100;
         }
         for (j = 0; 0 + j < run_2; j = j + 1) {
-            (&movie_palette_red)[the_acc * 4] = *i << movie_palette_shift;
+            movie_palette_red[the_acc * 4] = *i << movie_palette_shift;
             i = i + 1;
-            (&movie_palette_green)[the_acc * 4] = *i << movie_palette_shift;
+            movie_palette_green[the_acc * 4] = *i << movie_palette_shift;
             i = i + 1;
-            (&movie_palette)[the_acc * 4] = *i << movie_palette_shift;
+            movie_palette[the_acc * 4] = *i << movie_palette_shift;
             i = i + 1;
-            (&movie_palette_reserved)[the_acc * 4] = 0;
+            movie_palette_reserved[the_acc * 4] = 0;
             the_acc = the_acc + 1;
         }
     }
     if (palette != (HGDIOBJ)0x0) {
         DeleteObject(palette);
     }
-    palette = (HGDIOBJ)set_system_colours((int)&movie_palette, 0x100);
+    palette = (HGDIOBJ)set_system_colours((int)movie_palette, 0x100);
     use_palette((HDC)movie_dc, (HPALETTE)palette, 0);
     use_palette((HDC)window_dc, (HPALETTE)palette, 0);
-    WinGSetDIBColorTable(movie_dc, 0, 0x100, (int)&movie_palette);
-    WinGSetDIBColorTable(memory_dc, 0, 0x100, (int)&movie_palette);
+    WinGSetDIBColorTable(movie_dc, 0, 0x100, (int)movie_palette);
+    WinGSetDIBColorTable(memory_dc, 0, 0x100, (int)movie_palette);
 }

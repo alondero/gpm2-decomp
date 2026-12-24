@@ -19,7 +19,7 @@ extern int unused_9;
 extern int unused_10;
 extern int unused_11;
 extern int unused_12;
-extern char kept_packet_flags[];
+extern unsigned char kept_packet_flags[];
 extern char kept_packet_answered[];
 extern int main_window;
 extern char kept_packet_waiting[];
@@ -70,7 +70,7 @@ void link_event(struct packet_header *packet, int *data)
         (*(int *)(kept_packet_waiting + *data * 0x32))--;
         if (*(int *)(kept_packet_waiting + *data * 0x32) == 0) {
             release_kept_packet(*data);
-            if ((*(unsigned char *)(kept_packet_flags + *data * 0x32) & 1) != 0) {
+            if ((kept_packet_flags[*data * 0x32] & 1) != 0) {
                 end_closing_dialog();
             }
         }

@@ -28,7 +28,7 @@ extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
 extern int control_count;
-extern unsigned char damaged_components;
+extern unsigned char damaged_components[];
 extern unsigned int pit_stops_context;
 extern unsigned int page_choice_3;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
@@ -82,10 +82,10 @@ void show_pit_stops_page(void)
     chosen_repair = 0xffffffff;
     if ((saved != 0) && ((race_flags & 0x200) != 0)) {
         for (; loop < 4; loop = loop + 1) {
-            if ((chassis[page_choice_1][page_choice_2].condition[(unsigned int)(unsigned char)(&damaged_components)[loop]] < 0x19) &&
-                (chassis[page_choice_1][page_choice_2].condition[(unsigned int)(unsigned char)(&damaged_components)[loop]] < the_threshold)) {
+            if ((chassis[page_choice_1][page_choice_2].condition[(unsigned int)(unsigned char)damaged_components[loop]] < 0x19) &&
+                (chassis[page_choice_1][page_choice_2].condition[(unsigned int)(unsigned char)damaged_components[loop]] < the_threshold)) {
                 chosen_repair = loop;
-                the_threshold = chassis[page_choice_1][page_choice_2].condition[(unsigned int)(unsigned char)(&damaged_components)[chosen_repair]];
+                the_threshold = chassis[page_choice_1][page_choice_2].condition[(unsigned int)(unsigned char)damaged_components[chosen_repair]];
             }
         }
     }
