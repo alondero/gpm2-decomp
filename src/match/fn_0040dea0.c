@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "text.h"
+#include "settings.h"
 
-extern unsigned short game_options;
 extern int common_button_pictures;
 extern unsigned char text_buffer[];
 extern int control_pictures;
@@ -32,7 +32,7 @@ void show_race_news_options_panel(void)
     add_panel_buttons(1);
     for (; h < 4; h = h + 1) {
         add_panel_control(0, "", 0xb4, h * 0x30 + 0x1e, 0x3c, 0x6d, 0,
-            (((int)(unsigned int)game_options >> (h + 4)) & 1) == 0 ? 1 : 3, 0);
+            (((int)(unsigned int)settings.game_options >> (h + 4)) & 1) == 0 ? 1 : 3, 0);
     }
     show_panel(0);
 }

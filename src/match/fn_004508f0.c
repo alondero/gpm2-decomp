@@ -4,14 +4,13 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "control.h"
+#include "settings.h"
 
 extern unsigned char page_has_icon_bar;
 extern int icon_label_x;
 extern int icon_label_y;
 extern int icon_at_mouse;
 extern int icon_label;
-extern unsigned char icon_bar_icons[];
-extern unsigned char toolbar_is_old_style;
 extern int main_window;
 extern int control_count;
 extern int icon_label_is_shown;
@@ -27,11 +26,11 @@ void make_icon_bar(int y, int dimmed)
     control = 0;
     page_has_icon_bar = 1;
     clear_icon_bar();
-    if (toolbar_is_old_style == 1) {
-        while ((control < 10 && ((unsigned int)(unsigned char)icon_bar_icons[control] != 0xfa))) {
-            add_drag_hotspot((unsigned char)icon_bar_icons[control] + 0xc9, control * 0x14, y, 0x14, 0x14);
+    if (settings.toolbar_is_old_style == 1) {
+        while ((control < 10 && ((unsigned int)(unsigned char)settings.icon_bar_icons[control] != 0xfa))) {
+            add_drag_hotspot((unsigned char)settings.icon_bar_icons[control] + 0xc9, control * 0x14, y, 0x14, 0x14);
             page_controls[control_count - 1].pressed_picture =
-                (unsigned int)(unsigned char)icon_bar_icons[control] * 2 + 1;
+                (unsigned int)(unsigned char)settings.icon_bar_icons[control] * 2 + 1;
             page_controls[control_count - 1].picture =
                 page_controls[control_count - 1].pressed_picture - 1;
             if (dimmed != 0) {

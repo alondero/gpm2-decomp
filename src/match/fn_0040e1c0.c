@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "text.h"
+#include "settings.h"
 
-extern unsigned short game_options;
 extern int sound_options_return;
 extern int common_button_pictures;
 extern unsigned char text_buffer[];
@@ -29,8 +29,8 @@ void show_sound_options_panel(int return_place)
     hide_race_windows();
     open_panel(load_text(0x12b6), 0x180, 0xc0, 0, draw_sound_options_panel, sound_options_panel_action);
     add_panel_buttons(1);
-    add_panel_control(0, "", 0xb4, 0x1e, 0x3c, 0x6d, 0, (game_options & 1) * 2 + 1, 0);
-    add_panel_control(0, "", 0xb4, 0x4e, 0x3c, 0x6d, 0, (game_options & 2) + 1, 0);
-    add_panel_control(0, "", 0xb4, 0x7e, 0x3c, 0x6d, 0, ((game_options & 0x100) >> 7) + 1, 0);
+    add_panel_control(0, "", 0xb4, 0x1e, 0x3c, 0x6d, 0, (settings.game_options & 1) * 2 + 1, 0);
+    add_panel_control(0, "", 0xb4, 0x4e, 0x3c, 0x6d, 0, (settings.game_options & 2) + 1, 0);
+    add_panel_control(0, "", 0xb4, 0x7e, 0x3c, 0x6d, 0, ((settings.game_options & 0x100) >> 7) + 1, 0);
     show_panel(0);
 }

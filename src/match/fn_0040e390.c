@@ -1,11 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040e390.
 
+#include "settings.h"
+
 extern unsigned int current_music;
 extern unsigned char sound_is_playing;
 extern unsigned char effect_repeats;
 extern unsigned char restart_sound;
-extern unsigned short game_options;
 extern int sound_options_return;
 extern unsigned int panel_control;
 int draw_panel_control(int control, unsigned char flags);
@@ -23,7 +24,7 @@ void sound_options_panel_action(void)
     switch(panel_control) {
     case 0:
         current_music = 0;
-        if ((game_options & 1) != 0) {
+        if ((settings.game_options & 1) != 0) {
             if (sound_options_return != 0) {
                 follow_music_options();
             }
@@ -43,33 +44,33 @@ void sound_options_panel_action(void)
         show_race_windows();
         break;
     case 1:
-        if ((game_options & 1) != 0) {
-            game_options = game_options & 0xfffe;
+        if ((settings.game_options & 1) != 0) {
+            settings.game_options = settings.game_options & 0xfffe;
         }
         else {
-            game_options = game_options | 1;
+            settings.game_options = settings.game_options | 1;
         }
         toggle_control(panel_control, 2);
         draw_panel_control(panel_control, 0);
         break;
     case 2:
-        if ((game_options & 2) != 0) {
-            game_options = game_options & 0xfffd;
+        if ((settings.game_options & 2) != 0) {
+            settings.game_options = settings.game_options & 0xfffd;
         }
         else {
-            game_options = game_options | 2;
+            settings.game_options = settings.game_options | 2;
         }
-        set_controls_on(2, 2, (game_options & 2) >> 1, 2);
+        set_controls_on(2, 2, (settings.game_options & 2) >> 1, 2);
         draw_panel_control(2, 0);
         break;
     case 3:
-        if ((game_options & 0x100) != 0) {
-            game_options = game_options & 0xfeff;
+        if ((settings.game_options & 0x100) != 0) {
+            settings.game_options = settings.game_options & 0xfeff;
         }
         else {
-            game_options = game_options | 0x100;
+            settings.game_options = settings.game_options | 0x100;
         }
-        set_controls_on(3, 3, (game_options & 0x100) >> 8, 2);
+        set_controls_on(3, 3, (settings.game_options & 0x100) >> 8, 2);
         draw_panel_control(3, 0);
         break;
     }

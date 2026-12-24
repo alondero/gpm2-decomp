@@ -4,6 +4,7 @@
 #include "network_state.h"
 #include "car.h"
 #include "message_type.h"
+#include "settings.h"
 
 extern char no_key_action[];
 extern char draw_start_lights_page[];
@@ -21,7 +22,6 @@ extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern short kept_ticks_between_cars;
-extern unsigned char stages_to_play;
 extern int control_pictures;
 extern int page_button_pictures;
 extern int main_window;
@@ -69,7 +69,7 @@ void show_start_lights_page(void)
             cars[car_2].status = (char)session_type;
         }
     }
-    if ((stages_to_play >> session_type - 1 & 1) != 0) {
+    if ((settings.stages_to_play >> session_type - 1 & 1) != 0) {
         *(struct block_12 *)other_name = *(struct block_12 *)"pgmfont.edy";
         memset(the_buffer, 0, 8);
         load_file((int)other_name, graphics_buffer, 0x2e40);
@@ -118,7 +118,7 @@ void show_start_lights_page(void)
             else {
                 if (session_type == 4) {
                     take_grid_positions();
-                    if (((unsigned int)stages_to_play >> 4 & 1) != 0 || ((unsigned int)stages_to_play >> 3 & 1) != 0) {
+                    if (((unsigned int)settings.stages_to_play >> 4 & 1) != 0 || ((unsigned int)settings.stages_to_play >> 3 & 1) != 0) {
                         show_race_order_page();
                         car_setup_kept = 1;
                     }

@@ -4,6 +4,7 @@
 #include "network_state.h"
 #include "car.h"
 #include "track.h"
+#include "settings.h"
 
 extern unsigned short race_screen;
 extern unsigned short page_context;
@@ -18,7 +19,6 @@ extern unsigned char session_type;
 extern unsigned short race_flags;
 extern unsigned char grid_page_was_shown;
 extern int page_choice_1;
-extern unsigned char stages_to_play;
 int prepare_session();
 int set_grid_from_qualifying();
 int line_up_grid();
@@ -73,11 +73,11 @@ void begin_session(int restored)
             cars[car].orders = 0;
         }
     }
-    if (((stages_to_play >> 2) & 1) != 0 &&
+    if (((settings.stages_to_play >> 2) & 1) != 0 &&
         session_type == 4 &&
         grid_page_was_shown == 0 &&
-        (((stages_to_play >> 4) & 1) != 0 ||
-        ((stages_to_play >> 3) & 1) != 0)) {
+        (((settings.stages_to_play >> 4) & 1) != 0 ||
+        ((settings.stages_to_play >> 3) & 1) != 0)) {
         car_setup_kept = 1;
         session_type--;
         prepare_session();

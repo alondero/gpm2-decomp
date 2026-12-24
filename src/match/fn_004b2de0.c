@@ -5,11 +5,11 @@
 #define mciSendCommandA mciSendCommandA_hidden
 #include <windows.h>
 #undef mciSendCommandA
+#include "settings.h"
 
 extern unsigned int sound_result;
 extern unsigned int sound_is_playing;
 extern unsigned int restart_sound;
-extern unsigned short game_options;
 extern unsigned short music_device;
 int play_wave_file(unsigned int unused_flag, LPCSTR name);
 int pause_for_sound(void);
@@ -22,7 +22,7 @@ void play_effect(unsigned int name, int unused_flag)
     int the_result;
     int pad_low;
 
-    if ((game_options & 2) != 0) {
+    if ((settings.game_options & 2) != 0) {
         if (sound_is_playing != 0) {
             unused_flag = 1;
         }

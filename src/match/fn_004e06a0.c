@@ -2,11 +2,11 @@
 // Oracle function at virtual address 0x004e06a0.
 
 #include "text.h"
+#include "settings.h"
 
 extern char draw_advice_panel[];
 extern char advice_panel_action[];
 extern char advice_number;
-extern unsigned short game_options;
 extern int panel_y;
 extern char text_buffer[];
 extern short player_team;
@@ -33,7 +33,7 @@ void show_advice_panel(int advice)
     switch (advice) {
         break;
     default:
-        if ((game_options & 8) == 0) {
+        if ((settings.game_options & 8) == 0) {
             return;
         }
         if ((advice_seen[player_team] & 1 << advice - 0x14) != 0) {

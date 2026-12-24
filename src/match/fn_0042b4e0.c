@@ -5,13 +5,8 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "settings.h"
 
-extern unsigned char main_picture_file;
-extern unsigned short main_picture_number;
-extern unsigned char icon_bar_icons[];
-extern unsigned short game_options;
-extern unsigned char stages_to_play;
-extern unsigned char toolbar_is_old_style;
 extern unsigned int advice_seen;
 extern unsigned int advice_seen_2;
 extern unsigned int advice_seen_3;
@@ -43,14 +38,14 @@ void set_default_options(void)
     load_menu_strip();
     load_car_pictures();
     load_mixer();
-    strcpy(&main_picture_file, "main3.pcx");
-    main_picture_number = 0;
-    game_options = 0;
-    stages_to_play = 0x3f;
-    game_options = game_options & 0xfff7;
-    game_options = game_options | 1;
-    game_options = game_options & 0xfffd;
-    game_options = game_options | 0x100;
+    strcpy(settings.main_picture_file, "main3.pcx");
+    settings.main_picture_number = 0;
+    settings.game_options = 0;
+    settings.stages_to_play = 0x3f;
+    settings.game_options = settings.game_options & 0xfff7;
+    settings.game_options = settings.game_options | 1;
+    settings.game_options = settings.game_options & 0xfffd;
+    settings.game_options = settings.game_options | 0x100;
     advice_seen = 0xffffffff;
     advice_seen_2 = 0xffffffff;
     advice_seen_3 = 0xffffffff;
@@ -58,11 +53,11 @@ void set_default_options(void)
     place_main_buttons(0);
     load_icon_bar();
     for (i = 0; i < 0xc; i = i + 1) {
-        icon_bar_icons[i] = 0xfa;
+        settings.icon_bar_icons[i] = 0xfa;
     }
     for (i = 0; i < 10; i = i + 1) {
-        icon_bar_icons[i] = *(unsigned char *)(default_icons + i);
+        settings.icon_bar_icons[i] = *(unsigned char *)(default_icons + i);
     }
-    toolbar_is_old_style = 1;
-    load_file("scr_cfg.scg", &main_picture_file, 0x76);
+    settings.toolbar_is_old_style = 1;
+    load_file("scr_cfg.scg", &settings, 0x76);
 }

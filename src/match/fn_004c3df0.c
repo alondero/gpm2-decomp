@@ -5,6 +5,7 @@
 #include "event.h"
 #include "team.h"
 #include "message_type.h"
+#include "settings.h"
 
 extern int players_after_race;
 extern unsigned char event_count;
@@ -15,7 +16,6 @@ extern short page_context;
 extern int page_choice_1;
 extern short race_index;
 extern unsigned char season_number;
-extern unsigned short game_options;
 extern int control_pictures;
 extern short player_team;
 extern char game_folder[];
@@ -190,7 +190,7 @@ void next_event(void)
             }
             break;
         case 6:
-            if ((game_options & 0x40) != 0) {
+            if ((settings.game_options & 0x40) != 0) {
                 show_drivers_championship_page();
             }
             else {
@@ -198,7 +198,7 @@ void next_event(void)
             }
             break;
         case 7:
-            if ((game_options & 0x80) != 0) {
+            if ((settings.game_options & 0x80) != 0) {
                 show_constructors_championship_page();
             }
             else {
@@ -213,7 +213,7 @@ void next_event(void)
             break;
         case 9:
             if (events[event_index].values[0] == 0) {
-                if ((game_options & 0x10) != 0) {
+                if ((settings.game_options & 0x10) != 0) {
                     show_all_news(0);
                 }
                 else {
@@ -225,7 +225,7 @@ void next_event(void)
             }
             break;
         case 0x14:
-            if ((game_options & 0x20) != 0) {
+            if ((settings.game_options & 0x20) != 0) {
                 if (this_flag != 0) {
                     flag_a = 1;
                 }

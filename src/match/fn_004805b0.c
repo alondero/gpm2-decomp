@@ -10,6 +10,7 @@
 #include "network_state.h"
 #include "control.h"
 #include "car.h"
+#include "settings.h"
 
 extern int current_music;
 extern int restart_sound;
@@ -28,7 +29,6 @@ extern char session_started;
 extern int page_right_click;
 extern short race_index;
 extern unsigned char season_number;
-extern short game_options;
 extern int main_window;
 extern int control_count;
 extern short track_number;
@@ -77,7 +77,7 @@ void show_race_page(void)
     race_page_open = 1;
     pit_stops_expected = 0;
     race_screen = 2;
-    if ((((unsigned int)(unsigned short)game_options & 0x100) == 0) || (current_music != 8)) {
+    if ((((unsigned int)(unsigned short)settings.game_options & 0x100) == 0) || (current_music != 8)) {
         restart_sound = 0;
         current_music = 0;
     }

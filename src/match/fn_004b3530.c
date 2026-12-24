@@ -6,6 +6,7 @@
 #include <windows.h>
 #undef strcpy
 #include "text.h"
+#include "settings.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -13,7 +14,6 @@ extern int unused_2;
 extern int unused_3;
 extern int unused_4;
 extern unsigned char text_buffer[];
-extern unsigned short game_options;
 extern unsigned int app_instance;
 extern unsigned int restart_sound;
 extern unsigned int current_music;
@@ -26,7 +26,7 @@ void play_music(int tune)
     char text [20];
 
     tune = tune > 0 ? tune : 0;
-    if ((game_options & 1) != 0) {
+    if ((settings.game_options & 1) != 0) {
         if ((tune == current_music) && (restart_sound == 0)) {
             pause_for_sound("play_music_sample: early exit");
             return;

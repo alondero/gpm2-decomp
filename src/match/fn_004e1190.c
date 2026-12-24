@@ -1,29 +1,32 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e1190.
 
+#include "team.h"
 #include "text.h"
-#include "rules.h"
 #include "sponsor.h"
 #include "chassis.h"
-#include "team.h"
+#include "rules.h"
+#include "settings.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern unsigned char advice_number;
 extern char text_file_buffer[];
-extern char setup_error_found;
+extern int app_instance;
 extern char advice_was_written;
-extern int reported_car;
-extern int page_choice_1;
+extern int research_line_names[];
 extern int page_choice_2;
-extern char DAT_0069ced4[];
-extern unsigned short DAT_0069cefc;
-extern unsigned short game_options;
+extern int page_choice_1;
 extern char text_buffer[];
 extern short player_team;
-extern int app_instance;
+extern int sponsor_names[];
+extern char setup_error_found;
 extern int has_setup_ideas;
 extern int component_names[];
-extern int sponsor_names[];
-extern int research_line_names[];
+extern int reported_car;
+extern unsigned short DAT_0069cefc;
+extern char DAT_0069ced4[];
 extern int part_name();
 extern int trim_name();
 extern int sponsor_is_available();
@@ -44,16 +47,17 @@ extern int strrchr();
 
 void write_setup_advice(int format)
 {
-    char *found_8;
-    int other_part;
-    int part_name_4;
-    int condition_o;
-    int name_m;
-    int flag_8;
     char text_a[300];
+    char *found_8;
     int flag_7;
-    int end_component;
+    int condition_o;
+    int other_part;
+    int flag_8;
+    int name_number_a;
+    char text[300];
+    int part_name_4;
     int k;
+    int name_m;
     char trimmed_6[300];
     int part_j;
     int the_first;
@@ -62,10 +66,9 @@ void write_setup_advice(int format)
     int this_counter;
     int component_o;
     int n;
-    char text[300];
+    int end_component;
     char this_text[300];
     char text_j[5000];
-    int name_number_a;
     int this_first_work[9];
     int other_component_8;
     int line_progress_n;
@@ -96,7 +99,7 @@ void write_setup_advice(int format)
     case 0x27:
         advice_was_written = 0;
         setup_error_found = 0;
-        if (has_setup_ideas == 0 && (game_options & 8) == 0) {
+        if (has_setup_ideas == 0 && (settings.game_options & 8) == 0) {
             strcpy((int)text_file_buffer, load_text(0x22ba));
             return;
         }

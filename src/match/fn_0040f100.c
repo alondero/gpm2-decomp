@@ -1,25 +1,24 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040f100.
 
-#include "text.h"
 #include "control.h"
+#include "settings.h"
+#include "text.h"
 
-extern int active_control;
-extern char toolbar_old_style_choice;
+extern char title_buffer[];
+extern unsigned char toolbar_choice_is_on[];
 extern int panel_control;
-extern char icon_bar_icons[];
+extern unsigned char icons_on_toolbar;
 extern int main_window;
 extern char ui_mode;
-extern unsigned char toolbar_choice_is_on[];
-extern char text_buffer[];
-extern int mouse_y;
-extern unsigned char icons_on_toolbar;
-extern int page_choice_1;
-extern int app_instance;
 extern char toolbar_choices[];
-extern char toolbar_is_old_style;
+extern int mouse_y;
+extern int page_choice_1;
+extern char toolbar_old_style_choice;
+extern int active_control;
+extern char text_buffer[];
 extern int toolbar_first_control;
-extern char title_buffer[];
+extern int app_instance;
 extern int load_file();
 extern int show_main_page();
 extern int draw_toolbar_icon_row();
@@ -35,17 +34,9 @@ extern int memset();
 void toolbar_options_page_action(void)
 {
     unsigned char this_count;
-    char buffer_2[48];
-    struct {
-        char main_picture_file[14];
-        char unread_0e[58];
-        char icon_bar_icons[12];
-        short game_options;
-        char stages_to_play;
-        char toolbar_is_old_style;
-        char unread_58[30];
-    } saved_settings;
+    struct settings saved_settings;
     int count;
+    char buffer_2[48];
     int i;
 
     i = 0;
@@ -112,14 +103,14 @@ void toolbar_options_page_action(void)
         this_count = 0;
         for (i = 0; i < 0x30; i++) {
             if (toolbar_choice_is_on[i * 2] != 0) {
-                icon_bar_icons[this_count] = toolbar_choices[i * 2];
+                settings.icon_bar_icons[this_count] = toolbar_choices[i * 2];
                 this_count++;
             }
         }
         for (i = this_count; i < 0xc; i++) {
-            icon_bar_icons[i] = 0xfa;
+            settings.icon_bar_icons[i] = 0xfa;
         }
-        toolbar_is_old_style = toolbar_old_style_choice;
+        settings.toolbar_is_old_style = toolbar_old_style_choice;
         show_main_page();
         return;
     case 4:

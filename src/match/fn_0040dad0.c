@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "text.h"
+#include "settings.h"
 
-extern unsigned char stages_to_play;
 extern unsigned char tick_cross_pictures;
 extern int common_button_pictures;
 extern unsigned char text_buffer[];
@@ -35,7 +35,7 @@ void show_race_stages_panel(void)
     add_panel_buttons(1);
     for (; h < 5; h = h + 1) {
         add_panel_control(0, "", 0xb4, h * 0x30 + 0x1e, 0x3c, 0x6d, 0,
-            (((int)(unsigned int)stages_to_play >> (unsigned char)h & 1U) != 0 ? 3 : 1), 0);
+            (((int)(unsigned int)settings.stages_to_play >> (unsigned char)h & 1U) != 0 ? 3 : 1), 0);
     }
     show_panel(0);
 }

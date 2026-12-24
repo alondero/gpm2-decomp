@@ -16,10 +16,8 @@
 #include "team.h"
 #include "message_type.h"
 #include "race_action.h"
+#include "settings.h"
 
-extern int unused_0;
-extern char no_key_action[];
-extern char draw_race_page[];
 extern char cars_off_track;
 extern short focus_car;
 extern short running_seat;
@@ -27,10 +25,11 @@ extern char unread_race_flag_1;
 extern short grid_slots[];
 extern int split_point_2;
 extern char text_buffer[];
+extern short first_finisher;
 extern char car_has_stalled[];
 extern char weather_now;
+extern char draw_race_page[];
 extern char car_was_stepped[];
-extern short first_finisher;
 extern char car_incident[];
 extern char tv_queue_block;
 extern short running_team;
@@ -44,7 +43,7 @@ extern char places_commentary_step;
 extern unsigned char race_speed;
 extern short track_step_length;
 extern char car_crash_pictures[];
-extern short teams_to_run_count;
+extern char unread_race_flag_3;
 extern char said_past_half_distance;
 extern char said_near_half_distance;
 extern char title_buffer[];
@@ -82,14 +81,14 @@ extern int split_point_1;
 extern short two_cars_view_on;
 extern char race_page_open;
 extern unsigned short race_flags;
-extern unsigned char stages_to_play;
+extern char no_key_action[];
 extern short car_ahead;
 extern char said_cars_left;
 extern unsigned short race_ticks;
 extern int app_instance;
 extern short car_count;
 extern short track_number;
-extern char unread_race_flag_3;
+extern short teams_to_run_count;
 extern int track_picture;
 extern int wanted_music;
 extern int points_are_close();
@@ -182,18 +181,18 @@ void race_step(void)
     int failed_parts_9[5];
     char stop_was_sent_4[4];
     int this_seat;
+    int unread_c;
     int this_unread_e;
-    int random_component;
     int score_6;
     int this_car;
     int part_n;
-    int this_unread_d;
+    struct car *the_moved_car;
     int m;
     int unread_a_3;
-    int this_other_y;
-    int unread_c;
-    int top_2;
+    int this_unread_d;
     int the_running_team;
+    int this_other_y;
+    int this_roll;
     struct {
         int old_x;
         int old_y;
@@ -202,42 +201,42 @@ void race_step(void)
         int y;
         int is_shown;
     } drawn_l[39];
-    int this_roll;
     int ticks_an_hour_5;
     int this_other_car;
     int this_lane_marker;
     int x_distance_3;
     int roll_8;
+    short *y_address;
     int y_distance_2;
     int j;
-    struct map_point this_beside;
+    int the_x;
+    int top_2;
     int speed_3;
-    short *y_address;
     int the_path_y;
     int right_a;
-    int the_y;
-    struct car *the_moved_car;
-    int the_x;
-    int lane_offset_6;
     int roll;
-    int steps_left_a;
+    int lane_offset_6;
+    char flag_3;
     int n;
+    int steps_left_a;
+    struct map_point this_beside;
     int unread_b_2;
     int unused_16[126];
     int this_swap;
+    int bottom_2;
     int path_x_3;
     char flag_4;
-    int car_5;
     char flag;
-    char this_text[200];
+    int car_5;
+    int random_component;
     int position_2;
-    int track_position_5;
-    char flag_3;
+    char this_text[200];
     int this_cars_in_race;
     int left_a;
+    int the_y;
     int car_count_3;
     int other_x_6;
-    int bottom_2;
+    int track_position_5;
     int k;
     int the_old_track_positions[39];
 
@@ -422,7 +421,7 @@ LAB_0048b44c:
             stop_race_clock();
             lower_message_box_count();
             hide_and_fade((int)next_session, 0);
-            if (((unsigned int)stages_to_play >> 4 & 1) != 0) {
+            if (((unsigned int)settings.stages_to_play >> 4 & 1) != 0) {
                 prepare_session();
             }
             return;
@@ -1241,7 +1240,7 @@ LAB_0048b44c:
                         break;
                     }
                     for (k = 0; k < 4; k++) {
-                        if (cars[this_other_car].pit_lap[(&k)[0]] == cars[this_other_car].lap) {
+                        if (cars[this_other_car].pit_lap[k] == cars[this_other_car].lap) {
                             cars[this_other_car].state = CAR_IN_PIT_LANE;
                             cars[this_other_car].pit_x = the_moved_car->x;
                             cars[this_other_car].pit_y = *y_address;
@@ -1422,7 +1421,7 @@ LAB_0048b44c:
                         case 8:
                             this_swap = car_in_place(0);
                             this_car = car_in_place(1);
-                            if (cars[this_car].team == cars[this_swap].team) {
+                            if ((cars[this_car].team + 0) == cars[this_swap].team) {
                                 play_commentary(0x46, 0, 1, teams[cars[this_other_car].team].name, 0, 0, 0);
                             }
                             break;

@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040e870.
 
-extern unsigned short game_options;
+#include "settings.h"
+
 extern unsigned int panel_control;
 extern unsigned int advice_seen;
 extern unsigned int advice_seen_2;
@@ -15,14 +16,14 @@ void advice_options_panel_action(void)
 {
     switch(panel_control) {
     case 0:
-        game_options = game_options | 8;
+        settings.game_options = settings.game_options | 8;
         advice_seen = 0;
         advice_seen_2 = 0;
         advice_seen_3 = 0;
         advice_seen_4 = 0;
         break;
     case 1:
-        game_options = game_options & 0xfff7;
+        settings.game_options = settings.game_options & 0xfff7;
         break;
     }
     close_panel(0);

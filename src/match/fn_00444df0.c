@@ -9,16 +9,13 @@
 #undef _itoa
 #undef strcat
 #undef strcpy
+#include "settings.h"
 
 #define b (((unsigned int)(a) << 8) | (unsigned char)(b))
 
 extern unsigned short kept_button_x[];
 extern unsigned short kept_button_y[];
 extern char main_picture_file_before;
-extern char main_picture_file;
-extern short main_picture_number;
-extern unsigned short main_button_x[];
-extern unsigned short main_button_y[];
 extern char page_background;
 extern int active_control;
 extern int window_handle;
@@ -43,31 +40,31 @@ void main_picture_page_choice(void)
     case 0:
         break;
     case 1:
-        if (main_picture_number >= 0x13) {
-            main_picture_number = 0;
+        if (settings.main_picture_number >= 0x13) {
+            settings.main_picture_number = 0;
         }
         else {
-            main_picture_number = 1 + main_picture_number;
+            settings.main_picture_number = 1 + settings.main_picture_number;
         }
         page_background = 0xff;
-        if ((main_picture_number < 0) || (0x13 < main_picture_number)) {
-            main_picture_number = 0;
+        if ((settings.main_picture_number < 0) || (0x13 < settings.main_picture_number)) {
+            settings.main_picture_number = 0;
         }
         strcpy(this_text, "main");
-        _itoa(main_picture_number + 1, text_9, 10);
+        _itoa(settings.main_picture_number + 1, text_9, 10);
         strcat(this_text, text_9);
         strcat(this_text, ".pcx");
-        strcpy(&main_picture_file, this_text);
+        strcpy(settings.main_picture_file, this_text);
         the_coord = window_handle;
         activate_window(0);
         show_page(0);
         break;
     case 8:
         for (this_loop = 0; this_loop < 0xb; this_loop = this_loop + 1) {
-            main_button_x[this_loop] = kept_button_x[this_loop * 2];
-            main_button_y[this_loop] = kept_button_y[this_loop * 2];
+            settings.main_button_x[this_loop] = kept_button_x[this_loop * 2];
+            settings.main_button_y[this_loop] = kept_button_y[this_loop * 2];
         }
-        strcpy(&main_picture_file, &main_picture_file_before);
+        strcpy(settings.main_picture_file, &main_picture_file_before);
     case 7:
         close_window(1);
         show_main_page();

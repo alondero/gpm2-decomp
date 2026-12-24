@@ -9,8 +9,8 @@
 #undef sndPlaySoundA
 #undef strcat
 #undef strcpy
+#include "settings.h"
 
-extern unsigned short game_options;
 extern unsigned char media_folder;
 int __stdcall sndPlaySoundA(int, int);
 int strcat();
@@ -21,7 +21,7 @@ unsigned int play_sound_file(LPCSTR name, unsigned int flags)
     char the_name [100];
     HFILE file;
 
-    if ((game_options & 1) != 0) {
+    if ((settings.game_options & 1) != 0) {
         file = _lopen(name, 0);
         if (file == -1) {
             strcpy(the_name, &media_folder);

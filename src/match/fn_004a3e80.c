@@ -8,6 +8,7 @@
 #include "network_state.h"
 #include "text.h"
 #include "message_type.h"
+#include "settings.h"
 
 extern unsigned char players_at_announcement;
 extern unsigned char teams_received;
@@ -18,7 +19,6 @@ extern unsigned short car_count;
 extern unsigned short race_flags;
 extern unsigned int page_choice_1;
 extern short race_index;
-extern unsigned char stages_to_play;
 extern unsigned int common_button_pictures;
 extern unsigned char text_buffer[];
 extern unsigned int control_pictures;
@@ -89,7 +89,7 @@ void show_race_announcement_page(void)
             }
             for (the_loop = 0; the_loop < 5; the_loop = the_loop + 1) {
                 add_control(0, "", ((the_loop < 3) - 1 & 0xb8) + 0x88, (the_loop >= 3 ? (the_loop - 3) * 0x30 + 0xdc : the_loop * 0x30 + 0xdc), 0x3c,
-                    0, 0, ((((unsigned int)(((int)(unsigned int)stages_to_play >> (char)the_loop) & 1U) < 1) ? -1 : 0) & 0xfffffffe) + 3, 0);
+                    0, 0, ((((unsigned int)(((int)(unsigned int)settings.stages_to_play >> (char)the_loop) & 1U) < 1) ? -1 : 0) & 0xfffffffe) + 3, 0);
             }
         }
         show_page(0);

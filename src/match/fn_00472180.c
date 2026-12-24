@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00472180.
 
 #include "team.h"
+#include "settings.h"
 
 extern int page_choice_2;
 extern int page_choice_3;
@@ -15,7 +16,6 @@ extern int page_button_pictures;
 extern char insurance_before_3;
 extern char insurance_before_2;
 extern char insurance_page_seen;
-extern unsigned short game_options;
 extern short player_team;
 extern int load_file();
 extern int find_driver();
@@ -61,7 +61,7 @@ void show_insurance_page(void)
     }
     add_icon_bar();
     show_page(0);
-    if ((game_options & 8) != 0) {
+    if ((settings.game_options & 8) != 0) {
         show_advice_panel(0x24);
     }
 }

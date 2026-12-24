@@ -4,12 +4,12 @@
 #include "network_state.h"
 #include "text.h"
 #include "question.h"
+#include "settings.h"
 
 extern char app_title[];
 extern char draw_illegal_car_letter_page[];
 extern int packet_count;
 extern int page_draw;
-extern char stages_to_play;
 extern int illegal_letter_number;
 extern char text_buffer[];
 extern short player_team;
@@ -98,7 +98,7 @@ void finish_network_transfer(struct network_transfer *transfer)
                 }
             }
             else {
-                stages_to_play = transfer->answers[0].detail;
+                settings.stages_to_play = transfer->answers[0].detail;
                 show_race_announcement_page();
             }
             return;

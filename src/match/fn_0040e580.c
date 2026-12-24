@@ -2,10 +2,10 @@
 // Oracle function at virtual address 0x0040e580.
 
 #include "text.h"
+#include "settings.h"
 
 extern char draw_advice_options_panel[];
 extern char advice_options_panel_action[];
-extern unsigned short game_options;
 extern char text_buffer[];
 extern int app_instance;
 extern int advice_seen;
@@ -22,11 +22,11 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 void show_advice_options_panel(void)
 {
 
-    if ((game_options & 8) != 0) {
-        game_options = game_options & 0xfff7;
+    if ((settings.game_options & 8) != 0) {
+        settings.game_options = settings.game_options & 0xfff7;
     }
     else {
-        game_options = game_options | 8;
+        settings.game_options = settings.game_options | 8;
         advice_seen = 0;
         advice_seen_2 = 0;
         advice_seen_3 = 0;

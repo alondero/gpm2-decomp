@@ -6,11 +6,10 @@
 #include <windows.h>
 #undef memset
 #include "text.h"
+#include "settings.h"
 
 extern unsigned short kept_button_x[];
 extern unsigned int page_choice_1;
-extern unsigned char icon_bar_icons[];
-extern unsigned char toolbar_is_old_style;
 extern unsigned char toolbar_choice_is_on[];
 extern unsigned char text_buffer[];
 extern int control_pictures;
@@ -36,9 +35,9 @@ void show_toolbar_options_page(void)
     unsigned int buffer [48];
 
     i = 0;
-    toolbar_old_style_choice = toolbar_is_old_style;
+    toolbar_old_style_choice = settings.toolbar_is_old_style;
     for (; i < 10; i = i + 1) {
-        kept_button_x[i * 2] = (unsigned short)(unsigned char)icon_bar_icons[i];
+        kept_button_x[i * 2] = (unsigned short)(unsigned char)settings.icon_bar_icons[i];
     }
     list_toolbar_icons();
     control_pictures = page_button_pictures;

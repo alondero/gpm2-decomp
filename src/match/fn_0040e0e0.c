@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040e0e0.
 
-extern unsigned short game_options;
+#include "settings.h"
+
 extern unsigned int panel_control;
 int draw_panel_control(int control, unsigned char flags);
 int close_panel(unsigned char flags);
@@ -20,11 +21,11 @@ void race_news_options_panel_action(void)
     default:
         toggle_control(panel_control, 2);
         draw_panel_control(panel_control, 0);
-        if (((int)(unsigned int)game_options >> (panel_control + 3) & 1) != 0) {
-            game_options = ~(1 << (panel_control + 3)) & game_options;
+        if (((int)(unsigned int)settings.game_options >> (panel_control + 3) & 1) != 0) {
+            settings.game_options = ~(1 << (panel_control + 3)) & settings.game_options;
         }
         else {
-            game_options = (1 << (panel_control + 3)) | game_options;
+            settings.game_options = (1 << (panel_control + 3)) | settings.game_options;
         }
         break;
     }

@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sndPlaySoundA
 #undef strcpy
+#include "settings.h"
 
 extern unsigned int current_music;
 extern unsigned char commentary_text;
@@ -14,7 +15,6 @@ extern unsigned char speech_wave;
 extern unsigned int speech_time;
 extern unsigned int music_wait;
 extern unsigned int restart_sound;
-extern unsigned short game_options;
 extern unsigned int main_window;
 extern unsigned int wanted_music;
 extern unsigned char sound_after_speech;
@@ -29,7 +29,7 @@ void play_speech(int tune, int number)
 {
     char text [100];
 
-    if ((game_options & 0x100) != 0) {
+    if ((settings.game_options & 0x100) != 0) {
         if (((tune == current_music) && (restart_sound == 0)) && (number != -1)) {
             return;
         }

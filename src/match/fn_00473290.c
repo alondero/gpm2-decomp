@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "text.h"
+#include "settings.h"
 
-extern unsigned short game_options;
 extern unsigned char text_buffer[];
 extern unsigned int control_pictures;
 extern int page_button_pictures;
@@ -31,7 +31,7 @@ void show_bank_loans_page(void)
     add_control(0, load_text(0x17c2), 0x2b, 0xf1, 3, 0x62, 1, 0, 0);
     add_icon_bar();
     show_page(0);
-    if ((game_options & 8) != 0) {
+    if ((settings.game_options & 8) != 0) {
         show_advice_panel(0x15);
     }
 }

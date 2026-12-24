@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "text.h"
+#include "settings.h"
 
-extern unsigned short game_options;
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern int app_instance;
@@ -28,7 +28,7 @@ void draw_advice_options_panel(void)
     else {
         text_colour = 100;
     }
-    if ((game_options & 8) != 0) {
+    if ((settings.game_options & 8) != 0) {
         draw_text(load_text(0x23fb), 0x127, 0x145, 0);
     }
     else {

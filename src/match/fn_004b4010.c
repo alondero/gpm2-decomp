@@ -3,13 +3,13 @@
 
 #include "network_state.h"
 #include "message_type.h"
+#include "settings.h"
 
 extern int current_music;
 extern char commentary_has_number;
 extern short race_view_on;
 extern unsigned char session_type;
 extern short two_cars_view_on;
-extern unsigned short game_options;
 extern int wanted_music;
 extern int next_pits_phrase;
 extern int next_penalty_phrase;
@@ -1079,7 +1079,7 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
                 flags = 0;
             }
         }
-        if ((game_options & 0x100) == 0) {
+        if ((settings.game_options & 0x100) == 0) {
         }
         else {
             if (commentary_has_number == 0) {

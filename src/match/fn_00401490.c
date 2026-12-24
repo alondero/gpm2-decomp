@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00401490.
 
-extern int main_picture_file;
+#include "settings.h"
+
 extern int memory_dc;
 extern int shutting_down;
 int save_file();
@@ -25,7 +26,7 @@ void shut_down(void)
     stop_time_limit();
     unregister_window_class();
     end_link();
-    save_file("scr_cfg.scg", &main_picture_file, 0x76);
+    save_file("scr_cfg.scg", &settings, 0x76);
     free_track_pictures();
     free_race_cars();
     if (memory_dc != 0) {

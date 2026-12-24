@@ -7,6 +7,7 @@
 #include "window.h"
 #include "message_type.h"
 #include "window_message.h"
+#include "settings.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -23,7 +24,6 @@ extern int sound_is_playing;
 extern int restart_sound;
 extern int page_right_click;
 extern int page_draw;
-extern unsigned short game_options;
 extern int mouse_x;
 extern int mouse_y;
 extern int window_dc;
@@ -388,7 +388,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
             if (ui_mode == 2) {
                 close_menu();
             }
-            if ((game_options & 1) != 0) {
+            if ((settings.game_options & 1) != 0) {
                 pause_music();
                 sound_is_playing = 1;
             }
@@ -408,7 +408,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
                     ReleaseDC(handle, the_dc);
                 }
             }
-            if ((game_options & 1) != 0 && music_is_paused == 1) {
+            if ((settings.game_options & 1) != 0 && music_is_paused == 1) {
                 sound_is_playing = 0;
                 restart_sound = 0;
                 current_music = 0;

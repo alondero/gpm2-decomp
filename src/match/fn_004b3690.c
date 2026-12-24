@@ -5,11 +5,11 @@
 #define strcat strcat_hidden
 #define strcpy strcpy_hidden
 #include <windows.h>
+#include "settings.h"
 typedef DWORD MCIERROR;
 #undef strcat
 #undef strcpy
 
-extern unsigned short game_options;
 extern unsigned int main_window;
 extern unsigned char media_folder;
 extern unsigned char sound_after_speech;
@@ -27,7 +27,7 @@ void play_wave_file(unsigned int unused_flag, LPCSTR name)
     if (file == -1) {
         strcpy(text, &media_folder);
         text[3] = 0;
-        if ((game_options & 2) != 0) {
+        if ((settings.game_options & 2) != 0) {
             strcat(text, "gpm2\\wav\\");
         }
         else {

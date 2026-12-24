@@ -8,6 +8,7 @@
 #include "team.h"
 #include "question.h"
 #include "message_type.h"
+#include "settings.h"
 
 extern char app_title[];
 extern char draw_driver_offer_page[];
@@ -23,7 +24,6 @@ extern char question_data[];
 extern unsigned char session_type;
 extern int page_draw;
 extern int page_choice_1;
-extern unsigned char stages_to_play;
 extern char text_buffer[];
 extern short player_team;
 extern char game_folder[];
@@ -154,7 +154,7 @@ void answer_player_question(struct network_question *question, struct network_an
     case QUESTION_CAN_RACE_START:
         if ((page_draw == (int)draw_race_announcement_page && page_choice_1 == 0) || page_draw == (int)draw_transport_page) {
             answer->value = 1;
-            answer->detail = stages_to_play;
+            answer->detail = settings.stages_to_play;
         }
         else {
             answer->value = 0;

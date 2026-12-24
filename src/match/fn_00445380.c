@@ -1,8 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00445380.
 
-extern unsigned short main_button_x[];
-extern unsigned short main_button_y[];
+#include "settings.h"
 
 void place_main_buttons(int picture)
 {
@@ -18,7 +17,7 @@ void place_main_buttons(int picture)
     };
 
     for (; i < 0xb; i = i + 1) {
-        main_button_x[i] = *(unsigned short *)((int)places + picture * 0x2c + i * 4);
-        main_button_y[i] = *(unsigned short *)((int)places + picture * 0x2c + i * 4 + 2);
+        settings.main_button_x[i] = *(unsigned short *)((int)places + picture * 0x2c + i * 4);
+        settings.main_button_y[i] = *(unsigned short *)((int)places + picture * 0x2c + i * 4 + 2);
     }
 }

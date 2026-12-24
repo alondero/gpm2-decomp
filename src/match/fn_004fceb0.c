@@ -87,7 +87,6 @@ extern int page_choice_3;
 extern char chosen_link_team;
 extern char team_names[];
 extern char season_number;
-extern char stages_to_play;
 extern int panel_draw;
 extern char text_buffer[];
 extern short player_team;
@@ -233,48 +232,49 @@ extern int strcpy();
 #include "lap.h"
 #include "link_settings.h"
 #include "message_type.h"
+#include "settings.h"
 
 // The data of a packet is read in one of two ways: message_bytes takes bytes, message_words takes integers.
 // first, second_word and index hold its first three values; index also counts the loops.
 void receive_game_packet(struct packet_header *packet, char *data)
 {
-    int *message_words;
+    char warning_text[200];
     int bytes_sent;
-    int setup_team;
+    int unread_other;
     int event_file_handle;
     int event_count;
-    int restore;
-    char warning_text[200];
-    char full_path[200];
-    int unread_other;
-    int unread_result;
-    int car;
-    int index;
-    int type_of_packet;
-    char unread_info;
-    int *event_source;
-    int race_page_on_main;
-    int page_choice_before;
-    int next_choice;
+    int *message_words;
     int commentary[7];
-    int the_player_name;
+    char full_path[200];
+    int unread_result;
+    int restore;
+    int type_of_packet;
+    int setup_team;
+    int index;
+    int page_choice_before;
+    char unread_info;
+    int car;
+    int next_choice;
     int no_change;
     int sending_player;
-    char line_of_dashes[200];
-    int message_number;
+    struct packet_header packet_copy;
+    int race_page_on_main;
+    unsigned char part_received;
+    int the_player_name;
     struct lap_time *lap_total;
     int first;
-    int kept_focus_car;
+    int *event_source;
     int silent;
     short *unread_numbers;
     int window_stored;
     int race_page_open;
-    struct packet_header packet_copy;
-    unsigned char part_received;
+    int kept_focus_car;
     struct packet_header packet_for_file;
     int growing_file;
     char arrived_file[200];
+    char line_of_dashes[200];
     int second_word;
+    int message_number;
     unsigned char *message_bytes;
 
     message_bytes = (unsigned char *)data;
@@ -896,7 +896,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
         }
         return;
     case MSG_STAGES_TO_PLAY:
-        stages_to_play = *data;
+        settings.stages_to_play = *data;
         return;
     case MSG_START_SESSION:
         set_baton_times(0x5a, 0xa);

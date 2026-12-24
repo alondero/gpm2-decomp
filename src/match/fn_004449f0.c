@@ -6,14 +6,12 @@
 #include <windows.h>
 #undef strcpy
 #include "window_place.h"
+#include "settings.h"
 
 extern unsigned short kept_button_x[];
 extern unsigned short kept_button_y[];
 extern unsigned char main_picture_file_before;
 extern unsigned int page_choice_1;
-extern unsigned char main_picture_file;
-extern unsigned short main_button_x[];
-extern unsigned short main_button_y[];
 extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
 extern unsigned int main_window;
@@ -40,10 +38,10 @@ void show_main_picture_page(void)
     RECT this_rect;
 
     for (k = 0; k < 0xb; k = k + 1) {
-        kept_button_x[k * 2] = main_button_x[k];
-        kept_button_y[k * 2] = main_button_y[k];
+        kept_button_x[k * 2] = settings.main_button_x[k];
+        kept_button_y[k * 2] = settings.main_button_y[k];
     }
-    strcpy(&main_picture_file_before, &main_picture_file);
+    strcpy(&main_picture_file_before, settings.main_picture_file);
     control_pictures = page_button_pictures;
     load_file("general.edy", control_pictures, 0x14a0);
     load_file("cfgmain.edy", control_pictures + 0x14a0, 0xce40);

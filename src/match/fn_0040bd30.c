@@ -3,12 +3,12 @@
 
 #include "rect.h"
 #include "team.h"
+#include "settings.h"
 
 extern short page_context;
 extern char flag_picture[];
 extern int page_choice_1;
 extern char team_names[];
-extern char main_picture_file[];
 extern char manufacturer_names[];
 extern char team_logo[];
 extern short player_team;
@@ -557,7 +557,7 @@ void draw_page_background(char background)
     case 0x2d:
         flag_3 = 0;
     case 1:
-        strcat((int)this_name, (int)main_picture_file);
+        strcat((int)this_name, (int)settings.main_picture_file);
         team_colour_5 = 0xe0;
         this_flag = 1;
         x_a = 0xa;

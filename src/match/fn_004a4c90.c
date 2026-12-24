@@ -11,7 +11,6 @@ extern unsigned char session_type;
 extern unsigned short race_flags;
 extern int page_choice_1;
 extern short race_index;
-extern unsigned char stages_to_play;
 extern unsigned short player_team;
 extern unsigned int main_window;
 extern int active_control;
@@ -28,6 +27,7 @@ int send_race_action(int must_be_kept, int car, int action, int param_4, int par
 #include "rules.h"
 #include "message_type.h"
 #include "race_action.h"
+#include "settings.h"
 
 void race_announcement_page_action(void)
 {
@@ -55,7 +55,7 @@ void race_announcement_page_action(void)
         else {
             if (network.mode != 0) {
                 if (network.player == 0) {
-                    send_race_action(1, 0, ACTION_STAGES, stages_to_play, session_type);
+                    send_race_action(1, 0, ACTION_STAGES, settings.stages_to_play, session_type);
                 }
                 else if ((network.mode == 2) && (network.player != 0)) {
                     SetTimer(main_window, 0x1e, 4000, (TIMERPROC)0x0);
@@ -71,13 +71,13 @@ void race_announcement_page_action(void)
         break;
     default:
         session = active_control - 3;
-        stages_to_play = stages_to_play ^ (1 << session);
+        settings.stages_to_play = settings.stages_to_play ^ (1 << session);
         toggle_control(active_control, 2);
         draw_control(active_control, 0);
         if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
             the_data[0] = 0;
             the_data[1] = ACTION_STAGES_AND_DRAW;
-            the_data[2] = (unsigned int)stages_to_play;
+            the_data[2] = (unsigned int)settings.stages_to_play;
             the_data[3] = (unsigned int)session_type;
             for (target = 1; target < network.players; target = target + 1) {
                 if (player_at_announcement[target] != 0) {

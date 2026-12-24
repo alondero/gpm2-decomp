@@ -6,31 +6,31 @@
 #include "chassis.h"
 #include "car.h"
 #include "race_action.h"
+#include "settings.h"
 
-extern char ui_mode;
-extern short teams_run;
-extern char draw_internals_page[];
-extern unsigned char lap_time_watchers[];
-extern int page_choice_2;
-extern char session_started;
-extern char player_focus_cars[];
-extern char session_type;
-extern char race_speed;
-extern int page_draw;
-extern char draw_start_lights_page[];
-extern int page_choice_1;
-extern short focus_car;
-extern char draw_driver_aids_page[];
-extern short two_cars_view_on;
-extern int main_window;
-extern short teams_to_run_count;
-extern char light_next_start_light[];
-extern short leader_lap;
-extern char target_weather;
-extern char weather_now;
 extern char draw_externals_page[];
-extern char stages_to_play;
+extern char player_focus_cars[];
+extern char session_started;
+extern char session_type;
+extern char draw_internals_page[];
 extern char draw_car_setup_page[];
+extern int main_window;
+extern unsigned char lap_time_watchers[];
+extern short leader_lap;
+extern char light_next_start_light[];
+extern int page_choice_2;
+extern int page_choice_1;
+extern char draw_start_lights_page[];
+extern char race_speed;
+extern short teams_run;
+extern short two_cars_view_on;
+extern short teams_to_run_count;
+extern char draw_driver_aids_page[];
+extern char ui_mode;
+extern char weather_now;
+extern short focus_car;
+extern int page_draw;
+extern char target_weather;
 extern int start_page_timer();
 extern int show_page();
 extern int load_external_part_pictures();
@@ -59,19 +59,19 @@ extern int send_wait_for_team();
 
 void run_race_action(int *buffer)
 {
-    char other_part_l[4];
-    int team_3;
-    int first_value;
-    int seat_6;
-    int this_part;
     int *this_buffer;
-    int other_car_6;
+    int team_3;
     int other_seat_5;
+    char other_part_l[4];
+    int first_value;
+    int other_car_6;
+    int this_part;
     int this_other_team;
     int seat_4;
     int car_4;
     int the_component;
     int action_5;
+    int seat_6;
 
     car_4 = *buffer;
     buffer++;
@@ -218,7 +218,7 @@ void run_race_action(int *buffer)
             return;
         case ACTION_STAGES:
         case ACTION_STAGES_AND_DRAW:
-            stages_to_play = *buffer;
+            settings.stages_to_play = *buffer;
             buffer++;
             session_type = *buffer;
             buffer++;

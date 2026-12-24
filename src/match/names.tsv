@@ -168,7 +168,6 @@ glyph_y	0x006e5718	where the character being drawn goes (docs/BOOTABLE-SHELL.md)
 game_difficulty	0x00716256	chosen on the SELECT DIFFICULTY panel (FUN_00449c40)
 race_team	0x00638cf0	team whose cars the race screen shows (FUN_00486220)
 commentary_text	0x005caf70	names of the sound files that make up one commentary line (FUN_004b6450)
-game_options	0x006b4754	one bit for each switch on the options panel; bit 0 is music (FUN_0040e0e0, FUN_004b3530)
 race_flags	0x0066e508	bit 0x100 while the race clock runs (FUN_00487760); bit 8 docs/RACE-CAR-STATE.md
 car_incident	0x00647460	what happened to each car; 0 is nothing (docs/RACE-CAR-STATE.md)
 mail_count	0x005c80e0	messages each team holds, up to 70 (FUN_004de2e0)
@@ -815,7 +814,6 @@ game_folder	0x006dd3f0	current folder when the game started (FUN_004056c0)
 game_drive	0x006e8ee8	drive of game_folder (FUN_004056c0)
 icon_bar_pictures	0x006f7350	hotbutts.edy (FUN_0042bf40)
 current_music	0x005caf60	number play_music was given
-stages_to_play	0x006b4756	one bit for each stage on the CONFIGURE RACE panel (FUN_0040dda0)
 race_list_owner	0x00589fa4	player who may close the race list on show; 200 is anybody (FUN_005191d0)
 link_players	0x00589f00	34 bytes for each player; the name is at +4 (FUN_004fceb0)
 network_game	0x0071eaa4	interface pointer the network library fills in (FUN_00537f50)
@@ -1140,9 +1138,7 @@ setup_is_for_testing	0x00589fdc	1 when the car set-up page was opened from the t
 page_is_opening	0x00717608	set by open_page and cleared by draw_page; the timer waits for it
 page_has_icon_bar	0x00690a04	set with the icon bar, cleared by start_page
 tick_cross_pictures	0x006b9560	pictures from tickcros.edy
-main_button_x	0x006b4710	left edge of each of the eleven main page buttons
-main_button_y	0x006b472c	top edge of each of the eleven main page buttons
-main_picture_file	0x006b4700	backdrop of the main page; saved in scr_cfg.scg
+settings	0x006b4700	struct settings in settings.h; saved in scr_cfg.scg
 research_line_names	0x0071e6f8	text of each line of research, by the numbers line_progress uses
 windows_are_shown	0x0071b320	whether show_windows shows the small race windows
 windows_shown_count	0x0071b328	calls that show the small windows less calls that hide them
@@ -1427,7 +1423,6 @@ dde_queue_machine	0x0054a8a0	link machine that each queued item is for
 dde_queue_size	0x0054cf90	bytes of each queued item
 dde_queue_data	0x0054bb60	data of each queued item
 dde_dialog_result	0x0054cc30	set beside EndDialog: how the player closed the connection dialog
-icon_bar_icons	0x006b4748	icons the player has put on the icon bar, 0xfa for none
 offer_control_count	0x006ba6e4	control_count of an offer page once all its controls are there
 marked_driver_row	0x006b7580	control marked in the list of drivers for hire
 toolbar_pictures	0x00692f6c	control_pictures when the page opened (start_page)
@@ -1894,7 +1889,6 @@ check_driver_seats	0x004cccf0	"drivers %d and %d point to the same seat"
 save_to_load	0x006dc714	1 when the command line named a file (load_command_line_save)
 game_path	0x006dadf0	game folder with a backslash (find_game_folder)
 picture_area	0x006b7600	rectangle that unpack_pcx stays inside when flag 0x200 is set
-main_picture_number	0x006b470e	0 to 0x13, main%d.pcx
 secret_letters_typed	0x006ba6e3	letters of the secret word typed so far (main_page_key)
 toolbar_choices	0x006ba680	icon and whether it is on the bar, 2 bytes each
 icons_on_toolbar	0x006ba6f1	used entries at the start of toolbar_choices
@@ -2833,9 +2827,6 @@ original_designer_names	0x006b6350	keep_original_names
 original_commercial_manager_names	0x006b7180	keep_original_names
 money_text_buffer	0x0069eaf0	money_text returns it
 money_text_buffer_2	0x0069eb10	money_text_2 returns it
-main_icon_bar_x	0x006b4724	show_main_page, the tenth main button
-main_icon_bar_y	0x006b4740	show_main_page, the tenth main button
-toolbar_is_old_style	0x006b4757	show_toolbar_options_page, draw_old_tick
 toolbar_old_style_choice	0x0071540c	draw_old_tick draws its tick
 driver_offer_was_made	0x006b7418	driver_offer_page_action
 marked_driver	0x006b7428	pick_spare_driver; formula_one_drivers_panel_action takes the marked row's driver

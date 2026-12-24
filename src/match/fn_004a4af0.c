@@ -4,9 +4,9 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "text.h"
+#include "settings.h"
 
 extern int page_draw;
-extern unsigned char stages_to_play;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -35,7 +35,7 @@ void draw_race_phases(int redraw)
     y_2 = y_2 + 0x14;
     text_colour = 0xb;
     for (c = 0; c < 5; c = c + 1) {
-        if (((1 << c) & (unsigned int)stages_to_play) != 0) {
+        if (((1 << c) & (unsigned int)settings.stages_to_play) != 0) {
             draw_text(load_text(c + 0x262), 0x3c, y_2, 0);
             y_2 = y_2 + 0x10;
             count_9 = count_9 + 1;

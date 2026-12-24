@@ -3,9 +3,9 @@
 
 #include "control.h"
 #include "team.h"
+#include "settings.h"
 
 extern unsigned int page_choice_1;
-extern unsigned short game_options;
 extern short player_team;
 extern unsigned int control_count;
 int ignore_key(void);
@@ -63,7 +63,7 @@ void show_acquire_technology_page(void)
     page_controls[1].value = the_count;
     add_icon_bar();
     show_page(0);
-    if ((game_options & 8) != 0) {
+    if ((settings.game_options & 8) != 0) {
         show_advice_panel(0x23);
     }
 }

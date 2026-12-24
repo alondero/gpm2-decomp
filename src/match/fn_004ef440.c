@@ -2,10 +2,10 @@
 // Oracle function at virtual address 0x004ef440.
 
 #include "supplier.h"
+#include "settings.h"
 
 extern short page_context;
 extern int page_choice_1;
-extern unsigned short game_options;
 extern short player_team;
 int no_key_action(void);
 int ignore_key(void);
@@ -40,7 +40,7 @@ void show_spares_contract_page(void)
         add_icon_bar();
     }
     show_page(0);
-    if ((game_options & 8) != 0) {
+    if ((settings.game_options & 8) != 0) {
         show_advice_panel(0x1a);
     }
 }

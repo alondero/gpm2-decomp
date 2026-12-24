@@ -10,10 +10,10 @@
 #undef strcat
 #undef strcpy
 #include "text.h"
+#include "settings.h"
 
 extern unsigned char new_game_is_open;
 extern unsigned char unsaved_changes;
-extern unsigned char main_picture_file;
 extern unsigned char text_buffer[];
 extern unsigned int main_window;
 extern unsigned int app_instance;
@@ -78,7 +78,7 @@ void show_career_options_page(void)
     if (load_command_line_save() != 0) {
     }
     else {
-        load_backdrop(&main_picture_file, 4);
+        load_backdrop(settings.main_picture_file, 4);
         open_page(draw_career_options_page, career_options_page_action, FUN_0043bc70);
         b = 0x22;
         c = 0x46;
