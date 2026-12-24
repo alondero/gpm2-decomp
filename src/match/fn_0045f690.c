@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "text.h"
+#include "message_type.h"
 
 extern int app_instance;
 extern char text_buffer[];
@@ -141,7 +142,7 @@ void copy_plans_panel_action(void)
         }
         else {
             if (network.mode != 0) {
-                send_car_setup(0xfe, page_choice_1, page_choice_2);
+                send_car_setup(TO_OTHERS, page_choice_1, page_choice_2);
             }
             flag_3 = 1;
         }

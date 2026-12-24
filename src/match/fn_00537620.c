@@ -2,6 +2,8 @@
 // Oracle function at virtual address 0x00537620.
 
 #include "network_state.h"
+#include "packet.h"
+#include "message_type.h"
 
 extern int poked_packet;
 extern int dde_conversation;
@@ -20,7 +22,7 @@ void receive_dde_packet(int data)
     int size_n;
     int this_type;
     int the_zero2;
-    int the_scan;
+    struct packet_header *the_scan;
     int this_zero;
     int the_service;
 
@@ -29,8 +31,8 @@ void receive_dde_packet(int data)
         DdeGetData(data, the_ptr, size_n, 0);
         this_type = *the_ptr;
         if (network.player != this_type) {
-            the_scan = the_ptr + 1;
-            if (*(int *)(the_scan + 2) != 0x4b && *(int *)(the_scan + 2) != 0x50) {
+            the_scan = (struct packet_header *)(the_ptr + 1);
+            if (the_scan->type != MSG_CONTRACT_AND_DRIVER && the_scan->type != MSG_SUPPLIER_OR_DRIVERS) {
             } else {
                 wait_for_network(0x5dc);
             }

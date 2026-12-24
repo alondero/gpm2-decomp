@@ -6,11 +6,10 @@
 #include "text.h"
 #include "window.h"
 #include "message_type.h"
+#include "window_message.h"
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern char app_title[];
 extern char no_key_action[];
 extern char draw_car_setup_page[];
@@ -121,14 +120,14 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
 {
     int title_k;
     int the_dc;
-    int *the_lparam;
+    struct window_creation *the_lparam;
     struct rect window_rect;
     struct rect desktop_area;
     int wparam_2;
     int the_extension;
     char the_dropped_file[200];
     int a;
-    int lparam_3;
+    struct window_limits *lparam_3;
     int dc_9;
     int result_2;
     char *found_6;
@@ -328,7 +327,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         }
         return 0;
     case 1:
-        app_instance = *(int *)(lparam + 4);
+        app_instance = ((struct window_creation *)lparam)->instance;
         GetWindowRect(handle, (int)&window_rect);
         GetWindowRect(GetDesktopWindow(), (int)&desktop_area);
         if (desktop_area.right > 0x280) {
@@ -336,9 +335,9 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         }
         MoveWindow(handle, desktop_area.right - 0x280 >> 1, desktop_area.bottom - (window_rect.bottom - window_rect.top) >> 1, window_rect.right - window_rect.left, window_rect.bottom - window_rect.top, 0);
         if (message_box_state == 1) {
-            the_lparam = (int *)lparam;
-            if (the_lparam[5] < 0x258) {
-                the_lparam[5] = 0xc8;
+            the_lparam = (struct window_creation *)lparam;
+            if (the_lparam->width < 0x258) {
+                the_lparam->width = 0xc8;
             }
         }
         return 0;
@@ -442,11 +441,11 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         lparam_2 = lparam;
         break;
     case 0x24:
-        lparam_3 = lparam;
-        *(int *)(lparam_3 + 0x18) = 0x280;
-        *(int *)(lparam_3 + 0x20) = *(int *)(lparam_3 + 0x18);
-        *(int *)(lparam_3 + 0x1c) = 0x1e0;
-        *(int *)(lparam_3 + 0x24) = *(int *)(lparam_3 + 0x1c);
+        lparam_3 = (struct window_limits *)lparam;
+        lparam_3->smallest_width = 0x280;
+        lparam_3->largest_width = lparam_3->smallest_width;
+        lparam_3->smallest_height = 0x1e0;
+        lparam_3->largest_height = lparam_3->smallest_height;
         return 0;
     case 0x30f:
         dc_9 = GetDC(handle);

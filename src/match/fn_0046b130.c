@@ -6,6 +6,7 @@
 #include "control.h"
 #include "team.h"
 #include "chassis.h"
+#include "message_type.h"
 
 extern char suspension_chosen[];
 extern short player_team;
@@ -150,7 +151,7 @@ void car_setup_page_action(void)
                 fill_setup_fields();
                 show_page_busy(0);
                 if (network.mode != 0) {
-                    send_car_setup(0xfe, player_team, page_choice_2);
+                    send_car_setup(TO_OTHERS, player_team, page_choice_2);
                 }
             }
         }
@@ -442,7 +443,7 @@ void car_setup_page_action(void)
             draw_brake_balance(1);
             setup_item_changed(page_choice_1, page_choice_2, 3);
             if (network.mode != 0) {
-                send_car_setup(0xfe, page_choice_1, page_choice_2);
+                send_car_setup(TO_OTHERS, page_choice_1, page_choice_2);
             }
             return;
         case 0x28:
@@ -498,7 +499,7 @@ void car_setup_page_action(void)
                     setup_item_changed(page_choice_1, page_choice_2, 2);
                 }
                 if (network.mode != 0) {
-                    send_car_setup(0xfe, page_choice_1, page_choice_2);
+                    send_car_setup(TO_OTHERS, page_choice_1, page_choice_2);
                 }
             }
             return;
@@ -539,7 +540,7 @@ void car_setup_page_action(void)
                 draw_mechanics_bar(0x56, 0x3a, 1);
                 setup_item_changed(page_choice_1, page_choice_2, 2);
                 if (network.mode != 0) {
-                    send_car_setup(0xfe, page_choice_1, page_choice_2);
+                    send_car_setup(TO_OTHERS, page_choice_1, page_choice_2);
                 }
             }
             return;

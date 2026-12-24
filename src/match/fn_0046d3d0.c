@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "chassis.h"
+#include "message_type.h"
 
 extern int page_choice_1;
 extern int page_choice_2;
@@ -22,7 +23,7 @@ void suspension_chosen(char suspension, unsigned char control)
             draw_mechanics_bar(0x56, 0x3a, 1);
             setup_item_changed(page_choice_1, page_choice_2, 5);
             if (network.mode != 0) {
-                send_car_setup(0xfe, page_choice_1, page_choice_2);
+                send_car_setup(TO_OTHERS, page_choice_1, page_choice_2);
             }
         }
     }

@@ -2,6 +2,9 @@
 // Oracle function at virtual address 0x0050a3d0.
 
 #include "network_state.h"
+#include "packet.h"
+#include "message_type.h"
+#include "race_action.h"
 
 extern int packet_count;
 extern unsigned char stored_packets[];
@@ -17,9 +20,9 @@ void cull_packets(void)
     char after_8[52];
     unsigned char *record_8;
     char before_2[100];
-    int the_ptr5;
+    struct packet_header *the_ptr5;
     int the_remaining;
-    int the_ptr17;
+    struct packet_header *the_ptr17;
     int i;
 
     if (network.mode != 0) {
@@ -36,11 +39,11 @@ continuation:
     record_8 = stored_packets;
     for (i = 0; i < packet_count; i++) {
         type_8 = record_8[4];
-        the_ptr5 = record_8 + 5;
-        the_ptr17 = record_8 + 0x17;
+        the_ptr5 = (struct packet_header *)(record_8 + 5);
+        the_ptr17 = (struct packet_header *)(record_8 + 0x17);
         if (type_8 == 2) {
-            if (packet_must_be_kept(*(int *)(the_ptr5 + 2)) == 0) {
-                if (*(int *)(the_ptr5 + 2) != 0x33 || *(int *)(the_ptr17 + 2) != 0x66) {
+            if (packet_must_be_kept(the_ptr5->type) == 0) {
+                if (the_ptr5->type != MSG_CAR_ACTION || the_ptr17->type != ACTION_WEATHER) {
                     goto delete;
                 }
             }

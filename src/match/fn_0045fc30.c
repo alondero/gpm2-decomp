@@ -11,6 +11,7 @@
 #include "text.h"
 #include "team.h"
 #include "chassis.h"
+#include "message_type.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -87,7 +88,7 @@ unsigned int copy_car_plans(int team, int seat, int other_team, int other_seat)
         }
         clear_car_report(other_team, other_seat);
         if (network.mode != 0) {
-            send_car_setup(0xfe, other_team, other_seat);
+            send_car_setup(TO_OTHERS, other_team, other_seat);
         }
     }
     return 1;

@@ -195,7 +195,7 @@ void race_page_action(void)
         update_race_panel(0x20, 1);
         if (network.mode != 0 && !((flag_is_set(4)) != 0)) {
             packet_2.car = 0;
-            packet_2.action = 0x6d;
+            packet_2.action = ACTION_RACE_SPEED;
             packet_2.race_speed = race_speed;
             send_packet(MSG_CAR_ACTION, 0, TO_OTHERS, 0, (int)&packet_2.car, 0xc);
         }

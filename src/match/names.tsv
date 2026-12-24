@@ -2574,9 +2574,7 @@ master_computer_name	0x0054b960	typed in control 0x3f0, Enter the master compute
 chat_type_window	0x0054b978	the other half MoveWindow places
 network_dde_library	0x0054b97c	LoadLibraryA of NDDEAPI.DLL
 join_dialog_proc	0x0054b980	DialogBoxParamA of dialog 0x68
-player_ready_data	0x0054b990	join dialog, sent with player_ready_string; the machine's name first
-player_ready_team	0x0054b9c2	the team in player_ready_data
-player_ready_difficulty	0x0054b9c6	difficulty_choice in player_ready_data
+player_ready	0x0054b990	struct player_ready in player_ready.h; join dialog, sent with player_ready_string
 typed_machine_name	0x0054b9d0	machine_name_dialog, control 0x3ed
 packet_topic_name	0x0054ba60	string 0x3b57, made into packet_topic
 freed_team	0x0054cb00	dde_callback, first_free_team

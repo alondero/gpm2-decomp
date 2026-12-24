@@ -5,6 +5,7 @@
 #include "text.h"
 #include "packet.h"
 #include "network.h"
+#include "player_ready.h"
 
 extern char app_title[];
 extern int connection_window;
@@ -25,7 +26,6 @@ extern int dde_topic;
 extern int team_names_used_string;
 extern int dde_queue_machine[];
 extern int team_name_string;
-extern int player_ready_team;
 extern int teams_topic;
 extern int freed_team;
 extern int own_machine;
@@ -135,7 +135,7 @@ int __stdcall dde_callback(int type, int format, int lparam, int topic, int item
                 own_machine = find_machine((int)computer_name);
                 network.player = link_machines[find_machine((int)computer_name)].player;
                 own_link_team = team_of_machine(own_machine);
-                player_ready_team = own_link_team;
+                player_ready.team = own_link_team;
                 break;
             }
         }
@@ -223,8 +223,8 @@ int __stdcall dde_callback(int type, int format, int lparam, int topic, int item
                 else {
                     if (DdeCmpStringHandles(item, player_ready_string) == 0) {
                         own_machine = find_machine(this_lparam);
-                        link_machines[own_machine].difficulty = *(int *)(this_lparam + 0x36);
-                        link_machines[own_machine].team = *(int *)(this_lparam + 0x32);
+                        link_machines[own_machine].difficulty = ((struct player_ready *)this_lparam)->difficulty;
+                        link_machines[own_machine].team = ((struct player_ready *)this_lparam)->team;
                     }
                     else {
                         if (DdeCmpStringHandles(item, test_connection_string) == 0) {

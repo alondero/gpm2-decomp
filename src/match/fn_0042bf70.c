@@ -9,9 +9,9 @@ extern char tick_cross_pictures[];
 extern short player_team;
 extern char menu_mode;
 extern unsigned char part_count[];
-extern int short_rating_bars[];
+extern char *short_rating_bars[];
 extern int rating_bars[];
-extern int long_rating_bars[];
+extern char *long_rating_bars[];
 extern int ability_names[];
 extern int morale_names[];
 extern int supplier_bars[];
@@ -81,7 +81,7 @@ void prepare_game_data(void)
     }
     for (i = 0; i < 5; i++) {
         strcpy(short_rating_bars[i], (int)whole_bar);
-        *(char *)(short_rating_bars[i] + i + 1) = 0;
+        short_rating_bars[i][i + 1] = 0;
         strcpy(morale_names[i], short_rating_bars[i]);
     }
     for (i = 0; i < 0xa; i++) {
@@ -90,7 +90,7 @@ void prepare_game_data(void)
         strcpy(supplier_bars[i], rating_bars[i]);
         strcpy(long_rating_bars[i], rating_bars[i]);
         for (j = 0; strlen(rating_bars[i]) > j; j++) {
-            *(char *)(long_rating_bars[i] + j) = *(char *)(long_rating_bars[i] + j) + 2;
+            long_rating_bars[i][j] = long_rating_bars[i][j] + 2;
         }
     }
     name_suppliers();

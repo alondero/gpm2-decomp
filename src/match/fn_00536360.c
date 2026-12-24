@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00536360.
 
 #include "network.h"
+#include "player_ready.h"
 
 extern char join_dialog_master_name[];
 extern int join_dialog_name_box;
@@ -12,9 +13,6 @@ extern int dde_request;
 extern int slave_leaving_string;
 extern int team_name_string;
 extern char master_computer_name[];
-extern char player_ready_data[];
-extern int player_ready_team;
-extern int player_ready_difficulty;
 extern int teams_topic;
 extern char computer_name[];
 extern int player_ready_string;
@@ -52,9 +50,9 @@ int __stdcall join_game_dialog(int handle, int message, int wparam, int lparam)
         if (link_machines[0].name[0] == 0) {
             break;
         }
-        player_ready_difficulty = difficulty_choice;
-        strcpy((int)player_ready_data, (int)computer_name);
-        DdeClientTransaction((int)player_ready_data, 0x3f, dde_conversation, player_ready_string, 1, 0x4090, -1, 0);
+        player_ready.difficulty = difficulty_choice;
+        strcpy((int)player_ready.computer, (int)computer_name);
+        DdeClientTransaction((int)&player_ready, 0x3f, dde_conversation, player_ready_string, 1, 0x4090, -1, 0);
         DdeClientTransaction(0, 0, dde_conversation, teams_topic, 1, 0x8048, -1, 0);
         if (dde_dialog_result != 0) {
             show_waiting_notice();
@@ -79,7 +77,7 @@ int __stdcall join_game_dialog(int handle, int message, int wparam, int lparam)
                 chosen_team_row = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
                 chosen_team_row = SendDlgItemMessageA(handle, 0x3f5, 0x150, chosen_team_row, 0);
                 FUN_00536cd0(uninitialised);
-                player_ready_team = chosen_team_row;
+                player_ready.team = chosen_team_row;
                 strcpy((int)text_2, (int)(short_team_names + chosen_team_row * 0xa));
                 DdeClientTransaction((int)text_2, lstrlenA((int)text_2) + 5, dde_conversation, team_name_string, 1, 0x4090, -1, 0);
                 break;

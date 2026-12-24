@@ -3,7 +3,7 @@
 
 extern int movie_x;
 extern int movie_y;
-extern int copy_movie_pixels(int, int, int, short);
+extern int copy_movie_pixels(int, int, char *, short);
 extern int repeat_movie_pixel(int, int, char, short);
 
 void draw_movie_line_changes(int pixels)
@@ -14,10 +14,10 @@ void draw_movie_line_changes(int pixels)
     short *pixels_7;
     int x;
     int y;
-    int pixels_2;
+    char *pixels_2;
 
     pixels_7 = (short *)pixels;
-    pixels_2 = (int)pixels_7 + 4;
+    pixels_2 = (char *)pixels_7 + 4;
     x = 0;
     y = 0;
     y = *pixels_7 + movie_y;
@@ -25,16 +25,16 @@ void draw_movie_line_changes(int pixels)
     change_count = *pixels_7;
     while (--change_count >= 0 && x < 0x280) {
         x = movie_x;
-        run_2 = *(char *)(pixels_2);
+        run_2 = *pixels_2;
         pixels_2++;
         while (run_2 > 0 && x < 0x280) {
-            x += *(unsigned char *)(pixels_2);
+            x += *(unsigned char *)pixels_2;
             pixels_2++;
-            count_2 = *(char *)(pixels_2);
+            count_2 = *pixels_2;
             pixels_2++;
             if (count_2 < 0) {
                 count_2 = -count_2;
-                repeat_movie_pixel(x, y, *(char *)(pixels_2++), count_2);
+                repeat_movie_pixel(x, y, *pixels_2++, count_2);
                 x += count_2;
                 run_2 = run_2 - 1;
             }

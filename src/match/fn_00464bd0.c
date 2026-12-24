@@ -32,7 +32,7 @@ void send_acquired_part(int team, char other_team, int component, char is_bought
             part_packet.team = other_team;
             part_packet.component = (char)component;
             for (i = 0; i < 0x10; i++) {
-                *(char *)((char *)part_packet.values + i) = teams[team].part_owned[component][i];
+                part_packet.values[i] = teams[team].part_owned[component][i];
             }
             send_packet(MSG_NEW_PARTS, 0, TO_OTHERS, 0, (int)&part_packet.is_bought, 0x13);
         }

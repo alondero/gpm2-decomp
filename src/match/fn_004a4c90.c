@@ -76,7 +76,7 @@ void race_announcement_page_action(void)
         draw_control(active_control, 0);
         if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
             the_data[0] = 0;
-            the_data[1] = 0x72;
+            the_data[1] = ACTION_STAGES_AND_DRAW;
             the_data[2] = (unsigned int)stages_to_play;
             the_data[3] = (unsigned int)session_type;
             for (target = 1; target < network.players; target = target + 1) {

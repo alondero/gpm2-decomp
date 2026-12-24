@@ -16,7 +16,7 @@
 #define ACTION_ORDERS 4                 /* orders, pace, fuel_mix and tyre_use */
 #define ACTION_PIT_REQUEST 5
 #define ACTION_FIT_PART 6               /* component, part */
-#define ACTION_CAR_SETUP 7              /* a whole setup; nothing sends it */
+#define ACTION_CAR_SETUP 7              /* a whole setup (send_car_setup) */
 #define ACTION_POSITION 8               /* nothing sends it */
 #define ACTION_DRIVER_AIDS 9
 #define ACTION_SHOW_PIT_STOPS 0x0a      /* stops the race clock and sends the pit stops page */
@@ -35,11 +35,11 @@
 #define ACTION_SPEED_SAMPLE 0x6a        /* sample_count, best_speed, lap_speed, track_position */
 #define ACTION_LAST_LAP 0x6b            /* position and time of the last lap */
 #define ACTION_STAGES 0x6c              /* stages_to_play, session_type */
-#define ACTION_RACE_SPEED 0x6d          /* nothing sends it */
+#define ACTION_RACE_SPEED 0x6d          /* race_page_key and race_page_action */
 #define ACTION_INCIDENT 0x6e            /* nothing sends it: report_incident sends ACTION_TWO_CARS_MESSAGE */
 #define ACTION_TWO_CARS_MESSAGE 0x6f
 #define ACTION_CAR_STATE 0x70           /* state, status */
-#define ACTION_STAGES_AND_DRAW 0x72     /* as ACTION_STAGES, and draws the phases of the race; nothing sends it */
+#define ACTION_STAGES_AND_DRAW 0x72     /* as ACTION_STAGES, and draws the phases of the race */
 #define ACTION_START_LIGHTS 0x73
 #define ACTION_PIT_REQUEST_DONE 0x74
 

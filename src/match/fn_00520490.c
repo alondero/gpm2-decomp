@@ -27,11 +27,11 @@ void compare_lap_zones(unsigned int faster, int car)
             (0 < cars[car].lap_speed[sample_o])) {
             lap_zone = cars[car].best_zone[sample_o];
             this_best_totals[lap_zone] =
-                this_best_totals[lap_zone] + (int)*(unsigned char *)((char *)((int)cars[car].best_speed) + sample_o);
+                this_best_totals[lap_zone] + (int)cars[car].best_speed[sample_o];
             best_count[lap_zone] = best_count[lap_zone] + 1;
             lap_zone = cars[car].lap_zone[sample_o];
             lap_total[lap_zone] =
-                lap_total[lap_zone] + (int)*(unsigned char *)((char *)((int)cars[car].lap_speed) + sample_o);
+                lap_total[lap_zone] + (int)cars[car].lap_speed[sample_o];
             lap_counts[lap_zone] = lap_counts[lap_zone] + 1;
         }
     }

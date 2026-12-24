@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "message_type.h"
+#include "race_action.h"
 
 int pack_car_setup();
 int send_packet();
@@ -15,7 +16,7 @@ void send_car_setup(int target, int team, int seat)
     the_data = (int)data;
     if (network.mode != 0) {
         *(int *)&data[0] = 0;
-        *(int *)&data[4] = 7;
+        *(int *)&data[4] = ACTION_CAR_SETUP;
         *(int *)&data[8] = team;
         *(int *)&data[12] = seat;
         the_data = pack_car_setup(&data[16], team, seat);

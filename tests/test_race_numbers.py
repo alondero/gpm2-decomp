@@ -89,3 +89,24 @@ def test_no_page_is_shown_by_number():
             body = code[start:match_variables.closing(code, code.index("{", start))]
             found += [(name, label) for label in re.findall(r"case %s:" % NUMBER, body)]
     assert found == []
+
+
+def test_no_packet_carries_a_race_action_as_a_number():
+    """Some code fills the packet itself: the car, then the action in the second word."""
+    second = r"(?:\w+\.action|\w+\[1\]|\*\(int \*\)&\w+\[4\]) = ([^;]+);"
+    found = []
+    for name, _, code in sources():
+        if re.search(r"send_packet\(MSG_(?:KEPT_)?CAR_ACTION\b", code):
+            values = re.findall(second, code)
+            assert values, name
+            found += [(name, value) for value in values if not re.match(r"ACTION_|action$", value)]
+    assert found == []
+
+
+def test_an_action_that_nothing_sends_is_sent_nowhere():
+    header = (match.SRC / "race_action.h").read_text(encoding="utf-8")
+    unsent = re.findall(r"#define (ACTION_\w+) [^\n]*nothing sends it", header)
+    handled = r"case %s:"
+    found = [(name, action) for name, _, code in sources() for action in unsent
+             if len(re.findall(r"\b%s\b" % action, code)) > len(re.findall(handled % action, code))]
+    assert found == []
