@@ -1,14 +1,13 @@
 # Next session: build the program without parts of the original
 
-All 2,277 game functions are exact C (1,262,717 bytes), and the readability phase closed on 2026-12-24. What is left of M7 in `docs/ROADMAP.md` is stage 2: `python tools/relink.py --strict` links every function from C and reproduces `.text` and `.data`, whose starting values are C in `src/data/` (`python tools/match_data.py check`). It still takes the import table (`.idata`) and the C runtime and import tail behind the game code from scaffolds made from the oracle.
+All 2,277 game functions are exact C (1,262,717 bytes). `python tools/relink.py --strict` links every function from C and reproduces `.text`, `.data` and `.idata`. The import table is no longer copied: `imports.obj` is built from the period import libraries' member data, with oracle layout facts used only for ordering. The C runtime and import-tail code behind the game code still come from a scaffold made from the oracle.
 
 ## Do these, in order
 
-1. **Import table.** Let the linker make `.idata` from the import libraries in `toolchain/msvc20/LIB`.
-2. **Runtime tail.** Link the C runtime from the library of the original compiler and compare it with the oracle's bytes, with its variables from 0x0071eab0 on.
-3. **Variables without a starting value.** `.bss` is only addresses in the relink; give each variable there a C definition, as `src/data/` does for the others.
-4. **Read-only section.** `.rdata` has 336 bytes, and the relink neither compares it nor reports what it copies: the debug directory, a few `double` constants, one GUID and a copyright line. Find where each belongs.
-5. **Resources.** Write a tool that reads the text resources, dialogs, menus, icons and `tag_player_picture` from `GPM2/GPM2.EXE` at build time. What may be committed is in `AGENTS.md`, "Licence boundary".
+1. **Runtime tail.** Link the C runtime from the library of the original compiler and compare it with the oracle's bytes, with its variables from 0x0071eab0 on. This also has to replace the import-thunk part of `tail.obj` without disturbing the exact import table.
+2. **Variables without a starting value.** `.bss` is only addresses in the relink; give each variable there a C definition, as `src/data/` does for the others.
+3. **Read-only section.** `.rdata` has 336 bytes, and the relink neither compares it nor reports what it copies: the debug directory, a few `double` constants, one GUID and a copyright line. Find where each belongs.
+4. **Resources.** Write a tool that reads the text resources, dialogs, menus, icons and `tag_player_picture` from `GPM2/GPM2.EXE` at build time. What may be committed is in `AGENTS.md`, "Licence boundary".
 
 Measure each step with `python tools/relink.py --strict`, and add a test for each new rule. Keep `python tools/match.py check` at 0 failures and end with `python tools/verify.py --fast` green. The modern port (M8) starts after this.
 

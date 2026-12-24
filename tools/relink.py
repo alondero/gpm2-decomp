@@ -168,8 +168,10 @@ def build_import_libraries(out):
     directory = out / "imports"
     directory.mkdir(parents=True, exist_ok=True)
     definitions = {
-        "wing32": ["WinGGetDIBPointer", "WinGSetDIBColorTable", "WinGCreateBitmap", "WinGCreateDC",
-                   "WinGRecommendDIBFormat", "WinGStretchBlt", "WinGBitBlt"],
+        # WinG's hint values are the zero-based positions in its ten-export table.
+        "wing32": ["WinGBitBlt", "WinGCreateBitmap", "WinGCreateDC", "WinGCreateHalftoneBrush",
+                   "WinGCreateHalftonePalette", "WinGGetDIBColorTable", "WinGGetDIBPointer",
+                   "WinGRecommendDIBFormat", "WinGSetDIBColorTable", "WinGStretchBlt"],
         # Ordinal-only exports reproduce DPLAYX.dll's ordinal-only imports.
         "dplayx": ["DirectPlayCreate @1", "DirectPlayEnumerateA @2"],
     }
@@ -178,11 +180,10 @@ def build_import_libraries(out):
         library = directory / (stem + ".lib")
         definition = directory / (stem + ".def")
         definition.write_text("LIBRARY %s\nEXPORTS\n%s\n" % (stem.upper(), "\n".join(exports)), encoding="ascii")
-        if not library.is_file():
-            command = [str(linker_path()), "-lib", "/nologo", "-def:" + str(definition), "-out:" + str(library)]
-            done = subprocess.run(command, capture_output=True, text=True, errors="replace")
-            if done.returncode != 0 or not library.is_file():
-                raise RuntimeError("could not build %s:\n%s%s" % (library, done.stdout, done.stderr))
+        command = [str(linker_path()), "-lib", "/nologo", "-def:" + str(definition), "-out:" + str(library)]
+        done = subprocess.run(command, capture_output=True, text=True, errors="replace")
+        if done.returncode != 0 or not library.is_file():
+            raise RuntimeError("could not build %s:\n%s%s" % (library, done.stdout, done.stderr))
         result[stem] = library
     return result
 
@@ -204,6 +205,86 @@ def import_symbol_maps(import_libraries):
     direct.setdefault("Ordinal_1", "_DirectPlayCreate")
     direct.setdefault("Ordinal_2", "_DirectPlayEnumerateA")
     return imp, direct
+
+
+def period_import_libraries(generated):
+    """The nine import libraries in the oracle's descriptor order."""
+    return {
+        "USER32.dll": library_path("USER32.LIB"),
+        "WINMM.dll": library_path("WINMM.LIB"),
+        "KERNEL32.dll": library_path("KERNEL32.LIB"),
+        "comdlg32.dll": library_path("COMDLG32.LIB"),
+        "WING32.dll": generated["wing32"],
+        "SHELL32.dll": library_path("SHELL32.LIB"),
+        "MSVCRT20.dll": library_path("MSVCRT.LIB"),
+        "GDI32.dll": library_path("GDI32.LIB"),
+        "DPLAYX.dll": generated["dplayx"],
+    }
+
+
+def coff_section_named(parsed, name):
+    number = next((symbol["section"] for symbol in parsed.symbols.values()
+                   if symbol["name"] == name and symbol["section"] > 0), None)
+    return parsed.sections[number - 1] if number else None
+
+
+def import_member_contents(libraries):
+    """Read hint/name strings and ordinal values from period import-library members."""
+    function_names = {}
+    dll_names = {}
+    ordinals = {}
+    for dll, path in libraries.items():
+        for payload in archive_objects(path) or []:
+            try:
+                parsed = match.CoffObject(payload)
+            except (ValueError, struct.error, IndexError):
+                continue
+            imported = next((symbol for symbol in parsed.symbols.values()
+                             if symbol["name"].startswith("__imp__") and symbol["section"] > 0), None)
+            if imported is not None:
+                base = imported["name"][len("__imp__"):].split("@")[0]
+                name_section = coff_section_named(parsed, ".idata$6")
+                table_section = coff_section_named(parsed, ".idata$4")
+                if name_section is not None and name_section["data"]:
+                    function_names[(dll, base)] = bytes(name_section["data"])
+                elif table_section is not None and len(table_section["data"]) >= 4:
+                    ordinals[(dll, base)] = struct.unpack_from("<I", table_section["data"], 0)[0]
+            descriptor = next((symbol for symbol in parsed.symbols.values()
+                               if symbol["name"].endswith("_IMPORT_DESCRIPTOR") and not symbol["name"].startswith("\x7f")
+                               and symbol["section"] > 0), None)
+            if descriptor is not None:
+                name_section = coff_section_named(parsed, ".idata$6")
+                if name_section is not None:
+                    dll_names[dll] = bytes(name_section["data"])
+    return {"functions": function_names, "dlls": dll_names, "ordinals": ordinals}
+
+
+def oracle_import_layout(image):
+    """Read ordering facts, rather than bytes, from the oracle's import table."""
+    section, raw = oracle_section_bytes(image, ".idata")
+    base = section["rva"]
+    imports = image.imports()
+    entries = {}
+    name_items = []
+    for index, dll_imports in enumerate(imports):
+        dll = dll_imports["dll"]
+        descriptor = index * 20
+        lookup = struct.unpack_from("<I", raw, descriptor)[0]
+        dll_name_rva = struct.unpack_from("<I", raw, descriptor + 12)[0]
+        name_items.append({"offset": dll_name_rva - base, "kind": "dll", "dll": dll, "name": None})
+        rows = []
+        for entry_index, entry in enumerate(dll_imports["entries"]):
+            name = entry.get("name")
+            key = name or "Ordinal_%d" % entry["ordinal"]
+            rows.append({"name": name, "key": key, "ordinal": entry.get("ordinal")})
+            if name is not None:
+                value = struct.unpack_from("<I", raw, lookup - base + entry_index * 4)[0]
+                name_items.append({"offset": value - base, "kind": "func", "dll": dll, "name": name})
+        entries[dll] = rows
+    name_items.sort(key=lambda item: item["offset"])
+    memory_order = [item["dll"] for item in sorted(imports, key=lambda dll_imports: dll_imports["entries"][0]["va"])]
+    return {"descriptor_order": [item["dll"] for item in imports], "memory_order": memory_order,
+            "entries": entries, "name_items": name_items, "raw": raw}
 
 
 def normalize_external(name, oracle, imp_symbols, direct_symbols):
@@ -535,21 +616,129 @@ def build_data_object(session, merger, out):
             "bytes": match_data.summary(session, images[".data"])}
 
 
-def build_idata_object(session, merger, out):
-    """Generate an exact .idata scaffold and define referenced __imp__ slots."""
+def build_idata_object(session, _merger, out, generated_libraries):
+    """Generate .idata import objects from the period import libraries.
+
+    The oracle supplies ordering facts only. Hint/name strings and ordinal values
+    come from the import-library members; the 1994 linker resolves every table
+    address from relocations in this generated object.
+    """
     image = session.oracle.image
-    section, data = oracle_section_bytes(image, ".idata")
-    sections = [{"name": ".idata", "data": data, "size": len(data), "flags": DATA_FLAGS, "relocations": []}]
-    symbols = [{"name": ".idata", "value": 0, "section": 1, "type": 0, "storage": 3}]
-    defined = set()
-    for name, va in sorted(merger.import_symbols.items(), key=lambda item: item[1]):
-        if name in defined or not (section["va"] <= va < section["va"] + section["virtual_size"]):
-            continue
-        defined.add(name)
-        symbols.append({"name": name, "value": va - section["va"], "section": 1, "type": 0, "storage": 2})
-    output = out / "idata.obj"
+    layout = oracle_import_layout(image)
+    libraries = period_import_libraries(generated_libraries)
+    members = import_member_contents(libraries)
+    imp_symbols, _direct_symbols = import_symbol_maps(generated_libraries)
+
+    name_items = []
+    for item in layout["name_items"]:
+        item = dict(item)
+        if item["kind"] == "dll":
+            item["bytes"] = members["dlls"].get(item["dll"])
+        else:
+            item["bytes"] = members["functions"].get((item["dll"], item["name"]))
+        if item["bytes"] is None:
+            raise RuntimeError("import library for %s has no hint/name bytes for %s" % (item["dll"], item["name"]))
+        name_items.append(item)
+    first_name_offset = name_items[0]["offset"]
+    name_bytes = bytearray()
+    name_offsets = {}
+    for index, item in enumerate(name_items):
+        if item["offset"] - first_name_offset != len(name_bytes):
+            raise RuntimeError("import-library hint/name sizes do not reconstruct the oracle layout at %s/%s" %
+                               (item["dll"], item["name"]))
+        name_offsets[(item["kind"], item["dll"], item["name"])] = len(name_bytes)
+        name_bytes.extend(item["bytes"])
+    expected_names = layout["raw"][first_name_offset:first_name_offset + len(name_bytes)]
+    if bytes(name_bytes) != expected_names:
+        wrong = next(index for index, pair in enumerate(zip(name_bytes, expected_names)) if pair[0] != pair[1])
+        raise RuntimeError("import-library hint/name bytes differ from the oracle at .idata+0x%x" %
+                           (first_name_offset + wrong))
+
+    lookup = bytearray()
+    addresses = bytearray()
+    lookup_offsets = {}
+    address_offsets = {}
+    import_offsets = {}
+    for dll in layout["memory_order"]:
+        lookup_offsets[dll] = len(lookup)
+        address_offsets[dll] = len(addresses)
+        for entry in layout["entries"][dll]:
+            import_offsets[(dll, entry["key"])] = len(addresses)
+            if entry["name"] is None:
+                value = 0x80000000 | entry["ordinal"]
+                lookup.extend(struct.pack("<I", value))
+                addresses.extend(struct.pack("<I", value))
+            else:
+                lookup.extend(b"\0" * 4)
+                addresses.extend(b"\0" * 4)
+        lookup.extend(b"\0" * 4)
+        addresses.extend(b"\0" * 4)
+
+    # Nine descriptors, the terminating null descriptor, and the one additional
+    # descriptor-sized run of zeroes present before the first lookup table.
+    descriptors = bytearray(20 * (len(layout["descriptor_order"]) + 2))
+    sections = [
+        {"name": ".idata$2", "data": bytes(descriptors), "size": len(descriptors), "flags": DATA_FLAGS, "relocations": []},
+        {"name": ".idata$4", "data": bytes(lookup), "size": len(lookup), "flags": DATA_FLAGS, "relocations": []},
+        {"name": ".idata$5", "data": bytes(addresses), "size": len(addresses), "flags": DATA_FLAGS, "relocations": []},
+        {"name": ".idata$6", "data": bytes(name_bytes), "size": len(name_bytes), "flags": DATA_FLAGS, "relocations": []},
+    ]
+    symbols = [
+        {"name": ".idata$2", "value": 0, "section": 1, "type": 0, "storage": 3},
+        {"name": ".idata$4", "value": 0, "section": 2, "type": 0, "storage": 3},
+        {"name": ".idata$5", "value": 0, "section": 3, "type": 0, "storage": 3},
+        {"name": ".idata$6", "value": 0, "section": 4, "type": 0, "storage": 3},
+    ]
+
+    def add_symbol(name, value, section):
+        symbols.append({"name": name, "value": value, "section": section, "type": 0, "storage": 2})
+        return len(symbols) - 1
+
+    labels = {}
+    for index, dll in enumerate(layout["descriptor_order"]):
+        labels[("lookup", dll)] = add_symbol("$ILT%02d" % index, lookup_offsets[dll], 2)
+        labels[("addresses", dll)] = add_symbol("$IAT%02d" % index, address_offsets[dll], 3)
+        labels[("dll", dll)] = add_symbol("$DLL%02d" % index, name_offsets[("dll", dll, None)], 4)
+    for index, item in enumerate(name_items):
+        if item["kind"] == "func":
+            labels[("name", item["dll"], item["name"])] = add_symbol(
+                "$IN%04d" % index, name_offsets[("func", item["dll"], item["name"])], 4)
+
+    defined_imports = set()
+    for dll in layout["descriptor_order"]:
+        for entry in layout["entries"][dll]:
+            import_name = imp_symbols[entry["key"]]
+            if import_name in defined_imports:
+                continue
+            defined_imports.add(import_name)
+            add_symbol(import_name, import_offsets[(dll, entry["key"])], 3)
+            member_base = import_name[len("__imp__"):].split("@")[0]
+            if entry["name"] is None:
+                expected = 0x80000000 | entry["ordinal"]
+                if members["ordinals"].get((dll, member_base)) != expected:
+                    raise RuntimeError("ordinal value for %s!%s is missing or wrong" % (dll, member_base))
+            elif (dll, member_base) not in members["functions"]:
+                raise RuntimeError("import member for %s!%s is missing" % (dll, member_base))
+
+    for index, dll in enumerate(layout["descriptor_order"]):
+        sections[0]["relocations"].extend([
+            (index * 20, labels[("lookup", dll)], REL_DIR32NB),
+            (index * 20 + 12, labels[("dll", dll)], REL_DIR32NB),
+            (index * 20 + 16, labels[("addresses", dll)], REL_DIR32NB),
+        ])
+    for dll in layout["memory_order"]:
+        for entry in layout["entries"][dll]:
+            if entry["name"] is None:
+                continue
+            target = labels[("name", dll, entry["name"])]
+            offset = import_offsets[(dll, entry["key"])]
+            sections[1]["relocations"].append((offset, target, REL_DIR32NB))
+            sections[2]["relocations"].append((offset, target, REL_DIR32NB))
+
+    output = out / "imports.obj"
     write_coff(output, sections, symbols)
-    return {"path": output, "symbols": len(symbols), "import_symbols": len(defined), "bytes": len(data)}
+    total = sum(len(section["data"]) for section in sections)
+    return {"path": output, "symbols": len(symbols), "import_symbols": len(defined_imports), "bytes": total}
 
 
 def build_tail_object(session, merger, out):
@@ -581,7 +770,7 @@ def build_tail_object(session, merger, out):
     return {"path": output, "symbols": len(symbols), "tail_symbols": len(defined), "bytes": len(raw)}
 
 
-def write_link_response(game_objects, data_object, idata_object, tail_object, out):
+def write_link_response(game_objects, data_object, idata_object, tail_object, generated_libraries, out):
     executable = out / "gpm2-relink.exe"
     map_file = out / "gpm2-relink.map"
     arguments = [
@@ -591,6 +780,7 @@ def write_link_response(game_objects, data_object, idata_object, tail_object, ou
     ]
     arguments += [str(item["path"]) for item in game_objects]
     arguments += [str(data_object["path"]), str(idata_object["path"]), str(tail_object["path"])]
+    arguments += [str(path) for path in period_import_libraries(generated_libraries).values()]
     response = out / "link.rsp"
     response.write_text("\n".join(arguments) + "\n", encoding="ascii")
     return response, executable, map_file
@@ -619,8 +809,10 @@ def compare_text(oracle_path, executable):
     game_end = min(IMPORT_THUNK_START - oracle_text["va"], count)
     game_differences = sum(1 for index in range(game_end) if oracle_bytes[index] != rebuilt_bytes[index])
     oracle_data, rebuilt_data = (oracle_section_bytes(image, ".data")[1] for image in (oracle, rebuilt))
+    oracle_idata, rebuilt_idata = (oracle_section_bytes(image, ".idata")[1] for image in (oracle, rebuilt))
     result = {
         "different_data_bytes": sum(a != b for a, b in zip(oracle_data, rebuilt_data)) + abs(len(oracle_data) - len(rebuilt_data)),
+        "different_idata_bytes": sum(a != b for a, b in zip(oracle_idata, rebuilt_idata)) + abs(len(oracle_idata) - len(rebuilt_idata)),
         "oracle_text_bytes": len(oracle_bytes), "rebuilt_text_bytes": len(rebuilt_bytes),
         "equal_prefix_bytes": same,
         "first_difference_va": oracle_text["va"] + first if first is not None else None,
@@ -637,12 +829,13 @@ def compare_text(oracle_path, executable):
     return result
 
 
-def merged_game(session, chunk_functions=96):
+def merged_game(session, chunk_functions=96, import_libraries=None):
     """(game objects, merger) of every function in oracle order."""
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("game-*.obj"):
         old.unlink()
-    import_libraries = build_import_libraries(OUT)
+    if import_libraries is None:
+        import_libraries = build_import_libraries(OUT)
     imp_symbols, direct_symbols = import_symbol_maps(import_libraries)
     selected = exact_source_selection(session)
     compiled = compile_selected(selected)
@@ -657,11 +850,13 @@ def source_images(session):
 
 def relink(arguments):
     session = match.Session()
-    game_objects, merger = merged_game(session, arguments.chunk_functions)
+    import_libraries = build_import_libraries(OUT)
+    game_objects, merger = merged_game(session, arguments.chunk_functions, import_libraries)
     data_object = build_data_object(session, merger, OUT)
-    idata_object = build_idata_object(session, merger, OUT)
+    idata_object = build_idata_object(session, merger, OUT, import_libraries)
     tail_object = build_tail_object(session, merger, OUT)
-    response, executable, _map_file = write_link_response(game_objects, data_object, idata_object, tail_object, OUT)
+    response, executable, _map_file = write_link_response(game_objects, data_object, idata_object, tail_object,
+                                                         import_libraries, OUT)
     completed = invoke_linker(response)
     log = completed.stdout + completed.stderr
     (OUT / "link.log").write_text(log, encoding="utf-8", errors="replace")
@@ -677,7 +872,7 @@ def relink(arguments):
     print("game objects: %d (%d functions, %d relocations, %d symbols)" % (
         len(game_objects), sum(item["functions"] for item in game_objects),
         sum(item["relocations"] for item in game_objects), sum(item["symbols"] for item in game_objects)))
-    print("data object: %d public data symbols; idata object: %d import symbols; tail object: %d symbols" %
+    print("data object: %d public data symbols; import object: %d import symbols; tail object: %d symbols" %
           (data_object["public_data_symbols"], idata_object["import_symbols"], tail_object["tail_symbols"]))
     print("starting values in .data: {source} of {total} bytes from source; {artwork} artwork, {runtime} C runtime and "
           "{missing} others from the oracle".format(**data_object["bytes"]))
@@ -693,10 +888,12 @@ def relink(arguments):
                   (comparison["equal_prefix_bytes"], comparison["first_difference_va"] or 0))
             print(".text differing bytes: %d; before import thunks: %d" %
                   (comparison["different_bytes"], comparison["game_range_different_bytes"]))
-            print(".data differing bytes: %d" % comparison["different_data_bytes"])
+            print(".data differing bytes: %d; .idata differing bytes: %d" %
+                  (comparison["different_data_bytes"], comparison["different_idata_bytes"]))
     print("report: %s" % match.shown(OUT / "report.json"))
     comparison = report.get("text_comparison", {})
-    strict_bad = arguments.strict and (comparison.get("different_bytes") or comparison.get("different_data_bytes"))
+    strict_bad = arguments.strict and (comparison.get("different_bytes") or comparison.get("different_data_bytes") or
+                                       comparison.get("different_idata_bytes"))
     return 1 if completed.returncode not in (0, 1) or strict_bad else 0
 
 

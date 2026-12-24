@@ -72,6 +72,7 @@ def test_oracle_order_relink_reproduces_the_whole_text_section():
     assert comparison["different_bytes"] == 0
     assert comparison["game_range_different_bytes"] == 0
     assert comparison["different_data_bytes"] == 0
+    assert comparison["different_idata_bytes"] == 0
     # Only the C runtime and one picture still come from the oracle; this number may only fall.
     assert report["data_object"]["bytes"]["missing"] == 0
     sections = {entry["name"]: entry for entry in comparison["sections"]}
@@ -80,7 +81,20 @@ def test_oracle_order_relink_reproduces_the_whole_text_section():
     assert (sections[".rdata"]["va"], sections[".rdata"]["virtual_size"]) == (0x00714000, 0x150)
     assert (sections[".data"]["va"], sections[".data"]["virtual_size"]) == (0x00715000, 0xAA60)
     assert (sections[".idata"]["va"], sections[".idata"]["virtual_size"]) == (0x00720000, 0x1828)
-    assert PEImage(ROOT / "build" / "relink" / "gpm2-relink.exe").entry_va == 0x00539D08
+    rebuilt = PEImage(ROOT / "build" / "relink" / "gpm2-relink.exe")
+    assert rebuilt.entry_va == 0x00539D08
+
+    def section_bytes(image, name):
+        section = next(entry for entry in image.sections if entry["name"] == name)
+        return image.data[section["raw_offset"]:section["raw_offset"] + section["virtual_size"]]
+
+    assert section_bytes(rebuilt, ".idata") == section_bytes(PEImage(match.ORACLE), ".idata")
+    response = (ROOT / "build" / "relink" / "link.rsp").read_text(encoding="utf-8")
+    inputs = [line.lower() for line in response.splitlines() if line]
+    assert not any(line.endswith("idata.obj") for line in inputs)
+    for library in ("user32.lib", "winmm.lib", "kernel32.lib", "comdlg32.lib", "wing32.lib",
+                    "shell32.lib", "msvcrt.lib", "gdi32.lib", "dplayx.lib"):
+        assert any(line.endswith(library) for line in inputs)
     log = (ROOT / "build" / "relink" / "link.log").read_text(encoding="utf-8")
     assert "unresolved external" not in log
     assert "INTERNAL ERROR" not in log
