@@ -71,6 +71,9 @@ def test_oracle_order_relink_reproduces_the_whole_text_section():
     comparison = report["text_comparison"]
     assert comparison["different_bytes"] == 0
     assert comparison["game_range_different_bytes"] == 0
+    assert comparison["different_data_bytes"] == 0
+    # Only the C runtime and one picture still come from the oracle; this number may only fall.
+    assert report["data_object"]["bytes"]["missing"] == 0
     sections = {entry["name"]: entry for entry in comparison["sections"]}
     assert (sections[".text"]["va"], sections[".text"]["virtual_size"]) == (0x00401000, 0x13CB4A)
     assert (sections[".bss"]["va"], sections[".bss"]["virtual_size"]) == (0x0053E000, 0x1D5E88)

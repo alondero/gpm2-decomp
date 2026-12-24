@@ -294,6 +294,7 @@ class Merger:
         self.import_symbols = {}
         self.literal_names = {}
         self.literal_addresses = {}
+        self.literal_bytes = {}
         self.literal_counter = 0
         self.label_counter = 0
         self.needed_data_symbols = {}
@@ -418,6 +419,11 @@ class Merger:
                                                  (object_path.name, symbol["name"], site))
                             target_va = 0
                         name = self.literal_symbol(target_va)
+                        stop = min((item["value"] for item in parsed["symbols"] if item["section"] == symbol["section"]
+                                    and item["value"] > symbol["value"]), default=target_section["size"])
+                        content = target_section["data"][symbol["value"]:stop]
+                        if len(content) > len(self.literal_bytes.get(target_va, b"")):
+                            self.literal_bytes[target_va] = content
                         data_symbol_map[old_index] = add_external(name)
                     new_index = data_symbol_map[old_index]
                 else:
@@ -466,11 +472,20 @@ def data_object_path(out):
 
 
 def build_data_object(session, merger, out):
-    """Generate bss/rdata/data bytes and public data symbols at oracle offsets."""
+    """Generate bss/rdata/data bytes and public data symbols at oracle offsets.
+
+    The bytes come from src/data/ and from the literals in src/match/; only what neither gives is copied from the oracle.
+    """
+    from tools import match_data
     image = session.oracle.image
+    images, problems = match_data.images(session, merger.literal_bytes)
+    if problems:
+        raise RuntimeError("src/data/ is not exact: " + problems[0])
     bss_section, _bss = oracle_section_bytes(image, ".bss")
-    rdata_section, rdata = oracle_section_bytes(image, ".rdata")
-    data_section, data = oracle_section_bytes(image, ".data")
+    rdata_section, _rdata = oracle_section_bytes(image, ".rdata")
+    data_section, _data = oracle_section_bytes(image, ".data")
+    rdata, data = (bytes(a if known else b for a, b, known in zip(images[name].data, images[name].original, images[name].known))
+                   for name in (".rdata", ".data"))
     sections = [
         {"name": ".bss", "data": None, "size": bss_section["virtual_size"], "flags": BSS_FLAGS, "relocations": []},
         {"name": ".rdata", "data": rdata, "size": len(rdata), "flags": RDATA_FLAGS, "relocations": []},
@@ -497,9 +512,27 @@ def build_data_object(session, merger, out):
         define(name, va)
     for name, va in sorted(merger.literal_addresses.items(), key=lambda item: item[1]):
         define(name, va)
+    # A pointer that a source gives is a relocation, so the linker lists it in .reloc as it did for the original.
+    section_index = {entry[2]: entry[2] - 1 for entry in ranges}
+    functions = {}
+    data = bytearray(data)
+    for va, target in sorted(images[".data"].pointers.items()):
+        hit = next((entry for entry in ranges if entry[0] <= target < entry[1]), None)
+        if hit:
+            index, addend = section_index[hit[2]], target - hit[3]
+        else:
+            name = merger.defined_names[target]
+            if name not in functions:
+                functions[name] = len(symbols)
+                symbols.append({"name": name, "value": 0, "section": 0, "type": 0x20, "storage": 2})
+            index, addend = functions[name], 0
+        struct.pack_into("<I", data, va - data_section["va"], addend)
+        sections[2]["relocations"].append((va - data_section["va"], index, REL_DIR32))
+    sections[2]["data"] = bytes(data)
     output = data_object_path(out)
     write_coff(output, sections, symbols)
-    return {"path": output, "symbols": len(symbols), "public_data_symbols": len(defined)}
+    return {"path": output, "symbols": len(symbols), "public_data_symbols": len(defined),
+            "bytes": match_data.summary(session, images[".data"])}
 
 
 def build_idata_object(session, merger, out):
@@ -585,7 +618,9 @@ def compare_text(oracle_path, executable):
     differences = sum(1 for index in range(count) if oracle_bytes[index] != rebuilt_bytes[index])
     game_end = min(IMPORT_THUNK_START - oracle_text["va"], count)
     game_differences = sum(1 for index in range(game_end) if oracle_bytes[index] != rebuilt_bytes[index])
+    oracle_data, rebuilt_data = (oracle_section_bytes(image, ".data")[1] for image in (oracle, rebuilt))
     result = {
+        "different_data_bytes": sum(a != b for a, b in zip(oracle_data, rebuilt_data)) + abs(len(oracle_data) - len(rebuilt_data)),
         "oracle_text_bytes": len(oracle_bytes), "rebuilt_text_bytes": len(rebuilt_bytes),
         "equal_prefix_bytes": same,
         "first_difference_va": oracle_text["va"] + first if first is not None else None,
@@ -602,8 +637,8 @@ def compare_text(oracle_path, executable):
     return result
 
 
-def relink(arguments):
-    session = match.Session()
+def merged_game(session, chunk_functions=96):
+    """(game objects, merger) of every function in oracle order."""
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("game-*.obj"):
         old.unlink()
@@ -611,8 +646,18 @@ def relink(arguments):
     imp_symbols, direct_symbols = import_symbol_maps(import_libraries)
     selected = exact_source_selection(session)
     compiled = compile_selected(selected)
-    game_objects, merger = build_game_objects(session, compiled, selected, OUT, imp_symbols, direct_symbols,
-                                              arguments.chunk_functions)
+    return build_game_objects(session, compiled, selected, OUT, imp_symbols, direct_symbols, chunk_functions)
+
+
+def source_images(session):
+    """The initialised sections as the sources give them (match_data.images)."""
+    from tools import match_data
+    return match_data.images(session, merged_game(session)[1].literal_bytes)
+
+
+def relink(arguments):
+    session = match.Session()
+    game_objects, merger = merged_game(session, arguments.chunk_functions)
     data_object = build_data_object(session, merger, OUT)
     idata_object = build_idata_object(session, merger, OUT)
     tail_object = build_tail_object(session, merger, OUT)
@@ -634,6 +679,8 @@ def relink(arguments):
         sum(item["relocations"] for item in game_objects), sum(item["symbols"] for item in game_objects)))
     print("data object: %d public data symbols; idata object: %d import symbols; tail object: %d symbols" %
           (data_object["public_data_symbols"], idata_object["import_symbols"], tail_object["tail_symbols"]))
+    print("starting values in .data: {source} of {total} bytes from source; {artwork} artwork, {runtime} C runtime and "
+          "{missing} others from the oracle".format(**data_object["bytes"]))
     print("linker exit: %s (log: %s)" % (completed.returncode, match.shown(OUT / "link.log")))
     if "INTERNAL ERROR" in log:
         print("linker internal error; see link.log")
@@ -646,8 +693,10 @@ def relink(arguments):
                   (comparison["equal_prefix_bytes"], comparison["first_difference_va"] or 0))
             print(".text differing bytes: %d; before import thunks: %d" %
                   (comparison["different_bytes"], comparison["game_range_different_bytes"]))
+            print(".data differing bytes: %d" % comparison["different_data_bytes"])
     print("report: %s" % match.shown(OUT / "report.json"))
-    strict_bad = arguments.strict and report.get("text_comparison", {}).get("different_bytes")
+    comparison = report.get("text_comparison", {})
+    strict_bad = arguments.strict and (comparison.get("different_bytes") or comparison.get("different_data_bytes"))
     return 1 if completed.returncode not in (0, 1) or strict_bad else 0
 
 

@@ -110,4 +110,4 @@ BuildMesh worktree hydration is defined in `.worktreeinclude` and documented in 
 
 The reconstructed source, compatibility tooling, tests and documentation in this repository are available under the MIT licence; see `LICENSE`.
 
-That licence applies only to new reconstruction work. It does not apply to the original Grand Prix Manager 2 executable, media, artwork, databases or other game content. Those files are excluded from the repository and must be supplied locally by the user.
+That licence applies only to new reconstruction work. It does not cover the tables and names in `src/data/`, which are reconstructed from the original program (see `src/data/README.md`). It does not apply to the original Grand Prix Manager 2 executable, media, artwork, databases or other game content. Those files are excluded from the repository and must be supplied locally by the user.

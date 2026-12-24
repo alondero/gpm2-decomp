@@ -26,7 +26,7 @@ Work any function the decompiler cannot finish with `match.py lines` (difference
 - Ghidra pseudocode is a hypothesis. A function is proven when `tools/match.py` reports it EXACT; behavioural claims outside matched code are proven by oracle-byte checks in `tests/test_community_claims.py`.
 - Preserve original arithmetic, ordering, layout, randomness, calling behaviour and observable bugs. Unknown behaviour stays unknown.
 - State whether addresses are virtual addresses, relative virtual addresses or file offsets.
-- Supplied game content, generated Ghidra data, extracted artwork, runtime copies, generated binaries and local machine configuration stay out of Git.
+- Supplied game content (see "Licence boundary" for the tables that are allowed), generated Ghidra data, extracted artwork, runtime copies, generated binaries and local machine configuration stay out of Git.
 - Files under `GPM2/` are read-only inputs.
 - Before handoff, run `python tools/verify.py --fast`; the required result is a line starting `verification green`. When anything outside `src/match/` and documents changed it runs the full gate, whose result is `verification green: python compile, shim build, native shim test, Python tests`.
 - Commit and push verified work at the end of every session unless the user explicitly directs otherwise.
@@ -39,4 +39,12 @@ BuildMesh hydrates ignored local inputs through `.worktreeinclude`. Stay inside 
 
 ## Licence boundary
 
-The MIT licence applies only to new reconstruction source, tooling, tests and documentation. It does not apply to original Grand Prix Manager 2 content.
+The MIT licence applies only to new reconstruction source, tooling, tests and documentation. It does not apply to original Grand Prix Manager 2 content, nor to the values in `src/data/`.
+
+Adam decided on 2026-12-24 what may be committed:
+
+- **Commit** the program's own variables as typed C in `src/data/`: number tables, name lists, file names and pointers.
+- **Extract** text resources, dialogs, menus, icons and pictures from `GPM2/GPM2.EXE` at build time. `EXTRACTED` in `tools/match_data.py` lists the pictures that lie among the variables.
+- **Generate** the import table and the C runtime with the original compiler and its libraries.
+
+Look at this again before the repository becomes public.

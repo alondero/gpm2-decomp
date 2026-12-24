@@ -3249,7 +3249,7 @@ next_tyre_phrase	0x007193a4	play_commentary 0x3b, add_ftyre_sound
 next_crash_phrase	0x007193a8	play_commentary 0x3c, add_ftwoc_sound
 developer_button_is_held	0x00719a1c	track_developer_button
 has_setup_ideas	0x0071a7ec	0 says "Sorry, I can't think of anything."
-debug_kind_names	0x0071b3a4	a number, then a name of 16 letters: "String ", "Assert "
+debug_kind_names	0x0071b3a8	debug_kind_name: "String ", "Assert " and nine more, 20 letters each
 network_load_is_expected	0x0071b630	packet 0x76; race packets are ignored until save_or_load
 race_page_is_opened_by_packet	0x0071b634	receive_game_packet; open_race_page then sends nothing back
 chat_is_centred	0x0071b96c	"centre" box of chat_options_dialog
@@ -3376,3 +3376,8 @@ unread_transfer_38	0x0055dbf0	show_transfer_progress copies it from struct zmode
 unread_transfer_4c	0x0055dbf4	show_transfer_progress copies it from struct zmodem_transfer; nothing reads it
 unread_transfer_size	0x0055dbf8	show_transfer_progress copies it from struct zmodem_transfer; nothing reads it
 unread_transfer_5a	0x0055dbfc	show_transfer_progress copies it from struct zmodem_transfer; nothing reads it
+unused_zone_x	0x00717ee0	an older copy of sponsor_zone_x; no code uses it
+unused_zone_y	0x00717f38	an older copy of sponsor_zone_y; no code uses it
+unused_driver_grades	0x0071ce28	"Rookie" to "Veteran", 25 bytes each; no code uses it
+unused_engine_names	0x0071cfe8	16 text pointers, "V10" and others; no code uses it
+unused_tyre_letters	0x0071da98	16 text pointers, "W", "E" to "A" and "-"; no code uses it

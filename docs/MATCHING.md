@@ -140,7 +140,17 @@ python tools/relink.py --strict
 
 The harness chooses exact C first and a scaffold otherwise for all 2,277 game functions, merges their objects in oracle address order, carries their relocations into the merged objects, links them with the original Visual C++ 2.0 linker, and compares `.text` with `GPM2/GPM2.EXE`. Objects are merged in batches because the 1994 linker and library manager fail internally when given roughly a hundred or more separate objects.
 
-A green run proves the object order, 16-byte function alignment, relocation transport and cross-object symbol resolution for every game object. It is not yet proof that data, imports or the C runtime have been reconstructed: the current harness generates `.bss`/`.rdata`/`.data`, `.idata` and the post-game `.text` tail as local byte-exact scaffolds copied from the oracle, then places real linker symbols at their oracle addresses. Those scaffolds stay in `build/relink/` and are never committed. Replacing them with reconstructed initialized data, import-library contributions and C runtime objects is the remaining link-stage work.
+A green run proves the object order, 16-byte function alignment, relocation transport and cross-object symbol resolution for every game object. The run also compares `.data`. Its bytes come from `src/data/` and from the strings in `src/match/`; the line "starting values in .data" says how many still come from the oracle: one picture and the C runtime's own variables. A pointer from `src/data/` is a relocation, so a wrong target shows.
+
+It is not yet proof that imports or the C runtime have been reconstructed: the harness generates `.idata` and the post-game `.text` tail as local byte-exact scaffolds copied from the oracle, and places the variables at their oracle addresses instead of letting the linker lay them out. Those scaffolds stay in `build/relink/` and are never committed.
+
+## Starting values
+
+`src/data/*.c` defines every variable that has a value before the game starts. `python tools/match_data.py check` compiles the files and compares each definition with the oracle; `missing` lists bytes that no source gives. What may be committed is in `AGENTS.md`, "Licence boundary".
+
+- The compiler starts every variable at a multiple of 4 and every array of 8 bytes or more at a multiple of 8. A name at any other address is a member: that is how `struct game_settings` was found, and why `debug_kind_names` starts at 0x0071b3a8.
+- The strings that a table points at lie directly before the table.
+- `prepare_game_data` writes into the texts of `rating_bars`, `short_rating_bars`, `long_rating_bars` and `supplier_bars`. A modern compiler makes such texts read-only, so a port must use arrays.
 
 ## Naming rules
 
