@@ -18,7 +18,7 @@ void show_lap_times_of(int car)
     if (network.mode != 0 && network.player != 0) {
         focus_car = page_choice_1;
         set_cursor(0x7f02);
-        data[0] = 7;
+        data[0] = PAGE_RACE_LIST;
         data[1] = 0xb;
         data[2] = (unsigned char)focus_car;
         send_packet(MSG_SHOW_PAGE, 0, TO_HOST, 0, data, 0xc);

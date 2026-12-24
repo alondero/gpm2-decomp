@@ -10,21 +10,21 @@ int weakest_test_driver(void)
 {
     int the_best_value;
     int the_result;
-    int this_best_index;
-    int index_2;
+    int weakest_team;
+    int other_team;
 
     the_best_value = 0x7fff;
-    for (index_2 = 0; index_2 < 0xd; index_2 = index_2 + 1) {
-        if (teams[index_2].control == 0) {
-            if ((int)(unsigned int)drivers[find_driver(index_2, 0) - 1].season_points <
+    for (other_team = 0; other_team < 0xd; other_team = other_team + 1) {
+        if (teams[other_team].control == 0) {
+            if ((int)(unsigned int)drivers[find_driver(other_team, 0) - 1].season_points <
                 (int)(unsigned int)(unsigned short)the_best_value) {
-                if (find_driver(index_2, 2) != 0) {
-                    the_best_value = (unsigned int)drivers[find_driver(index_2, 0) - 1].season_points;
-                    this_best_index = index_2;
+                if (find_driver(other_team, 2) != 0) {
+                    the_best_value = (unsigned int)drivers[find_driver(other_team, 0) - 1].season_points;
+                    weakest_team = other_team;
                 }
             }
         }
     }
-    the_result = find_driver(this_best_index, 2) - 1;
+    the_result = find_driver(weakest_team, 2) - 1;
     return the_result;
 }

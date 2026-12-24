@@ -7,7 +7,7 @@ void close_timed_notice();
 
 void connection_question_answered(int packet, struct network_question *question)
 {
-    if (question->kind == 1) {
+    if (question->kind == QUESTION_ARE_YOU_THERE) {
         close_timed_notice();
     }
 }

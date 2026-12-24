@@ -28,7 +28,7 @@ void draw_sponsor_deal_page(void)
     int saved_mode_6;
     char this_text[100];
     int i;
-    unsigned char the_team[32];
+    unsigned char sponsor_name_2[32];
 
     i = 0xea;
     saved_mode_6 = page_choice_1;
@@ -36,8 +36,8 @@ void draw_sponsor_deal_page(void)
     draw_sponsor_zones_page();
     page_choice_1 = saved_mode_6;
     restore_area(0xd6, 0x136, 0xfa, 0x6b);
-    trim_name((&sponsor_names)[offered_sponsor], the_team);
-    sprintf(this_text, load_text(0x1888), the_team);
+    trim_name((&sponsor_names)[offered_sponsor], sponsor_name_2);
+    sprintf(this_text, load_text(0x1888), sponsor_name_2);
     draw_text(this_text, i, 0x13a, 0);
     sprintf(this_text, load_text(0x1889),
         prefixed_money_text("", deal_amount),

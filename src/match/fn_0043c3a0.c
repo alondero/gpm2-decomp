@@ -23,12 +23,12 @@ int rand();
 
 void set_up_new_game(void)
 {
-    int the_result;
+    int result_2;
     int the_values[11];
     int the_countdown;
-    int the_row;
+    int team;
 
-    the_row = 0;
+    team = 0;
     the_values[0] = 10;
     the_values[1] = 10;
     the_values[2] = 7;
@@ -39,29 +39,29 @@ void set_up_new_game(void)
     the_values[7] = 2;
     the_values[8] = 1;
     the_values[9] = 1;
-    if (teams[the_row].scenario == 1) {
+    if (teams[team].scenario == 1) {
         teams[0].control = 0;
         teams[3].control = 1;
     }
-    else if (teams[the_row].scenario == 3) {
+    else if (teams[team].scenario == 3) {
         teams[0].control = 0;
         teams[8].control = 1;
-        the_result = find_driver(8, 0);
-        if (the_result != 0) {
-            the_result = the_result - 1;
+        result_2 = find_driver(8, 0);
+        if (result_2 != 0) {
+            result_2 = result_2 - 1;
             for (the_values[10] = 0; the_values[10] < 5; the_values[10] = the_values[10] + 1) {
-                (&drivers[(&the_result)[0]].character)[the_values[10]] = 4;
+                (&drivers[(&result_2)[0]].character)[the_values[10]] = 4;
             }
         }
-        the_result = find_driver(8, 1);
-        if (the_result != 0) {
-            the_result = the_result - 1;
+        result_2 = find_driver(8, 1);
+        if (result_2 != 0) {
+            result_2 = result_2 - 1;
             for (the_values[10] = 0; the_values[10] < 5; the_values[10] = the_values[10] + 1) {
-                (&drivers[(&the_result)[0]].character)[the_values[10]] = 4;
+                (&drivers[(&result_2)[0]].character)[the_values[10]] = 4;
             }
         }
     }
-    else if (teams[the_row].scenario == 4) {
+    else if (teams[team].scenario == 4) {
         teams[0].control = 0;
         teams[5].control = 1;
         teams[5].engine = 0;
@@ -69,7 +69,7 @@ void set_up_new_game(void)
         teams[5].field_006 = 0x10;
         teams[5].engine_seasons = 3;
     }
-    else if (teams[the_row].scenario == 5) {
+    else if (teams[team].scenario == 5) {
         teams[0].control = 0;
         teams[10].control = 1;
         teams[10].engine = 0;
@@ -79,33 +79,33 @@ void set_up_new_game(void)
     }
     move_players_first();
     reset_sponsors();
-    if (teams[the_row].scenario != 0) {
-        teams[the_row].difficulty = game_difficulty;
+    if (teams[team].scenario != 0) {
+        teams[team].difficulty = game_difficulty;
     }
-    for (; the_row < 0xd; the_row = the_row + 1) {
-        mail_count[the_row] = 0;
-        if (teams[the_row].difficulty == 0) {
-            teams[the_row].cash = 20000000;
+    for (; team < 0xd; team = team + 1) {
+        mail_count[team] = 0;
+        if (teams[team].difficulty == 0) {
+            teams[team].cash = 20000000;
         }
         else {
-            teams[the_row].cash =
-                the_values[teams[the_row].quality] * 1000000;
-            teams[the_row].cash =
-                (100 - (unsigned int)teams[the_row].difficulty * 10) *
-                teams[the_row].cash;
-            teams[the_row].cash =
-                teams[the_row].cash / 100;
+            teams[team].cash =
+                the_values[teams[team].quality] * 1000000;
+            teams[team].cash =
+                (100 - (unsigned int)teams[team].difficulty * 10) *
+                teams[team].cash;
+            teams[team].cash =
+                teams[team].cash / 100;
         }
-        teams[the_row].quarter_opening_cash = teams[the_row].cash >> 2;
-        teams[the_row].cash_last_race =
-            teams[the_row].cash;
-        teams[the_row].cash_last_season =
-            teams[the_row].cash;
-        teams[the_row].loan_rate = 10;
-        if (teams[the_row].control == 1) {
-            teams[the_row].security_adviser = 5;
-            teams[the_row].parts_renewal = 10;
-            teams[the_row].parts_supplier = 4;
+        teams[team].quarter_opening_cash = teams[team].cash >> 2;
+        teams[team].cash_last_race =
+            teams[team].cash;
+        teams[team].cash_last_season =
+            teams[team].cash;
+        teams[team].loan_rate = 10;
+        if (teams[team].control == 1) {
+            teams[team].security_adviser = 5;
+            teams[team].parts_renewal = 10;
+            teams[team].parts_supplier = 4;
         }
     }
     if (teams[0].scenario == 1) {
@@ -115,8 +115,8 @@ void set_up_new_game(void)
         teams[0].cash = 50000000;
     }
     else if (teams[0].scenario == 2) {
-        for (the_row = 0; the_row < 9; the_row = the_row + 1) {
-            teams[0].line_progress[the_row] = 10;
+        for (team = 0; team < 9; team = team + 1) {
+            teams[0].line_progress[team] = 10;
         }
     }
     if (teams[0].scenario == 1) {
@@ -125,13 +125,13 @@ void set_up_new_game(void)
             the_countdown = the_countdown + 1;
         } while (sponsors[the_countdown].wealth != 0);
         teams[0].sponsor_interest[the_countdown] = 31000;
-        for (the_row = 0; the_row < 0x1e; the_row = the_row + 1) {
-            if (zone_class[the_row] == 0) {
-                teams[0].sponsor[the_row] = (unsigned char)the_countdown;
-                teams[0].sponsor_value[the_row] = 1000000;
-                teams[0].sponsor_races_left[the_row] = 0x11;
-                teams[0].sponsor_races[the_row] = 0x11;
-                teams[0].sponsor_is_one_off[the_row] = 0;
+        for (team = 0; team < 0x1e; team = team + 1) {
+            if (zone_class[team] == 0) {
+                teams[0].sponsor[team] = (unsigned char)the_countdown;
+                teams[0].sponsor_value[team] = 1000000;
+                teams[0].sponsor_races_left[team] = 0x11;
+                teams[0].sponsor_races[team] = 0x11;
+                teams[0].sponsor_is_one_off[team] = 0;
             }
         }
     }
@@ -144,11 +144,11 @@ void set_up_new_game(void)
     set_computer_security();
     reset_insurance();
     the_countdown = (rand() * 3) / 0x7fff;
-    for (the_row = 0; the_row < 0x1a; the_row++) {
-        if ((sponsors[the_row].wealth == 4) && (the_countdown-- == 0)) {
+    for (team = 0; team < 0x1a; team++) {
+        if ((sponsors[team].wealth == 4) && (the_countdown-- == 0)) {
             for (the_countdown = 0; the_countdown < 0xe; the_countdown++) {
                 if (teams[the_countdown].control == 1) {
-                    teams[the_countdown].sponsor_interest[the_row] = 1;
+                    teams[the_countdown].sponsor_interest[team] = 1;
                 }
             }
             return;

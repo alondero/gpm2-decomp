@@ -26,8 +26,8 @@ int next_seat_with_car(int seat)
         if (((drivers[the_driver_number - 1].absence_races == 0) &&
             (chassis[player_team][seat_index].season_built >= 0)) &&
             (chassis[player_team][seat_index].engine_fitted != 0)) {
-            cars[test_team * 3 + seat_index].status = 1;
-            cars[test_team * 3 + seat_index].state = 8;
+            cars[test_team * 3 + seat_index].status = STATUS_PRACTICE;
+            cars[test_team * 3 + seat_index].state = CAR_RUNNING;
             return seat_index;
         }
     loop_end:

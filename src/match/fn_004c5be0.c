@@ -51,7 +51,7 @@ void record_race_result(void)
     struct sort_entry entries[3];
     int seat_index;
     int the_skill_score;
-    int count_9;
+    int races_2;
     int race_j;
     int b;
     int driver_2;
@@ -245,7 +245,7 @@ void record_race_result(void)
     if (driver_4 == -1 || best_minutes_9 == 0x270f) {
         driver_4 = (rand() << 2) / 0x7fff;
         driver_4 = race_finishers.rows[driver_4].car;
-        if (cars[driver_4].status < 8) {
+        if (cars[driver_4].status < STATUS_NOT_RUNNING) {
             driver_4 = pole_driver;
         }
         else {
@@ -328,12 +328,12 @@ void record_race_result(void)
         }
         if (race_index >= 3 && drivers[driver_2].result[(unsigned int)race_index - 2] == 0 && drivers[driver_2].result[(unsigned int)race_index - 1] == 0 && drivers[driver_2].result[race_index] == 0) {
             race = race_index;
-            count_9 = 0;
+            races_2 = 0;
             while (race >= 0 && drivers[driver_2].result[race] == 0) {
                 race--;
-                count_9++;
+                races_2++;
             }
-            add_news(6, driver_2, count_9);
+            add_news(6, driver_2, races_2);
         }
         if (rules.races_in_season - 1 == race_index && drivers[driver_2].position == 0 && teams[drivers[driver_2].team].control != 2 && drivers[driver_2].seat < 2) {
             drivers[driver_2].championships++;

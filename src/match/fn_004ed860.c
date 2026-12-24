@@ -13,14 +13,14 @@ void draw_movie_line_changes(int pixels)
     char count_2;
     short *pixels_7;
     int x;
-    int the_count;
+    int y;
     int pixels_2;
 
     pixels_7 = (short *)pixels;
     pixels_2 = (int)pixels_7 + 4;
     x = 0;
-    the_count = 0;
-    the_count = *pixels_7 + movie_y;
+    y = 0;
+    y = *pixels_7 + movie_y;
     pixels_7++;
     change_count = *pixels_7;
     while (--change_count >= 0 && x < 0x280) {
@@ -34,17 +34,17 @@ void draw_movie_line_changes(int pixels)
             pixels_2++;
             if (count_2 < 0) {
                 count_2 = -count_2;
-                repeat_movie_pixel(x, the_count, *(char *)(pixels_2++), count_2);
+                repeat_movie_pixel(x, y, *(char *)(pixels_2++), count_2);
                 x += count_2;
                 run_2 = run_2 - 1;
             }
             else {
-                copy_movie_pixels(x, the_count, pixels_2, count_2);
+                copy_movie_pixels(x, y, pixels_2, count_2);
                 pixels_2 += count_2;
                 x += count_2;
                 run_2--;
             }
         }
-        the_count++;
+        y++;
     }
 }

@@ -17,14 +17,14 @@ void keep_question_data(struct packet_header *packet, struct network_question *q
     unread = packet->size;
     this_unread = question->value;
     switch (question->kind) {
-    case 0:
+    case QUESTION_NOTHING:
         break;
-    case 1:
+    case QUESTION_ARE_YOU_THERE:
         answer->value = 1;
         answer->data = (int)&question_data;
         close_timed_notice();
         break;
-    case 0x3a:
+    case QUESTION_RACE_HAS_STARTED:
         answer->value = 1;
         answer->data = (int)&session_started;
         break;

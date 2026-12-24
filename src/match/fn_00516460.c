@@ -16,7 +16,7 @@ extern short focus_car;
 extern unsigned char car_setup_kept;
 extern unsigned char page_background;
 void send_team_cars(int);
-void send_link_lobby_packet();
+void send_go_on();
 void enter_race();
 void wait_to_enter_race();
 void show_next_pit_stop();
@@ -35,7 +35,7 @@ void leave_pit_stops_page()
     }
     if (network.mode != 0) {
         if (session_started != 0 || session_was_resumed == 0) {
-            send_link_lobby_packet();
+            send_go_on();
             enter_race();
         } else {
             grid_page_was_shown = 1;

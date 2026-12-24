@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x0040dda0.
 
 #include "network_state.h"
+#include "race_action.h"
 
 extern unsigned char stages_to_play;
 extern int close_panel();
@@ -18,7 +19,7 @@ void race_stages_panel_action(void)
     switch (panel_control) {
     case 0:
         if (network.mode != 0 && network.player == 0) {
-            send_race_action(1, 0, 0x6c, stages_to_play, session_type);
+            send_race_action(1, 0, ACTION_STAGES, stages_to_play, session_type);
         }
         close_panel(0);
         enable_race_menus();

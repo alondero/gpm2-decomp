@@ -39,7 +39,7 @@ unsigned int read_game(HFILE file)
 {
     int the_total;
     char header_3[252];
-    short tail_2[2];
+    short version[2];
     int limit_2;
     short this_loop[2];
 
@@ -52,7 +52,7 @@ unsigned int read_game(HFILE file)
     else {
         strcpy(&loaded_file_header, header_3);
         _lread(file, this_loop, 2);
-        _lread(file, tail_2, 2);
+        _lread(file, version, 2);
         the_total = the_total + 4;
         _lread(file, &rules, 0x60);
         the_total = the_total + 0x60;
@@ -136,7 +136,7 @@ unsigned int read_game(HFILE file)
             the_total = the_total + 1;
         }
         limit_2 = 0x10;
-        if (tail_2[0] == 1) {
+        if (version[0] == 1) {
             limit_2 = 0x1e;
         }
         for (this_loop[0] = 0; this_loop[0] < limit_2; this_loop[0]++) {

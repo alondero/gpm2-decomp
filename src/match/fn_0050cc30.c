@@ -13,7 +13,7 @@ void keep_best_laps(void)
         best_laps[car].seconds = cars[car].best_seconds;
         best_laps[car].fraction = cars[car].best_fraction;
         best_laps[car].lap = cars[car].best_lap_number;
-        if (cars[car].status >= 8 || cars[car].lap < 1) {
+        if (cars[car].status >= STATUS_NOT_RUNNING || cars[car].lap < 1) {
             best_laps[car].minutes = 0x270f;
             best_laps[car].seconds = 0x270f;
             best_laps[car].fraction = 0x270f;

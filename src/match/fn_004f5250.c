@@ -4,6 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "window.h"
+#include "race_action.h"
 
 extern unsigned int page_draw;
 extern unsigned int helicopter_view_on;
@@ -29,22 +30,22 @@ void destroy_window(int window)
         switch(windows[window].kind) {
         case 3:
             close_window(find_window(7));
-            send_race_action(0, 0, 0xe, 1, 0);
+            send_race_action(0, 0, ACTION_STOP_WATCHING, 1, 0);
             break;
         case 1:
             helicopter_view_on = 0;
             play_race_tune();
-            send_race_action(0, 0, 0xe, 4, 0);
+            send_race_action(0, 0, ACTION_STOP_WATCHING, 4, 0);
             break;
         case 6:
-            send_race_action(0, 0, 0xe, 2, 0);
+            send_race_action(0, 0, ACTION_STOP_WATCHING, 2, 0);
             break;
         case 5:
-            send_race_action(0, 0, 0xe, 3, 0);
+            send_race_action(0, 0, ACTION_STOP_WATCHING, 3, 0);
             break;
         case 7:
             close_window(find_window(3));
-            send_race_action(0, 0, 0xe, 5, 0);
+            send_race_action(0, 0, ACTION_STOP_WATCHING, 5, 0);
             break;
         case 2:
         case 4:

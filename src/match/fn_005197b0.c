@@ -52,7 +52,7 @@ void draw_race_order_list(void)
     count_7 = 0;
     for (car_4 = 0; car_4 < 0x27; car_4++) {
         sorted_cars_6[car_4] = car_4;
-        if (!((cars[car_4].status == 5 || cars[car_4].status == 0x19 ? 1 : 0) != 0)) {
+        if (!((cars[car_4].status == STATUS_RACE || cars[car_4].status == STATUS_OUT_OF_RACE ? 1 : 0) != 0)) {
             car_times[car_4] = -3;
             laps_done_4[car_4] = -3;
         }

@@ -40,7 +40,7 @@ void show_customise_engine_panel(int choice)
     char *this_second;
     char this_text[32];
     int c;
-    int height_2;
+    int text_x_4;
     int this_selected;
 
     this_step = 0x14;
@@ -71,7 +71,7 @@ void show_customise_engine_panel(int choice)
         add_panel_area(0, panel_x + 0xc5, 0x50, panel_x + 300, count_8 * this_step + 0x4a);
     }
     for (the_row = 0; the_row < count_8; the_row = the_row + 1) {
-        height_2 = 0xf;
+        text_x_4 = 0xf;
         switch(page_choice_2) {
         case 1:
             the_first = &designer_names + designers[the_row].id * 0x14;
@@ -88,15 +88,15 @@ void show_customise_engine_panel(int choice)
         case 5:
             the_first = &engine_names + engines[the_row].name * 0x14;
             this_second = &manufacturer_names + engines[the_row].manufacturer * 0x14;
-            height_2 = 0xc;
+            text_x_4 = 0xc;
         default:
             break;
         }
         trim_name(the_first, this_text);
-        add_panel_text_field(0x14, this_step * the_row + 0x2c, 0xa5, this_step * the_row + 0x3e, 0, height_2, this_text, 8);
+        add_panel_text_field(0x14, this_step * the_row + 0x2c, 0xa5, this_step * the_row + 0x3e, 0, text_x_4, this_text, 8);
         if (page_choice_2 == 5) {
             trim_name(this_second, this_text);
-            add_panel_text_field(200, this_step * the_row + 0x2c, 0x17c, this_step * the_row + 0x3e, 0, height_2, this_text, 8);
+            add_panel_text_field(200, this_step * the_row + 0x2c, 0x17c, this_step * the_row + 0x3e, 0, text_x_4, this_text, 8);
         }
     }
 LOOP0_DONE:

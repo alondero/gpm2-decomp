@@ -14,7 +14,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, cha
 
 void list_machines(int handle)
 {
-    char buf_2[128];
+    char text[128];
     int result_2;
     int i;
 
@@ -24,8 +24,8 @@ void list_machines(int handle)
             continue;
         }
         if (link_machines[i].name[0] != 0) {
-            sprintf(buf_2, "%s %s %s", link_machines[i].name, load_text(0x3e95), link_machines[i].team_name);
-            result_2 = SendDlgItemMessageA(handle, 0x3f4, 0x180, 0, (int)buf_2);
+            sprintf(text, "%s %s %s", link_machines[i].name, load_text(0x3e95), link_machines[i].team_name);
+            result_2 = SendDlgItemMessageA(handle, 0x3f4, 0x180, 0, (int)text);
         }
     }
 }

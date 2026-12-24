@@ -57,19 +57,19 @@ void answer_player_question(struct network_question *question, struct network_an
     struct network_question next_question;
 
     switch (question->kind) {
-    case 0:
+    case QUESTION_NOTHING:
         answer->value = 1;
         return;
-    case 0x1f:
+    case QUESTION_TEAM_FILE:
         wait_for_network(0x3e8);
         send_team_file(TO_HOST, player_team, MSG_TEAM_FILE);
         wait_for_network(0x3e8);
         return;
-    case 0x19:
+    case QUESTION_TEAM_TO_SAVE:
         send_team_file(TO_HOST, player_team, MSG_TEAM_TO_SAVE);
         wait_for_network(0x3e8);
         return;
-    case 2:
+    case QUESTION_TEAM_IS_TAKEN:
         if (teams[question->value].control == 1) {
             answer->value = 1;
         }
@@ -78,7 +78,7 @@ void answer_player_question(struct network_question *question, struct network_an
         }
         teams[question->value].control = 1;
         return;
-    case 0x75:
+    case QUESTION_IS_BUSY:
         if (session_type == 0) {
             answer->value = 0;
         }
@@ -96,7 +96,7 @@ void answer_player_question(struct network_question *question, struct network_an
             }
         }
         return;
-    case 3:
+    case QUESTION_CHOOSE_TEAM:
         if (link_players[network.player].is_host == 1) {
             teams[question->value].control = 1;
             player_random_seeds[question->player] = question->value;
@@ -113,7 +113,7 @@ void answer_player_question(struct network_question *question, struct network_an
                     }
                 }
                 set_up_new_game();
-                next_question.kind = 4;
+                next_question.kind = QUESTION_CLOSE_NOTICE;
                 start_network_transfer(TO_OTHERS, 0, (int)&next_question, 0);
                 sprintf((int)the_file_name, "%s\\%s", (int)game_folder, "GpGame.mod");
                 save_or_load(1, (int)the_file_name);
@@ -121,15 +121,15 @@ void answer_player_question(struct network_question *question, struct network_an
             }
         }
         return;
-    case 4:
+    case QUESTION_CLOSE_NOTICE:
         close_notice();
         return;
-    case 1:
+    case QUESTION_ARE_YOU_THERE:
         answer->value = 1;
         answer->data = (int)question_data;
         close_timed_notice();
         return;
-    case 0x47:
+    case QUESTION_IS_NEGOTIATING:
         answer->value = 0;
         answer->detail = player_team;
         if (question->value == 8) {
@@ -143,7 +143,7 @@ void answer_player_question(struct network_question *question, struct network_an
             }
         }
         return;
-    case 0x4d:
+    case QUESTION_IS_AT_SPONSORS:
         if (page_draw == (int)draw_sponsor_zones_page) {
             answer->value = 1;
         }
@@ -151,7 +151,7 @@ void answer_player_question(struct network_question *question, struct network_an
             answer->value = 0;
         }
         return;
-    case 0x32:
+    case QUESTION_CAN_RACE_START:
         if ((page_draw == (int)draw_race_announcement_page && page_choice_1 == 0) || page_draw == (int)draw_transport_page) {
             answer->value = 1;
             answer->detail = stages_to_play;

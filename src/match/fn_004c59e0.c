@@ -23,7 +23,7 @@ void disqualify_team(int team)
     for (; this_other_car < 0x27; this_other_car++) {
         if (cars[this_other_car].team == team) {
             for (this_car = 0; this_car < 0x27; this_car++) {
-                if (cars[this_car].position > cars[this_other_car].position && cars[this_car].status < 8) {
+                if (cars[this_car].position > cars[this_other_car].position && cars[this_car].status < STATUS_NOT_RUNNING) {
                     cars[this_car].position--;
                 }
             }
@@ -35,7 +35,7 @@ void disqualify_team(int team)
                 }
             }
             cars[this_other_car].position = roll_length - 1;
-            cars[this_other_car].state = 0x82;
+            cars[this_other_car].state = CAR_OUT;
             *(char *)(car_incident + this_other_car) = 0x46;
         }
     }

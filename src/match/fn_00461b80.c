@@ -27,11 +27,11 @@ void draw_manufacturing_page(void)
     int row_number;
     int i;
     int page_choice_2_4;
-    int the_count;
+    int row_k;
 
     this_page_choice_1 = page_choice_1;
     page_choice_2_4 = page_choice_2;
-    the_count = 0;
+    row_k = 0;
     if (page_choice_1 == 0) {
         draw_page_background(0x45);
     }
@@ -43,11 +43,11 @@ void draw_manufacturing_page(void)
     draw_text(load_text(0x1d66), i + 8, 0x41, 6);
     for (row_number = 0; row_number < page_choice_2_4; row_number = row_number + 1, this_page_choice_1 = this_page_choice_1 + 1) {
         if ((((this_page_choice_1 != 8) && (this_page_choice_1 != 9)) && (this_page_choice_1 != 10)) && (this_page_choice_1 != 0x10)) {
-            draw_manufacturing_row(the_count, 0);
+            draw_manufacturing_row(row_k, 0);
             text_colour = 100;
-            draw_text((&component_names)[this_page_choice_1], 0x32, the_count * 0x14 + 0x91, 0);
-            draw_picture(min(teams[player_team].part_stage[this_page_choice_1], 9), 0x1e, the_count * 0x14 + 0x8f, 0x10, 0x10, graphics_buffer);
-            the_count = the_count + 1;
+            draw_text((&component_names)[this_page_choice_1], 0x32, row_k * 0x14 + 0x91, 0);
+            draw_picture(min(teams[player_team].part_stage[this_page_choice_1], 9), 0x1e, row_k * 0x14 + 0x8f, 0x10, 0x10, graphics_buffer);
+            row_k = row_k + 1;
         }
     }
     text_colour = 0xdc;

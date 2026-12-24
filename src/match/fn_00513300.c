@@ -36,7 +36,7 @@ void send_pit_stops(int target, unsigned int seat, unsigned int stops)
         unsigned int lap_3;
     } packet;
 
-    packet.page = 2;
+    packet.page = PAGE_PIT_STOPS;
     packet.session_started = (int)session_started;
     packet.session_type = (unsigned int)session_type;
     packet.is_fixed = 0;

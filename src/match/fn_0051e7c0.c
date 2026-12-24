@@ -5,6 +5,7 @@
 #include "text.h"
 #include "car.h"
 #include "driver.h"
+#include "race_action.h"
 
 extern int orders_before;
 extern short focus_car;
@@ -82,7 +83,7 @@ void driver_orders_panel_action(void)
             }
         }
         if (network.mode != 0 && network.player != 0) {
-            send_race_action(0, focus_car, 4, cars[focus_car].orders, 0);
+            send_race_action(0, focus_car, ACTION_ORDERS, cars[focus_car].orders, 0);
         }
         if (page_context != 5) {
             if (session_started == 1) {
@@ -114,7 +115,7 @@ void driver_orders_panel_action(void)
             cars[focus_car].pit_request = 2;
             add_driver_message(7);
             if (network.mode != 0 && network.player != 0) {
-                send_race_action(0, focus_car, 5, cars[focus_car].pit_request, 0);
+                send_race_action(0, focus_car, ACTION_PIT_REQUEST, cars[focus_car].pit_request, 0);
             }
         }
         return;

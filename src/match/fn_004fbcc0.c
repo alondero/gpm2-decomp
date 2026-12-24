@@ -48,11 +48,11 @@ void start_test_run(void)
     int best_index_8;
     int this_durability;
     int the_best;
-    int other_car;
+    int the_team;
     int e;
     char this_text[200];
 
-    other_car = (int)player_team;
+    the_team = (int)player_team;
     the_best = 0x65;
     this_durability = atoi(&page_text + 0x1c2);
     for (e = 0; e < 0x13; e = e + 1) {
@@ -95,20 +95,20 @@ void start_test_run(void)
         page_controls[e].flags = page_controls[e].flags | 3;
     }
     work_out_performance(1);
-    if ((teams[other_car].chassis_test_laps < 300) &&
+    if ((teams[the_team].chassis_test_laps < 300) &&
         (chassis[player_team][test_seat].season_built ==
         teams[player_team].newest_chassis)) {
-        teams[other_car].chassis_test_laps =
-            (short)(teams[other_car].chassis_test_laps + this_durability);
+        teams[the_team].chassis_test_laps =
+            (short)(teams[the_team].chassis_test_laps + this_durability);
     }
-    if (teams[other_car].engine_test_laps < 100) {
-        teams[other_car].engine_test_laps =
-            (short)(teams[other_car].engine_test_laps + this_durability);
+    if (teams[the_team].engine_test_laps < 100) {
+        teams[the_team].engine_test_laps =
+            (short)(teams[the_team].engine_test_laps + this_durability);
     }
-    teams[other_car].test_laps = (unsigned char)this_durability;
-    book_payment(other_car, 0x15, this_durability * 2000);
+    teams[the_team].test_laps = (unsigned char)this_durability;
+    book_payment(the_team, 0x15, this_durability * 2000);
     for (e = 0; e < 0x27; e = e + 1) {
-        cars[e].status = 8;
+        cars[e].status = STATUS_NOT_RUNNING;
     }
     store_window(current_window, window_handle);
     race_view_on = 0;
@@ -116,7 +116,7 @@ void start_test_run(void)
     cars[testing_car].lap = 0;
     cars[testing_car].laps_since_pit = 0xffff;
     cars[testing_car].pit_wish = 0;
-    cars[testing_car].status = 0;
+    cars[testing_car].status = STATUS_ENTERED;
     cars[testing_car].braking = 1;
     cars[testing_car].fuel_laps = 5;
     cars[testing_car].pit_lap[0] = 3;

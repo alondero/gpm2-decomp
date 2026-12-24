@@ -94,7 +94,7 @@ void prepare_session(void)
     }
     if ((session_type != 5 && session_type != 4) || (race_flags & 8) != 0) {
         for (this_car = 0; this_car < 0x27; this_car++) {
-            if (cars[this_car].status < 8) {
+            if (cars[this_car].status < STATUS_NOT_RUNNING) {
                 cars[this_car].position = this_position;
                 this_position++;
             }
@@ -105,7 +105,7 @@ void prepare_session(void)
             cars[this_car].sample_count = 0;
             cars[this_car].best_lap_is_new = 0;
             put_car_in_garage(this_car);
-            cars[this_car].state = 0x8d;
+            cars[this_car].state = CAR_IN_GARAGE;
             cars[this_car].flags = cars[this_car].flags & -0x20;
             cars[this_car].lap_limit = 0xc;
             cars[this_car].laps_left = 0xc;
@@ -139,7 +139,7 @@ void prepare_session(void)
         position_2 = 0x27;
         the_count = 0;
         for (this_car = 0; this_car < 0x27; this_car++) {
-            if (cars[this_car].status < 8 && cars[this_car].grid_slot < 0x1a) {
+            if (cars[this_car].status < STATUS_NOT_RUNNING && cars[this_car].grid_slot < 0x1a) {
                 the_count++;
                 cars[this_car].position = cars[this_car].grid_slot;
                 cars[this_car].field_02a = 0;
@@ -150,7 +150,7 @@ void prepare_session(void)
                 cars[this_car].lane_marker = 0x73;
                 cars[this_car].braking = 1;
                 cars[this_car].speed_class = 4;
-                cars[this_car].state = 0xf;
+                cars[this_car].state = CAR_STARTING;
                 cars[this_car].previous_state = 0;
                 cars[this_car].stop_counter = 0;
                 cars[this_car].pit_request = 0;
@@ -159,7 +159,7 @@ void prepare_session(void)
                 cars[this_car].best_fraction = 0x270f;
             }
             else {
-                cars[this_car].state = 0x8e;
+                cars[this_car].state = CAR_NOT_IN_SESSION;
                 cars[this_car].position = position_2;
             }
         }

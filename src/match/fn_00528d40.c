@@ -67,7 +67,7 @@ void draw_car_data_page(void)
     text_colour = 0xdc;
     x_5 = draw_text(load_text(0x274b), x, y, 0);
     text_colour = 0xb;
-    if ((cars[focus_car].status == session_type || cars[focus_car].status == session_type + 0x14) != 0) {
+    if ((cars[focus_car].status == session_type || cars[focus_car].status == session_type + STATUS_DROPPED_OUT) != 0) {
         x_5 = draw_number(cars[focus_car].lap, x_5 + 3, y, 0);
     }
     else {
@@ -76,7 +76,7 @@ void draw_car_data_page(void)
     text_colour = 0xdc;
     x_5 = draw_text(load_text(0x2784), x_5 + 3, y, 0);
     text_colour = 0xb;
-    if ((cars[focus_car].status == session_type || cars[focus_car].status == session_type + 0x14) != 0) {
+    if ((cars[focus_car].status == session_type || cars[focus_car].status == session_type + STATUS_DROPPED_OUT) != 0) {
         x_5 = draw_number(cars[focus_car].lap_target, x_5 + 3, y, 0);
     }
     else {
@@ -85,7 +85,7 @@ void draw_car_data_page(void)
     text_colour = 0xdc;
     x_5 = draw_text(load_text(0x274c), x_2, y, 0);
     text_colour = 0xb;
-    if ((cars[focus_car].status == session_type || cars[focus_car].status == session_type + 0x14) != 0) {
+    if ((cars[focus_car].status == session_type || cars[focus_car].status == session_type + STATUS_DROPPED_OUT) != 0) {
         sprintf((int)this_text, load_text(0x2783), cars[focus_car].fuel_laps);
     }
     else {
@@ -101,7 +101,7 @@ void draw_car_data_page(void)
         x_5 = draw_text(load_text(0x274d), x_4, y, 0);
     }
     text_colour = 0xb;
-    if ((cars[focus_car].status == session_type || cars[focus_car].status == session_type + 0x14) != 0) {
+    if ((cars[focus_car].status == session_type || cars[focus_car].status == session_type + STATUS_DROPPED_OUT) != 0) {
         if (number != -1) {
             draw_number(number, x_5 + 3, y, 0);
         }
@@ -114,14 +114,14 @@ void draw_car_data_page(void)
     x_5 = draw_text(load_text(0x274f), x, y, 0);
     sprintf((int)this_text, load_text(0x2785), cars[focus_car].race_hours, cars[focus_car].race_minutes, cars[focus_car].race_seconds, cars[focus_car].race_fraction);
     text_colour = 0xb;
-    if ((cars[focus_car].status == session_type || cars[focus_car].status == session_type + 0x14) == 0) {
+    if ((cars[focus_car].status == session_type || cars[focus_car].status == session_type + STATUS_DROPPED_OUT) == 0) {
         strcpy((int)this_text, load_text(0x3b28));
     }
     draw_text((int)this_text, x_5 + 3, y, 0);
     text_colour = 0xdc;
     x_5 = draw_text(load_text(0x2750), x_2, y, 0);
     text_colour = 0xb;
-    if ((cars[focus_car].status == session_type || cars[focus_car].status == session_type + 0x14) != 0 && session_type == 5) {
+    if ((cars[focus_car].status == session_type || cars[focus_car].status == session_type + STATUS_DROPPED_OUT) != 0 && session_type == 5) {
         draw_number(cars[focus_car].position + 1, x_5 + 3, y, 0);
     }
     else {

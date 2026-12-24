@@ -35,11 +35,11 @@ void draw_failed_to_qualify_page(void)
     int this_car_index;
     struct finisher the_slowest;
     int x2_4;
-    int last_driver_k;
-    char entries_3[432];
+    int last_id_m;
+    char packet_5[432];
     int this_index;
     int packet_entries_2;
-    int finishers_6;
+    int failures;
     int the_row;
     char *this_cursor;
     int x1_4;
@@ -55,7 +55,7 @@ void draw_failed_to_qualify_page(void)
     char unused_13[12];
     int displayed_a;
     int this_ranking[39];
-    int the_right;
+    int x_3;
     char this_text[200];
     char unused_14[8];
 
@@ -63,16 +63,16 @@ void draw_failed_to_qualify_page(void)
     x1_4 = 0x32;
     x2_4 = 0x9b;
     x4_4 = 0xdc;
-    the_right = 0x122;
+    x_3 = 0x122;
     the_first_three = 0;
-    last_driver_k = 0;
-    this_cursor = entries_3 + 0x10;
+    last_id_m = 0;
+    this_cursor = packet_5 + 0x10;
     packet_entries_2 = 0;
     draw_page_background(0x5e);
     if (qualifying_times.count != 0) {
         the_slowest = slowest_allowed_time();
     }
-    finishers_6 = 0;
+    failures = 0;
     for (this_index = 0; this_index < qualifying_times.count; this_index = this_index + 1) {
         if (time_is_longer(0, (int)qualifying_times.rows[this_index].minutes,
             (int)qualifying_times.rows[this_index].seconds,
@@ -80,7 +80,7 @@ void draw_failed_to_qualify_page(void)
             (int)the_slowest.minutes,
             (int)the_slowest.seconds,
             (int)the_slowest.fraction) != 0) {
-            finishers_6 = finishers_6 + 1;
+            failures = failures + 1;
         }
     }
     text_colour = 0xb;
@@ -91,29 +91,29 @@ void draw_failed_to_qualify_page(void)
     draw_text(load_text(0x26d0), x1_4, 0x78, 0);
     draw_text(load_text(0x26d1), x2_4, 0x78, 0);
     draw_text(load_text(0x26d2), x4_4, 0x78, 0);
-    draw_text(load_text(0x26d3), the_right, 0x78, 0);
+    draw_text(load_text(0x26d3), x_3, 0x78, 0);
     total_count_8 = qualifying_times.count;
-    if (3 < finishers_6) {
-        for (this_index = 0; this_index < finishers_6; this_index = this_index + 1) {
-            this_ranking[this_index + 3] = total_count_8 - (finishers_6 - this_index);
+    if (3 < failures) {
+        for (this_index = 0; this_index < failures; this_index = this_index + 1) {
+            this_ranking[this_index + 3] = total_count_8 - (failures - this_index);
         }
         this_ranking[0] = total_count_8 - 3;
         this_ranking[1] = total_count_8 - 2;
         this_ranking[2] = total_count_8 - 1;
     }
     else {
-        for (this_index = 0; this_index < finishers_6; this_index = this_index + 1) {
-            this_ranking[this_index] = total_count_8 - (finishers_6 - this_index);
+        for (this_index = 0; this_index < failures; this_index = this_index + 1) {
+            this_ranking[this_index] = total_count_8 - (failures - this_index);
         }
     }
     displayed_a = 0;
     f = 0x76;
-    for (the_row = 0; the_row < finishers_6; the_row = the_row + 1) {
+    for (the_row = 0; the_row < failures; the_row = the_row + 1) {
         this_index = this_ranking[the_row];
         this_car_index = (int)qualifying_times.rows[this_index].car;
         f = f + 0x10;
         displayed_a = displayed_a + 1;
-        if ((3 < finishers_6) && (the_row == 3)) {
+        if ((3 < failures) && (the_row == 3)) {
             text_colour = 0xdc;
             f = f + 6;
             draw_text(load_text(0x3b2e), x1_4, f, 0);
@@ -124,7 +124,7 @@ void draw_failed_to_qualify_page(void)
                 text_colour = 100;
                 if (the_row < 3) {
                     the_first_three = the_first_three + 1;
-                    last_driver_k = (int)drivers[cars[this_car_index].driver].id;
+                    last_id_m = (int)drivers[cars[this_car_index].driver].id;
                 }
             }
             else {
@@ -152,12 +152,12 @@ void draw_failed_to_qualify_page(void)
                 difference_m.minutes--;
             }
             if (difference_m.minutes < 0) {
-                draw_text(load_text(0x26d4), the_right, f, 0);
+                draw_text(load_text(0x26d4), x_3, f, 0);
             }
             else {
                 sprintf(this_text, "%.2d:%.2d.%.3d", (int)difference_m.minutes, (int)difference_m.seconds,
                     (int)delta_millis_2);
-                draw_text(this_text, the_right, f, 0);
+                draw_text(this_text, x_3, f, 0);
             }
             if ((network.mode != 0) && (network.player == 0)) {
                 this_cursor[0] = cars[this_car_index].driver;
@@ -182,21 +182,21 @@ void draw_failed_to_qualify_page(void)
     sprintf(this_text, load_text(0x26d5), (int)qualifying_times.rows[0].minutes, (int)qualifying_times.rows[0].seconds, (int)qualifying_times.rows[0].fraction);
     draw_text(this_text, 0x32, f + 0x30, 0);
     if ((network.mode != 0) && (network.player == 0)) {
-        entries_3[0] = (unsigned char)packet_entries_2;
-        entries_3[4] = (unsigned char)the_slowest.minutes;
-        entries_3[5] = (unsigned char)the_slowest.seconds;
-        *(short *)(entries_3 + 6) = the_slowest.fraction;
-        entries_3[12] = qualifying_times.rows[0].minutes;
-        entries_3[13] = qualifying_times.rows[0].seconds;
-        *(short *)(entries_3 + 14) = qualifying_times.rows[0].fraction;
-        send_packet(MSG_FAILED_TO_QUALIFY, 0, TO_OTHERS, 0, (int)entries_3, (((this_cursor - entries_3) >> 2) >> 1) << 3);
+        packet_5[0] = (unsigned char)packet_entries_2;
+        packet_5[4] = (unsigned char)the_slowest.minutes;
+        packet_5[5] = (unsigned char)the_slowest.seconds;
+        *(short *)(packet_5 + 6) = the_slowest.fraction;
+        packet_5[12] = qualifying_times.rows[0].minutes;
+        packet_5[13] = qualifying_times.rows[0].seconds;
+        *(short *)(packet_5 + 14) = qualifying_times.rows[0].fraction;
+        send_packet(MSG_FAILED_TO_QUALIFY, 0, TO_OTHERS, 0, (int)packet_5, (((this_cursor - packet_5) >> 2) >> 1) << 3);
     }
     if (network.mode != 0) {} else {
         if (1 < the_first_three) {
             play_commentary(0x49, 1, 0x15, 0, 0, 0, 0);
         }
         else if (the_first_three == 1) {
-            play_commentary(0x49, 1, 0x13, last_driver_k, 0, 0, 0);
+            play_commentary(0x49, 1, 0x13, last_id_m, 0, 0, 0);
         }
         else {
             this_car_index = (rand() * 3) / 0x7fff;
@@ -205,17 +205,17 @@ void draw_failed_to_qualify_page(void)
                 play_commentary(0x49, 1, 0xe, (int)drivers[qualifying_times.rows[0].driver].id, 0, 0, 0);
                 break;
             case 1:
-                if (finishers_6 == 0) {
+                if (failures == 0) {
                     play_commentary(0x49, 1, 0x10, 0, 0, 0, 0);
                 }
-                else if (finishers_6 == 1) {
+                else if (failures == 1) {
                     play_commentary(0x49, 1, 0x12, 0, 0, 0, 0);
                 }
                 else {
-                    if (3 < finishers_6) {
-                        finishers_6 = 3;
+                    if (3 < failures) {
+                        failures = 3;
                     }
-                    play_commentary(0x49, 1, 0x11, finishers_6, 0, 0, 0);
+                    play_commentary(0x49, 1, 0x11, failures, 0, 0, 0);
                 }
                 break;
             case 2:

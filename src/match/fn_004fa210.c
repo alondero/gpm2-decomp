@@ -42,7 +42,7 @@ int sprintf();
 void draw_testing_page(void)
 {
     int i;
-    int the_width;
+    int x;
     char this_text[200];
     int the_local8;
 
@@ -62,8 +62,8 @@ void draw_testing_page(void)
         player_team = (unsigned short)test_team;
         load_team_logo();
         text_colour = 0xb;
-        the_width = draw_text(load_text(0x2321), i, 0x37, 4);
-        draw_text(session_track.name, the_width + 7, 0x37, 6);
+        x = draw_text(load_text(0x2321), i, 0x37, 4);
+        draw_text(session_track.name, x + 7, 0x37, 6);
         text_colour = 0xdc;
         draw_text(load_text(0x2720), i, 0x69, 0);
         text_colour = 0xdc;

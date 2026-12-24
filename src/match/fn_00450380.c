@@ -10,11 +10,11 @@ int tolower();
 
 void set_up_control(int control, char *label, unsigned int key, int key_position, int picture, unsigned int flags)
 {
-    int the_total;
+    int x;
     char *the_cursor;
     int the_width;
 
-    the_total = 0;
+    x = 0;
     the_width = page_controls[control].right - page_controls[control].left;
     the_cursor = label;
     page_controls[control].flags = flags;
@@ -29,13 +29,13 @@ void set_up_control(int control, char *label, unsigned int key, int key_position
             key_position = key_position - 1;
             if (key_position == 0) {
                 page_controls[control].underline_width = label_letter_width(*the_cursor) - 1;
-                page_controls[control].underline_x = the_total;
+                page_controls[control].underline_x = x;
             }
-            the_total = the_total + label_letter_width(*the_cursor++);
+            x = x + label_letter_width(*the_cursor++);
         }
     }
     page_controls[control].text_x =
-        page_controls[control].left + ((the_width - the_total) >> 1);
+        page_controls[control].left + ((the_width - x) >> 1);
     page_controls[control].is_picture_button = picture;
     if (page_controls[control].is_picture_button != 0) {
         if ((page_controls[control].type != -0x8000) &&

@@ -27,7 +27,7 @@ void draw_signed_driver(unsigned int team, int seat, int redraw)
     int first_8;
     int right_3;
     int x;
-    char buf_7[200];
+    char the_shown_name[200];
     int the_old_colour;
     int driver_2;
 
@@ -47,12 +47,12 @@ void draw_signed_driver(unsigned int team, int seat, int redraw)
     }
     else {
         if (strchr((char *)driver_name(driver_2), 0x20) == (char *)0x0) {
-            strcpy(buf_7, (char *)driver_name(driver_2));
+            strcpy(the_shown_name, (char *)driver_name(driver_2));
         }
         else {
-            strcpy(buf_7, strchr((char *)driver_name(driver_2), 0x20) + 1);
+            strcpy(the_shown_name, strchr((char *)driver_name(driver_2), 0x20) + 1);
         }
-        draw_text(buf_7, x, 0x192, 0);
+        draw_text(the_shown_name, x, 0x192, 0);
     }
     text_colour = (unsigned char)the_old_colour;
     if (redraw != 0) {

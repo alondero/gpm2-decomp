@@ -21,6 +21,7 @@
 #include "text.h"
 #include "team.h"
 #include "message_type.h"
+#include "race_action.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -175,7 +176,7 @@ char finish_lap(int car)
     if ((short)leader_lap < (short)(unsigned short)cars[car].lap) {
         leader_lap = (unsigned short)cars[car].lap;
         if (((network.mode != 0) && (network.player == 0)) && (session_type == 5)) {
-            send_race_action(1, 0, 0x65, leader_lap, 0);
+            send_race_action(1, 0, ACTION_LEADER_LAP, leader_lap, 0);
             update_race_panel(1, 1);
         }
         if (session_type == 5) {
@@ -230,25 +231,25 @@ char finish_lap(int car)
         }
         if ((leader_lap == 3) && (session_type == 5)) {
             for (this_car = 0; this_car < 0x27; this_car = this_car + 1) {
-                if (cars[this_car].status >= 8) {
+                if (cars[this_car].status >= STATUS_NOT_RUNNING) {
                     continue;
                 }
-                if (cars[this_car].state == 0x87) {
+                if (cars[this_car].state == CAR_FINISHED) {
                     continue;
                 }
-                if (cars[this_car].state == 0x82) {
+                if (cars[this_car].state == CAR_OUT) {
                     continue;
                 }
-                if (cars[this_car].state == 0x8d) {
+                if (cars[this_car].state == CAR_IN_GARAGE) {
                     continue;
                 }
-                if (cars[this_car].state == 0x85) {
+                if (cars[this_car].state == CAR_IN_PIT) {
                     continue;
                 }
-                if (cars[this_car].state == 0x13) {
+                if (cars[this_car].state == CAR_ON_GRID) {
                     continue;
                 }
-                if (cars[this_car].state == 0x8e) {
+                if (cars[this_car].state == CAR_NOT_IN_SESSION) {
                     continue;
                 }
                 this_other_car = drivers[cars[this_car].driver].experience * 0x14 +
@@ -293,7 +294,7 @@ char finish_lap(int car)
         (unsigned short)cars[car].lap;
     if (((network.mode != 0) && (network.player == 0)) &&
         (teams[cars[car].team].control == 1)) {
-        send_race_action(0, car, 0x6b, 0, 0);
+        send_race_action(0, car, ACTION_LAST_LAP, 0, 0);
     }
     if (1 < cars[car].lap) {
         race_times[car].time[FRACTION] =
@@ -350,9 +351,9 @@ lap_valid_done:
     }
     if ((((session_type == 5) && (cars[car].laps_since_pit >= 1)) ||
         ((session_type != 5 && (cars[car].laps_since_pit >= 1)))) &&
-        (cars[car].state != 0x84)) {
+        (cars[car].state != CAR_IN_PIT_LANE)) {
         if ((race_view_on == 0) && (two_cars_view_on == 0)) {
-            cars[car].state = 0x8d;
+            cars[car].state = CAR_IN_GARAGE;
             if ((race_flags & 8) != 0) {
                 for (j = 0; j < (int)(unsigned int)teams[player_team].test_laps;
                     j = j + 1) {
@@ -561,7 +562,7 @@ lap_valid_done:
         }
         else {
             if (session_type == 5) {
-                cars[car].state = 0x87;
+                cars[car].state = CAR_FINISHED;
                 cars_finished++;
                 add_race_time(&race_finishers, car, (int)cars[car].race_hours
                     , (int)cars[car].race_minutes,
@@ -576,27 +577,27 @@ lap_valid_done:
                     coverage_queue_length = coverage_queue_length + 1;
                     add_two_cars_message(6, car, 0);
                     for (this_car = 0; this_car < 0x27; this_car = this_car + 1) {
-                        if (cars[this_car].status >= 8) {
+                        if (cars[this_car].status >= STATUS_NOT_RUNNING) {
                             continue;
                         }
-                        if (cars[this_car].state == 0x87) {
+                        if (cars[this_car].state == CAR_FINISHED) {
                             continue;
                         }
-                        if (cars[this_car].state == 0x82) {
+                        if (cars[this_car].state == CAR_OUT) {
                             continue;
                         }
-                        if (cars[this_car].state == 0x8d) {
+                        if (cars[this_car].state == CAR_IN_GARAGE) {
                             continue;
                         }
-                        if (cars[this_car].state == 0x13) {
+                        if (cars[this_car].state == CAR_ON_GRID) {
                             continue;
                         }
-                        if (cars[this_car].state == 0x8e) {
+                        if (cars[this_car].state == CAR_NOT_IN_SESSION) {
                             continue;
                         }
                         cars[this_car].previous_state =
                             cars[this_car].state;
-                        cars[this_car].state = 0x87;
+                        cars[this_car].state = CAR_FINISHED;
                         (&car_incident)[this_car] = 0;
                     }
                 }
@@ -638,11 +639,11 @@ lap_valid_done:
     refresh_windows();
     if (((network.mode != 0) && (network.player == 0)) &&
         (teams[cars[car].team].control == 1)) {
-        send_race_action(1, car, 0x69, 0, 0);
+        send_race_action(1, car, ACTION_LAP_DONE, 0, 0);
     }
-    if ((((cars[car].state == 0x84) ||
-        (cars[car].state == 0x85)) ||
-        (cars[car].state == 0x86)) &&
+    if ((((cars[car].state == CAR_IN_PIT_LANE) ||
+        (cars[car].state == CAR_IN_PIT)) ||
+        (cars[car].state == CAR_IN_PITS_UNUSED)) &&
         ((cars[car].tyres[(unsigned int)cars[car].tyre_set].condition == 0 ||
         (cars[car].fuel_laps == 0)))) {
         cars[car].pit_wish = 0;

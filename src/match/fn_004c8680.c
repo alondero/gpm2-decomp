@@ -28,76 +28,76 @@ void punish_illegal_cars(unsigned char *teams_done)
     int the_not_two;
     int amount_5;
     int this_small_level;
-    int the_session;
-    int inner_2;
-    int row_2;
-    int candidate_4;
-    int driver_2;
+    int seat;
+    int inner_9;
+    int car;
+    int component;
+    int team;
     int flagged_2;
-    unsigned int value_2;
+    unsigned int the_part;
 
-    for (row_2 = 0; car_count > row_2; row_2 = row_2 + 1) {
-        if (cars[row_2].status < 8) {
+    for (car = 0; car_count > car; car = car + 1) {
+        if (cars[car].status < STATUS_NOT_RUNNING) {
             flagged_2 = 0;
-            driver_2 = (int)cars[row_2].team;
-            the_session = (unsigned int)drivers[cars[row_2].driver].seat;
-            if ((rules.banned_driver_aids & chassis[driver_2][the_session].driver_aids) != 0) {
+            team = (int)cars[car].team;
+            seat = (unsigned int)drivers[cars[car].driver].seat;
+            if ((rules.banned_driver_aids & chassis[team][seat].driver_aids) != 0) {
                 flagged_2 = 1;
             }
-            for (inner_2 = 0; inner_2 < 0x10; inner_2 = inner_2 + 1) {
-                if (inner_2 >= 10) {
-                    candidate_4 = inner_2 + 1;
+            for (inner_9 = 0; inner_9 < 0x10; inner_9 = inner_9 + 1) {
+                if (inner_9 >= 10) {
+                    component = inner_9 + 1;
                 }
                 else {
-                    candidate_4 = inner_2;
+                    component = inner_9;
                 }
-                part_name(driver_2, the_session, candidate_4, 0, &value_2);
-                if ((unsigned char)(&part_count)[candidate_4] - 1 == value_2) {
-                    value_2 = newest_part(driver_2, candidate_4);
+                part_name(team, seat, component, 0, &the_part);
+                if ((unsigned char)(&part_count)[component] - 1 == the_part) {
+                    the_part = newest_part(team, component);
                 }
-                if ((int)rules.newest_legal_part[candidate_4] < (int)value_2) {
+                if ((int)rules.newest_legal_part[component] < (int)the_part) {
                     flagged_2 = 1;
                 }
             }
             if (flagged_2 != 0) {
-                teams[driver_2].times_cheated++;
-                value_2 = (unsigned int)teams[driver_2].times_cheated;
-                if (((((int)((0x13 - (unsigned int)teams[driver_2].position) * rand()) / 0x7fff < (int)value_2) ||
-                    ((rules.banned_driver_aids & (chassis[driver_2][the_session].driver_aids & 4 | 0x40)) != 0)) ||
-                    (chassis[driver_2][the_session].weight < rules.minimum_weight)) &&
-                    (teams_done[driver_2] == 0)) {
+                teams[team].times_cheated++;
+                the_part = (unsigned int)teams[team].times_cheated;
+                if (((((int)((0x13 - (unsigned int)teams[team].position) * rand()) / 0x7fff < (int)the_part) ||
+                    ((rules.banned_driver_aids & (chassis[team][seat].driver_aids & 4 | 0x40)) != 0)) ||
+                    (chassis[team][seat].weight < rules.minimum_weight)) &&
+                    (teams_done[team] == 0)) {
                     amount_5 = 0;
                     this_small_level = 0;
                     the_not_two = 0;
                     override_level_5 = 0;
-                    if ((value_2 == 3) || (value_2 == 4)) {
-                        amount_5 = value_2 * 10000;
+                    if ((the_part == 3) || (the_part == 4)) {
+                        amount_5 = the_part * 10000;
                     }
-                    else if (4 < (int)value_2) {
-                        amount_5 = value_2 * 100000;
+                    else if (4 < (int)the_part) {
+                        amount_5 = the_part * 100000;
                     }
-                    if (value_2 == 2) {
+                    if (the_part == 2) {
                         this_small_level = 1;
                         override_level_5 = 2;
                     }
-                    else if ((int)value_2 >= 5) {
+                    else if ((int)the_part >= 5) {
                         this_small_level = 2;
                         override_level_5 = 2;
                     }
                     if ((rand() * 10) / 0x7fff > 5) {
                         override_level_5 = 1;
                     }
-                    if (value_2 != 2) {
+                    if (the_part != 2) {
                         the_not_two = 1;
                     }
-                    add_event(2, driver_2, 1, 2, the_session, value_2, amount_5, this_small_level, the_not_two, row_2, 0xffffffff);
-                    if (((race_index & 7) == 0) && (teams[driver_2].control == 0)) {
-                        add_news(0x10, driver_2, ((rand() * 10) / 0x7fff) << 2);
+                    add_event(2, team, 1, 2, seat, the_part, amount_5, this_small_level, the_not_two, car, 0xffffffff);
+                    if (((race_index & 7) == 0) && (teams[team].control == 0)) {
+                        add_news(0x10, team, ((rand() * 10) / 0x7fff) << 2);
                     }
-                    teams_done[driver_2] = 1;
+                    teams_done[team] = 1;
                 }
                 else {
-                    teams_done[driver_2] = 0;
+                    teams_done[team] = 0;
                 }
             }
         }

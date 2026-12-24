@@ -5,6 +5,7 @@
 #include "coverage.h"
 #include "window.h"
 #include "car.h"
+#include "race_action.h"
 
 extern short race_ticks;
 extern short two_cars_view_on;
@@ -18,7 +19,7 @@ void send_race_action();
 void add_two_cars_message(int message, int car, int other_car)
 {
     if (network.mode != 0 && network.player == 0) {
-        send_race_action(0, message, 0x6f, car, other_car);
+        send_race_action(0, message, ACTION_TWO_CARS_MESSAGE, car, other_car);
     }
     if (two_cars_view_on == 0) {
         return;

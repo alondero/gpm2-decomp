@@ -17,7 +17,7 @@ unsigned char * newest_part(int team, int component);
 int car_is_legal(int team, int seat, unsigned int *problems)
 {
     unsigned int the_bits;
-    int the_lap;
+    int part_7;
     int the_valid;
     int the_counter;
 
@@ -29,11 +29,11 @@ int car_is_legal(int team, int seat, unsigned int *problems)
         the_valid = 1;
     }
     for (the_counter = 0; the_counter < 0x13; the_counter = the_counter + 1) {
-        part_name(team, seat, the_counter, 0, &the_lap);
-        if ((unsigned char)(&part_count)[the_counter] - 1 == the_lap) {
-            the_lap = newest_part(team, the_counter);
+        part_name(team, seat, the_counter, 0, &part_7);
+        if ((unsigned char)(&part_count)[the_counter] - 1 == part_7) {
+            part_7 = newest_part(team, the_counter);
         }
-        if (rules.newest_legal_part[the_counter] < the_lap) {
+        if (rules.newest_legal_part[the_counter] < part_7) {
             the_valid = 0;
             the_bits = the_bits | 1 << (the_counter + 9);
         }

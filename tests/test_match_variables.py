@@ -46,6 +46,29 @@ def test_no_local_keeps_a_name_that_a_tool_gave():
     assert found == []
 
 
+# Locals whose name is right although some use of them looks like another meaning, with the reason.
+NAMED_RIGHT = {
+    ("set_up_control", "the_width"): "right - left of the control; half of what remains is added to left",
+    ("start_link_game", "player_a"): "counts the players of the link; the last loop names each one after the team with the same number",
+    ("draw_panel_heading", "the_text"): "the part of the heading behind the colon that strchr finds",
+}
+
+
+def test_a_local_that_claims_another_meaning_is_a_conflict():
+    found = meanings("void FUN_00401000(int team)\n{\n    int the_driver;\n    int width_2;\n    int i;\n    int x;\n\n"
+                     "    x = drivers[team].salary;\n    the_driver = cars[3].team;\n    teams[the_driver].cash = teams[i].cash;\n    width_2 = draw_text(1, x, 3, 0);\n"
+                     "    draw_text(1, width_2, 3, 0);\n}\n", "void FUN_00402000(int driver, int param_2)\n{\n    drivers[driver].salary = param_2;\n    engines[param_2].width = 1;\n}\n")
+    found.roles["FUN_00402000"].update(a="width")
+    assert match_variables.conflicts(found) == [("FUN_00401000", "the_driver", "team"), ("FUN_00401000", "width_2", "x")]
+    assert match_variables.conflicts(found, {("FUN_00401000", "the_driver"), ("FUN_00401000", "width_2")}) == []
+
+
+def test_no_local_claims_a_meaning_that_the_code_contradicts():
+    """Suffixes that settle a stack slot are fine; a driver that indexes the teams is not."""
+    found = match_variables.all_meanings()
+    assert match_variables.conflicts(found, NAMED_RIGHT) == []
+
+
 def test_no_name_doubles_a_tool_prefix():
     """rename adds the_/this_ itself, so a word that already starts with one must not reach a local."""
     doubled = re.compile(r"^(?:the|this)_(?:the_|this_)")

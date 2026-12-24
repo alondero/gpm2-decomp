@@ -46,28 +46,28 @@ int car_is_blocked(int car, int other_x, int other_y)
     int track_position_2;
 
     for (car_a = 0; car_count > car_a; car_a++) {
-        if (cars[car_a].status >= 8) {
+        if (cars[car_a].status >= STATUS_NOT_RUNNING) {
             continue;
         }
-        if (cars[car_a].state == 0xf) {
+        if (cars[car_a].state == CAR_STARTING) {
             continue;
         }
-        if (cars[car_a].state == 0x87) {
+        if (cars[car_a].state == CAR_FINISHED) {
             continue;
         }
-        if (cars[car_a].state == 0x82) {
+        if (cars[car_a].state == CAR_OUT) {
             continue;
         }
-        if (cars[car_a].state == 0x8d) {
+        if (cars[car_a].state == CAR_IN_GARAGE) {
             continue;
         }
-        if (cars[car_a].state == 0x85) {
+        if (cars[car_a].state == CAR_IN_PIT) {
             continue;
         }
-        if (cars[car_a].state == 0x13) {
+        if (cars[car_a].state == CAR_ON_GRID) {
             continue;
         }
-        if (cars[car_a].state == 0x8e) {
+        if (cars[car_a].state == CAR_NOT_IN_SESSION) {
             continue;
         }
         if (car_a == car) {
@@ -166,7 +166,7 @@ int car_is_blocked(int car, int other_x, int other_y)
                         if (cars[car_a].gear > 0) {
                             cars[car_a].gear--;
                         }
-                        if (cars[car_ahead].position > 5 && *(char *)(car_incident + car_ahead) == 0 && rand() * 0x1f / 0x7fff == 0 && cars[car_ahead].state != 0x84 && cars[car_ahead].state != 0x85 && cars[car_ahead].lap > 0xa) {
+                        if (cars[car_ahead].position > 5 && *(char *)(car_incident + car_ahead) == 0 && rand() * 0x1f / 0x7fff == 0 && cars[car_ahead].state != CAR_IN_PIT_LANE && cars[car_ahead].state != CAR_IN_PIT && cars[car_ahead].lap > 0xa) {
                             play_commentary(0x3d, 0, 2, drivers[cars[car_ahead].driver].id, 0, 0, 0);
                         }
                     }

@@ -42,14 +42,14 @@ int sprintf();
 
 void sponsor_offers_panel_action(void)
 {
-    char buf_2[300];
+    char question[300];
 
     switch (panel_control) {
     case 0:
-        sprintf(buf_2, load_text(0x1f73),
+        sprintf(question, load_text(0x1f73),
             money_text(*(unsigned int *)(&offer_amounts + (unsigned int)chosen_offer * 4)),
             (&offer_races)[chosen_offer]);
-        if (show_message(main_window, buf_2, load_text(0x1ef1), 4) == 6) {
+        if (show_message(main_window, question, load_text(0x1ef1), 4) == 6) {
             close_panel(0);
             disable_control(find_control(page_choice_3 + 0x14));
             sign_sponsor((&offer_sponsors)[chosen_offer], (int)player_team, page_choice_3,

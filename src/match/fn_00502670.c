@@ -24,7 +24,7 @@ extern int stop_go_to_race_timer();
 extern int show_race_announcement_page();
 extern int close_waiting_notice();
 extern int stop_notice_timer();
-extern int send_link_lobby_packet();
+extern int send_go_on();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void finish_network_transfer(struct network_transfer *transfer)
@@ -41,24 +41,24 @@ void finish_network_transfer(struct network_transfer *transfer)
     for (; k < 4; k++) {
         if (answer->came != 0) {
             switch (file_kind) {
-            case 0:
+            case QUESTION_NOTHING:
                 break;
-            case 0x47:
+            case QUESTION_IS_NEGOTIATING:
                 if (answer->value == 1) {
                     transfer_came = 0;
                 }
                 break;
-            case 0x4d:
+            case QUESTION_IS_AT_SPONSORS:
                 if (answer->value == 1) {
                     transfer_came = 0;
                 }
                 break;
-            case 0x32:
+            case QUESTION_CAN_RACE_START:
                 if (answer->value == 1) {
                     transfer_came = 0;
                 }
                 break;
-            case 0x75:
+            case QUESTION_IS_BUSY:
                 if (answer->value == 0) {
                     transfer_came = 0;
                 }
@@ -74,20 +74,20 @@ void finish_network_transfer(struct network_transfer *transfer)
         arriving_transfer.sent = 0;
         arriving_transfer.done = 0;
         switch (file_kind) {
-        case 0:
+        case QUESTION_NOTHING:
             switch (transfer_came) {
                 break;
             }
             return;
-        case 0x47:
+        case QUESTION_IS_NEGOTIATING:
             close_waiting_notice();
             open_offer_after_transfer(transfer_came == 0 ? 0 : 1);
             return;
-        case 0x4d:
+        case QUESTION_IS_AT_SPONSORS:
             close_waiting_notice();
             show_sponsor_zones_page(transfer_came);
             return;
-        case 0x32:
+        case QUESTION_CAN_RACE_START:
             close_waiting_notice();
             stop_go_to_race_timer();
             if (transfer_came != 0) {
@@ -102,10 +102,10 @@ void finish_network_transfer(struct network_transfer *transfer)
                 show_race_announcement_page();
             }
             return;
-        case 0x75:
+        case QUESTION_IS_BUSY:
             if (transfer_came != 0) {
                 close_waiting_notice();
-                send_link_lobby_packet();
+                send_go_on();
                 stop_notice_timer();
             }
             else {

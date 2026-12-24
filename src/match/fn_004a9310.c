@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "message_type.h"
+#include "race_action.h"
 
 extern char weather_now;
 extern char target_weather;
@@ -35,6 +36,6 @@ void send_running_cars(void)
         send_packet(MSG_RUNNING_CARS, 0, TO_GUESTS, 0, &packet.count, (int)ptr - (int)&packet.count);
     }
     if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
-        send_car_action(1, 0, 0x66, (int)target_weather, (int)weather_now);
+        send_car_action(1, 0, ACTION_WEATHER, (int)target_weather, (int)weather_now);
     }
 }

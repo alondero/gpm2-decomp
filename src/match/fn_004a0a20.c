@@ -18,7 +18,7 @@ int car_in_place(int place)
     do {
         if (cars[car].position == place) {
             if ((cars[car].status == session_type) ||
-                ((unsigned int)cars[car].status == session_type + 0x14)) {
+                ((unsigned int)cars[car].status == session_type + STATUS_DROPPED_OUT)) {
                 this_valid = 1;
             }
             else {

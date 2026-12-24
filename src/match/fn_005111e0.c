@@ -10,25 +10,25 @@ char setup_is_extreme();
 
 int setup_penalty(int car)
 {
-    int the_first;
+    int the_driver;
     struct chassis *car_chassis;
-    int diff_2;
-    int the_second;
-    int the_byte;
+    int diff;
+    int team_l;
+    int seat;
 
-    the_first = cars[car].driver;
-    the_second = cars[car].team;
-    the_byte = cars[car].seat;
-    car_chassis = &chassis[the_second][the_byte];
-    if (teams[the_second].control != 1) {
+    the_driver = cars[car].driver;
+    team_l = cars[car].team;
+    seat = cars[car].seat;
+    car_chassis = &chassis[team_l][seat];
+    if (teams[team_l].control != 1) {
         return 0;
     }
     if (setup_is_extreme(car) == 1) {
         return 0x1f4;
     }
-    diff_2 = car_chassis->weight - rules.minimum_weight;
-    if (diff_2 > 0xc8) {
-        return diff_2 / 10 + 0x96;
+    diff = car_chassis->weight - rules.minimum_weight;
+    if (diff > 0xc8) {
+        return diff / 10 + 0x96;
     }
     return 0;
 }

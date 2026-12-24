@@ -44,9 +44,9 @@ void set_up_session_cars()
             this_flag = 1;
         }
         if (this_flag == 0 || car_cannot_start(i) == 0) {
-            cars[i].state = 0x8e;
+            cars[i].state = CAR_NOT_IN_SESSION;
         } else {
-            cars[i].state = 0x8d;
+            cars[i].state = CAR_IN_GARAGE;
         }
         race_times[i].driver = cars[i].driver;
         race_times[i].team = cars[i].team;

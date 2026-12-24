@@ -40,16 +40,16 @@ int strrchr();
 void draw_seat_and_car_page(void)
 {
     int the_driver;
-    unsigned int out_2[1];
-    int row_n;
+    unsigned int problem_4[1];
+    int the_seat;
     int m;
-    int this_pit;
-    char *split_5;
+    int other_component;
+    char *space_4;
     int modeflag_7;
     char the_text[52];
     char *the_name;
     int total_4;
-    int status_5;
+    int picture_a;
     int iconx_5;
     int the_rowcopy;
     int this_scan;
@@ -63,49 +63,49 @@ void draw_seat_and_car_page(void)
     }
     draw_page_background(0x5d);
     if (modeflag_7 != 0) {
-        for (row_n = 0; row_n < 3; row_n = row_n + 1) {
-            if (*(short *)((&chassis[player_team][row_n].season_built)) >= 0) {
-                draw_team_car((int)player_team, row_n, row_n, 0x7fff);
+        for (the_seat = 0; the_seat < 3; the_seat = the_seat + 1) {
+            if (*(short *)((&chassis[player_team][the_seat].season_built)) >= 0) {
+                draw_team_car((int)player_team, the_seat, the_seat, 0x7fff);
             }
         }
-        for (row_n = 0; row_n < 3; row_n = row_n + 1) {
-            if (*(short *)((&chassis[player_team][row_n].season_built)) >= 0) {
+        for (the_seat = 0; the_seat < 3; the_seat = the_seat + 1) {
+            if (*(short *)((&chassis[player_team][the_seat].season_built)) >= 0) {
                 if (!((unsigned int)teams[player_team].absent == 0 &&
-                    (car_is_legal((int)player_team, row_n, out_2) != 0))) {
-                    status_5 = 3;
+                    (car_is_legal((int)player_team, the_seat, problem_4) != 0))) {
+                    picture_a = 3;
                 }
                 else {
                     the_target = 0;
                     total_4 = 0;
-                    for (this_pit = 0; this_pit < 0x13; this_pit = this_pit + 1) {
-                        if (part_can_be_changed(page_choice_1, row_n, this_pit) != 0) {
+                    for (other_component = 0; other_component < 0x13; other_component = other_component + 1) {
+                        if (part_can_be_changed(page_choice_1, the_seat, other_component) != 0) {
                             the_target = the_target + 100;
-                            total_4 = total_4 + chassis[page_choice_1][row_n].condition[this_pit];
+                            total_4 = total_4 + chassis[page_choice_1][the_seat].condition[other_component];
                         }
                     }
                     if (total_4 == the_target) {
-                        status_5 = 0;
+                        picture_a = 0;
                     }
                     else if (total_4 < the_target / 2) {
-                        status_5 = 2;
+                        picture_a = 2;
                     }
                     else {
-                        status_5 = 1;
+                        picture_a = 1;
                     }
                 }
             PIT_DRAW:
-                draw_picture(status_5, row_n * 0xd7 + 10, 0x14d, 0x28, 0x2c, graphics_buffer + 15000);
+                draw_picture(picture_a, the_seat * 0xd7 + 10, 0x14d, 0x28, 0x2c, graphics_buffer + 15000);
             }
         SECOND_ROW_DONE:
             ;
         }
         save_screen();
     }
-    for (row_n = 0; row_n < 3; row_n = row_n + 1) {
-        the_driver = find_driver((int)player_team, row_n);
+    for (the_seat = 0; the_seat < 3; the_seat = the_seat + 1) {
+        the_driver = find_driver((int)player_team, the_seat);
         if (the_driver != 0) {
             the_driver = the_driver - 1;
-            the_rowcopy = row_n;
+            the_rowcopy = the_seat;
             draw_picture(the_rowcopy, m, 0xfd, 0x21, 0x21, scratch_buffer);
             for (this_scan = 0; this_scan < 3; this_scan = this_scan + 1) {
                 if (seat_page_drivers[this_scan] == the_driver) break;
@@ -117,11 +117,11 @@ void draw_seat_and_car_page(void)
             text_colour = 0xb;
             strcpy(the_text, (char *)driver_name(the_driver));
             the_name = last_name(the_text);
-            draw_text(the_name, page_controls[row_n + 3].right + 5, 0x1b2, 0);
-            split_5 = strrchr(the_text, 0x20);
-            if (split_5 != (char *)0x0) {
-                *split_5 = 0;
-                draw_text(the_text, page_controls[row_n + 3].right + 5, 0x1a2, 0);
+            draw_text(the_name, page_controls[the_seat + 3].right + 5, 0x1b2, 0);
+            space_4 = strrchr(the_text, 0x20);
+            if (space_4 != (char *)0x0) {
+                *space_4 = 0;
+                draw_text(the_text, page_controls[the_seat + 3].right + 5, 0x1a2, 0);
             }
         }
         else {

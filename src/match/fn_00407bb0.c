@@ -17,7 +17,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 void draw_next_race_bar(unsigned int team, int flags)
 {
     int saved_colour;
-    int the_width;
+    int x;
     int this_header_x;
     int box_x_2;
 
@@ -26,8 +26,8 @@ void draw_next_race_bar(unsigned int team, int flags)
     box_x_2 = 0x1f4;
     if ((unsigned char)team_bar_shown != 0) {
         text_colour = 10;
-        the_width = draw_text(load_text(0x12f6), this_header_x, 4, 7);
-        draw_text(current_track.name, the_width + 4, 4, 7);
+        x = draw_text(load_text(0x12f6), this_header_x, 4, 7);
+        draw_text(current_track.name, x + 4, 4, 7);
         draw_cash(team);
         text_colour = (char)saved_colour;
         if ((flags & 4) == 0) {

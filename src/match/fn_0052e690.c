@@ -5,6 +5,7 @@
 #include "coverage.h"
 #include "car.h"
 #include "team.h"
+#include "race_action.h"
 
 extern unsigned char lap_time_watchers;
 extern short race_ticks;
@@ -25,7 +26,7 @@ void report_incident(int incident, int car, int other_car)
     }
     else {
         if (network.mode != 0 && network.player == 0 && lap_time_watchers != 0) {
-            send_race_action(0, incident, 0x6f, car, other_car);
+            send_race_action(0, incident, ACTION_TWO_CARS_MESSAGE, car, other_car);
             if (car < 0) {
             }
             else {

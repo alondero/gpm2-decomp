@@ -27,9 +27,9 @@ void show_banned_teams_page(void)
         }
     }
     if ((network.mode != 0) && (network.player == 0)) {
-        data = 0xc;
+        data = PAGE_BANNED_TEAMS;
         if (count == 0) {
-            data = 0xb;
+            data = PAGE_TRANSPORT;
         }
         send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, &data, 4);
     }

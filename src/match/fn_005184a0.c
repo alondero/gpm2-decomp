@@ -19,7 +19,7 @@ void draw_pit_board_panel();
 void pit_board_panel_action();
 void disable_race_menus();
 void hide_race_windows();
-void send_view_9();
+void send_wait();
 
 int show_pit_board_panel(int mode)
 {
@@ -39,6 +39,6 @@ int show_pit_board_panel(int mode)
     store_window(0, main_window);
     show_panel(0);
     pop_window();
-    send_view_9();
+    send_wait();
     return 1;
 }

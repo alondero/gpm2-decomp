@@ -44,11 +44,11 @@ void finish_test_run(int was_completed)
     int this_flag;
     int the_counter;
     char this_text[200];
-    unsigned int training_area_3;
-    struct test_run *rec_4;
+    unsigned int training_area;
+    struct test_run *test;
     struct test_remark *out_3;
     char *the_cache;
-    int car_2;
+    int driver_a;
     struct run_time *this_rowptr;
 
     stop_race_clock();
@@ -59,40 +59,40 @@ void finish_test_run(int was_completed)
     }
     store_window(current_window, window_handle);
     stop_race_clock();
-    rec_4 = &teams[(int)player_team].tests[teams[(int)player_team].test_count];
-    rec_4->remark_count = 0;
-    out_3 = rec_4->remarks;
-    rec_4->driver = cars[testing_car].driver;
-    car_2 = rec_4->driver;
+    test = &teams[(int)player_team].tests[teams[(int)player_team].test_count];
+    test->remark_count = 0;
+    out_3 = test->remarks;
+    test->driver = cars[testing_car].driver;
+    driver_a = test->driver;
     strcpy(this_text, (char *)(teams[(int)player_team].setup_name[test_seat]));
     the_cache = strrchr(this_text, 0x5c);
     if (the_cache == (char *)0x0) {
         the_cache = strrchr(this_text, 0x3a);
         if (the_cache == (char *)0x0) {
-            strcpy(rec_4->setup_name, this_text);
+            strcpy(test->setup_name, this_text);
         }
     }
     if (the_cache != (char *)0x0) {
-        strcpy(rec_4->setup_name, the_cache + 1);
+        strcpy(test->setup_name, the_cache + 1);
     }
-    the_cache = strrchr(rec_4->setup_name, 0x2e);
+    the_cache = strrchr(test->setup_name, 0x2e);
     if (the_cache != (char *)0x0) {
         *the_cache = 0;
     }
-    rec_4->time.minutes = last_lap_times[testing_car].time[MINUTES];
-    rec_4->time.seconds = last_lap_times[testing_car].time[SECONDS];
-    rec_4->time.fraction = last_lap_times[testing_car].time[FRACTION];
-    rec_4->was_completed = was_completed;
+    test->time.minutes = last_lap_times[testing_car].time[MINUTES];
+    test->time.seconds = last_lap_times[testing_car].time[SECONDS];
+    test->time.fraction = last_lap_times[testing_car].time[FRACTION];
+    test->was_completed = was_completed;
     if (chassis[(int)player_team][test_seat].set_up_faults != 0) {
         out_3->text = 0x2723;
         out_3 = out_3 + 1;
     }
     if (was_completed != 0) {
-        training_area_3 = (unsigned int)teams[(int)player_team].training_area;
-        teams[(int)player_team].training_result[training_area_3] =
-            teams[(int)player_team].training_result[training_area_3] + 4;
-        setup_becomes_known((int)player_team, drivers[car_2].seat);
-        switch(training_area_3) {
+        training_area = (unsigned int)teams[(int)player_team].training_area;
+        teams[(int)player_team].training_result[training_area] =
+            teams[(int)player_team].training_result[training_area] + 4;
+        setup_becomes_known((int)player_team, drivers[driver_a].seat);
+        switch(training_area) {
         case 1:
             if ((teams[(int)player_team].test_laps > 10) &&
                 ((rand() * 3) / 0x7fff == 0)) {
@@ -106,8 +106,8 @@ void finish_test_run(int was_completed)
         case 2:
             if (((rand() * 10) / 0x7fff == 0) &&
                 (0x1e < teams[(int)player_team].test_laps)) {
-                if (drivers[car_2].quickness < 4) {
-                    drivers[car_2].quickness++;
+                if (drivers[driver_a].quickness < 4) {
+                    drivers[driver_a].quickness++;
                 }
                 out_3->text = 0x3b42;
             }
@@ -128,8 +128,8 @@ void finish_test_run(int was_completed)
             break;
         case 4:
             if ((rand() * 10) / 0x7fff == 0) {
-                if (drivers[car_2].stamina < 4) {
-                    drivers[car_2].stamina++;
+                if (drivers[driver_a].stamina < 4) {
+                    drivers[driver_a].stamina++;
                 }
                 out_3->text = 0x3b49;
             }
@@ -161,7 +161,7 @@ void finish_test_run(int was_completed)
             break;
         }
     }
-    if ((drivers[car_2].races != 0) &&
+    if ((drivers[driver_a].races != 0) &&
         (0x32 < atoi(&page_text + 0x1c2))) {
         out_3->text = 0x2725;
         out_3 = out_3 + 1;
@@ -172,7 +172,7 @@ void finish_test_run(int was_completed)
         for (the_counter = 0; the_counter < teams[(int)player_team].test_count;
             the_counter = the_counter + 1) {
             this_rowptr = &teams[player_team].tests[the_counter].time;
-            if (time_is_faster(0, rec_4->time.minutes, rec_4->time.seconds, rec_4->time.fraction, 0,
+            if (time_is_faster(0, test->time.minutes, test->time.seconds, test->time.fraction, 0,
                 this_rowptr->minutes, this_rowptr->seconds, this_rowptr->fraction) != 0) {
             }
             else {
@@ -203,7 +203,7 @@ void finish_test_run(int was_completed)
         }
         out_3 = out_3 + 1;
     }
-    rec_4->remark_count = out_3 - rec_4->remarks;
+    test->remark_count = out_3 - test->remarks;
     ++teams[(int)player_team].test_count;
     show_test_report_page();
     set_cursor(0x7f00);

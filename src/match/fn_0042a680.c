@@ -26,16 +26,16 @@ int sprintf();
 
 void draw_formula_one_driver_details(int redraw)
 {
-    int the_row;
+    int driver;
     int this_temp;
     struct driver *driver_4;
     char this_text[200];
     int c;
 
-    the_row = 0;
+    driver = 0;
     draw_box(0x24, 0x143, 0x108, 0x5f, 0);
-    the_row = panel_controls[marked_driver_row].value;
-    driver_4 = &drivers[the_row];
+    driver = panel_controls[marked_driver_row].value;
+    driver_4 = &drivers[driver];
     text_colour = 0xdc;
     draw_text(load_text(0x268a), 0x2d, 0x14a, 6);
     c = 0x15e;
@@ -55,7 +55,7 @@ void draw_formula_one_driver_details(int redraw)
     text_colour = 0xb;
     draw_text((&country_names)[driver_4->country], this_temp + 5, c, 0);
     c = c + 0x10;
-    load_helmet(the_row);
+    load_helmet(driver);
     draw_picture(0, 0xde, 0x14d, 0x40, 0x40, scratch_buffer);
     if ((unsigned int)driver_4->pays_to_drive != 0){
         text_colour = 0xdc;

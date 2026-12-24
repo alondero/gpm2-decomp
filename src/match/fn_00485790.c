@@ -80,9 +80,9 @@ void draw_car_details_panel(void)
     k = k + 0x10;
     draw_text(this_text, i, k, 0);
     if (session_type == 5) {
-        if (((cars[shown_car].state == 0x84) ||
-            (cars[shown_car].state == 0x85)) ||
-            (cars[shown_car].state == 0x86)) {
+        if (((cars[shown_car].state == CAR_IN_PIT_LANE) ||
+            (cars[shown_car].state == CAR_IN_PIT)) ||
+            (cars[shown_car].state == CAR_IN_PITS_UNUSED)) {
             sprintf(this_text, load_text(0x3b99));
         }
         else {

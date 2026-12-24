@@ -16,12 +16,12 @@ int end_message_box(void);
 
 int show_message_box(unsigned int handle, LPCSTR text, LPCSTR title, unsigned int flags)
 {
-    int this_second;
-    int the_first;
+    int second_k;
+    int old_window;
     int the_result;
 
-    the_first = current_window;
-    this_second = window_handle;
+    old_window = current_window;
+    second_k = window_handle;
     stop_game_timer();
     store_window(current_window, window_handle);
     message_box_state = 1;

@@ -40,7 +40,7 @@ void draw_achievement_graph_page(void)
     int rowy_a;
     char text_j[92];
     unsigned int helper_2;
-    int this_drivers;
+    int season_count_7;
     unsigned int maxval_6;
     int the_xbase;
     unsigned int the_widtharea;
@@ -58,9 +58,9 @@ void draw_achievement_graph_page(void)
     draw_page_background(0x3e);
     text_colour = 0xb;
     draw_text(load_text(0x3b08), 0x3c, 0x2b, 4);
-    this_drivers = (unsigned int)season_number;
+    season_count_7 = (unsigned int)season_number;
     if ((race_index == 0) && (page_context == 10)) {
-        this_drivers = this_drivers + 1;
+        season_count_7 = season_count_7 + 1;
     }
     if (page_choice_2 == 0) {
         unread_8 = 0x10;
@@ -86,7 +86,7 @@ void draw_achievement_graph_page(void)
         }
     }
     else {
-        for (season = 0; season < this_drivers; season = season + 1) {
+        for (season = 0; season < season_count_7; season = season + 1) {
             if ((int)maxval_6 < points_in_season((int)player_team, season)) {
                 maxval_6 = points_in_season((int)player_team, season);
             }
@@ -111,7 +111,7 @@ void draw_achievement_graph_page(void)
     }
     draw_line(the_xbase + 0x1e, the_ybase + 1, 0x23f, the_ybase + 1, 10);
     draw_line(the_xbase + 0x1e, the_ybase - the_widtharea, the_xbase + 0x1e, the_ybase + 1, 10);
-    for (season = 0; season < this_drivers; season = season + 1) {
+    for (season = 0; season < season_count_7; season = season + 1) {
         if (page_choice_2 == 0) {
             the_barheight = (0xf - (short)teams[player_team].history[season].position) * 0x10;
         }

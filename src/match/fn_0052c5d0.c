@@ -156,7 +156,7 @@ void draw_two_cars_panel(int mask, int now)
                         }
                         text_colour = 0xb;
                         restore_area(i - 2, y, 0x14, 0x10);
-                        if (cars[focus_car].state == 0x8e || cars[focus_car].state == 0x82) {
+                        if (cars[focus_car].state == CAR_NOT_IN_SESSION || cars[focus_car].state == CAR_OUT) {
                             draw_text("R", i, y, 0);
                         }
                         else {
@@ -164,11 +164,11 @@ void draw_two_cars_panel(int mask, int now)
                                 draw_text("--", i, y, 0);
                             }
                             else {
-                                if (cars[focus_car].state == 0x87) {
+                                if (cars[focus_car].state == CAR_FINISHED) {
                                     draw_text("F", i, y, 0);
                                 }
                                 else {
-                                    if (cars[focus_car].state == 0x84 || cars[focus_car].state == 0x85 || cars[focus_car].state == 0x86) {
+                                    if (cars[focus_car].state == CAR_IN_PIT_LANE || cars[focus_car].state == CAR_IN_PIT || cars[focus_car].state == CAR_IN_PITS_UNUSED) {
                                         draw_text("P", i, y, 0);
                                     }
                                     else {
@@ -216,7 +216,7 @@ void draw_two_cars_panel(int mask, int now)
                 list_place_3 = 0;
                 for (; list_place_3 < 0x1a; list_place_3++, number++, y += 0xf) {
                     other_car = car_in_place(number);
-                    if (cars[other_car].position != number || !((cars[other_car].status == session_type || cars[other_car].status == session_type + 0x14 ? 1 : 0) != 0)) {
+                    if (cars[other_car].position != number || !((cars[other_car].status == session_type || cars[other_car].status == session_type + STATUS_DROPPED_OUT ? 1 : 0) != 0)) {
                         break;
                     }
                     driver_4 = cars[other_car].driver;
@@ -225,7 +225,7 @@ void draw_two_cars_panel(int mask, int now)
                         text_colour = 0xdc;
                     }
                     else {
-                        if (cars[other_car].state == 0x82) {
+                        if (cars[other_car].state == CAR_OUT) {
                             text_colour = 0x64;
                         }
                         else {
@@ -235,7 +235,7 @@ void draw_two_cars_panel(int mask, int now)
                     draw_text(last_name(driver_name(driver_4)), x_c[1], y, 0);
                     draw_text((int)(team_names + teams[cars[other_car].team].name * 0x14), x_c[2], y, 0);
                     sprintf((int)the_text, "%d", cars[other_car].lap);
-                    if (cars[other_car].state == 0x82) {
+                    if (cars[other_car].state == CAR_OUT) {
                         draw_text(load_text(0x1c00), x_c[0], y, 0);
                         draw_text(load_text(0x1c01), x_c[3], y, 0);
                     }
@@ -250,12 +250,12 @@ void draw_two_cars_panel(int mask, int now)
                             lap_time_5.minutes = lap_time_5.seconds;
                             lap_time_5.hours = lap_time_5.minutes;
                         }
-                        if ((cars[other_car].laps_since_pit < 0 && cars[other_car].lap > 1) || cars[other_car].state == 0x8d || cars[other_car].state == 0x84 || cars[other_car].state == 0x86 || cars[other_car].state == 0x85) {
+                        if ((cars[other_car].laps_since_pit < 0 && cars[other_car].lap > 1) || cars[other_car].state == CAR_IN_GARAGE || cars[other_car].state == CAR_IN_PIT_LANE || cars[other_car].state == CAR_IN_PITS_UNUSED || cars[other_car].state == CAR_IN_PIT) {
                             strcpy((int)this_text, load_text(0x1c01));
                             strcpy((int)the_text, "P");
                         }
                         else {
-                            if (cars[other_car].state == 0x87) {
+                            if (cars[other_car].state == CAR_FINISHED) {
                                 sprintf((int)this_text, "%.1d.%.2d:%.2d.%.3d", cars[other_car].race_hours, cars[other_car].race_minutes, cars[other_car].race_seconds, cars[other_car].race_fraction);
                             }
                             else {

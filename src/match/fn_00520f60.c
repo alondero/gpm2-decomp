@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00520f60.
 
 #include "network_state.h"
+#include "race_action.h"
 
 extern short teams_to_run_count;
 extern short teams_run;
@@ -33,7 +34,7 @@ void draw_session_progress(int done, int total, int now)
             show_area(x, y, 0x8d, 0x1c);
         }
         if (network.mode != 0 && network.player == 0) {
-            send_race_action(0, 0, 0x67, teams_run, teams_to_run_count);
+            send_race_action(0, 0, ACTION_TEAMS_RUN, teams_run, teams_to_run_count);
         }
     }
 }

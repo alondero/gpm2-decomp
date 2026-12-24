@@ -122,11 +122,11 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
     int title_k;
     int the_dc;
     int *the_lparam;
-    struct rect area_j;
-    struct rect area_4;
+    struct rect window_rect;
+    struct rect desktop_area;
     int wparam_2;
     int the_extension;
-    char file_2[200];
+    char the_dropped_file[200];
     int a;
     int lparam_3;
     int dc_9;
@@ -173,11 +173,11 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         break;
     case 0x233:
         wparam_2 = wparam;
-        DragQueryFileA(wparam_2, 0, (int)file_2, 0xc8);
-        the_extension = strlen((int)file_2) - 4;
-        if (_stricmp((int)(file_2 + the_extension), ".csu") == 0) {
+        DragQueryFileA(wparam_2, 0, (int)the_dropped_file, 0xc8);
+        the_extension = strlen((int)the_dropped_file) - 4;
+        if (_stricmp((int)(the_dropped_file + the_extension), ".csu") == 0) {
             if (page_draw == (int)draw_car_setup_page) {
-                save_or_load(0x200, (int)file_2);
+                save_or_load(0x200, (int)the_dropped_file);
                 show_page_busy(0);
             }
             else {
@@ -185,23 +185,23 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
             }
         }
         else {
-            if (_stricmp((int)(file_2 + the_extension), ".pcx") == 0) {
-                load_backdrop((int)file_2, 0);
+            if (_stricmp((int)(the_dropped_file + the_extension), ".pcx") == 0) {
+                load_backdrop((int)the_dropped_file, 0);
                 if (page_draw == (int)draw_tag_page) {
                     save_screen();
-                    send_file(TO_OTHERS, (int)file_2, MSG_BACKDROP);
+                    send_file(TO_OTHERS, (int)the_dropped_file, MSG_BACKDROP);
                 }
                 else {
                     save_screen();
                 }
             }
             else {
-                if (_stricmp((int)(file_2 + the_extension), ".fli") == 0) {
-                    play_movie((int)file_2, "NULL", 0xa, 0x9b, 0x7e, 0, (int)no_key_action);
+                if (_stricmp((int)(the_dropped_file + the_extension), ".fli") == 0) {
+                    play_movie((int)the_dropped_file, "NULL", 0xa, 0x9b, 0x7e, 0, (int)no_key_action);
                 }
                 else {
-                    if (_stricmp((int)(file_2 + the_extension), ".wav") == 0) {
-                        strcpy((int)commentary_text, (int)file_2);
+                    if (_stricmp((int)(the_dropped_file + the_extension), ".wav") == 0) {
+                        strcpy((int)commentary_text, (int)the_dropped_file);
                         found_6 = (char *)strchr((int)commentary_text, 0);
                         *found_6 = 0x21;
                         found_6++;
@@ -213,15 +213,15 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
                         play_speech(0x32, 0);
                     }
                     else {
-                        if (_stricmp((int)(file_2 + the_extension), ".txt") == 0 || _stricmp((int)(file_2 + (the_extension + 2)), ".c") == 0) {
+                        if (_stricmp((int)(the_dropped_file + the_extension), ".txt") == 0 || _stricmp((int)(the_dropped_file + (the_extension + 2)), ".c") == 0) {
                             clear_screen(0xb);
-                            draw_text_file((int)file_2, 0xa, 0xa, 0, 0xa);
+                            draw_text_file((int)the_dropped_file, 0xa, 0xa, 0, 0xa);
                         }
                         else {
-                            if (_stricmp((int)(file_2 + the_extension), ".cht") == 0) {
+                            if (_stricmp((int)(the_dropped_file + the_extension), ".cht") == 0) {
                             }
                             else {
-                                load_saved_game((int)file_2);
+                                load_saved_game((int)the_dropped_file);
                             }
                         }
                     }
@@ -329,12 +329,12 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         return 0;
     case 1:
         app_instance = *(int *)(lparam + 4);
-        GetWindowRect(handle, (int)&area_j);
-        GetWindowRect(GetDesktopWindow(), (int)&area_4);
-        if (area_4.right > 0x280) {
-            area_4.bottom -= 0x26;
+        GetWindowRect(handle, (int)&window_rect);
+        GetWindowRect(GetDesktopWindow(), (int)&desktop_area);
+        if (desktop_area.right > 0x280) {
+            desktop_area.bottom -= 0x26;
         }
-        MoveWindow(handle, area_4.right - 0x280 >> 1, area_4.bottom - (area_j.bottom - area_j.top) >> 1, area_j.right - area_j.left, area_j.bottom - area_j.top, 0);
+        MoveWindow(handle, desktop_area.right - 0x280 >> 1, desktop_area.bottom - (window_rect.bottom - window_rect.top) >> 1, window_rect.right - window_rect.left, window_rect.bottom - window_rect.top, 0);
         if (message_box_state == 1) {
             the_lparam = (int *)lparam;
             if (the_lparam[5] < 0x258) {

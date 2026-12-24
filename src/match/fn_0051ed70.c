@@ -11,7 +11,7 @@ int rand();
 void cause_collision(int car, int other_car)
 {
     if (drivers[cars[other_car].driver].experience + 2 < (rand() * 7) / 0x7fff) {
-        cars[other_car].state = 0x80;
+        cars[other_car].state = CAR_OFF_TRACK;
         cars[other_car].spin_ticks = 0;
         cars[other_car].lane_offset =
             cars[other_car].heading;
@@ -19,7 +19,7 @@ void cause_collision(int car, int other_car)
         report_car_incident(other_car, other_car, 0x67, 0);
         if ((rand() * 2) / 0x7fff == 0) {
             cars[car].spin_ticks = 0;
-            cars[car].state = 0x80;
+            cars[car].state = CAR_OFF_TRACK;
             cars[car].lane_offset =
                 cars[car].heading;
             (&car_incident)[car] = ((rand() * 3) / 0x7fff) + '\n';

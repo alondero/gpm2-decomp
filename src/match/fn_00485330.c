@@ -24,7 +24,7 @@ int redraw_window(int window);
 int find_window(int kind);
 int restore_window(int window);
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
-int send_link_lobby_packet();
+int send_go_on();
 
 void pick_car_on_track_page_action(void)
 {
@@ -36,7 +36,7 @@ void pick_car_on_track_page_action(void)
             send_packet(MSG_BACK_TO_RACE, 0, TO_OTHERS, 0, &player_team, 1);
         }
         picking_car_on_track = 0;
-        send_link_lobby_packet();
+        send_go_on();
         page_background = 0xff;
         show_race_page();
         restore_window(0);

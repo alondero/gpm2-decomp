@@ -23,7 +23,7 @@ void open_driver_offer()
         close_panel(4);
         show_area(0, 0, 0x280, 0x1cc);
         wait_for_other_players();
-        header.kind = 0x47;
+        header.kind = QUESTION_IS_NEGOTIATING;
         header.value = staff_kind;
         header.person = page_choice_1;
         start_network_transfer(TO_OTHERS, 0, &header, finish_network_transfer);

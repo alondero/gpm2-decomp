@@ -14,6 +14,6 @@ void request_shared_save(int mode)
 
     shared_saves_received = 1;
     shared_save_kind = mode;
-    header.kind = 0x19;
+    header.kind = QUESTION_TEAM_TO_SAVE;
     request_transfer(TO_OTHERS, 0, &header);
 }

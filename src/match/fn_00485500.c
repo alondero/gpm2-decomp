@@ -51,7 +51,7 @@ void pick_car_with_mouse(void)
     default:
         picking_car_on_track = 0;
         if (network.mode != 0) {
-            page_packet.page = 6;
+            page_packet.page = PAGE_GO_ON;
             page_packet.value = 0;
             send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, &page_packet.page, 8);
         }

@@ -5,6 +5,7 @@
 #include "result.h"
 #include "chassis.h"
 #include "car.h"
+#include "race_action.h"
 
 extern char ui_mode;
 extern short teams_run;
@@ -54,7 +55,7 @@ extern int send_pit_stops();
 extern int send_lap_times();
 extern int add_two_cars_message();
 extern int report_incident();
-extern int send_view_5();
+extern int send_wait_for_team();
 
 void run_race_action(int *buffer)
 {
@@ -80,19 +81,19 @@ void run_race_action(int *buffer)
     }
     else {
         switch (action_5) {
-        case 2:
+        case ACTION_FUEL_MIX:
             cars[car_4].fuel_mix = *buffer;
             buffer++;
             return;
-        case 3:
+        case ACTION_TYRE_USE:
             cars[car_4].tyre_use = *buffer;
             buffer++;
             return;
-        case 1:
+        case ACTION_PACE:
             cars[car_4].pace = *buffer;
             buffer++;
             return;
-        case 0x69:
+        case ACTION_LAP_DONE:
             cars[car_4].fuel_laps = *buffer;
             buffer++;
             cars[car_4].lap = *buffer;
@@ -101,7 +102,7 @@ void run_race_action(int *buffer)
             buffer++;
             update_race_panel(0x1c, 1);
             return;
-        case 0x70:
+        case ACTION_CAR_STATE:
             cars[car_4].state = *buffer;
             buffer++;
             cars[car_4].status = *buffer;
@@ -111,7 +112,7 @@ void run_race_action(int *buffer)
                 draw_race_buttons(0, 1);
             }
             return;
-        case 0x74:
+        case ACTION_PIT_REQUEST_DONE:
             cars[*buffer].pit_request = 0;
             if (focus_car == *buffer) {
                 set_pit_lap_fields(focus_car);
@@ -119,7 +120,7 @@ void run_race_action(int *buffer)
                 store_window(0, main_window);
             }
             return;
-        case 4:
+        case ACTION_ORDERS:
             cars[car_4].orders = *buffer;
             buffer++;
             cars[car_4].pace = *buffer;
@@ -129,24 +130,24 @@ void run_race_action(int *buffer)
             cars[car_4].tyre_use = *buffer;
             buffer++;
             return;
-        case 0x68:
+        case ACTION_SESSION_STARTED:
             session_started = *buffer;
             if (session_started != 0 && page_draw == (int)draw_start_lights_page) {
                 open_race_page();
             }
             return;
-        case 0x6d:
+        case ACTION_RACE_SPEED:
             race_speed = *buffer;
             update_race_panel(0x20, 1);
             return;
-        case 0x65:
+        case ACTION_LEADER_LAP:
             leader_lap = *buffer;
             update_race_panel(1, 1);
             return;
-        case 5:
+        case ACTION_PIT_REQUEST:
             cars[car_4].pit_request = *buffer;
             return;
-        case 8:
+        case ACTION_POSITION:
             if (two_cars_view_on != 0) {
             }
             else {
@@ -154,21 +155,21 @@ void run_race_action(int *buffer)
                 update_race_panel(0x40, 1);
             }
             return;
-        case 0x66:
+        case ACTION_WEATHER:
             target_weather = *buffer;
             buffer++;
             weather_now = *buffer;
             buffer++;
             refresh_weather_button(1);
             return;
-        case 0x67:
+        case ACTION_TEAMS_RUN:
             teams_run = *buffer;
             buffer++;
             teams_to_run_count = *buffer;
             buffer++;
             update_race_panel(0x200, 1);
             return;
-        case 0xca:
+        case ACTION_DRIVER_AIDS_IN_GARAGE:
             this_other_team = car_4 / 3;
             seat_4 = car_4 % 3;
             chassis[this_other_team][seat_4].driver_aids = *buffer;
@@ -176,7 +177,7 @@ void run_race_action(int *buffer)
                 show_page(0);
             }
             return;
-        case 0xc9:
+        case ACTION_FIT_PART_IN_GARAGE:
             team_3 = car_4 / 3;
             other_seat_5 = car_4 % 3;
             the_component = *buffer;
@@ -202,7 +203,7 @@ void run_race_action(int *buffer)
         LAB_005333d8:
             ;
             return;
-        case 6:
+        case ACTION_FIT_PART:
             the_component = *buffer;
             buffer++;
             first_value = *buffer;
@@ -215,17 +216,17 @@ void run_race_action(int *buffer)
             ;
             work_out_performance(1);
             return;
-        case 0x6c:
-        case 0x72:
+        case ACTION_STAGES:
+        case ACTION_STAGES_AND_DRAW:
             stages_to_play = *buffer;
             buffer++;
             session_type = *buffer;
             buffer++;
-            if (action_5 == 0x72 && page_choice_1 == 0) {
+            if (action_5 == ACTION_STAGES_AND_DRAW && page_choice_1 == 0) {
                 draw_race_phases(1);
             }
             return;
-        case 7:
+        case ACTION_CAR_SETUP:
             this_buffer = buffer;
             first_value = *this_buffer;
             this_buffer++;
@@ -239,16 +240,16 @@ void run_race_action(int *buffer)
             }
             work_out_performance(1);
             return;
-        case 9:
+        case ACTION_DRIVER_AIDS:
             chassis[cars[car_4].team][cars[car_4].seat].driver_aids = *buffer;
             work_out_performance(1);
             return;
-        case 0xa:
+        case ACTION_SHOW_PIT_STOPS:
             stop_race_clock();
-            send_view_5(cars[car_4].team);
+            send_wait_for_team(cars[car_4].team);
             send_pit_stops(cars[car_4].team, cars[car_4].seat, 1);
             return;
-        case 0xb:
+        case ACTION_PIT_LAPS:
             cars[car_4].pit_lap[0] = *buffer;
             buffer++;
             cars[car_4].pit_lap[1] = *buffer;
@@ -258,7 +259,7 @@ void run_race_action(int *buffer)
             cars[car_4].pit_lap[3] = *buffer;
             buffer++;
             return;
-        case 0x6a:
+        case ACTION_SPEED_SAMPLE:
             cars[car_4].sample_count = *buffer;
             buffer++;
             cars[car_4].best_speed[cars[car_4].sample_count] = *buffer;
@@ -276,7 +277,7 @@ void run_race_action(int *buffer)
                 redraw_window(first_value);
             }
             return;
-        case 0x6b:
+        case ACTION_LAST_LAP:
             cars[car_4].position = *buffer;
             buffer++;
             last_lap_times[car_4].time[MINUTES] = *buffer;
@@ -288,21 +289,21 @@ void run_race_action(int *buffer)
             if (cars[car_4].team == network.player) {
             }
             return;
-        case 0x6f:
+        case ACTION_TWO_CARS_MESSAGE:
             first_value = *buffer;
             buffer++;
             other_car_6 = *buffer;
             buffer++;
             add_two_cars_message(car_4, first_value, other_car_6);
             return;
-        case 0x6e:
+        case ACTION_INCIDENT:
             first_value = *buffer;
             buffer++;
             other_car_6 = *buffer;
             buffer++;
             report_incident(car_4, first_value, other_car_6);
             return;
-        case 0xc:
+        case ACTION_WATCH_LAP_TIMES:
             first_value = *buffer;
             buffer++;
             other_car_6 = *buffer;
@@ -312,7 +313,7 @@ void run_race_action(int *buffer)
                 send_lap_times();
             }
             return;
-        case 0xe:
+        case ACTION_STOP_WATCHING:
             first_value = *buffer;
             buffer++;
             other_car_6 = *buffer;
@@ -322,10 +323,10 @@ void run_race_action(int *buffer)
                 cull_waiting_packets();
             }
             return;
-        case 0xf:
+        case ACTION_FOCUS_CAR:
             *(char *)(player_focus_cars + *buffer) = (char)car_4;
             return;
-        case 0x73:
+        case ACTION_START_LIGHTS:
             start_page_timer((int)light_next_start_light, 8);
             return;
         }

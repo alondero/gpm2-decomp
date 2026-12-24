@@ -80,7 +80,7 @@ void play_out_race(void)
                 if (first_finisher != -1) {
                     this_car = first_finisher;
                     cars[this_car].track_position = course.point_count * 2;
-                    cars[this_car].state = 0x87;
+                    cars[this_car].state = CAR_FINISHED;
                     *(char *)(car_incident + this_car) = 0;
                 }
                 play_out_last_laps(this_car);
@@ -138,7 +138,7 @@ void play_out_race(void)
         qsort((int)the_sort_table, car_count, 6, (int)compare_unsigned);
         count_7 = 0;
         for (this_car = 0; this_car < 0x27; this_car++) {
-            if (cars[this_car].status < 8 || cars[this_car].status == 0x19) {
+            if (cars[this_car].status < STATUS_NOT_RUNNING || cars[this_car].status == STATUS_OUT_OF_RACE) {
                 count_7++;
             }
         }
@@ -171,7 +171,7 @@ void play_out_race(void)
         for (sort_count = 0; car_count > sort_count; sort_count++) {
             this_car = the_sort_table[sort_count].item;
             time_n = total_time_2 + (unsigned int)((the_sort_table[0].score - the_sort_table[sort_count].score) * total_time_2) / total_time_2;
-            if (cars[this_car].state != 0x82 && cars[this_car].state != 0x80 && cars[this_car].state != 0x87 && cars[this_car].state != 0x8e && cars[this_car].status < 8) {
+            if (cars[this_car].state != CAR_OUT && cars[this_car].state != CAR_OFF_TRACK && cars[this_car].state != CAR_FINISHED && cars[this_car].state != CAR_NOT_IN_SESSION && cars[this_car].status < STATUS_NOT_RUNNING) {
                 time_fraction = cars[this_car].race_fraction + ((cars[this_car].race_hours * 0x3c + cars[this_car].race_minutes) * 0x3c + cars[this_car].race_seconds) * 0x3e8;
                 if (cars[this_car].lap <= laps_to_run) {
                     time_n = (laps_to_run - cars[this_car].lap) * time_n;
@@ -239,7 +239,7 @@ void play_out_race(void)
                 cars[this_car].race_fraction = time_fraction;
                 *(int *)(buffer_5 + this_car * 4) = cars[this_car].lap;
                 cars[this_car].lap = *(char *)&laps_to_run;
-                cars[this_car].state = 0x96;
+                cars[this_car].state = CAR_PLAYED_OUT;
             }
         }
         sort_count = rand() * 6 / 0x7fff + 6;
@@ -256,10 +256,10 @@ void play_out_race(void)
             if (*(int *)(buffer_5 + this_car * 4) >= laps_to_run) {
                 continue;
             }
-            if (cars[this_car].state == 0x87) {
+            if (cars[this_car].state == CAR_FINISHED) {
                 continue;
             }
-            if (cars[this_car].state == 0x8e) {
+            if (cars[this_car].state == CAR_NOT_IN_SESSION) {
                 continue;
             }
             other_team = cars[this_car].team;
@@ -321,7 +321,7 @@ void play_out_race(void)
                 if (car_4 >= 0x27) {
                     continue;
                 }
-                if (cars[car_4].lap >= laps_to_run && cars[car_4].state == 0x96 && cars[car_4].state != 0x8e) {
+                if (cars[car_4].lap >= laps_to_run && cars[car_4].state == CAR_PLAYED_OUT && cars[car_4].state != CAR_NOT_IN_SESSION) {
                     roll_a = laps_to_run - *(int *)(buffer_5 + car_4 * 4);
                     if (roll_a > 2) {
                         roll_a = rand() * roll_a / 0x7fff + 1;
@@ -335,7 +335,7 @@ void play_out_race(void)
                         if (*(char *)(car_incident + car_4) == 0 || *(char *)(car_incident + car_4) == 0xd || *(char *)(car_incident + car_4) == 0xe || *(char *)(car_incident + car_4) == 0x47 || *(char *)(car_incident + car_4) == 0x10) {
                             *(char *)(car_incident + car_4) = 0xa;
                         }
-                        cars[car_4].state = 0x82;
+                        cars[car_4].state = CAR_OUT;
                     }
                     time_n = cars[car_4].race_fraction + ((cars[car_4].race_hours * 0x3c + cars[car_4].race_minutes) * 0x3c + cars[car_4].race_seconds) * 0x3e8;
                     the_time = time_n;
@@ -415,7 +415,7 @@ void play_out_race(void)
         }
         time_5 = session_track.pole_fraction + (session_track.pole_minutes * 0x3c + session_track.pole_seconds) * 0x3e8;
         for (this_car = 0; car_count > this_car; this_car++) {
-            if (cars[this_car].laps_since_pit == laps_to_run && cars[this_car].state == 0x96) {
+            if (cars[this_car].laps_since_pit == laps_to_run && cars[this_car].state == CAR_PLAYED_OUT) {
                 time_n = cars[this_car].race_fraction + ((cars[this_car].race_hours * 0x3c + cars[this_car].race_minutes) * 0x3c + cars[this_car].race_seconds) * 0x3e8;
                 if ((unsigned int)time_6 < time_n) {
                     if (teams[cars[this_car].team].last_position > 5 && cars[this_car].position < 4) {
@@ -467,7 +467,7 @@ void play_out_race(void)
             race_times[this_car].team = cars[this_car].team;
         }
         for (this_car = 0; this_car < 0x27; this_car++) {
-            if (cars[this_car].status < 8 || cars[this_car].status == 0x19) {
+            if (cars[this_car].status < STATUS_NOT_RUNNING || cars[this_car].status == STATUS_OUT_OF_RACE) {
                 add_race_time((int)&race_finishers, this_car, cars[this_car].race_hours, cars[this_car].race_minutes, cars[this_car].race_seconds, cars[this_car].race_fraction, cars[this_car].lap);
                 for (p = 0; p < 0x13; p++) {
                     if (part_can_fail(cars[this_car].team, cars[this_car].seat, p) != 0 && teams[cars[this_car].team].control == 1) {

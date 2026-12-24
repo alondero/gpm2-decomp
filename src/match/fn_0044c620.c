@@ -54,7 +54,7 @@ void team_choice_answered(struct network_transfer *transfer)
             show_message(main_window, load_text(0x3aa0), load_title(0x3a9f), 0);
         }
         else {
-            question.kind = 3;
+            question.kind = QUESTION_CHOOSE_TEAM;
             question.value = page_choice_1;
             question.player = network.player;
             strcpy(link_players[network.player].name,

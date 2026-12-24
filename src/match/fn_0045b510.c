@@ -10,16 +10,16 @@ int part_rating(int team, int component, int other_part)
 {
     int the_result;
     int this_part;
-    int the_skill;
+    int part;
 
     the_result = 0;
     this_part = (unsigned int)teams[team].part_owned[component][other_part];
     if ((unsigned int)(unsigned char)(&part_count)[component] - 1 == this_part) {
-        the_skill = newest_part(team, component);
-        if ((unsigned int)(unsigned char)(&part_count)[component] - 1 == the_skill) {
-            ++the_skill;
+        part = newest_part(team, component);
+        if ((unsigned int)(unsigned char)(&part_count)[component] - 1 == part) {
+            ++part;
         }
-        the_result = (the_skill * 100) / (int)(unsigned int)(unsigned char)(&part_count)[component];
+        the_result = (part * 100) / (int)(unsigned int)(unsigned char)(&part_count)[component];
         the_result = the_result + 5;
     }
     else {

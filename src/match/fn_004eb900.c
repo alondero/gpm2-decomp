@@ -27,16 +27,16 @@ int strcpy();
 
 void draw_drivers_podium_page(void)
 {
-    int the_xright;
+    int xright_9;
     int the_xmiddle;
     int xleft_2;
     int j;
-    char *split_2;
-    char the_text[100];
+    char *space;
+    char this_text[100];
 
     xleft_2 = 0x91;
     the_xmiddle = 0x12f;
-    the_xright = 0x1cb;
+    xright_9 = 0x1cb;
     draw_page_background(0x48);
     text_colour = 0xb;
     draw_centred_text(load_text(0x22fa), the_xmiddle, 0x11e, 4);
@@ -46,33 +46,33 @@ void draw_drivers_podium_page(void)
     else {
         text_colour = 0xb;
     }
-    strcpy(the_text, (char *)driver_name((int)race_results[0].driver));
-    split_2 = strchr(the_text, 0x20);
-    *split_2 = 0;
-    split_2 = split_2 + 1;
-    draw_centred_text(the_text, the_xmiddle, 0x130, 4);
-    draw_centred_text(split_2, the_xmiddle, 0x140, 4);
+    strcpy(this_text, (char *)driver_name((int)race_results[0].driver));
+    space = strchr(this_text, 0x20);
+    *space = 0;
+    space = space + 1;
+    draw_centred_text(this_text, the_xmiddle, 0x130, 4);
+    draw_centred_text(space, the_xmiddle, 0x140, 4);
     load_helmet((int)race_results[0].driver);
     draw_picture(0, 0x10f, 0x16b, 0x40, 0x40, scratch_buffer);
     text_colour = 0xb;
     draw_centred_text(load_text(0x2391), xleft_2, 0x144, 4);
-    draw_centred_text(load_text(0x2392), the_xright, 0x155, 4);
+    draw_centred_text(load_text(0x2392), xright_9, 0x155, 4);
     if ((unsigned int)teams[(unsigned int)drivers[race_results[1].driver].team].control == 1) {
         text_colour = 0xe0;
     }
     else {
         text_colour = 0xb;
     }
-    strcpy(the_text, (char *)driver_name((int)race_results[1].driver));
+    strcpy(this_text, (char *)driver_name((int)race_results[1].driver));
     j = 0x156;
-    split_2 = strchr(the_text, 0x20);
-    if (split_2 != (char *)0x0) {
-        *split_2 = 0;
-        draw_centred_text(the_text, xleft_2, j, 4);
-        *split_2 = ' ';
+    space = strchr(this_text, 0x20);
+    if (space != (char *)0x0) {
+        *space = 0;
+        draw_centred_text(this_text, xleft_2, j, 4);
+        *space = ' ';
         j = j + 0x10;
     }
-    draw_centred_text((int)last_name(the_text), xleft_2, j, 4);
+    draw_centred_text((int)last_name(this_text), xleft_2, j, 4);
     load_helmet((int)race_results[1].driver);
     draw_picture(0, 0x71, 0x188, 0x40, 0x40, scratch_buffer);
     if ((unsigned int)teams[(unsigned int)drivers[race_results[2].driver].team].control == 1) {
@@ -81,16 +81,16 @@ void draw_drivers_podium_page(void)
     else {
         text_colour = 0xb;
     }
-    strcpy(the_text, (char *)driver_name((int)race_results[2].driver));
+    strcpy(this_text, (char *)driver_name((int)race_results[2].driver));
     j = 0x165;
-    split_2 = strchr(the_text, 0x20);
-    if (split_2 != (char *)0x0) {
-        *split_2 = 0;
-        draw_centred_text(the_text, the_xright, j, 4);
-        *split_2 = ' ';
+    space = strchr(this_text, 0x20);
+    if (space != (char *)0x0) {
+        *space = 0;
+        draw_centred_text(this_text, xright_9, j, 4);
+        *space = ' ';
         j = j + 0x10;
     }
-    draw_centred_text((int)last_name(the_text), the_xright, j, 4);
+    draw_centred_text((int)last_name(this_text), xright_9, j, 4);
     load_helmet((int)race_results[2].driver);
     draw_picture(0, 0x1ab, 0x188, 0x40, 0x40, scratch_buffer);
 }

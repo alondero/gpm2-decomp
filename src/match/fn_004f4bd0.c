@@ -24,7 +24,7 @@ __declspec(dllimport) int __stdcall ShowWindow(int, int);
 int create_window(int window, int kind, struct place *place, int flags, int title, int draw)
 {
     int window_x;
-    int row_or_width;
+    int place_or_width_9;
     int windows_version_7;
     int window_y;
     int the_height;
@@ -32,7 +32,7 @@ int create_window(int window, int kind, struct place *place, int flags, int titl
     int style;
     struct place default_place;
 
-    row_or_width = 0xf0;
+    place_or_width_9 = 0xf0;
     the_height = 0xf0;
     window_x = -0x80000000;
     window_y = -0x80000000;
@@ -41,9 +41,9 @@ int create_window(int window, int kind, struct place *place, int flags, int titl
     default_place.width = 0xf0;
     default_place.height = 0xf0;
     if (windows[window].handle == 0) {
-        row_or_width = find_window_place(kind);
-        if (row_or_width != -1) {
-            wanted_place = &window_places[row_or_width].place;
+        place_or_width_9 = find_window_place(kind);
+        if (place_or_width_9 != -1) {
+            wanted_place = &window_places[place_or_width_9].place;
             windows_version_7 = GetVersion();
             if ((unsigned char)windows_version_7 >= 4 || (unsigned char)(((unsigned short)windows_version_7 >> 8) & 0xff) == 0x5f) {
                 wanted_place->width += GetSystemMetrics(7) * 2;
@@ -70,18 +70,18 @@ int create_window(int window, int kind, struct place *place, int flags, int titl
         }
         window_x = wanted_place->x;
         window_y = wanted_place->y;
-        row_or_width = wanted_place->width;
+        place_or_width_9 = wanted_place->width;
         the_height = wanted_place->height;
         main_window_x = window_x;
         main_window_y = window_y;
-        main_window_width = row_or_width;
+        main_window_width = place_or_width_9;
         main_window_height = the_height;
         if ((flags & 0x10) != 0) {
-            row_or_width += GetSystemMetrics(5) * 2;
+            place_or_width_9 += GetSystemMetrics(5) * 2;
             the_height += GetSystemMetrics(6);
         }
         else {
-            row_or_width += GetSystemMetrics(7) * 2;
+            place_or_width_9 += GetSystemMetrics(7) * 2;
             the_height += GetSystemMetrics(8) * 2;
             the_height -= GetSystemMetrics(6);
         }
@@ -114,7 +114,7 @@ int create_window(int window, int kind, struct place *place, int flags, int titl
         if ((flags & 0x80) != 0) {
             style &= -0x20001;
         }
-        windows[window].handle = CreateWindowExA(0, child_class_name, title, style, window_x, window_y, row_or_width, the_height, main_window, 0, class_instance, 0);
+        windows[window].handle = CreateWindowExA(0, child_class_name, title, style, window_x, window_y, place_or_width_9, the_height, main_window, 0, class_instance, 0);
         windows[window].previous = current_window;
         window_draw_calls[window] = draw;
     }

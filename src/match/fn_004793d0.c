@@ -16,7 +16,7 @@ void open_sponsor_zones_page(void)
 
     if (network.mode != 0) {
         wait_for_other_players();
-        question.kind = 0x4d;
+        question.kind = QUESTION_IS_AT_SPONSORS;
         start_network_transfer(TO_OTHERS, 0, &question, finish_network_transfer);
         goto prompt_done;
     }

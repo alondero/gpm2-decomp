@@ -28,8 +28,8 @@ int disable_control(int control);
 
 void show_swap_drivers_panel(void)
 {
-    int the_saved_control;
-    int the_right;
+    int saved_control;
+    int bottom;
     int this_loop;
     unsigned char *out_2;
     int top_6;
@@ -37,7 +37,7 @@ void show_swap_drivers_panel(void)
 
     this_loop = 0;
     top_6 = 0x7d;
-    the_right = top_6 + 0xd2;
+    bottom = top_6 + 0xd2;
     out_2 = (unsigned char *)scratch_buffer;
     page_choice_1 = 0;
     page_choice_2 = 0xffffffff;
@@ -54,20 +54,20 @@ void show_swap_drivers_panel(void)
     panel_x = 0xf;
     panel_y = 0x22;
     panel_flags = panel_flags | 0x20;
-    the_saved_control = panel_x;
+    saved_control = panel_x;
     the_saved_type = panel_y;
     panel_y = 0;
     panel_x = panel_y;
     add_panel_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     add_panel_control(0, "", 500, 0x199, 2, 0x401b, 1, 3, 0);
     add_panel_control(0, "", 0x1ae, 0x199, 2, 0x61, 1, 5, 0);
-    panel_x = the_saved_control;
+    panel_x = saved_control;
     panel_y = the_saved_type;
     page_choice_2 = 0;
     page_choice_3 = 0;
-    add_panel_area(1, 0xbe, top_6, 0x145, the_right);
-    add_panel_area(2, 0x14a, top_6, 0x1d1, the_right);
-    add_panel_area(3, 0x1d6, top_6, 0x24a, the_right);
+    add_panel_area(1, 0xbe, top_6, 0x145, bottom);
+    add_panel_area(2, 0x14a, top_6, 0x1d1, bottom);
+    add_panel_area(3, 0x1d6, top_6, 0x24a, bottom);
     disable_control(2);
     show_panel(0);
 }

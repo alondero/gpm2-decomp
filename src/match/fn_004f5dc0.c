@@ -8,17 +8,17 @@ int pop_window(void);
 
 void redraw_window_with_handle(unsigned int handle)
 {
-    int this_object;
-    int this_refresh;
+    int window;
+    int refresh_8;
 
-    this_object = window_with_handle(handle);
-    this_refresh = 1;
-    if (this_object != -1) {
-        if (push_window(this_object) == -1) {
-            this_refresh = 0;
+    window = window_with_handle(handle);
+    refresh_8 = 1;
+    if (window != -1) {
+        if (push_window(window) == -1) {
+            refresh_8 = 0;
         }
         redraw_current_window();
-        if (this_refresh != 0) {
+        if (refresh_8 != 0) {
             pop_window();
         }
         return;

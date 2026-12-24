@@ -19,19 +19,19 @@ __declspec(dllimport) int __stdcall MessageBeep(int type);
 void send_chat_line(void)
 {
     int target;
-    char buf_2[200];
-    char this_temp[200];
-    int the_len;
+    char text[200];
+    char the_temp[200];
+    int len_3;
 
-    sprintf(buf_2, "%s: ", link_players[network.player].name);
-    the_len = strlen(buf_2);
-    *(short *)this_temp = 0xc7;
-    the_len += SendMessageA(network.chat_edit_box, 0xc4, 0, (int)this_temp);
-    strcat(buf_2, this_temp);
-    buf_2[the_len] = 0;
+    sprintf(text, "%s: ", link_players[network.player].name);
+    len_3 = strlen(text);
+    *(short *)the_temp = 0xc7;
+    len_3 += SendMessageA(network.chat_edit_box, 0xc4, 0, (int)the_temp);
+    strcat(text, the_temp);
+    text[len_3] = 0;
     for (target = 0; !(target >= network.players); target++) {
         if (target == network.player || ((1 << target) & chat_targets) != 0) {
-            send_packet(MSG_CHAT_LINE, 1, target, 0, (int)buf_2);
+            send_packet(MSG_CHAT_LINE, 1, target, 0, (int)text);
         }
     }
     if (chat_ping_after_sending != 0) {

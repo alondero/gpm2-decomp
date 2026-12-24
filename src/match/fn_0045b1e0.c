@@ -37,7 +37,7 @@ void draw_part_shelf_message(unsigned int line)
 {
     int part_9;
     int val_j;
-    int the_width;
+    int y;
     int score_a;
     unsigned char other_part_5[4];
     char *name_2;
@@ -45,7 +45,7 @@ void draw_part_shelf_message(unsigned int line)
     char unused_3[36];
     char text_2[40];
 
-    the_width = 0x15c;
+    y = 0x15c;
     fill_area(panel_x + 0x1e, 0x15d, 0x109, 0x10, 0x3f);
     draw_panel_text(load_text(0x1a4c), 0x14, 0x17f - panel_y, 0, 0xb);
     switch (line) {
@@ -61,10 +61,10 @@ void draw_part_shelf_message(unsigned int line)
             text_colour = 0xe0;
             val_j = parts[page_choice_3 * 0x10 + line].cost;
             if (val_j == 0) {
-                draw_text(load_text(900), panel_x + 0x82, the_width, 0);
+                draw_text(load_text(900), panel_x + 0x82, y, 0);
             }
             else {
-                draw_money("", val_j, panel_x + 0x82, the_width, 0);
+                draw_money("", val_j, panel_x + 0x82, y, 0);
             }
             score_a = (int)parts[page_choice_3 * 0x10 + line].score;
             if (page_choice_3 == 10) {
@@ -73,11 +73,11 @@ void draw_part_shelf_message(unsigned int line)
             else {
                 sprintf(text_2, load_text(0x1ae1), part_rating((int)player_team, page_choice_3, part_9), score_a);
             }
-            draw_text(text_2, panel_x + 0xba, the_width, 0);
+            draw_text(text_2, panel_x + 0xba, y, 0);
         }
         strcpy(text_2, part_name(page_choice_1, page_choice_2, page_choice_3, line, other_part_5));
     }
     text_colour = 0x19;
-    draw_text(text_2, panel_x + 0x1e, the_width, 0);
-    show_area(panel_x + 0x1e, the_width, 0x109, 0x14);
+    draw_text(text_2, panel_x + 0x1e, y, 0);
+    show_area(panel_x + 0x1e, y, 0x109, 0x14);
 }

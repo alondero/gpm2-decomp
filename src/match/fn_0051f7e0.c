@@ -11,7 +11,7 @@ void report_car_incident();
 
 void plan_incident(int car, int incident)
 {
-    if (session_type == 4 || cars[car].state == 0x84) {
+    if (session_type == 4 || cars[car].state == CAR_IN_PIT_LANE) {
         return;
     }
     cars[car].incident_point =

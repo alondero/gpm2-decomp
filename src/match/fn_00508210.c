@@ -16,7 +16,7 @@ void __stdcall repeat_connection_question(int window, int message, int timer, in
     struct network_question question;
 
     KillTimer(0, connecting_timer_id);
-    question.kind = 1;
+    question.kind = QUESTION_ARE_YOU_THERE;
     ask_other_players(TO_OTHERS, 0, &question, connection_question_answered);
     connecting_timer_id = SetTimer(0, 1, 0x7d0, connecting_timer_proc);
 }

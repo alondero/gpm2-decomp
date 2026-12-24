@@ -28,7 +28,7 @@ int sprintf();
 void draw_fuel_contract_page(void)
 {
     int the_scan;
-    int driver_index;
+    int the_team;
     int the_outer;
     int e;
     int d;
@@ -68,9 +68,9 @@ void draw_fuel_contract_page(void)
         }
         draw_text(text_9, 0x14f, e, (int)(signed char)text_colour);
         this_count = 0;
-        for (driver_index = 0; driver_index < 0xd; driver_index = driver_index + 1) {
-            if ((teams[driver_index].control != 2) &&
-                (teams[driver_index].fuel_supplier == the_outer)) {
+        for (the_team = 0; the_team < 0xd; the_team = the_team + 1) {
+            if ((teams[the_team].control != 2) &&
+                (teams[the_team].fuel_supplier == the_outer)) {
                 this_count = this_count + 1;
             }
         }

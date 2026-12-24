@@ -65,7 +65,7 @@ void draw_retirements_page(void)
                 continue;
             }
             {
-                if ((cars[this_car].state == 0x82) ||
+                if ((cars[this_car].state == CAR_OUT) ||
                     ((&car_incident)[this_car] != 0)) {
                     text_colour = 100;
                 }
@@ -81,7 +81,7 @@ void draw_retirements_page(void)
                 draw_text(&team_names +
                     (unsigned int)teams[race_results[j].team].name *
                     0x14, g + 0x87, i, 0);
-                if ((cars[this_car].state == 0x82) ||
+                if ((cars[this_car].state == CAR_OUT) ||
                     ((&car_incident)[this_car] != 0)) {
                     retirement_reason((int)(char)(&car_incident)[this_car], this_text);
                 }

@@ -15,17 +15,17 @@ int start_events(void);
 void start_link_race(int team)
 {
     int result_2;
-    int this_offer;
-    int this_part;
+    int problems;
+    int seat;
 
     result_2 = 1;
-    this_offer = 0;
+    problems = 0;
     clear_events();
     if ((unsigned int)teams[team].absent == 0) {
-        for (this_part = 0; this_part < 3; this_part = this_part + 1) {
-            if (car_is_legal(team, this_part, (unsigned int *)&this_offer) == 0) {
-                if (find_driver(team, this_part) != 0) {
-                    add_event(10, team, 2, 10, this_part, this_offer, 0xffffffff);
+        for (seat = 0; seat < 3; seat = seat + 1) {
+            if (car_is_legal(team, seat, (unsigned int *)&problems) == 0) {
+                if (find_driver(team, seat) != 0) {
+                    add_event(10, team, 2, 10, seat, problems, 0xffffffff);
                     result_2 = 0;
                 }
             }

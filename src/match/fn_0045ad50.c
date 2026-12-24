@@ -5,6 +5,7 @@
 #include "team.h"
 #include "control.h"
 #include "part.h"
+#include "race_action.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -64,12 +65,12 @@ void part_shelf_panel_action(void)
                 fitted_part(page_choice_1, page_choice_2, page_choice_3, part, 1);
                 if (network.mode != 0 && network.player != 0 && page_context == 5) {
                     car_a = page_choice_1 * 3 + page_choice_2;
-                    send_race_action(0, car_a, 6, page_choice_3, part);
+                    send_race_action(0, car_a, ACTION_FIT_PART, page_choice_3, part);
                 }
                 else {
                     if (network.mode != 0 && page_context == 0) {
                         car_a = page_choice_1 * 3 + page_choice_2;
-                        send_car_action(0, car_a, 0xc9, page_choice_3, part);
+                        send_car_action(0, car_a, ACTION_FIT_PART_IN_GARAGE, page_choice_3, part);
                     }
                 }
             }

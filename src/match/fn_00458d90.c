@@ -25,10 +25,10 @@ int show_advice_panel(int advice);
 
 void show_driver_aids_page(void)
 {
-    int value_n;
+    int line;
     unsigned int places [18];
 
-    value_n = 0;
+    line = 0;
     places[9] = 0x87;
     places[10] = 300;
     places[0xb] = 0x1d1;
@@ -71,10 +71,10 @@ void show_driver_aids_page(void)
     if ((page_context == 5) || (page_context == 6)) {
         disable_control(control_count - 1);
     }
-    for (; value_n < 9; value_n = value_n + 1) {
-        add_control(value_n, "", places[value_n + 9], places[value_n], 0, value_n + 0x31,
-            0, value_n * 2 + 1, 0);
-        if ((teams[page_choice_1].line_progress[value_n] != 0) && (player_team == page_choice_1)
+    for (; line < 9; line = line + 1) {
+        add_control(line, "", places[line + 9], places[line], 0, line + 0x31,
+            0, line * 2 + 1, 0);
+        if ((teams[page_choice_1].line_progress[line] != 0) && (player_team == page_choice_1)
             ) {
         }
         else {

@@ -15,7 +15,7 @@ char find_car_in_front(int car, int other_x, int other_y)
     int the_car;
 
     reach = 3;
-    if (cars[car].state == 0x8c || cars[car].state == 0x80) {
+    if (cars[car].state == CAR_WRECKED || cars[car].state == CAR_OFF_TRACK) {
         return 0;
     }
     switch (cars[car].heading) {
@@ -61,28 +61,28 @@ char find_car_in_front(int car, int other_x, int other_y)
         other_y = 0x1b7;
     }
     for (the_car = 0; car_count > the_car; the_car++) {
-        if (cars[the_car].status >= 8) {
+        if (cars[the_car].status >= STATUS_NOT_RUNNING) {
             continue;
         }
-        if (cars[the_car].state == 0xf) {
+        if (cars[the_car].state == CAR_STARTING) {
             continue;
         }
-        if (cars[the_car].state == 0x87) {
+        if (cars[the_car].state == CAR_FINISHED) {
             continue;
         }
-        if (cars[the_car].state == 0x82) {
+        if (cars[the_car].state == CAR_OUT) {
             continue;
         }
-        if (cars[the_car].state == 0x8d) {
+        if (cars[the_car].state == CAR_IN_GARAGE) {
             continue;
         }
-        if (cars[the_car].state == 0x85) {
+        if (cars[the_car].state == CAR_IN_PIT) {
             continue;
         }
-        if (cars[the_car].state == 0x13) {
+        if (cars[the_car].state == CAR_ON_GRID) {
             continue;
         }
-        if (cars[the_car].state == 0x8e) {
+        if (cars[the_car].state == CAR_NOT_IN_SESSION) {
             continue;
         }
         if (car == the_car) {

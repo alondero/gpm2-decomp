@@ -9,12 +9,12 @@ int memchr();
 void redraw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y,
     unsigned int width, unsigned int font)
 {
-    unsigned char the_first[20];
-    void *result_2;
-    unsigned char buf_2[120];
+    unsigned char first_5[20];
+    void *result;
+    unsigned char text[120];
 
-    result_2 = memchr(the_first, 0, 100);
-    format_money(currency_glyph, buf_2, prefix, amount);
-    redraw_text(buf_2, x, y, width, font);
+    result = memchr(first_5, 0, 100);
+    format_money(currency_glyph, text, prefix, amount);
+    redraw_text(text, x, y, width, font);
     return;
 }

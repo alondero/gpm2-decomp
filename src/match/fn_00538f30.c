@@ -32,7 +32,7 @@ void direct_play_system_message(struct direct_play_message *message)
         char player;
         char teams[14];
     } this_packet;
-    struct direct_play_message *left;
+    struct direct_play_message *leave_message_2;
     char refusal[204];
     int n;
 
@@ -70,9 +70,9 @@ void direct_play_system_message(struct direct_play_message *message)
             }
             else {
                 if (network.player == 0) {
-                    left = message;
+                    leave_message_2 = message;
                     for (n = 0; network.players > n; n++) {
-                        if (link_players[n].connection == left->player) {
+                        if (link_players[n].connection == leave_message_2->player) {
                             *(char *)(link_team_player + link_players[n].team) = 0x64;
                             this_packet.kind = 7;
                             this_packet.player = (char)n;

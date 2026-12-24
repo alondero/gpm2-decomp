@@ -25,21 +25,21 @@ char * trim_name(char *name, char *trimmed);
 void draw_choose_circuit_page(void)
 {
     int i;
-    int the_right;
+    int the_column_x;
     int the_counter;
-    int the_width;
-    char the_text[20];
+    int x;
+    char text[20];
     int j;
 
-    the_right = 0x1d4;
+    the_column_x = 0x1d4;
     draw_page_background(0x13);
     draw_box(0x1cc, 0x32, 0x98, 0x14a, 0);
     for (the_counter = 0; the_counter < 0x14; the_counter = the_counter + 1) {
         text_colour = 0xb;
         i = (the_counter % 5) * 0x51 + 0x21;
         j = (the_counter / 5 & 3U) * 100 + 0x32;
-        trim_name((&country_names)[tracks[the_counter].country], the_text);
-        draw_centred_text(the_text, i + 0x22, j + 0x46, 0);
+        trim_name((&country_names)[tracks[the_counter].country], text);
+        draw_centred_text(text, i + 0x22, j + 0x46, 0);
         if (page_context == 7) {
             if (can_test_at_circuit((int)player_team, the_counter) == 0) {
                 draw_picture(0, i + 0xc, j + 0xe, 0x28, 0x24, &tick_cross_pictures);
@@ -49,28 +49,28 @@ void draw_choose_circuit_page(void)
     if (page_context == 0) {
         j = 0x28;
         text_colour = 0xb;
-        the_width = draw_text(load_text(0x1220), 0x21, 0x1b, 4);
-        draw_text(load_text(0x1221), the_width + 4, 0x1b, 4);
+        x = draw_text(load_text(0x1220), 0x21, 0x1b, 4);
+        draw_text(load_text(0x1221), x + 4, 0x1b, 4);
         j = 0x46;
-        draw_text(load_text(0x3b0c), the_right, j, 4);
+        draw_text(load_text(0x3b0c), the_column_x, j, 4);
         j = j + 0x10;
         text_colour = 0xdc;
         j = j + 0x20;
-        draw_text(load_text(0x1222), the_right, j, 0);
+        draw_text(load_text(0x1222), the_column_x, j, 0);
         j = j + 0x20;
-        draw_text(load_text(0x1223), the_right, j, 0);
+        draw_text(load_text(0x1223), the_column_x, j, 0);
         j = j + 0x20;
-        draw_text(load_text(0x1224), the_right, j, 0);
+        draw_text(load_text(0x1224), the_column_x, j, 0);
         j = j + 0x20;
-        draw_text(load_text(0x3b00), the_right, j, 0);
+        draw_text(load_text(0x3b00), the_column_x, j, 0);
         j = j + 0x10;
         j = j + 0x20;
-        draw_text(load_text(0x1227), the_right, j, 0);
+        draw_text(load_text(0x1227), the_column_x, j, 0);
         j = j + 0x10;
         j = j + 0x20;
-        draw_text(load_text(0x1225), the_right, j, 0);
+        draw_text(load_text(0x1225), the_column_x, j, 0);
         j = j + 0x10;
-        draw_text(load_text(0x1226), the_right + 0x14, j, 0);
+        draw_text(load_text(0x1226), the_column_x + 0x14, j, 0);
     }
     else {
         j = 0x26;
@@ -78,23 +78,23 @@ void draw_choose_circuit_page(void)
         draw_text(load_text(0x1d88), 0x21, 0x1b, 4);
         j = 0x46;
         text_colour = 0xb;
-        draw_text(load_text(0x3b0c), the_right, j, 4);
+        draw_text(load_text(0x3b0c), the_column_x, j, 4);
         j = j + 0x10;
         text_colour = 0xdc;
         j = j + 0x20;
-        draw_text(load_text(0x1d89), the_right, j, 0);
+        draw_text(load_text(0x1d89), the_column_x, j, 0);
         j = j + 0x20;
-        draw_text(load_text(0x1223), the_right, j, 0);
+        draw_text(load_text(0x1223), the_column_x, j, 0);
         j = j + 0x20;
-        draw_text(load_text(0x1224), the_right, j, 0);
+        draw_text(load_text(0x1224), the_column_x, j, 0);
         j = j + 0x20;
-        draw_text(load_text(0x3b00), the_right, j, 0);
+        draw_text(load_text(0x3b00), the_column_x, j, 0);
         j = j + 0x10;
         j = j + 0x20;
-        draw_text(load_text(0x1227), the_right, j, 0);
+        draw_text(load_text(0x1227), the_column_x, j, 0);
         j = j + 0x10;
         j = j + 0x20;
-        draw_text(load_text(0x1d8a), the_right, j, 0);
+        draw_text(load_text(0x1d8a), the_column_x, j, 0);
     }
     redraw_circuit(0);
 }

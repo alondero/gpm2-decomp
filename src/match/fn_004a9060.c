@@ -32,7 +32,7 @@ void mark_qualifiers(void)
         for (car_2 = 0; car_2 < 0x27; car_2 = car_2 + 1) {
             if (((cars[car_2].grid_slot == the_grid_slot) &&
                 (shown_grid_slots[car_2] == 0)) &&
-                (cars[car_2].status < 8)) {
+                (cars[car_2].status < STATUS_NOT_RUNNING)) {
                 shown_grid_slots[car_2] = 1;
                 break;
             }
@@ -41,7 +41,7 @@ void mark_qualifiers(void)
             for (car_2 = 0; car_2 < 0x27; car_2 = car_2 + 1) {
                 if (((shown_grid_slots[car_2] == 0) &&
                     car_is_running(car_2) != 0) &&
-                    (cars[car_2].status < 8)) {
+                    (cars[car_2].status < STATUS_NOT_RUNNING)) {
                     shown_grid_slots[car_2] = 1;
                     break;
                 }

@@ -36,7 +36,7 @@ void open_race_page(void)
     }
     else {
         if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
-            the_values[0] = 0;
+            the_values[0] = PAGE_RACE;
             for (this_loop = 1; network.players > this_loop; this_loop = this_loop + 1) {
                 send_team_cars(this_loop);
                 send_car_places(2, this_loop, 0);

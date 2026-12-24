@@ -29,10 +29,10 @@ char * trim_name(char *name, char *trimmed);
 
 void show_customise_teams_panel(void)
 {
-    int the_index;
-    char this_text[32];
-    int row_4;
-    int lower_4;
+    int index_2;
+    char the_text[32];
+    int y;
+    int right;
     int the_base;
 
     the_base = 0xea;
@@ -48,22 +48,22 @@ void show_customise_teams_panel(void)
     add_panel_area(7, 0x237, 0x5b, 0x256, the_base + 0x57);
     add_panel_area(8, 0x1d6, 0x5b, 0x1fe, the_base + 0x57);
     add_panel_area(9, 0x184, 0x5b, 0x1cc, the_base + 0x57);
-    for (the_index = 0; the_index < 0xd; the_index = the_index + 1) {
-        row_4 = the_index * 0x12 + 0x37;
-        trim_name(&team_names + (unsigned int)teams[the_index].name * 0x14, this_text);
-        add_panel_text_field(0x14, row_4, 0xd2, row_4 + 0x10, 0, 9, this_text, 8);
-        trim_name((&manager_names)[teams[the_index].manager], this_text
+    for (index_2 = 0; index_2 < 0xd; index_2 = index_2 + 1) {
+        y = index_2 * 0x12 + 0x37;
+        trim_name(&team_names + (unsigned int)teams[index_2].name * 0x14, the_text);
+        add_panel_text_field(0x14, y, 0xd2, y + 0x10, 0, 9, the_text, 8);
+        trim_name((&manager_names)[teams[index_2].manager], the_text
             );
-        add_panel_text_field(0xe0, row_4, 0x168, row_4 + 0x10, 0, 0x11, this_text, 8);
+        add_panel_text_field(0xe0, y, 0x168, y + 0x10, 0, 0x11, the_text, 8);
     }
-    lower_4 = 0x1ce;
+    right = 0x1ce;
     if (new_game_is_open != 0) {
-        add_panel_control(0, load_text(0x114f), lower_4 - 0x85, 0, 4, 0x73, 1, 0, 0x4000);
-        add_panel_control(0, load_text(0x1150), lower_4 - 0x10a, 0, 4, 0x6c, 1, 0, 0x4000);
-        add_panel_control(0, load_text(0x1235), lower_4 - 399, 0, 4, 0x73, 2, 0, 0x4000);
+        add_panel_control(0, load_text(0x114f), right - 0x85, 0, 4, 0x73, 1, 0, 0x4000);
+        add_panel_control(0, load_text(0x1150), right - 0x10a, 0, 4, 0x6c, 1, 0, 0x4000);
+        add_panel_control(0, load_text(0x1235), right - 399, 0, 4, 0x73, 2, 0, 0x4000);
     }
     else {
-        add_panel_control(1, load_text(0x1235), lower_4 - 0x10, 0, 4, 0x73, 1, 0, 0x4000);
+        add_panel_control(1, load_text(0x1235), right - 0x10, 0, 4, 0x73, 1, 0, 0x4000);
     }
     show_panel(0);
 }

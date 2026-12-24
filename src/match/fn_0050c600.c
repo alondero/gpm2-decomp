@@ -44,14 +44,14 @@ void send_out_qualifiers(void)
     for (car = 0; car < 0x27; car = car + 1) {
         if ((teams[cars[car].team].control == 1) &&
             (cars[car].best_minutes == 9999) &&
-            (cars[car].status < 8)) {
-            if (!((cars[car].state != 0x87) &&
-                (cars[car].state != 0x82) &&
+            (cars[car].status < STATUS_NOT_RUNNING)) {
+            if (!((cars[car].state != CAR_FINISHED) &&
+                (cars[car].state != CAR_OUT) &&
                 (cars[car].lap < cars[car].lap_limit))) {
             }
             else {
-                if (!((cars[car].state != 8) &&
-                    (cars[car].state != 0x85))) {
+                if (!((cars[car].state != CAR_RUNNING) &&
+                    (cars[car].state != CAR_IN_PIT))) {
                 }
                 else {
                     if (!(target_weather < 2)) {
@@ -72,7 +72,7 @@ void send_out_qualifiers(void)
     show_qualifying_times_page(1);
     start_race_clock();
     if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
-        page_packet.page = 8;
+        page_packet.page = PAGE_QUALIFYING_TIMES;
         page_packet.qualifiers = 0;
         send_packet(MSG_SHOW_PAGE, 0, TO_GUESTS, 0, &page_packet.page, 8);
     }

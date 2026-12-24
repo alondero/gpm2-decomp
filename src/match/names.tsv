@@ -1022,7 +1022,7 @@ close_menu	0x0040a840	removes the drop-down menu
 close_direct_play_session	0x00538940	FUN_005380d0 with the player id, then FUN_00538a00
 stop_link_play	0x00538730	leaves the DirectPlay session and clears network_mode
 send_link_packet	0x005397a0	(target, data, size) send_direct_play to the host (0xfc) or everyone (0xfb)
-send_link_lobby_packet	0x00533b50	packet 0x1d
+send_go_on	0x00533b50	MSG_SHOW_PAGE with PAGE_GO_ON
 draw_split	0x00411410	(x, width) shaded gap between two windows
 page_background	0x00715080	the background draw_page_background drew last; 0xff makes it draw again
 link_settings	0x0054e6c0	one block of 0x13a bytes; layout in link_settings.h (read_link_settings)
@@ -2309,9 +2309,9 @@ start_race_list_timer	0x005328d0	ten seconds
 stop_race_list_timer	0x00532910	KillTimer in race_list_timer
 race_list_timer	0x00532930	presses the button of the race list page
 run_race_action	0x00532e50	does what send_race_action sent
-send_view_10	0x00533ba0	packet 0x1d with 10 and a player
-send_view_5	0x00533bf0	packet 0x1d with 5 and a team
-send_view_9	0x00533c40	packet 0x1d with 9
+send_wait_for_player	0x00533ba0	MSG_SHOW_PAGE with PAGE_WAIT_FOR_PLAYER and a player
+send_wait_for_team	0x00533bf0	MSG_SHOW_PAGE with PAGE_WAIT_FOR_TEAM and a team
+send_wait	0x00533c40	MSG_SHOW_PAGE with PAGE_WAIT
 start_dde	0x00533d50	"Could not load NDDEAPI.DLL."
 stop_dde	0x00533fb0	close_dde and FreeLibrary
 ask_master_or_slave	0x00533ff0	dialog 0x66, returns dde_dialog_result

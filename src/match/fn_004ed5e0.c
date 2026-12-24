@@ -21,7 +21,7 @@ int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
 void read_movie_palette(short *chunk)
 {
-    short *sp_a;
+    short *cursor_5;
     int j;
     short blocks_left_5;
     unsigned char *i;
@@ -31,9 +31,9 @@ void read_movie_palette(short *chunk)
 
     the_acc = 0;
     i = (unsigned char *)chunk;
-    sp_a = (short *)i;
+    cursor_5 = (short *)i;
     this_dummy = 0;
-    blocks_left_5 = *sp_a;
+    blocks_left_5 = *cursor_5;
     i = i + 2;
     while (--blocks_left_5 >= 0) {
         the_acc += *i;

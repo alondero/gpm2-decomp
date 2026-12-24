@@ -47,7 +47,7 @@ void link_play_panel_action(void)
 {
     int packet_limit_6;
     int p;
-    char text_9[200];
+    char session_name_6[200];
     int service_6;
     int letters_left;
 
@@ -130,9 +130,9 @@ void link_play_panel_action(void)
             return;
         case 2:
             p = 0;
-            strcpy((int)text_9, window_title_prefix);
-            letters_left = 0xc8 - strlen((int)text_9);
-            GetComputerNameA(strchr((int)text_9, 0), (int)&letters_left);
+            strcpy((int)session_name_6, window_title_prefix);
+            letters_left = 0xc8 - strlen((int)session_name_6);
+            GetComputerNameA(strchr((int)session_name_6, 0), (int)&letters_left);
             if (start_direct_play() != 0) {
                 packet_limit_6 = direct_play_packet_limit();
                 packet_limit_6 -= 0x12;
@@ -140,7 +140,7 @@ void link_play_panel_action(void)
                 if ((unsigned int)link_settings.file_block_size > packet_limit_6) {
                     link_settings.file_block_size = packet_limit_6;
                 }
-                if (open_direct_play((int)text_9, 1) != 0) {
+                if (open_direct_play((int)session_name_6, 1) != 0) {
                     use_game_link_handlers();
                     wait_for_link_players();
                     p = 1;

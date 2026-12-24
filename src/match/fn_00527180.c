@@ -10,9 +10,9 @@ int car_number(int car)
 
     value = teams[cars[car].team].car_number[cars[car].seat];
     if (cars[car].seat == 3) {
-        if (cars[car - 1].status >= 8) {
+        if (cars[car - 1].status >= STATUS_NOT_RUNNING) {
             value = teams[cars[car].team].car_number[1];
-        } else if (cars[car - 2].status >= 8) {
+        } else if (cars[car - 2].status >= STATUS_NOT_RUNNING) {
             value = teams[cars[car].team].car_number[0];
         }
     }

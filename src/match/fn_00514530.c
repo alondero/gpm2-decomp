@@ -9,7 +9,7 @@ int laps_to_next_stop(int car)
 {
     int the_best;
     int i;
-    int score_8;
+    int laps_left;
 
     if (network.mode != 0 && network.player != 0) {
         the_best = *(short *)&((char *)&cars[0])[car * 0x606 + 0x1e] - cars[car].lap;
@@ -18,9 +18,9 @@ int laps_to_next_stop(int car)
     }
     for (i = 0; i < 4; i++) {
         if (cars[car].pit_lap[i] != 0xff) {
-            score_8 = cars[car].pit_lap[i] - cars[car].lap;
-            if (the_best > score_8 && score_8 > 0) {
-                the_best = score_8;
+            laps_left = cars[car].pit_lap[i] - cars[car].lap;
+            if (the_best > laps_left && laps_left > 0) {
+                the_best = laps_left;
             }
         }
     }

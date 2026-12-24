@@ -29,34 +29,34 @@ int find_control(int value);
 
 void draw_suspension_choices(int choice, int redraw)
 {
-    int the_base;
-    int this_start;
+    int this_base;
+    int first_choice;
     int the_limit;
-    int this_loop;
-    int the_row;
+    int loop;
+    int this_control;
 
-    this_start = 0;
+    first_choice = 0;
     the_limit = 3;
-    the_row = find_control(0x46);
-    the_base = the_row;
+    this_control = find_control(0x46);
+    this_base = this_control;
     if (choice != -1) {
         the_limit = choice;
-        this_start = the_limit;
+        first_choice = the_limit;
     }
-    the_row = the_row + this_start;
-    the_base = the_base + this_start;
+    this_control = this_control + first_choice;
+    this_base = this_base + first_choice;
     text_colour = 0xb;
-    for (this_loop = this_start; the_limit >= this_loop; this_loop = this_loop + 1) {
-        draw_box(page_controls[the_row].left + 0x14, page_controls[the_row].top, 0x4a, 0x13, 0);
-        draw_text(load_text(chassis[page_choice_1][page_choice_2].suspension[this_loop] + 0x3ab7), page_controls[the_row].left + 0x18, page_controls[the_row].top + 3, 0);
-        the_row = the_row + 1;
+    for (loop = first_choice; the_limit >= loop; loop = loop + 1) {
+        draw_box(page_controls[this_control].left + 0x14, page_controls[this_control].top, 0x4a, 0x13, 0);
+        draw_text(load_text(chassis[page_choice_1][page_choice_2].suspension[loop] + 0x3ab7), page_controls[this_control].left + 0x18, page_controls[this_control].top + 3, 0);
+        this_control = this_control + 1;
     }
     if (redraw != 0) {
         if (choice == -1) {
-            show_area(page_controls[the_base].left + 0x14, page_controls[the_base].top, 200, 0x3c);
+            show_area(page_controls[this_base].left + 0x14, page_controls[this_base].top, 200, 0x3c);
         }
         else {
-            show_area(page_controls[the_base].left + 0x14, page_controls[the_base].top, 100, 0x14);
+            show_area(page_controls[this_base].left + 0x14, page_controls[this_base].top, 100, 0x14);
         }
     }
 }

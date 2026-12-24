@@ -17,7 +17,7 @@ void __stdcall notice_timer(int window, int message, int timer, int time)
 
     if (network.mode != 0) {
         if (session_type != 0) {
-            header.kind = 0x75;
+            header.kind = QUESTION_IS_BUSY;
             start_network_transfer(TO_OTHERS, 0, &header, finish_network_transfer);
         } else {
             close_notice();

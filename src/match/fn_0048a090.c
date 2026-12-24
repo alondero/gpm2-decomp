@@ -40,7 +40,7 @@ void put_car_in_garage(unsigned char car)
     slot = slot + 1;
     cars[(unsigned int)car].lane_offset =
         cars[(unsigned int)car].lane_target;
-    cars[(unsigned int)car].state = 0x85;
+    cars[(unsigned int)car].state = CAR_IN_PIT;
     cars[(unsigned int)car].laps_since_pit = 0;
     for (stop = 0; stop < 4; stop = stop + 1) {
         if (session_track.pit_lap[stop] == 0) {

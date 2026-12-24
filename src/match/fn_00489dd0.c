@@ -37,7 +37,7 @@ void start_car_on_track(int seat, int team)
         }
     }
     ++cars_on_track;
-    if ((cars[this_result].state == 0x87) || ((race_flags & 8) != 0)) {
+    if ((cars[this_result].state == CAR_FINISHED) || ((race_flags & 8) != 0)) {
         put_car_in_garage(this_result);
     }
     if (session_type == 1) {
@@ -55,6 +55,6 @@ void start_car_on_track(int seat, int team)
     }
     cars[this_result].flags =
         (unsigned short)((int)cars[this_result].flags & -0x11);
-    cars[this_result].state = 0x85;
+    cars[this_result].state = CAR_IN_PIT;
     ++team_transport[team].cars_sent_out;
 }

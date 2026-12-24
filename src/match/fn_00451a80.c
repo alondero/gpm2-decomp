@@ -35,7 +35,7 @@ void draw_engine_details(int redraw)
     int races_in_season;
     char bitmap[1024];
     int x;
-    int driverloop;
+    int other_team;
     int p;
     int this_icons;
     char trimmed_text[152];
@@ -52,12 +52,12 @@ void draw_engine_details(int redraw)
         );
     redraw_number((int)engines[page_subject].age, p, 0xb9, 0x28, 0);
     this_count = 0;
-    for (driverloop = 0; driverloop < 0xd; driverloop = driverloop + 1) {
-        if ((teams[driverloop].engine == page_subject) &&
-            (teams[driverloop].control != 2)) {
-            if (driverloop != page_choice_2) {
+    for (other_team = 0; other_team < 0xd; other_team = other_team + 1) {
+        if ((teams[other_team].engine == page_subject) &&
+            (teams[other_team].control != 2)) {
+            if (other_team != page_choice_2) {
                 this_count = this_count + 1;
-                redraw_text(&team_names + (unsigned int)teams[driverloop].name * 0x14, 0x11d,
+                redraw_text(&team_names + (unsigned int)teams[other_team].name * 0x14, 0x11d,
                     this_icons++ * 0xf + 0x69, 100, 0);
             }
         }

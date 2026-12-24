@@ -151,7 +151,7 @@ void pit_stops_page_action(void)
     case 3:
     case 4:
     case 5:
-        if (cars[page_choice_3].status >= 8) {
+        if (cars[page_choice_3].status >= STATUS_NOT_RUNNING) {
             show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
         }
         else {
@@ -196,7 +196,7 @@ void pit_stops_page_action(void)
     case 0xb:
     case 0xc:
     case 0xd:
-        if (cars[page_choice_3].status >= 8) {
+        if (cars[page_choice_3].status >= STATUS_NOT_RUNNING) {
             show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
         }
         else {
@@ -233,7 +233,7 @@ void pit_stops_page_action(void)
     case 0x19:
     case 0x1a:
     case 0x1b:
-        if (cars[page_choice_3].status >= 8) {
+        if (cars[page_choice_3].status >= STATUS_NOT_RUNNING) {
             show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
         }
         else {
@@ -260,7 +260,7 @@ void pit_stops_page_action(void)
         }
         return;
     case 0x1c:
-        if (cars[page_choice_3].status >= 8) {
+        if (cars[page_choice_3].status >= STATUS_NOT_RUNNING) {
             show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
         }
         else {
@@ -270,7 +270,7 @@ void pit_stops_page_action(void)
         }
         return;
     default:
-        if (cars[page_choice_3].status >= 8) {
+        if (cars[page_choice_3].status >= STATUS_NOT_RUNNING) {
             show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
         }
         else {

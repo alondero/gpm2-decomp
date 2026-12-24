@@ -65,7 +65,7 @@ int sprintf();
 
 void show_race_page(void)
 {
-    int the_right;
+    int second_y;
     int e;
     char the_text[8];
     int this_loop;
@@ -73,7 +73,7 @@ void show_race_page(void)
     int stop;
 
     f = 400;
-    the_right = f + 0x1d;
+    second_y = f + 0x1d;
     race_page_open = 1;
     pit_stops_expected = 0;
     race_screen = 2;
@@ -91,35 +91,35 @@ void show_race_page(void)
     page_right_click = show_hint_under_mouse;
     e = 0x167;
     add_control(0x19, "", e, f, 1, 0x70, 0, 1, 0x11);
-    add_control(0x1c, "", e, the_right, 1, 0x6f, 0, 3, 0x11);
+    add_control(0x1c, "", e, second_y, 1, 0x6f, 0, 3, 0x11);
     e = 0x189;
-    add_control(0x46, "", e, the_right, 1, 0x3d, 0, 5, 0x11);
+    add_control(0x46, "", e, second_y, 1, 0x3d, 0, 5, 0x11);
     e = 0x18c;
     e = e + 0x1e;
-    add_control(0x2a, "", e, the_right, 1, 0x31, 0, 0x19, 0x11);
+    add_control(0x2a, "", e, second_y, 1, 0x31, 0, 0x19, 0x11);
     e = e + 0x1e;
-    add_control(0x29, "", e, the_right, 1, 0x32, 0, 0x1b, 0x11);
+    add_control(0x29, "", e, second_y, 1, 0x32, 0, 0x1b, 0x11);
     e = e + 0x1e;
-    add_control(0x2b, "", e, the_right, 1, 0x33, 0, 0x1d, 0x11);
+    add_control(0x2b, "", e, second_y, 1, 0x33, 0, 0x1d, 0x11);
     e = e + 0x1e;
-    add_control(0x30, "", e, the_right, 1, 0x34, 0, 0x31, 0x11);
+    add_control(0x30, "", e, second_y, 1, 0x34, 0, 0x31, 0x11);
     e = e + 0x1e;
-    add_control(0x2c, "", e, the_right, 1, 0x35, 0, 0x2d, 0x11);
+    add_control(0x2c, "", e, second_y, 1, 0x35, 0, 0x2d, 0x11);
     set_race_buttons(0);
     add_press_hotspot(7, 0x244, f, 0x36, 0x1e);
-    add_press_hotspot(0x26, 0xb3, the_right, 0x30, 0x1e);
-    add_press_hotspot(0x27, 0xef, the_right, 0x30, 0x1e);
-    add_press_hotspot(0x28, 299, the_right, 0x30, 0x1e);
+    add_press_hotspot(0x26, 0xb3, second_y, 0x30, 0x1e);
+    add_press_hotspot(0x27, 0xef, second_y, 0x30, 0x1e);
+    add_press_hotspot(0x28, 299, second_y, 0x30, 0x1e);
     add_hotspot_key(6, 0x1e, f, 0x91, 0x1e, 0x20);
     add_hotspot_key(0x36, 0, f, 0x1e, 0x1e, 0x60);
     if (((unsigned int)(unsigned short)race_flags & 8) == 0) {
-        add_control(5, "", 0, the_right, 1, 0x4009, 0, 7, 0x11);
+        add_control(5, "", 0, second_y, 1, 0x4009, 0, 7, 0x11);
     }
     if ((count_human_teams() == 1) || (network.mode != 0)) {
         disable_control(control_count - 1);
     }
-    add_hotspot_key(0x1d, 0x244, the_right, 0x1e, 0x1e, 0x400d);
-    add_control(0x16, "", 0x261, the_right, 1, 0x401b, 0, 9, 0x11);
+    add_hotspot_key(0x1d, 0x244, second_y, 0x1e, 0x1e, 0x400d);
+    add_control(0x16, "", 0x261, second_y, 1, 0x401b, 0, 9, 0x11);
     if ((network.mode != 0) && (network.player != 0)) {
         disable_control(control_count - 2);
         disable_control(control_count - 1);

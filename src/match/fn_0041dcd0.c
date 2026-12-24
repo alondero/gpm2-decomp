@@ -16,17 +16,17 @@ int restore_area(int x, int y, int width, int height);
 void draw_department_wages(unsigned char redraw)
 {
     int first_7;
-    int the_width;
-    unsigned int the_text;
+    int x;
+    unsigned int count;
 
     first_7 = staff_salary((int)staff_kind, page_subject);
-    the_width = 0xf4;
+    x = 0xf4;
     restore_area(0x6e, 0xe9, 0x19, 0x11);
-    restore_area(the_width, 0xe9, 0x13a - the_width, 0x11);
+    restore_area(x, 0xe9, 0x13a - x, 0x11);
     text_colour = 0xb;
-    the_text = count_assistants((int)player_team, (int)staff_kind);
-    draw_number(the_text, 0x6e, 0xec, 0);
-    draw_grouped_number(first_7 + assistants_salaries((int)player_team, (int)staff_kind), the_width, 0xec, 0);
+    count = count_assistants((int)player_team, (int)staff_kind);
+    draw_number(count, 0x6e, 0xec, 0);
+    draw_grouped_number(first_7 + assistants_salaries((int)player_team, (int)staff_kind), x, 0xec, 0);
     if ((redraw & 2) == 2) {
         refresh_area(0x6e, 0xef, 0x126, 0xfa);
     }

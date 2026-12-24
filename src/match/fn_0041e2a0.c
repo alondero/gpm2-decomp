@@ -11,17 +11,17 @@ void find_salary_ranges(void)
 {
     int this_value2;
     int max2_8;
-    int outer_3;
+    int level_2;
     int this_min2;
     int the_inner;
     int out_2;
     int this_min1;
-    int tyre_2;
+    int other_team;
     int the_value;
     int max1_k;
 
     out_2 = 0;
-    for (outer_3 = 0; outer_3 < 7; outer_3 = outer_3 + 1) {
+    for (level_2 = 0; level_2 < 7; level_2 = level_2 + 1) {
         this_min1 = 999999;
         this_min2 = 0x7f;
         max1_k = 0;
@@ -29,11 +29,11 @@ void find_salary_ranges(void)
         for (the_inner = 0; the_inner < 0x20; the_inner = the_inner + 1) {
             switch(staff_kind) {
             case 4:
-                if (outer_3 < 5) {
-                    the_value = designers[the_inner].assistant_salary[outer_3];
-                    this_value2 = (int)designers[the_inner].assistants[outer_3];
+                if (level_2 < 5) {
+                    the_value = designers[the_inner].assistant_salary[level_2];
+                    this_value2 = (int)designers[the_inner].assistants[level_2];
                 }
-                else if (outer_3 == 5) {
+                else if (level_2 == 5) {
                     the_value = designers[the_inner].salary;
                     this_value2 = designers[the_inner].race_bonus;
                 }
@@ -43,11 +43,11 @@ void find_salary_ranges(void)
                 }
                 break;
             case 5:
-                if (outer_3 < 5) {
-                    the_value = engineers[the_inner].assistant_salary[outer_3];
-                    this_value2 = (int)engineers[the_inner].assistants[outer_3];
+                if (level_2 < 5) {
+                    the_value = engineers[the_inner].assistant_salary[level_2];
+                    this_value2 = (int)engineers[the_inner].assistants[level_2];
                 }
-                else if (outer_3 == 5) {
+                else if (level_2 == 5) {
                     the_value = engineers[the_inner].salary;
                     this_value2 = engineers[the_inner].race_bonus;
                 }
@@ -57,11 +57,11 @@ void find_salary_ranges(void)
                 }
                 break;
             case 6:
-                if (outer_3 < 5) {
-                    the_value = mechanics[the_inner].assistant_salary[outer_3];
-                    this_value2 = (int)mechanics[the_inner].assistants[outer_3];
+                if (level_2 < 5) {
+                    the_value = mechanics[the_inner].assistant_salary[level_2];
+                    this_value2 = (int)mechanics[the_inner].assistants[level_2];
                 }
-                else if (outer_3 == 5) {
+                else if (level_2 == 5) {
                     the_value = mechanics[the_inner].salary;
                     this_value2 = mechanics[the_inner].race_bonus;
                 }
@@ -71,23 +71,23 @@ void find_salary_ranges(void)
                 }
                 break;
             case 7:
-                tyre_2 = (int)commercial_managers[the_inner].team;
-                if (outer_3 < 5) {
-                    the_value = commercial_managers[the_inner].assistant_salary[outer_3];
-                    this_value2 = (int)commercial_managers[the_inner].assistants[outer_3];
+                other_team = (int)commercial_managers[the_inner].team;
+                if (level_2 < 5) {
+                    the_value = commercial_managers[the_inner].assistant_salary[level_2];
+                    this_value2 = (int)commercial_managers[the_inner].assistants[level_2];
                 }
-                else if ((outer_3 == 5) && (tyre_2 < 0xd)) {
+                else if ((level_2 == 5) && (other_team < 0xd)) {
                     the_value = commercial_managers[the_inner].salary;
                     commercial_managers[the_inner].race_bonus =
                         ((unsigned int)commercial_managers[the_inner].commission *
-                        teams[tyre_2].sponsor_income) / 100;
+                        teams[other_team].sponsor_income) / 100;
                     this_value2 = commercial_managers[the_inner].race_bonus;
                 }
-                else if (tyre_2 < 0xd) {
+                else if (other_team < 0xd) {
                     the_value = commercial_managers[the_inner].contract_length;
                     commercial_managers[the_inner].championship_bonus =
                         ((unsigned int)commercial_managers[the_inner].commission *
-                        teams[tyre_2].sponsor_income) / 100;
+                        teams[other_team].sponsor_income) / 100;
                     this_value2 = commercial_managers[the_inner].championship_bonus;
                 }
             default:

@@ -19,7 +19,7 @@ int next_engine_panel_action(void);
 
 void show_next_engine_panel(void)
 {
-    int loop_2 = 0;
+    int line = 0;
     int this_keys[16] = {
         0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
     };
@@ -31,9 +31,9 @@ void show_next_engine_panel(void)
     panel_controls[1].bottom = panel_controls[1].bottom + 2;
     panel_controls[0].top = panel_controls[0].top + 2;
     panel_controls[0].bottom = panel_controls[0].bottom + 2;
-    for (; loop_2 < 0x10; loop_2 = loop_2 + 1) {
-        add_panel_hotspot(loop_2, 0x12, loop_2 * 0x12 + 0x32, panel_width - 0x24, 0x10);
-        panel_controls[panel_control_count - 1].key = this_keys[loop_2];
+    for (; line < 0x10; line = line + 1) {
+        add_panel_hotspot(line, 0x12, line * 0x12 + 0x32, panel_width - 0x24, 0x10);
+        panel_controls[panel_control_count - 1].key = this_keys[line];
     }
     show_panel(0);
 }

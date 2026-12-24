@@ -93,7 +93,7 @@ void update_positions(void)
     int car_3;
     int the_car;
     int driver_2;
-    struct lap_time lap_time_2;
+    struct lap_time gap_a;
     int laps_p[39];
     char unread_text_5[156];
     int unread_9;
@@ -111,7 +111,7 @@ void update_positions(void)
         this_other_car = 0;
         for (j = 0; j < 3; j++) {
             car_7 = race_team * 3 + j;
-            if (cars[car_7].status < 8) {
+            if (cars[car_7].status < STATUS_NOT_RUNNING) {
                 *(int *)((char *)car_2 + this_other_car * 4) = car_7;
                 this_other_car++;
             }
@@ -124,7 +124,7 @@ void update_positions(void)
             *(char *)(cars_ahead_a + this_other_car) = car_in_place(cars[this_other_car].position - 1);
             *(char *)(cars_behind + this_other_car) = car_in_place(cars[this_other_car].position + 1);
             sorted_cars_n[this_other_car] = this_other_car;
-            if (!((cars[this_other_car].status == 5 || cars[this_other_car].status == 0x19 ? 1 : 0) != 0)) {
+            if (!((cars[this_other_car].status == STATUS_RACE || cars[this_other_car].status == STATUS_OUT_OF_RACE ? 1 : 0) != 0)) {
                 distances_5[this_other_car] = -3;
                 laps_p[this_other_car] = -3;
             }
@@ -135,7 +135,7 @@ void update_positions(void)
                 else {
                     distances_5[this_other_car] = cars[this_other_car].track_position * 0xbb8 + cars[this_other_car].speed_step + 0x64;
                 }
-                if (cars[this_other_car].state == 0x85 || cars[this_other_car].state == 0x86) {
+                if (cars[this_other_car].state == CAR_IN_PIT || cars[this_other_car].state == CAR_IN_PITS_UNUSED) {
                     laps_p[this_other_car] = cars[this_other_car].lap - 1;
                 }
                 else {
@@ -196,9 +196,9 @@ void update_positions(void)
     update_race_panel(0x40, 1);
     if (session_type == 5) {
         for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
-            if (cars[this_other_car].status < 8) {
+            if (cars[this_other_car].status < STATUS_NOT_RUNNING) {
                 if (cars[this_other_car].previous_position > cars[this_other_car].position && cars_off_track > 0 && first_finisher == -1) {
-                    if (cars[this_other_car].state != 0x82 && (cars[this_other_car].lane_marker == 0x71 || cars[this_other_car].lane_marker == 0x72 || cars[this_other_car].lane_marker == 0x3e8)) {
+                    if (cars[this_other_car].state != CAR_OUT && (cars[this_other_car].lane_marker == 0x71 || cars[this_other_car].lane_marker == 0x72 || cars[this_other_car].lane_marker == 0x3e8)) {
                         car_index = car_in_place(cars[this_other_car].position + 1);
                         if (*(unsigned char *)(cars_behind + this_other_car) != car_index) {
                             queue_tv_event(car_index, this_other_car, 1);
@@ -208,7 +208,7 @@ void update_positions(void)
                 }
                 else {
                     if (cars[this_other_car].previous_position < cars[this_other_car].position && cars_off_track > 0 && first_finisher == -1) {
-                        if (cars[this_other_car].state != 0x82 && cars[this_other_car].state != 0x84 && cars[this_other_car].state != 0x85 && cars[this_other_car].state != 0x86) {
+                        if (cars[this_other_car].state != CAR_OUT && cars[this_other_car].state != CAR_IN_PIT_LANE && cars[this_other_car].state != CAR_IN_PIT && cars[this_other_car].state != CAR_IN_PITS_UNUSED) {
                             car_index = car_in_place(cars[this_other_car].position - 1);
                             if ((cars[car_index].lane_marker == 0x71 || cars[car_index].lane_marker == 0x72 || cars[car_index].lane_marker == 0x3e8) && *(unsigned char *)(cars_ahead_a + this_other_car) != car_index) {
                                 queue_tv_event(this_other_car, car_index, 0xa);
@@ -246,7 +246,7 @@ void update_positions(void)
             car_b = *(int *)((char *)car_2 + this_other_car * 4);
             car_b = this_other_car;
             sorted_cars_n[this_other_car] = car_b;
-            if (!((cars[car_b].status == 5 || cars[car_b].status == 0x19 ? 1 : 0) != 0)) {
+            if (!((cars[car_b].status == STATUS_RACE || cars[car_b].status == STATUS_OUT_OF_RACE ? 1 : 0) != 0)) {
                 distances_5[this_other_car] = -3;
                 laps_p[this_other_car] = -3;
             }
@@ -315,13 +315,13 @@ void update_positions(void)
             sprintf((int)text_9, "%d", cars[car_7].lap);
             draw_text((int)text_9, 0x120 - text_width((int)text_9, 0), y, 0);
             draw_text((int)(team_names + teams[cars[car_7].team].name * 0x14), 0x9f, y, 0);
-            if (cars[car_7].state == 0x82) {
+            if (cars[car_7].state == CAR_OUT) {
                 draw_text(load_text(0x1c00), 0x21, y, 0);
                 draw_text(load_text(0x2672), 0xd7, y, 0);
             }
             else {
                 draw_number(j + 1, 0x21, y, 0);
-                if ((cars[car_7].laps_since_pit < 0 && cars[car_7].lap > 1 && cars[the_car].last_split == 0) || cars[car_7].state == 0x8d || (char)car_is_in_pits(car_7) != 0) {
+                if ((cars[car_7].laps_since_pit < 0 && cars[car_7].lap > 1 && cars[the_car].last_split == 0) || cars[car_7].state == CAR_IN_GARAGE || (char)car_is_in_pits(car_7) != 0) {
                     strcpy((int)text_9, load_text(0x2671));
                 }
                 else {
@@ -329,7 +329,7 @@ void update_positions(void)
                         strcpy((int)text_9, load_text(0x2672));
                     }
                     else {
-                        if (session_type != 5 || cars[car_7].state == 0x87) {
+                        if (session_type != 5 || cars[car_7].state == CAR_FINISHED) {
                             if (session_type == 5) {
                                 sprintf((int)text_9, "%.1d.%.2d:%.2d.%.3d", cars[car_7].race_hours, cars[car_7].race_minutes, cars[car_7].race_seconds, cars[*(int *)((char *)car_2 + count_7 * 4)].race_fraction);
                             }
@@ -338,21 +338,21 @@ void update_positions(void)
                             }
                         }
                         else {
-                            lap_time_2 = gap_between_cars(the_car, car_7);
-                            if (lap_time_2.unknown_00 == 0) {
+                            gap_a = gap_between_cars(the_car, car_7);
+                            if (gap_a.unknown_00 == 0) {
                                 if (j == 0) {
                                     text_9[0] = 0;
                                 }
                                 else {
-                                    if (lap_time_2.is_clean != 0 && the_car != car_7) {
+                                    if (gap_a.is_clean != 0 && the_car != car_7) {
                                         draw_text("+", 0xd2, y, 0);
                                     }
                                     else {
-                                        if (lap_time_2.is_clean == 0) {
+                                        if (gap_a.is_clean == 0) {
                                             draw_text("-", 0xd2, y, 0);
                                         }
                                     }
-                                    sprintf((int)text_9, "%.2d:%.2d.%.3d", abs(lap_time_2.minutes), abs(lap_time_2.seconds), abs(lap_time_2.fraction));
+                                    sprintf((int)text_9, "%.2d:%.2d.%.3d", abs(gap_a.minutes), abs(gap_a.seconds), abs(gap_a.fraction));
                                 }
                             }
                             else {
@@ -368,7 +368,7 @@ void update_positions(void)
             count_7++;
         }
         if (car_3 == 0 && session_type == 5 && car_count != 0) {
-            if ((char)car_is_in_pits(the_car) != 0 || (cars[the_car].laps_since_pit <= 0 && cars[the_car].lap > 1 && cars[the_car].last_split == 0) || cars[the_car].state == 0x8d) {
+            if ((char)car_is_in_pits(the_car) != 0 || (cars[the_car].laps_since_pit <= 0 && cars[the_car].lap > 1 && cars[the_car].last_split == 0) || cars[the_car].state == CAR_IN_GARAGE) {
                 strcpy((int)text_9, load_text(0x2671));
             }
             else {

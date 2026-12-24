@@ -43,7 +43,7 @@ void queue_tv_event(int car, int other_car, int event)
             report_incident(0xb, -1, -1);
             break;
         default:
-            if (cars[car].state == 0x82) {
+            if (cars[car].state == CAR_OUT) {
                 return;
             }
             else {
@@ -80,7 +80,7 @@ void queue_tv_event(int car, int other_car, int event)
     }
     if (((other_car == -1 && (car == -1 || (1 << (char)player & *(unsigned char *)(coverage_flags + car)) != 0)) || (other_car != -1 && (1 << (char)player & *(unsigned char *)(coverage_flags + other_car)) != 0) || event == 0x14) && tv_queue_block != 9 && (tv_queue_block == 0 || tv_queue_block == 1 || tv_queue_block == 0xa || event == 0x14)) {
         if (event_n == 1 || event_n == 0xa) {
-            if (cars[car].state == 0x86 || cars[car].state == 0x84 || cars[car].state == 0x85 || cars[car].state == 0x82) {
+            if (cars[car].state == CAR_IN_PITS_UNUSED || cars[car].state == CAR_IN_PIT_LANE || cars[car].state == CAR_IN_PIT || cars[car].state == CAR_OUT) {
                 return;
             }
         }

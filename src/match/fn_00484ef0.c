@@ -82,7 +82,7 @@ void draw_pick_car_on_track_page(void)
             }
             draw_number(the_number, x + 3, cars[the_car].y, 0);
             goto LAB_0048531f;
-            if (cars[the_car].state == 0x84 || cars[the_car].state == 0x85 || cars[the_car].state == 0x86) {
+            if (cars[the_car].state == CAR_IN_PIT_LANE || cars[the_car].state == CAR_IN_PIT || cars[the_car].state == CAR_IN_PITS_UNUSED) {
                 draw_text("P", x + 7, cars[the_car].y, 0);
             }
             else {

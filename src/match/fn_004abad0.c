@@ -20,8 +20,8 @@ void announce_retirements(void)
     this_table_count = 0;
     this_other_count = 0;
     for (this_index = 0; this_index < 0x27; this_index++) {
-        if ((cars[this_index].status == 5) ||
-            (cars[this_index].status == 25)) {
+        if ((cars[this_index].status == STATUS_RACE) ||
+            (cars[this_index].status == STATUS_OUT_OF_RACE)) {
             the_valid = 1;
         }
         else {
@@ -31,7 +31,7 @@ void announce_retirements(void)
             goto scan_bottom;
         }
         this_active_count++;
-        if (cars[this_index].state == 0x82) {
+        if (cars[this_index].state == CAR_OUT) {
             the_table[this_table_count] =
                 (int)drivers[cars[this_index].driver].id;
             this_table_count++;

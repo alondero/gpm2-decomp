@@ -22,19 +22,19 @@ void draw_race_message();
 
 void show_race_message(int kind, int string_id)
 {
-    char buf_2[200];
+    char message[200];
 
     if (race_view_on == 0) {
         return;
     }
     text_colour = 0xb;
     if (kind == 1) {
-        sprintf(buf_2, "%d: %s", car_number(focus_car), load_text(string_id));
+        sprintf(message, "%d: %s", car_number(focus_car), load_text(string_id));
     } else {
-        strcpy(buf_2, &race_message_texts[string_id * 151]);
+        strcpy(message, &race_message_texts[string_id * 151]);
         if (network.mode != 0 && network.player == 0 && (race_flags & 8) == 0) {
-            send_packet(MSG_RACE_MESSAGE, 2, TO_GUESTS, 0, buf_2, strlen(buf_2) + 1);
+            send_packet(MSG_RACE_MESSAGE, 2, TO_GUESTS, 0, message, strlen(message) + 1);
         }
     }
-    draw_race_message(buf_2);
+    draw_race_message(message);
 }

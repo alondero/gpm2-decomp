@@ -53,14 +53,14 @@ void play_out_last_laps(int car)
     time_left_4 = points_left * time_per_point;
     time_left_4 += lap_j * time_9;
     for (car_e = 0; car_count > car_e; car_e++) {
-        if (cars[car_e].status < 8) {
+        if (cars[car_e].status < STATUS_NOT_RUNNING) {
             time_l = race_times[car_e].time[FRACTION] + ((race_times[car_e].time[HOURS] * 0x3c + race_times[car_e].time[MINUTES]) * 0x3c + race_times[car_e].time[SECONDS]) * 0x3e8;
             time_l += cars[car_e].lap_fraction + (cars[car_e].lap_minutes * 0x3c + cars[car_e].lap_seconds) * 0x3e8;
             time_l += (course.point_count - (cars[car_e].track_position >> 1)) * time_per_point;
             time_l += lap_j * time_9;
             time_l += rand() * 0xa / 0x7fff;
             cars[car_e].lap = cars[car_e].lap + lap_j;
-            if (cars[car_e].state == 0x87 && (cars[car_e].previous_state == 0x86 || cars[car_e].previous_state == 0x85)) {
+            if (cars[car_e].state == CAR_FINISHED && (cars[car_e].previous_state == 0x86 || cars[car_e].previous_state == 0x85)) {
                 cars[car_e].lap--;
             }
             cars[car_e].race_fraction = (unsigned int)time_l % 0x3e8;
@@ -69,13 +69,13 @@ void play_out_last_laps(int car)
             cars[car_e].race_hours = (unsigned int)((unsigned int)time_l / 0x36ee80) % 0x3c;
         }
         else {
-            if (cars[car_e].status == 5 || cars[car_e].status == 0x19 ? 1 : 0) {
+            if (cars[car_e].status == STATUS_RACE || cars[car_e].status == STATUS_OUT_OF_RACE ? 1 : 0) {
             }
         }
     }
     for (car_5 = 0; car_5 < 0x27; car_5++) {
         this_car_list[car_5] = car_5;
-        if (!(cars[car_5].status == 5 || cars[car_5].status == 0x19 ? 1 : 0)) {
+        if (!(cars[car_5].status == STATUS_RACE || cars[car_5].status == STATUS_OUT_OF_RACE ? 1 : 0)) {
             car_times[car_5] = -3;
             the_car_laps[car_5] = -3;
         }

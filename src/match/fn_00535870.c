@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x00535870.
 
 #include "message_type.h"
+#include "question.h"
 
 int packet_must_be_kept(int message)
 {
@@ -10,15 +11,15 @@ int packet_must_be_kept(int message)
     case SM_MSG_LOAD_NET_FILE:
     case MSG_START_SESSION:
     case MSG_SHOW_PAGE:
-    case 0x1f:
+    case QUESTION_TEAM_FILE:
     case MSG_HOST_LOADED_GAME:
     case MSG_TEAM_FILE:
-    case 0x32:
-    case 0x3a:
+    case QUESTION_CAN_RACE_START:
+    case QUESTION_RACE_HAS_STARTED:
     case MSG_WAITING_CARS:
     case MSG_TV_EVENTS:
-    case 0x47:
-    case 0x4d:
+    case QUESTION_IS_NEGOTIATING:
+    case QUESTION_IS_AT_SPONSORS:
     case MSG_LOAD_BEFORE_RACE:
     case MSG_LOAD_AFTER_RACE:
     case MSG_READY_AFTER_RACE:

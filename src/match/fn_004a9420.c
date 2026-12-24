@@ -68,7 +68,7 @@ void draw_session_times_page(void)
         y = (this_count >= 0xd ? this_count - 0xd << 4 : this_count << 4) + 0x98;
         for (car_2 = 0; car_2 < 0x27; car_2++) {
             if (cars[car_2].grid_slot == grid_slot_4 && shown_grid_slots[car_2] == 0) {
-                if ((cars[car_2].status == 2 || cars[car_2].status == 0x16) != 0) {
+                if ((cars[car_2].status == STATUS_QUALIFYING || cars[car_2].status == STATUS_OUT_OF_QUALIFYING) != 0) {
                     shown_grid_slots[car_2] = 1;
                     break;
                 }
@@ -76,7 +76,7 @@ void draw_session_times_page(void)
         }
         if (car_2 >= 0x27) {
             for (car_2 = 0; car_2 < 0x27; car_2++) {
-                if (shown_grid_slots[car_2] == 0 && car_is_running(car_2) != 0 && cars[car_2].status < 8) {
+                if (shown_grid_slots[car_2] == 0 && car_is_running(car_2) != 0 && cars[car_2].status < STATUS_NOT_RUNNING) {
                     shown_grid_slots[car_2] = 1;
                     break;
                 }

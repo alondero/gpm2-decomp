@@ -37,7 +37,7 @@ __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 void link_event(struct packet_header *packet, int *data)
 {
     struct network_answer *their_answer;
-    int line;
+    int list_row;
     int unread_text;
     struct asked_question *asked;
     int question;
@@ -51,8 +51,8 @@ void link_event(struct packet_header *packet, int *data)
     their_answer = (struct network_answer *)question;
     switch (packet->type) {
     case MSG_CHAT_LINE:
-        line = SendMessageA(network.log_list, 0x180, 0, data);
-        SendMessageA(network.log_list, 0x186, line, 0);
+        list_row = SendMessageA(network.log_list, 0x180, 0, data);
+        SendMessageA(network.log_list, 0x186, list_row, 0);
         if (network.player != packet->player) {
             if (chat_to_top_on_message != 0) {
                 MessageBeep(0);

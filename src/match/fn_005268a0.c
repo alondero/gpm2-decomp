@@ -38,7 +38,7 @@ void show_pick_focus_car_panel(void)
     the_car = 0;
     count = 0;
     for (; the_car < car_count; the_car = the_car + 1) {
-        if ((cars[the_car].status < 8) && (the_car >= 0)) {
+        if ((cars[the_car].status < STATUS_NOT_RUNNING) && (the_car >= 0)) {
             ranking[count].score = car_number(the_car);
             ranking[count].item = (unsigned char)the_car;
             count = count + 1;

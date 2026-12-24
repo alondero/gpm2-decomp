@@ -10,6 +10,34 @@
 #ifndef CAR_H
 #define CAR_H
 
+/* cars[].state: what a car is doing. The race pages show R for CAR_OUT, F for CAR_FINISHED and P in the pits. */
+#define CAR_RUNNING 8
+#define CAR_STARTING 0x0f               /* prepare_session, before a formation lap or race; CAR_RUNNING from the first lane marker */
+#define CAR_ON_GRID 0x13                /* back in its grid slot after the formation lap */
+#define CAR_OFF_TRACK 0x80              /* slides off after an incident, until it hits something */
+#define CAR_OUT 0x82                    /* retired */
+#define CAR_SPINNING 0x83               /* turns on the spot for twelve ticks and goes on */
+#define CAR_IN_PIT_LANE 0x84
+#define CAR_IN_PIT 0x85                 /* at its pit box */
+#define CAR_IN_PITS_UNUSED 0x86         /* tested as another way to be in the pits; nothing sets it */
+#define CAR_FINISHED 0x87
+#define CAR_WRECKED 0x8c                /* stands beside the track for nine ticks, then CAR_OUT */
+#define CAR_IN_GARAGE 0x8d              /* practice, qualifying and warm up, between runs */
+#define CAR_NOT_IN_SESSION 0x8e
+#define CAR_STALLED 0x8f                /* did not leave the grid */
+#define CAR_PLAYED_OUT 0x96             /* play_out_race has worked out its race time */
+
+/* cars[].status: the session the car takes part in, as in session_type, or why it does not. */
+#define STATUS_ENTERED 0                /* may start */
+#define STATUS_PRACTICE 1
+#define STATUS_QUALIFYING 2
+#define STATUS_RACE 5
+#define STATUS_NOT_RUNNING 8            /* from here on the car takes no part */
+#define STATUS_DROPPED_OUT 0x14         /* added to the status of a car that retires */
+#define STATUS_OUT_OF_QUALIFYING 0x16
+#define STATUS_OUT_OF_RACE 0x19
+#define STATUS_CANNOT_START 100         /* car_cannot_start: no driver, team absent and so on */
+
 struct tyre_set {
     unsigned char compound;             /* +0x00 */
     unsigned char laps;                 /* +0x01 laps used */

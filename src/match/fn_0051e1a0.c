@@ -34,7 +34,7 @@ void show_driver_orders_panel(void)
 
     the_id = 0x2135;
     if ((8 <= cars[focus_car].status) ||
-        ((session_type == 5) && (cars[focus_car].state == 0x82))) {
+        ((session_type == 5) && (cars[focus_car].state == CAR_OUT))) {
         show_message(main_window, load_text(0x3b70), load_title(0x2404), 0);
     }
     else {

@@ -37,14 +37,14 @@ int strcpy();
 void draw_rules_page(void)
 {
     unsigned int ban_4;
-    UINT this_string_id;
+    UINT part_or_text;
     unsigned int x_2;
     char ccc[92];
     int jjj;
     unsigned int fff;
     unsigned int iii;
-    int y_4;
-    int the_change_bit;
+    int y_3;
+    int change_bit_6;
     char text[92];
     unsigned int x_a;
     int part_index;
@@ -77,28 +77,28 @@ void draw_rules_page(void)
         draw_text(load_text(0x104c), iii, 0x4f, 0);
     }
     if (page_choice_1 == 0) {
-        y_4 = 0x5f;
+        y_3 = 0x5f;
         for (jjj = 0; jjj <= 7; jjj = jjj + 1) {
             if (((jjj != 0x10) && (jjj != 0x12)) && (jjj != 10)) {
-                the_change_bit = 1 << (jjj + 9);
+                change_bit_6 = 1 << (jjj + 9);
                 text_colour = 0xb;
-                draw_text((&component_names)[jjj], x_a, y_4, 0);
+                draw_text((&component_names)[jjj], x_a, y_3, 0);
                 if ((rules.newest_legal_part[jjj] == 0) &&
                     ((jjj == 0x11 || (jjj == 0xf)))) {
-                    draw_text(load_text(0x104d), iii, y_4, 0);
+                    draw_text(load_text(0x104d), iii, y_3, 0);
                 }
                 else if ((unsigned char)(&part_count)[jjj] - 1 ==
                     (int)rules.newest_legal_part[jjj]) {
-                    draw_text(load_text(0x104e), iii, y_4, 0);
+                    draw_text(load_text(0x104e), iii, y_3, 0);
                 }
                 else {
                     sprintf(ccc, "%s",
-                        part_name(0, 0, jjj, (int)rules.newest_legal_part[jjj], &this_string_id));
-                    draw_text(ccc, iii, y_4, 0);
+                        part_name(0, 0, jjj, (int)rules.newest_legal_part[jjj], &part_or_text));
+                    draw_text(ccc, iii, y_3, 0);
                 }
                 text_colour = 0xdc;
-                if ((rules.changed_rules & the_change_bit) != 0) {
-                    draw_text(load_text(0x104f), fff, y_4, 0);
+                if ((rules.changed_rules & change_bit_6) != 0) {
+                    draw_text(load_text(0x104f), fff, y_3, 0);
                 }
 
                 part_name((int)player_team, 0, jjj, 0, &part_index);
@@ -106,12 +106,12 @@ void draw_rules_page(void)
                     part_index = newest_part((int)player_team, jjj);
                 }
                 if (rules.newest_legal_part[jjj] < part_index) {
-                    draw_picture(2, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
+                    draw_picture(2, x_2, y_3 - 2, 0x14, 0x14, &small_pictures);
                 }
                 else {
-                    draw_picture(3, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
+                    draw_picture(3, x_2, y_3 - 2, 0x14, 0x14, &small_pictures);
                 }
-                y_4 = y_4 + 0x10;
+                y_3 = y_3 + 0x10;
             }
         }
     }
@@ -139,56 +139,56 @@ void draw_rules_page(void)
             draw_picture(3, x_2, 0x6d, 0x14, 0x14, &small_pictures);
         }
         draw_picture(3, x_2, 0x5d, 0x14, 0x14, &small_pictures);
-        y_4 = 0x7f;
+        y_3 = 0x7f;
         for (jjj = 0; jjj < 9; jjj = jjj + 1) {
             text_colour = 0xb;
             ban_4 = (unsigned int)rules.banned_driver_aids & (1 << jjj);
             changed_2 = (unsigned int)((rules.changed_rules & 1 << jjj) != 0);
-            draw_text((&research_line_names)[jjj], x_a, y_4, 0);
+            draw_text((&research_line_names)[jjj], x_a, y_3, 0);
             if (ban_4 != 0) {
-                draw_text(load_text(0x1054), iii, y_4, 0);
+                draw_text(load_text(0x1054), iii, y_3, 0);
             }
             else {
-                draw_text(load_text(0x1055), iii, y_4, 0);
+                draw_text(load_text(0x1055), iii, y_3, 0);
             }
             text_colour = 0xdc;
             if (changed_2 != 0) {
-                draw_text(load_text(0x104f), fff, y_4, 0);
+                draw_text(load_text(0x104f), fff, y_3, 0);
             }
             if (((1 << jjj & (unsigned int)chassis[player_team][0].driver_aids)
                 != 0) && (ban_4 != 0)) {
-                draw_picture(2, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
+                draw_picture(2, x_2, y_3 - 2, 0x14, 0x14, &small_pictures);
             }
             else {
-                draw_picture(3, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
+                draw_picture(3, x_2, y_3 - 2, 0x14, 0x14, &small_pictures);
             }
-            y_4 = y_4 + 0x10;
+            y_3 = y_3 + 0x10;
         }
     }
     else if (page_choice_1 == 1) {
-        y_4 = 0x5f;
+        y_3 = 0x5f;
         for (jjj = 0xb; jjj < 0x13; jjj = jjj + 1) {
             if ((jjj != 0x12) && (jjj != 0x10)) {
-                the_change_bit = 1 << (jjj + 9);
+                change_bit_6 = 1 << (jjj + 9);
                 text_colour = 0xb;
-                draw_text((&component_names)[jjj], x_a, y_4, 0);
+                draw_text((&component_names)[jjj], x_a, y_3, 0);
                 if ((rules.newest_legal_part[jjj] == 0) &&
                     ((jjj == 0x11 || (jjj == 0xf)))) {
-                    draw_text(load_text(0x1054), iii, y_4, 0);
+                    draw_text(load_text(0x1054), iii, y_3, 0);
                 }
                 else if ((unsigned char)(&part_count)[jjj] - 1 ==
                     (int)rules.newest_legal_part[jjj]) {
-                    draw_text(load_text(0x1056), iii, y_4, 0);
+                    draw_text(load_text(0x1056), iii, y_3, 0);
                 }
                 else {
                     sprintf(ccc, "%s",
-                        part_name(0, 0, jjj, (int)rules.newest_legal_part[jjj], &this_string_id));
+                        part_name(0, 0, jjj, (int)rules.newest_legal_part[jjj], &part_or_text));
                     upper_case(ccc);
-                    draw_text(ccc, iii, y_4, 0);
+                    draw_text(ccc, iii, y_3, 0);
                 }
                 text_colour = 0xdc;
-                if ((rules.changed_rules & the_change_bit) != 0) {
-                    draw_text(load_text(0x104f), fff, y_4, 0);
+                if ((rules.changed_rules & change_bit_6) != 0) {
+                    draw_text(load_text(0x104f), fff, y_3, 0);
                 }
 
                 part_name((int)player_team, 0, jjj, 0, &part_index);
@@ -196,23 +196,23 @@ void draw_rules_page(void)
                     part_index = newest_part((int)player_team, jjj);
                 }
                 if (rules.newest_legal_part[jjj] < part_index) {
-                    draw_picture(2, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
+                    draw_picture(2, x_2, y_3 - 2, 0x14, 0x14, &small_pictures);
                 }
                 else {
-                    draw_picture(3, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
+                    draw_picture(3, x_2, y_3 - 2, 0x14, 0x14, &small_pictures);
                 }
-                y_4 = y_4 + 0x10;
+                y_3 = y_3 + 0x10;
             }
         }
     }
     else if (page_choice_1 == 3) {
-        y_4 = 0x5f;
-        this_string_id = (teams[0].scenario - 1) * 7 + 7;
+        y_3 = 0x5f;
+        part_or_text = (teams[0].scenario - 1) * 7 + 7;
         text_colour = 0xdc;
         for (jjj = 0; jjj < 7; jjj = jjj + 1) {
-            draw_text(load_text(this_string_id), 0x3c, y_4, 0);
-            this_string_id = this_string_id + 1;
-            y_4 = y_4 + 0x10;
+            draw_text(load_text(part_or_text), 0x3c, y_3, 0);
+            part_or_text = part_or_text + 1;
+            y_3 = y_3 + 0x10;
         }
     }
 }

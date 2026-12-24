@@ -95,7 +95,7 @@ void recruitment_panel_action(void)
             return;
         }
         if (network.mode != 0 && person < 0x20) {
-            header.kind = 0x47;
+            header.kind = QUESTION_IS_NEGOTIATING;
             header.value = staff_kind;
             header.person = person;
             start_network_transfer(TO_OTHERS, 0, (int)&header, (int)finish_network_transfer);

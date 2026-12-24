@@ -36,7 +36,7 @@ void sort_cars_by_race_time(void)
     count = 0;
     for (car = 0; car < 0x27; car++) {
         the_order[car] = car;
-        if (!(cars[car].status == 5 || cars[car].status == 0x19 ? 1 : 0)) {
+        if (!(cars[car].status == STATUS_RACE || cars[car].status == STATUS_OUT_OF_RACE ? 1 : 0)) {
             total_times_5[car] = -3;
             the_car_laps[car] = -3;
         }

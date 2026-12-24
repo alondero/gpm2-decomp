@@ -80,8 +80,8 @@ void draw_retirements_list(void)
     draw_text(load_text(0x1b9c), 0x263, 0x88, 0);
     for (car = 0; car < 0x27; car = car + 1) {
         order_k[car] = car;
-        if (((cars[car].status == 5) ||
-            (cars[car].status == 25)) == 0) {
+        if (((cars[car].status == STATUS_RACE) ||
+            (cars[car].status == STATUS_OUT_OF_RACE)) == 0) {
             times_8[car] = -3;
             positions_l[car] = -3;
         }
@@ -146,7 +146,7 @@ void draw_retirements_list(void)
         r = (car >= 0xd ? (car - 0xd) << 4 : car << 4) + 0x98;
         the_car = order_k[car];
         text_colour = 0xb;
-        if (cars[the_car].state == 0x82) {
+        if (cars[the_car].state == CAR_OUT) {
             text_colour = 100;
         }
         if (teams[cars[the_car].team].control == 1) {
@@ -158,7 +158,7 @@ void draw_retirements_list(void)
         draw_text(&team_names +
             (unsigned int)teams[race_times[the_car].team].name * 0x14
             , b + 0x87, r, 0);
-        if (cars[the_car].state == 0x82) {
+        if (cars[the_car].state == CAR_OUT) {
             retirement_reason((int)(char)(&car_incident)[the_car], text_j);
         }
         else {

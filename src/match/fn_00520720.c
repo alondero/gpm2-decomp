@@ -15,7 +15,7 @@ void set_computer_fuel_loads()
     unused = 0;
     for (; the_car < 0x27; the_car++) {
         if (teams[cars[the_car].team].control == 0 &&
-            cars[the_car].status < 8) {
+            cars[the_car].status < STATUS_NOT_RUNNING) {
             cars[the_car].fuel_laps = laps_to_next_stop(the_car);
         }
     }

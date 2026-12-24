@@ -6,6 +6,7 @@
 #include "network_state.h"
 #include "text.h"
 #include "window_place.h"
+#include "race_action.h"
 
 extern unsigned char text_buffer[];
 extern unsigned int app_instance;
@@ -26,7 +27,7 @@ void open_positions_window(void)
     place.width = 0x13a;
     place.height = 0xe2;
     if (open_window(5, &place, load_text(0x25f1), 0x24, draw_positions_window, no_key_action, 0) != 0) {
-        send_race_action(0, 0, 0xc, 3, network.player);
+        send_race_action(0, 0, ACTION_WATCH_LAP_TIMES, 3, network.player);
         load_page_picture("racepan.pcx", 0, 0, 0x280, 0x1cc, 0x14);
         save_screen();
         show_page(0);

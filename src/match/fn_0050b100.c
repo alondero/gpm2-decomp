@@ -65,7 +65,7 @@ void show_start_lights_page(void)
     ticks_to_next_car = ticks_between_cars;
     prepare_session();
     for (car_2 = 0; car_2 < 0x27; car_2++) {
-        if (cars[car_2].status < 8) {
+        if (cars[car_2].status < STATUS_NOT_RUNNING) {
             cars[car_2].status = (char)session_type;
         }
     }
@@ -78,7 +78,7 @@ void show_start_lights_page(void)
             play_music(0x2f, 0);
         }
         if (network.mode != 0 && network.player == 0 && (race_flags & 8) == 0) {
-            page_packet.page = 4;
+            page_packet.page = PAGE_START_LIGHTS;
             page_packet.session_type = session_type;
             send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, (int)&page_packet.page, 8);
         }

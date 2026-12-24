@@ -39,7 +39,7 @@ void scroll_qualifying_times(void)
     int this_temp;
     int g;
     int x;
-    int the_driver;
+    int team_8;
 
     g = roll_y;
     this_row = (unsigned int)roll_row;
@@ -50,18 +50,18 @@ void scroll_qualifying_times(void)
     roll_length = qualifying_times.count < roll_length ? qualifying_times.count : roll_length;
     while (g < 0x168 && this_row < (int)(unsigned int)roll_length) {
         this_temp = (int)qualifying_times.rows[this_row].driver;
-        the_driver = (int)qualifying_times.rows[this_row].team;
+        team_8 = (int)qualifying_times.rows[this_row].team;
         this_textptr = (int)last_name(driver_name(this_temp));
         draw_picture(this_row, 0x32, g - 3, 0x21, 0x21, scratch_buffer);
-        draw_picture(teams[the_driver].livery, 0x1c2 - g, g, 0x80, 0x1e, graphics_buffer);
+        draw_picture(teams[team_8].livery, 0x1c2 - g, g, 0x80, 0x1e, graphics_buffer);
         g = g + 3;
-        if (teams[the_driver].control == 1) {
+        if (teams[team_8].control == 1) {
             draw_aligned_text(this_textptr, 0x82, g, 0xe0, 0, 0);
         }
         else {
             draw_aligned_text(this_textptr, 0x82, g, 0xdc, 0, 0);
         }
-        draw_aligned_text(&team_names + (unsigned int)teams[the_driver].name * 0x14, 0x186, g, 0xe0, 0, 0);
+        draw_aligned_text(&team_names + (unsigned int)teams[team_8].name * 0x14, 0x186, g, 0xe0, 0, 0);
         g = g + 0x20;
         this_row = this_row + 1;
     }

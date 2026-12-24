@@ -23,7 +23,7 @@ int fill_area(int x, int y, int width, int height, int colour);
 
 void draw_drop_down_panel(void)
 {
-    unsigned int this_height;
+    unsigned int the_top;
     int row_k;
     unsigned int j;
     unsigned int i;
@@ -35,7 +35,7 @@ void draw_drop_down_panel(void)
     i = (unsigned int)menu_left;
     j = (unsigned int)menu_top;
     the_width = panel_controls[0].right - i;
-    this_height = j;
+    the_top = j;
     for (; row_k < (int)(unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)drop_down_menu * 2);
         row_k = row_k + 1) {
         if (menu_row == row_k) {
@@ -64,5 +64,5 @@ void draw_drop_down_panel(void)
         the_string_id = the_string_id + 1;
         j = j + 0x10;
     }
-    draw_bevel(i, this_height, the_width + i, j, 10, 10, 0);
+    draw_bevel(i, the_top, the_width + i, j, 10, 10, 0);
 }

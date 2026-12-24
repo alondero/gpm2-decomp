@@ -26,7 +26,7 @@ void end_race_at_two_hours(void)
     count_9 = 0;
     for (car_6 = 0; car_6 < 0x27; car_6 = car_6 + 1) {
         this_car_list[car_6] = car_6;
-        if ((cars[car_6].status == 5) || (cars[car_6].status == 25)) {
+        if ((cars[car_6].status == STATUS_RACE) || (cars[car_6].status == STATUS_OUT_OF_RACE)) {
             flag = 1;
         }
         else {

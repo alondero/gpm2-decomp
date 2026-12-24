@@ -50,7 +50,7 @@ void finish_qualifying(void)
         }
     }
     for (the_index = 0; the_index < 0x27; the_index = the_index + 1) {
-        if ((cars[the_index].status < 8) &&
+        if ((cars[the_index].status < STATUS_NOT_RUNNING) &&
             (teams[cars[the_index].team].control == 1)) {
             car_passes_check(the_index, 0x3b9a);
         }

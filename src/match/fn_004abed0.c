@@ -18,7 +18,7 @@ void sort_cars_by_laps(void)
     for (the_outer = 0; the_outer < 0x27; the_outer = the_outer + 1) {
         the_order[the_outer] = the_outer;
         if ((cars[the_outer].status == session_type) ||
-            ((unsigned int)cars[the_outer].status == session_type + 0x14)) {
+            ((unsigned int)cars[the_outer].status == session_type + STATUS_DROPPED_OUT)) {
             valid_4 = 1;
         }
         else {

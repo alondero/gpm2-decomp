@@ -7,6 +7,7 @@
 #include "transport.h"
 #include "car.h"
 #include "team.h"
+#include "race_action.h"
 
 extern short focus_car;
 extern unsigned char pit_is_busy;
@@ -50,11 +51,11 @@ void send_car_out(unsigned int seat, int team)
     cars[this_result].field_506 = 0;
     cars[this_result].pit_request = 0;
     if ((network.mode != 0) && (network.player != 0)) {
-        send_race_action(0, this_result, 5, (int)cars[this_result].pit_request, 0);
+        send_race_action(0, this_result, ACTION_PIT_REQUEST, (int)cars[this_result].pit_request, 0);
     }
     cars[this_result].flags =
         cars[this_result].flags & 0xffffffef;
-    cars[this_result].state = 0x85;
+    cars[this_result].state = CAR_IN_PIT;
     team_transport[team].cars_sent_out++;
 
     if (teams[cars[this_result].team].control == 0) {
@@ -74,7 +75,7 @@ session_flags:
 skip_session:
     ;
     if ((network.mode != 0) && (network.player == 0)) {
-        send_race_action(1, this_result, 0x70, (int)cars[this_result].state,
+        send_race_action(1, this_result, ACTION_CAR_STATE, (int)cars[this_result].state,
             cars[this_result].status);
     }
 }

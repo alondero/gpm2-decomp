@@ -34,7 +34,7 @@ void results_roll_timer_step(void)
 {
     int the_picture;
     unsigned int name_2;
-    int the_width;
+    int x_9;
     int other_team;
     int i;
     char the_text[52];
@@ -82,10 +82,10 @@ void results_roll_timer_step(void)
     else {
         draw_control(1, 0);
     }
-    the_width = draw_aligned_text(load_text(0x7d2), 0x15, 0x1b, 10, 0, 0);
-    draw_aligned_text(the_text, the_width, 0x1b, 10, 0, 0);
-    the_width = draw_aligned_text(load_text(0x7d2), 0x13, 0x19, 0xdc, 0, 0);
-    draw_aligned_text(the_text, the_width, 0x19, 0xe0, 0, 0);
+    x_9 = draw_aligned_text(load_text(0x7d2), 0x15, 0x1b, 10, 0, 0);
+    draw_aligned_text(the_text, x_9, 0x1b, 10, 0, 0);
+    x_9 = draw_aligned_text(load_text(0x7d2), 0x13, 0x19, 0xdc, 0, 0);
+    draw_aligned_text(the_text, x_9, 0x19, 0xe0, 0, 0);
     show_area(0x13, 0x19, 0x24e, 0x1e);
     show_area(0x32, 0x3c, 0x24e, 300);
 }

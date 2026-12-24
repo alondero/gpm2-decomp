@@ -16,13 +16,13 @@ int sprintf();
 void draw_calendar_row(int row, int redraw)
 {
     int i;
-    int the_width;
-    char the_text[20];
+    int x;
+    char text[20];
 
-    the_width = 0x1d1;
+    x = 0x1d1;
     i = row * 0x10 + 0x75;
     if (redraw != 0) {
-        shade_area(the_width, i, 0x82, 0x10, 0x700);
+        shade_area(x, i, 0x82, 0x10, 0x700);
     }
     if (calendar_race == row) {
         text_colour = 0xdc;
@@ -30,10 +30,10 @@ void draw_calendar_row(int row, int redraw)
     else {
         text_colour = 0xb;
     }
-    sprintf(the_text, "%d. %s", row + 1,
+    sprintf(text, "%d. %s", row + 1,
         tracks[rules.season_tracks[row]].name);
-    draw_text(the_text, the_width + 2, i, 0);
+    draw_text(text, x + 2, i, 0);
     if (redraw != 0) {
-        show_area(the_width, i, 0x82, 0x10);
+        show_area(x, i, 0x82, 0x10);
     }
 }

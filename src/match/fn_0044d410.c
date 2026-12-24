@@ -20,7 +20,7 @@ void start_link_game(unsigned char is_starting)
 {
     unsigned int network_2[50];
     unsigned int link_team_id;
-    int this_machine;
+    int player_a;
     struct {
         unsigned char kind;
         unsigned char players;
@@ -35,20 +35,20 @@ void start_link_game(unsigned char is_starting)
     for (team = 0; team < 0xe; team = team + 1) {
         teams[team].control = 0;
     }
-    for (this_machine = 0; network.players > this_machine; this_machine = this_machine + 1) {
-        link_team_id = (unsigned int)link_players[this_machine].team;
-        teams[link_team_id].difficulty = link_players[this_machine].difficulty;
+    for (player_a = 0; network.players > player_a; player_a = player_a + 1) {
+        link_team_id = (unsigned int)link_players[player_a].team;
+        teams[link_team_id].difficulty = link_players[player_a].difficulty;
         teams[link_team_id].control = 1;
         this_length = 200;
         result_a = (*(int (__stdcall **)(int, int, unsigned int *, unsigned int *))(*(int *)network_game + 0x54))
-            (network_game, link_players[this_machine].connection,
+            (network_game, link_players[player_a].connection,
             network_2, &this_length);
-        strcpy(link_machines[this_machine].name, (char *)network_2[2]);
+        strcpy(link_machines[player_a].name, (char *)network_2[2]);
         move_players_first();
     }
-    for (this_machine = 0; network.players > this_machine; this_machine = this_machine + 1) {
-        strcpy(link_players[this_machine].name,
-            &team_names + (unsigned int)teams[this_machine].name * 0x14);
+    for (player_a = 0; network.players > player_a; player_a = player_a + 1) {
+        strcpy(link_players[player_a].name,
+            &team_names + (unsigned int)teams[player_a].name * 0x14);
     }
     teams[13].control = 2;
     teams[12].control = 2;

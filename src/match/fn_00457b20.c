@@ -31,7 +31,7 @@ void draw_tyre_pressure(int page_kind, int redraw)
     int m;
     int k;
     int y_j;
-    double hand_y;
+    double angle_2;
     int x;
     int pressure_text;
     double cosine_9;
@@ -66,11 +66,11 @@ void draw_tyre_pressure(int page_kind, int redraw)
     cosine_9 = (double)tyre_pressure_p * 6.28318509 / 360.0;
     cosine_9 = cos(cosine_9);
     cosine_9 = cosine_9 * 37.0;
-    hand_y = (double)tyre_pressure_p * 6.28318509 / 360.0;
-    hand_y = -sin(hand_y);
-    hand_y = hand_y * 37.0;
+    angle_2 = (double)tyre_pressure_p * 6.28318509 / 360.0;
+    angle_2 = -sin(angle_2);
+    angle_2 = angle_2 * 37.0;
     MoveToEx(memory_dc, x, y_j, 0);
-    LineTo(memory_dc, x + (int)cosine_9, y_j + (int)hand_y);
+    LineTo(memory_dc, x + (int)cosine_9, y_j + (int)angle_2);
     DeleteObject(SelectObject(memory_dc, the_old_object));
     if (redraw != 0) {
         show_area(x - 0x2e, y_j - 0x2e, 0x5e, 0x5e);

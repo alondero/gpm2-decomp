@@ -13,7 +13,7 @@ void banned_teams_page_action()
     int data;
 
     if (network.mode != 0 && network.player == 0) {
-        data = 0xb;
+        data = PAGE_TRANSPORT;
         send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, &data, 4);
     }
     if (active_control != 0) {

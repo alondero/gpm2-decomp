@@ -17,16 +17,16 @@ void link_event();
 void receive_dde_packet(int data)
 {
     char *the_ptr;
-    int data_5;
+    int size_n;
     int this_type;
     int the_zero2;
     int the_scan;
     int this_zero;
     int the_service;
 
-    data_5 = DdeGetData(data, 0, 0, 0);
-    if (allocate(&the_ptr, data_5) == 0) {
-        DdeGetData(data, the_ptr, data_5, 0);
+    size_n = DdeGetData(data, 0, 0, 0);
+    if (allocate(&the_ptr, size_n) == 0) {
+        DdeGetData(data, the_ptr, size_n, 0);
         this_type = *the_ptr;
         if (network.player != this_type) {
             the_scan = the_ptr + 1;
@@ -34,7 +34,7 @@ void receive_dde_packet(int data)
             } else {
                 wait_for_network(0x5dc);
             }
-            send_dde_packet(*the_ptr, the_ptr, data_5);
+            send_dde_packet(*the_ptr, the_ptr, size_n);
             release(&the_ptr);
             goto done;
         }

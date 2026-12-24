@@ -38,8 +38,8 @@ int strcpy();
 void draw_letter_page(void)
 {
     int the_count;
-    int the_skill;
-    char *rowptr_2;
+    int person_2;
+    char *name;
     int this_saved;
     int i;
     int ability;
@@ -58,12 +58,12 @@ void draw_letter_page(void)
     strcat(this_text, ",");
     text_colour = 0xb;
     draw_text(this_text, panel_x + 0x1e, 0x32, 0);
-    the_skill = teams[player_team].contracts[staff_kind - 4].person;
-    rowptr_2 = teams[player_team].contracts[staff_kind - 4].name;
+    person_2 = teams[player_team].contracts[staff_kind - 4].person;
+    name = teams[player_team].contracts[staff_kind - 4].name;
     ability = teams[player_team].contracts[staff_kind - 4].ability;
     if (page_context == 10) {
         sign_staff_member((int)player_team, (int)staff_kind,
-            find_department_head((int)staff_kind, (int)player_team), the_skill);
+            find_department_head((int)staff_kind, (int)player_team), person_2);
     }
     switch(ability) {
     case 0:
@@ -103,6 +103,6 @@ void draw_letter_page(void)
     i = i + 0x10;
     draw_text(load_text(0x197a), panel_x + 0x1e, i, 0);
     i = i + 0x10;
-    draw_coloured_panel_text(rowptr_2, 0x50, i, 0xb);
+    draw_coloured_panel_text(name, 0x50, i, 0xb);
     panel_x = this_saved;
 }

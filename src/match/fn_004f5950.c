@@ -30,8 +30,8 @@ __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 int __stdcall child_window_message(int handle, int message, int wparam, int lparam)
 {
     int the_other_window;
-    struct rect area_k;
-    struct rect area_m;
+    struct rect the_client_rect;
+    struct rect the_window_area;
     char the_paint[64];
     int this_window;
     int *the_lparam;
@@ -103,11 +103,11 @@ int __stdcall child_window_message(int handle, int message, int wparam, int lpar
     case 3:
         if (IsIconic(handle) == 0) {
             the_other_window = window_with_handle(handle);
-            GetWindowRect(windows[the_other_window].handle, (int)&area_m);
-            GetClientRect(windows[the_other_window].handle, (int)&area_k);
-            area_m.right = area_k.right;
-            area_m.bottom = area_k.bottom;
-            remember_window_place(windows[the_other_window].kind, (int)&area_m);
+            GetWindowRect(windows[the_other_window].handle, (int)&the_window_area);
+            GetClientRect(windows[the_other_window].handle, (int)&the_client_rect);
+            the_window_area.right = the_client_rect.right;
+            the_window_area.bottom = the_client_rect.bottom;
+            remember_window_place(windows[the_other_window].kind, (int)&the_window_area);
         }
         break;
     case 0x24:

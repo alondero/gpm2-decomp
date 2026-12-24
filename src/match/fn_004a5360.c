@@ -48,7 +48,7 @@ void show_transport_page(void)
     int team_4;
     int y_2;
     int x_2;
-    int count;
+    int cars_2;
     unsigned int button_keys_6 [18];
 
     team_4 = 0;
@@ -108,10 +108,10 @@ void show_transport_page(void)
             lowest = team_transport[team_4].available[2];
         }
         team_transport[team_4].taken[2] = lowest;
-        count = 0;
+        cars_2 = 0;
         for (the_team = 0; the_team < 3; the_team = the_team + 1) {
             if (chassis[team_4][the_team].season_built != -1) {
-                count = count + 1;
+                cars_2 = cars_2 + 1;
             }
         }
         lowest = transport_plans[team_4].wanted[3];
@@ -125,9 +125,9 @@ void show_transport_page(void)
             lowest = team_transport[team_4].available[3];
         }
         team_transport[team_4].taken[3] = lowest;
-        team_transport[team_4].available[4] = (short)count;
+        team_transport[team_4].available[4] = (short)cars_2;
         team_transport[team_4].taken[4] =
-            min(transport_plans[team_4].wanted[4], count);
+            min(transport_plans[team_4].wanted[4], cars_2);
         team_transport[team_4].available[5] = 100;
         team_transport[team_4].taken[5] =
             transport_plans[team_4].wanted[5];

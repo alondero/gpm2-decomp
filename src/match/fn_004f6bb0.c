@@ -3,6 +3,7 @@
 
 #include "network_state.h"
 #include "window.h"
+#include "race_action.h"
 
 extern short race_view_on;
 extern unsigned char session_type;
@@ -36,7 +37,7 @@ void update_course_window(int car, int redraw)
     if (network.mode != 0 && network.mode == 2 && network.player == 0 && (race_view_on != 0 || session_type == 5)) {
         if (countdown-- == 0) {
             countdown = 4;
-            send_race_action(0, car, 0x6a, 0, 0);
+            send_race_action(0, car, ACTION_SPEED_SAMPLE, 0, 0);
         }
     }
 }

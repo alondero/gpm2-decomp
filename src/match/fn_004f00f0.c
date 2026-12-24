@@ -24,8 +24,8 @@ int sprintf();
 
 void draw_tyre_contract_page(void)
 {
-    int inner_loop_6;
     int other_team;
+    int supplier;
     int i;
     int the_outer_loop;
     int g;
@@ -34,7 +34,7 @@ void draw_tyre_contract_page(void)
     int final_x_7;
     int this_count;
 
-    other_team = 0;
+    supplier = 0;
     draw_page_background(0x1b);
     draw_negotiation_strip();
     g = draw_panel_text(load_text(0x3af6), 0x1e, 0x35, 4, 0xb) + 10;
@@ -49,26 +49,26 @@ void draw_tyre_contract_page(void)
     draw_panel_text(load_text(0x1a30), g, i + 0xc, 0, 0xdc);
     i = i + 0x18;
     for (the_outer_loop = 0; the_outer_loop < 5; the_outer_loop = the_outer_loop + 1) {
-        other_team = page_controls[the_outer_loop + 2].value;
-        if (teams[player_team].tyre_supplier == other_team) {
+        supplier = page_controls[the_outer_loop + 2].value;
+        if (teams[player_team].tyre_supplier == supplier) {
             text_colour = 100;
         }
         else {
             text_colour = 0xb;
         }
-        draw_panel_text((&supplier_bars)[tyre_suppliers[other_team].quality], 0xe4, i, 0,
+        draw_panel_text((&supplier_bars)[tyre_suppliers[supplier].quality], 0xe4, i, 0,
             (int)text_colour);
-        if (teams[player_team].tyre_supplier == other_team) {
+        if (teams[player_team].tyre_supplier == supplier) {
             sprintf(this_text, "%ld", teams[player_team].tyre_cost);
         }
         else {
-            sprintf(this_text, "%ld", tyre_suppliers[other_team].price);
+            sprintf(this_text, "%ld", tyre_suppliers[supplier].price);
         }
         draw_panel_text(this_text, 0x14f, i, 0, (int)text_colour);
         this_count = 0;
-        for (inner_loop_6 = 0; inner_loop_6 < 0xd; inner_loop_6 = inner_loop_6 + 1) {
-            if ((teams[inner_loop_6].control != 2) &&
-                (teams[inner_loop_6].tyre_supplier == other_team)) {
+        for (other_team = 0; other_team < 0xd; other_team = other_team + 1) {
+            if ((teams[other_team].control != 2) &&
+                (teams[other_team].tyre_supplier == supplier)) {
                 this_count = this_count + 1;
             }
         }

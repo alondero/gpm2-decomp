@@ -26,7 +26,7 @@ void log_players(void)
     unsigned int player_details [50];
     int team;
     int details_size;
-    char lparam_2 [200];
+    char the_line [200];
 
     log_link_text(load_text(0x3b93));
     for (team = 0; team < network.players; team = team + 1) {
@@ -34,10 +34,10 @@ void log_players(void)
         (*(int (__stdcall **)(int, int, unsigned int *, int *))(*(int *)network_game + 0x54))
             (network_game, link_players[team].connection, player_details,
             &details_size);
-        sprintf(lparam_2, "%s - %s", player_details[2],
+        sprintf(the_line, "%s - %s", player_details[2],
             &team_names + (unsigned int)teams[team].name * 0x14);
-        log_link_text(lparam_2);
+        log_link_text(the_line);
     }
-    memset(lparam_2, 0x2d, 199);
-    log_link_text(lparam_2);
+    memset(the_line, 0x2d, 199);
+    log_link_text(the_line);
 }

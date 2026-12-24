@@ -41,15 +41,15 @@ int sprintf();
 
 void draw_pit_stops_page(void)
 {
-    int dead78_8;
-    int dead74_8;
-    int width_9;
+    int this_dead78;
+    int dead74_2;
+    int x;
     int p;
     char text_9[100];
     int driver_a;
 
-    dead74_8 = 0;
-    dead78_8 = 0;
+    dead74_2 = 0;
+    this_dead78 = 0;
     p = 0x28;
     if (page_background != '_') {
         sprintf(text_9, "pit_scr.pcx");
@@ -77,23 +77,23 @@ void draw_pit_stops_page(void)
     p = 0x3d;
     driver_a = (int)cars[page_choice_3].driver;
     sprintf(text_9, "%d: ", car_number(page_choice_3));
-    width_9 = draw_text(text_9, 0x33, p, 0);
+    x = draw_text(text_9, 0x33, p, 0);
     if (0x5f < driver_a) {
         driver_a = 0;
     }
     load_helmet(driver_a);
     draw_picture(0, 0x113, 0x28, 0x40, 0x40, scratch_buffer);
     text_colour = 0xb;
-    width_9 = draw_text(driver_name(driver_a), width_9, p, 0);
+    x = draw_text(driver_name(driver_a), x, p, 0);
     draw_text((char *)load_text(0x25ea), 0x33, 0x29, 4);
-    if (cars[page_choice_3].status >= 8) {
+    if (cars[page_choice_3].status >= STATUS_NOT_RUNNING) {
         text_colour = 0xb;
         draw_text((char *)load_text(0x2407), 0x34, 0x88, 0);
     }
     else {
         p = 0x4e;
         text_colour = 100;
-        width_9 = draw_text((char *)load_text(0x23ab), 0xc1, p, 0);
+        x = draw_text((char *)load_text(0x23ab), 0xc1, p, 0);
         if (cars[page_choice_3].lap_target <
             (short)(unsigned short)cars[page_choice_3].lap) {
             cars[page_choice_3].lap =
@@ -103,12 +103,12 @@ void draw_pit_stops_page(void)
         draw_number(cars[page_choice_3].lap, 0xfb, p, 0);
         p = p + 0x12;
         text_colour = 100;
-        width_9 = draw_text((char *)load_text(0x1c9f), 0xc1, p, 0);
+        x = draw_text((char *)load_text(0x1c9f), 0xc1, p, 0);
         text_colour = 0xb;
         draw_number((int)cars[page_choice_3].lap_target, 0xfb, p, 0);
-        width_9 = draw_text((char *)load_text(0x277c), 0x33, 0x5a, 0);
+        x = draw_text((char *)load_text(0x277c), 0x33, 0x5a, 0);
         text_colour = 100;
-        width_9 = draw_text((char *)load_text(0x25eb), 0xc1, 0x72, 0);
+        x = draw_text((char *)load_text(0x25eb), 0xc1, 0x72, 0);
         draw_laps_to_stop(0);
         text_colour = 0xdc;
         p = 0xca;

@@ -13,21 +13,21 @@ void draw_control();
 void draw_weather_button(int apply, unsigned int flags)
 {
     int this_pair;
-    int the_slot;
+    int control;
 
     if (page_draw == (int)draw_race_page) {
-        the_slot = find_control(0x1f);
+        control = find_control(0x1f);
     } else {
-        the_slot = find_control(0x25);
+        control = find_control(0x25);
     }
-    if (the_slot != -1) {
+    if (control != -1) {
         this_pair = weather_button_picture();
-        page_controls[the_slot].pressed_picture = this_pair - 1;
-        page_controls[the_slot].picture = this_pair;
-        windows[0].controls[the_slot].pressed_picture = page_controls[the_slot].pressed_picture;
-        windows[0].controls[the_slot].picture = page_controls[the_slot].picture;
+        page_controls[control].pressed_picture = this_pair - 1;
+        page_controls[control].picture = this_pair;
+        windows[0].controls[control].pressed_picture = page_controls[control].pressed_picture;
+        windows[0].controls[control].picture = page_controls[control].picture;
         if (apply != 0) {
-            draw_control(the_slot, flags < 1 ? 4 : 0);
+            draw_control(control, flags < 1 ? 4 : 0);
         }
     }
 }

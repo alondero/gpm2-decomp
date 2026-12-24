@@ -8,6 +8,7 @@
 #include "control.h"
 #include "car.h"
 #include "message_type.h"
+#include "race_action.h"
 
 extern char next_session[];
 extern int prefers_two_cars_page;
@@ -174,7 +175,7 @@ void race_page_action(void)
         if (control_value == 6) {
             show_next_car();
             if (network.mode != 0) {
-                send_race_action(0, focus_car, 0xf, network.player, 0);
+                send_race_action(0, focus_car, ACTION_FOCUS_CAR, network.player, 0);
             }
         }
         set_pit_lap_fields(focus_car);
@@ -341,7 +342,7 @@ void race_page_action(void)
                 report_slider_change(control_value - 0x26, the_change);
                 update_race_panel(1, 1);
                 if (network.mode != 0 && network.player != 0) {
-                    send_race_action(0, focus_car, control_value - 0x25, value_5, 0);
+                    send_race_action(0, focus_car, control_value - (0x26 - ACTION_PACE), value_5, 0);
                 }
             }
         }
@@ -387,7 +388,7 @@ void race_page_action(void)
     case 0x52:
     case 0x53:
     case 0x54:
-        if (cars[focus_car].state == 0x82 || cars[focus_car].status >= 8) {
+        if (cars[focus_car].state == CAR_OUT || cars[focus_car].status >= STATUS_NOT_RUNNING) {
             return;
         }
         if (control_value >= 0x50) {
@@ -413,7 +414,7 @@ void race_page_action(void)
         store_window(0, main_window);
         pop_window();
         if (network.mode != 0 && network.player != 0) {
-            send_race_action(0, focus_car, 0xb, 0, 0);
+            send_race_action(0, focus_car, ACTION_PIT_LAPS, 0, 0);
         }
         break;
     case 0x7d:
@@ -430,14 +431,14 @@ void race_page_action(void)
     switch (control_value) {
     case 0x19:
     case 0x1c:
-        if (cars[focus_car].status >= 8) {
+        if (cars[focus_car].status >= STATUS_NOT_RUNNING) {
             show_message(main_window, load_text(0x2407), load_title(0x2404), 0);
             return;
         }
     case 0x2d:
     case 0x2e:
     case 0x2f:
-        if (control_value == 0x2d && cars[focus_car].state == 0x87) {
+        if (control_value == 0x2d && cars[focus_car].state == CAR_FINISHED) {
             break;
         }
         switch (control_value) {
@@ -446,18 +447,18 @@ void race_page_action(void)
             show_driver_orders_panel();
             break;
         case 0x19:
-            if (cars[focus_car].state == 0x87) {
+            if (cars[focus_car].state == CAR_FINISHED) {
                 break;
             }
-            if (cars[focus_car].state == 0x82) {
+            if (cars[focus_car].state == CAR_OUT) {
                 break;
             }
-            if (cars[focus_car].state == 0x8e) {
+            if (cars[focus_car].state == CAR_NOT_IN_SESSION) {
                 break;
             }
-            if (cars[focus_car].state == 0x86 || cars[focus_car].state == 0x8d) {
+            if (cars[focus_car].state == CAR_IN_PITS_UNUSED || cars[focus_car].state == CAR_IN_GARAGE) {
                 if (network.mode != 0) {
-                    send_race_action(0, focus_car, 0xa, 0, 0);
+                    send_race_action(0, focus_car, ACTION_SHOW_PIT_STOPS, 0, 0);
                 }
                 else {
                     show_pit_stops(race_team, race_seat, 1);
@@ -468,7 +469,7 @@ void race_page_action(void)
                     cars[focus_car].pit_request = 0;
                     add_driver_message(8);
                     if (network.mode != 0 && network.player != 0) {
-                        send_race_action(0, focus_car, 5, cars[focus_car].pit_request, 0);
+                        send_race_action(0, focus_car, ACTION_PIT_REQUEST, cars[focus_car].pit_request, 0);
                     }
                 }
                 else {
@@ -485,7 +486,7 @@ void race_page_action(void)
                         cars[focus_car].pit_request = 1;
                         add_driver_message(7);
                         if (network.mode != 0 && network.player != 0) {
-                            send_race_action(0, focus_car, 5, cars[focus_car].pit_request, 0);
+                            send_race_action(0, focus_car, ACTION_PIT_REQUEST, cars[focus_car].pit_request, 0);
                         }
                     }
                 }

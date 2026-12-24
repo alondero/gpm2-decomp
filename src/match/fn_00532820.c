@@ -7,7 +7,7 @@
 extern int race_list_owner;
 extern short focus_car;
 extern int page_choice_1;
-void send_view_5(int value);
+void send_wait_for_team(int value);
 int send_packet();
 void start_race_list_timer(int argument);
 void show_race_list_page();
@@ -17,9 +17,9 @@ void request_race_list_page()
     int data[4];
 
     race_list_owner = 0xc8;
-    send_view_5(network.player);
+    send_wait_for_team(network.player);
     if (network.mode != 0) {
-        data[0] = 7;
+        data[0] = PAGE_RACE_LIST;
         data[1] = page_choice_1;
         data[2] = focus_car;
         data[3] = network.player;

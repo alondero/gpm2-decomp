@@ -20,7 +20,7 @@ char * trim_name(char *name, char *trimmed);
 
 void draw_race_calendar_page(void)
 {
-    char buf_2[32];
+    char the_country[32];
     int i;
     int the_counter;
     int j;
@@ -34,8 +34,8 @@ void draw_race_calendar_page(void)
     for (the_counter = 0; the_counter < 0x14; the_counter = the_counter + 1) {
         i = (the_counter % 5) * 0x51 + 0x21;
         j = (the_counter / 5 & 3U) * 100 + 0x32;
-        trim_name((&country_names)[tracks[the_counter].country], buf_2);
-        draw_centred_text(buf_2, i + 0x22, j + 0x46, 0);
+        trim_name((&country_names)[tracks[the_counter].country], the_country);
+        draw_centred_text(the_country, i + 0x22, j + 0x46, 0);
     }
     for (the_counter = 0; the_counter < 0x10; the_counter = the_counter + 2 - 1) {
         draw_calendar_row(the_counter, 0);

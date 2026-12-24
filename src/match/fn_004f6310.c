@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x004f6310.
 
 #include "network_state.h"
+#include "race_action.h"
 
 int no_key_action(void);
 int helicopter_view_title(char *text);
@@ -14,6 +15,6 @@ void open_helicopter_view(void)
     unsigned char text [200];
 
     helicopter_view_title(text);
-    send_race_action(0, 0, 0xc, 4, network.player);
+    send_race_action(0, 0, ACTION_WATCH_LAP_TIMES, 4, network.player);
     open_window(1, 0, text, 3, draw_helicopter_view, no_key_action, no_key_action);
 }

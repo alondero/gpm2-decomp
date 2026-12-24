@@ -29,11 +29,11 @@ void show_drop_down_panel(int control, unsigned char menu, unsigned int chosen_c
 {
     int i;
     int the_width;
-    int loop_l;
+    int line;
     int j;
     int the_dead;
 
-    loop_l = 0;
+    line = 0;
     i = page_controls[control].left;
     j = page_controls[control].top;
     the_width = page_controls[control].right - i;
@@ -74,9 +74,9 @@ void show_drop_down_panel(int control, unsigned char menu, unsigned int chosen_c
         menu_top = (short)(j + 0x14);
         j = j - 0xc;
     }
-    for (; loop_l < (int)(unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)menu * 2);
-        loop_l = loop_l + 1) {
-        add_panel_drag_hotspot(loop_l, menu_left - 0x10, j, the_width, 0x10);
+    for (; line < (int)(unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)menu * 2);
+        line = line + 1) {
+        add_panel_drag_hotspot(line, menu_left - 0x10, j, the_width, 0x10);
         j = j + 0x10;
     }
     add_panel_drag_hotspot(0xffffffff, 0, 0, 0x280, 0x1cc);

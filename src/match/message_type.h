@@ -108,7 +108,7 @@
 #define MSG_QUALIFYING_TIMES 0x1a
 #define MSG_STAGES_TO_PLAY 0x1b         /* nothing sends it */
 #define MSG_FAILED_TO_QUALIFY 0x1c
-#define MSG_SHOW_PAGE 0x1d              /* the first word says which page or view */
+#define MSG_SHOW_PAGE 0x1d              /* the first word is a PAGE_... number */
 #define MSG_CAR_SETUP 0x1e              /* send_car */
 #define MSG_CAR_ACTION 0x33             /* run_race_action */
 #define MSG_RACE_TEXT 0x34
@@ -151,5 +151,20 @@
 #define MSG_TAG_INPUT 0xfc
 #define MSG_BACKDROP 0xfd
 #define MSG_TAG_PLAYERS 0xfe
+
+/* The first word of MSG_SHOW_PAGE. The next words belong to the page. */
+#define PAGE_RACE 0                     /* the positions of the player's cars, session_type */
+#define PAGE_LIVE_RESULTS 1             /* show_live_results_page; the guests see the race order */
+#define PAGE_PIT_STOPS 2                /* show_pit_stops */
+#define PAGE_SCRUTINEERING 3            /* the first three cars */
+#define PAGE_START_LIGHTS 4             /* session_type */
+#define PAGE_WAIT_FOR_TEAM 5            /* the race stands still; the player of the team awaits data from the host */
+#define PAGE_GO_ON 6                    /* ends the wait: the host starts the race clock again */
+#define PAGE_RACE_LIST 7                /* to the host: list, car; it answers with send_race_panel */
+#define PAGE_QUALIFYING_TIMES 8
+#define PAGE_WAIT 9                     /* "Waiting for another player..." */
+#define PAGE_WAIT_FOR_PLAYER 10         /* the same for all but the player in the next word */
+#define PAGE_TRANSPORT 0x0b
+#define PAGE_BANNED_TEAMS 0x0c
 
 #endif

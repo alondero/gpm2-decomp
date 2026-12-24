@@ -33,16 +33,16 @@ void send_file(int target, int name, int kind)
     int bytes_read;
     char *this_data;
     int file_block_size_6;
-    int name_9;
+    int last_slash;
     int the_file;
-    int count_9;
+    int the_block;
     char this_text[200];
 
     goto LAB_00506937;
     strcpy((int)sent_file_name, name);
-    name_9 = strrchr(name, 0x5c);
-    if (name_9 != 0) {
-        strcpy((int)file_being_sent, name_9 + 1);
+    last_slash = strrchr(name, 0x5c);
+    if (last_slash != 0) {
+        strcpy((int)file_being_sent, last_slash + 1);
     }
     else {
         strcpy((int)file_being_sent, name);
@@ -56,12 +56,12 @@ void send_file(int target, int name, int kind)
 LAB_00506937:
     ;
     goto LAB_005069e7;
-    name_9 = strrchr(name, 0x5c);
-    if (name_9 != 0) {
-        name_9++;
+    last_slash = strrchr(name, 0x5c);
+    if (last_slash != 0) {
+        last_slash++;
     }
     else {
-        name_9 = name;
+        last_slash = name;
     }
     sprintf((int)this_text, "%sTempFile.Pl%d", (int)link_settings.folder, network.player);
     copy_file(name, (int)this_text);
@@ -77,20 +77,20 @@ LAB_005069e7:
     file_block_size_6 = link_settings.file_block_size;
     this_data = (char *)malloc(link_settings.file_block_size + 3);
     if (this_data != 0) {
-        send_packet(SM_MSG_LOAD_FILE_PROMPT, 0, target, 0, (int)&count_9, 1);
+        send_packet(SM_MSG_LOAD_FILE_PROMPT, 0, target, 0, (int)&the_block, 1);
         wait_for_network(0x7d0);
-        count_9 = 0;
+        the_block = 0;
         *this_data = 3;
         this_data[1] = (char)kind;
         _llseek(the_file, 0, 0);
         do {
-            this_data[2] = (char)count_9;
+            this_data[2] = (char)the_block;
             bytes_read = _hread(the_file, this_data + 3, file_block_size_6);
             if (file_block_size_6 != bytes_read) {
                 this_data[2] = (unsigned char)this_data[2] | 0x80;
             }
             send_packet(SM_MSG_LOAD_NET_FILE, 0, target, 0, this_data, bytes_read + 3);
-            count_9++;
+            the_block++;
             if (link_settings.service_kind == 2) {
                 Sleep(0x14);
             }

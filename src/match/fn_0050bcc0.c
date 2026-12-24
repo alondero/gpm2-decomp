@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x0050bcc0.
 
 #include "network_state.h"
+#include "race_action.h"
 
 extern short race_ticks;
 extern short unread_race_flag_4;
@@ -26,7 +27,7 @@ void show_race_session(void)
 {
     cancel_delayed_call();
     if (network.mode != 0) {
-        send_car_action(0, 0, 0x73, 0, 0);
+        send_car_action(0, 0, ACTION_START_LIGHTS, 0, 0);
     }
     focus_on_players();
     focus_on_team(0);

@@ -16,28 +16,28 @@ void draw_select_car_panel(void)
 {
     int this_color;
     int count_8;
-    int this_yy;
+    int yy;
     int b;
-    int the_driver;
+    int car;
 
     count_8 = 0;
     draw_box(panel_x + 0x12, panel_y + 0x22, panel_width - 0x24, 0xeb, 1);
     for (b = 0; b < 0x1a; b++) {
-        the_driver = teams[b >> 1].race_driver[b & 1];
-        if (the_driver >= 0) {
+        car = teams[b >> 1].race_driver[b & 1];
+        if (car >= 0) {
             if ((page_choice_2 - 2) == count_8) {
                 this_color = 100;
             } else {
                 this_color = 11;
             }
             if (count_8 >= 0xd) {
-                this_yy = (count_8 - 0xd) * 16;
+                yy = (count_8 - 0xd) * 16;
             } else {
-                this_yy = count_8 * 16;
+                yy = count_8 * 16;
             }
-            draw_panel_text(driver_name(cars[the_driver].driver),
+            draw_panel_text(driver_name(cars[car].driver),
                 (count_8 < 0xd ? 0x23 : 0xf0) - 0xa,
-                this_yy + 0x24,
+                yy + 0x24,
                 0,
                 this_color);
             count_8++;

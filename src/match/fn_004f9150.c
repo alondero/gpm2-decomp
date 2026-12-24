@@ -29,7 +29,7 @@ int __stdcall debug_window_message(int handle, int message, int wparam, int lpar
     int low_word_5;
     int this_metrics[14];
     int letter_height;
-    struct rect area_j;
+    struct rect client_area_2;
     int dc_2;
     char unread_2;
     char the_paint[64];
@@ -45,14 +45,14 @@ int __stdcall debug_window_message(int handle, int message, int wparam, int lpar
         dc_2 = GetDC(handle);
         GetTextMetricsA(dc_2, (int)this_metrics);
         ReleaseDC(handle, dc_2);
-        GetClientRect(handle, (int)&area_j);
+        GetClientRect(handle, (int)&client_area_2);
         letter_height = this_metrics[0] + 2;
         if ((debug_kinds & 0x20) != 0) {
-            area_j.bottom -= letter_height;
+            client_area_2.bottom -= letter_height;
         }
-        area_j.bottom = area_j.bottom / 2;
-        area_j.bottom = 5;
-        new_debug_list = CreateWindowExA(0, "listbox", 0, 0x50a00003, 0, 0, area_j.right - area_j.left, area_j.bottom, handle, 0, GetWindowLongA(handle, -6), 0);
+        client_area_2.bottom = client_area_2.bottom / 2;
+        client_area_2.bottom = 5;
+        new_debug_list = CreateWindowExA(0, "listbox", 0, 0x50a00003, 0, 0, client_area_2.right - client_area_2.left, client_area_2.bottom, handle, 0, GetWindowLongA(handle, -6), 0);
         debug_list = new_debug_list;
         return 0;
     case 5:

@@ -27,6 +27,7 @@ int send_race_action(int must_be_kept, int car, int action, int param_4, int par
 // Below the declarations, because above them it would change the operand order.
 #include "rules.h"
 #include "message_type.h"
+#include "race_action.h"
 
 void race_announcement_page_action(void)
 {
@@ -54,7 +55,7 @@ void race_announcement_page_action(void)
         else {
             if (network.mode != 0) {
                 if (network.player == 0) {
-                    send_race_action(1, 0, 0x6c, stages_to_play, session_type);
+                    send_race_action(1, 0, ACTION_STAGES, stages_to_play, session_type);
                 }
                 else if ((network.mode == 2) && (network.player != 0)) {
                     SetTimer(main_window, 0x1e, 4000, (TIMERPROC)0x0);

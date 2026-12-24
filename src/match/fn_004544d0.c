@@ -25,23 +25,23 @@ int draw_bar(int x, int y, int width, int height, int value, int maximum, unsign
 void draw_internals_page(void)
 {
     int the_base;
-    int the_row;
-    int unused_1;
+    int component;
+    int unread_value;
 
-    unused_1 = 0x1e240;
+    unread_value = 0x1e240;
     the_base = -0x91;
     draw_page_background(0xc);
     draw_page_title();
     text_colour = 0xdc;
     if (page_context == 6) {
-        for (the_row = 0; the_row < 9; the_row = the_row + 1) {
-            draw_see_through_picture(the_row * 2 + 1, page_controls[the_row + 5].left,
-                page_controls[the_row + 5].top, 0x3c, 0x2c, page_button_pictures,
+        for (component = 0; component < 9; component = component + 1) {
+            draw_see_through_picture(component * 2 + 1, page_controls[component + 5].left,
+                page_controls[component + 5].top, 0x3c, 0x2c, page_button_pictures,
                 0x700);
         }
     }
-    for (the_row = 0; the_row < 0xb; the_row = the_row + 1) {
-        draw_component(the_row);
+    for (component = 0; component < 0xb; component = component + 1) {
+        draw_component(component);
     }
     redraw_internal_part(0xffffffff, 0);
     text_colour = 0xb;

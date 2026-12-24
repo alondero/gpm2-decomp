@@ -16,7 +16,7 @@ loop:
     the_car = the_car + 1;
 test:
     if (the_car < car_count) goto loop;
-    cars[the_car].state = 0x82;
+    cars[the_car].state = CAR_OUT;
     cars[car].heading = 0xc;
     cars[car].x = car * 0xc + 0x14;
     cars[car].y = 0x186;

@@ -17,11 +17,11 @@ void draw_banned_teams_page(void)
 {
     int this_row_x;
     int g;
-    int index_2;
+    int other_team;
     int i;
 
     i = 0x4b;
-    index_2 = 0;
+    other_team = 0;
     g = 0x41;
     this_row_x = 0x55;
     draw_page_background(0x2f);
@@ -31,10 +31,10 @@ void draw_banned_teams_page(void)
     text_colour = 0xdc;
     draw_text(load_text(0x1c1a), g, i, 0);
     text_colour = 0xb;
-    for (; index_2 < 0xd; index_2 = index_2 + 1) {
-        if (teams[index_2].absent != 0) {
+    for (; other_team < 0xd; other_team = other_team + 1) {
+        if (teams[other_team].absent != 0) {
             i = i + 0x10;
-            draw_text(&team_names + (unsigned int)teams[index_2].name * 0x14,
+            draw_text(&team_names + (unsigned int)teams[other_team].name * 0x14,
                 this_row_x, i, 0);
         }
     }

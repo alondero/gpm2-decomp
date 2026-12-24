@@ -209,7 +209,7 @@ extern int read_car_setup_bytes();
 extern int send_race_panel();
 extern int stop_race_list_timer();
 extern int run_race_action();
-extern int send_link_lobby_packet();
+extern int send_go_on();
 extern int set_window_title();
 __declspec(dllimport) int __stdcall DestroyWindow(int);
 __declspec(dllimport) int __stdcall KillTimer(int, int);
@@ -257,7 +257,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
     int page_choice_before;
     int next_choice;
     int commentary[7];
-    int computer_names;
+    int the_player_name;
     int no_change;
     int sending_player;
     char line_of_dashes[200];
@@ -411,7 +411,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 break;
             case SM_MSG_LOADED_GAME_MODAL:
             case SM_MSG_LOADED_GAME_START:
-                send_link_lobby_packet();
+                send_go_on();
                 break;
             case SM_MSG_LOADED_GAME_QUEUE:
                 send_packet(MSG_ALL_LOADED_QUEUE, 0, TO_OTHERS, 0, (int)&player_team, 2);
@@ -522,7 +522,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             cars[second_word].qualifying_minutes = 0x270f;
             cars[second_word].best_lap_is_new = 0;
             cars[second_word].grid_slot = index;
-            cars[second_word].status = 2;
+            cars[second_word].status = STATUS_QUALIFYING;
         }
         if (page_draw == (int)draw_qualifying_times_page) {
             draw_session_times_page();
@@ -568,11 +568,11 @@ void receive_game_packet(struct packet_header *packet, char *data)
         link_players[network.player].number = (unsigned char)packet->value;
         return;
     case MSG_PLAYER_NAMES:
-        computer_names = (int)message_bytes;
+        the_player_name = (int)message_bytes;
         log_link_text(load_text(0x3b93));
         for (index = 0; network.players > index; index++) {
-            log_link_text(computer_names);
-            computer_names = strchr(computer_names, 0) + 1;
+            log_link_text(the_player_name);
+            the_player_name = strchr(the_player_name, 0) + 1;
         }
         memset((int)line_of_dashes, 0x2d, 0xc6);
         log_link_text((int)line_of_dashes);
@@ -748,7 +748,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
         shared_saves_received++;
         if (network.players <= shared_saves_received) {
             wait_for_network(0x5dc);
-            send_link_lobby_packet();
+            send_go_on();
             close_notice();
             if (save_or_load(shared_save_kind, "") == 0) {
                 send_save_choice(TO_GUESTS, 1, 0, 0);
@@ -907,10 +907,10 @@ void receive_game_packet(struct packet_header *packet, char *data)
         if (network_load_is_expected != 0) {
             return;
         }
-        if (*message_words != 7) {
+        if (*message_words != PAGE_RACE_LIST) {
             close_notice();
         }
-        if (pit_stops_expected != 0 && *message_words != 6) {
+        if (pit_stops_expected != 0 && *message_words != PAGE_GO_ON) {
             return;
         }
         pit_stops_expected = 0;
@@ -918,7 +918,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             stop_race_clock();
         }
         switch (*message_words) {
-        case 0:
+        case PAGE_RACE:
             if (race_page_open == 0 && two_cars_view_on == 0 && (int)&cars[0] != 0) {
                 first = network.player * 3;
                 message_words++;
@@ -932,11 +932,11 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 open_race_page();
             }
             break;
-        case 1:
+        case PAGE_LIVE_RESULTS:
             close_windows();
             show_race_order_page();
             break;
-        case 8:
+        case PAGE_QUALIFYING_TIMES:
             close_windows();
             race_view_on = 0;
             if (palette_is_black() != 0) {
@@ -944,7 +944,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             }
             show_qualifying_times_page(1);
             break;
-        case 4:
+        case PAGE_START_LIGHTS:
             close_windows();
             message_words++;
             first = *message_words;
@@ -953,7 +953,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 show_start_lights_page();
             }
             break;
-        case 2:
+        case PAGE_PIT_STOPS:
             message_words++;
             session_started = *message_words;
             message_words++;
@@ -1001,7 +1001,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 show_pit_stops(network.player, first, second_word);
             }
             break;
-        case 3:
+        case PAGE_SCRUTINEERING:
             if (page_draw == (int)draw_scrutineering_page) {
                 break;
             }
@@ -1016,7 +1016,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
             fade_to_black((int)no_key_action);
             show_after_session();
             break;
-        case 0xa:
+        case PAGE_WAIT_FOR_PLAYER:
             message_words++;
             if (network.player != *message_words) {
                 show_notice(load_text(0x3b24), 1, 0);
@@ -1025,7 +1025,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 stop_race_clock();
             }
             break;
-        case 5:
+        case PAGE_WAIT_FOR_TEAM:
             message_words++;
             if (network.player != *message_words) {
                 show_notice(load_text(0x3b24), 1, 0);
@@ -1039,12 +1039,12 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 stop_race_clock();
             }
             break;
-        case 6:
+        case PAGE_GO_ON:
             if (network.player == 0 && (race_page_open != 0 || page_draw == (int)draw_two_cars_page || windows[0].page_draw == (int)draw_two_cars_page)) {
                 resume_race_clock();
             }
             break;
-        case 7:
+        case PAGE_RACE_LIST:
             message_words++;
             first = *message_words;
             message_words++;
@@ -1052,16 +1052,16 @@ void receive_game_packet(struct packet_header *packet, char *data)
             message_words++;
             send_race_panel(packet->player, first, second_word);
             break;
-        case 9:
+        case PAGE_WAIT:
             if (network.player == 0) {
                 stop_race_clock();
             }
             show_notice(load_text(0x3b24), 1, 0);
             break;
-        case 0xc:
+        case PAGE_BANNED_TEAMS:
             show_banned_teams_page();
             break;
-        case 0xb:
+        case PAGE_TRANSPORT:
             show_transport_page();
             break;
         }
@@ -1533,7 +1533,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
         if (network_load_is_expected == 0) {
             for (index = 0; index < 0x27; index++) {
                 cars[index].position = 0x27;
-                cars[index].status = 8;
+                cars[index].status = STATUS_NOT_RUNNING;
             }
             first = *message_bytes;
             message_bytes++;
@@ -1546,7 +1546,7 @@ void receive_game_packet(struct packet_header *packet, char *data)
                 message_bytes++;
                 cars[second_word].state = *message_bytes;
                 message_bytes++;
-                cars[second_word].status = 5;
+                cars[second_word].status = STATUS_RACE;
                 cars[second_word].position = index;
                 lap_total = &race_time_at_lap[second_word][cars[second_word].lap - 1];
                 lap_total->hours = *message_bytes;

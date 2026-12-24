@@ -32,27 +32,27 @@ void draw_race_order(void)
     int j;
     int the_car_laps[39];
     int d;
-    int split_j;
+    int split_k;
     int swap_k;
-    struct lap_time *gap_a;
+    struct lap_time *gap_2;
     int car_m;
     int car_2;
     int this_shown_minutes;
     int order[39];
-    int car_4;
+    int car_5;
     int this_position;
-    int this_swap;
+    int swap_5;
     struct lap_time *split;
     int other_car_m;
     int driver_2;
-    int this_fraction;
-    struct lap_time lap_time_2;
+    int fraction_8;
+    struct lap_time gap_a;
     char text_j[100];
     int k;
     int sort_times[39];
     int the_shown_seconds;
 
-    gap_a = &lap_time_2;
+    gap_2 = &gap_a;
     if ((race_flags & 8) != 0 || session_type != 5) {
         draw_positions_window();
         return;
@@ -71,7 +71,7 @@ void draw_race_order(void)
         car_2 = -1;
         car_m = 0;
         do {
-            if (cars[car_m].position == this_position && (cars[car_m].status == 5 || cars[car_m].status == 0x19 ? 1 : 0) != 0) {
+            if (cars[car_m].position == this_position && (cars[car_m].status == STATUS_RACE || cars[car_m].status == STATUS_OUT_OF_RACE ? 1 : 0) != 0) {
                 car_2 = car_m;
                 goto LAB_0049fe1a;
             }
@@ -98,57 +98,57 @@ void draw_race_order(void)
                 swap_k = sort_times[k + 1];
                 sort_times[k + 1] = sort_times[k];
                 sort_times[k] = swap_k;
-                this_swap = the_car_laps[k + 1];
+                swap_5 = the_car_laps[k + 1];
                 the_car_laps[k + 1] = the_car_laps[k];
-                the_car_laps[k] = this_swap;
-                this_swap = order[k + 1];
+                the_car_laps[k] = swap_5;
+                swap_5 = order[k + 1];
                 order[k + 1] = order[k];
-                order[k] = this_swap;
+                order[k] = swap_5;
                 continue;
             }
             if (the_car_laps[k + 1] == the_car_laps[k] && sort_times[k + 1] < sort_times[k]) {
                 swap_k = sort_times[k + 1];
                 sort_times[k + 1] = sort_times[k];
                 sort_times[k] = swap_k;
-                this_swap = the_car_laps[k + 1];
+                swap_5 = the_car_laps[k + 1];
                 the_car_laps[k + 1] = the_car_laps[k];
-                the_car_laps[k] = this_swap;
-                this_swap = order[k + 1];
+                the_car_laps[k] = swap_5;
+                swap_5 = order[k + 1];
                 order[k + 1] = order[k];
-                order[k] = this_swap;
+                order[k] = swap_5;
                 continue;
             }
         }
     }
     for (j = 0; j < 6; j++) {
         d += 0xf;
-        car_4 = order[j];
-        driver_2 = cars[car_4].driver;
+        car_5 = order[j];
+        driver_2 = cars[car_5].driver;
         if (j == 0) {
-            other_car_m = car_4;
-            split_j = last_split_passed(other_car_m);
-            split = split_time(other_car_m, split_j);
+            other_car_m = car_5;
+            split_k = last_split_passed(other_car_m);
+            split = split_time(other_car_m, split_k);
         }
         draw_text(driver_name(driver_2), 0x2e, d, 0);
-        sprintf((int)text_j, "%d", cars[car_4].lap);
+        sprintf((int)text_j, "%d", cars[car_5].lap);
         draw_text((int)text_j, 0x120 - text_width((int)text_j, 0), d, 0);
-        draw_text((int)(team_names + teams[cars[car_4].team].name * 0x14), 0x9f, d, 0);
-        if (cars[car_4].state == 0x82) {
+        draw_text((int)(team_names + teams[cars[car_5].team].name * 0x14), 0x9f, d, 0);
+        if (cars[car_5].state == CAR_OUT) {
             draw_text(load_text(0x1c00), 0x21, d, 0);
             draw_text(load_text(0x1c01), 0xd7, d, 0);
         }
         else {
             draw_number(j + 1, 0x21, d, 0);
-            if ((cars[car_4].laps_since_pit <= 1 && cars[car_4].lap > 1) || cars[car_4].state == 0x8d) {
+            if ((cars[car_5].laps_since_pit <= 1 && cars[car_5].lap > 1) || cars[car_5].state == CAR_IN_GARAGE) {
                 strcpy((int)text_j, load_text(0x1c01));
             }
             else {
-                if (session_type != 5 || cars[car_4].state == 0x87) {
+                if (session_type != 5 || cars[car_5].state == CAR_FINISHED) {
                     if (session_type == 5) {
-                        sprintf((int)text_j, "%.1d.%.2d:%.2d.%.3d", cars[car_4].race_hours, cars[car_4].race_minutes, cars[car_4].race_seconds, cars[car_4].race_fraction);
+                        sprintf((int)text_j, "%.1d.%.2d:%.2d.%.3d", cars[car_5].race_hours, cars[car_5].race_minutes, cars[car_5].race_seconds, cars[car_5].race_fraction);
                     }
                     else {
-                        sprintf((int)text_j, "%.2d:%.2d.%.3d", cars[car_4].lap_minutes, cars[car_4].lap_seconds, cars[car_4].lap_fraction);
+                        sprintf((int)text_j, "%.2d:%.2d.%.3d", cars[car_5].lap_minutes, cars[car_5].lap_seconds, cars[car_5].lap_fraction);
                     }
                 }
                 else {
@@ -156,16 +156,16 @@ void draw_race_order(void)
                         text_j[0] = 0;
                     }
                     else {
-                        lap_time_2 = gap_between_cars(other_car_m, car_4);
-                        if (lap_time_2.unknown_00 != 0) {
+                        gap_a = gap_between_cars(other_car_m, car_5);
+                        if (gap_a.unknown_00 != 0) {
                             strcpy((int)text_j, load_text(0x2672));
                         }
                         else {
-                            this_shown_minutes = gap_a->minutes;
-                            the_shown_seconds = gap_a->seconds;
-                            this_fraction = gap_a->fraction;
+                            this_shown_minutes = gap_2->minutes;
+                            the_shown_seconds = gap_2->seconds;
+                            fraction_8 = gap_2->fraction;
                             draw_text("+", 0xd2, d, 0);
-                            sprintf((int)text_j, "%.2d:%.2d.%.3d", this_shown_minutes, the_shown_seconds, this_fraction);
+                            sprintf((int)text_j, "%.2d:%.2d.%.3d", this_shown_minutes, the_shown_seconds, fraction_8);
                         }
                     }
                 }
@@ -173,7 +173,7 @@ void draw_race_order(void)
             draw_text((int)text_j, 0xd8, d, 0);
         }
     }
-    if ((cars[other_car_m].laps_since_pit <= 1 && cars[other_car_m].lap > 1) || cars[other_car_m].state == 0x8d) {
+    if ((cars[other_car_m].laps_since_pit <= 1 && cars[other_car_m].lap > 1) || cars[other_car_m].state == CAR_IN_GARAGE) {
         strcpy((int)text_j, load_text(0x1c01));
     }
     else {

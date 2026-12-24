@@ -4,7 +4,7 @@
 
 int send_packet();
 
-void send_view_5(int value)
+void send_wait_for_team(int value)
 {
     struct {
         int page;
@@ -12,7 +12,7 @@ void send_view_5(int value)
     } page_packet;
 
     if (network.mode != 0) {
-        page_packet.page = 5;
+        page_packet.page = PAGE_WAIT_FOR_TEAM;
         page_packet.team = value;
         send_packet(MSG_SHOW_PAGE, 0, TO_EVERYONE, 0, &page_packet.page, 8);
     }

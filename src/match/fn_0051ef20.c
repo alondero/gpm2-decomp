@@ -5,16 +5,16 @@
 
 int car_is_running(int car)
 {
-    if (cars[car].state == 0x87) {
+    if (cars[car].state == CAR_FINISHED) {
         return 0;
     }
-    if (cars[car].state == 0x82) {
+    if (cars[car].state == CAR_OUT) {
         return 0;
     }
-    if (cars[car].state == 0x8d) {
+    if (cars[car].state == CAR_IN_GARAGE) {
         return 0;
     }
-    if (cars[car].state == 0x8e) {
+    if (cars[car].state == CAR_NOT_IN_SESSION) {
         return 0;
     }
     return 1;

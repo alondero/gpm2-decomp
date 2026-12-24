@@ -25,15 +25,15 @@ int sprintf();
 
 void draw_merchandise_mail(int team)
 {
-    unsigned char temp1_8[32];
+    unsigned char manager[32];
     char unused_14[68];
-    int ptr_2;
+    int other_name;
     int row_2;
     unsigned char the_temp2[100];
     char text_9[252];
 
     row_2 = 0x7c;
-    sprintf(text_9, load_text(0xfe8), trim_name((&manager_names)[teams[team].manager], temp1_8));
+    sprintf(text_9, load_text(0xfe8), trim_name((&manager_names)[teams[team].manager], manager));
     draw_text(text_9, 0x78, row_2, 0);
     row_2 = row_2 + 0x10;
     switch ((unsigned int)mail[team][page_choice_3].values[0]) {
@@ -65,13 +65,13 @@ void draw_merchandise_mail(int team)
         }
         row_2 = row_2 + 0x10;
         draw_text(text_9, 0x78, row_2, 0);
-        ptr_2 = (int)(&commercial_manager_names + find_commercial_manager(team) * 0x14);
-        sprintf(text_9, load_text(0x1012), ptr_2);
+        other_name = (int)(&commercial_manager_names + find_commercial_manager(team) * 0x14);
+        sprintf(text_9, load_text(0x1012), other_name);
         draw_text(text_9, 0x78, 0x57, 0);
         row_2 = row_2 + 0x20;
         break;
     }
-    draw_coloured_panel_text(ptr_2, 0x122, row_2 + 0x20, 0xb);
+    draw_coloured_panel_text(other_name, 0x122, row_2 + 0x20, 0xb);
     text_colour = 0xb;
-    draw_text(ptr_2, 0x122, row_2 + 0x32, 0);
+    draw_text(other_name, 0x122, row_2 + 0x32, 0);
 }

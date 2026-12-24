@@ -11,7 +11,7 @@ int first_running_seat(int team)
     i = 0;
     for (i = 0; i < 3; i++) {
         this_car = team * 3 + i;
-        if (cars[this_car].status < 8) {
+        if (cars[this_car].status < STATUS_NOT_RUNNING) {
             return i;
         }
     }

@@ -17,9 +17,9 @@ void enter_race_answered(struct packet_header *packet, struct network_question *
     the_unread = packet->size;
     unread = question->value;
     switch (question->kind) {
-    case 0:
+    case QUESTION_NOTHING:
         break;
-    case 0x3a:
+    case QUESTION_RACE_HAS_STARTED:
         session_started = *reply;
         if (question->value == 0) {
             if (session_started != 0) {

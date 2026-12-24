@@ -23,7 +23,7 @@ int pit_choice_is_fixed(int player, int slot)
     if (session_started != 0 || session_type != 5) {
         if (session_type < 5) {
             if (other_seat != slot) {
-                if (cars[player * 3 + other_seat].state == 0x8d) {
+                if (cars[player * 3 + other_seat].state == CAR_IN_GARAGE) {
                     goto ret1;
                 }
             }

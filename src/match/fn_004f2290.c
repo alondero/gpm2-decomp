@@ -27,18 +27,18 @@ int sprintf();
 void draw_security_contract_page(void)
 {
     int the_loop;
-    unsigned int value_2;
+    unsigned int security_firm;
     int row_2;
-    int width_9;
+    int next_x_2;
     char text_9[152];
     int this_count;
-    int count_index_2;
+    int team;
 
-    value_2 = 0;
+    security_firm = 0;
     draw_page_background(0x1a);
     draw_negotiation_strip();
-    width_9 = draw_panel_text(load_text(0x3af6), 0x1e, 0x35, 4, 0xb) + 10;
-    draw_panel_text(load_text(0x223f), width_9, 0x35, 6, 0xb);
+    next_x_2 = draw_panel_text(load_text(0x3af6), 0x1e, 0x35, 4, 0xb) + 10;
+    draw_panel_text(load_text(0x223f), next_x_2, 0x35, 6, 0xb);
     row_2 = 0x43;
     draw_panel_text(load_text(0x891), 0xc6, row_2, 0, 0xdc);
     sprintf(text_9, load_text(0x892), (unsigned int)currency_glyph);
@@ -47,26 +47,26 @@ void draw_security_contract_page(void)
     draw_panel_text(load_text(0x2241), 0x15f, row_2 + 0xc, 0, 0xdc);
     row_2 = row_2 + 0x18;
     for (the_loop = 0; the_loop < 5; the_loop = the_loop + 1) {
-        value_2 = page_controls[the_loop + 2].value;
-        if (teams[page_choice_1].security_adviser == value_2) {
+        security_firm = page_controls[the_loop + 2].value;
+        if (teams[page_choice_1].security_adviser == security_firm) {
             text_colour = 'd';
         }
         else {
             text_colour = 11;
         }
-        draw_panel_text((&supplier_bars)[security_firms[value_2].quality], 0xc6, row_2, 0,
+        draw_panel_text((&supplier_bars)[security_firms[security_firm].quality], 0xc6, row_2, 0,
             text_colour);
-        if (teams[player_team].security_adviser == value_2) {
+        if (teams[player_team].security_adviser == security_firm) {
             sprintf(text_9, "%ld", teams[player_team].security_cost);
         }
         else {
-            sprintf(text_9, "%d", security_firms[value_2].price);
+            sprintf(text_9, "%d", security_firms[security_firm].price);
         }
         draw_panel_text(text_9, 0x11e, row_2, 0, (int)text_colour);
         this_count = 0;
-        for (count_index_2 = 0; count_index_2 < 0xd; count_index_2 = count_index_2 + 1) {
-            if ((teams[count_index_2].control != 2) &&
-                (teams[count_index_2].security_adviser == value_2)) {
+        for (team = 0; team < 0xd; team = team + 1) {
+            if ((teams[team].control != 2) &&
+                (teams[team].security_adviser == security_firm)) {
                 this_count = this_count + 1;
             }
         }
@@ -83,8 +83,8 @@ void draw_security_contract_page(void)
     draw_panel_text(load_text(900), 0xc6, row_2, 0, (int)text_colour);
     draw_panel_text(load_text(900), 0x11e, row_2, 0, (int)text_colour);
     this_count = 0;
-    for (count_index_2 = 0; count_index_2 < 0xd; count_index_2 = count_index_2 + 1) {
-        if (teams[count_index_2].security_adviser == 5) {
+    for (team = 0; team < 0xd; team = team + 1) {
+        if (teams[team].security_adviser == 5) {
             this_count = this_count + 1;
         }
     }

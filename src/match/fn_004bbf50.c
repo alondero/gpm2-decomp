@@ -9,19 +9,19 @@ int sort_sponsors(void);
 void find_wealth_groups(void)
 {
     int i;
-    int this_count;
+    int the_wealth;
     int count;
 
     count = 0;
     sort_sponsors();
-    this_count = 0;
-    wealth_groups[count].first = this_count;
+    the_wealth = 0;
+    wealth_groups[count].first = the_wealth;
     for (i = 0; i < 0x1a; i = i + 1) {
-        if (sponsors[(&sponsor_order)[i]].wealth != this_count) {
+        if (sponsors[(&sponsor_order)[i]].wealth != the_wealth) {
             wealth_groups[count].last = i - 1;
             count = count + 1;
             wealth_groups[count].first = i;
-            this_count = this_count + 1;
+            the_wealth = the_wealth + 1;
         }
     }
     wealth_groups[4].last = 0x1a;

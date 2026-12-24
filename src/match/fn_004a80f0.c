@@ -16,8 +16,8 @@ void apply_car_incidents(void)
     int the_flag;
 
     for (the_counter = 0; the_counter < 0x27; the_counter = the_counter + 1) {
-        if ((cars[the_counter].status == 5) ||
-            (cars[the_counter].status == 0x19)) {
+        if ((cars[the_counter].status == STATUS_RACE) ||
+            (cars[the_counter].status == STATUS_OUT_OF_RACE)) {
             the_flag = 1;
         }
         else {

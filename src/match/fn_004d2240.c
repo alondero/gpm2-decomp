@@ -29,7 +29,7 @@ int strcpy();
 
 void show_developer_page(void)
 {
-    int count_9 = 4;
+    int the_item = 4;
     int the_index = 0;
     char this_keys[12] = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='};
     int this_saved1;
@@ -41,8 +41,8 @@ void show_developer_page(void)
         add_text_field(0x15e, 0x8c, 0x1d6, 0x9e, 0, 0x14, &page_text + 0x32, 8);
     }
     else if (page_choice_1 == 10) {
-        for (count_9 = 0; count_9 < 0xe; count_9 = count_9 + 1) {
-            add_hotspot(count_9, 100, count_9 * 0xf + 0x3c, 100, 0xf);
+        for (the_item = 0; the_item < 0xe; the_item = the_item + 1) {
+            add_hotspot(the_item, 100, the_item * 0xf + 0x3c, 100, 0xf);
         }
     }
     else if (page_choice_1 == 0xb) {
@@ -62,16 +62,16 @@ void show_developer_page(void)
     else {
         switch (page_choice_1) {
         case 2:
-            count_9 = 9;
+            the_item = 9;
             break;
         case 3:
-            count_9 = 0xb;
+            the_item = 0xb;
             break;
         case 4:
-            count_9 = 6;
+            the_item = 6;
             break;
         }
-        for (; 0 < count_9; count_9 = count_9 - 1) {
+        for (; 0 < the_item; the_item = the_item - 1) {
             add_hotspot(the_index, 200, the_index * 0x14 + 0x50, 300, 0x14);
             page_controls[the_index + 1].key = (int)this_keys[the_index];
             the_index = the_index + 1;

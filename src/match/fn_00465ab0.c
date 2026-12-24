@@ -83,7 +83,7 @@ void draw_mechanics_report_page(void)
     int the_text;
     int y;
     int width_m;
-    int y_5;
+    int the_table_top;
     char this_text[500];
     int value;
     int the_last;
@@ -437,7 +437,7 @@ void draw_mechanics_report_page(void)
             }
             break;
         }
-        y_5 = y;
+        the_table_top = y;
         text_colour = 0xdc;
         draw_text(load_text(i + 0x25f8), 0x1e, y + 2, 0);
         if (i == 5) {
@@ -455,7 +455,7 @@ void draw_mechanics_report_page(void)
             the_text++;
         }
         y += 0x28;
-        draw_bevel(0x19, y_5 - 5, 0x262, y - 5, 0xa, 0xa, 0);
-        draw_line(g - 5, y_5 - 5, g - 5, y - 5, 0xa);
+        draw_bevel(0x19, the_table_top - 5, 0x262, y - 5, 0xa, 0xa, 0);
+        draw_line(g - 5, the_table_top - 5, g - 5, y - 5, 0xa);
     }
 }

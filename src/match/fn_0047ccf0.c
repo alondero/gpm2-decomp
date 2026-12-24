@@ -23,17 +23,17 @@ int sprintf();
 void draw_goods_row(int row, int highlighted, int redraw)
 {
     char this_text[100];
-    int the_drawn_width;
-    int this_twenty;
-    int this_row_y;
+    int next_x;
+    int x;
+    int row_y_2;
 
-    this_twenty = 0x14;
-    this_row_y = row * 0x10 + 0x50;
+    x = 0x14;
+    row_y_2 = row * 0x10 + 0x50;
     if (row == -1) {
     }
     else {
         if (redraw != 0) {
-            restore_area(this_twenty, this_row_y, 0xe1, 0x10);
+            restore_area(x, row_y_2, 0xe1, 0x10);
         }
         if (highlighted != 0) {
             text_colour = 0xdc;
@@ -46,8 +46,8 @@ void draw_goods_row(int row, int highlighted, int redraw)
                 text_colour = 0xb;
             }
         }
-        the_drawn_width = draw_number(row + 1, this_twenty, this_row_y, 0);
-        draw_text(load_text(row + 0x901), 0x23, this_row_y, 0);
+        next_x = draw_number(row + 1, x, row_y_2, 0);
+        draw_text(load_text(row + 0x901), 0x23, row_y_2, 0);
         if ((&goods_wanted)[row] == 0) {
         }
         else {
@@ -62,11 +62,11 @@ void draw_goods_row(int row, int highlighted, int redraw)
                     sprintf(this_text, load_text(0x3b2a), money_text(teams[player_team].goods_value[row]),
                         teams[player_team].goods_races[row]);
                 }
-                draw_text(this_text, 0x82, this_row_y, 0);
+                draw_text(this_text, 0x82, row_y_2, 0);
             }
         }
         if (redraw != 0) {
-            show_area(this_twenty, this_row_y, 0xe1, 0x10);
+            show_area(x, row_y_2, 0xe1, 0x10);
         }
     }
 }

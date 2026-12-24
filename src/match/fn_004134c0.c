@@ -33,10 +33,10 @@ int sprintf();
 
 void draw_team_drivers_page(void)
 {
-    int rank_4;
+    int this_driver;
     int k;
     int third_4;
-    int chain_2;
+    int this_next_x;
     int second_2;
     int first_6;
     int the_accumulator;
@@ -44,9 +44,9 @@ void draw_team_drivers_page(void)
     unsigned char this_flag;
     int inner_3;
     char this_text[252];
-    int outer_2;
+    int seat_index;
 
-    outer_2 = 0;
+    seat_index = 0;
     first_6 = find_driver(page_subject, 0) - 1;
     second_2 = find_driver(page_subject, 1) - 1;
     third_4 = find_driver(page_subject, 2) - 1;
@@ -61,16 +61,16 @@ void draw_team_drivers_page(void)
     draw_text(load_text(0x131), 10, 0x1a, 6);
     draw_text(load_text(0x132), 0xdf, 0x1a, 6);
     draw_text(load_text(0x133), 0x1b4, 0x19, 6);
-    for (; outer_2 < 3; outer_2++) {
-        rank_4 = first_6;
+    for (; seat_index < 3; seat_index++) {
+        this_driver = first_6;
         k = 10;
-        switch (outer_2) {
+        switch (seat_index) {
         case 1:
-            rank_4 = second_2;
+            this_driver = second_2;
             k = 0xdf;
             break;
         case 2:
-            rank_4 = third_4;
+            this_driver = third_4;
             k = 0x1b4;
             break;
         }
@@ -94,11 +94,11 @@ void draw_team_drivers_page(void)
         draw_text(load_text(0x18f1), k, 0x16d, 0);
         text_colour = 0xdc;
         sprintf(this_text, load_text(0x2780), (short)current_year + 1);
-        the_xcache = page_controls[outer_2 + 4].right + 3;
+        the_xcache = page_controls[seat_index + 4].right + 3;
         draw_text(this_text, the_xcache, 0x183, 0);
         text_colour = 0xb;
-        draw_signed_driver(page_subject, outer_2, 0);
-        if (rank_4 < 0) {
+        draw_signed_driver(page_subject, seat_index, 0);
+        if (this_driver < 0) {
             draw_text(load_text(0x18f2), k, 0x2d, 6);
         }
         else {
@@ -117,56 +117,56 @@ void draw_team_drivers_page(void)
             draw_text(load_text(0x18fe), k + 0x69, 0x118, 0);
             k = k + 8;
             for (inner_3 = 0; inner_3 < 6; inner_3++) {
-                if (4 < (char)(&drivers[rank_4].character)[inner_3]) {
-                    (&drivers[rank_4].character)[inner_3] = 4;
+                if (4 < (char)(&drivers[this_driver].character)[inner_3]) {
+                    (&drivers[this_driver].character)[inner_3] = 4;
                 }
-                if (4 < (char)(&drivers[rank_4].character)[inner_3 + 6]) {
-                    (&drivers[rank_4].character)[inner_3 + 6] = 4;
+                if (4 < (char)(&drivers[this_driver].character)[inner_3 + 6]) {
+                    (&drivers[this_driver].character)[inner_3 + 6] = 4;
                 }
-                draw_text((&short_rating_bars)[(char)(&drivers[rank_4].character)[inner_3]],
+                draw_text((&short_rating_bars)[(char)(&drivers[this_driver].character)[inner_3]],
                     k + 0x12, inner_3 * 0xf + 0xcd, 0);
-                draw_text((&short_rating_bars)[(char)(&drivers[rank_4].character)[inner_3 + 6]],
+                draw_text((&short_rating_bars)[(char)(&drivers[this_driver].character)[inner_3 + 6]],
                     k + 0x76, inner_3 * 0xf + 0xcd, 0);
             }
             text_colour = 0xb;
             k = k - 8;
-            draw_text(driver_name(rank_4), k, 0x2d, 5);
-            draw_number(drivers[rank_4].age, k + 0x1e, 0x3a, 3);
-            if (drivers[rank_4].absence_races != 0) {
-                if (drivers[rank_4].absence_cause != 0) {
+            draw_text(driver_name(this_driver), k, 0x2d, 5);
+            draw_number(drivers[this_driver].age, k + 0x1e, 0x3a, 3);
+            if (drivers[this_driver].absence_races != 0) {
+                if (drivers[this_driver].absence_cause != 0) {
                     draw_text(load_text(0x235e), k + 0x32, 0x3a, 3);
                 }
                 else {
                     draw_text(load_text(0x23b3), k + 0x32, 0x3a, 3);
                 }
             }
-            draw_number(drivers[rank_4].races, k + 0x5f, 0x49, 3);
-            draw_number(drivers[rank_4].wins, k + 0x5f, 0x58, 3);
-            draw_number(drivers[rank_4].points, k + 0x5f, 0x67, 3);
-            draw_number(drivers[rank_4].poles, k + 0x5f, 0x76, 3);
-            draw_number(drivers[rank_4].fastest_laps, k + 0x5f, 0x85, 3);
-            draw_number(drivers[rank_4].points_finishes, k + 0x5f, 0x94, 3);
-            draw_number(drivers[rank_4].championships, k + 0x82, 0xa3, 3);
-            draw_driver_salary(rank_4, k + 0x78, 0x140, 0);
-            the_accumulator = the_accumulator + (unsigned int)drivers[rank_4].salary;
-            chain_2 = draw_number(drivers[rank_4].contract_races_left, k + 0x78, 0x14f, 0);
-            chain_2 = draw_text("/", chain_2, 0x14f, 0);
-            draw_number(drivers[rank_4].contract_races, chain_2, 0x14f, 0);
-            if (drivers[rank_4].race_bonus != 0) {
-                draw_grouped_number(drivers[rank_4].race_bonus, k + 0x78, 0x15e, 0);
+            draw_number(drivers[this_driver].races, k + 0x5f, 0x49, 3);
+            draw_number(drivers[this_driver].wins, k + 0x5f, 0x58, 3);
+            draw_number(drivers[this_driver].points, k + 0x5f, 0x67, 3);
+            draw_number(drivers[this_driver].poles, k + 0x5f, 0x76, 3);
+            draw_number(drivers[this_driver].fastest_laps, k + 0x5f, 0x85, 3);
+            draw_number(drivers[this_driver].points_finishes, k + 0x5f, 0x94, 3);
+            draw_number(drivers[this_driver].championships, k + 0x82, 0xa3, 3);
+            draw_driver_salary(this_driver, k + 0x78, 0x140, 0);
+            the_accumulator = the_accumulator + (unsigned int)drivers[this_driver].salary;
+            this_next_x = draw_number(drivers[this_driver].contract_races_left, k + 0x78, 0x14f, 0);
+            this_next_x = draw_text("/", this_next_x, 0x14f, 0);
+            draw_number(drivers[this_driver].contract_races, this_next_x, 0x14f, 0);
+            if (drivers[this_driver].race_bonus != 0) {
+                draw_grouped_number(drivers[this_driver].race_bonus, k + 0x78, 0x15e, 0);
             }
             else {
                 draw_text(load_text(0x2672), k + 0x78, 0x15e, 0);
             }
-            if (drivers[rank_4].championship_bonus != 0) {
-                draw_grouped_number(drivers[rank_4].championship_bonus, k + 0x78, 0x16d, 0);
+            if (drivers[this_driver].championship_bonus != 0) {
+                draw_grouped_number(drivers[this_driver].championship_bonus, k + 0x78, 0x16d, 0);
             }
             else {
                 draw_text(load_text(0x2672), k + 0x78, 0x16d, 0);
             }
-            load_helmet(rank_4);
+            load_helmet(this_driver);
             draw_picture(0, k + 0x82, 0x2d, 0x40, 0x40, scratch_buffer);
-            draw_picture(drivers[rank_4].country, k + 0x82, 0x73, 0x40, 0x20, graphics_buffer);
+            draw_picture(drivers[this_driver].country, k + 0x82, 0x73, 0x40, 0x20, graphics_buffer);
         }
     }
 }

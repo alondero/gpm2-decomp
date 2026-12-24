@@ -12,8 +12,8 @@ unsigned int car_cannot_start(int car)
         (teams[cars[car].team].control != 2)) &&
         (cars[car].driver != -1)) &&
         ((((cars[car].seat != 2 ||
-        (cars[car - 2].status >= 8)) ||
-        (cars[car - 1].status >= 8)) &&
+        (cars[car - 2].status >= STATUS_NOT_RUNNING)) ||
+        (cars[car - 1].status >= STATUS_NOT_RUNNING)) &&
         ((drivers[cars[car].driver].absence_races == 0 &&
         (chassis[cars[car].team][(unsigned int)cars[car].seat].season_built != -1)))))) &&
         (chassis[cars[car].team][(unsigned int)cars[car].seat].engine_fitted != 0)))) {

@@ -5,6 +5,7 @@
 #include "text.h"
 #include "control.h"
 #include "car.h"
+#include "race_action.h"
 
 extern int prefers_two_cars_page;
 extern short race_team;
@@ -90,7 +91,7 @@ void two_cars_page_action(void)
         switch (control_value_2) {
         case 0xa:
         case 0xb:
-            if (cars[focus_car].state == 0x82 || cars[focus_car].status >= 8) {
+            if (cars[focus_car].state == CAR_OUT || cars[focus_car].status >= STATUS_NOT_RUNNING) {
                 return;
             }
             if (cars[focus_car].pit_request == 0) {
@@ -104,7 +105,7 @@ void two_cars_page_action(void)
                 }
             }
             if (network.mode != 0 && network.player != 0) {
-                send_race_action(0, focus_car, 5, cars[focus_car].pit_request, 0);
+                send_race_action(0, focus_car, ACTION_PIT_REQUEST, cars[focus_car].pit_request, 0);
             }
             break;
         case 0xc:
@@ -152,7 +153,7 @@ void two_cars_page_action(void)
                 cars[focus_car].pit_lap[control_value_2 - 0x28 + panel_side * 5] = atoi((int)(page_text + active_control * 0x32));
             }
             else {
-                if (cars[focus_car].state == 0x82 || cars[focus_car].status >= 8) {
+                if (cars[focus_car].state == CAR_OUT || cars[focus_car].status >= STATUS_NOT_RUNNING) {
                     return;
                 }
                 control_3 = 0;
@@ -190,7 +191,7 @@ void two_cars_page_action(void)
             show_area(page_controls[the_control].left, page_controls[the_control].top, 0x87, 0x14);
             store_window(0, main_window);
             if (network.mode != 0 && network.player != 0) {
-                send_race_action(0, focus_car, 0xb, focus_car, 0);
+                send_race_action(0, focus_car, ACTION_PIT_LAPS, focus_car, 0);
             }
             if (session_started != 0) {
                 resume_race_clock();
@@ -208,7 +209,7 @@ void two_cars_page_action(void)
             pace_l = (&cars[focus_car].pace)[other_control_6];
             the_value = (mouse_x - page_controls[active_control].left) - 2;
             if (network.mode != 0 && network.player != 0) {
-                send_race_action(0, focus_car, other_control_6 + 1, the_value, 0);
+                send_race_action(0, focus_car, other_control_6 + ACTION_PACE, the_value, 0);
             }
             set_race_slider(other_control_6, the_value);
             if (pace_l != the_value) {
@@ -228,7 +229,7 @@ void two_cars_page_action(void)
         }
         break;
     case 1:
-        send_race_action(0, 0, 0xe, 0, 0);
+        send_race_action(0, 0, ACTION_STOP_WATCHING, 0, 0);
         two_cars_view_on = 0;
         prefers_two_cars_page = 0;
         two_cars_view_on = 0;

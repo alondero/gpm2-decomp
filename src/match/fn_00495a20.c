@@ -15,6 +15,7 @@
 #include "driver.h"
 #include "team.h"
 #include "message_type.h"
+#include "race_action.h"
 
 extern short focus_car;
 extern short car_ahead;
@@ -78,7 +79,7 @@ void pit_stop_step(int car)
             (find_car_in_front(car, course.pit_points[cars[car].pit_position].x
             - 4,
             course.pit_points[cars[car].pit_position].y - 4) == 1) &&
-            (cars[car].state == 0x85)) {
+            (cars[car].state == CAR_IN_PIT)) {
             if (cars[car].track_position <
                 cars[car_ahead].track_position) {
                 --cars[car].pit_progress;
@@ -100,7 +101,7 @@ void pit_stop_step(int car)
             cars[car].heading =
                 course.pit_points[cars[car].pit_position].heading;
         }
-        if ((session_type == 5) && (cars[car].state == 0x84) &&
+        if ((session_type == 5) && (cars[car].state == CAR_IN_PIT_LANE) &&
             ((rand() * 300) / 0x7fff == 0) &&
             (cars[car].position < 6)) {
             play_commentary(0x3e, 0, 0x13,
@@ -111,7 +112,7 @@ void pit_stop_step(int car)
 LAB_00495e91:
     new_x = (int)cars[car].x;
     new_y = (int)cars[car].y;
-    if ((cars[car].state == 0x85) &&
+    if ((cars[car].state == CAR_IN_PIT) &&
         (0 < cars[car].stop_counter)) {
         --cars[car].stop_counter;
         if (cars[car].stop_counter <= 0) {
@@ -138,9 +139,9 @@ LAB_00495e91:
                 }
                 if (cars[car].fuel_laps <= 0) {
                     cars[car].fuel_laps = 0;
-                    cars[car].state = 0x82;
+                    cars[car].state = CAR_OUT;
                     (&car_incident)[car] = 2;
-                    if ((cars[car].status < 8) && (session_type == 5)) {
+                    if ((cars[car].status < STATUS_NOT_RUNNING) && (session_type == 5)) {
                         cars[car].status =
                             cars[car].status + 0x14;
                     }
@@ -150,7 +151,7 @@ LAB_00495e91:
                     if ((network.mode != 0) &&
                         (teams[cars[car].team].control == 1))
                     {
-                        send_car_action(1, car, 0x70, (int)cars[car].state,
+                        send_car_action(1, car, ACTION_CAR_STATE, (int)cars[car].state,
                             cars[car].status);
                     }
                     report_car_incident(car, car, 0x6a, 0);
@@ -159,12 +160,12 @@ LAB_00495e91:
         }
         return;
     }
-    if ((cars[car].state == 0x84) &&
+    if ((cars[car].state == CAR_IN_PIT_LANE) &&
         (course.pit_places[cars[car].team] <=
         cars[car].pit_position)) {
         finish_lap(car);
         if ((&pit_is_busy)[cars[car].team] == 1) {
-            cars[car].state = 0x85;
+            cars[car].state = CAR_IN_PIT;
             cars[car].field_506 = 0;
             (&pit_is_busy)[cars[car].team] = 0;
             cars[car].laps_since_pit = 0xffff;
@@ -177,7 +178,7 @@ LAB_00495e91:
         {
             if (session_type == 5) {
                 if (cars[car].pit_request == 2) {
-                    cars[car].state = 0x82;
+                    cars[car].state = CAR_OUT;
                     (&car_incident)[car] = 0xd;
                     report_car_incident(car, car, 0x69, 0);
                     play_commentary(0x3d, 0, 0xb,
@@ -186,7 +187,7 @@ LAB_00495e91:
                 }
                 report_car_incident(car, car, 0x6c, 0);
                 (&pit_is_busy)[cars[car].team] = 1;
-                cars[car].state = 0x85;
+                cars[car].state = CAR_IN_PIT;
                 if (cars[car].pit_request == 3) {
                     cars[car].stop_counter = 0x23;
                     report_incident(0x10, car, 0);
@@ -204,10 +205,10 @@ LAB_00495e91:
                 }
             }
             else {
-                cars[car].state = 0x8d;
+                cars[car].state = CAR_IN_GARAGE;
                 if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
                     data[0] = (char)car;
-                    data[1] = 0x8d;
+                    data[1] = CAR_IN_GARAGE;
                     send_packet(MSG_CAR_STATE, 0, TO_OTHERS, 0, &data, 2);
                 }
             }
@@ -235,7 +236,7 @@ LAB_00495e91:
                         cars[car].y =
                             cars[car].pit_y;
                         (&pit_is_busy)[cars[car].team] = 0;
-                        cars[car].state = 0x84;
+                        cars[car].state = CAR_IN_PIT_LANE;
                         cars[car].stop_counter = 0;
                     }
                     else {
@@ -275,7 +276,7 @@ LAB_00495e91:
         cars[car].y = (short)new_y;
         new_x = (int)course.pit_points[course.pit_point_count - 1].x - 4;
         new_y = (int)course.pit_points[course.pit_point_count - 1].y - 4;
-        cars[car].state = 8;
+        cars[car].state = CAR_RUNNING;
         cars[car].speed_step = 0;
         cars[car].track_position =
             (short)(find_course_point(new_x + 4, new_y + 4) * 2);
@@ -295,7 +296,7 @@ LAB_00495e91:
                 ((short)(unsigned short)cars[car].lap <
                 cars[car].lap_target)) || (session_type != 5)) {
                 cars[car].fuel_laps = 0;
-                cars[car].state = 0x82;
+                cars[car].state = CAR_OUT;
                 (&car_incident)[car] = 2;
                 report_car_incident(car, car, 0x6a, 0);
             }
@@ -337,7 +338,7 @@ LAB_00495e91:
         update_positions();
         if ((network.mode != 0) &&
             (teams[cars[car].team].control == 1)) {
-            send_car_action(1, car, 0x70, (int)cars[car].state,
+            send_car_action(1, car, ACTION_CAR_STATE, (int)cars[car].state,
                 cars[car].status);
         }
         return;

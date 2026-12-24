@@ -34,7 +34,7 @@ void draw_qualifying_list(void)
 
     for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
         car_order[this_other_car] = this_other_car;
-        if ((cars[this_other_car].status == session_type || cars[this_other_car].status == session_type + 0x14) == 0) {
+        if ((cars[this_other_car].status == session_type || cars[this_other_car].status == session_type + STATUS_DROPPED_OUT) == 0) {
             best_times[this_other_car] = 0x7fffffff;
         }
         else {
@@ -89,7 +89,7 @@ void draw_qualifying_list(void)
         if ((race_flags & 8) != 0 && (this_car < 0 || this_car > 0xb)) {
             continue;
         }
-        if ((cars[this_car].status == session_type || cars[this_car].status == session_type + 0x14) == 0) {
+        if ((cars[this_car].status == session_type || cars[this_car].status == session_type + STATUS_DROPPED_OUT) == 0) {
             continue;
         }
         text_colour = 0xb;

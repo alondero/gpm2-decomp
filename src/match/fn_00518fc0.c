@@ -26,10 +26,10 @@ int return_from_testing(void);
 
 void test_programme_page_action(void)
 {
-    int bit_3;
-    int state_2;
+    int bit;
+    int picture;
 
-    state_2 = -1;
+    picture = -1;
     switch (active_control) {
     case 0:
         break;
@@ -44,23 +44,23 @@ void test_programme_page_action(void)
         show_main_page();
         break;
     default:
-        bit_3 = active_control - 3;
-        if (((page_choice_1 & 1 << bit_3) == 0) && (page_choice_2 < 2)) {
-            state_2 = 1;
+        bit = active_control - 3;
+        if (((page_choice_1 & 1 << bit) == 0) && (page_choice_2 < 2)) {
+            picture = 1;
             page_choice_2 = page_choice_2 + 1;
         }
-        else if ((page_choice_1 & 1 << bit_3) != 0) {
-            state_2 = 0;
+        else if ((page_choice_1 & 1 << bit) != 0) {
+            picture = 0;
             page_choice_2 = page_choice_2 - 1;
         }
-        if (state_2 == -1) {
+        if (picture == -1) {
             show_message(main_window, load_text(0x1d9d), load_title(0x1d9c), 0);
         }
         else {
-            page_choice_1 = page_choice_1 ^ 1 << bit_3;
-            restore_area(200, bit_3 * 0x19 + 0x96, 0x14, 0x14);
-            draw_picture(state_2, 200, bit_3 * 0x19 + 0x96, 0x14, 0x14, &small_pictures);
-            show_area(200, bit_3 * 0x19 + 0x96, 0x14, 0x14);
+            page_choice_1 = page_choice_1 ^ 1 << bit;
+            restore_area(200, bit * 0x19 + 0x96, 0x14, 0x14);
+            draw_picture(picture, 200, bit * 0x19 + 0x96, 0x14, 0x14, &small_pictures);
+            show_area(200, bit * 0x19 + 0x96, 0x14, 0x14);
         }
         break;
     }

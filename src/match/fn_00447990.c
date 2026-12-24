@@ -10,7 +10,7 @@ void set_computer_fuel(void)
 {
     int team;
     int the_plan_uses [5];
-    int count;
+    int the_fuel_supplier;
 
     the_plan_uses[0] = 0;
     the_plan_uses[1] = 0;
@@ -20,13 +20,13 @@ void set_computer_fuel(void)
     for (team = 0; team < 0xd; team = team + 1) {
         if ((teams[team].control == 0) || (teams[team].difficulty == 0))
         {
-            count = (int)(unsigned int)teams[team].quality >> 1;
-            while (the_plan_uses[count] >= 4) {
-                if (count == 4) {
-                    count = 0;
+            the_fuel_supplier = (int)(unsigned int)teams[team].quality >> 1;
+            while (the_plan_uses[the_fuel_supplier] >= 4) {
+                if (the_fuel_supplier == 4) {
+                    the_fuel_supplier = 0;
                 }
                 else {
-                    count = count + 1;
+                    the_fuel_supplier = the_fuel_supplier + 1;
                 }
             }
             if (teams[team].engine != 16) {
@@ -34,12 +34,12 @@ void set_computer_fuel(void)
                     engines[(unsigned int)teams[team].engine].fuel_supplier;
             }
             else {
-                teams[team].fuel_supplier = (unsigned char)count;
+                teams[team].fuel_supplier = (unsigned char)the_fuel_supplier;
             }
             teams[team].fuel_races_left = 0x10;
             teams[team].fuel_races = teams[team].fuel_races_left;
             teams[team].fuel_cost = fuel_price(teams[team].fuel_supplier, teams[team].fuel_races);
-            the_plan_uses[count] = the_plan_uses[count] + 1;
+            the_plan_uses[the_fuel_supplier] = the_plan_uses[the_fuel_supplier] + 1;
         }
     }
 }

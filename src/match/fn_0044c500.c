@@ -31,7 +31,7 @@ void link_team_selection_panel_action(void)
     switch (panel_control) {
     case 0:
         show_waiting_notice();
-        question.kind = 2;
+        question.kind = QUESTION_TEAM_IS_TAKEN;
         question.value = page_choice_1;
         start_network_transfer(TO_HOST, 0, &question, (void *)team_choice_answered);
         break;

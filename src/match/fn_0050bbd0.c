@@ -22,7 +22,7 @@ int next_running_seat(int mode, int start)
             seat_index -= 3;
         }
         other_car = team_car(seat_index, mode);
-        if (focus_car != other_car && cars[other_car].status < 8) {
+        if (focus_car != other_car && cars[other_car].status < STATUS_NOT_RUNNING) {
             focus_car = this_car;
             return seat_index;
         }

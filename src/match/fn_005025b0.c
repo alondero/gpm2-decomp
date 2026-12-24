@@ -19,7 +19,7 @@ void answer_arrived_packets()
     while (arriving_transfer.sent > arriving_transfer.done) {
         arriving_transfer.done++;
         arriving_transfer.answers[count].came = 1;
-        if (arriving_transfer.question.kind == 0x75) {
+        if (arriving_transfer.question.kind == QUESTION_IS_BUSY) {
             arriving_transfer.answers[count].value = 0;
         } else {
             arriving_transfer.answers[count].value = 1;

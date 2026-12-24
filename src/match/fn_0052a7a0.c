@@ -16,7 +16,7 @@ void car_data_page_action()
 
     if (active_control != 0) {
         if (network.mode != 0) {
-            data[0] = 6;
+            data[0] = PAGE_GO_ON;
             data[1] = 0;
             send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, data, 8);
         }

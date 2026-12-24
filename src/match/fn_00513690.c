@@ -146,7 +146,7 @@ void show_pit_stops_page(void)
     else {
         add_control(0, "", 0x23a, 0x9f, 0, 0, 0, 0xd, 0);
     }
-    if (cars[page_choice_3].status >= 8) {
+    if (cars[page_choice_3].status >= STATUS_NOT_RUNNING) {
         for (loop = 2; (int)loop < control_count; loop = loop + 1) {
             disable_control(loop);
         }

@@ -189,7 +189,7 @@ void draw_race_panel(int mask, int now)
             restore_area(2, y, 0x14, 0x14);
             draw_shadowed_picture(0x27 - picking_car_on_track, 0, y, 0x1e, 0x1c, (int)race_button_pictures);
             if (focus_car >= 0) {
-                if (cars[focus_car].state == 0x8e || cars[focus_car].state == 0x82) {
+                if (cars[focus_car].state == CAR_NOT_IN_SESSION || cars[focus_car].state == CAR_OUT) {
                     draw_text("R", 8, y + 6, 0);
                 }
                 else {
@@ -197,11 +197,11 @@ void draw_race_panel(int mask, int now)
                         draw_text("--", 8, y + 6, 0);
                     }
                     else {
-                        if (cars[focus_car].state == 0x87) {
+                        if (cars[focus_car].state == CAR_FINISHED) {
                             draw_text("F", 8, y + 6, 0);
                         }
                         else {
-                            if (cars[focus_car].state == 0x84 || cars[focus_car].state == 0x85 || cars[focus_car].state == 0x86) {
+                            if (cars[focus_car].state == CAR_IN_PIT_LANE || cars[focus_car].state == CAR_IN_PIT || cars[focus_car].state == CAR_IN_PITS_UNUSED) {
                                 draw_text("P", 8, y + 6, 0);
                             }
                             else {

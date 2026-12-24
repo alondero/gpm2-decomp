@@ -19,7 +19,7 @@ void return_stalled_car(void)
         if (car_has_stalled[car] == 1) {
             car_is_stalled_on_grid = 1;
             stalled_grid_car = car;
-            cars[car].state = 0x85;
+            cars[car].state = CAR_IN_PIT;
             cars[car].stop_counter = 0x10e;
             slot_field = 0x82;
             cars[car].track_position = grid_slots[slot_field];

@@ -6,7 +6,7 @@
 
 int send_packet();
 
-void send_link_lobby_packet()
+void send_go_on()
 {
     struct {
         int page;
@@ -14,7 +14,7 @@ void send_link_lobby_packet()
     } page_packet;
 
     if (network.mode != 0) {
-        page_packet.page = 6;
+        page_packet.page = PAGE_GO_ON;
         page_packet.value = 0;
         send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, &page_packet.page, 8);
     }

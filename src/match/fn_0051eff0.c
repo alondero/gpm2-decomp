@@ -38,46 +38,46 @@ void stall_cars(void)
     int counter_9;
     char text_9[100];
     int flag_2;
-    int loop_4;
+    int car;
     int the_random;
 
     flag_2 = 0;
-    for (loop_4 = 0; loop_4 < 0x27; loop_4 = loop_4 + 1) {
-        if (cars[loop_4].status >= 8) continue;
-        if (cars[loop_4].state == 0x87) continue;
-        if (cars[loop_4].state == 0x82) continue;
-        if (cars[loop_4].state == 0x8d) continue;
-        if (cars[loop_4].state == 0x85) continue;
-        if (cars[loop_4].state == 0x13) continue;
-        if (cars[loop_4].state == 0x8e) continue;
-        the_random = ((int)drivers[cars[loop_4].driver].experience * 0x23 + 0x1a) * rand() / 0x7fff;
+    for (car = 0; car < 0x27; car = car + 1) {
+        if (cars[car].status >= STATUS_NOT_RUNNING) continue;
+        if (cars[car].state == CAR_FINISHED) continue;
+        if (cars[car].state == CAR_OUT) continue;
+        if (cars[car].state == CAR_IN_GARAGE) continue;
+        if (cars[car].state == CAR_IN_PIT) continue;
+        if (cars[car].state == CAR_ON_GRID) continue;
+        if (cars[car].state == CAR_NOT_IN_SESSION) continue;
+        the_random = ((int)drivers[cars[car].driver].experience * 0x23 + 0x1a) * rand() / 0x7fff;
         if ((the_random == 0) && (!flag_2)) {
             if (session_type == 5) {
-                cars[loop_4].state = 0x8f;
-                sprintf(text_9, load_text(0x2345), driver_name((int)cars[loop_4].driver));
-                race_times[loop_4].driver =
-                    cars[loop_4].driver;
-                race_times[loop_4].team =
-                    cars[loop_4].team;
-                race_times[loop_4].laps =
-                    (unsigned short)cars[loop_4].lap;
-                play_commentary(0x40, 0, 1, (int)drivers[cars[loop_4].driver].id
+                cars[car].state = CAR_STALLED;
+                sprintf(text_9, load_text(0x2345), driver_name((int)cars[car].driver));
+                race_times[car].driver =
+                    cars[car].driver;
+                race_times[car].team =
+                    cars[car].team;
+                race_times[car].laps =
+                    (unsigned short)cars[car].lap;
+                play_commentary(0x40, 0, 1, (int)drivers[cars[car].driver].id
                     , 0, 0, 0);
             }
             else if (session_type == 4) {
                 car_is_stalled_on_grid = 1;
-                stalled_grid_car = loop_4;
-                (&car_has_stalled)[loop_4] = 1;
-                cars[loop_4].state = 0x13;
+                stalled_grid_car = car;
+                (&car_has_stalled)[car] = 1;
+                cars[car].state = CAR_ON_GRID;
                 counter_9 = 0x82;
-                cars[loop_4].track_position = (&grid_slots)[counter_9];
+                cars[car].track_position = (&grid_slots)[counter_9];
                 counter_9 = counter_9 + 1;
-                restore_area((int)cars[loop_4].x,
-                    (int)cars[loop_4].y, 8, 8);
-                put_car_in_pit(loop_4, 10);
-                sprintf(text_9, load_text(0x2346), driver_name((int)cars[loop_4].driver));
+                restore_area((int)cars[car].x,
+                    (int)cars[car].y, 8, 8);
+                put_car_in_pit(car, 10);
+                sprintf(text_9, load_text(0x2346), driver_name((int)cars[car].driver));
             }
-            report_incident(0xc, loop_4, 0xffffffff);
+            report_incident(0xc, car, 0xffffffff);
             if (network.mode != 0) {
                 send_race_text(1, TO_EVERYONE, main_window, text_9, load_text(0x2347), 0);
             }

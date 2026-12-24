@@ -7,7 +7,7 @@ extern short page_context;
 extern unsigned char session_type;
 void show_windows();
 void raise_windows_count();
-void send_link_lobby_packet();
+void send_go_on();
 
 void show_race_windows()
 {
@@ -16,7 +16,7 @@ void show_race_windows()
         show_windows();
         if (network.mode != 0) {
             if (page_context != 5) {
-                send_link_lobby_packet();
+                send_go_on();
             }
         }
     }

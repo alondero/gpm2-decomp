@@ -18,7 +18,7 @@ void qualifying_times_page_action(void)
 
         for (car = 0; car < 0x27; car = car + 1) {
             if ((cars[car].best_minutes == 9999) &&
-                (cars[car].status < 8)) {
+                (cars[car].status < STATUS_NOT_RUNNING)) {
                 cars[car].status =
                     cars[car].status + 20;
             }

@@ -23,7 +23,7 @@ void fit_session_tyres(void)
     }
     else if (session_type != 4) {
         for (this_car = 0; this_car < (car_count+0); this_car = this_car + 1) {
-            if ((cars[this_car].status < 8) &&
+            if ((cars[this_car].status < STATUS_NOT_RUNNING) &&
                 (teams[cars[this_car].team].control == 1)) {
                 the_count = 0;
                 for (this_tyre_set = 0; this_tyre_set < 8; this_tyre_set = this_tyre_set + 1) {

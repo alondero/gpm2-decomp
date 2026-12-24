@@ -29,7 +29,7 @@ int strcpy();
 
 void draw_engine_row(unsigned int engine, int redraw)
 {
-    int selected_8;
+    int engine_team;
     int this_team;
     char this_text[200];
     int the_row_y;
@@ -44,33 +44,33 @@ void draw_engine_row(unsigned int engine, int redraw)
     else {
         text_colour = 11;
     }
-    selected_8 = -1;
+    engine_team = -1;
     draw_panel_text(&engine_names + engine * 0x14, 0x14, engine * 0x12 + 0x32, 0, text_colour);
     if (teams[player_team].engine == engine) {
-        selected_8 = (int)player_team;
+        engine_team = (int)player_team;
     }
     else {
         for (this_team = 0; this_team < 0xd; this_team = this_team + 1) {
             if ((teams[this_team].engine == engine) &&
                 (teams[this_team].control != 2)) {
-                selected_8 = this_team;
+                engine_team = this_team;
                 break;
             }
         }
     }
-    if (selected_8 == -1) {
+    if (engine_team == -1) {
         draw_panel_text("-------", 0x87, engine * 0x12 + 0x32, 0, text_colour);
     }
     else {
-        draw_panel_text(&team_names + (unsigned int)teams[selected_8].name * 0x14, 0x87,
+        draw_panel_text(&team_names + (unsigned int)teams[engine_team].name * 0x14, 0x87,
             engine * 0x12 + 0x32, 0, text_colour);
     }
-    if (selected_8 == -1) {
+    if (engine_team == -1) {
         strcpy(this_text, "------");
     }
     else {
-        if (teams[selected_8].control != 2) {
-            sprintf(this_text, load_text(0x17a4), teams[selected_8].position + 1);
+        if (teams[engine_team].control != 2) {
+            sprintf(this_text, load_text(0x17a4), teams[engine_team].position + 1);
         }
         else {
             strcpy(this_text, load_text(0x17a5));

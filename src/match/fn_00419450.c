@@ -11,17 +11,17 @@ int rand();
 
 void move_driver_to_team(unsigned char team, int driver, unsigned char seat)
 {
-    int target_8;
-    int bestindex_9;
-    int this_loop;
-    int the_temp0;
-    int temp1_2;
+    int free_driver;
+    int weakest_team;
+    int loop;
+    int driver_number_index;
+    int second_driver;
     int value_2;
 
-    this_loop = 0;
+    loop = 0;
     do {
-        target_8 = (rand() * 0x1e) / 0x7fff + 0x1e;
-    } while (drivers[target_8].team <= 0xd);
+        free_driver = (rand() * 0x1e) / 0x7fff + 0x1e;
+    } while (drivers[free_driver].team <= 0xd);
     if (0x4e <= driver) {
     high_scan_loop:
         driver = driver - 1;
@@ -36,29 +36,29 @@ void move_driver_to_team(unsigned char team, int driver, unsigned char seat)
     low_candidate:
         if (driver != 0x4e) {
             value_2 = 0x7fff;
-            for (this_loop = 0; this_loop < 0xd; this_loop = this_loop + 1) {
-                if ((teams[this_loop].control == 0) &&
-                    (drivers[find_driver(this_loop, 0) - 1].season_points <
+            for (loop = 0; loop < 0xd; loop = loop + 1) {
+                if ((teams[loop].control == 0) &&
+                    (drivers[find_driver(loop, 0) - 1].season_points <
                     (unsigned short)value_2)) {
-                    value_2 = drivers[find_driver(this_loop, 0) - 1].season_points;
-                    bestindex_9 = this_loop;
+                    value_2 = drivers[find_driver(loop, 0) - 1].season_points;
+                    weakest_team = loop;
                 }
             }
-            temp1_2 = find_driver(bestindex_9, 1);
-            drivers[temp1_2 - 1].seat = 2;
-            the_temp0 = find_driver(bestindex_9, 0);
-            drivers[the_temp0 - 1].seat = 1;
-            value_2 = find_driver(bestindex_9, 2) - 1;
+            second_driver = find_driver(weakest_team, 1);
+            drivers[second_driver - 1].seat = 2;
+            driver_number_index = find_driver(weakest_team, 0);
+            drivers[driver_number_index - 1].seat = 1;
+            value_2 = find_driver(weakest_team, 2) - 1;
             if (0 <= value_2) {
                 memcpy(&drivers[value_2], &drivers[driver], 0xae);
-                drivers[value_2].team = (unsigned char)bestindex_9;
+                drivers[value_2].team = (unsigned char)weakest_team;
                 drivers[value_2].seat = 0;
             }
         }
     low_done:
         ;
     }
-    swap_driver_records(target_8 + 0x1e, driver);
+    swap_driver_records(free_driver + 0x1e, driver);
     if (drivers[driver].team != 14) {
         drivers[driver].team = team;
         drivers[driver].seat = seat;

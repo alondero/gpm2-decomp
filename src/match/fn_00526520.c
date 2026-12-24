@@ -23,7 +23,7 @@ extern int set_cursor();
 extern int draw_view_car();
 extern int show_pick_focus_car_panel();
 extern int open_two_cars_page();
-extern int send_link_lobby_packet();
+extern int send_go_on();
 
 void tv_coverage_page_action(void)
 {
@@ -37,7 +37,7 @@ void tv_coverage_page_action(void)
     switch (active_control) {
         return;
     case 1:
-        send_link_lobby_packet();
+        send_go_on();
         if (network.mode != 0) {
             send_packet(MSG_COVERAGE, 0, TO_HOST, 0, (int)coverage_flags, 0x27);
             dim_control(1, 1);

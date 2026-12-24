@@ -44,7 +44,7 @@ void show_live_results_page(int context)
         set_start_fuel(0);
         send_team_cars(1);
         wait_for_messages(0x4b0);
-        data = 1;
+        data = PAGE_LIVE_RESULTS;
         send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, &data, 4);
     }
     live_results_context = context;

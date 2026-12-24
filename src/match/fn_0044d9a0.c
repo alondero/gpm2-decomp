@@ -13,7 +13,7 @@ __declspec(dllimport) int __stdcall SetWindowPos(int, int, int, int, int, int, i
 
 int __stdcall message_box_message(int handle, int message, int wparam, int lparam)
 {
-    struct rect area_k;
+    struct rect main_area;
     struct rect the_area;
     int height_k;
     int result;
@@ -28,11 +28,11 @@ int __stdcall message_box_message(int handle, int message, int wparam, int lpara
         }
         return 1;
     case 0x18:
-        GetWindowRect(main_window, (int)&area_k);
+        GetWindowRect(main_window, (int)&main_area);
         GetWindowRect(handle, (int)&the_area);
         width = the_area.right - the_area.left;
         height_k = the_area.bottom - the_area.top;
-        SetWindowPos(handle, 0, (0x280 - width >> 1) + area_k.left, (0x1e0 - height_k >> 1) + area_k.top, 0, 0, 5);
+        SetWindowPos(handle, 0, (0x280 - width >> 1) + main_area.left, (0x1e0 - height_k >> 1) + main_area.top, 0, 0, 5);
         return 0;
     case 2:
         message_box_state = 2;

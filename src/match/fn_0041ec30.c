@@ -40,11 +40,11 @@ void draw_recruitment_row(int row, int redraw)
     int ability;
     int c;
     int this_name;
-    int the_y2;
+    int x_p;
     int the_rowtext;
 
     c = 0x49;
-    the_y2 = 0x99;
+    x_p = 0x99;
     a = 0xe6;
     strcpy(text, (char *)load_text(0x25e4));
     c = c + (row << 4);
@@ -124,7 +124,7 @@ void draw_recruitment_row(int row, int redraw)
         }
     }
     draw_panel_text(the_rowtext, 0x14, c, 0, this_color);
-    draw_panel_text(this_name, the_y2, c, 0, this_color);
+    draw_panel_text(this_name, x_p, c, 0, this_color);
     if (ability < 0) {
         draw_panel_text("???", a, c, 0, this_color);
     }

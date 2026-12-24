@@ -32,10 +32,10 @@ int part_shelf_panel_action(void);
 
 void show_part_shelf_panel(void)
 {
-    int this_scan;
-    int this_second;
+    int scan_2;
+    int part;
 
-    this_second = 0;
+    part = 0;
     open_panel((&component_names)[page_choice_3], 0x140, 0x180, 0, draw_part_shelf_panel,
         part_shelf_panel_action);
     panel_y = panel_y - 8;
@@ -43,18 +43,18 @@ void show_part_shelf_panel(void)
     add_panel_control(0, load_text(0x12f1), 0, 0x156, 2, 99, 1, 0, 0x1000);
     add_panel_control(0, load_text(0x1ef3), 0, 0x156, 2, 0x6c, 1, 0, 0x2000);
     marked_part = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0, 2);
-    for (this_scan = 0; this_scan < 0x10; this_scan++) {
-        if (teams[page_choice_1].part_owned[page_choice_3][this_scan] == marked_part) {
+    for (scan_2 = 0; scan_2 < 0x10; scan_2++) {
+        if (teams[page_choice_1].part_owned[page_choice_3][scan_2] == marked_part) {
             break;
         }
     }
-    marked_part = this_scan;
-    for (; this_second < 0x10; this_second = this_second + 1) {
-        if ((parts[page_choice_3 * 0x10 + this_second].cost >= 0) &&
-            (teams[player_team].part_owned[page_choice_3][this_second] != 16)) {
-            add_panel_drag_hotspot(teams[player_team].part_owned[page_choice_3][this_second],
-                ((this_second & 3) * 0x45 + 0xb6) - panel_x,
-                part_shelf_y[this_second >> 2] - panel_y, 0x42, 0x44);
+    marked_part = scan_2;
+    for (; part < 0x10; part = part + 1) {
+        if ((parts[page_choice_3 * 0x10 + part].cost >= 0) &&
+            (teams[player_team].part_owned[page_choice_3][part] != 16)) {
+            add_panel_drag_hotspot(teams[player_team].part_owned[page_choice_3][part],
+                ((part & 3) * 0x45 + 0xb6) - panel_x,
+                part_shelf_y[part >> 2] - panel_y, 0x42, 0x44);
         }
         else {
         }

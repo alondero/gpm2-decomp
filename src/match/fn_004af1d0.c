@@ -52,7 +52,7 @@ int read_link_game(int file)
     short data_p;
     short size_9;
     int p;
-    short link_flag;
+    short the_format;
     char player_name_6[52];
     short c;
 
@@ -65,7 +65,7 @@ int read_link_game(int file)
     else {
         strcpy((int)loaded_file_header, (int)text_9);
         _lread(file, (int)&c, 2);
-        _lread(file, (int)&link_flag, 2);
+        _lread(file, (int)&the_format, 2);
         _lread(file, (int)&c, 2);
         data_p = c;
         _lread(file, (int)&size_9, 2);
@@ -96,7 +96,7 @@ int read_link_game(int file)
             }
         }
         if (network.player == 0 && network.players >= 3) {
-            if (link_flag == 0) {
+            if (the_format == 0) {
                 for (c = 0; c < 4; c++) {
                     new_places_2[c] = -1;
                     this_name_found[c] = 0;

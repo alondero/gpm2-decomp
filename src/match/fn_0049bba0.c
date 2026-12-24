@@ -8,6 +8,7 @@
 #include "chassis.h"
 #include "driver.h"
 #include "team.h"
+#include "race_action.h"
 
 extern char weather_now;
 extern char car_incident[];
@@ -35,7 +36,7 @@ extern int rand();
 
 void wear_car(int car)
 {
-    int count_8;
+    int wear_4;
     int the_wing_wear;
     int component_8;
     int wear_limit;
@@ -49,17 +50,17 @@ void wear_car(int car)
 
     the_team = cars[car].team;
     other_seat = cars[car].seat;
-    count_8 = 0;
+    wear_4 = 0;
     the_tyre_set = &cars[car].tyres[cars[car].tyre_set];
     car_chassis_8 = &chassis[the_team][other_seat];
     if (cars[car].laps_since_pit == -1) {
     }
     else {
-        count_8 = tyre_wear(the_tyre_set->compound, car);
+        wear_4 = tyre_wear(the_tyre_set->compound, car);
         setting_difference_6 = (char)cars[car].tyre_use - 0x17;
         if (setting_difference_6 > 0) {
             if (rand() * 0x17 / 0x7fff < setting_difference_6) {
-                count_8++;
+                wear_4++;
             }
             cars[car].stability = cars[car].stability + setting_difference_6 / 0xa + 1;
             if (tyre_temperature_level(car) == 2) {
@@ -70,7 +71,7 @@ void wear_car(int car)
             if (setting_difference_6 < 0) {
                 setting_difference_6 = 0x17 - (char)cars[car].tyre_use;
                 if (rand() * 0x17 / 0x7fff < setting_difference_6) {
-                    count_8 >>= 1;
+                    wear_4 >>= 1;
                 }
                 cars[car].stability = cars[car].stability - setting_difference_6 / 0xc;
                 if (tyre_temperature_level(car) == -2) {
@@ -102,7 +103,7 @@ void wear_car(int car)
             plan_incident(car, 0xc);
         }
         if (cars[car].laps_since_pit >= 0 && (session_type != 5 || cars[car].lap > 1)) {
-            if (the_tyre_set->condition < count_8) {
+            if (the_tyre_set->condition < wear_4) {
                 the_tyre_set->condition = 0;
                 cars[car].incident_point = rand() * (track_points - 4) / 0x7fff + 2;
                 cars[car].pit_wish = 0x64;
@@ -110,7 +111,7 @@ void wear_car(int car)
                 report_car_incident(car, car, 0x68, 0);
             }
             else {
-                the_tyre_set->condition = the_tyre_set->condition - count_8;
+                the_tyre_set->condition = the_tyre_set->condition - wear_4;
             }
             if (the_tyre_set->condition < 0xa && rand() * 0xa / 0x7fff == 0 && (race_flags & 8) == 0) {
                 play_commentary(0x42, 0, 0xc, drivers[cars[car].driver].id, 0, 0, 0);
@@ -137,35 +138,35 @@ void wear_car(int car)
                 }
             }
         }
-        if (cars[car].fuel_laps <= 0 && cars[car].state != 0x84 && cars[car].state != 0x85 && cars[car].state != 0x86 && ((session_type == 5 && cars[car].lap < cars[car].lap_target) || session_type != 5)) {
+        if (cars[car].fuel_laps <= 0 && cars[car].state != CAR_IN_PIT_LANE && cars[car].state != CAR_IN_PIT && cars[car].state != CAR_IN_PITS_UNUSED && ((session_type == 5 && cars[car].lap < cars[car].lap_target) || session_type != 5)) {
             cars[car].fuel_laps = 0;
-            cars[car].state = 0x82;
+            cars[car].state = CAR_OUT;
             *(char *)(car_incident + car) = 2;
             report_car_incident(car, car, 0x6a, 0);
             update_race_panel(0xffff, 1);
             if (network.mode != 0) {
-                send_car_action(1, car, 0x70, cars[car].state, cars[car].status);
+                send_car_action(1, car, ACTION_CAR_STATE, cars[car].state, cars[car].status);
             }
         }
         for (component_8 = 0; component_8 < 0x13; component_8++) {
             if (part_can_fail(the_team, other_seat, component_8) != 0) {
                 condition = &chassis[the_team][other_seat].condition[component_8];
-                count_8 = 0;
+                wear_4 = 0;
                 if (component_8 <= 7) {
                     this_part = fitted_part(the_team, other_seat, component_8, 0, 2);
                     if (rand() * 5 / 0x7fff == 0) {
-                        count_8 = 1;
+                        wear_4 = 1;
                         if (rand() * 0xe6 / 0x7fff < 0x64 - this_part * 6) {
-                            count_8 = 2;
+                            wear_4 = 2;
                         }
                     }
                 }
                 else {
                     if (component_8 >= 0xb && rand() * 0xd / 0x7fff == 0) {
-                        count_8 = 1;
+                        wear_4 = 1;
                     }
                 }
-                if (*condition - count_8 <= 0) {
+                if (*condition - wear_4 <= 0) {
                     if (teams[cars[car].team].control != 1) {
                         *condition = rand() * 0x32 / 0x7fff + 0x14;
                     }
@@ -176,7 +177,7 @@ void wear_car(int car)
                     }
                 }
                 else {
-                    *condition = *condition - count_8;
+                    *condition = *condition - wear_4;
                     if (*condition < 0x19 && teams[cars[car].team].control == 1) {
                         if (component_8 <= 7) {
                             report_car_incident(car, car, 0x74, component_8);
@@ -192,7 +193,7 @@ void wear_car(int car)
             chassis[the_team][other_seat].laps_used[component_8]++;
         }
         FUN_0049d630(car);
-        if (cars[car].state != 0x84) {
+        if (cars[car].state != CAR_IN_PIT_LANE) {
             update_race_panel(0x18, 1);
             if (teams[cars[car].team].control == 1 && cars[car].laps_since_pit >= 1) {
                 add_car_out(car, 0x1c, 0);
@@ -276,9 +277,9 @@ void wear_car(int car)
             }
         }
         if (session_type != 4) {
-            count_8 = 0;
+            wear_4 = 0;
             if (car_chassis_8->front_wing == 0 || car_chassis_8->rear_wing == 0) {
-                count_8 = 0x11;
+                wear_4 = 0x11;
                 car_chassis_8->set_up_faults |= 0x80;
             }
             the_wing_wear = car_chassis_8->tyre_pressure;
@@ -290,30 +291,30 @@ void wear_car(int car)
             }
             if (the_wing_wear < 0xa) {
                 car_chassis_8->set_up_faults |= 4;
-                count_8 = 0xc;
+                wear_4 = 0xc;
             }
             else {
                 if (the_wing_wear > 0xaa) {
                     car_chassis_8->set_up_faults |= 8;
-                    count_8 = 0xc;
+                    wear_4 = 0xc;
                 }
             }
             if (car_chassis_8->brake_balance > 0x50) {
-                count_8 = 0xc;
+                wear_4 = 0xc;
                 car_chassis_8->set_up_faults |= 2;
             }
             else {
                 if (car_chassis_8->brake_balance < 0x1e) {
-                    count_8 = 0xc;
+                    wear_4 = 0xc;
                     car_chassis_8->set_up_faults |= 2;
                 }
             }
             if (cars[car].fuel_laps == 0) {
                 car_chassis_8->set_up_faults |= 0x100;
-                count_8 = 2;
+                wear_4 = 2;
             }
-            if (count_8 != 0) {
-                plan_incident(car, count_8);
+            if (wear_4 != 0) {
+                plan_incident(car, wear_4);
             }
         }
     }

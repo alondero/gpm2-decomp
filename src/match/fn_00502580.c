@@ -11,6 +11,6 @@ void tell_players_ready()
 {
     struct network_question header;
 
-    header.kind = 1;
+    header.kind = QUESTION_ARE_YOU_THERE;
     start_network_transfer(TO_OTHERS, 0, &header, finish_network_transfer);
 }

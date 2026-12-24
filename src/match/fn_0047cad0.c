@@ -20,7 +20,7 @@ int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigne
 
 void draw_merchandise_income(int redraw)
 {
-    unsigned int mm_6;
+    unsigned int races_left;
     int g;
     int this_amount;
     int i;
@@ -28,14 +28,14 @@ void draw_merchandise_income(int redraw)
     this_amount = 0;
     for (i = 0; i < 0x14; i = i + 1) {
         if (teams[player_team].goods_state[i] < 0x1a) {
-            mm_6 = (unsigned int)rules.races_in_season - (int)race_index;
-            if ((int)(unsigned int)teams[player_team].goods_races_left[i] > (int)mm_6) {
+            races_left = (unsigned int)rules.races_in_season - (int)race_index;
+            if ((int)(unsigned int)teams[player_team].goods_races_left[i] > (int)races_left) {
             }
             else {
-                mm_6 = (unsigned int)teams[player_team].goods_races_left[i];
+                races_left = (unsigned int)teams[player_team].goods_races_left[i];
             }
             this_amount = teams[player_team].goods_value[i] /
-                (unsigned int)teams[player_team].goods_races[i] * mm_6 + this_amount;
+                (unsigned int)teams[player_team].goods_races[i] * races_left + this_amount;
         }
     }
     if (redraw != 0) {

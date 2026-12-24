@@ -37,12 +37,12 @@ void line_up_grid(void)
     laps_to_run = session_track.laps;
     for (the_grid_slot = 0; the_grid_slot < 0x1a; the_grid_slot++) {
         for (car_a = 0; car_a < 0x27; car_a++) {
-            if (cars[car_a].grid_slot == the_grid_slot && cars[car_a].status < 8) {
+            if (cars[car_a].grid_slot == the_grid_slot && cars[car_a].status < STATUS_NOT_RUNNING) {
                 break;
             }
         }
         if (car_a < 0x27) {
-            if (cars[car_a].status != 5 && cars[car_a].status < 8) {
+            if (cars[car_a].status != STATUS_RACE && cars[car_a].status < STATUS_NOT_RUNNING) {
             }
             team_transport[cars[car_a].team].cars_sent_out++;
             the_count++;

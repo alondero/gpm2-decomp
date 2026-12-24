@@ -16,13 +16,13 @@ void draw_car_on_course(unsigned int car, int show)
     int y;
     int x;
 
-    if ((((cars[car].state != 0x87) &&
-        (cars[car].state != 0x82)) &&
-        (cars[car].state != 0x8d)) &&
-        (cars[car].state != 0x8e)) {
-        if (((cars[car].state == 0x84) ||
-            (cars[car].state == 0x86)) ||
-            (cars[car].state == 0x85)) {
+    if ((((cars[car].state != CAR_FINISHED) &&
+        (cars[car].state != CAR_OUT)) &&
+        (cars[car].state != CAR_IN_GARAGE)) &&
+        (cars[car].state != CAR_NOT_IN_SESSION)) {
+        if (((cars[car].state == CAR_IN_PIT_LANE) ||
+            (cars[car].state == CAR_IN_PITS_UNUSED)) ||
+            (cars[car].state == CAR_IN_PIT)) {
             x = (course.pit_points[cars[car].pit_position].x *
                 0x10b) / 0x280 + 0x18;
             y = (course.pit_points[cars[car].pit_position].y *

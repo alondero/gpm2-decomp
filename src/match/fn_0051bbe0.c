@@ -16,7 +16,7 @@ extern unsigned char players_on_results;
 void send_packet();
 void stop_page_timer();
 void load_file();
-void send_link_lobby_packet();
+void send_go_on();
 void load_slider_picture();
 void open_two_cars_page();
 void open_race_page();
@@ -36,7 +36,7 @@ void live_results_page_action(void)
         stop_page_timer();
         load_file("tinycars.edy", scratch_buffer, 0x5a68);
         if (page_context == 1) {
-            send_link_lobby_packet();
+            send_go_on();
             if (two_cars_view_on != 0) {
                 load_slider_picture();
                 open_two_cars_page();

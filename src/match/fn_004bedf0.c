@@ -23,15 +23,15 @@ void renew_computer_teams(void)
     unsigned char *this_cursor;
     int this_outer;
     unsigned char the_team;
-    int random_row_2;
+    int component_k;
     int this_count;
-    int the_random_rear;
-    int selector_2;
+    int component;
+    int driver_2;
     unsigned char the_flags[16];
     int dead_3[9];
-    int position_8;
+    int part_index;
     unsigned char this_input[16];
-    int random_front_2;
+    int other_team;
 
     this_cursor = this_input;
     dead_3[0] = 3;
@@ -55,31 +55,31 @@ void renew_computer_teams(void)
         name_chassis(the_team, 0);
         name_chassis(the_team, 1);
         name_chassis(the_team, 2);
-        for (selector_2 = 0; selector_2 < (int)(9 - (unsigned int)teams[the_team].quality);
-            selector_2 = selector_2 + 1) {
-            random_row_2 = rand() * 0x13 / 0x7fff;
-            position_8 = (int)newest_part(the_team, random_row_2);
-            if (position_8 < (int)((unsigned char)(&part_count)[random_row_2] - 1)) {
-                position_8 = position_8 + 1;
-                teams[the_team].part_owned[random_row_2][position_8] = (unsigned char)position_8;
+        for (driver_2 = 0; driver_2 < (int)(9 - (unsigned int)teams[the_team].quality);
+            driver_2 = driver_2 + 1) {
+            component_k = rand() * 0x13 / 0x7fff;
+            part_index = (int)newest_part(the_team, component_k);
+            if (part_index < (int)((unsigned char)(&part_count)[component_k] - 1)) {
+                part_index = part_index + 1;
+                teams[the_team].part_owned[component_k][part_index] = (unsigned char)part_index;
             }
         }
-        for (selector_2 = 0; selector_2 < 0x4e; selector_2 = selector_2 + 1) {
-            if (((drivers[selector_2].team == the_team) &&
-                (drivers[selector_2].seat < 2)) &&
-                (0x27 < drivers[selector_2].age)) {
-                the_flags[the_team] = ((drivers[selector_2].seat + 1)) | the_flags[the_team];
+        for (driver_2 = 0; driver_2 < 0x4e; driver_2 = driver_2 + 1) {
+            if (((drivers[driver_2].team == the_team) &&
+                (drivers[driver_2].seat < 2)) &&
+                (0x27 < drivers[driver_2].age)) {
+                the_flags[the_team] = ((drivers[driver_2].seat + 1)) | the_flags[the_team];
             }
         }
     }
     give_teams_parts();
     give_computer_assistants();
-    selector_2 = team_in_position(0xc);
-    if (teams[selector_2].control == 0) {
-        random_front_2 = rand() * 0xd / 0x7fff;
-        the_random_rear = rand() * 0x1c / 0x7fff;
-        if (0 < ((int)teams[random_front_2].security_adviser + 1) * rand() / 0x7fff) {
-            copy_better_parts(random_front_2, selector_2, the_random_rear);
+    driver_2 = team_in_position(0xc);
+    if (teams[driver_2].control == 0) {
+        other_team = rand() * 0xd / 0x7fff;
+        component = rand() * 0x1c / 0x7fff;
+        if (0 < ((int)teams[other_team].security_adviser + 1) * rand() / 0x7fff) {
+            copy_better_parts(other_team, driver_2, component);
         }
     }
 }

@@ -7,6 +7,7 @@
 #include "text.h"
 #include "control.h"
 #include "chassis.h"
+#include "race_action.h"
 
 extern short page_context;
 extern int page_choice_1;
@@ -83,7 +84,7 @@ void driver_aids_page_action(void)
             leave_car_pages();
         }
         else if (page_context == 5) {
-            send_race_action(0, page_choice_1 * 3 + page_choice_2, 9,
+            send_race_action(0, page_choice_1 * 3 + page_choice_2, ACTION_DRIVER_AIDS,
                 chassis[page_choice_1][page_choice_2].driver_aids, 0);
             open_pit_stops_page((int)player_team, page_choice_2, 0);
         }
@@ -126,7 +127,7 @@ void driver_aids_page_action(void)
                 if ((network.mode != 0) && (page_context == 0)) {
                     car = page_choice_1 * 3 + page_choice_2;
                     the_driver_aids = chassis[page_choice_1][page_choice_2].driver_aids;
-                    send_car_action(0, car, 0xca, the_driver_aids, 0);
+                    send_car_action(0, car, ACTION_DRIVER_AIDS_IN_GARAGE, the_driver_aids, 0);
                 }
             }
         }

@@ -5,6 +5,7 @@
 #include "part.h"
 #include "control.h"
 #include "team.h"
+#include "race_action.h"
 
 extern short page_context;
 extern unsigned int kept_choice;
@@ -45,12 +46,12 @@ void pick_internal_part_panel_action(void)
             unsaved_changes = 1;
             if ((network.mode != 0) && ((network.player != 0) && (page_context == 5))) {
                 car_2 = page_choice_1 * 3 + page_choice_2;
-                send_race_action(0, car_2, 6, page_choice_3, the_part);
+                send_race_action(0, car_2, ACTION_FIT_PART, page_choice_3, the_part);
             }
             else {
                 if ((network.mode != 0) && (page_context == 0)) {
                     car_2 = page_choice_1 * 3 + page_choice_2;
-                    send_car_action(0, car_2, 0xc9, page_choice_3, the_part);
+                    send_car_action(0, car_2, ACTION_FIT_PART_IN_GARAGE, page_choice_3, the_part);
                 }
             }
         }

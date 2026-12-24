@@ -13,14 +13,14 @@ int team_car(int seat, int team)
     this_other_car = focus_car;
     this_car = 0;
     this_car = team * 3 + seat;
-    if (cars[this_car].state == 0x8e || cars[this_car].status >= 8) {
+    if (cars[this_car].state == CAR_NOT_IN_SESSION || cars[this_car].status >= STATUS_NOT_RUNNING) {
         return focus_car;
     }
     else {
         return this_car;
     }
     for (; this_car < 0x27; this_car++) {
-        if (cars[this_car].team == team && cars[this_car].seat == seat && cars[this_car].state != 0x8e) {
+        if (cars[this_car].team == team && cars[this_car].seat == seat && cars[this_car].state != CAR_NOT_IN_SESSION) {
             return this_car;
         }
     }

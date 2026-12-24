@@ -734,6 +734,48 @@ def named_by_hand(text, given):
     return replaced(rename_members(text, function, fields), changes), {**changes, **fields}
 
 
+# Words that name the same thing as a meaning, or one part or one use of it.
+SYNONYMS = {
+    "x": {"left", "right", "xpos", "position", "baseline", "chain"}, "y": {"top", "bottom", "line", "row", "position", "base"},
+    "left": {"x"}, "top": {"y"}, "underline_x": {"x"}, "rect": {"area", "window_rect", "client_rect"}, "amount": {"x", "y", "cost"},
+    "text": {"line", "name", "message", "label", "number", "title", "sign", "picture", "money", "digits", "question"},
+    "name": {"text", "file", "path", "driver", "country"}, "trimmed": {"text", "name", "country", "manager", "sponsor"},
+    "title": {"text", "message"}, "first": {"text", "name"}, "second": {"text", "name"}, "file_name": {"text"}, "new_name": {"text"},
+    "session_name": {"text", "name"}, "lparam": {"text", "line"}, "handle": {"window", "target"}, "target": {"player"}, "window": {"target"},
+    "number": {"count"}, "size": {"length", "count", "chunk"}, "time": {"minutes", "seconds", "fraction", "gap", "lap_time"},
+    "data": {"packet", "text", "name", "page", "question", "answer", "message", "score", "block", "lparam"},
+    "minutes": {"count"}, "seconds": {"count"}, "absent": {"amount"}, "touched": {"count"}, "kind": {"story", "action"}, "team_total": {"count"},
+    "place": {"row"}, "picture": {"row", "place"}, "position": {"rank", "place"}, "condition": {"wear"}, "file": {"handle"}, "stream": {"file"},
+    "table": {"order"}, "teams": {"team"}, "team": {"teams"}, "country": {"table"}, "assistants": {"assistant"}, "tyres": {"tyre_set"}, "buffer": {"gap", "format"},
+    "size_of_difference": {"distance"}, "screen": {"position"}, "livery": {"helmet"}, "value": {"line", "item", "row"}, "old_x": {"left"},
+    "other_subject": {"races"}, "part_allocation": {"value"}, "control": {"mode"}, "line_progress": {"price"},
+}
+# Names that say how a variable is used and claim no meaning.
+NEUTRAL = {"value", "result", "counter", "swap", "flag", "unread", "index", "buffer", "first", "second", "third", "saved", "cursor", "roll", "object", "pointer", "size", "data", "table"}
+
+
+def conflicts(meanings, exceptions=()):
+    """[(function, local, meaning)] of the locals whose name states a meaning that other evidence contradicts.
+
+    A name such as i, value or result claims nothing. A name that is itself a meaning somewhere in the program
+    (driver, width) does, and it misleads when this variable indexes teams or holds a place on the screen.
+    """
+    vocabulary = {role.lstrip("#") for roles in meanings.roles.values() for role in roles.values()} - NEUTRAL
+    found = []
+    for name, item in sorted(meanings.evidence.items()):
+        for local, _ in item.function.locals:
+            role = meanings.roles[name].get(local, "#")
+            form = NUMBERED.fullmatch(local)
+            base = (form[1] or form[2]) if form else local
+            again = NUMBERED.fullmatch(base)
+            base = (again[1] or again[2]) if again else base
+            if role.startswith("#") or role in NEUTRAL or base not in vocabulary or base in SYNONYMS.get(role, ()) or set(base.split("_")) & set(role.split("_")):
+                continue
+            if (name, local) not in exceptions:
+                found.append((name, local, role))
+    return found
+
+
 def all_meanings():
     return Meanings([path.read_text(encoding="utf-8") for path in match.source_files()])
 
@@ -742,8 +784,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("addresses", nargs="*", help="functions to explain")
     parser.add_argument("--missing", action="store_true", help="list called functions with unnamed parameters, most called first")
+    parser.add_argument("--conflicts", action="store_true", help="list locals whose name states another meaning than the evidence")
     arguments = parser.parse_args(argv)
     meanings = all_meanings()
+    if arguments.conflicts:
+        for name, local, role in conflicts(meanings):
+            print("%-36s %-24s holds %s" % (name, local, role))
     if arguments.missing:
         calls = collections.Counter(callee for item in meanings.evidence.values() for callee in {name for name, _ in item.passes})
         for name, count in calls.most_common():

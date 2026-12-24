@@ -17,7 +17,7 @@ void send_packet();
 void set_cursor();
 void return_to_race_page();
 void open_two_cars_page();
-void send_link_lobby_packet();
+void send_go_on();
 
 void race_list_page_action(void)
 {
@@ -36,7 +36,7 @@ void race_list_page_action(void)
             open_two_cars_page();
         } else {
             load_file("tinycars.edy", scratch_buffer, 0x5a68);
-            send_link_lobby_packet();
+            send_go_on();
             return_to_race_page();
         }
         break;

@@ -5,6 +5,7 @@
 #include "track.h"
 #include "car.h"
 #include "team.h"
+#include "race_action.h"
 
 extern short race_team;
 extern short focus_car;
@@ -88,7 +89,7 @@ void set_up_session(void)
             weather_now = target_weather;
         }
         if (((network.mode != 0) && (network.player == 0)) && ((race_flags & 8) == 0)) {
-            send_car_action(1, 0, 0x66, (int)target_weather, (int)weather_now);
+            send_car_action(1, 0, ACTION_WEATHER, (int)target_weather, (int)weather_now);
             wait_for_network(0x5dc);
         }
         place_cars(0);

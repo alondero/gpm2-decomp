@@ -13,9 +13,9 @@ unsigned int sponsor_offer(int team, int sponsor, int zone)
     int this_dead;
     unsigned int the_percent;
     unsigned int the_value;
-    int this_zero;
+    int the_team;
 
-    this_zero = 0;
+    the_team = 0;
     this_dead = 0;
     the_value = (unsigned int)(the_weights[zone_class[zone]] *
         sponsors[sponsor].budget) / 100;
@@ -30,7 +30,7 @@ unsigned int sponsor_offer(int team, int sponsor, int zone)
             interest_wanted[sponsors[sponsor].wealth];
         the_percent = the_percent < 100 ? the_percent : 100;
     }
-    if ((teams[this_zero].scenario == 3) && (the_percent < 10)) {
+    if ((teams[the_team].scenario == 3) && (the_percent < 10)) {
         the_percent = 10;
     }
     the_value = the_value * the_percent;

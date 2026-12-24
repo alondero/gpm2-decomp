@@ -8,7 +8,7 @@ int part_name(int team, int seat, int component, int name_number, int *part);
 
 int part_can_be_changed(int first, int second, int index)
 {
-    int local;
+    int part;
 
     if (!component_has_choice(index))
     {
@@ -16,16 +16,16 @@ int part_can_be_changed(int first, int second, int index)
     }
     else if (index == 0x11)
     {
-        part_name(first, second, index, 0, &local);
-        if (local == 0)
+        part_name(first, second, index, 0, &part);
+        if (part == 0)
         {
             return 0;
         }
     }
     else if (index == 0xf)
     {
-        part_name(first, second, index, 0, &local);
-        if ((int)part_count[index] - 1 == local)
+        part_name(first, second, index, 0, &part);
+        if ((int)part_count[index] - 1 == part)
         {
             return 0;
         }

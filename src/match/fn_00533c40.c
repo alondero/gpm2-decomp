@@ -4,7 +4,7 @@
 
 int send_packet();
 
-void send_view_9()
+void send_wait()
 {
     struct {
         int page;
@@ -12,7 +12,7 @@ void send_view_9()
     } page_packet;
 
     if (network.mode != 0) {
-        page_packet.page = 9;
+        page_packet.page = PAGE_WAIT;
         page_packet.value = 0;
         send_packet(MSG_SHOW_PAGE, 0, TO_OTHERS, 0, &page_packet.page, 8);
     }

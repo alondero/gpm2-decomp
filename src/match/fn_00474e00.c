@@ -7,16 +7,16 @@ int strcpy();
 
 void currency_amount_text(int amount, char *text)
 {
-    char the_buffer[52];
-    char the_currency;
+    char money[52];
+    char this_currency;
 
-    the_currency = '$';
+    this_currency = '$';
     if (currency_choice == 1) {
-        the_currency = -0x5d;
+        this_currency = -0x5d;
     }
     else if (currency_choice == 2) {
-        the_currency = 'Y';
+        this_currency = 'Y';
     }
-    sprintf(the_buffer, "%c %ld", (int)the_currency, amount);
-    strcpy(text, the_buffer);
+    sprintf(money, "%c %ld", (int)this_currency, amount);
+    strcpy(text, money);
 }
