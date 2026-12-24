@@ -5,7 +5,7 @@
 #include "staff.h"
 #include "team.h"
 
-extern unsigned char testing_costs;
+extern int testing_costs[][21];
 int find_engineer(int team);
 int find_mechanic(int team);
 
@@ -29,9 +29,7 @@ unsigned int cost_of_testing(int team, unsigned int track)
     the_result = the_result + the_sum * 500;
     if ((unsigned int)teams[team].home_circuit != track) {
         the_result = the_result +
-            (unsigned int)(*(int *)(&testing_costs +
-            (unsigned int)teams[team].home_country * 4 +
-            tracks[track].country * 0x54) * the_sum) / 100;
+            (unsigned int)(testing_costs[tracks[track].country][teams[team].home_country] * the_sum) / 100;
     }
     else {
         the_result = the_result / 10;

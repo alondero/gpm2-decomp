@@ -14,7 +14,7 @@ extern int movie_script;
 extern int movie_caption_starts[];
 extern int movie_caption_lines;
 extern int movie_script_frame;
-extern unsigned char movie_caption_text;
+extern char movie_caption_text[][80];
 extern int movie_caption_ends[];
 extern int movie_caption_colours[];
 int atoi();
@@ -37,9 +37,9 @@ parse_header:
     fgets(the_text, 0x62, movie_script);
     movie_caption_lines = atoi(the_text);
     for (; i < movie_caption_lines; i = i + 1) {
-        fgets(&movie_caption_text + i * 0x50, 0x62, movie_script);
-        the_length = strlen(&movie_caption_text + i * 0x50);
-        *(unsigned char *)(the_length + (int)&movie_caption_text - 1 + i * 0x50) = 0;
+        fgets(movie_caption_text[i], 0x62, movie_script);
+        the_length = strlen(movie_caption_text[i]);
+        movie_caption_text[i][the_length - 1] = 0;
         fgets(the_text, 0x62, movie_script);
         movie_caption_starts[i] = atoi(the_text);
         fgets(the_text, 0x62, movie_script);

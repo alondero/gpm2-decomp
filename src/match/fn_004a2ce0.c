@@ -7,16 +7,14 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern short track_points;
 extern int show_page();
-extern short focus_car;
-extern int start_session();
 extern int panel_control;
+extern int start_session();
 extern char ui_mode;
 extern int mouse_y;
-extern char track_path_y[];
+extern short track_path_y[];
+extern short focus_car;
 extern int active_control;
 extern short track_path[];
 extern short car_count;
@@ -28,11 +26,11 @@ extern int save_or_load_grid();
 void grid_editor_page_action(void)
 {
     int flag_a;
-    int unread_9;
+    struct map_point place;
     int car;
     int track_position_2;
     int unread;
-    struct map_point place;
+    int unread_9;
     int count;
     int place_x;
 
@@ -146,7 +144,7 @@ void grid_editor_page_action(void)
         track_position_2 = 2;
         unread = 0x3e7;
         for (; track_points > track_position_2; track_position_2 += 2) {
-            if (track_path[track_position_2] - 2 <= cars[focus_car].x && cars[focus_car].y >= *(short *)(track_path_y + track_position_2 * 2) - 2 && cars[focus_car].x <= track_path[track_position_2] + 2 && *(short *)(track_path_y + track_position_2 * 2) + 2 >= cars[focus_car].y) {
+            if (track_path[track_position_2] - 2 <= cars[focus_car].x && track_path[track_position_2 + 1] - 2 <= cars[focus_car].y && cars[focus_car].x <= track_path[track_position_2] + 2 && track_path[track_position_2 + 1] + 2 >= cars[focus_car].y) {
                 cars[focus_car].track_position = track_position_2;
                 flag_a = 1;
                 break;
@@ -170,7 +168,7 @@ void grid_editor_page_action(void)
     case 0x1a:
         cars[focus_car].track_position = cars[focus_car].track_position + 2;
         cars[focus_car].x = track_path[cars[focus_car].track_position];
-        cars[focus_car].y = *(short *)(track_path_y + cars[focus_car].track_position * 2);
+        cars[focus_car].y = track_path_y[cars[focus_car].track_position];
         flag_a = 1;
         break;
     case 8:
@@ -201,7 +199,7 @@ void grid_editor_page_action(void)
     }
     if (flag_a != 0) {
         cars[focus_car].x = track_path[cars[focus_car].track_position];
-        cars[focus_car].y = *(short *)(track_path_y + cars[focus_car].track_position * 2);
+        cars[focus_car].y = track_path_y[cars[focus_car].track_position];
         place = point_beside_car(focus_car, cars[focus_car].lane_offset);
         cars[focus_car].x = place.x;
         cars[focus_car].y = place.y;

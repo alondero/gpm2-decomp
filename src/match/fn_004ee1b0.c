@@ -4,10 +4,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "movie.h"
 
 extern int wanted_music;
 extern int movie_file;
-extern int movie;
+extern struct movie_header *movie;
 extern int movie_played_to_end;
 extern int movie_last_frame;
 extern int movie_frame;
@@ -22,7 +23,7 @@ void movie_step(void)
         if (movie_loops != 0) {
             movie_frame = 1;
             skip_first_movie_frame();
-            _llseek(movie_file, *(LONG *)(movie + 0x54), 0);
+            _llseek(movie_file, movie->second_frame, 0);
             next_movie_frame();
         }
         else {

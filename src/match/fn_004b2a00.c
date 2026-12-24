@@ -29,7 +29,7 @@ int expand_block(void)
             run = file_input_buffer[this_count];
             this_count++;
             for (i = 0; (unsigned int)run > i; i++) {
-                file_output_buffer[count] = *(char *)(file_input_buffer + this_count);
+                file_output_buffer[count] = file_input_buffer[this_count];
                 this_count++;
                 count++;
             }

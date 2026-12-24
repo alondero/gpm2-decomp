@@ -11,6 +11,7 @@
 #include "supplier.h"
 #include "track.h"
 #include "transport.h"
+#include "numbered_part.h"
 
 extern char last_grand_prix[];
 extern char news_page_stories[];
@@ -23,7 +24,6 @@ extern char session_type[];
 extern char shown_cars[];
 extern char race_index[];
 extern char season_number[];
-extern char numbered_part_names[];
 extern char player_team[];
 extern char game_settings[];
 extern char shown_news_count[];
@@ -68,7 +68,7 @@ int write_game_data(int file)
     if (_lwrite(file, (int)security_firms, 0xd8) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)numbered_part_names, 0x154) == -1) {
+    if (_lwrite(file, (int)numbered_parts, 0x154) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)current_track.name, 0x94) == -1) {

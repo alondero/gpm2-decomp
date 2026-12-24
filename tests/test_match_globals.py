@@ -37,3 +37,7 @@ def test_text_and_members_stay():
 def test_the_sign_is_tried_when_stores_hide_it():
     text = SOURCE % ("char flags[]", "*(char *)(flags + i) = 0; *(char *)(flags + 1) = 1; use(*(unsigned char *)(flags + i));")
     assert SOURCE % ("unsigned char flags[]", "flags[i] = 0; flags[1] = 1; use(flags[i]);") in match_globals.proposals(text)
+
+
+def test_no_table_is_read_through_a_cast_or_one_element():
+    assert match_globals.left() == []

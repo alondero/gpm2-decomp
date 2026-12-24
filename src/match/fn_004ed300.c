@@ -1,12 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ed300.
 
+#include "movie.h"
 extern unsigned int movie_picture;
 extern short movie_frame_time;
 extern unsigned int movie_loops;
-extern unsigned char movie_header;
-extern unsigned short movie_header_width;
-extern unsigned short movie_header_height;
+extern struct movie_header movie_header;
 extern unsigned int movie_finished_call;
 extern unsigned int movie_pixels;
 extern unsigned int movie_frame;
@@ -19,13 +18,13 @@ extern unsigned int movie_y;
 extern unsigned int movie_last_frame;
 extern unsigned int movie_height;
 extern unsigned int window_dc;
-extern unsigned int movie;
+extern struct movie_header *movie;
 extern unsigned short unread_movie_number_1;
 extern unsigned short unread_movie_number_2;
 extern unsigned int movie_played_to_end;
 extern unsigned int movie_flags;
 int start_movie_timer(void);
-int open_movie(int buffer, char *text);
+int open_movie(struct movie_header *header, char *text);
 int stop_movie(int run_callback);
 int next_movie_frame(void);
 int open_movie_script(char *name);
@@ -66,10 +65,10 @@ play_movie(char *name, unsigned int script, int rate, unsigned int x, unsigned i
         movie_x = 0;
         movie_y = 0;
         movie_picture = movie_pixels;
-        movie_width = (unsigned int)movie_header_width;
-        movie_height = (unsigned int)movie_header_height;
+        movie_width = (unsigned int)movie_header.width;
+        movie_height = (unsigned int)movie_header.height;
         movie = &movie_header;
-        movie_last_frame = (unsigned int)*(unsigned short *)((char *)movie + 6);
+        movie_last_frame = (unsigned int)movie->frames;
         if (_stricmp(name, "flis\\6b.fli") == 0) {
             movie_last_frame = 0x27;
         }

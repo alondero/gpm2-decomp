@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005072d0.
 
-#include "packet.h"
-#include "network_state.h"
 #include "question.h"
 #include "message_type.h"
+#include "packet.h"
+#include "kept_packet.h"
+#include "network_state.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -12,20 +13,10 @@ extern int unused_2;
 extern int unused_3;
 extern int unused_4;
 extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int unused_12;
-extern unsigned char kept_packet_flags[];
-extern char kept_packet_answered[];
-extern int main_window;
-extern char kept_packet_waiting[];
+extern int chat_centre_on_message;
 extern int chat_to_top_on_message;
 extern int chat_ping_on_message;
-extern int chat_centre_on_message;
+extern int main_window;
 extern int centre_window();
 extern int release_kept_packet();
 extern int send_packet();
@@ -36,13 +27,13 @@ __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
 void link_event(struct packet_header *packet, int *data)
 {
-    struct network_answer *their_answer;
     int list_row;
     int unread_text;
-    struct asked_question *asked;
-    int question;
     struct network_answer this_answer;
+    struct asked_question *asked;
     int unread_data;
+    struct network_answer *their_answer;
+    int question;
 
     unread_text = (int)data;
     question = (int)data;
@@ -66,11 +57,11 @@ void link_event(struct packet_header *packet, int *data)
         }
         return;
     case MSG_KEPT_PACKET_ANSWERED:
-        *(char *)(kept_packet_answered + packet->player + *data * 0x32) = 1;
-        (*(int *)(kept_packet_waiting + *data * 0x32))--;
-        if (*(int *)(kept_packet_waiting + *data * 0x32) == 0) {
+        kept_packets[*data].answered[packet->player] = 1;
+        kept_packets[*data].waiting--;
+        if (kept_packets[*data].waiting == 0) {
             release_kept_packet(*data);
-            if ((kept_packet_flags[*data * 0x32] & 1) != 0) {
+            if ((kept_packets[*data].flags & 1) != 0) {
                 end_closing_dialog();
             }
         }

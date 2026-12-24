@@ -2668,9 +2668,7 @@ title_credits_wait	0x005b0238	next_title_picture shows the credits when it reach
 credits_page_lines	0x005b0240	find_credits_pages, the lines on each page
 credits_page_first	0x005b0310	find_credits_pages, the first line of each page
 movie_frame_time	0x005b03dc	1000 divided by the rate; start_movie_timer
-movie_header	0x005b03f0	open_movie fills it
-movie_header_width	0x005b03f8	play_movie copies it to movie_width
-movie_header_height	0x005b03fa	play_movie copies it to movie_height
+movie_header	0x005b03f0	struct movie_header in movie.h; open_movie fills it
 movie_finished_call	0x005b047c	stop_movie calls it
 movie_pixels	0x005b0480	WinGGetDIBPointer in create_movie_picture
 movie_palette_shift	0x005b04a8	draw_movie_frame sets it to 0 or 2; the palette bytes are shifted by it
@@ -3282,11 +3280,7 @@ link_machine_size	0x0071c8c0	0x46; dde_callback reads four records of it
 outgoing_blocks	0x0054e9b0	write_link_packet, 0x78 bytes each
 incoming_blocks	0x0055dc40	read_serial_link, 0x78 bytes each
 packet_source	0x0055d410	write_link_packet: what add_packet_bytes copies
-kept_packet_is_used	0x0055d430	first member of five records of 50 bytes
-kept_packet_waiting	0x0055d43c	link_event: players that have not answered
-kept_packet_answered	0x0055d444	link_event: one byte for each player
-kept_packet_memory	0x0055d44c	GlobalFree
-kept_packet_flags	0x0055d451	bit 0 closes the dialog when all have answered
+kept_packets	0x0055d430	five records, struct kept_packet in kept_packet.h
 notice_dialog_call	0x0055d5c0	open_notice: notice_dialog
 notice_text	0x0055d5d4	open_notice copies the text here; notice_dialog draws it
 serial_input	0x0055d6a0	read_serial_link
@@ -3317,8 +3311,7 @@ car_was_in_packet	0x00645d13	the same record
 two_cars_first_place	0x0067d9d8	draw_two_cars_panel: the place in the first row
 two_cars_row_cars	0x0067d9da	draw_two_cars_panel: the car in each row
 zone_class_is_open	0x0067dc20	show_sponsor_zones_page: a sponsor can pay for zones of the class; five bytes
-numbered_part_names	0x006b2cd0	"Part %d", 0x22 bytes each; saved, never read
-numbered_part_values	0x006b2cee	the number after each name
+numbered_parts	0x006b2cd0	"Part %d", struct numbered_part; saved, never read
 spare_results	0x006b3380	a second race_finishers; cleared and saved, never read
 spare_news	0x005bb150	a fourth news_list; saved, only its count is cleared
 game_settings	0x00716118	the first 0x132 bytes of a saved game after its version

@@ -3,6 +3,7 @@
 
 #include "packet.h"
 #include "network_state.h"
+#include "serial_link.h"
 
 extern char file_send_is_stored;
 extern int notice_kind;
@@ -29,7 +30,7 @@ void receive_file_over_serial(void)
     int the_owner;
     int cb_7;
     struct packet_header header;
-    int the_state;
+    struct serial_link *link;
 
     the_owner = network.window;
     serial_link_is_busy = 1;
@@ -37,11 +38,11 @@ void receive_file_over_serial(void)
     clear_shown_transfer();
     notice_kind = 1;
     notice_answer = 0;
-    the_state = network.app;
+    link = (struct serial_link *)network.app;
     set_transfer_idle_call(transfer_idle_call);
     cb_7 = (int)notice_dialog;
     transfer_dialog = CreateDialogParamA(0, 0x6d, the_owner, cb_7, 0);
-    this_rr = receive_by_zmodem(*(int *)(the_state + 0x866), 0, transfer_progress_call, 0);
+    this_rr = receive_by_zmodem(link->port, 0, transfer_progress_call, 0);
     DestroyWindow(transfer_dialog);
     serial_link_is_busy = 0;
     file_send_is_stored = 0;

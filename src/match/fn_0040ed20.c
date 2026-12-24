@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040ed20.
 
-extern unsigned char kept_button_x;
+extern unsigned short kept_button_x[];
 extern unsigned char left_out_icon_count;
 extern unsigned char toolbar_choices[];
 extern unsigned char toolbar_choice_is_on[];
@@ -18,8 +18,8 @@ void list_toolbar_icons(void)
     left_out_icon_count = 0;
     icons_on_toolbar = 0;
     for (j = 0; (int)j < 10; j = j + 1) {
-        if (*(unsigned short *)(&kept_button_x + j * 4) != 0xfa) {
-            toolbar_choices[this_count * 2] = (&kept_button_x)[j * 4];
+        if (kept_button_x[j * 2] != 0xfa) {
+            toolbar_choices[this_count * 2] = (unsigned char)kept_button_x[j * 2];
             toolbar_choice_is_on[this_count * 2] = 1;
             this_count = this_count + 1;
             icons_on_toolbar++;

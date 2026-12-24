@@ -4,10 +4,8 @@
 #include "rect.h"
 #include "text.h"
 #include "message_window.h"
+#include "text_metrics.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern struct rect message_text;
 extern int message_letter_width;
 extern int message_text_width;
@@ -21,7 +19,6 @@ extern char message_window_paint[];
 extern int message_text_height;
 extern int message_letter_height;
 extern int message_window_font;
-extern char message_window_metrics[];
 extern struct rect message_first_rectangle;
 extern struct rect message_button;
 extern char text_buffer[];
@@ -157,13 +154,13 @@ int __stdcall message_window_proc(int handle, int message, int wparam, int lpara
     case 5:
         if (wparam == 0 || wparam == 2) {
             dc_2 = GetDC(handle);
-            GetTextMetricsA(dc_2, (int)message_window_metrics);
+            GetTextMetricsA(dc_2, (int)&message_window_metrics);
             low_word_2 = lparam & 0xffff;
             the_high_word = (unsigned int)lparam >> 0x10 & 0xffff;
             sprintf((int)text, load_text(0x12f0));
             GetTextExtentPoint32A(dc_2, (int)text, strlen((int)text), (int)&text_size_8);
             this_text_height = text_size_8.width * 2 + 0x14;
-            SetWindowPos(message_window_button, 0, (low_word_2 - message_button_width) / 2, the_high_word - (*(int *)message_window_metrics + 0xf), this_text_height + 0xa, *(int *)message_window_metrics + 0xa, 4);
+            SetWindowPos(message_window_button, 0, (low_word_2 - message_button_width) / 2, the_high_word - (message_window_metrics.height + 0xf), this_text_height + 0xa, message_window_metrics.height + 0xa, 4);
             ReleaseDC(handle, dc_2);
             return 0;
         }

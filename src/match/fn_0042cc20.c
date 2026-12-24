@@ -11,6 +11,7 @@
 #include "chassis.h"
 #include "driver.h"
 #include "team.h"
+#include "numbered_part.h"
 
 extern short mail_count[];
 extern char session_type;
@@ -22,8 +23,6 @@ extern char team_names[];
 extern short race_index;
 extern char season_number;
 extern char driver_names[];
-extern char numbered_part_names[];
-extern char numbered_part_values[];
 extern short points_for_place[];
 extern unsigned char part_count[];
 extern short current_year;
@@ -184,8 +183,8 @@ void reset_game_data(void)
     security_firms[5].quality = 0;
     security_firms[5].price = 0;
     for (i_18 = 0; i_18 < 0xa; i_18++) {
-        sprintf((int)(numbered_part_names + i_18 * 0x22), "Part %d", i_18);
-        *(int *)(numbered_part_values + i_18 * 0x22) = 0;
+        sprintf((int)numbered_parts[i_18].name, "Part %d", i_18);
+        numbered_parts[i_18].value = 0;
     }
     for (i_18 = 0; i_18 < 0x4e; i_18++) {
         drivers[i_18].pays_to_drive = 0;

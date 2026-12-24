@@ -11,7 +11,7 @@ extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char testing_costs[];
+extern int testing_costs[][21];
 extern int country_names[];
 extern int cost_of_testing();
 extern int draw_shaded_text();
@@ -81,7 +81,7 @@ void draw_circuit_details(int redraw)
     }
     if (page_context == 0) {
         for (j = 0; j < 0x10; j++) {
-            amount_5 = (int)((unsigned int)(*(int *)(testing_costs + (rules.season_tracks[j] << 2) + tracks[the_track].country * 0x54)) + amount_5);
+            amount_5 = (int)((unsigned int)(testing_costs[tracks[the_track].country][rules.season_tracks[j]]) + amount_5);
         }
         k += 0x30;
         draw_shaded_money("", amount_5, 0x1f4, k, 0x6a, 0x700);

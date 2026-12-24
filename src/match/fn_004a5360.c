@@ -20,7 +20,7 @@ extern int control_pictures;
 extern short player_team;
 extern int main_window;
 extern short current_year;
-extern char testing_costs;
+extern int testing_costs[][21];
 extern int control_count;
 int no_key_action();
 int count_assistants(unsigned int team, int role);
@@ -143,8 +143,7 @@ void show_transport_page(void)
         }
         team_transport[team_4].hospitality = transport_plans[team_4].hospitality;
         team_transport[team_4].flags = 0;
-        trip_cost = *(int *)(&testing_costs +
-            (unsigned int)teams[team_4].home_country * 0x54 + current_track.country * 4);
+        trip_cost = testing_costs[teams[team_4].home_country][current_track.country];
         team_transport[team_4].person_cost = (unsigned int)(trip_cost * 0x12) / 100 / 20;
         team_transport[team_4].car_cost = (unsigned int)(trip_cost * 0x36) / 100 / 3;
         team_transport[team_4].parts_cost = (unsigned int)(trip_cost * 0x1c) / 100 / 100;

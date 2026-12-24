@@ -4,6 +4,7 @@
 #include "result.h"
 #include "text.h"
 #include "team.h"
+#include "failed_qualifier.h"
 
 extern char team_names[];
 extern char text_buffer[];
@@ -18,7 +19,7 @@ extern int remove_failed_qualifiers();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void show_received_failures(int name)
+void show_received_failures(int data)
 {
     int x_2;
     int x_3;
@@ -27,14 +28,14 @@ void show_received_failures(int name)
     int f;
     char text[200];
     int this_failures;
-    int other_name_a;
+    struct failed_qualifier *other_name_a;
     int i;
     int y;
-    int name_2;
+    struct failed_qualifier *car;
     int unread_a;
 
-    name_2 = name;
-    other_name_a = name_2;
+    car = (struct failed_qualifier *)data;
+    other_name_a = car;
     unread_n = 0;
     x_2 = 0x32;
     x_3 = 0x9b;
@@ -55,35 +56,35 @@ void show_received_failures(int name)
     draw_text(load_text(0x26d2), x_4, 0x78, 0);
     draw_text(load_text(0x26d3), f, 0x78, 0);
     unread_a = 0;
-    this_failures = *(unsigned char *)(name_2);
+    this_failures = car->driver;
     qualifying_times.count = qualifying_times.count - this_failures;
-    name_2 += 8;
-    name_2 += 8;
+    car++;
+    car++;
     for (i = 0; i < this_failures; i++) {
         if (i < 0x10) {
             y = (i << 4) + 0x8a;
-            text_colour = *(char *)(name_2 + 3);
-            draw_text(driver_name(*(unsigned char *)(name_2)), x_2, y, 0);
-            draw_text((int)(team_names + teams[*(unsigned char *)(name_2 + 1)].name * 0x14), x_3, y, 0);
-            if (*(unsigned char *)(name_2 + 4) < 0 || *(unsigned char *)(name_2 + 4) > 3) {
+            text_colour = car->colour;
+            draw_text(driver_name(car->driver), x_2, y, 0);
+            draw_text((int)(team_names + teams[car->team].name * 0x14), x_3, y, 0);
+            if (car->minutes < 0 || car->minutes > 3) {
                 draw_text(load_text(0x26d4), f, y, 0);
             }
             else {
-                sprintf((int)text, "%.2d:%.2d.%.3d", *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
+                sprintf((int)text, "%.2d:%.2d.%.3d", car->minutes, car->seconds, car->fraction);
                 draw_text((int)text, f, y, 0);
             }
-            name_2 += 8;
-            sprintf((int)text, "%.2d:%.2d.%.3d", *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
+            car++;
+            sprintf((int)text, "%.2d:%.2d.%.3d", car->minutes, car->seconds, car->fraction);
             draw_text((int)text, x_4, y, 0);
-            name_2 += 8;
+            car++;
         }
     }
-    name_2 = other_name_a;
+    car = other_name_a;
     text_colour = 0x64;
-    sprintf((int)text, load_text(0x2670), *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
+    sprintf((int)text, load_text(0x2670), car->minutes, car->seconds, car->fraction);
     draw_text((int)text, 0x32, y + 0x20, 0);
-    name_2 += 8;
-    sprintf((int)text, load_text(0x26d5), *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
+    car++;
+    sprintf((int)text, load_text(0x26d5), car->minutes, car->seconds, car->fraction);
     draw_text((int)text, 0x32, y + 0x30, 0);
     show_area(0, 0, 0x280, 0x1cc);
 }

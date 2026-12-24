@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef strcat
 #undef strcpy
+#include "movie.h"
 
 extern unsigned int movie_file;
 extern unsigned char media_folder;
@@ -16,7 +17,7 @@ unsigned int read_movie(LPVOID buffer, int size);
 int strcat();
 int strcpy();
 
-int open_movie(int buffer, char *text)
+int open_movie(struct movie_header *header, char *text)
 {
     char the_text [200];
     int result;
@@ -29,17 +30,17 @@ int open_movie(int buffer, char *text)
         result = open_movie_file(text);
     }
     if (result >= 0) {
-        result = read_movie(buffer, 0x80);
+        result = read_movie(header, 0x80);
         if (result >= 0) {
-            *(char **)(buffer + 0x84) = text;
-            if (*(unsigned short *)(buffer + 4) == 0xaf12) {
-                *(int *)(buffer + 0x10) = (*(int *)(buffer + 0x10) * 1000) / 0x46;
-                _llseek(movie_file, *(LONG *)(buffer + 0x50), 0);
+            header->name = text;
+            if (header->type == MOVIE_FLC) {
+                header->speed = (header->speed * 1000) / 0x46;
+                _llseek(movie_file, header->first_frame, 0);
                 return 0;
             }
-            if (*(unsigned short *)(buffer + 4) == 0xaf11) {
-                *(unsigned int *)(buffer + 0x50) = 0x80;
-                *(int *)(buffer + 0x10) = (*(int *)(buffer + 0x10) * 1000) / 0x46;
+            if (header->type == MOVIE_FLI) {
+                header->first_frame = 0x80;
+                header->speed = (header->speed * 1000) / 0x46;
                 return 0;
             }
             else {

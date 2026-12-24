@@ -79,7 +79,7 @@ void draw_drivers_points_page(void)
     }
     for (the_row = page_choice_2[0]; (the_row < page_choice_2[0] + 0x10) && (page_choice_3[0] > the_row);
         the_row = the_row + 1) {
-        driver_a = (unsigned int)*(unsigned short *)(sponsor_order + the_row);
+        driver_a = (unsigned int)(unsigned short)sponsor_order[the_row];
         the_position = (unsigned int)(unsigned short)((unsigned int)sponsor_order[the_row] >> 0x10);
         f = rowcount_2 * 0x10 + 0x78;
         if ((same_6 == 0) || (the_row == page_choice_2[0])) {

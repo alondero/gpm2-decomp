@@ -6,11 +6,12 @@
 #include "network.h"
 #include "question.h"
 #include "message_type.h"
+#include "kept_packet.h"
+#include "serial_link.h"
 
 extern int outgoing_data;
 extern char unread_packet_bytes[];
 extern char outgoing_blocks[];
-extern char kept_packet_memory[];
 extern int transfer_was_cancelled;
 extern int packet_count;
 extern struct packet_header outgoing_event;
@@ -36,7 +37,7 @@ int send_packet(int type, int send_options, int target, int flags, int data)
     int value;
     struct packet_header this_header;
     struct network_transfer *transfer;
-    int link_app_3;
+    struct serial_link *serial_2;
     int the_unread;
     int kept_packet;
     char unused_1[4];
@@ -58,12 +59,12 @@ int send_packet(int type, int send_options, int target, int flags, int data)
 LAB_00506c8e:
     ;
     if (network.mode == 0x63 || network.mode == 1) {
-        link_app_3 = network.app;
-        if (link_app_3 == 0) {
+        serial_2 = (struct serial_link *)network.app;
+        if (serial_2 == 0) {
             return 0;
         }
         else {
-            if (*(int *)(link_app_3 + 0x866) == 0) {
+            if (serial_2->port == 0) {
                 return 0;
             }
         }
@@ -78,7 +79,7 @@ LAB_00506c8e:
     next_argument_3 = (int *)&data;
     clear_shown_transfer();
     if (network.mode == 0x63 || network.mode == 1) {
-        (*(int (__fastcall *)(int))*(int *)(*(int *)(link_app_3 + 0x866) + 0x54))(*(int *)(link_app_3 + 0x866));
+        serial_2->port->before_packet(serial_2->port);
     }
     transfer_was_cancelled = 0;
     switch (target) {
@@ -230,7 +231,7 @@ LAB_00506c8e:
     next_argument_3 = 0;
     send_packet_is_running = 0;
     if ((flags & 8) != 0) {
-        GlobalUnlock(*(int *)(kept_packet_memory + kept_packet * 0x32));
+        GlobalUnlock(kept_packets[kept_packet].memory);
     }
     if ((send_options & 1) != 0) {
     }

@@ -31,7 +31,7 @@ int compress_block(void)
                 count_7 = this_count;
                 byte = file_input_buffer[count];
                 file_output_buffer[count_7] = 2;
-                *(char *)((file_output_buffer + 1) + count_7) = (char)byte;
+                file_output_buffer[count_7 + 1] = (char)byte;
                 this_count++;
                 this_count++;
                 count++;
@@ -42,8 +42,8 @@ int compress_block(void)
                 packed_run_length = 3;
                 count_7 = this_count;
                 file_output_buffer[count_7] = 2;
-                *(char *)((file_output_buffer + 1) + this_count) = *(char *)(file_input_buffer + count);
-                *(char *)((file_output_buffer + 2) + this_count) = packed_block[count];
+                file_output_buffer[this_count + 1] = file_input_buffer[count];
+                file_output_buffer[this_count + 2] = packed_block[count];
                 this_count += 3;
                 count++;
                 count++;
@@ -57,7 +57,7 @@ int compress_block(void)
                 state = 0;
             }
             else {
-                file_output_buffer[this_count] = *(char *)(file_input_buffer + count);
+                file_output_buffer[this_count] = file_input_buffer[count];
                 this_count++;
                 count++;
                 (file_output_buffer[count_7])++;

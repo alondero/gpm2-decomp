@@ -3,6 +3,7 @@
 
 #include "packet.h"
 #include "network_state.h"
+#include "serial_link.h"
 
 extern char outgoing_packet[];
 extern int outgoing_data;
@@ -25,10 +26,10 @@ extern int memcpy();
 void write_link_packet(char kind, int size)
 {
     unsigned char the_size;
-    int port;
+    struct serial_port *port;
     unsigned int check_value;
 
-    port = *(int *)(network.app + 0x866);
+    port = ((struct serial_link *)network.app)->port;
     if (!(network.mode == 0x63 || network.mode == 1 ? 1 : 0) || port == 0) {
     }
     else {
@@ -38,27 +39,27 @@ void write_link_packet(char kind, int size)
         case 1:
         case 7:
         case 0xa:
-            (*(int (__fastcall *)(int))*(int *)(port + 0x54))(port);
+            port->before_packet(port);
             the_size = 5;
             packet_source = baton_text;
             break;
         case 4:
             log_network_text("M_ZMODEM_REC");
-            (*(int (__fastcall *)(int))*(int *)(port + 0x54))(port);
+            port->before_packet(port);
             the_size = 0x20;
             packet_source = (int)file_being_sent;
             file_send_requested = 1;
             wait_for_other_players();
             break;
         case 2:
-            (*(int (__fastcall *)(int))*(int *)(port + 0x54))(port);
+            port->before_packet(port);
             memcpy((int)link_packet, (int)&outgoing_event, 0x12);
             memcpy((int)(link_packet + 0x12), outgoing_data, outgoing_event.size);
             the_size = outgoing_event.size + 0x12;
             packet_source = (int)link_packet;
             break;
         case 3:
-            (*(int (__fastcall *)(int))*(int *)(port + 0x54))(port);
+            port->before_packet(port);
             if (size == 0x63) {
                 the_size = 1;
                 packet_source = (int)&the_size;
@@ -70,7 +71,7 @@ void write_link_packet(char kind, int size)
             break;
         case 5:
         case 6:
-            (*(int (__fastcall *)(int))*(int *)(port + 0x54))(port);
+            port->before_packet(port);
             the_size = (char)size;
             packet_source = (int)link_packet;
             break;

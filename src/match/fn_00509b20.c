@@ -3,6 +3,7 @@
 
 #include "packet.h"
 #include "network_state.h"
+#include "serial_link.h"
 
 extern char file_send_is_stored;
 extern int notice_kind;
@@ -36,24 +37,24 @@ void send_file_over_serial(void)
     int this_rr;
     int the_owner;
     int cb_7;
-    int the_state;
+    struct serial_link *link;
     struct packet_header header;
-    int the_ptr;
+    int ptr_2;
 
     the_owner = network.window;
     file_send_requested = 0;
     serial_link_is_busy = 1;
     file_transfer_is_open = 1;
     file_send_failures = 0;
-    the_state = network.app;
-    the_ptr = (int)&file_being_sent;
-    sent_file_data = the_ptr;
+    link = (struct serial_link *)network.app;
+    ptr_2 = (int)&file_being_sent;
+    sent_file_data = ptr_2;
     notice_kind = 1;
     notice_answer = 0;
     set_transfer_idle_call(transfer_idle_call);
     cb_7 = (int)notice_dialog;
     transfer_dialog = CreateDialogParamA(0, 0x6d, the_owner, cb_7, 1);
-    this_rr = send_by_zmodem(*(int *)(the_state + 0x866), (int)&sent_file_name, (int)file_transfer_message, (int)show_transfer_progress, 0);
+    this_rr = send_by_zmodem(link->port, (int)&sent_file_name, (int)file_transfer_message, (int)show_transfer_progress, 0);
     DestroyWindow(transfer_dialog);
     serial_link_is_busy = 0;
     file_transfer_is_open = 0;

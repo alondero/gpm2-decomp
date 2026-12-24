@@ -15,7 +15,7 @@ extern char car_incident[];
 extern char driver_incidents[];
 extern char team_names[];
 extern short race_index;
-extern char points_for_place[];
+extern short points_for_place[];
 extern short points_for_fastest_lap;
 extern short points_for_pole;
 extern short player_team;
@@ -130,22 +130,22 @@ void record_race_result(void)
     for (driver_2 = 0; (unsigned int)driver_2 < 0x14; driver_2++) {
         if (race_results[driver_2].team != -1) {
             driver_a = race_results[driver_2].driver;
-            drivers[driver_a].race_points[race_index] = *(char *)(points_for_place + driver_2 * 2);
-            if (*(short *)(points_for_place + driver_2 * 2) != 0) {
+            drivers[driver_a].race_points[race_index] = (char)points_for_place[driver_2];
+            if (points_for_place[driver_2] != 0) {
                 drivers[driver_a].points_finishes++;
-                drivers[driver_a].season_points = drivers[driver_a].season_points + *(short *)(points_for_place + driver_2 * 2);
-                drivers[driver_a].points = drivers[driver_a].points + *(short *)(points_for_place + driver_2 * 2);
+                drivers[driver_a].season_points = drivers[driver_a].season_points + points_for_place[driver_2];
+                drivers[driver_a].points = drivers[driver_a].points + points_for_place[driver_2];
                 if (driver_2 < 0xd && (finished_car_2 = race_results[driver_2].team) != -1) {
-                    teams[finished_car_2].points = teams[finished_car_2].points + *(short *)(points_for_place + driver_2 * 2);
+                    teams[finished_car_2].points = teams[finished_car_2].points + points_for_place[driver_2];
                     for (b = 0; b < 0x1a; b++) {
                         if (teams[finished_car_2].sponsor_time[b][0] != 0) {
-                            teams[finished_car_2].sponsor_interest[b] = teams[finished_car_2].sponsor_interest[b] + *(short *)(points_for_place + driver_2 * 2) * 0xa;
+                            teams[finished_car_2].sponsor_interest[b] = teams[finished_car_2].sponsor_interest[b] + points_for_place[driver_2] * 0xa;
                         }
                     }
                 }
             }
-            drivers[driver_a].latest_points = *(char *)(points_for_place + driver_2 * 2);
-            book_payment(drivers[driver_a].team, 8, *(short *)(points_for_place + driver_2 * 2) * 0x2710);
+            drivers[driver_a].latest_points = (char)points_for_place[driver_2];
+            book_payment(drivers[driver_a].team, 8, points_for_place[driver_2] * 0x2710);
         }
     }
     book_payment(drivers[pole_driver].team, 8, 0x2710);

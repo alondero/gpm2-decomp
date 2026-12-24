@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern int unused_0;
-extern unsigned char first_team_parts;
+extern int first_team_parts[][0x1a];
 
 void keep_first_team_parts(void)
 {
@@ -13,7 +13,7 @@ void keep_first_team_parts(void)
 
     for (component = 0; component < 0x13; component = component + 1) {
         for (the_part = 0; the_part < 0x10; the_part = the_part + 1) {
-            *(unsigned int *)(&first_team_parts + component * 0x68 + the_part * 4) =
+            first_team_parts[component][the_part] =
                 (unsigned int)teams[0].part_owned[component][the_part];
         }
     }

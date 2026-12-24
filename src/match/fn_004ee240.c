@@ -3,21 +3,22 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "movie.h"
 
 extern unsigned int movie_file;
-extern unsigned int movie;
+extern struct movie_header *movie;
 unsigned int read_movie(LPVOID buffer, int size);
 
 int skip_first_movie_frame(void)
 {
     int result;
-    int buffer [4];
+    struct movie_frame frame;
 
-    _llseek(movie_file, *(LONG *)(movie + 0x50), 0);
-    result = read_movie(buffer, 0x10);
+    _llseek(movie_file, movie->first_frame, 0);
+    result = read_movie(&frame, 0x10);
     if (result < 0) {
         return result;
     }
-    *(int *)(movie + 0x54) = *(int *)(movie + 0x50) + buffer[0];
+    movie->second_frame = movie->first_frame + frame.size;
     return 0;
 }

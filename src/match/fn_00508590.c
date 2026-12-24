@@ -4,6 +4,7 @@
 #include "packet.h"
 #include "network_state.h"
 #include "message_type.h"
+#include "serial_link.h"
 
 extern char outgoing_packet[];
 extern unsigned char outgoing_packet_kind[];
@@ -16,17 +17,17 @@ extern int give_up_on_packets();
 extern int store_packet();
 extern int log_network_text();
 extern int send_file_over_serial();
-extern int __fastcall read_serial_buffer(int, int, int, int);
+extern int __fastcall read_serial_buffer(struct serial_port *, int, int, int);
 
 char send_serial_packet(char kind)
 {
     unsigned char start_mark;
     int *question;
     struct packet_header report;
-    int *this_port;
+    struct serial_port *this_port;
     int the_count;
 
-    this_port = (int *)*(int *)(network.app + 0x866);
+    this_port = ((struct serial_link *)network.app)->port;
     the_count = 0;
     if (serial_send_is_running != 0) {
         return 0;
@@ -39,10 +40,10 @@ char send_serial_packet(char kind)
 LAB_00508617:
     ;
     start_mark = 0xab;
-    (*(int (__fastcall *)(int, int))*(int *)((int)this_port + 0x24))(this_port, start_mark);
+    this_port->write_byte(this_port, start_mark);
     read_serial_buffer(this_port, (int)packet_buffer, 1, 0xc8);
-    if ((unsigned int)this_port[6] > 0) {
-        packet_buffer[this_port[6]] = 0;
+    if (this_port->count > 0) {
+        packet_buffer[this_port->count] = 0;
     }
     if (*(unsigned char *)packet_buffer != 0x83) {
         if (*(unsigned char *)packet_buffer == 0xab) {
@@ -64,10 +65,10 @@ LAB_00508617:
             goto LAB_00508617;
         }
     }
-    (*(int (__fastcall *)(int, int, int))*(int *)((int)this_port + 0x58))(this_port, (int)outgoing_packet, network.packet_length);
+    this_port->write(this_port, outgoing_packet, network.packet_length);
     read_serial_buffer(this_port, (int)packet_buffer, 2, 0xc8);
-    if ((unsigned int)this_port[6] > 0) {
-        packet_buffer[this_port[6]] = 0;
+    if (this_port->count > 0) {
+        packet_buffer[this_port->count] = 0;
     }
     if (*(unsigned char *)packet_buffer != 0x97) {
     LAB_0050873d:

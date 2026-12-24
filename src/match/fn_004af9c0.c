@@ -22,6 +22,7 @@
 #include "track.h"
 #include "chassis.h"
 #include "team.h"
+#include "numbered_part.h"
 
 extern int prefers_two_cars_page;
 extern char last_grand_prix;
@@ -37,7 +38,6 @@ extern short two_cars_view_on;
 extern char team_names;
 extern short race_index;
 extern char season_number;
-extern char numbered_part_names;
 extern char player_team;
 extern char game_settings;
 extern char shown_news_count;
@@ -62,7 +62,7 @@ unsigned int read_game_data(HFILE file)
     _lread(file, tyre_suppliers[0].name, 0xb4);
     _lread(file, parts_suppliers[0].name, 0xb4);
     _lread(file, security_firms[0].name, 0xd8);
-    _lread(file, &numbered_part_names, 0x154);
+    _lread(file, &numbered_parts, 0x154);
     _lread(file, current_track.name, 0x94);
     _lread(file, tracks[0].name, 0xb90);
     _lread(file, session_track.name, 0x94);
