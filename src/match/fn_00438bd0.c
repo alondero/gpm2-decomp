@@ -40,7 +40,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x26;
     track_h.race_seconds = 0x22;
     track_h.race_fraction = 0x9a;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 0xf9;
     track_h.wing_angle = 0x1b;
     track_h.rain_likely = 1;
@@ -74,7 +74,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x35;
     track_h.race_seconds = 0xe;
     track_h.race_fraction = 0x214;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 7;
     track_h.wing_angle = 0x39;
     track_h.rain_likely = 0;
@@ -108,7 +108,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x28;
     track_h.race_seconds = 0x2a;
     track_h.race_fraction = 0x228;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 7;
     track_h.wing_angle = 0x35;
     track_h.rain_likely = 0;
@@ -142,7 +142,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x23;
     track_h.race_seconds = 0;
     track_h.race_fraction = 0;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 8;
     track_h.wing_angle = 0x33;
     track_h.rain_likely = 0;
@@ -176,7 +176,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x31;
     track_h.race_seconds = 0x37;
     track_h.race_fraction = 0x174;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 6;
     track_h.wing_angle = 0x44;
     track_h.rain_likely = 0;
@@ -210,7 +210,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x2c;
     track_h.race_seconds = 0x1f;
     track_h.race_fraction = 0x377;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 0xf9;
     track_h.wing_angle = 0x2b;
     track_h.rain_likely = 0;
@@ -244,7 +244,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x26;
     track_h.race_seconds = 0x23;
     track_h.race_fraction = 0x2c0;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 0xf9;
     track_h.wing_angle = 0x3b;
     track_h.rain_likely = 0;
@@ -278,7 +278,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x22;
     track_h.race_seconds = 3;
     track_h.race_fraction = 0x280;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 7;
     strcpy((int)track_h.qualifying_record_driver, "Damon Hill");
     track_h.qualifying_record_minutes = 1;
@@ -312,7 +312,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x16;
     track_h.race_seconds = 0x25;
     track_h.race_fraction = 0x110;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 7;
     track_h.wing_angle = 3;
     track_h.rain_likely = 1;
@@ -346,7 +346,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x23;
     track_h.race_seconds = 0x2f;
     track_h.race_fraction = 0xaa;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 0xfa;
     track_h.wing_angle = 0x25;
     track_h.rain_likely = 1;
@@ -380,7 +380,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x12;
     track_h.race_seconds = 2;
     track_h.race_fraction = 0x2f2;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 7;
     track_h.wing_angle = 0xd;
     track_h.rain_likely = 0;
@@ -414,7 +414,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x29;
     track_h.race_seconds = 0xa;
     track_h.race_fraction = 0xa5;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 7;
     track_h.wing_angle = 0x23;
     track_h.rain_likely = 0;
@@ -448,7 +448,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x27;
     track_h.race_seconds = 0x3b;
     track_h.race_fraction = 0x2c;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 5;
     track_h.wing_angle = 0x40;
     track_h.rain_likely = 1;
@@ -482,7 +482,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x2e;
     track_h.race_seconds = 1;
     track_h.race_fraction = 0x2b5;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 5;
     track_h.wing_angle = 0x3d;
     track_h.rain_likely = 1;
@@ -516,7 +516,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x37;
     track_h.race_seconds = 0x35;
     track_h.race_fraction = 0x214;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 5;
     track_h.wing_angle = 0x21;
     track_h.rain_likely = 1;
@@ -550,7 +550,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x20;
     track_h.race_seconds = 0x32;
     track_h.race_fraction = 0x1eb;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 8;
     track_h.wing_angle = 0x37;
     track_h.rain_likely = 0;
@@ -584,7 +584,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x30;
     track_h.race_seconds = 0;
     track_h.race_fraction = 0xb9;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 5;
     track_h.wing_angle = 0x40;
     track_h.rain_likely = 1;
@@ -618,7 +618,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x2f;
     track_h.race_seconds = 0x33;
     track_h.race_fraction = 0x1e0;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 0xfb;
     track_h.wing_angle = 0x3d;
     track_h.rain_likely = 0;
@@ -652,7 +652,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x28;
     track_h.race_seconds = 0x1a;
     track_h.race_fraction = 0x2b1;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 0xfb;
     strcpy((int)track_h.qualifying_record_driver, load_text(0x384));
     track_h.qualifying_record_minutes = 0;
@@ -686,7 +686,7 @@ void set_up_tracks(void)
     track_h.race_minutes = 0x24;
     track_h.race_seconds = 0x2d;
     track_h.race_fraction = 0x140;
-    track_h.field_88 = 0x1f4;
+    track_h.unread_88 = 0x1f4;
     track_h.pit_box_side_step = 0xfb;
     track_h.wing_angle = 0x33;
     track_h.rain_likely = 0;

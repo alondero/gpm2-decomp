@@ -1,5 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d6b20.
+//
+// (other_x + 0), (other_y + 0) and (other_y + 0x10) add no code. The exact code loads the own place first, as beside a
+// member, but y lies below x on the stack, so the other place is no struct map_point. One order serves two of the
+// three comparisons that need it.
 
 #include "network_state.h"
 #include "popup.h"

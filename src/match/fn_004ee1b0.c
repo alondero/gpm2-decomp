@@ -1,5 +1,4 @@
 // MATCH: exact
-// STUCK: jge-to-end threading of the && second test (VC2 jump threading)
 // Oracle function at virtual address 0x004ee1b0.
 
 #define WIN32_LEAN_AND_MEAN

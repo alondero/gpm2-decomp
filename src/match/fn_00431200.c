@@ -22,24 +22,24 @@ void roll_sponsor_wealth(void)
         roll_3 = rand() * 3 / 0x7fff - 1;
         switch (wealth_class) {
         case 0:
-            sponsors[n].field_0a = roll + 5;
-            sponsors[n].field_0c = roll_3 + 0xd;
+            sponsors[n].unread_0a = roll + 5;
+            sponsors[n].unread_0c = roll_3 + 0xd;
             break;
         case 1:
-            sponsors[n].field_0a = roll + 3;
-            sponsors[n].field_0c = roll_3 + 0xb;
+            sponsors[n].unread_0a = roll + 3;
+            sponsors[n].unread_0c = roll_3 + 0xb;
             break;
         case 2:
-            sponsors[n].field_0a = roll + 7;
-            sponsors[n].field_0c = roll_3 + 7;
+            sponsors[n].unread_0a = roll + 7;
+            sponsors[n].unread_0c = roll_3 + 7;
             break;
         case 3:
-            sponsors[n].field_0a = roll + 0xa;
-            sponsors[n].field_0c = roll_3 + 5;
+            sponsors[n].unread_0a = roll + 0xa;
+            sponsors[n].unread_0c = roll_3 + 5;
             break;
         default:
-            sponsors[n].field_0a = roll + 0xd;
-            sponsors[n].field_0c = roll_3 + 2;
+            sponsors[n].unread_0a = roll + 0xd;
+            sponsors[n].unread_0c = roll_3 + 2;
             wealth_class = 4;
             break;
         }

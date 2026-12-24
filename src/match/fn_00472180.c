@@ -1,5 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00472180.
+//
+// (&seat)[0] adds no code. The exact code loads seat before player_team. The policy was tried as int, unsigned, char,
+// single bits and a record for each seat, with every sign and order of the declarations; all load the team first.
 
 #include "team.h"
 #include "settings.h"

@@ -13,7 +13,7 @@ struct engine {
     short horsepower;                   /* +0x02 "Horsepower" */
     short weight;                       /* +0x04 "Weight" in kilograms */
     int price;                          /* +0x06 "Each engine will cost"; 0 is free of charge */
-    short field_0a;                     /* +0x0a */
+    short unread_0a;                    /* +0x0a reset_game_data sets 40 */
     char age;                           /* +0x0c "Age"; FUN_004bf630 clears it when the engine improves */
     char manufacturer;                  /* +0x0d "Manufacturer"; index in manufacturer_names */
     short country;                      /* +0x0e index in country_names */

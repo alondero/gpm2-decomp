@@ -13,7 +13,7 @@
 
 struct window {
     int kind;                           /* +0x0000 which window this is; FUN_004f58c0 looks it up */
-    int field_04;                       /* +0x0004 */
+    int unread_04;                      /* +0x0004 */
     int in_use;                         /* +0x0008 */
     int handle;                         /* +0x000c */
     int previous;                       /* +0x0010 index of the window in front when this one opened */
@@ -25,7 +25,7 @@ struct window {
     int page_key_handler;               /* +0x0028 */
     int panel_draw;                     /* +0x002c */
     int panel_handler;                  /* +0x0030 */
-    int field_34;                       /* +0x0034 */
+    int unread_panel_number;            /* +0x0034 */
     int control_count;                  /* +0x0038 */
     int focused_control;                /* +0x003c */
     int active_control;                 /* +0x0040 */

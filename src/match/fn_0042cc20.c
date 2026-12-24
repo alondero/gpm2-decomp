@@ -302,15 +302,15 @@ void reset_game_data(void)
         drivers[i_18].contract_races_left = 0x10;
         drivers[i_18].position = 0;
         drivers[i_18].season_points = 0;
-        drivers[i_18].field_67 = i_18 % 0x14;
+        drivers[i_18].unread_67 = i_18 % 0x14;
         drivers[i_18].retired = 0;
         drivers[i_18].season_wins = 0;
         drivers[i_18].last_season_races = 0;
         drivers[i_18].season_races = 0;
         drivers[i_18].season_poles = 0;
-        drivers[i_18].field_34 = 0;
-        drivers[i_18].field_35 = 0;
-        drivers[i_18].field_36 = 0;
+        drivers[i_18].unread_34 = 0;
+        drivers[i_18].unread_35 = 0;
+        drivers[i_18].unread_36 = 0;
         drivers[i_18].latest_points = 0;
         drivers[i_18].latest_position = 7;
         drivers[i_18].last_position = 7;
@@ -330,7 +330,7 @@ void reset_game_data(void)
         engines[i_18].horsepower = i_18 * 5 + 0x352;
         engines[i_18].weight = i_18 + 0xa;
         engines[i_18].price = 0xfa0;
-        engines[i_18].field_0a = 0x28;
+        engines[i_18].unread_0a = 0x28;
         engines[i_18].contract_type = 2;
         engines[i_18].country = i_18 % 0x18;
         engines[i_18].name = (char)i_18;
@@ -440,7 +440,7 @@ void reset_game_data(void)
         teams[i_18].season_seconds = 0;
         teams[i_18].season_thirds = 0;
         teams[i_18].successive_wins = 0;
-        teams[i_18].field_9e6 = 0x61a8;
+        teams[i_18].unread_9e6 = 0x61a8;
         mail_count[i_18] = 0;
         fill_memory((int)(teams[i_18].sponsor), 0xff, 0x1e);
         fill_memory((int)(teams[i_18].sponsor_value), 0, 0x78);
@@ -455,7 +455,7 @@ void reset_game_data(void)
             teams[i_18].sponsor_value[m] = teams[i_18].sponsor_value[m] * 0x30d40;
         }
         fill_memory((int)(teams[i_18].history), 0, 0x118);
-        fill_memory((int)(teams[i_18].field_876), 0, 0x22);
+        fill_memory((int)(teams[i_18].unread_876), 0, 0x22);
         teams[i_18].control = 0;
         teams[i_18].dismissals = 0;
         teams[i_18].merchandising_time = 0;
@@ -476,7 +476,7 @@ void reset_game_data(void)
         teams[i_18].engine = engine_3[i_18];
         teams[i_18].previous_engine = teams[i_18].engine;
         teams[i_18].older_engine = teams[i_18].previous_engine;
-        teams[i_18].field_006 = 0;
+        teams[i_18].unread_006 = 0;
         teams[i_18].engine_seasons = 1;
         teams[i_18].insurance_premium[0] = 0;
         teams[i_18].insurance_premium[2] = 0;

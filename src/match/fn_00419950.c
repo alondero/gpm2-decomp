@@ -1,5 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00419950.
+//
+// (driver + 0) adds no code. The exact code loads driver before team; no order of the declarations, sign of the
+// parameters or pointer spelling does that without the mark.
 
 #include "engine.h"
 #include "driver.h"

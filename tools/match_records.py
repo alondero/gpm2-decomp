@@ -85,7 +85,7 @@ class Headers:
         pragma = re.search(r"#pragma pack\(push, (\d+)\)", text)
         packing = int(pragma[1]) if pragma else PACKING
         text = re.sub(r"\s+", " ", text)  # aligned columns make the patterns below backtrack
-        text = re.sub(r"\(\*(\w+)\)\([^();]*\);", r"*\1;", text)  # to a layout, a function pointer is a pointer
+        text = re.sub(r"\((?:\w+ )?\*(\w+)\)\([^();]*\);", r"*\1;", text)  # to a layout, a function pointer is a pointer
         for found in re.finditer(r"struct (\w+) \{(.*?)\};|extern ([^;]*?)(\*?)\s*(\w+)((?:\[\w*\])*);", text, re.S):
             if found[1]:
                 members, offset = [], 0

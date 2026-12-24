@@ -273,7 +273,7 @@ void work_out_performance(int for_race)
             chassis[team_4][seat] = chassis_j;
             car_chassis_j->top_speed = top_speed_6;
             car_chassis_j->corner_penalty = penalty_7;
-            car_chassis_j->field_7e = the_other_penalty;
+            car_chassis_j->air_penalty = the_other_penalty;
             if (acceleration_3 < 0x384) {
                 acceleration_3 = 0x384 - (0x384 - acceleration_3) / 4;
             }

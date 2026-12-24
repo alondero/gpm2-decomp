@@ -105,7 +105,7 @@ void start_network_game(int mode)
     send_test:
         if (player_count > (int)m) {
             header.mark = 0x1f;
-            header.unknown_01 = 0;
+            header.unread_01 = 0;
             header.type = MSG_PLAYER_NUMBER;
             header.size = 0;
             header.player = 0;

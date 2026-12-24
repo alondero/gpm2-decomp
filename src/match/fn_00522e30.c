@@ -38,7 +38,7 @@ int insert_result(struct finisher_list *times, struct finisher *result)
                 }
                 memcpy(&times->rows[k], result, sizeof(struct finisher));
                 if (times == &qualifying_times) {
-                    times->rows[k].field_10 = 1;
+                    times->rows[k].unread_10 = 1;
                 }
                 times->count++;
                 break;

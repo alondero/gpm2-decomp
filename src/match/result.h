@@ -37,7 +37,7 @@ struct finisher {
     short seconds;                      /* +0x0a */
     short fraction;                     /* +0x0c thousandths of a second */
     short laps;                         /* +0x0e laps completed */
-    short field_10;                     /* +0x10 remove_failed_qualifiers clears it */
+    short unread_10;                    /* +0x10 remove_failed_qualifiers clears it */
     short qualified;                    /* +0x12 1 fast enough, 2 too slow for the race, 0 no time yet (mark_qualifiers) */
     char unknown_14[6];                 /* +0x14 */
 };

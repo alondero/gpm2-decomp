@@ -157,7 +157,7 @@ void draw_race_order(void)
                     }
                     else {
                         gap_a = gap_between_cars(other_car_m, car_5);
-                        if (gap_a.unknown_00 != 0) {
+                        if (gap_a.lap != 0) {
                             strcpy((int)text_j, load_text(0x2672));
                         }
                         else {

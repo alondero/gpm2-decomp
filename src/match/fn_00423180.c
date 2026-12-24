@@ -1,5 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00423180.
+//
+// (salary_4 + 0) adds no code. The exact code loads salary_2 first, as it does beside a member of a structure, but
+// the slots of the neighbouring locals are too far apart for one. Unsigned salaries give other jumps.
 
 #include "team.h"
 #include "staff.h"

@@ -21,19 +21,19 @@ struct lap_time gap_between_cars(int car, int other_car)
     if (other_car == car) {
         own_split = split_time(car, this_split);
         memcpy((int)&this_gap, own_split, 0xc);
-        this_gap.unknown_00 = 0;
+        this_gap.lap = 0;
         this_gap.is_clean = 1;
     }
     else {
         split_8 = last_split_passed(other_car);
         if (this_split == -1 || (split_8 < this_split && cars[car].lap == cars[other_car].lap) || (split_8 > this_split && cars[car].lap - 1 == cars[other_car].lap) || cars[car].lap - 1 > cars[other_car].lap) {
-            this_gap.unknown_00 = 0xffff;
+            this_gap.lap = 0xffff;
         }
         else {
             own_split = split_time(car, this_split);
             other_split_9 = split_time(other_car, this_split);
-            if (other_split_9->unknown_00 == -1 || (other_split_9->unknown_00) != own_split->unknown_00) {
-                this_gap.unknown_00 = 0xffff;
+            if (other_split_9->lap == -1 || (other_split_9->lap) != own_split->lap) {
+                this_gap.lap = 0xffff;
             }
             else {
                 if (time_is_faster(own_split->hours, own_split->minutes, own_split->seconds, own_split->fraction, other_split_9->hours, other_split_9->minutes, other_split_9->seconds, other_split_9->fraction) != 0) {
@@ -68,7 +68,7 @@ struct lap_time gap_between_cars(int car, int other_car)
                         this_gap.hours--;
                     }
                 }
-                this_gap.unknown_00 = 0;
+                this_gap.lap = 0;
             }
         }
     }

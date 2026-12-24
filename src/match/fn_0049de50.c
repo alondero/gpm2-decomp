@@ -309,7 +309,7 @@ void update_positions(void)
             y += 0xf;
             car_7 = *(int *)((char *)car_2 + count_7 * 4);
             fill_area(0x1e, y, 0x104, 0xf, 0xb);
-            cars[car_7].field_010 = cars[car_7].position;
+            cars[car_7].unread_010 = cars[car_7].position;
             driver_2 = cars[car_7].driver;
             draw_text(driver_name(driver_2), 0x2e, y, 0);
             sprintf((int)text_9, "%d", cars[car_7].lap);
@@ -339,7 +339,7 @@ void update_positions(void)
                         }
                         else {
                             gap_a = gap_between_cars(the_car, car_7);
-                            if (gap_a.unknown_00 == 0) {
+                            if (gap_a.lap == 0) {
                                 if (j == 0) {
                                     text_9[0] = 0;
                                 }

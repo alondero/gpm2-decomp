@@ -9,7 +9,7 @@ int store_window();
 void set_up_main_window_entry()
 {
     windows[0].kind = 4294967295;
-    windows[0].field_04 = 0;
+    windows[0].unread_04 = 0;
     windows[0].flags = 0;
     windows[0].previous = 0;
     store_window(0, main_window);

@@ -1,5 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00423b40.
+//
+// (&the_assistant)[0] adds no code. The exact code loads the_assistant before old_head here and after it for the
+// other three kinds of staff. Signs, element types and orders of the declarations change all four or none.
 
 #include "staff.h"
 #include "team.h"

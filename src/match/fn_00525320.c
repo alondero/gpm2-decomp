@@ -127,7 +127,7 @@ void track_edit_page_key(void)
             else {
                 next_point_5 = editor_right_position;
             }
-            course.points[next_point_5].field_0a = 1 - course.points[next_point_5].field_0a;
+            course.points[next_point_5].is_visible = 1 - course.points[next_point_5].is_visible;
             refresh_editor_positions(1);
             return;
         case 0xc:
@@ -159,13 +159,13 @@ void track_edit_page_key(void)
         case 0x11:
         case 0x12:
             if (chosen_value() == 0x11) {
-                entered_9 = course.points[editor_left_position].field_0a;
+                entered_9 = course.points[editor_left_position].is_visible;
             }
             else {
-                entered_9 = course.points[editor_right_position].field_0a;
+                entered_9 = course.points[editor_right_position].is_visible;
             }
             for (next_point_5 = editor_left_position; next_point_5 <= editor_right_position; next_point_5++) {
-                course.points[next_point_5].field_0a = entered_9;
+                course.points[next_point_5].is_visible = entered_9;
             }
             refresh_editor_positions(1);
             return;

@@ -100,7 +100,7 @@ void prepare_session(void)
             }
             cars[this_car].pit_wish = 0;
             cars[this_car].incident_point = 0;
-            cars[this_car].field_076 = 0;
+            cars[this_car].unread_076 = 0;
             cars[this_car].pit_request = 0;
             cars[this_car].sample_count = 0;
             cars[this_car].best_lap_is_new = 0;
@@ -115,7 +115,7 @@ void prepare_session(void)
                 cars[this_car].laps_left = 0x3c;
                 cars[this_car].lap_limit = 0x3c;
             }
-            cars[this_car].field_02a = 0;
+            cars[this_car].unread_02a = 0;
             cars[this_car].lap = 0;
             cars[this_car].laps_since_pit = 0;
             cars[this_car].speed_step = 0;
@@ -142,7 +142,7 @@ void prepare_session(void)
             if (cars[this_car].status < STATUS_NOT_RUNNING && cars[this_car].grid_slot < 0x1a) {
                 the_count++;
                 cars[this_car].position = cars[this_car].grid_slot;
-                cars[this_car].field_02a = 0;
+                cars[this_car].unread_02a = 0;
                 cars[this_car].flags = cars[this_car].flags & 0x220;
                 cars[this_car].lap = 0;
                 cars[this_car].laps_since_pit = 0;
@@ -228,7 +228,7 @@ void prepare_session(void)
             last_lap_times[this_car].time[FRACTION] = 0;
             cars[this_car].hidden = 0;
             cars[this_car].stop_time = 0;
-            cars[this_car].field_5a6 = 0;
+            cars[this_car].unread_5a6 = 0;
         }
     }
     take_grid_positions();

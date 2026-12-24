@@ -1,5 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00465ab0.
+//
+// (rival_chassis + 0) adds no code. The exact code compares the acceleration with the smallest value in memory; for
+// the largest value two lines above the plain spelling does that, and no order or cast tried serves both.
 
 
 #include "text.h"
@@ -145,11 +148,11 @@ void draw_mechanics_report_page(void)
                 if (rival_chassis->corner_penalty < range_2[32].least) {
                     range_2[32].least = rival_chassis->corner_penalty;
                 }
-                if (rival_chassis->field_7e > range_2[34].most) {
-                    range_2[34].most = rival_chassis->field_7e;
+                if (rival_chassis->air_penalty > range_2[34].most) {
+                    range_2[34].most = rival_chassis->air_penalty;
                 }
-                if (rival_chassis->field_7e < range_2[34].least) {
-                    range_2[34].least = rival_chassis->field_7e;
+                if (rival_chassis->air_penalty < range_2[34].least) {
+                    range_2[34].least = rival_chassis->air_penalty;
                 }
                 if (engines[teams[team_m].engine].horsepower > range_2[33].most) {
                     range_2[33].most = engines[teams[team_m].engine].horsepower;
@@ -265,7 +268,7 @@ void draw_mechanics_report_page(void)
             }
             break;
         case 2:
-            value = range_2[34].most + range_2[34].least - the_own_chassis->field_7e;
+            value = range_2[34].most + range_2[34].least - the_own_chassis->air_penalty;
             the_last = range_2[34].most;
             the_first = range_2[34].least;
             count_8 = 0;

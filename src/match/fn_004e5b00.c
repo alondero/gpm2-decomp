@@ -362,8 +362,8 @@ void write_news_story(int list, int story, int driver, int team)
     story_4 = (struct news_story *)&new_story_2;
     strcpy((int)story_4->text, (int)this_text);
     strcpy((int)story_4->picture, (int)picture_7);
-    story_4->field_dc = not_set;
-    story_4->field_de = the_never_set;
+    story_4->unread_dc = not_set;
+    story_4->unread_de = the_never_set;
     story_4->kind = story;
     story_4->subject = driver;
     story_4->other_subject = team;

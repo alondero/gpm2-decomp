@@ -48,7 +48,7 @@ void send_car_out(unsigned int seat, int team)
 
     pit_is_busy[cars[this_result].team] = 0;
     cars[this_result].hidden = 0;
-    cars[this_result].field_506 = 0;
+    cars[this_result].unread_506 = 0;
     cars[this_result].pit_request = 0;
     if ((network.mode != 0) && (network.player != 0)) {
         send_race_action(0, this_result, ACTION_PIT_REQUEST, (int)cars[this_result].pit_request, 0);

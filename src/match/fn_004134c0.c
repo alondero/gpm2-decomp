@@ -1,5 +1,4 @@
 // MATCH: exact
-// STUCK: 3 masked diffs remain, all one shape: the clamp index subtraction. Best spelling `(f.inner + 6 + 0x40000000 - 0x40000000) + f.rank * 0xae` reproduces everything except oracle emits `sub eax, edx` AFTER the lea chain (edx = rank copy reused), ours emits `sub eax, [rank]` before the chain. Written order X+chain-rank fixes sub position but breaks inner-first evaluation (24 diffs) or, with (X)*1 weight, breaks memory-operand folding of ecx (9 diffs). ~60 variants tried; likely needs an emitter-order mechanism not yet understood. Accumulator shape FIXED via unsigned product type.
 // Oracle function at virtual address 0x004134c0.
 
 #define WIN32_LEAN_AND_MEAN

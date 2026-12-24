@@ -27,9 +27,9 @@ void draw_editor_positions(int redraw)
     draw_picture((int)course.points[editor_right_position].heading, 0x28, 0x91, 8, 8, &car_pictures);
     draw_number((int)course.points[editor_left_position].marker, 0x3c, 0x73, 0);
     draw_number((int)course.points[editor_right_position].marker, 0x3c, 0x91, 0);
-    draw_picture(course.points[editor_left_position].field_0a != 0, 100, 0x73, 0x14, 0x14, &small_pictures)
+    draw_picture(course.points[editor_left_position].is_visible != 0, 100, 0x73, 0x14, 0x14, &small_pictures)
         ;
-    draw_picture(course.points[editor_right_position].field_0a != 0, 100, 0x91, 0x14, 0x14, &small_pictures)
+    draw_picture(course.points[editor_right_position].is_visible != 0, 100, 0x91, 0x14, 0x14, &small_pictures)
         ;
     sprintf(text, "L pos = %d", editor_left_position);
     draw_text(text, 0x14, 0xa7, 0);

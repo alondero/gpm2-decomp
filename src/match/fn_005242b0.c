@@ -67,7 +67,7 @@ void course_from_picture(void)
                     }
                 }
             }
-            course.points[n].field_0a = side_flag;
+            course.points[n].is_visible = side_flag;
             course.points[n].speed = speed;
             course.points[n].heading = direction;
         }

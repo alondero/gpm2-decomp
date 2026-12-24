@@ -12,8 +12,8 @@ struct course_point {
     short heading;                      /* +0x04 copied to cars[].heading */
     short marker;                       /* +0x06 colour of the line, 0x71 to 0x73, or 0 */
     short speed;                        /* +0x08 the speed cars aim for (FUN_00523930) */
-    short field_0a;                     /* +0x0a 0 or 1; colour 0x75 switches it */
-    short field_0c;                     /* +0x0c no code uses it */
+    short is_visible;                   /* +0x0a 0 or 1; "Vis: L->R" of Track Edit copies it, colour 0x75 switches it */
+    short unknown_0c;                   /* +0x0c no code uses it */
 };
 
 struct course {

@@ -51,11 +51,11 @@ void __fastcall show_transfer_progress(struct zmodem_transfer *transfer)
         TextOutA(dc_2, rect.left, (rect.top - the_metrics.tmHeight) - 0x14, the_text, strlen(the_text));
     }
     ReleaseDC(transfer_dialog, dc_2);
-    unread_transfer_30 = transfer->field_30;
-    unread_transfer_40 = transfer->field_40;
+    unread_transfer_30 = transfer->unread_30;
+    unread_transfer_40 = transfer->unread_40;
     shown_transfer_bytes = transfer->bytes_done;
-    unread_transfer_38 = transfer->field_38;
-    unread_transfer_4c = transfer->field_4c;
+    unread_transfer_38 = transfer->unread_38;
+    unread_transfer_4c = transfer->unread_4c;
     unread_transfer_size = transfer->file_size;
-    unread_transfer_5a = transfer->field_5a;
+    unread_transfer_5a = transfer->unread_5a;
 }

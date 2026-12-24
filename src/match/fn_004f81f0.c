@@ -44,7 +44,7 @@ void restore_window(int window)
     page_key_handler = windows[window].page_key_handler;
     panel_draw = windows[window].panel_draw;
     panel_handler = windows[window].panel_handler;
-    unread_panel_number = windows[window].field_34;
+    unread_panel_number = windows[window].unread_panel_number;
     control_count = windows[window].control_count;
     focused_control = windows[window].focused_control;
     page_flags = windows[window].page_flags;

@@ -48,7 +48,7 @@ void remove_failed_qualifiers(void)
         car_2 = (int)qualifying_times.rows[row].car;
         if (g < 3) {
             qualifying_times.count--;
-            qualifying_times.rows[row].field_10 = 0;
+            qualifying_times.rows[row].unread_10 = 0;
             cars[car_2].status =
                 cars[car_2].status + 20;
         }

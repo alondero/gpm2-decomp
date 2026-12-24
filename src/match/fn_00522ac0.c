@@ -22,7 +22,7 @@ int gap_text(int car, int other_car, char *text, int flags)
 
     this_result = 0;
     gap = gap_between_cars(car, other_car);
-    if (gap.unknown_00 == -1) {
+    if (gap.lap == -1) {
         lap_3 = cars[car].lap - cars[other_car].lap;
         if (lap_3 != 0) {
             sprintf(text, load_text(0x12e0), abs(lap_3));

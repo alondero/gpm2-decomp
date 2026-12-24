@@ -1,7 +1,4 @@
 // MATCH: exact
-// STUCK: oracle loads the global into eax before adding the parameter in the
-// third argument addition; VC2 canonicalizes the sum parameter-first
-// regardless of written order or the composite-operand trick. Best 88.9%.
 // Oracle function at virtual address 0x00427c40.
 
 extern char text_colour;

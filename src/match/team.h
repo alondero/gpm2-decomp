@@ -92,7 +92,7 @@ struct team {
     unsigned char livery;               /* +0x003 0 is A in picture names such as tvs\tyreA.pcx */
     unsigned char own_number;           /* +0x004 place in the team table when the game starts */
     unsigned char engine;               /* +0x005 index in the engine table 0x0069def0 */
-    unsigned char field_006;            /* +0x006 */
+    unsigned char unread_006;           /* +0x006 0, 3 or 16 */
     unsigned char engine_seasons;       /* +0x007 seasons the engine contract runs, counting this one (FUN_00451a80) */
     unsigned char engine_races_left;    /* +0x008 */
     unsigned char previous_engine;      /* +0x009 "Engine: -1" */
@@ -188,7 +188,7 @@ struct team {
     unsigned char season_thirds;        /* +0x784 */
     unsigned char staff_talks[4][33];   /* +0x785 talks held, by job (designer, mechanic, engineer, commercial) and person */
     unsigned char driver_talks[109];    /* +0x809 */
-    char field_876[34];                 /* +0x876 */
+    char unread_876[34];                /* +0x876 reset_game_data clears it */
     struct season_result history[10];   /* +0x898 */
     unsigned int loan;                  /* +0x9b0 "Loan amount" */
     unsigned int loan_borrow;           /* +0x9b4 "Borrow" */
@@ -204,7 +204,7 @@ struct team {
     int quarter_opening_cash;           /* +0x9dc a quarter of the opening balance */
     unsigned char loan_rate;            /* +0x9e0 percent */
     int transport_cost;                 /* +0x9e2 */
-    int field_9e6;                      /* +0x9e6 */
+    int unread_9e6;                     /* +0x9e6 reset_game_data sets 25000 */
     int race_ledger[32];                /* +0x9ea by category; docs/FINANCE.md */
     int year_ledger[32];                /* +0xa6a */
     unsigned char achievement_step;     /* +0xaea place of the points so far in the list in FUN_004108b0 */

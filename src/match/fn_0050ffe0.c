@@ -1,5 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050ffe0.
+//
+// The three marks in the sum of the race time add no code. An unsigned SECONDS term gives 6 differing instructions
+// instead of 17, and no mixture of signs or order of the terms gives none.
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>

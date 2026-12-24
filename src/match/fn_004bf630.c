@@ -36,8 +36,8 @@ void improve_engines(void)
 
     memset(manufacturer_done, 0, 0x10);
     strcpy(story.picture, "img63.pcx");
-    story.field_dc = 0x139;
-    story.field_de = 0x96;
+    story.unread_dc = 0x139;
+    story.unread_de = 0x96;
     story.kind = 0x29;
     story.flags = 0;
     for (other_engine = 0; other_engine < 0x10; other_engine = other_engine + 1) {

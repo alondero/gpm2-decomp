@@ -58,8 +58,8 @@ struct car {
     short heading;                      /* +0x00a */
     short position;                     /* +0x00c running order, 0 leads */
     short speed_step;                   /* +0x00e distance gathered towards the next step */
-    short field_010;                    /* +0x010 */
-    short field_012;                    /* +0x012 */
+    short unread_010;                   /* +0x010 its number, 0 or its place; three functions write it */
+    short unread_012;                   /* +0x012 put_car_in_garage sets -1 */
     short previous_position;            /* +0x014 compared with position to report places gained and lost */
     unsigned char orders;               /* +0x016 driver orders, listed above */
     char unknown_017;                   /* +0x017 */
@@ -73,8 +73,8 @@ struct car {
     short team;                         /* +0x024 index in teams */
     unsigned char seat;                 /* +0x026 */
     short speed_class;                  /* +0x028 */
-    unsigned char field_02a;            /* +0x02a */
-    short field_02c;                    /* +0x02c */
+    unsigned char unread_02a;           /* +0x02a race_step sets four for each point that quickness is below 4 */
+    short unread_02c;                   /* +0x02c only cleared */
     short straight_speed[6];            /* +0x02e from straight_speeds (speed.h) */
     short corner_speed[6];              /* +0x03a from corner_speeds */
     short straight_speed_copy[6];       /* +0x046 set to the same values by FUN_0048a090 */
@@ -90,10 +90,10 @@ struct car {
     short fuel_mix;                     /* +0x070 23 is neutral; higher burns more fuel */
     short tyre_use;                     /* +0x072 23 is neutral; higher wears the tyres faster */
     short flags;                        /* +0x074 bits: 0x20 set a best lap, 0x200 pit board shown */
-    short field_076;                    /* +0x076 */
+    short unread_076;                   /* +0x076 only cleared */
     short pit_request;                  /* +0x078 1 called in, 2 retire the car, 3 ten second penalty */
     short braking;                      /* +0x07a */
-    short field_07c;                    /* +0x07c */
+    short unread_07c;                   /* +0x07c only cleared */
     char fuel_laps;                     /* +0x07e range left */
     char fuel_capacity;                 /* +0x07f in laps */
     short sample_count;                 /* +0x080 */
@@ -120,7 +120,7 @@ struct car {
     short grid_slot;                    /* +0x502 starting position */
     unsigned char best_lap_is_new;      /* +0x504 */
     unsigned char best_lap_number;      /* +0x505 */
-    unsigned short field_506;           /* +0x506 */
+    unsigned short unread_506;          /* +0x506 only cleared */
     short pit_x;                        /* +0x508 where the car stands or turns off in the pits */
     short pit_y;                        /* +0x50a */
     char unknown_50c;                   /* +0x50c */
@@ -150,7 +150,7 @@ struct car {
     unsigned char stability;            /* +0x5a1 */
     short brake_slowdown;               /* +0x5a2 taken off the target speed while braking; grows with the wear */
     short base_brake_slowdown;          /* +0x5a4 the same before any wear, from the car itself (FUN_005235a0) */
-    short field_5a6;                    /* +0x5a6 */
+    short unread_5a6;                   /* +0x5a6 race_step counts the marked points of the course */
     short told_not_qualifying;          /* +0x5a8 1 once string 0x2702 has been shown */
     short provisional_grid_slot;        /* +0x5aa 9999 is none; compared with grid_slot for strings 0x2705 and 0x2706 */
     char unknown_5ac[4];                /* +0x5ac */

@@ -1,5 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0048b350.
+//
+// (&k)[0] adds no code. The exact code loads k before this_other_car; the order search and other types for pit_lap
+// left this one place.
 
 #include "place.h"
 #include "network_state.h"
@@ -878,7 +881,7 @@ LAB_0048b44c:
                     else {
                         cars[this_other_car].braking = 0;
                         if (cars[this_other_car].laps_since_pit > 0) {
-                            cars[this_other_car].field_02a = 4 - drivers[cars[this_other_car].driver].quickness << 2;
+                            cars[this_other_car].unread_02a = 4 - drivers[cars[this_other_car].driver].quickness << 2;
                         }
                     }
                 }
@@ -1200,7 +1203,7 @@ LAB_0048b44c:
                 }
                 this_lane_marker = *(unsigned char *)(track_path_y[cars[this_other_car].track_position] * 0x280 + track_path[cars[this_other_car].track_position] + track_picture);
                 if (this_lane_marker <= 0x75 && this_lane_marker > 0x60) {
-                    cars[this_other_car].field_5a6++;
+                    cars[this_other_car].unread_5a6++;
                 }
                 cars[this_other_car].heading = course.points[cars[this_other_car].track_position >> 1].heading;
                 if (this_lane_marker >= 0x69 && this_lane_marker <= 0x6d) {
@@ -1212,7 +1215,7 @@ LAB_0048b44c:
                     else {
                         cars[this_other_car].braking = 0;
                         if (cars[this_other_car].laps_since_pit > 0) {
-                            cars[this_other_car].field_02a = 4 - drivers[cars[this_other_car].driver].quickness << 2;
+                            cars[this_other_car].unread_02a = 4 - drivers[cars[this_other_car].driver].quickness << 2;
                         }
                     }
                 }

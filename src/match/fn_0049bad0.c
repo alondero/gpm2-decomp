@@ -12,7 +12,7 @@ void line_up_cars(int car)
     the_car = 0;
     goto test;
 loop:
-    cars[the_car].field_010 = 0;
+    cars[the_car].unread_010 = 0;
     the_car = the_car + 1;
 test:
     if (the_car < car_count) goto loop;

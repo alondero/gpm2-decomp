@@ -40,9 +40,9 @@ struct driver {
     unsigned char last_season_races;    /* +0x31 */
     unsigned char season_races;         /* +0x32 */
     unsigned char season_poles;         /* +0x33 */
-    unsigned char field_34;             /* +0x34 */
-    unsigned char field_35;             /* +0x35 */
-    unsigned char field_36;             /* +0x36 */
+    unsigned char unread_34;            /* +0x34 reset_game_data clears it */
+    unsigned char unread_35;            /* +0x35 the same */
+    unsigned char unread_36;            /* +0x36 the same */
     unsigned char season_wins;          /* +0x37 */
     unsigned char position;             /* +0x38 in the championship, 0 leads */
     unsigned short season_points;       /* +0x3a */
@@ -55,7 +55,7 @@ struct driver {
     unsigned char championships;        /* +0x64 */
     unsigned char fame;                 /* +0x65 "Fame rating" in the developers' driver dialog */
     char unknown_66;                    /* +0x66 */
-    unsigned char field_67;             /* +0x67 */
+    unsigned char unread_67;            /* +0x67 reset_game_data sets the number of the driver modulo 20 */
     unsigned char helmet;               /* +0x68 picture in helm1.edy (FUN_00414580) */
     unsigned char country;              /* +0x69 */
     unsigned char absence_cause;        /* +0x6a 0 "Illness", otherwise "Injured"; 100 "Perm." (FUN_0041ac80) */

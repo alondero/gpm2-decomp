@@ -13,6 +13,6 @@ void give_pit_places()
     the_counter = 0;
     rank_mechanics(6, the_values);
     for (; the_counter < 0xd; the_counter++) {
-        team_transport[the_values[the_counter]].field_5e = the_counter * 5;
+        team_transport[the_values[the_counter]].unread_5e = the_counter * 5;
     }
 }

@@ -56,7 +56,7 @@ void store_window(int window, unsigned int handle)
     windows[window].page_key_handler = page_key_handler;
     windows[window].panel_draw = panel_draw;
     windows[window].panel_handler = panel_handler;
-    windows[window].field_34 = unread_panel_number;
+    windows[window].unread_panel_number = unread_panel_number;
     windows[window].control_count = control_count;
     windows[window].focused_control = focused_control;
     windows[window].active_control = active_control;

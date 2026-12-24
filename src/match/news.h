@@ -8,8 +8,8 @@
 struct news_story {
     char text[200];                     /* +0x00 */
     char picture[20];                   /* +0xc8 file name */
-    short field_dc;                     /* +0xdc never read; improve_engines sets it to 0x139, write_news_story leaves it unset */
-    short field_de;                     /* +0xde the same with 0x96 */
+    short unread_dc;                    /* +0xdc never read; improve_engines sets it to 0x139, write_news_story leaves it unset */
+    short unread_de;                    /* +0xde the same with 0x96 */
     char unknown_e0[6];                 /* +0xe0 */
     short kind;                         /* +0xe6 write_news_story has a case for each */
     short subject;                      /* +0xe8 a driver or a team, depending on kind */

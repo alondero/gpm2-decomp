@@ -59,7 +59,7 @@ void pit_course_from_picture(void)
                     course.pit_points[this_count].y = (short)b;
                     course.pit_points[this_count].heading = last_heading;
                     course.pit_points[this_count].speed = 0x46;
-                    course.pit_points[this_count].field_0a = 0;
+                    course.pit_points[this_count].is_visible = 0;
                     this_count = this_count + 1;
                     draw_pixel(g, j);
                     x_2 = g;

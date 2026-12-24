@@ -14,7 +14,7 @@ struct link_settings {
     int serial_parity;                  /* +0x010 start_link sets it to the letter N */
     int serial_data_bits;               /* +0x014 */
     int serial_stop_bits;               /* +0x018 */
-    int field_01c;                      /* +0x01c connect_to_player writes it in its copy; nothing reads it */
+    int unread_01c;                     /* +0x01c connect_to_player writes it in its copy; nothing reads it */
     char phone[20];                     /* +0x020 PHONE */
     char folder[200];                   /* +0x034 PATH: where the computers share files; empty when they cannot */
     char master_computer[54];           /* +0x0fc MASTER: computer to join, 50 characters read */

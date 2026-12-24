@@ -206,9 +206,38 @@ def test_offsets_in_the_project_headers_are_the_real_ones():
         text = path.read_text(encoding="utf-8")
         for name, body in re.findall(r"struct (\w+) \{(.*?)\n\};", text, re.S):
             written = [(int(offset, 16), member) for member, offset in
-                       re.findall(r"(\w+)(?:\[\w+\])*(?:\)\(\))?;\s*/\* \+0x([0-9a-f]+)", body)]
+                       re.findall(r"(\w+)(?:\[\w+\])*(?:\)\([^()]*\))?;\s*/\* \+0x([0-9a-f]+)", body)]
             assert written == [(offset, member) for offset, member, _ in headers.structures[name].members], name
     assert headers.structures["team"].size == 0xE78
+
+
+def test_a_function_with_a_calling_convention_is_a_pointer_member(tmp_path):
+    (tmp_path / "port.h").write_text("struct port {\n    char a[6];\n    int (__fastcall *write)(struct port *, int);\n"
+                                     "    int (*read)();\n    char last;\n};\n", encoding="utf-8")
+    members = match_records.Headers(tmp_path).structures["port"].members
+    assert [(offset, name) for offset, name, _ in members] == [(0, "a"), (6, "write"), (10, "read"), (14, "last")]
+
+
+def test_unnamed_members_say_what_the_code_does_with_them():
+    """unread_XXX is stored and never used, or goes into another unread_ name; no code touches unknown_XXX by name.
+
+    A member called field_XXX would leave open which of the two it is."""
+    headers = "".join(path.read_text(encoding="utf-8") for path in match.SRC.glob("*.h"))
+    assert re.findall(r"\bfield_[0-9a-f]{2,3}\b", headers) == []
+    wrong = []
+    for path in match.source_files():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            for use in re.finditer(r"(?:\.|->)(unread|unknown)_[0-9a-f]{2,3}\b(?:\[[^]]*\])*\s*(=(?!=)|\+\+)?", line):
+                stored = use[2] or line.strip().startswith(("unread_", "fill_memory("))
+                if use[1] == "unknown" or not stored:
+                    wrong.append((path.name, line.strip()))
+    assert wrong == []
+
+
+def test_an_exact_file_carries_no_note_that_it_is_stuck():
+    stale = [path.name for path in match.source_files()
+             if re.search(r"^// (STUCK|Best \d)", path.read_text(encoding="utf-8"), re.M)]
+    assert stale == []
 
 
 def test_padding_line_is_replaced_not_added_twice():
@@ -280,11 +309,11 @@ def test_no_source_packs_its_structures_by_hand():
 
 
 def test_no_header_names_a_padding_byte():
-    """A char at an odd place in front of a wider member is padding. The one that is listed is written by name."""
+    """A char at an odd place in front of a wider member is padding."""
     found = []
     for name, kind in match_records.Headers().structures.items():
         for (offset, member, inside), (_, _, following) in zip(kind.members, kind.members[1:]):
             wide = following.of if following.kind == "array" else following
             if member.startswith("unknown") and inside.size == 1 and offset % 2 and wide.kind != "struct" and wide.size > 1:
                 found.append((name, member))
-    assert found == [("packet_header", "unknown_01")]
+    assert found == []

@@ -65,12 +65,12 @@ void draw_lap_times_page(void)
     the_total.fraction = 0;
     the_total.unread = 0;
     the_total.unread_2 = 0;
-    lap_time_6.unknown_00 = 0;
+    lap_time_6.lap = 0;
     lap_time_6.hours = 0x270f;
     lap_time_6.minutes = 0x270f;
     lap_time_6.seconds = 0x270f;
     lap_time_6.fraction = 0x270f;
-    lap_time_6.unknown_0a = 0;
+    lap_time_6.unread_0a = 0;
     lap_time_6.is_clean = 0;
     load_backdrop("dumgame.pcx", 0x104);
     draw_page_background(0x60);

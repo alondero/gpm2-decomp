@@ -66,7 +66,7 @@ void set_up_new_game(void)
         teams[5].control = 1;
         teams[5].engine = 0;
         teams[5].engine_races_left = teams[1].engine;
-        teams[5].field_006 = 0x10;
+        teams[5].unread_006 = 0x10;
         teams[5].engine_seasons = 3;
     }
     else if (teams[team].scenario == 5) {
@@ -74,7 +74,7 @@ void set_up_new_game(void)
         teams[10].control = 1;
         teams[10].engine = 0;
         teams[10].engine_races_left = teams[10].engine;
-        teams[10].field_006 = 0x10;
+        teams[10].unread_006 = 0x10;
         teams[10].engine_seasons = 3;
     }
     move_players_first();

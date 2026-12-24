@@ -128,7 +128,7 @@ LAB_00495e91:
                 }
                 cars[car].stop_counter = 0;
                 pit_is_busy[cars[car].team] = 0;
-                cars[car].field_506 = 0;
+                cars[car].unread_506 = 0;
                 cars[car].pit_request = 0;
                 cars[car].x =
                     course.pit_points[cars[car].pit_position].x - 4;
@@ -166,7 +166,7 @@ LAB_00495e91:
         finish_lap(car);
         if (pit_is_busy[cars[car].team] == 1) {
             cars[car].state = CAR_IN_PIT;
-            cars[car].field_506 = 0;
+            cars[car].unread_506 = 0;
             pit_is_busy[cars[car].team] = 0;
             cars[car].laps_since_pit = 0xffff;
             if (session_type == 5) {

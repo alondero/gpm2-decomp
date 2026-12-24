@@ -99,13 +99,13 @@ void put_car_in_garage(unsigned char car)
             cars[(unsigned int)car].straight_speed[n];
     }
     cars[(unsigned int)car].position = (unsigned short)car;
-    cars[(unsigned int)car].field_010 = (unsigned short)car;
-    cars[(unsigned int)car].field_012 = 0xffff;
-    cars[(unsigned int)car].field_02c = 0;
+    cars[(unsigned int)car].unread_010 = (unsigned short)car;
+    cars[(unsigned int)car].unread_012 = 0xffff;
+    cars[(unsigned int)car].unread_02c = 0;
     cars[(unsigned int)car].speed_class = 0;
     cars[(unsigned int)car].sample_count = 0;
     cars[(unsigned int)car].lane_marker = 0;
-    cars[(unsigned int)car].field_07c = 0;
+    cars[(unsigned int)car].unread_07c = 0;
     memset((void *)((int)cars[(unsigned int)car].lap_speed), 0, 0xdc);
     memset((void *)((int)cars[(unsigned int)car].lap_zone), 0, 0xdc);
 }

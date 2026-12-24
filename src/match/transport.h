@@ -20,7 +20,7 @@ struct transport {
     short staff[3][6];                  /* +0x26 staff taken: department, then the chief and five grades, best last */
     char cars_sent_out;                 /* +0x4a counted on the grid and as cars leave the pits */
     char unknown_4b[19];                /* +0x4b */
-    unsigned char field_5e;             /* +0x5e five times its place in a list from FUN_00511670; nothing reads it */
+    unsigned char unread_5e;            /* +0x5e five times its place in a list from FUN_00511670; nothing reads it */
     unsigned char sponsors;             /* +0x5f number of sponsors */
     unsigned char hospitality;          /* +0x60 quality; its cost is for each sponsor (FUN_004a76f0) */
     unsigned char home_sponsor;         /* +0x61 1 when a sponsor is from this country; counts as two more */

@@ -26,8 +26,8 @@ int connect_to_player(int as_host)
     struct link_player player = {1, 0, "", 19200, 2};
 
     settings.serial_port = link_settings.serial_port;
-    settings.field_01c = 5;
-    settings.field_01c = 0;
+    settings.unread_01c = 5;
+    settings.unread_01c = 0;
     settings.kind = page_choice_1;
     strcpy(player.name, team_names);
     if (as_host == 0) {

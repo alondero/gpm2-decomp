@@ -11,9 +11,9 @@ struct sponsor {
     short country;                      /* +0x02 index in country_names */
     short team;                         /* +0x04 last team it signed with; 14 is none */
     int money_signed;                   /* +0x06 total of its deals this season */
-    short field_0a;                     /* +0x0a 2 to 14, higher for a poorer company; nothing reads it */
-    short field_0c;                     /* +0x0c 1 to 14, lower for a poorer company; nothing reads it */
-    short field_0e;                     /* +0x0e no code uses it */
+    short unread_0a;                    /* +0x0a 2 to 14, higher for a poorer company; nothing reads it */
+    short unread_0c;                    /* +0x0c 1 to 14, lower for a poorer company; nothing reads it */
+    short unknown_0e;                   /* +0x0e no code uses it */
     short wealth;                       /* +0x10 0 is the richest, 4 the poorest; the page draws 5 - wealth symbols */
     int money_left;                     /* +0x12 budget less money_signed */
     int budget;                         /* +0x16 for the season, by wealth (FUN_00430f10) */

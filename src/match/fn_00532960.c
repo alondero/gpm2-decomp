@@ -1,8 +1,5 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00532960.
-// STUCK: only the outer gate conditional differs: the oracle jumps to the
-// inner return trampoline while this shape jumps directly to the epilogue.
-// Best 97.3%.
 
 #include "network_state.h"
 

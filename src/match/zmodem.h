@@ -11,15 +11,15 @@ struct zmodem_transfer {
     int bytes_done;                     /* +0x0c */
     int file_size;                      /* +0x10 */
     int unknown_14[7];                  /* +0x14 */
-    int field_30;                       /* +0x30 */
+    int unread_30;                      /* +0x30 */
     int unknown_34;                     /* +0x34 */
-    int field_38;                       /* +0x38 */
+    int unread_38;                      /* +0x38 */
     int unknown_3c;                     /* +0x3c */
-    int field_40;                       /* +0x40 */
+    int unread_40;                      /* +0x40 */
     int unknown_44[2];                  /* +0x44 */
-    int field_4c;                       /* +0x4c */
+    int unread_4c;                      /* +0x4c */
     char unknown_50[10];                /* +0x50 */
-    char field_5a;                      /* +0x5a */
+    char unread_5a;                     /* +0x5a */
 };
 
 #endif

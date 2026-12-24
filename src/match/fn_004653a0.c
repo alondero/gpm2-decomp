@@ -1,5 +1,4 @@
 // MATCH: exact
-// STUCK: clamp sequence stays in eax across both ifs (documented asm-shape pattern)
 // Oracle function at virtual address 0x004653a0.
 
 #include "control.h"

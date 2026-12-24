@@ -97,7 +97,7 @@ void place_cars(int keep_qualifying)
         cars[car].driver =
             find_driver((int)cars[car].team,
             cars[car].seat) - 1;
-        cars[car].field_02a = 0;
+        cars[car].unread_02a = 0;
         cars[car].flags =
             cars[car].flags & 0x220;
         cars[car].lap = 0;

@@ -16,7 +16,7 @@ void put_car_in_pit(int car, int team)
         cars[car].y;
     cars[car].heading =
         course.pit_points[course.pit_places[team]].heading;
-    cars[car].field_02c = 0;
+    cars[car].unread_02c = 0;
     cars[car].pit_position = course.pit_places[team] + 1;
     cars[car].pit_progress =
         (short)((cars[car].pit_position * 0xbe) / course.pit_point_count);
