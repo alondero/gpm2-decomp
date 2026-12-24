@@ -19,7 +19,7 @@ int strcpy();
 void start_link_game(unsigned char is_starting)
 {
     unsigned int network_2[50];
-    unsigned int index_2;
+    unsigned int link_team_id;
     int this_machine;
     struct {
         unsigned char kind;
@@ -28,17 +28,17 @@ void start_link_game(unsigned char is_starting)
         unsigned char link_players[136];
     } lobby_packet;
     unsigned int this_length;
-    int counter_9;
+    int team;
     char unused_13[16];
     unsigned int result_a;
 
-    for (counter_9 = 0; counter_9 < 0xe; counter_9 = counter_9 + 1) {
-        teams[counter_9].control = 0;
+    for (team = 0; team < 0xe; team = team + 1) {
+        teams[team].control = 0;
     }
     for (this_machine = 0; network.players > this_machine; this_machine = this_machine + 1) {
-        index_2 = (unsigned int)link_players[this_machine].team;
-        teams[index_2].difficulty = link_players[this_machine].difficulty;
-        teams[index_2].control = 1;
+        link_team_id = (unsigned int)link_players[this_machine].team;
+        teams[link_team_id].difficulty = link_players[this_machine].difficulty;
+        teams[link_team_id].control = 1;
         this_length = 200;
         result_a = (*(int (__stdcall **)(int, int, unsigned int *, unsigned int *))(*(int *)network_game + 0x54))
             (network_game, link_players[this_machine].connection,

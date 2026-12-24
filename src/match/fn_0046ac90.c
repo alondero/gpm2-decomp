@@ -30,7 +30,7 @@ int draw_suspension_choices(int choice, int redraw);
 
 void draw_car_setup_page(void)
 {
-    int loop_4;
+    int control;
     int this_temp;
 
     draw_page_background(0x5c);
@@ -53,12 +53,12 @@ void draw_car_setup_page(void)
     draw_chassis_weight(page_choice_1, page_choice_2, 0x15b, 0x19b, 0);
     draw_mechanics_bar(0x56, 0x3a, 0);
     if (page_context == 6) {
-        for (loop_4 = 5; loop_4 < control_count; loop_4 = loop_4 + 1) {
-            if (page_controls[loop_4].type == 3) {
-                this_temp = page_controls[loop_4].flags;
-                page_controls[loop_4].flags = 0;
-                draw_control(loop_4, 4);
-                page_controls[loop_4].flags = this_temp;
+        for (control = 5; control < control_count; control = control + 1) {
+            if (page_controls[control].type == 3) {
+                this_temp = page_controls[control].flags;
+                page_controls[control].flags = 0;
+                draw_control(control, 4);
+                page_controls[control].flags = this_temp;
             }
         }
     }

@@ -11,7 +11,7 @@ int find_mechanic(int team);
 
 unsigned int cost_of_testing(int team, unsigned int track)
 {
-    int loop_2;
+    int assistant;
     int this_second;
     unsigned int the_result;
     int the_sum;
@@ -21,10 +21,10 @@ unsigned int cost_of_testing(int team, unsigned int track)
     the_sum = 0;
     the_first = find_engineer(team);
     this_second = find_mechanic(team);
-    for (loop_2 = 0; loop_2 < 5; loop_2 = loop_2 + 1) {
+    for (assistant = 0; assistant < 5; assistant = assistant + 1) {
         the_sum = the_sum +
-            ((int)mechanics[this_second].assistants[loop_2] +
-            (int)engineers[the_first].assistants[loop_2]);
+            ((int)mechanics[this_second].assistants[assistant] +
+            (int)engineers[the_first].assistants[assistant]);
     }
     the_result = the_result + the_sum * 500;
     if ((unsigned int)teams[team].home_circuit != track) {

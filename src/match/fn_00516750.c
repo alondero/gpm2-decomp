@@ -16,28 +16,28 @@ struct session_order_entry {
 void sort_pit_laps(int team)
 {
     int outer;
-    int inner_3;
-    int result_2;
+    int the_stop_index;
+    int the_car_index;
     struct session_order_entry entries[4];
 
     for (outer = 0; outer < 2; outer++) {
-        result_2 = team_car(outer, team);
-        for (inner_3 = 0; inner_3 < 4; inner_3++) {
-            entries[inner_3].value = inner_3;
-            entries[inner_3].score = cars[result_2].pit_lap[inner_3];
+        the_car_index = team_car(outer, team);
+        for (the_stop_index = 0; the_stop_index < 4; the_stop_index++) {
+            entries[the_stop_index].value = the_stop_index;
+            entries[the_stop_index].score = cars[the_car_index].pit_lap[the_stop_index];
         }
         qsort(entries, 4, 6, compare_unsigned);
-        for (inner_3 = 0; inner_3 < 4; inner_3++) {
-            if (inner_3 < 3 && entries[inner_3 + 1].score == entries[inner_3].score &&
-                entries[inner_3 + 1].score != 0xff) {
-                entries[inner_3 + 1].score++;
-            } else if (entries[inner_3].score == 0) {
-                entries[inner_3].score = 0xff;
+        for (the_stop_index = 0; the_stop_index < 4; the_stop_index++) {
+            if (the_stop_index < 3 && entries[the_stop_index + 1].score == entries[the_stop_index].score &&
+                entries[the_stop_index + 1].score != 0xff) {
+                entries[the_stop_index + 1].score++;
+            } else if (entries[the_stop_index].score == 0) {
+                entries[the_stop_index].score = 0xff;
             }
         }
         qsort(entries, 4, 6, compare_unsigned);
-        for (inner_3 = 0; inner_3 < 4; inner_3++) {
-            cars[result_2].pit_lap[inner_3] = entries[inner_3].score;
+        for (the_stop_index = 0; the_stop_index < 4; the_stop_index++) {
+            cars[the_car_index].pit_lap[the_stop_index] = entries[the_stop_index].score;
         }
     }
 }

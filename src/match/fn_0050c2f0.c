@@ -10,7 +10,7 @@ void work_out_car_score();
 
 void load_car_speeds(void)
 {
-    int tt_2;
+    int seat_index;
     int the_car;
     int the_team;
     int i;
@@ -20,12 +20,12 @@ void load_car_speeds(void)
     for (; car_count > the_car; the_car++) {
         work_out_car_score(the_car);
         the_team = cars[the_car].team;
-        tt_2 = cars[the_car].seat;
+        seat_index = cars[the_car].seat;
         for (i = 0; i < 6; i++) {
             cars[the_car].corner_speed[i] =
-                corner_speeds[the_team][tt_2].speed[i];
+                corner_speeds[the_team][seat_index].speed[i];
             cars[the_car].straight_speed[i] =
-                straight_speeds[the_team][tt_2].speed[i];
+                straight_speeds[the_team][seat_index].speed[i];
         }
     }
 }

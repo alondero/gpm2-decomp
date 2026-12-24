@@ -16,35 +16,35 @@ void work_out_insurance(unsigned int team)
 {
     int unused_1;
     int the_factor;
-    int index_2;
+    int driver;
     int the_adjusted;
 
-    index_2 = 0;
+    driver = 0;
     unused_1 = 0;
     teams[team].insurance_premium[0] = 0;
     teams[team].insurance_premium[1] = 0;
     teams[team].insurance_premium[2] = 0;
-    for (; index_2 < 0x4e; index_2 = index_2 + 1) {
-        if (drivers[index_2].team == team) {
+    for (; driver < 0x4e; driver = driver + 1) {
+        if (drivers[driver].team == team) {
             the_factor = 0;
-            teams[(unsigned int)drivers[index_2].team].insurance_premium[(unsigned int)drivers[index_2].seat] = 0;
-            if ((teams[(unsigned int)drivers[index_2].team].insurance_policy[(unsigned int)drivers[index_2].seat] & 4) == 4) {
-                the_factor = 0x1b - drivers[index_2].experience * 2;
-                the_adjusted = (drivers[index_2].salary * the_factor) / 100 / 16;
+            teams[(unsigned int)drivers[driver].team].insurance_premium[(unsigned int)drivers[driver].seat] = 0;
+            if ((teams[(unsigned int)drivers[driver].team].insurance_policy[(unsigned int)drivers[driver].seat] & 4) == 4) {
+                the_factor = 0x1b - drivers[driver].experience * 2;
+                the_adjusted = (drivers[driver].salary * the_factor) / 100 / 16;
                 if (the_adjusted < 10000) {
                     the_adjusted = 10000;
                 }
-                teams[(unsigned int)drivers[index_2].team].insurance_premium[(unsigned int)drivers[index_2].seat] =
-                    teams[(unsigned int)drivers[index_2].team].insurance_premium[(unsigned int)drivers[index_2].seat] + the_adjusted;
+                teams[(unsigned int)drivers[driver].team].insurance_premium[(unsigned int)drivers[driver].seat] =
+                    teams[(unsigned int)drivers[driver].team].insurance_premium[(unsigned int)drivers[driver].seat] + the_adjusted;
             }
-            if ((teams[(unsigned int)drivers[index_2].team].insurance_policy[(unsigned int)drivers[index_2].seat] & 2) == 2) {
-                the_factor = 7 - drivers[index_2].experience;
-                the_adjusted = (drivers[index_2].salary * the_factor) / 100 / 16;
+            if ((teams[(unsigned int)drivers[driver].team].insurance_policy[(unsigned int)drivers[driver].seat] & 2) == 2) {
+                the_factor = 7 - drivers[driver].experience;
+                the_adjusted = (drivers[driver].salary * the_factor) / 100 / 16;
                 if (the_adjusted < 5000) {
                     the_adjusted = 5000;
                 }
-                teams[(unsigned int)drivers[index_2].team].insurance_premium[(unsigned int)drivers[index_2].seat] =
-                    teams[(unsigned int)drivers[index_2].team].insurance_premium[(unsigned int)drivers[index_2].seat] + the_adjusted;
+                teams[(unsigned int)drivers[driver].team].insurance_premium[(unsigned int)drivers[driver].seat] =
+                    teams[(unsigned int)drivers[driver].team].insurance_premium[(unsigned int)drivers[driver].seat] + the_adjusted;
             }
         }
     }

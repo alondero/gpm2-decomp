@@ -36,7 +36,7 @@ void draw_drivers_championship_page(void)
     unsigned int same_high_4;
     unsigned int the_driver;
     int i;
-    int row_l;
+    int driver;
     int index_3;
     unsigned int high_3;
     int the_limit;
@@ -44,7 +44,7 @@ void draw_drivers_championship_page(void)
     int j;
 
     index_3 = 0;
-    row_l = 0;
+    driver = 0;
     draw_page_background(0x23);
     text_colour = 0xb;
     sprintf(the_text, load_text(0x1bbc), (int)current_year);
@@ -60,7 +60,7 @@ void draw_drivers_championship_page(void)
         the_driver = (unsigned int)(unsigned short)(&sponsor_order)[index_3];
         high_3 = (unsigned int)(unsigned short)((&sponsor_order)[index_3] >> 0x10);
         i = 0xac;
-        j = row_l * 0x10 + 0x74;
+        j = driver * 0x10 + 0x74;
         if ((same_high_4 == 0) || (page_choice_2 == index_3)) {
             sprintf(the_text, "%.2d.", high_3 + 1);
         }
@@ -87,11 +87,11 @@ void draw_drivers_championship_page(void)
         }
         sprintf(the_text, "%d", (unsigned int)drivers[the_driver].season_points);
         draw_text(the_text, 0x1c2, j, 0);
-        row_l = row_l + 1;
+        driver = driver + 1;
     }
     if (race_index != 0) {
         the_driver = (unsigned int)(unsigned short)sponsor_order;
-        row_l = the_driver;
+        driver = the_driver;
         load_helmet(the_driver);
         draw_picture(0, 0x48, 0x8c, 0x40, 0x40, scratch_buffer);
         text_colour = 0xdc;
@@ -101,7 +101,7 @@ void draw_drivers_championship_page(void)
         load_helmet(the_driver);
         draw_picture(0, 0x204, 0x8c, 0x40, 0x40, scratch_buffer);
         text_colour = 0xdc;
-        if (drivers[row_l].season_points == drivers[the_driver].season_points) {
+        if (drivers[driver].season_points == drivers[the_driver].season_points) {
             draw_centred_text(load_text(0x277f), 0x224, 0xd2, 3);
         }
         else {

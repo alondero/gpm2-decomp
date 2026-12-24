@@ -25,73 +25,73 @@ int strcpy();
 
 void draw_personnel_mail(int team)
 {
-    unsigned int this_flags;
-    int row_4;
-    unsigned int contract_races_left_9;
-    char this_text[300];
-    int index_9;
+    unsigned int flag;
+    int y;
+    unsigned int contract_races;
+    char the_text[300];
+    int the_driver;
 
-    row_4 = 0x6e;
+    y = 0x6e;
     draw_text(load_text(0xa14), 0x78, 100, 0);
-    sprintf(this_text, load_text(0xa15),
+    sprintf(the_text, load_text(0xa15),
         (&sponsor_names)
         [*(int *)mail[team][page_choice_3].values]);
-    draw_text(this_text, 0x78, 0x57, 0);
-    row_4 = row_4 + 0x14;
-    draw_text(load_text(0x8fd), 0x78, row_4, 0);
-    this_flags = *(unsigned int *)&mail[team][page_choice_3].values[1];
-    if ((this_flags & 1) != 0) {
-        row_4 = row_4 + 0x10;
-        draw_text(load_text(0x66), 0x96, row_4, 0);
+    draw_text(the_text, 0x78, 0x57, 0);
+    y = y + 0x14;
+    draw_text(load_text(0x8fd), 0x78, y, 0);
+    flag = *(unsigned int *)&mail[team][page_choice_3].values[1];
+    if ((flag & 1) != 0) {
+        y = y + 0x10;
+        draw_text(load_text(0x66), 0x96, y, 0);
     }
-    if ((this_flags & 2) != 0) {
-        row_4 = row_4 + 0x10;
-        draw_text(load_text(0x67), 0x96, row_4, 0);
+    if ((flag & 2) != 0) {
+        y = y + 0x10;
+        draw_text(load_text(0x67), 0x96, y, 0);
     }
-    if ((this_flags & 4) != 0) {
-        row_4 = row_4 + 0x10;
-        draw_text(load_text(0x68), 0x96, row_4, 0);
+    if ((flag & 4) != 0) {
+        y = y + 0x10;
+        draw_text(load_text(0x68), 0x96, y, 0);
     }
-    if ((this_flags & 8) != 0) {
-        row_4 = row_4 + 0x10;
-        draw_text(load_text(0x69), 0x96, row_4, 0);
+    if ((flag & 8) != 0) {
+        y = y + 0x10;
+        draw_text(load_text(0x69), 0x96, y, 0);
     }
-    if ((this_flags & 0x10) != 0) {
-        row_4 = row_4 + 0x10;
-        draw_text(load_text(0x134), 0x96, row_4, 0);
-        contract_races_left_9 = (unsigned int)drivers[find_driver(team, 0) - 1].contract_races_left;
-        sprintf(this_text, load_text(0xa16), contract_races_left_9);
-        if (contract_races_left_9 == 1) {
-            strcpy(this_text, load_text(0x8fc));
+    if ((flag & 0x10) != 0) {
+        y = y + 0x10;
+        draw_text(load_text(0x134), 0x96, y, 0);
+        contract_races = (unsigned int)drivers[find_driver(team, 0) - 1].contract_races_left;
+        sprintf(the_text, load_text(0xa16), contract_races);
+        if (contract_races == 1) {
+            strcpy(the_text, load_text(0x8fc));
         }
-        draw_text(this_text, 0x10e, row_4, 0);
+        draw_text(the_text, 0x10e, y, 0);
     }
-    if ((this_flags & 0x20) != 0) {
-        row_4 = row_4 + 0x10;
-        draw_text(load_text(0x135), 0x96, row_4, 0);
-        contract_races_left_9 = (unsigned int)drivers[find_driver(team, 1) - 1].contract_races_left;
-        sprintf(this_text, load_text(0xa16), contract_races_left_9);
-        if (contract_races_left_9 == 1) {
-            strcpy(this_text, load_text(0x8fc));
+    if ((flag & 0x20) != 0) {
+        y = y + 0x10;
+        draw_text(load_text(0x135), 0x96, y, 0);
+        contract_races = (unsigned int)drivers[find_driver(team, 1) - 1].contract_races_left;
+        sprintf(the_text, load_text(0xa16), contract_races);
+        if (contract_races == 1) {
+            strcpy(the_text, load_text(0x8fc));
         }
-        draw_text(this_text, 0x10e, row_4, 0);
+        draw_text(the_text, 0x10e, y, 0);
     }
-    if ((this_flags & 0x40) != 0) {
-        row_4 = row_4 + 0x10;
-        draw_text(load_text(0x136), 0x96, row_4, 0);
-        index_9 = find_driver(team, 2) - 1;
-        if (index_9 >= 0) {
-            contract_races_left_9 = (unsigned int)drivers[index_9].contract_races_left;
-            sprintf(this_text, load_text(0xa16), contract_races_left_9);
-            if (contract_races_left_9 == 1) {
-                strcpy(this_text, load_text(0x8fc));
+    if ((flag & 0x40) != 0) {
+        y = y + 0x10;
+        draw_text(load_text(0x136), 0x96, y, 0);
+        the_driver = find_driver(team, 2) - 1;
+        if (the_driver >= 0) {
+            contract_races = (unsigned int)drivers[the_driver].contract_races_left;
+            sprintf(the_text, load_text(0xa16), contract_races);
+            if (contract_races == 1) {
+                strcpy(the_text, load_text(0x8fc));
             }
-            draw_text(this_text, 0x10e, row_4, 0);
+            draw_text(the_text, 0x10e, y, 0);
         }
     }
-    row_4 = row_4 + 0x10;
-    draw_text(load_text(0x8fe), 0x78, row_4, 0);
-    draw_coloured_panel_text(load_text(0xa18), 0x122, row_4 + 0x20, 0xb);
+    y = y + 0x10;
+    draw_text(load_text(0x8fe), 0x78, y, 0);
+    draw_coloured_panel_text(load_text(0xa18), 0x122, y + 0x20, 0xb);
     text_colour = 0xb;
-    draw_text(load_text(0xa18), 0x122, row_4 + 0x32, 0);
+    draw_text(load_text(0xa18), 0x122, y + 0x32, 0);
 }

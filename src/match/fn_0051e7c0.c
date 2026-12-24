@@ -38,7 +38,7 @@ extern int rand();
 
 void driver_orders_panel_action(void)
 {
-    int value_2;
+    int quickness;
     int control_2;
 
     control_2 = panel_control;
@@ -67,12 +67,12 @@ void driver_orders_panel_action(void)
                 }
                 break;
             case 7:
-                value_2 = drivers[cars[focus_car].driver].experience < drivers[cars[focus_car].driver].quickness ? drivers[cars[focus_car].driver].experience : drivers[cars[focus_car].driver].quickness;
-                value_2 = value_2 * 3;
-                value_2 += 0x17;
-                set_race_slider(0, value_2);
-                set_race_slider(1, value_2);
-                set_race_slider(2, value_2);
+                quickness = drivers[cars[focus_car].driver].experience < drivers[cars[focus_car].driver].quickness ? drivers[cars[focus_car].driver].experience : drivers[cars[focus_car].driver].quickness;
+                quickness = quickness * 3;
+                quickness += 0x17;
+                set_race_slider(0, quickness);
+                set_race_slider(1, quickness);
+                set_race_slider(2, quickness);
                 if (rand() * 0x64 / 0x7fff == 0) {
                     play_commentary(0x3d, 0, 9, drivers[cars[focus_car].driver].id, 0, 0, 0);
                 }

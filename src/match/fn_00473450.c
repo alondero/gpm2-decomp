@@ -23,12 +23,12 @@ void draw_loan_details(void)
     int c;
     int this_temp;
     int i;
-    int width_9;
+    int x_pos;
 
     i = 0x32;
     c = 0x5a;
     this_temp = 0xaa;
-    width_9 = 0xaa;
+    x_pos = 0xaa;
     text_colour = 0xdc;
     draw_text(load_text(0x2256), i, c, 0);
     text_colour = 0xb;
@@ -58,17 +58,17 @@ void draw_loan_details(void)
     c = c + 0x2a;
     draw_text(load_text(0x225b), i, c, 0);
     text_colour = 0xb;
-    draw_money("", teams[player_team].loan_instalment, width_9, c, 0);
+    draw_money("", teams[player_team].loan_instalment, x_pos, c, 0);
     text_colour = 0xdc;
     c = c + 0xe;
     draw_text(load_text(0x225c), i, c, 0);
     text_colour = 0xb;
     draw_money("",
         teams[player_team].loan -
-        teams[player_team].loan_remaining, width_9, c, 0);
+        teams[player_team].loan_remaining, x_pos, c, 0);
     text_colour = 0xdc;
     c = c + 0xe;
     draw_text(load_text(0x225d), i, c, 0);
     text_colour = 0xb;
-    draw_money("", teams[player_team].loan_remaining, width_9, c, 0);
+    draw_money("", teams[player_team].loan_remaining, x_pos, c, 0);
 }

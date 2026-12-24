@@ -25,15 +25,15 @@ int strcpy();
 void draw_constructors_championship_page(void)
 {
     int this_inner;
-    int the_rows;
-    int outer_3;
+    int this_rows;
+    int rank;
     int seen_5;
     int d;
     int c;
     char this_text[100];
 
-    outer_3 = 0;
-    the_rows = 0;
+    rank = 0;
+    this_rows = 0;
     draw_page_background(0x24);
     text_colour = 0xb;
     sprintf(this_text, load_text(0x1bbd), (int)current_year);
@@ -44,20 +44,20 @@ void draw_constructors_championship_page(void)
     draw_text(load_text(0x1b9a), 0xcf, 0x78, 0);
     draw_text(load_text(0x1197), 0x1b8, 0x78, 0);
     text_colour = 0xb;
-    for (; (int)outer_3 < 0x10; outer_3 = outer_3 + 1) {
+    for (; (int)rank < 0x10; rank = rank + 1) {
         seen_5 = 0;
         for (this_inner = 0; this_inner < 0xd; this_inner = this_inner + 1) {
-            if ((teams[this_inner].position == outer_3) &&
+            if ((teams[this_inner].position == rank) &&
                 ((teams[this_inner].control != 2 ||
                 ((unsigned int)teams[this_inner].points != 0)))) {
                 c = 0xac;
-                d = the_rows * 0x10 + 0x88;
+                d = this_rows * 0x10 + 0x88;
                 if (seen_5 == 1) {
                     strcpy(this_text, "==.");
                 }
                 else {
                     seen_5 = 1;
-                    sprintf(this_text, "%.2d.", outer_3 + 1);
+                    sprintf(this_text, "%.2d.", rank + 1);
                 }
                 if (teams[this_inner].control == 1) {
                     text_colour = 0xdc;
@@ -70,7 +70,7 @@ void draw_constructors_championship_page(void)
                     0);
                 sprintf(this_text, "%d", (unsigned int)teams[this_inner].points);
                 draw_text(this_text, 0x1d1 - text_width(this_text, 0), d, 0);
-                the_rows = the_rows + 1;
+                this_rows = this_rows + 1;
             }
         }
     }

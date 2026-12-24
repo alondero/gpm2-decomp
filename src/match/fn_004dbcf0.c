@@ -24,14 +24,14 @@ int sprintf();
 
 void draw_sponsor_letter(int team)
 {
-    unsigned char this_temp[32];
-    int row_4;
+    unsigned char the_temp[32];
+    int y;
     char this_text[200];
 
-    row_4 = 0x7c;
-    sprintf(this_text, load_text(0xfe8), trim_name((&manager_names)[teams[team].manager], this_temp));
-    draw_text(this_text, 0x78, row_4, 0);
-    row_4 = row_4 + 0x10;
+    y = 0x7c;
+    sprintf(this_text, load_text(0xfe8), trim_name((&manager_names)[teams[team].manager], the_temp));
+    draw_text(this_text, 0x78, y, 0);
+    y = y + 0x10;
     switch (mail[team][page_choice_3].values[0]) {
     case 0:
         draw_text(load_text(4000), 0x78, 100, 0);
@@ -39,8 +39,8 @@ void draw_sponsor_letter(int team)
             (&sponsor_names)
             [mail[team][page_choice_3].values[1]]);
         draw_text(this_text, 0x78, 0x57, 0);
-        row_4 = row_4 + 0x10;
-        draw_text(load_text(0xfa2), 0x78, row_4, 0);
+        y = y + 0x10;
+        draw_text(load_text(0xfa2), 0x78, y, 0);
         break;
     default:
         draw_text(load_text(0x1004), 0x78, 100, 0);
@@ -48,19 +48,19 @@ void draw_sponsor_letter(int team)
             (&sponsor_names)
             [mail[team][page_choice_3].values[1]]);
         draw_text(this_text, 0x78, 0x57, 0);
-        row_4 = row_4 + 0x10;
-        draw_text(load_text(0x1006), 0x78, row_4, 0);
-        row_4 = row_4 + 0x10;
-        draw_text(load_text(0x1007), 0x78, row_4, 0);
-        row_4 = row_4 + 0x10;
-        draw_text(load_text(0x1008), 0xdc, row_4, 0);
+        y = y + 0x10;
+        draw_text(load_text(0x1006), 0x78, y, 0);
+        y = y + 0x10;
+        draw_text(load_text(0x1007), 0x78, y, 0);
+        y = y + 0x10;
+        draw_text(load_text(0x1008), 0xdc, y, 0);
         break;
     }
     draw_coloured_panel_text((&sponsor_contact_names)
         [mail[team][page_choice_3].values[1]], 0x122,
-        row_4 + 0x20, 0xb);
+        y + 0x20, 0xb);
     text_colour = 0xb;
     draw_text((&sponsor_contact_names)
         [mail[team][page_choice_3].values[1]], 0x122,
-        row_4 + 0x32, 0);
+        y + 0x32, 0);
 }

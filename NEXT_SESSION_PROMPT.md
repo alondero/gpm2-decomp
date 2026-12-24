@@ -10,12 +10,14 @@ All 2,277 game functions are exact C. Adam chose readable code as the next job (
 - Records split over locals: `tools/match_reach.py` finds them from the instructions, and its test keeps the list empty.
 - `message_type.h` names the network messages and the targets of `send_packet`; `link_settings.h` and `message_window.h` are new.
 - Globals that were declared as bytes and read through a cast have their own type in about 100 files.
+- Locals whose suffix hid a different meaning: 116 locals in 76 files renamed (`count_8` is `row`, `the_width` is `x`, `width_9` is `pos`); suffix locals down from 1,632 to 1,534.
+- `rename` adds `the_`/`this_` itself; a test refuses a doubled prefix.
 
 Read "Making exact code readable" in `docs/MATCHING.md` first. Give the tools addresses: a pass over every file can take minutes.
 
 ## Next, in this order
 
-1. **Locals with a suffix.** About 1,240 end in a number (`team_2`) and 380 in a letter (`chief_j`), only to keep the stack slot. Rename the ones that mislead, with `match_read.py rename`.
+1. **Locals with a suffix, part 2.** 1,534 remain (1,168 end in a number, 366 in a letter). 120 in 71 files have a role that contradicts the base (`area_j`, `text_9`, `width_2`, `index_2`); `match_variables.py` shows each role. Rename with `match_read.py rename` using raw word stems, then read the diff and fix the neighbours it moved.
 2. **Other numbers with a meaning.** Do for these what `message_type.h` does for messages: the actions of `send_race_action` and `run_race_action`, the kinds of `struct network_question` in `answer_player_question`, the pages of `MSG_SHOW_PAGE`, and `cars[].state` and `.status`. Use `#define`.
 3. **Addresses that are left**: 23 variables that `match_pointers.py` prints as "stay", and `fn_00401710.c`, `fn_004edbb0.c` and `fn_00530fa0.c` under `--structures`.
 4. **Globals still read through a cast**: `track_path`, `track_path_y` and `grid_slots` in `fn_004a2ce0.c`, `first_team_parts` in `fn_004d1fa0.c`, `message_window_metrics` in `fn_005053e0.c`, and those declared as one `char` and indexed with `(&x)[...]`.

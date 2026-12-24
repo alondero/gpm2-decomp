@@ -38,7 +38,7 @@ void scroll_qualifying_times(void)
     int this_textptr;
     int this_temp;
     int g;
-    int width_a;
+    int x;
     int the_driver;
 
     g = roll_y;
@@ -84,10 +84,10 @@ void scroll_qualifying_times(void)
     }
     strcpy(this_text, &last_grand_prix);
     upper_case(this_text);
-    width_a = draw_aligned_text(load_text(0x233a), 0x15, 0x1b, 10, 0, 0);
-    draw_aligned_text(this_text, width_a, 0x1b, 10, 0, 0);
-    width_a = draw_aligned_text(load_text(0x233a), 0x13, 0x19, 0xdc, 0, 0);
-    draw_aligned_text(this_text, width_a, 0x19, 0xe0, 0, 0);
+    x = draw_aligned_text(load_text(0x233a), 0x15, 0x1b, 10, 0, 0);
+    draw_aligned_text(this_text, x, 0x1b, 10, 0, 0);
+    x = draw_aligned_text(load_text(0x233a), 0x13, 0x19, 0xdc, 0, 0);
+    draw_aligned_text(this_text, x, 0x19, 0xe0, 0, 0);
     show_area(0x13, 0x19, 0x24e, 0x1e);
     show_area(0x32, 0x3c, 0x24e, 300);
 }

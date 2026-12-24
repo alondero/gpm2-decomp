@@ -26,9 +26,9 @@ void draw_customise_drivers_panel(void)
     int x1_3;
     int x2_3;
     int x3_3;
-    int row_2;
+    int team;
 
-    row_2 = 0;
+    team = 0;
     x1_3 = 0xb4;
     x2_3 = 0x140;
     x3_3 = 0x1cc;
@@ -41,17 +41,17 @@ void draw_customise_drivers_panel(void)
     draw_panel_text(load_text(0x124d), 0xb4, 0x28, 0, 0xdc);
     draw_panel_text(load_text(0x124e), 0x140, 0x28, 0, 0xdc);
     draw_panel_text(load_text(0x124f), 0x1cc, 0x28, 0, 0xdc);
-    for (; row_2 < 0xd; row_2 = row_2 + 1) {
-        the_position = row_2 * 0x10 + 0x40 + panel_y;
+    for (; team < 0xd; team = team + 1) {
+        the_position = team * 0x10 + 0x40 + panel_y;
         text_colour = 0xdc;
-        draw_text(&team_names + (unsigned int)teams[row_2].name * 0x14,
+        draw_text(&team_names + (unsigned int)teams[team].name * 0x14,
             panel_x + 0x14, the_position, 0);
-        draw_customise_seat(row_2, 0, x1_3 + panel_x, the_position, 0xb, 0);
-        draw_customise_seat(row_2, 1, x2_3 + panel_x, the_position, 0xb, 0);
-        draw_customise_seat(row_2, 2, x3_3 + panel_x, the_position, 0xb, 0);
+        draw_customise_seat(team, 0, x1_3 + panel_x, the_position, 0xb, 0);
+        draw_customise_seat(team, 1, x2_3 + panel_x, the_position, 0xb, 0);
+        draw_customise_seat(team, 2, x3_3 + panel_x, the_position, 0xb, 0);
     }
-    for (row_2 = 0; row_2 < 0xd; row_2 = row_2 + 1) {
-        the_position = row_2 * 0x10 + 0x40 + panel_y;
+    for (team = 0; team < 0xd; team = team + 1) {
+        the_position = team * 0x10 + 0x40 + panel_y;
         draw_line(panel_controls[1].left - 1, the_position + 0x10, panel_controls[1].right - 1, the_position + 0x10, 0xe);
         draw_line(panel_controls[2].left - 1, the_position + 0x10, panel_controls[2].right - 1, the_position + 0x10, 0xe);
         draw_line(panel_controls[3].left - 1, the_position + 0x10, panel_controls[3].right - 1, the_position + 0x10, 0xe);

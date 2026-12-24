@@ -27,7 +27,7 @@ unsigned int fitted_part(int team, int seat, unsigned int component, unsigned ch
 
 void show_pick_internal_part_panel(int component)
 {
-    int row_2 = 0;
+    int part = 0;
     int this_keys[16] = {
         0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
     };
@@ -38,11 +38,11 @@ void show_pick_internal_part_panel(int component)
     add_panel_control(0, load_text(0x12f0), 0, 0x156, 2, 0x6f, 1, 0, 0x100);
     add_panel_control(0, load_text(0x12f1), 0, 0x156, 2, 99, 1, 0, 0x1000);
     add_panel_control(0, load_text(0x1a0f), 0, 0x156, 2, 0x73, 1, 0, 0x2000);
-    for (; row_2 < 0x10; row_2 = row_2 + 1) {
-        if (teams[player_team].part_owned[page_choice_3][row_2] != 16) {
-            add_panel_hotspot(teams[player_team].part_owned[page_choice_3][row_2], 0x12,
-                row_2 * 0x12 + 0x32, panel_width - 0x24, 0x12);
-            panel_controls[panel_control_count - 1].key = this_keys[row_2];
+    for (; part < 0x10; part = part + 1) {
+        if (teams[player_team].part_owned[page_choice_3][part] != 16) {
+            add_panel_hotspot(teams[player_team].part_owned[page_choice_3][part], 0x12,
+                part * 0x12 + 0x32, panel_width - 0x24, 0x12);
+            panel_controls[panel_control_count - 1].key = this_keys[part];
         }
     }
     kept_choice = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0, 2);

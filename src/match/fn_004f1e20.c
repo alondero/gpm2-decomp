@@ -26,13 +26,13 @@ int sprintf();
 void draw_spares_price(int redraw)
 {
     char the_buffer[232];
-    int value_2;
+    int amount;
 
     if (redraw != 0) {
         shade_area(panel_x + 0x12, panel_y + 0xab, 0xc3, 0x10, 0x700);
     }
-    value_2 = spares_price(page_choice_2, atoi(&(&panel_text)[200]));
-    sprintf(the_buffer, load_text(0x3aa7), money_text(value_2));
+    amount = spares_price(page_choice_2, atoi(&(&panel_text)[200]));
+    sprintf(the_buffer, load_text(0x3aa7), money_text(amount));
     draw_panel_text(the_buffer, 0x12, 0xab, 0, 0xdc);
     if (redraw != 0) {
         show_area(panel_x + 0x12, panel_y + 0xab, 0xc3, 0x10);

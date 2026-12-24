@@ -25,7 +25,7 @@ int sprintf();
 void draw_mannings_mail(int team)
 {
     int row_l;
-    unsigned char short_name_2[32];
+    unsigned char trimmed[32];
     int line_2;
     unsigned int i;
     char the_text[252];
@@ -36,7 +36,7 @@ void draw_mannings_mail(int team)
     sprintf(the_text, load_text(0xc09));
     draw_text(the_text, 0x78, 0x57, 0);
     sprintf(the_text, load_text(0xfe8), trim_name((&manager_names)[teams[team].manager],
-        short_name_2));
+        trimmed));
     draw_text(the_text, 0x78, line_2, 0);
     line_2 = line_2 + 0x10;
     if (mail[team][page_choice_3].values[1] == 0) {

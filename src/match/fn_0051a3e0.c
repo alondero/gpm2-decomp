@@ -42,12 +42,12 @@ int strcpy();
 
 void draw_retirements_list(void)
 {
-    int inner_4;
+    int the_inner;
     int order_k[39];
-    int driver_5;
+    int the_car;
     int zero_2;
     char text_j[152];
-    int row_5;
+    int car;
     int positions_l[39];
     int count_8;
     int r;
@@ -56,7 +56,7 @@ void draw_retirements_list(void)
     int swap_3;
     int time_swap_9;
 
-    row_5 = 0;
+    car = 0;
     zero_2 = 0;
     count_8 = 0;
     if (page_context == 10) {
@@ -78,53 +78,53 @@ void draw_retirements_list(void)
     draw_text(load_text(0x1b9b), 0x223, 0x88, 0);
     draw_text(load_text(0x1b9c), 0x125, 0x88, 0);
     draw_text(load_text(0x1b9c), 0x263, 0x88, 0);
-    for (row_5 = 0; row_5 < 0x27; row_5 = row_5 + 1) {
-        order_k[row_5] = row_5;
-        if (((cars[row_5].status == 5) ||
-            (cars[row_5].status == 25)) == 0) {
-            times_8[row_5] = -3;
-            positions_l[row_5] = -3;
+    for (car = 0; car < 0x27; car = car + 1) {
+        order_k[car] = car;
+        if (((cars[car].status == 5) ||
+            (cars[car].status == 25)) == 0) {
+            times_8[car] = -3;
+            positions_l[car] = -3;
         }
         else {
             count_8 = count_8 + 1;
-            times_8[row_5] =
-                (race_times[row_5].time[SECONDS] * 100) +
-                race_times[row_5].time[HOURS] * 360000 +
-                race_times[row_5].time[MINUTES] * 6000 +
-                (int)race_times[row_5].time[FRACTION] / 100;
-            positions_l[row_5] = (int)race_times[row_5].laps;
+            times_8[car] =
+                (race_times[car].time[SECONDS] * 100) +
+                race_times[car].time[HOURS] * 360000 +
+                race_times[car].time[MINUTES] * 6000 +
+                (int)race_times[car].time[FRACTION] / 100;
+            positions_l[car] = (int)race_times[car].laps;
         }
     }
-    for (row_5 = 0; row_5 < 0x26; row_5 = row_5 + 1) {
-        inner_4 = 0;
+    for (car = 0; car < 0x26; car = car + 1) {
+        the_inner = 0;
         goto inner_test;
     inner_increment:
-        inner_4 = inner_4 + 1;
+        the_inner = the_inner + 1;
     inner_test:
-        if (inner_4 < 0x26) {
-            if (positions_l[inner_4] < positions_l[inner_4 + 1]) {
-                time_swap_9 = times_8[inner_4 + 1];
-                times_8[inner_4 + 1] = times_8[inner_4];
-                times_8[inner_4] = time_swap_9;
-                swap_3 = positions_l[inner_4 + 1];
-                positions_l[inner_4 + 1] = positions_l[inner_4];
-                positions_l[inner_4] = swap_3;
-                swap_3 = order_k[inner_4 + 1];
-                order_k[inner_4 + 1] = order_k[inner_4];
-                order_k[inner_4] = swap_3;
+        if (the_inner < 0x26) {
+            if (positions_l[the_inner] < positions_l[the_inner + 1]) {
+                time_swap_9 = times_8[the_inner + 1];
+                times_8[the_inner + 1] = times_8[the_inner];
+                times_8[the_inner] = time_swap_9;
+                swap_3 = positions_l[the_inner + 1];
+                positions_l[the_inner + 1] = positions_l[the_inner];
+                positions_l[the_inner] = swap_3;
+                swap_3 = order_k[the_inner + 1];
+                order_k[the_inner + 1] = order_k[the_inner];
+                order_k[the_inner] = swap_3;
                 goto inner_increment;
             }
-            if ((positions_l[inner_4 + 1] == positions_l[inner_4]) &&
-                (times_8[inner_4 + 1] < times_8[inner_4])) {
-                time_swap_9 = times_8[inner_4 + 1];
-                times_8[inner_4 + 1] = times_8[inner_4];
-                times_8[inner_4] = time_swap_9;
-                swap_3 = positions_l[inner_4 + 1];
-                positions_l[inner_4 + 1] = positions_l[inner_4];
-                positions_l[inner_4] = swap_3;
-                swap_3 = order_k[inner_4 + 1];
-                order_k[inner_4 + 1] = order_k[inner_4];
-                order_k[inner_4] = swap_3;
+            if ((positions_l[the_inner + 1] == positions_l[the_inner]) &&
+                (times_8[the_inner + 1] < times_8[the_inner])) {
+                time_swap_9 = times_8[the_inner + 1];
+                times_8[the_inner + 1] = times_8[the_inner];
+                times_8[the_inner] = time_swap_9;
+                swap_3 = positions_l[the_inner + 1];
+                positions_l[the_inner + 1] = positions_l[the_inner];
+                positions_l[the_inner] = swap_3;
+                swap_3 = order_k[the_inner + 1];
+                order_k[the_inner + 1] = order_k[the_inner];
+                order_k[the_inner] = swap_3;
                 goto inner_increment;
             }
         inner_bottom:
@@ -132,40 +132,40 @@ void draw_retirements_list(void)
         }
     }
     if (session_started == 0) {
-        for (row_5 = 0; qualifying_times.count > row_5; row_5 = row_5 + 1) {
-            order_k[row_5] = (int)qualifying_times.rows[row_5].car;
+        for (car = 0; qualifying_times.count > car; car = car + 1) {
+            order_k[car] = (int)qualifying_times.rows[car].car;
         }
     }
-    for (row_5 = 0; row_5 < count_8; row_5 = row_5 + 1) {
-        if (row_5 >= 0xd) {
+    for (car = 0; car < count_8; car = car + 1) {
+        if (car >= 0xd) {
             b = 0x145;
         }
         else {
             b = 7;
         }
-        r = (row_5 >= 0xd ? (row_5 - 0xd) << 4 : row_5 << 4) + 0x98;
-        driver_5 = order_k[row_5];
+        r = (car >= 0xd ? (car - 0xd) << 4 : car << 4) + 0x98;
+        the_car = order_k[car];
         text_colour = 0xb;
-        if (cars[driver_5].state == 0x82) {
+        if (cars[the_car].state == 0x82) {
             text_colour = 100;
         }
-        if (teams[cars[driver_5].team].control == 1) {
+        if (teams[cars[the_car].team].control == 1) {
             text_colour = 0xdc;
         }
-        sprintf(text_j, "%.2d.", row_5 + 1);
+        sprintf(text_j, "%.2d.", car + 1);
         draw_text(text_j, b, r, 0);
-        draw_text(driver_name((int)race_times[driver_5].driver), b + 0x16, r, 0);
+        draw_text(driver_name((int)race_times[the_car].driver), b + 0x16, r, 0);
         draw_text(&team_names +
-            (unsigned int)teams[race_times[driver_5].team].name * 0x14
+            (unsigned int)teams[race_times[the_car].team].name * 0x14
             , b + 0x87, r, 0);
-        if (cars[driver_5].state == 0x82) {
-            retirement_reason((int)(char)(&car_incident)[driver_5], text_j);
+        if (cars[the_car].state == 0x82) {
+            retirement_reason((int)(char)(&car_incident)[the_car], text_j);
         }
         else {
             sprintf(text_j, load_text(0x2333));
         }
         draw_text(text_j, b + 0xdf, r, 0);
-        sprintf(text_j, "%d", (unsigned int)cars[driver_5].lap);
+        sprintf(text_j, "%d", (unsigned int)cars[the_car].lap);
         draw_text(text_j, b + 0x12e - text_width(text_j, 0), r, 0);
     }
 }

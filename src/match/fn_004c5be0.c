@@ -50,7 +50,7 @@ void record_race_result(void)
     int driver_a;
     struct sort_entry entries[3];
     int seat_index;
-    int quickness_a;
+    int the_skill_score;
     int count_9;
     int race_j;
     int b;
@@ -372,13 +372,13 @@ void record_race_result(void)
                     for (seat_index = 0; seat_index < 3; seat_index++) {
                         driver_a = find_driver(team_2, seat_index);
                         if (driver_a != 0) {
-                            quickness_a = 0xa - drivers[driver_a - 1].quickness;
+                            the_skill_score = 0xa - drivers[driver_a - 1].quickness;
                         }
                         else {
-                            quickness_a = 0;
+                            the_skill_score = 0;
                         }
                         entries[seat_index].item = (char)driver_a;
-                        entries[seat_index].score = quickness_a;
+                        entries[seat_index].score = the_skill_score;
                     }
                     qsort(entries, 3, 6, (int)compare_unsigned);
                     for (seat_index = 0; seat_index < 3; seat_index++) {

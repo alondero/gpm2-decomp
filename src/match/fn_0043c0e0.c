@@ -17,7 +17,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 
 void draw_team_selection_row(int row, int redraw)
 {
-    int color_3;
+    int this_colour;
     unsigned char the_table[8];
     int the_row;
 
@@ -32,16 +32,16 @@ void draw_team_selection_row(int row, int redraw)
     the_row = (&sponsor_order)[row];
     if (((int)(unsigned int)the_table[game_difficulty] >= row) &&
         (row >= (int)(the_table[game_difficulty] - 2))) {
-        color_3 = 100;
+        this_colour = 100;
     }
     else {
-        color_3 = 0xb;
+        this_colour = 0xb;
     }
     if (the_row == page_choice_1[0]) {
-        color_3 = 0xdc;
+        this_colour = 0xdc;
     }
     draw_panel_text(&team_names + (unsigned int)teams[the_row].name * 0x14,
-        0x16, row * 0x11 + 0x1e, 0, color_3);
+        0x16, row * 0x11 + 0x1e, 0, this_colour);
     draw_line(panel_controls[2].left, row * 0x11 + panel_y + 0x2c, panel_controls[2].right,
         row * 0x11 + panel_y + 0x2c, 0xe);
     if (redraw != 0) {

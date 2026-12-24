@@ -26,15 +26,15 @@ int sprintf();
 
 void draw_insurance_page(void)
 {
-    int the_loop;
-    int the_position;
-    int width_9;
+    int loop;
+    int this_position;
+    int x;
     char text_9[92];
 
-    the_position = 0x172;
+    this_position = 0x172;
     draw_page_background(0x19);
-    width_9 = draw_panel_text(load_text(0x3afe), 0x1e, 0x40, 4, 0xb) + 10;
-    draw_panel_text(load_text(0x17c0), width_9, 0x40, 6, 0xb);
+    x = draw_panel_text(load_text(0x3afe), 0x1e, 0x40, 4, 0xb) + 10;
+    draw_panel_text(load_text(0x17c0), x, 0x40, 6, 0xb);
     draw_panel_text(load_text(0x2234), 0x22, 0x68, 0, 100);
     draw_panel_text(load_text(0x2235), 0x22, 0x9a, 0, 100);
     draw_panel_text(load_text(0x2236), 0x22, 0xcc, 0, 100);
@@ -51,12 +51,12 @@ void draw_insurance_page(void)
     draw_panel_text(load_text(0x2239), 0x10b, 0x54, 0, 0xdc);
     sprintf(text_9, load_text(0x223a), (unsigned int)(unsigned char)currency_glyph);
     draw_panel_text(text_9, 0x161, 0x54, 0, 0xdc);
-    the_position = 0x36;
+    this_position = 0x36;
     text_colour = 0xb;
-    for (the_loop = 0; the_loop < 3; the_loop = the_loop + 1) {
-        the_position = the_position + 0x32;
-        draw_money("", teams[player_team].insurance_premium[the_loop],
-            0x16a, the_position, 0);
+    for (loop = 0; loop < 3; loop = loop + 1) {
+        this_position = this_position + 0x32;
+        draw_money("", teams[player_team].insurance_premium[loop],
+            0x16a, this_position, 0);
     }
     draw_insurance_costs();
 }

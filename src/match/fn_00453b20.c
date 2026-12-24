@@ -19,19 +19,19 @@ int sprintf();
 
 void load_internal_part_pictures(void)
 {
-    int value_4;
+    int part_index;
     char this_text[20];
     int this_loop;
     for (this_loop = 0; this_loop < 8; this_loop = this_loop + 1) {
         sprintf(this_text, "part\\part%d.edy", this_loop);
         if (page_context == 6) {
-            value_4 = (int)newest_part(page_choice_1, this_loop);
-            value_4 = (unsigned int)(unsigned char)*(&teams[page_choice_1].part_owned[this_loop][value_4]);
+            part_index = (int)newest_part(page_choice_1, this_loop);
+            part_index = (unsigned int)(unsigned char)*(&teams[page_choice_1].part_owned[this_loop][part_index]);
         }
         else {
-            value_4 = fitted_part(page_choice_1, page_choice_2, this_loop, 0, 2);
+            part_index = fitted_part(page_choice_1, page_choice_2, this_loop, 0, 2);
         }
-        load_file_block(this_text, this_loop * 0x14a0 + control_pictures, 0x14a0, value_4);
+        load_file_block(this_text, this_loop * 0x14a0 + control_pictures, 0x14a0, part_index);
     }
     load_file_block("part\\part10.edy", control_pictures + 0xa500, 0x14a0, fitted_part(page_choice_1, page_choice_2, 10, 0, 2));
 }

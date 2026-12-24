@@ -25,7 +25,7 @@ int sprintf();
 
 void draw_spares_contract_page(void)
 {
-    int inner_5;
+    int the_team;
     int this_temp;
     int this_count;
     char this_text[200];
@@ -62,9 +62,9 @@ void draw_spares_contract_page(void)
         }
         draw_panel_text(this_text, 0x130, the_outer * 0x26 + e, 0, (int)text_colour);
         this_count = 0;
-        for (inner_5 = 0; inner_5 < 0xd; inner_5 = inner_5 + 1) {
-            if ((teams[inner_5].control != 2) &&
-                (teams[inner_5].parts_supplier == the_outer)) {
+        for (the_team = 0; the_team < 0xd; the_team = the_team + 1) {
+            if ((teams[the_team].control != 2) &&
+                (teams[the_team].parts_supplier == the_outer)) {
                 this_count = this_count + 1;
             }
         }

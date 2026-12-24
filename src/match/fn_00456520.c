@@ -34,7 +34,7 @@ int strcpy();
 
 void draw_internal_part_row(int part, int redraw)
 {
-    int merged_temp_3;
+    int rating;
     unsigned int name_number_l;
     int table_value_2;
     char this_text[40];
@@ -80,8 +80,8 @@ void draw_internal_part_row(int part, int redraw)
                     (int)parts[page_choice_3 * 0x10 + name_number_l].score);
                 draw_panel_text(text_9, 0x104, part * 0x12 + 0x32, 0, the_colour);
                 draw_panel_text(this_text, 0x82, part * 0x12 + 0x32, 0, the_colour);
-                merged_temp_3 = part_rating(page_choice_1, page_choice_3, part);
-                sprintf(text_9, "%d %%", merged_temp_3);
+                rating = part_rating(page_choice_1, page_choice_3, part);
+                sprintf(text_9, "%d %%", rating);
                 draw_panel_text(text_9, 200, part * 0x12 + 0x32, 0, the_colour);
             }
         }

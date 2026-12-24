@@ -13,28 +13,28 @@ int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned in
 void draw_assistant_counts(int redraw)
 {
     int colourbase_4;
-    int value_2;
+    int assistant;
     int this_loop;
 
     for (this_loop = 0; this_loop < 5; this_loop = this_loop + 1) {
         switch ((int)(char)staff_kind) {
         case 4:
-            value_2 = (int)designers[page_subject].assistants[4 - this_loop];
+            assistant = (int)designers[page_subject].assistants[4 - this_loop];
             break;
         case 5:
-            value_2 = (int)engineers[page_subject].assistants[4 - this_loop];
+            assistant = (int)engineers[page_subject].assistants[4 - this_loop];
             break;
         case 6:
-            value_2 = (int)mechanics[page_subject].assistants[4 - this_loop];
+            assistant = (int)mechanics[page_subject].assistants[4 - this_loop];
             break;
         case 7:
-            value_2 = (int)commercial_managers[page_subject].assistants[4 - this_loop];
+            assistant = (int)commercial_managers[page_subject].assistants[4 - this_loop];
             break;
         }
         colourbase_4 = (4 - this_loop) * 6;
-        draw_offer_bar(0x82, this_loop * 0x14 + 0x112, 0x2d, 0xd, value_2, colourbase_4 + 3, 0);
+        draw_offer_bar(0x82, this_loop * 0x14 + 0x112, 0x2d, 0xd, assistant, colourbase_4 + 3, 0);
         text_colour = 0xb;
-        draw_number(value_2, 0x96, this_loop * 0x14 + 0x112, 0);
+        draw_number(assistant, 0x96, this_loop * 0x14 + 0x112, 0);
     }
     if ((redraw & 2) != 0) {
         refresh_area(0x82, 0x112, 0xaf, 0x188);

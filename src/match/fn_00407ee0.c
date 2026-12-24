@@ -7,14 +7,14 @@ int memcpy();
 
 void restore_rows(int top, int bottom)
 {
-    int source_2;
-    int the_rows;
-    int the_destination;
+    int saved;
+    int this_rows;
+    int this_destination;
 
-    source_2 = saved_screen;
-    the_destination = framebuffer;
-    the_rows = bottom - top;
-    source_2 = top * 0x280 + saved_screen;
-    the_destination = top * 0x280 + framebuffer;
-    memcpy((void *)the_destination, (void *)source_2, the_rows * 0x280);
+    saved = saved_screen;
+    this_destination = framebuffer;
+    this_rows = bottom - top;
+    saved = top * 0x280 + saved_screen;
+    this_destination = top * 0x280 + framebuffer;
+    memcpy((void *)this_destination, (void *)saved, this_rows * 0x280);
 }

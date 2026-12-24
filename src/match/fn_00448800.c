@@ -14,12 +14,12 @@ int sprintf();
 void draw_time_limit(int background_is_drawn, int redraw)
 {
     char this_text[20];
-    int saved_a;
+    int saved_colour;
     int the_xpos;
     int the_value;
 
     the_value = (int)time_limit_minutes;
-    saved_a = (int)text_colour;
+    saved_colour = (int)text_colour;
     the_xpos = 0xfa;
     if (((unsigned char)team_bar_shown == 1) && (the_value != 0)) {
         if (background_is_drawn != 0) {
@@ -34,6 +34,6 @@ void draw_time_limit(int background_is_drawn, int redraw)
         if (redraw != 0) {
             show_area(the_xpos, 4, 0x28, 0x14);
         }
-        text_colour = (char)saved_a;
+        text_colour = (char)saved_colour;
     }
 }

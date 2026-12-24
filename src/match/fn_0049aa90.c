@@ -41,7 +41,7 @@ int car_is_blocked(int car, int other_x, int other_y)
     int track_position_3;
     char flag;
     int this_flag;
-    char text_3[100];
+    char first_race_text[100];
     int car_a;
     int track_position_2;
 
@@ -148,13 +148,13 @@ int car_is_blocked(int car, int other_x, int other_y)
                             if (rand() * 0x64 / 0x7fff == 0) {
                                 cars[car_a].pit_request = 3;
                                 report_incident(0xa, car_a, -1);
-                                sprintf((int)text_3, load_text(0x230a), driver_name(cars[car_a].driver));
+                                sprintf((int)first_race_text, load_text(0x230a), driver_name(cars[car_a].driver));
                                 if (network.mode != 0) {
-                                    send_race_text(1, TO_EVERYONE, main_window, (int)text_3, load_text(0x2308), 0);
+                                    send_race_text(1, TO_EVERYONE, main_window, (int)first_race_text, load_text(0x2308), 0);
                                 }
                                 else {
                                     if (race_view_on != 0) {
-                                        show_network_message(main_window, (int)text_3, load_text(0x2308), 0);
+                                        show_network_message(main_window, (int)first_race_text, load_text(0x2308), 0);
                                     }
                                 }
                             }

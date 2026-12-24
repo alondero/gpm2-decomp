@@ -182,7 +182,7 @@ void race_step(void)
     char stop_was_sent_4[4];
     int this_seat;
     int this_unread_e;
-    int roll_9;
+    int random_component;
     int score_6;
     int this_car;
     int part_n;
@@ -807,9 +807,9 @@ LAB_0048b44c:
                                 roll_8 = rand() * 3 / 0x7fff + 1;
                                 for (this_seat = 0; roll_8 > this_seat; this_seat++) {
                                     do {
-                                        roll_9 = rand() * 0x13 / 0x7fff;
-                                    } while (part_can_fail(cars[this_other_car].team, cars[this_other_car].seat, roll_9) == 0);
-                                    failed_parts_9[this_seat] = roll_9;
+                                        random_component = rand() * 0x13 / 0x7fff;
+                                    } while (part_can_fail(cars[this_other_car].team, cars[this_other_car].seat, random_component) == 0);
+                                    failed_parts_9[this_seat] = random_component;
                                 }
                                 for (this_seat = 0; roll_8 > this_seat; this_seat++) {
                                     part_name(cars[this_other_car].team, cars[this_other_car].seat, failed_parts_9[this_seat], 0, (int)&part_n);

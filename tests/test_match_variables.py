@@ -46,6 +46,17 @@ def test_no_local_keeps_a_name_that_a_tool_gave():
     assert found == []
 
 
+def test_no_name_doubles_a_tool_prefix():
+    """rename adds the_/this_ itself, so a word that already starts with one must not reach a local."""
+    doubled = re.compile(r"^(?:the|this)_(?:the_|this_)")
+    found = []
+    for path in match.source_files():
+        function = match_variables.Function(path.read_text(encoding="utf-8"))
+        names = [name for name, _ in function.locals] + list(function.parameters)
+        found += [(path.stem, name) for name in names if name and doubled.match(name)]
+    assert found == []
+
+
 def test_a_definition_may_start_on_the_line_above_its_name():
     function = match_variables.Function(
         "extern int DAT_00700000;\nint draw_text(int a);\n\nunsigned int\nFUN_00401000(char *param_1, int param_2,\n    int param_3)\n{\n    return 1;\n}\n")

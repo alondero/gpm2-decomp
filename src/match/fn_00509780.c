@@ -23,7 +23,7 @@ void send_stored_packets(void)
 {
     char the_final_text[100];
     char done_text_3[100];
-    char tag_4;
+    char tag_kind;
     int the_copy_index;
     unsigned char *out_4;
     int packet_index_9;
@@ -39,14 +39,14 @@ void send_stored_packets(void)
             out_4 = &outgoing_packet;
             packet_2 = &stored_packets + packet_index_9 * 0x7f;
             network.packet_length = *packet_2;
-            tag_4 = packet_2[4];
+            tag_kind = packet_2[4];
             for (the_copy_index = 0; the_copy_index < (int)(unsigned int)network.packet_length; the_copy_index = the_copy_index + 1) {
                 *out_4 = *packet_2;
                 packet_2 = packet_2 + 1;
                 out_4 = out_4 + 1;
             }
             *out_4 = 0;
-            if (send_serial_packet(tag_4) == 0) {
+            if (send_serial_packet(tag_kind) == 0) {
                 for (the_copy_index = 0; the_copy_index < packet_count - packet_index_9; the_copy_index = the_copy_index + 1) {
                     memmove(&stored_packets + the_copy_index * 0x7f, &stored_packets + (packet_index_9 + the_copy_index) * 0x7f, 0x7f);
                 }

@@ -23,7 +23,7 @@ void draw_menu(int x, int y, int tiles, unsigned int lines, char *text)
     int length_7;
     char the_text[52];
     int xbase_3;
-    char current_2;
+    char the_letter;
     int this_xcursor;
 
     this_cursor = text;
@@ -59,19 +59,19 @@ void draw_menu(int x, int y, int tiles, unsigned int lines, char *text)
                 the_box = the_box + 1;
                 length_7 = 0;
                 this_xcursor = xbase_3;
-                current_2 = *this_cursor;
+                the_letter = *this_cursor;
                 this_cursor = this_cursor + 1;
-                while (current_2 != 0) {
-                    if (current_2 == '&') {
+                while (the_letter != 0) {
+                    if (the_letter == '&') {
                         width_9 = label_letter_width((unsigned int)(unsigned char)*this_cursor);
                         draw_line(this_xcursor, y + 0xc, width_9 + this_xcursor, y + 0xc, 10);
                     }
                     else {
-                        the_text[length_7] = current_2;
+                        the_text[length_7] = the_letter;
                         length_7 = length_7 + 1;
-                        this_xcursor = this_xcursor + label_letter_width((int)current_2) + 1;
+                        this_xcursor = this_xcursor + label_letter_width((int)the_letter) + 1;
                     }
-                    current_2 = *this_cursor;
+                    the_letter = *this_cursor;
                     this_cursor = this_cursor + 1;
                 }
                 the_text[length_7] = 0;

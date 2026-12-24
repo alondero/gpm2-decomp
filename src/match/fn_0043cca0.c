@@ -19,9 +19,9 @@ int count_absent_teams(void);
 
 void change_team_control(int y, int team)
 {
-    int initial_2;
+    int initial_control;
 
-    initial_2 = teams[team].control;
+    initial_control = teams[team].control;
     if (teams[0].scenario != 0) {
         show_message(main_window, load_text(0x23b2), load_title(0x1163), 0);
     }
@@ -44,7 +44,7 @@ void change_team_control(int y, int team)
                 teams[team].control = 0;
             }
         }
-        if (teams[team].control == initial_2) {
+        if (teams[team].control == initial_control) {
             show_message(main_window, load_text(0x1162), load_title(0x1163), 0);
         }
         else {

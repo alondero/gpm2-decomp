@@ -19,11 +19,11 @@ void draw_pick_driver_to_view_panel(void)
 {
     int the_colour;
     int colour_2;
-    int count_8;
+    int row;
     int team_2;
 
     team_2 = 0;
-    count_8 = 0;
+    row = 0;
     frame_controls(2, panel_control_count - 1, 1);
     draw_panel_text(load_text(0x1915), 0x14, 0x24, 0, 0xdc);
     draw_panel_text(load_text(0x134), 0xb4, 0x24, 0, 0xdc);
@@ -40,11 +40,11 @@ void draw_pick_driver_to_view_panel(void)
                 colour_2 = 0xb;
             }
             draw_panel_text(&team_names + (unsigned int)teams[team_2].name * 0x14, 0x14,
-                count_8 * 0x10 + 0x41, 0, the_colour);
-            draw_team_driver(team_2, count_8, 0, colour_2, 0xffffffe2, 0);
-            draw_team_driver(team_2, count_8, 1, colour_2, 0xffffffe2, 0);
-            draw_team_driver(team_2, count_8, 2, colour_2, 0xffffffe2, 0);
-            count_8 = count_8 + 1;
+                row * 0x10 + 0x41, 0, the_colour);
+            draw_team_driver(team_2, row, 0, colour_2, 0xffffffe2, 0);
+            draw_team_driver(team_2, row, 1, colour_2, 0xffffffe2, 0);
+            draw_team_driver(team_2, row, 2, colour_2, 0xffffffe2, 0);
+            row = row + 1;
         }
     }
     draw_panel_text(load_text(0x1916), 0x14, 0x154, 0, 0xdc);

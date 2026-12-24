@@ -7,10 +7,10 @@ extern char ui_mode;
 
 void set_controls_on(int first, int last, unsigned int on, int style)
 {
-    int index_2;
+    int this_control;
     int the_width;
 
-    index_2 = first;
+    this_control = first;
     the_width = 0x59;
     switch (style) {
     case 0:
@@ -24,15 +24,15 @@ void set_controls_on(int first, int last, unsigned int on, int style)
         break;
     }
     if (ui_mode == 10) {
-        for (; index_2 <= last; index_2++) {
-            panel_controls[index_2].picture = ((on < 1) ? 0 : 2) + the_width;
-            panel_controls[index_2].pressed_picture = panel_controls[index_2].picture - 1;
+        for (; this_control <= last; this_control++) {
+            panel_controls[this_control].picture = ((on < 1) ? 0 : 2) + the_width;
+            panel_controls[this_control].pressed_picture = panel_controls[this_control].picture - 1;
         }
     }
     else {
-        for (; index_2 <= last; index_2++) {
-            page_controls[index_2].picture = ((on < 1) ? 0 : 2) + the_width;
-            page_controls[index_2].pressed_picture = page_controls[index_2].picture - 1;
+        for (; this_control <= last; this_control++) {
+            page_controls[this_control].picture = ((on < 1) ? 0 : 2) + the_width;
+            page_controls[this_control].pressed_picture = page_controls[this_control].picture - 1;
         }
     }
 }

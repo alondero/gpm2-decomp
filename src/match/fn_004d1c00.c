@@ -23,16 +23,16 @@ unsigned int ideal_suspension(unsigned int suspension, int quickness, int corner
 
 void set_ideal_suspension(int team, int seat)
 {
-    int value_4;
+    int quickness;
     int the_index;
-    int this_loop;
+    int loop;
 
     the_index = find_driver(team, seat);
     if (the_index-- != 0) {
-        value_4 = drivers[the_index].quickness;
-        for (this_loop = 0; this_loop < 4; this_loop = this_loop + 1) {
-            chassis[team][seat].suspension[this_loop] =
-                ideal_suspension(current_track.suspension, value_4, this_loop);
+        quickness = drivers[the_index].quickness;
+        for (loop = 0; loop < 4; loop = loop + 1) {
+            chassis[team][seat].suspension[loop] =
+                ideal_suspension(current_track.suspension, quickness, loop);
         }
     }
 }

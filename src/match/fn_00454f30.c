@@ -41,30 +41,30 @@ void draw_component(int component)
     int offer_3;
     char *pc_2;
     int the_yrow;
-    int first_k;
-    int row_l;
-    int scan2_3;
-    int this_halfwidth;
+    int the_rating_value;
+    int this_control;
+    int this_part;
+    int halfwidth;
     char this_text[40];
     int the_second;
     int unused15;
-    int the_rank;
-    int scan_2;
+    int rank;
+    int scan_part;
     int signwidth_a;
-    int savedcolor_8;
+    int the_saved_colour;
     char the_sign_text[2];
-    int otherrank_2;
+    int other_part_index;
     int the_zero;
 
     the_sign_text[0] = 0;
     the_sign_text[1] = 0;
     unused15 = 0xf;
     if (component < 0xb) {
-        row_l = component + 5;
+        this_control = component + 5;
         text_colour = 0xb;
     }
     else {
-        row_l = component - 6;
+        this_control = component - 6;
         text_colour = 0xb;
     }
     if (((component == 9) || (component == 8)) || (component == 0x10)) {
@@ -72,85 +72,85 @@ void draw_component(int component)
     else {
         if (component == 10) {
             text_colour = 0xb;
-            row_l = row_l - 2;
+            this_control = this_control - 2;
         }
         strcpy(this_text, (&component_names)[component]);
         draw_text(this_text,
-            (page_controls[row_l].left + 0x1e) - (text_width((int)this_text, 0) >> 1),
-            page_controls[row_l].top - 0xe, 0);
+            (page_controls[this_control].left + 0x1e) - (text_width((int)this_text, 0) >> 1),
+            page_controls[this_control].top - 0xe, 0);
         if (page_context != 6) {
-            otherrank_2 = fitted_part(page_choice_1, page_choice_2, component, 0, 2);
-            sprintf(this_text, "%s", part_name(page_choice_1, page_choice_2, component, otherrank_2, (unsigned int *)&the_rank));
+            other_part_index = fitted_part(page_choice_1, page_choice_2, component, 0, 2);
+            sprintf(this_text, "%s", part_name(page_choice_1, page_choice_2, component, other_part_index, (unsigned int *)&rank));
         }
         else {
             offer_3 = newest_part(page_choice_1, component);
-            sprintf(this_text, "%s", part_name(0, 0, component, offer_3, (unsigned int *)&the_rank));
+            sprintf(this_text, "%s", part_name(0, 0, component, offer_3, (unsigned int *)&rank));
         }
         if ((0xc < strlen(this_text)) && (strrchr(this_text, 0x20) != (char *)0x0)) {
             pc_2 = strrchr(this_text, 0x20);
             *pc_2 = 0;
         }
-        this_halfwidth = text_width((int)this_text, 0) >> 1;
+        halfwidth = text_width((int)this_text, 0) >> 1;
         if (((page_context == 0) || (page_context == 6)) &&
             ((player_team != page_choice_1 && (component != 10)))) {
-            savedcolor_8 = (int)text_colour;
+            the_saved_colour = (int)text_colour;
             the_zero = 0;
-            the_yrow = page_controls[row_l].bottom;
+            the_yrow = page_controls[this_control].bottom;
             if (page_context == 6) {
-                the_rank = newest_part((int)player_team, component);
-                otherrank_2 = newest_part(page_choice_1, component);
+                rank = newest_part((int)player_team, component);
+                other_part_index = newest_part(page_choice_1, component);
             }
             else {
-                part_name((int)player_team, page_choice_2, component, 0, (unsigned int *)&the_rank);
-                for (scan_2 = 0; (int)scan_2 < (int)(unsigned int)(unsigned char)(&part_count)[component]; scan_2 = scan_2 + 1) {
-                    if (teams[(int)player_team].part_owned[component][(unsigned int)scan_2] == the_rank) break;
+                part_name((int)player_team, page_choice_2, component, 0, (unsigned int *)&rank);
+                for (scan_part = 0; (int)scan_part < (int)(unsigned int)(unsigned char)(&part_count)[component]; scan_part = scan_part + 1) {
+                    if (teams[(int)player_team].part_owned[component][(unsigned int)scan_part] == rank) break;
                 }
-                the_rank = scan_2;
-                part_name(page_choice_1, page_choice_2, component, 0, (unsigned int *)&otherrank_2);
-                for (scan_2 = 0; (int)scan_2 < (int)(unsigned int)(unsigned char)(&part_count)[component]; scan_2 = scan_2 + 1) {
-                    if (teams[page_choice_1].part_owned[component][(unsigned int)scan_2] == otherrank_2) break;
+                rank = scan_part;
+                part_name(page_choice_1, page_choice_2, component, 0, (unsigned int *)&other_part_index);
+                for (scan_part = 0; (int)scan_part < (int)(unsigned int)(unsigned char)(&part_count)[component]; scan_part = scan_part + 1) {
+                    if (teams[page_choice_1].part_owned[component][(unsigned int)scan_part] == other_part_index) break;
                 }
-                otherrank_2 = scan_2;
+                other_part_index = scan_part;
             }
-            first_k = part_rating((int)player_team, component, the_rank);
-            the_second = part_rating(page_choice_1, component, otherrank_2);
-            if (first_k == the_second) {
+            the_rating_value = part_rating((int)player_team, component, rank);
+            the_second = part_rating(page_choice_1, component, other_part_index);
+            if (the_rating_value == the_second) {
                 the_sign_text[0] = 0x3d;
             }
-            else if (first_k < the_second) {
+            else if (the_rating_value < the_second) {
                 the_sign_text[0] = 0x2b;
             }
-            else if (the_second < first_k) {
+            else if (the_second < the_rating_value) {
                 the_sign_text[0] = 0x2d;
             }
             signwidth_a = text_width((int)the_sign_text, the_zero);
             text_colour = 10;
             draw_text(the_sign_text,
-                ((page_controls[row_l].left + 0x1e) - (signwidth_a + this_halfwidth + 2)) + 1,
+                ((page_controls[this_control].left + 0x1e) - (signwidth_a + halfwidth + 2)) + 1,
                 the_yrow, the_zero);
-            draw_text(the_sign_text, page_controls[row_l].left + this_halfwidth + 0x21, the_yrow, the_zero);
+            draw_text(the_sign_text, page_controls[this_control].left + halfwidth + 0x21, the_yrow, the_zero);
             text_colour = 0xdc;
             draw_text(the_sign_text,
-                (page_controls[row_l].left + 0x1e) - (signwidth_a + this_halfwidth + 2),
+                (page_controls[this_control].left + 0x1e) - (signwidth_a + halfwidth + 2),
                 the_yrow - 1, the_zero);
-            draw_text(the_sign_text, page_controls[row_l].left + this_halfwidth + 0x20, the_yrow - 1, the_zero);
-            text_colour = (char)savedcolor_8;
+            draw_text(the_sign_text, page_controls[this_control].left + halfwidth + 0x20, the_yrow - 1, the_zero);
+            text_colour = (char)the_saved_colour;
         }
-        draw_text(this_text, (page_controls[row_l].left + 0x1e) - this_halfwidth,
-            page_controls[row_l].bottom - 1, 0);
+        draw_text(this_text, (page_controls[this_control].left + 0x1e) - halfwidth,
+            page_controls[this_control].bottom - 1, 0);
         if ((component != 10) && (page_context != 6)) {
-            draw_bar(page_controls[row_l].left - 6,
-                page_controls[row_l].bottom + 0xe, 0x44, 8,
+            draw_bar(page_controls[this_control].left - 6,
+                page_controls[this_control].bottom + 0xe, 0x44, 8,
                 chassis[page_choice_1][page_choice_2].condition[component], 100, 4);
-            part_name(page_choice_1, page_choice_2, component, 0, (unsigned int *)&the_rank);
-            for (scan2_3 = 0; (int)scan2_3 < 0x10; scan2_3 = scan2_3 + 1) {
-                if (teams[page_choice_1].part_owned[component][scan2_3] == the_rank) break;
+            part_name(page_choice_1, page_choice_2, component, 0, (unsigned int *)&rank);
+            for (this_part = 0; (int)this_part < 0x10; this_part = this_part + 1) {
+                if (teams[page_choice_1].part_owned[component][this_part] == rank) break;
             }
-            the_rank = scan2_3;
-            the_rank = part_rating(page_choice_1, component, the_rank) / 10;
-            the_rank = (the_rank < 9 ? the_rank : 9) > 0 ? (the_rank < 9 ? the_rank : 9) : 0;
-            draw_shadowed_picture(the_rank, page_controls[row_l].left - 7,
-                page_controls[row_l].top, 5, 0x2c, page_button_pictures + 0xe2e0);
+            rank = this_part;
+            rank = part_rating(page_choice_1, component, rank) / 10;
+            rank = (rank < 9 ? rank : 9) > 0 ? (rank < 9 ? rank : 9) : 0;
+            draw_shadowed_picture(rank, page_controls[this_control].left - 7,
+                page_controls[this_control].top, 5, 0x2c, page_button_pictures + 0xe2e0);
         }
     }
 }

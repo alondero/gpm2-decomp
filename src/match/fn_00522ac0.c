@@ -18,11 +18,11 @@ int gap_text(int car, int other_car, char *text, int flags)
 {
     int this_result;
     int lap_3;
-    struct lap_time lap_time_8;
+    struct lap_time gap;
 
     this_result = 0;
-    lap_time_8 = gap_between_cars(car, other_car);
-    if (lap_time_8.unknown_00 == -1) {
+    gap = gap_between_cars(car, other_car);
+    if (gap.unknown_00 == -1) {
         lap_3 = cars[car].lap - cars[other_car].lap;
         if (lap_3 != 0) {
             sprintf(text, load_text(0x12e0), abs(lap_3));
@@ -33,11 +33,11 @@ int gap_text(int car, int other_car, char *text, int flags)
     }
     else {
         if ((flags & 1) != 0) {
-            if (lap_time_8.is_clean != 0 && other_car != car) {
+            if (gap.is_clean != 0 && other_car != car) {
                 strcpy(text, "+");
             }
             else {
-                if (lap_time_8.is_clean == 0) {
+                if (gap.is_clean == 0) {
                     strcpy(text, "-");
                 }
             }
@@ -45,7 +45,7 @@ int gap_text(int car, int other_car, char *text, int flags)
         else {
             *text = 0;
         }
-        sprintf(strchr(text, 0), "%.2d:%.2d.%.3d", lap_time_8.minutes, lap_time_8.seconds, lap_time_8.fraction);
+        sprintf(strchr(text, 0), "%.2d:%.2d.%.3d", gap.minutes, gap.seconds, gap.fraction);
         this_result = 1;
     }
     return this_result;

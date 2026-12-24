@@ -16,22 +16,22 @@ int draw_engine_details(int redraw);
 
 void draw_engine_contract_page(void)
 {
-    int resource_2;
-    int width_9;
+    int resource;
+    int x;
 
-    resource_2 = 0x2213;
+    resource = 0x2213;
     draw_page_background(0x2b);
     draw_negotiation_strip();
     text_colour = 0xb;
-    width_9 = draw_panel_text(load_text(0x3af6), 0x1e, 0x41, 4, 0xb) + 10;
-    draw_panel_text(load_text(0x1775), width_9, 0x41, 6, 0xb);
+    x = draw_panel_text(load_text(0x3af6), 0x1e, 0x41, 4, 0xb) + 10;
+    draw_panel_text(load_text(0x1775), x, 0x41, 6, 0xb);
     text_colour = 0xdc;
-    draw_text(load_text(resource_2++), 0x23, 0x69, 0);
+    draw_text(load_text(resource++), 0x23, 0x69, 0);
     draw_text(load_text(0x1779), 0x23, 0x7d, 0);
     draw_text(load_text(0x1776), 0x23, 0x91, 0);
     draw_text(load_text(0x1777), 0x23, 0xa5, 0);
     draw_text(load_text(0x177a), 0x23, 0xb9, 0);
-    draw_text(load_text(resource_2++), 200, 0xb9, 0);
-    draw_text(load_text(resource_2++), 200, 0x69, 0);
+    draw_text(load_text(resource++), 200, 0xb9, 0);
+    draw_text(load_text(resource++), 200, 0x69, 0);
     draw_engine_details(0);
 }

@@ -42,14 +42,14 @@ void prepare_session(void)
     int this_car;
     int ability;
     int position_2;
-    int count_p;
+    int this_position;
     int count;
     int unread_2[14];
     int k;
     int the_count;
     int the_mechanic;
 
-    count_p = 0;
+    this_position = 0;
     clear_session();
     clear_split_times();
     for (this_car = 0; this_car < 0xd; this_car++) {
@@ -95,8 +95,8 @@ void prepare_session(void)
     if ((session_type != 5 && session_type != 4) || (race_flags & 8) != 0) {
         for (this_car = 0; this_car < 0x27; this_car++) {
             if (cars[this_car].status < 8) {
-                cars[this_car].position = count_p;
-                count_p++;
+                cars[this_car].position = this_position;
+                this_position++;
             }
             cars[this_car].pit_wish = 0;
             cars[this_car].incident_point = 0;

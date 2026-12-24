@@ -22,15 +22,15 @@ int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigne
 
 void draw_facilities_page(void)
 {
-    int row_3;
+    int facility;
     int state_3;
     int b;
-    int width_k;
+    int x_2;
     int the_xbase[6];
     int the_ybase[6];
     UINT the_id;
 
-    row_3 = 0;
+    facility = 0;
     the_id = 0x1cca;
     the_ybase[0] = 0x220;
     the_ybase[1] = 0x1d5;
@@ -46,8 +46,8 @@ void draw_facilities_page(void)
     the_xbase[5] = 0x55;
     draw_page_background(0x42);
     text_colour = 0xb;
-    width_k = draw_text(load_text(0x3b0d), 0x1e, 0x35, 4);
-    draw_text(load_text(0x1cd4), width_k + 8, 0x35, 6);
+    x_2 = draw_text(load_text(0x3b0d), 0x1e, 0x35, 4);
+    draw_text(load_text(0x1cd4), x_2 + 8, 0x35, 6);
     b = 0x38;
     text_colour = 0xdc;
     draw_centred_text(load_text(0x1f0f), 0x10b, b, 0);
@@ -55,27 +55,27 @@ void draw_facilities_page(void)
     draw_centred_text(load_text(0x1f11), 0x18e, b, 0);
     draw_centred_text(load_text(0x1f14), 0x18e, b + 0x10, 0);
     text_colour = 0xb;
-    for (; row_3 < 6; row_3 = row_3 + 1) {
-        b = row_3 * 0x14 + 0x5c;
+    for (; facility < 6; facility = facility + 1) {
+        b = facility * 0x14 + 0x5c;
         draw_text(load_text(the_id++), 0x23, b, 0);
-        draw_money("", facility_build_costs[row_3], 0xf0, b, 0);
-        draw_money("", facility_sale_values[row_3], 0x136, b, 0);
-        draw_money("", facility_running_costs[row_3], 0x17c, b, 0);
-        state_3 = (unsigned int)teams[player_team].facility_state[row_3];
+        draw_money("", facility_build_costs[facility], 0xf0, b, 0);
+        draw_money("", facility_sale_values[facility], 0x136, b, 0);
+        draw_money("", facility_running_costs[facility], 0x17c, b, 0);
+        state_3 = (unsigned int)teams[player_team].facility_state[facility];
         if (state_3 == 1) {
-            draw_picture(0, 0xd2, row_3 * 0x14 + 0x5c, 0x14, 0x14, graphics_buffer + 0xc60c);
+            draw_picture(0, 0xd2, facility * 0x14 + 0x5c, 0x14, 0x14, graphics_buffer + 0xc60c);
         }
-        if (teams[player_team].facility_state[row_3] == 2) {
-            state_3 = row_3 * 2 + 1;
+        if (teams[player_team].facility_state[facility] == 2) {
+            state_3 = facility * 2 + 1;
         }
-        else if (teams[player_team].facility_state[row_3] == 1) {
-            state_3 = row_3 * 2;
+        else if (teams[player_team].facility_state[facility] == 1) {
+            state_3 = facility * 2;
         }
         else {
             state_3 = -1;
         }
         if (state_3 >= 0) {
-            draw_picture(state_3, the_ybase[row_3], the_xbase[row_3], 0x41, 0x41, graphics_buffer);
+            draw_picture(state_3, the_ybase[facility], the_xbase[facility], 0x41, 0x41, graphics_buffer);
         }
     }
 }

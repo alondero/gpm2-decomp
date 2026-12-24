@@ -16,19 +16,19 @@ int sprintf();
 
 void draw_sponsor_time(int row, int redraw)
 {
-    int value_4;
+    int sponsor_seconds;
     char this_text[12];
     int the_row;
     int this_left;
 
     this_left = 0x131;
     the_row = row * 0x14 + 0x9b;
-    value_4 = (unsigned int)teams[player_team].sponsor_time[(&sponsor_order)[page_choice_1 + row]][0];
+    sponsor_seconds = (unsigned int)teams[player_team].sponsor_time[(&sponsor_order)[page_choice_1 + row]][0];
     restore_area(this_left, the_row, 100, 0x10);
     restore_area(this_left + 0x96, the_row, 0x22, 0x10);
-    draw_bar(this_left, the_row, 100, 0x10, value_4, 100, 4);
+    draw_bar(this_left, the_row, 100, 0x10, sponsor_seconds, 100, 4);
     text_colour = 0xb;
-    sprintf(this_text, "%d %%", value_4);
+    sprintf(this_text, "%d %%", sponsor_seconds);
     draw_text(this_text, this_left + 0x96, the_row, 0);
     if (redraw != 0) {
         show_area(this_left, the_row, 200, 0x11);

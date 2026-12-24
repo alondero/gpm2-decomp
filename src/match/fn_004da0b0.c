@@ -25,31 +25,31 @@ int sprintf();
 void draw_sponsor_mail(int team)
 {
     char text_9[252];
-    int row_2;
+    int y_position;
     unsigned char this_temp[32];
 
-    row_2 = 0x7c;
+    y_position = 0x7c;
     sprintf(text_9, load_text(0xfe8), trim_name((&manager_names)[teams[team].manager], this_temp));
-    draw_text(text_9, 0x78, row_2, 0);
-    row_2 = row_2 + 0x10;
+    draw_text(text_9, 0x78, y_position, 0);
+    y_position = y_position + 0x10;
     draw_text(load_text(0xbea), 0x78, 100, 0);
     sprintf(text_9, load_text(0xbeb),
         (&sponsor_names)
         [mail[team][page_choice_3].values[0]]);
     draw_text(text_9, 0x78, 0x57, 0);
-    row_2 = row_2 + 0x10;
-    draw_text(load_text(0xbec), 0x78, row_2, 0);
+    y_position = y_position + 0x10;
+    draw_text(load_text(0xbec), 0x78, y_position, 0);
     sprintf(text_9, load_text(0xbed),
         prefixed_money_text("",
         mail[team][page_choice_3].values[2]),
         (unsigned int)(unsigned short)mail[team][page_choice_3].values[3]);
-    row_2 = row_2 + 0x10;
-    draw_text(text_9, 0x78, row_2, 0);
-    row_2 = row_2 + 0x10;
+    y_position = y_position + 0x10;
+    draw_text(text_9, 0x78, y_position, 0);
+    y_position = y_position + 0x10;
     draw_coloured_panel_text((&sponsor_contact_names)
-        [mail[team][page_choice_3].values[0]], 0x122, row_2 + 0x20, 0xb);
+        [mail[team][page_choice_3].values[0]], 0x122, y_position + 0x20, 0xb);
     text_colour = 0xb;
     draw_text((&sponsor_contact_names)
         [mail[team][page_choice_3].values[0]], 0x122,
-        row_2 + 0x32, 0);
+        y_position + 0x32, 0);
 }

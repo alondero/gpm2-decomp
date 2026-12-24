@@ -43,7 +43,7 @@ int send_car_action(int must_be_kept, int car, int action, unsigned int param_4,
 
 void driver_aids_page_action(void)
 {
-    int row_4;
+    int car;
     int the_driver_aids;
     int seat_index;
 
@@ -124,9 +124,9 @@ void driver_aids_page_action(void)
                     draw_chassis_weight(page_choice_1, page_choice_2, 0xf, 0x31, 1);
                 }
                 if ((network.mode != 0) && (page_context == 0)) {
-                    row_4 = page_choice_1 * 3 + page_choice_2;
+                    car = page_choice_1 * 3 + page_choice_2;
                     the_driver_aids = chassis[page_choice_1][page_choice_2].driver_aids;
-                    send_car_action(0, row_4, 0xca, the_driver_aids, 0);
+                    send_car_action(0, car, 0xca, the_driver_aids, 0);
                 }
             }
         }

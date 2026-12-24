@@ -23,7 +23,7 @@ int frame_controls(int first, int last, unsigned int flags);
 
 void draw_pick_driver_to_hire_panel(void)
 {
-    int inner_4;
+    int seat;
     int outer_2 = 0;
     unsigned int team_4 = 0;
     int the_index;
@@ -48,26 +48,26 @@ outer_test:
         }
         draw_panel_text(&team_names + (unsigned int)teams[team_4].name * 0x14, 0x14,
             panel_controls[outer_2 + 4].top - panel_y, 0, (int)text_colour);
-        for (inner_4 = 0; inner_4 < 3; inner_4++) {
-            if ((marked_hire_seat == inner_4) && (chosen_seat == team_4)) {
+        for (seat = 0; seat < 3; seat++) {
+            if ((marked_hire_seat == seat) && (chosen_seat == team_4)) {
                 text_colour = -0x24;
             }
             else {
                 text_colour = 11;
             }
-            the_index = find_driver(team_4, inner_4) - 1;
+            the_index = find_driver(team_4, seat) - 1;
             if (0 <= the_index) {
                 if (driver_has_next_contract(the_index) != 0) {
                     text_colour = -0x20;
                 }
             }
             if (0 <= the_index) {
-                draw_panel_text(driver_name(the_index), this_coords[inner_4],
+                draw_panel_text(driver_name(the_index), this_coords[seat],
                     panel_controls[outer_2 + 4].top - panel_y, 0,
                     (int)text_colour);
             }
             else {
-                draw_panel_text(load_text(0x125c), this_coords[inner_4],
+                draw_panel_text(load_text(0x125c), this_coords[seat],
                     panel_controls[outer_2 + 4].top - panel_y, 0, (int)text_colour);
             }
         }

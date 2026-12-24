@@ -330,6 +330,9 @@ python tools/match_read.py rename "@names.txt"    # lines of: ADDRESS name=word/
 
 If it answers "not exact with these names", give one name at a time: the operand order can depend on a single name.
 
+- Give `rename` raw word stems (`points/total`), not `the_points`: it adds `the_`, `this_`, `_index` and numbered forms itself, so a prefixed word produces `the_the_points`.
+- To keep a local in its slot while renaming a suffixed one, a neighbour such as `the_width` or `text_9` may have to take another spelling of its word too. Read the diff afterwards: revert a word that became cryptic (`best_6`, `second_p`) or double-prefixed. `match_variables.bucket(name)` shows why one spelling fits a slot and another does not.
+
 - A parameter, or a member of an invented `_f` structure, can take any name.
 - A plain local's name decides its stack slot (`match_decomp.bucket`). `rename_locals` therefore tries several spellings (`team`, `the_team`, `team_index`, `team_2`) and takes the best set that leaves every slot alone. That is why a lone local may be called `the_text`.
 - Only names that tools gave (`param_1`, `local_8`, `iVar1`, `pp`) are replaced. To correct a wrong name, fix the row in `signatures.tsv` or the rule, then edit the name in the file by hand. Declarations of other functions follow `signatures.tsv` on every run.

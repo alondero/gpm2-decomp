@@ -52,9 +52,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - the original structure packing, and names for the network messages (2026-12-23)</h2>
-<p><strong>All 2,277 functions are still exact</strong>. The original was compiled with two-byte structure packing. That setting is now used for every file, and 35 "unknown" bytes turned out to be padding. A new tool compares what each function reads with what its callers hand over; it found the last six records that were split over several locals. The settings for network play are one structure, and all network messages have names.</p>
-<p>Next: names for locals with a number behind them, the remaining untyped addresses, and the last 27 marks.</p>
+<h2>Latest update - misleading names behind suffixes (2026-12-24)</h2>
+<p><strong>All 2,277 functions are still exact</strong>. Locals that ended in a slot-keeping number or letter were renamed where the suffix hid a different meaning: 116 locals in 76 files (`count_8` became `row`, `the_width` became `x`). The suffix count fell from 1,632 to 1,534.</p>
+<p>Next: the remaining 1,534 suffixes, starting with the 120 whose known role contradicts their base, then untyped addresses and the last 27 marks.</p>
 </div>
 
 <div class="position">
@@ -132,6 +132,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-24</td><td>Readable code, twentieth part: 116 misleading suffixed locals renamed in 76 files with <code>match_read.py rename</code> (<code>count_8</code> to <code>row</code>, <code>the_width</code> to <code>x</code>, <code>text_9</code> to <code>first_race_text</code>); 1,534 suffix locals remain; a test refuses doubled <code>the_the_</code> names. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-23</td><td>Readable code, nineteenth part: <code>/Zp2</code> found and used, no <code>#pragma pack</code> left; <code>tools/match_reach.py</code> finds records split over locals (six repaired, none left); <code>link_settings.h</code>, <code>message_window.h</code> and <code>message_type.h</code> (471 message and target numbers in 123 files); about 100 files give their globals the type they read. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-23</td><td>Readable code, eighteenth part: <code>tools/match_pointers.py</code> turns addresses kept in integers into pointers (127 variables, 86 files); <code>question.h</code>, <code>window_place.h</code>, <code>direct_play.h</code> and <code>zmodem.h</code>; seven records split over locals made whole; 13 files give their globals the type they read; names for <code>receive_game_packet</code>. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-23</td><td>Readable code, seventeenth part: names for 70 weak structures; <code>place.h</code>, <code>packet.h</code>, <code>score.h</code> and <code>text_field.h</code>; <code>match_rows.py --as</code> for addresses that come from a parameter or a call; the overrun check covers files and structures declared in place</td></tr>

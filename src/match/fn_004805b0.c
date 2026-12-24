@@ -70,7 +70,7 @@ void show_race_page(void)
     char the_text[8];
     int this_loop;
     int f;
-    int rowloop_2;
+    int stop;
 
     f = 400;
     the_right = f + 0x1d;
@@ -125,27 +125,27 @@ void show_race_page(void)
         disable_control(control_count - 1);
     }
     add_control(0x1f, "", 0x261, 0, 1, 0x77, 0, target_weather * 2 + 0x33, 0x11);
-    for (rowloop_2 = 0, f = 0x193; rowloop_2 < 4; rowloop_2 = rowloop_2 + 1) {
+    for (stop = 0, f = 0x193; stop < 4; stop = stop + 1) {
         if (focus_car == -1) {
             the_text[0] = 0;
         }
         else {
             sprintf(the_text, "%d",
-                (unsigned int)cars[focus_car].pit_lap[rowloop_2]);
+                (unsigned int)cars[focus_car].pit_lap[stop]);
         }
-        add_text_field(rowloop_2 * 0x28 + 0x1a4, f + 5, rowloop_2 * 0x28 + 0x1c1, f + 0x19, 0, 2,
+        add_text_field(stop * 0x28 + 0x1a4, f + 5, stop * 0x28 + 0x1c1, f + 0x19, 0, 2,
             the_text, 0x580);
-        page_controls[control_count - 1].value = rowloop_2 + 0x37;
+        page_controls[control_count - 1].value = stop + 0x37;
         if (((focus_car == -1) ||
-            (cars[focus_car].pit_lap[rowloop_2] == 0xff)) ||
+            (cars[focus_car].pit_lap[stop] == 0xff)) ||
             (car_is_running((int)focus_car) == 0)) {
             disable_control(control_count - 1);
         }
     }
-    for (rowloop_2 = 0; rowloop_2 < 4; rowloop_2 = rowloop_2 + 1) {
-        add_hotspot(rowloop_2 + 0x50, rowloop_2 * 0x28 + 0x1a4, f + 5, 0x14, 0x14);
+    for (stop = 0; stop < 4; stop = stop + 1) {
+        add_hotspot(stop + 0x50, stop * 0x28 + 0x1a4, f + 5, 0x14, 0x14);
         if (!(((focus_car != -1) &&
-            (cars[focus_car].pit_lap[rowloop_2] != 0xff)) &&
+            (cars[focus_car].pit_lap[stop] != 0xff)) &&
             (car_is_running((int)focus_car) != 0))) {
         }
         else {

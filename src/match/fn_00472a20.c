@@ -31,7 +31,7 @@ unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 
 void insurance_page_action(void)
 {
-    int result_2;
+    int driver_number;
 
     switch(active_control) {
     case 0:
@@ -57,12 +57,12 @@ void insurance_page_action(void)
     case 3:
     case 6:
     case 9:
-        result_2 = find_driver((int)player_team, (active_control + 1) / 5);
-        if ((result_2 != 0) && (drivers[result_2 - 1].absence_races != 0)) {
+        driver_number = find_driver((int)player_team, (active_control + 1) / 5);
+        if ((driver_number != 0) && (drivers[driver_number - 1].absence_races != 0)) {
             show_message(main_window, (char *)load_text(0x2413), (char *)load_title(0x223e), 0);
         }
         else {
-            if ((result_2 != 0) ||
+            if ((driver_number != 0) ||
                 ((teams[player_team].insurance_policy[(active_control + 1) / 5] & 2) == 2)) {
                 teams[player_team].insurance_policy[(active_control + 1) / 5] ^= 2;
                 work_out_insurance((int)player_team);
@@ -75,12 +75,12 @@ void insurance_page_action(void)
     case 4:
     case 7:
     case 10:
-        result_2 = find_driver((int)player_team, active_control / 5);
-        if ((result_2 != 0) && (drivers[result_2 - 1].absence_races != 0)) {
+        driver_number = find_driver((int)player_team, active_control / 5);
+        if ((driver_number != 0) && (drivers[driver_number - 1].absence_races != 0)) {
             show_message(main_window, (char *)load_text(0x2413), (char *)load_title(0x223e), 0);
         }
         else {
-            if ((result_2 != 0) ||
+            if ((driver_number != 0) ||
                 ((teams[player_team].insurance_policy[active_control / 5] & 4) == 4)) {
                 teams[player_team].insurance_policy[active_control / 5] ^= 4;
                 work_out_insurance((int)player_team);

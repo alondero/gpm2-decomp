@@ -45,7 +45,7 @@ void show_scrutineering_page(void)
 {
     int loop_j;
     int the_packet[7];
-    int third_2;
+    int the_third_car;
     int this_second;
     int the_first;
     int tail_2[4];
@@ -71,7 +71,7 @@ void show_scrutineering_page(void)
     show_page_busy(0);
     the_first = (int)race_finishers.rows[0].car;
     this_second = (int)race_finishers.rows[1].car;
-    third_2 = (int)race_finishers.rows[2].car;
+    the_third_car = (int)race_finishers.rows[2].car;
     if ((network.mode != 0) && (network.player == 0)) {
         the_packet[0] = 0x4e;
         the_packet[1] = 0;
@@ -85,7 +85,7 @@ void show_scrutineering_page(void)
                 the_packet[2] = 2;
             }
             else if ((cars[this_second].team == loop_j) ||
-                (cars[third_2].team == loop_j)) {
+                (cars[the_third_car].team == loop_j)) {
                 the_packet[2] = 3;
             }
             else {
@@ -99,7 +99,7 @@ void show_scrutineering_page(void)
             play_commentary(0x4e, 0, 2, 0, 0, 0, 0);
         }
         else if ((teams[cars[this_second].team].control == 1)
-            || (teams[cars[third_2].team].control ==
+            || (teams[cars[the_third_car].team].control ==
             1)) {
             play_commentary(0x4e, 0, 3, 0, 0, 0, 0);
         }

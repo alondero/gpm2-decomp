@@ -58,7 +58,7 @@ void write_setup_advice(int format)
     int part_j;
     int the_first;
     int step_work[9];
-    int roll_o;
+    int reference_angle;
     int this_counter;
     int component_o;
     int n;
@@ -162,34 +162,34 @@ void write_setup_advice(int format)
                     break;
                 }
             }
-            roll_o = wing_reference_angle();
-            if (chassis[player_team][reported_car].rear_wing < roll_o) {
+            reference_angle = wing_reference_angle();
+            if (chassis[player_team][reported_car].rear_wing < reference_angle) {
                 strcpy((int)this_text, load_text(0x2426));
                 strcat((int)text_file_buffer, (int)this_text);
                 advice_was_written = 1;
                 flag_8 = 1;
             }
-            if (chassis[player_team][reported_car].rear_wing > roll_o) {
+            if (chassis[player_team][reported_car].rear_wing > reference_angle) {
                 strcpy((int)this_text, load_text(0x23bb));
                 strcat((int)text_file_buffer, (int)this_text);
                 flag_8 = 1;
                 advice_was_written = 1;
             }
-            roll_o = wing_angle_for_weather();
-            if (chassis[player_team][reported_car].front_wing < roll_o) {
+            reference_angle = wing_angle_for_weather();
+            if (chassis[player_team][reported_car].front_wing < reference_angle) {
                 strcpy((int)this_text, load_text(0x2427));
                 advice_was_written = 1;
                 strcat((int)text_file_buffer, (int)this_text);
                 flag_8 = 1;
             }
-            if (chassis[player_team][reported_car].front_wing > roll_o) {
+            if (chassis[player_team][reported_car].front_wing > reference_angle) {
                 strcpy((int)this_text, load_text(0x23ba));
                 strcat((int)text_file_buffer, (int)this_text);
                 advice_was_written = 1;
                 flag_8 = 1;
             }
         }
-        roll_o = rand() * 0x14 / 0x7fff;
+        reference_angle = rand() * 0x14 / 0x7fff;
         if (advice_number == 0x26) {
             the_first = 0;
             end_component = 7;
@@ -213,7 +213,7 @@ void write_setup_advice(int format)
             advice_was_written = 1;
         }
         else {
-            if (roll_o > 5 && roll_o < 0xc) {
+            if (reference_angle > 5 && reference_angle < 0xc) {
                 for (component_o = the_first; component_o < end_component; component_o++) {
                     part_name(player_team, reported_car, component_o, 0, (int)&other_part);
                     for (part_j = rules.newest_legal_part[component_o] - 1; part_j >= 0; part_j--) {
@@ -286,13 +286,13 @@ void write_setup_advice(int format)
         this_text[0] = 0;
         trimmed_6[0] = 0;
         text[0] = 0;
-        roll_o = 0;
+        reference_angle = 0;
         for (component_o = 0; component_o < 9; component_o++) {
             if ((1 << component_o & rules.banned_driver_aids) != 0) {
-                roll_o++;
+                reference_angle++;
                 strcat((int)this_text, research_line_names[component_o]);
                 strcat((int)this_text, ", ");
-                if (roll_o % 3 == 0) {
+                if (reference_angle % 3 == 0) {
                     strcat((int)this_text, "~");
                 }
             }

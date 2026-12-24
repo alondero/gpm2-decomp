@@ -36,7 +36,7 @@ int choose_tv_event(void)
     int other_car_8;
     int b;
     int this_other_team;
-    char text_9[200];
+    char movie_picture_path[200];
     int flag_a;
 
     team_2 = -1;
@@ -74,41 +74,41 @@ int choose_tv_event(void)
     switch (tv_report) {
     case 1:
     case 3:
-        sprintf((int)text_9, "flis\\%c%cpal.fli", teams[team_2].livery + 0x41, teams[this_other_team].livery + 0x41);
+        sprintf((int)movie_picture_path, "flis\\%c%cpal.fli", teams[team_2].livery + 0x41, teams[this_other_team].livery + 0x41);
         break;
     case 0xa:
-        sprintf((int)text_9, "flis\\%c%cpal.fli", teams[team_2].livery + 0x41, teams[this_other_team].livery + 0x41);
+        sprintf((int)movie_picture_path, "flis\\%c%cpal.fli", teams[team_2].livery + 0x41, teams[this_other_team].livery + 0x41);
         break;
     case 7:
-        sprintf((int)text_9, "flis\\pits%cpal.fli", teams[team_2].livery + 0x41);
+        sprintf((int)movie_picture_path, "flis\\pits%cpal.fli", teams[team_2].livery + 0x41);
         break;
     case 8:
-        sprintf((int)text_9, "flis\\tens%cpal.fli", teams[team_2].livery + 0x41);
+        sprintf((int)movie_picture_path, "flis\\tens%cpal.fli", teams[team_2].livery + 0x41);
         break;
     case 9:
-        sprintf((int)text_9, "flis\\cheq%cpal.fli", teams[team_2].livery + 0x41);
+        sprintf((int)movie_picture_path, "flis\\cheq%cpal.fli", teams[team_2].livery + 0x41);
         break;
     case 2:
-        sprintf((int)text_9, "flis\\spin%cpal.fli", teams[team_2].livery + 0x41);
+        sprintf((int)movie_picture_path, "flis\\spin%cpal.fli", teams[team_2].livery + 0x41);
         break;
     case 4:
-        sprintf((int)text_9, "flis\\engb%cpal.fli", teams[team_2].livery + 0x41);
+        sprintf((int)movie_picture_path, "flis\\engb%cpal.fli", teams[team_2].livery + 0x41);
         break;
     case 6:
-        sprintf((int)text_9, "flis\\crsh%cpal.fli", teams[team_2].livery + 0x41);
+        sprintf((int)movie_picture_path, "flis\\crsh%cpal.fli", teams[team_2].livery + 0x41);
         break;
     case 5:
-        sprintf((int)text_9, "flis\\tyre%cpal.fli", teams[team_2].livery + 0x41);
+        sprintf((int)movie_picture_path, "flis\\tyre%cpal.fli", teams[team_2].livery + 0x41);
         break;
     }
-    if (strcmp((int)text_9, (int)shown_tv_text) == 0) {
+    if (strcmp((int)movie_picture_path, (int)shown_tv_text) == 0) {
         return 0;
     }
-    if (play_movie((int)text_9, "NULL", 0xa, 0x9b, 0x53, 0, (int)show_next_tv_report) == 0) {
+    if (play_movie((int)movie_picture_path, "NULL", 0xa, 0x9b, 0x53, 0, (int)show_next_tv_report) == 0) {
         return 0;
     }
     else {
-        strcpy((int)shown_tv_text, (int)text_9);
+        strcpy((int)shown_tv_text, (int)movie_picture_path);
         switch (tv_report) {
         case 6:
             sprintf((int)this_text, load_text(0x2420), driver_name(cars[car_4].driver), driver_name(cars[other_car_8].driver));

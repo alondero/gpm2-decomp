@@ -44,8 +44,8 @@ unsigned int copy_car_plans(int team, int seat, int other_team, int other_seat)
     struct chassis *car_chassis;
     int ret_2;
     char text_9[200];
-    int loop_2;
-    int result_2;
+    int this_loop;
+    int work;
 
     ret_2 = 1;
     car_chassis = &chassis[team][seat];
@@ -59,8 +59,8 @@ unsigned int copy_car_plans(int team, int seat, int other_team, int other_seat)
         }
         return 0;
     }
-    result_2 = setup_change_work((int)(chassis[other_team][other_seat].part), car_chassis);
-    if (mechanics_have_work(page_choice_1, result_2) == 0) {
+    work = setup_change_work((int)(chassis[other_team][other_seat].part), car_chassis);
+    if (mechanics_have_work(page_choice_1, work) == 0) {
         show_message_box(main_window, load_text(0x3b95), load_title(0x1af8), 0);
         return 0;
     }
@@ -70,12 +70,12 @@ unsigned int copy_car_plans(int team, int seat, int other_team, int other_seat)
         chassis[other_team][other_seat].rear_wing = car_chassis->rear_wing;
         chassis[other_team][other_seat].tyre_pressure = car_chassis->tyre_pressure;
         chassis[other_team][other_seat].brake_balance = car_chassis->brake_balance;
-        for (loop_2 = 0; loop_2 < 7; loop_2 = loop_2 + 1) {
-            chassis[other_team][other_seat].gear_ratio[loop_2] =
-                car_chassis->gear_ratio[loop_2];
+        for (this_loop = 0; this_loop < 7; this_loop = this_loop + 1) {
+            chassis[other_team][other_seat].gear_ratio[this_loop] =
+                car_chassis->gear_ratio[this_loop];
         }
-        for (loop_2 = 0; loop_2 < 4; loop_2 = loop_2 + 1) {
-            *((unsigned char *)((int)chassis[other_team][other_seat].suspension) + loop_2) = car_chassis->suspension[loop_2];
+        for (this_loop = 0; this_loop < 4; this_loop = this_loop + 1) {
+            *((unsigned char *)((int)chassis[other_team][other_seat].suspension) + this_loop) = car_chassis->suspension[this_loop];
         }
         chassis[other_team][other_seat].suspension_error = car_chassis->suspension_error;
         chassis[other_team][other_seat].centre_of_gravity = car_chassis->centre_of_gravity;

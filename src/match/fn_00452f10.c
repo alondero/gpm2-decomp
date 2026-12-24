@@ -30,7 +30,7 @@ int strcpy();
 void draw_engine_row(unsigned int engine, int redraw)
 {
     int selected_8;
-    int row_2;
+    int this_team;
     char this_text[200];
     int the_row_y;
 
@@ -50,10 +50,10 @@ void draw_engine_row(unsigned int engine, int redraw)
         selected_8 = (int)player_team;
     }
     else {
-        for (row_2 = 0; row_2 < 0xd; row_2 = row_2 + 1) {
-            if ((teams[row_2].engine == engine) &&
-                (teams[row_2].control != 2)) {
-                selected_8 = row_2;
+        for (this_team = 0; this_team < 0xd; this_team = this_team + 1) {
+            if ((teams[this_team].engine == engine) &&
+                (teams[this_team].control != 2)) {
+                selected_8 = this_team;
                 break;
             }
         }

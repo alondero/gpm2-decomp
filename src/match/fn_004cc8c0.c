@@ -32,58 +32,58 @@ int sprintf();
 
 void fill_empty_seats(int team, int other_team)
 {
-    int row_2;
+    int the_team;
     struct {
         int count_7;
         int the_values[6];
     } packet_a;
     struct driver *driver_2;
-    short *compound_9;
+    short *the_contract_ptr;
     int session_n;
     int durability_2;
     int *out_2;
     char text_9[200];
-    int slot_9;
+    int driver_index_5;
 
-    for (row_2 = team; row_2 <= other_team; row_2 = row_2 + 1) {
+    for (the_team = team; the_team <= other_team; the_team = the_team + 1) {
         packet_a.count_7 = 0;
         out_2 = packet_a.the_values;
-        if (teams[row_2].control != 2) {
+        if (teams[the_team].control != 2) {
             for (session_n = 0; session_n < 3; session_n = session_n + 1) {
-                if ((find_driver(row_2, session_n) == 0) &&
-                    ((teams[row_2].control == 0 || (session_n < 2)))) {
-                    slot_9 = 0;
-                    while (((drivers[slot_9].retired != 0 ||
-                        (drivers[slot_9].team != 14)) && (slot_9 < 0x4e))) {
-                        slot_9 = slot_9 + 1;
+                if ((find_driver(the_team, session_n) == 0) &&
+                    ((teams[the_team].control == 0 || (session_n < 2)))) {
+                    driver_index_5 = 0;
+                    while (((drivers[driver_index_5].retired != 0 ||
+                        (drivers[driver_index_5].team != 14)) && (driver_index_5 < 0x4e))) {
+                        driver_index_5 = driver_index_5 + 1;
                     }
-                    if (slot_9 >= 0x4e) {
-                        slot_9 = (int)(char)swap_driver_records(0xffffffff, slot_9);
+                    if (driver_index_5 >= 0x4e) {
+                        driver_index_5 = (int)(char)swap_driver_records(0xffffffff, driver_index_5);
                     }
                     else {
-                        driver_2 = &drivers[slot_9];
+                        driver_2 = &drivers[driver_index_5];
                     }
                     durability_2 = ((rand() * 2) / 0x7fff) * 0x10 + ((unsigned int)rules.races_in_season - (int)race_index);
-                    if (teams[row_2].control == 1) {
+                    if (teams[the_team].control == 1) {
                         durability_2 = 1;
                     }
                     else {
-                        if (driver_has_next_contract(slot_9) != 0) {
-                            compound_9 = (short *)next_contract(row_2, session_n);
-                            if (compound_9[25] > 0) {
-                                durability_2 = (int)compound_9[25];
+                        if (driver_has_next_contract(driver_index_5) != 0) {
+                            the_contract_ptr = (short *)next_contract(the_team, session_n);
+                            if (the_contract_ptr[25] > 0) {
+                                durability_2 = (int)the_contract_ptr[25];
                             }
                             else {
                                 durability_2 = 1;
                             }
                         }
                     }
-                    driver_2->team = (unsigned char)row_2;
+                    driver_2->team = (unsigned char)the_team;
                     driver_2->seat = (unsigned char)session_n;
                     driver_2->contract_races_left = (unsigned char)durability_2;
                     driver_2->contract_races = driver_2->contract_races_left;
-                    if (teams[row_2].control == 1) {
-                        sprintf(text_9, load_text(0x23a0), load_title(session_n + 0x134), driver_name(slot_9));
+                    if (teams[the_team].control == 1) {
+                        sprintf(text_9, load_text(0x23a0), load_title(session_n + 0x134), driver_name(driver_index_5));
                         if (network.mode != 0) goto message_done;
                     message_body:
                         show_message_box(main_window, text_9, load_text(0x2201), 0);
@@ -91,15 +91,15 @@ void fill_empty_seats(int team, int other_team)
                         ;
                         *out_2 = session_n;
                         out_2 = out_2 + 1;
-                        *out_2 = slot_9;
+                        *out_2 = driver_index_5;
                         out_2 = out_2 + 1;
                         packet_a.count_7 = packet_a.count_7 + 1;
                     }
                 }
             }
             if ((network.mode != 0) && (network.player == 0)) {
-                if ((row_2 >= 0) && (network.players > row_2)) {
-                    send_packet(MSG_STAND_IN_DRIVERS, 0, row_2, 0, &packet_a.count_7, 0x1c);
+                if ((the_team >= 0) && (network.players > the_team)) {
+                    send_packet(MSG_STAND_IN_DRIVERS, 0, the_team, 0, &packet_a.count_7, 0x1c);
                 }
             }
         outer_bottom:

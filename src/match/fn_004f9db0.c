@@ -12,23 +12,23 @@ int find_driver(unsigned int team, unsigned int seat);
 int next_seat_with_car(int seat)
 {
     int this_loop;
-    int candidate_4;
-    int result_2;
+    int seat_index;
+    int the_driver_number;
 
     this_loop = 0;
     for (this_loop = 1; this_loop < 4; this_loop++) {
-        candidate_4 = this_loop + seat;
-        if (2 < candidate_4) {
-            candidate_4 = candidate_4 - 3;
+        seat_index = this_loop + seat;
+        if (2 < seat_index) {
+            seat_index = seat_index - 3;
         }
-        result_2 = find_driver((int)player_team, candidate_4);
-        if (result_2 == 0) goto loop_end;
-        if (((drivers[result_2 - 1].absence_races == 0) &&
-            (chassis[player_team][candidate_4].season_built >= 0)) &&
-            (chassis[player_team][candidate_4].engine_fitted != 0)) {
-            cars[test_team * 3 + candidate_4].status = 1;
-            cars[test_team * 3 + candidate_4].state = 8;
-            return candidate_4;
+        the_driver_number = find_driver((int)player_team, seat_index);
+        if (the_driver_number == 0) goto loop_end;
+        if (((drivers[the_driver_number - 1].absence_races == 0) &&
+            (chassis[player_team][seat_index].season_built >= 0)) &&
+            (chassis[player_team][seat_index].engine_fitted != 0)) {
+            cars[test_team * 3 + seat_index].status = 1;
+            cars[test_team * 3 + seat_index].state = 8;
+            return seat_index;
         }
     loop_end:
         ;

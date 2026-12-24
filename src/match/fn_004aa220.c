@@ -32,7 +32,7 @@ int sprintf();
 void draw_failed_to_qualify_page(void)
 {
     int x4_4;
-    int driver_2;
+    int this_car_index;
     struct finisher the_slowest;
     int x2_4;
     int last_driver_k;
@@ -110,7 +110,7 @@ void draw_failed_to_qualify_page(void)
     f = 0x76;
     for (the_row = 0; the_row < finishers_6; the_row = the_row + 1) {
         this_index = this_ranking[the_row];
-        driver_2 = (int)qualifying_times.rows[this_index].car;
+        this_car_index = (int)qualifying_times.rows[this_index].car;
         f = f + 0x10;
         displayed_a = displayed_a + 1;
         if ((3 < finishers_6) && (the_row == 3)) {
@@ -120,20 +120,20 @@ void draw_failed_to_qualify_page(void)
             f = f + 0x36;
         }
         if (displayed_a < 0x10) {
-            if (teams[cars[driver_2].team].control == 1) {
+            if (teams[cars[this_car_index].team].control == 1) {
                 text_colour = 100;
                 if (the_row < 3) {
                     the_first_three = the_first_three + 1;
-                    last_driver_k = (int)drivers[cars[driver_2].driver].id;
+                    last_driver_k = (int)drivers[cars[this_car_index].driver].id;
                 }
             }
             else {
                 text_colour = 0xb;
             }
-            draw_text(driver_name((int)cars[driver_2].driver),
+            draw_text(driver_name((int)cars[this_car_index].driver),
                 x1_4, f, 0);
             draw_text(&team_names +
-                (unsigned int)teams[cars[driver_2].team].name * 0x14,
+                (unsigned int)teams[cars[this_car_index].team].name * 0x14,
                 x2_4, f, 0);
             sprintf(this_text, "%.2d:%.2d.%.3d",
                 (int)qualifying_times.rows[this_index].minutes,
@@ -160,8 +160,8 @@ void draw_failed_to_qualify_page(void)
                 draw_text(this_text, the_right, f, 0);
             }
             if ((network.mode != 0) && (network.player == 0)) {
-                this_cursor[0] = cars[driver_2].driver;
-                this_cursor[1] = cars[driver_2].team;
+                this_cursor[0] = cars[this_car_index].driver;
+                this_cursor[1] = cars[this_car_index].team;
                 this_cursor[3] = text_colour;
                 this_cursor[4] = (unsigned char)difference_m.minutes;
                 this_cursor[5] = (unsigned char)difference_m.seconds;
@@ -199,8 +199,8 @@ void draw_failed_to_qualify_page(void)
             play_commentary(0x49, 1, 0x13, last_driver_k, 0, 0, 0);
         }
         else {
-            driver_2 = (rand() * 3) / 0x7fff;
-            switch (driver_2) {
+            this_car_index = (rand() * 3) / 0x7fff;
+            switch (this_car_index) {
             case 0:
                 play_commentary(0x49, 1, 0xe, (int)drivers[qualifying_times.rows[0].driver].id, 0, 0, 0);
                 break;

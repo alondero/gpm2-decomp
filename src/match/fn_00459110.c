@@ -40,8 +40,8 @@ void draw_driver_aids_page(void)
     int line_progress_d;
     int line_progress_4;
     char sign_6[2];
-    int value_n;
-    int control_n;
+    int the_line_progress;
+    int this_control;
     int i;
     int line_progress_k;
     int line_progress;
@@ -54,18 +54,18 @@ void draw_driver_aids_page(void)
     draw_page_title();
     text_colour = 0xe0;
     draw_chassis_weight(page_choice_1, page_choice_2, 0xf, 0x31, 0);
-    control_n = 5;
+    this_control = 5;
     for (; m < 9; m++) {
         text_colour = 0xb;
         x_p = aid_x[m] + 0x1e;
         draw_text(research_line_names[m], x_p - (text_width(research_line_names[m], 0) >> 1), row_y[m] - 0x12, 0);
         if (player_team == page_choice_1 || developer_mode != 0 || page_context == 6) {
-            value_n = teams[page_choice_1].line_progress[m];
-            sprintf((int)text, load_text(0x23a4), value_n / 0xa);
+            the_line_progress = teams[page_choice_1].line_progress[m];
+            sprintf((int)text, load_text(0x23a4), the_line_progress / 0xa);
         }
         else {
             strcpy((int)text, "???");
-            value_n = 0x64;
+            the_line_progress = 0x64;
             i = row_y[m] + 0x2f;
             line_progress_d = teams[page_choice_1].line_progress[m];
             line_progress_4 = teams[player_team].line_progress[m];
@@ -92,7 +92,7 @@ void draw_driver_aids_page(void)
             draw_text((int)sign_6, x_p + 0x2a, i - 1, font_9);
             text_colour = (char)old_colour_9;
         }
-        draw_bar(x_p - 0x24, row_y[m] + 0x2f, 0x46, 0xc, value_n, 0x64, 4);
+        draw_bar(x_p - 0x24, row_y[m] + 0x2f, 0x46, 0xc, the_line_progress, 0x64, 4);
         draw_text((int)text, x_p - (text_width((int)text, 0) >> 1), row_y[m] + 0x2e, 0);
         draw_driver_aid(m, 0);
         if (page_context == 6) {
@@ -109,8 +109,8 @@ void draw_driver_aids_page(void)
                     picture_2 = 2;
                 }
             }
-            draw_picture(picture_2, page_controls[control_n].left + 0x46, page_controls[control_n].top + 0x2d, 0x10, 0x10, large_buttons + 0x9060);
-            control_n++;
+            draw_picture(picture_2, page_controls[this_control].left + 0x46, page_controls[this_control].top + 0x2d, 0x10, 0x10, large_buttons + 0x9060);
+            this_control++;
         }
     }
     if (page_context != 6) {

@@ -42,7 +42,7 @@ void draw_letter_page(void)
     char *rowptr_2;
     int this_saved;
     int i;
-    int switchval_2;
+    int ability;
     UINT stringid_2;
     char this_text[200];
 
@@ -60,12 +60,12 @@ void draw_letter_page(void)
     draw_text(this_text, panel_x + 0x1e, 0x32, 0);
     the_skill = teams[player_team].contracts[staff_kind - 4].person;
     rowptr_2 = teams[player_team].contracts[staff_kind - 4].name;
-    switchval_2 = teams[player_team].contracts[staff_kind - 4].ability;
+    ability = teams[player_team].contracts[staff_kind - 4].ability;
     if (page_context == 10) {
         sign_staff_member((int)player_team, (int)staff_kind,
             find_department_head((int)staff_kind, (int)player_team), the_skill);
     }
-    switch(switchval_2) {
+    switch(ability) {
     case 0:
     case 1:
         the_count = 5;

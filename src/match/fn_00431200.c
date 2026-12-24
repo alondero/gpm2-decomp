@@ -8,19 +8,19 @@ extern int rand();
 void roll_sponsor_wealth(void)
 {
     int group_sizes[5] = {6, 5, 4, 5, 6};
-    int roll_8;
+    int wealth_class;
     int roll;
     int roll_3;
     int n;
 
     for (n = 0; n < 0x1a; n++) {
         do {
-            roll_8 = rand() * 5 / 0x7fff;
-        } while (group_sizes[roll_8] == 0);
-        group_sizes[roll_8]--;
+            wealth_class = rand() * 5 / 0x7fff;
+        } while (group_sizes[wealth_class] == 0);
+        group_sizes[wealth_class]--;
         roll = rand() * 3 / 0x7fff - 1;
         roll_3 = rand() * 3 / 0x7fff - 1;
-        switch (roll_8) {
+        switch (wealth_class) {
         case 0:
             sponsors[n].field_0a = roll + 5;
             sponsors[n].field_0c = roll_3 + 0xd;
@@ -40,9 +40,9 @@ void roll_sponsor_wealth(void)
         default:
             sponsors[n].field_0a = roll + 0xd;
             sponsors[n].field_0c = roll_3 + 2;
-            roll_8 = 4;
+            wealth_class = 4;
             break;
         }
-        sponsors[n].wealth = roll_8;
+        sponsors[n].wealth = wealth_class;
     }
 }

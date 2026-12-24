@@ -22,7 +22,7 @@ int other_car_designs_panel_action(void);
 
 void show_other_car_designs_panel(void)
 {
-    int counter_a_4 = 0;
+    int the_team = 0;
     int this_count = 0;
     int cache_9;
     int the_table[16] = {
@@ -33,11 +33,11 @@ void show_other_car_designs_panel(void)
     cache_9 = page_choice_1;
     open_panel(load_text(0x1ac2), 0x140, 0x180, 0, draw_other_car_designs_panel, other_car_designs_panel_action);
     add_panel_buttons(2);
-    for (; counter_a_4 < 0xd; counter_a_4 = counter_a_4 + 1) {
-        if (teams[counter_a_4].control != 2) {
-            add_panel_hotspot(counter_a_4, 0x12, this_count * 0x12 + 0x32, panel_width - 0x24, 0x12);
+    for (; the_team < 0xd; the_team = the_team + 1) {
+        if (teams[the_team].control != 2) {
+            add_panel_hotspot(the_team, 0x12, this_count * 0x12 + 0x32, panel_width - 0x24, 0x12);
             panel_controls[panel_control_count - 1].key = the_table[this_count];
-            if (cache_9 == counter_a_4) {
+            if (cache_9 == the_team) {
                 page_choice_1 = this_count;
             }
             this_count = this_count + 1;

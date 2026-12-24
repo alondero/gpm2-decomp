@@ -14,7 +14,7 @@ int draw_engine_row(unsigned int engine, int redraw);
 void engine_suppliers_panel_action(void)
 {
     int the_loop;
-    int old_3;
+    int engine;
 
     switch(panel_control) {
     case 1:
@@ -35,9 +35,9 @@ void engine_suppliers_panel_action(void)
         show_page(0);
         break;
     default:
-        old_3 = page_subject;
+        engine = page_subject;
         page_subject = panel_control - 2;
-        draw_engine_row(old_3, 1);
+        draw_engine_row(engine, 1);
         draw_engine_row(page_subject, 1);
         break;
     }

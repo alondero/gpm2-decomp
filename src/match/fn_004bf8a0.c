@@ -11,8 +11,8 @@ int rand();
 void renew_computer_drivers(void)
 {
     int the_outer;
-    int the_inner1;
-    int inner2_5;
+    int inner1;
+    int the_seat;
     int the_dead;
 
     for (the_outer = 0; the_outer < 0x4e; the_outer = the_outer + 1) {
@@ -23,15 +23,15 @@ void renew_computer_drivers(void)
             the_dead = 0x4e;
             goto scan_end;
         scan:
-            for (the_inner1 = 0; the_inner1 < 0xd; the_inner1 = the_inner1 + 1) {
-                for (inner2_5 = 0; inner2_5 < 3; inner2_5 = inner2_5 + 1) {
-                    if (find_driver(the_inner1, inner2_5) == 0) {
-                        drivers[the_outer].team = (unsigned char)the_inner1;
-                        drivers[the_outer].seat = (unsigned char)inner2_5;
+            for (inner1 = 0; inner1 < 0xd; inner1 = inner1 + 1) {
+                for (the_seat = 0; the_seat < 3; the_seat = the_seat + 1) {
+                    if (find_driver(inner1, the_seat) == 0) {
+                        drivers[the_outer].team = (unsigned char)inner1;
+                        drivers[the_outer].seat = (unsigned char)the_seat;
                         drivers[the_outer].contract_races_left = 0x10;
                         drivers[the_outer].contract_races = drivers[the_outer].contract_races_left;
-                        inner2_5 = 3;
-                        the_inner1 = 0xe;
+                        the_seat = 3;
+                        inner1 = 0xe;
                     }
                 }
             }
