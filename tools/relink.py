@@ -1,12 +1,12 @@
-"""Relink byte-matched game objects with the original Visual C++ 2.0 linker.
+"""Relink the byte-matched game with the original Visual C++ 2.0 linker and compare every section with the oracle.
 
-The harness merges the one-function objects into larger COFF objects (the 1994
-linker cannot pass 2,277 separate objects), generates data and post-game tail
-objects, invokes toolchain/msvc20/BIN/link.exe, and compares .text with the
-oracle. Generated files stay in build/relink/.
+The harness merges the one-function objects into larger COFF objects (the 1994 linker cannot pass 2,277 separate
+objects) and builds the variables from src/data/. tools/link_inputs.py prepares the libraries. Generated files stay in
+build/relink/.
 """
 import argparse
 import json
+import os
 import re
 import struct
 import subprocess
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import match  # noqa: E402
+from tools import extract_resources, link_inputs, match  # noqa: E402
 from tools.pe_inventory import PEImage  # noqa: E402
 
 OUT = ROOT / "build" / "relink"
@@ -25,14 +25,14 @@ GAME_TEXT_START = 0x00401000
 IMPORT_THUNK_START = match.IMPORT_THUNK_START
 FINAL_GAME_FUNCTION = 0x00539830
 REL_DIR32 = 6
-REL_DIR32NB = 7
-REL_REL32 = 0x14
 IMAGE_SCN_CNT_CODE = 0x20
 TEXT_FLAGS = 0x60500020          # code, execute/read, 16-byte alignment
-THUNK_TEXT_FLAGS = 0x60200020    # byte-packed even alignment, but not COMDAT
 DATA_FLAGS = 0xC0300040
 RDATA_FLAGS = 0x40400040
 BSS_FLAGS = 0xC0300080
+# The linker writes the debug directory in front of the constants of the game; variables of the C runtime follow each part.
+RDATA_START = 0x00714058
+RUNTIME_START = {".bss": 0x00713E80, ".rdata": 0x00714100, ".data": 0x0071EB6C}
 VA_DECORATED = re.compile(r"_([0-9a-fA-F]{8})(@\d+)?$")
 
 
@@ -222,71 +222,6 @@ def period_import_libraries(generated):
     }
 
 
-def coff_section_named(parsed, name):
-    number = next((symbol["section"] for symbol in parsed.symbols.values()
-                   if symbol["name"] == name and symbol["section"] > 0), None)
-    return parsed.sections[number - 1] if number else None
-
-
-def import_member_contents(libraries):
-    """Read hint/name strings and ordinal values from period import-library members."""
-    function_names = {}
-    dll_names = {}
-    ordinals = {}
-    for dll, path in libraries.items():
-        for payload in archive_objects(path) or []:
-            try:
-                parsed = match.CoffObject(payload)
-            except (ValueError, struct.error, IndexError):
-                continue
-            imported = next((symbol for symbol in parsed.symbols.values()
-                             if symbol["name"].startswith("__imp__") and symbol["section"] > 0), None)
-            if imported is not None:
-                base = imported["name"][len("__imp__"):].split("@")[0]
-                name_section = coff_section_named(parsed, ".idata$6")
-                table_section = coff_section_named(parsed, ".idata$4")
-                if name_section is not None and name_section["data"]:
-                    function_names[(dll, base)] = bytes(name_section["data"])
-                elif table_section is not None and len(table_section["data"]) >= 4:
-                    ordinals[(dll, base)] = struct.unpack_from("<I", table_section["data"], 0)[0]
-            descriptor = next((symbol for symbol in parsed.symbols.values()
-                               if symbol["name"].endswith("_IMPORT_DESCRIPTOR") and not symbol["name"].startswith("\x7f")
-                               and symbol["section"] > 0), None)
-            if descriptor is not None:
-                name_section = coff_section_named(parsed, ".idata$6")
-                if name_section is not None:
-                    dll_names[dll] = bytes(name_section["data"])
-    return {"functions": function_names, "dlls": dll_names, "ordinals": ordinals}
-
-
-def oracle_import_layout(image):
-    """Read ordering facts, rather than bytes, from the oracle's import table."""
-    section, raw = oracle_section_bytes(image, ".idata")
-    base = section["rva"]
-    imports = image.imports()
-    entries = {}
-    name_items = []
-    for index, dll_imports in enumerate(imports):
-        dll = dll_imports["dll"]
-        descriptor = index * 20
-        lookup = struct.unpack_from("<I", raw, descriptor)[0]
-        dll_name_rva = struct.unpack_from("<I", raw, descriptor + 12)[0]
-        name_items.append({"offset": dll_name_rva - base, "kind": "dll", "dll": dll, "name": None})
-        rows = []
-        for entry_index, entry in enumerate(dll_imports["entries"]):
-            name = entry.get("name")
-            key = name or "Ordinal_%d" % entry["ordinal"]
-            rows.append({"name": name, "key": key, "ordinal": entry.get("ordinal")})
-            if name is not None:
-                value = struct.unpack_from("<I", raw, lookup - base + entry_index * 4)[0]
-                name_items.append({"offset": value - base, "kind": "func", "dll": dll, "name": name})
-        entries[dll] = rows
-    name_items.sort(key=lambda item: item["offset"])
-    memory_order = [item["dll"] for item in sorted(imports, key=lambda dll_imports: dll_imports["entries"][0]["va"])]
-    return {"descriptor_order": [item["dll"] for item in imports], "memory_order": memory_order,
-            "entries": entries, "name_items": name_items, "raw": raw}
-
-
 def normalize_external(name, oracle, imp_symbols, direct_symbols):
     """Rewrite Ghidra/address import names into linker-visible names."""
     va, decoration = va_and_decoration(name)
@@ -369,10 +304,6 @@ class Merger:
         self.defined_names = defined_names
         self.named_symbols = session.table
         self.thunk_vas = {name: va for va, name in session.oracle.thunk_names.items()}
-        self.import_vas = {name: va for va, name in session.oracle.import_names.items()}
-        self.import_vas["DirectPlayCreate"] = 0x00720510
-        self.import_vas["DirectPlayEnumerateA"] = 0x00720514
-        self.import_symbols = {}
         self.literal_names = {}
         self.literal_addresses = {}
         self.literal_bytes = {}
@@ -472,11 +403,7 @@ class Merger:
                             self.tail_symbols[name] = original_va
                     data_va, _ = va_and_decoration(name)
                     if name.startswith("__imp__"):
-                        import_base = name[7:].split("@")[0]
-                        if original_va is not None and self.oracle.section_name(original_va) == ".idata":
-                            self.import_symbols[name] = original_va
-                        elif import_base in self.import_vas:
-                            self.import_symbols[name] = self.import_vas[import_base]
+                        pass
                     elif original_va is not None and original_va >= IMPORT_THUNK_START and self.oracle.section_name(original_va) == ".text":
                         self.tail_symbols[name] = original_va
                     elif name.startswith("_"):
@@ -553,28 +480,30 @@ def data_object_path(out):
 
 
 def build_data_object(session, merger, out):
-    """Generate bss/rdata/data bytes and public data symbols at oracle offsets.
+    """The variables and constants of the game, at the places the oracle has them.
 
-    The bytes come from src/data/ and from the literals in src/match/; only what neither gives is copied from the oracle.
+    The values come from src/data/ and from the literals in src/match/, and the artwork from the extracted files.
     """
     from tools import match_data
     image = session.oracle.image
     images, problems = match_data.images(session, merger.literal_bytes)
     if problems:
         raise RuntimeError("src/data/ is not exact: " + problems[0])
-    bss_section, _bss = oracle_section_bytes(image, ".bss")
-    rdata_section, _rdata = oracle_section_bytes(image, ".rdata")
-    data_section, _data = oracle_section_bytes(image, ".data")
-    rdata, data = (bytes(a if known else b for a, b, known in zip(images[name].data, images[name].original, images[name].known))
-                   for name in (".rdata", ".data"))
+    for name, (va, _size) in extract_resources.pictures().items():
+        images[".data"].put(va, (extract_resources.OUT / (name + ".bin")).read_bytes())
+    ranges = [(start, RUNTIME_START[name], number, start) for number, (name, start) in enumerate(
+        ((".bss", image_section(image, ".bss")["va"]), (".rdata", RDATA_START), (".data", image_section(image, ".data")["va"])), 1)]
+    content = {}
+    for start, end, number, _base in ranges[1:]:
+        source = images[(".bss", ".rdata", ".data")[number - 1]]
+        for va, missing in source.missing(start, end):
+            raise RuntimeError("no source gives the %d bytes at 0x%08x" % (len(missing), va))
+        content[number] = bytes(source.data[start - source.va:end - source.va])
     sections = [
-        {"name": ".bss", "data": None, "size": bss_section["virtual_size"], "flags": BSS_FLAGS, "relocations": []},
-        {"name": ".rdata", "data": rdata, "size": len(rdata), "flags": RDATA_FLAGS, "relocations": []},
-        {"name": ".data", "data": data, "size": len(data), "flags": DATA_FLAGS, "relocations": []},
+        {"name": ".bss", "data": None, "size": ranges[0][1] - ranges[0][0], "flags": BSS_FLAGS, "relocations": []},
+        {"name": ".rdata", "data": content[2], "size": len(content[2]), "flags": RDATA_FLAGS, "relocations": []},
+        {"name": ".data", "data": content[3], "size": len(content[3]), "flags": DATA_FLAGS, "relocations": []},
     ]
-    ranges = []
-    for number, section in enumerate((bss_section, rdata_section, data_section), 1):
-        ranges.append((section["va"], section["va"] + section["virtual_size"], number, section["va"]))
     symbols = [
         {"name": ".bss", "value": 0, "section": 1, "type": 0, "storage": 3},
         {"name": ".rdata", "value": 0, "section": 2, "type": 0, "storage": 3},
@@ -591,241 +520,145 @@ def build_data_object(session, merger, out):
 
     for name, va in sorted(merger.needed_data_symbols.items(), key=lambda item: item[1]):
         define(name, va)
+    for item in match_data.definitions(session)[0]:
+        if item.empty:
+            define(item.name, item.va)
     for name, va in sorted(merger.literal_addresses.items(), key=lambda item: item[1]):
         define(name, va)
     # A pointer that a source gives is a relocation, so the linker lists it in .reloc as it did for the original.
-    section_index = {entry[2]: entry[2] - 1 for entry in ranges}
     functions = {}
-    data = bytearray(data)
+    data, data_start = bytearray(content[3]), ranges[2][0]
     for va, target in sorted(images[".data"].pointers.items()):
         hit = next((entry for entry in ranges if entry[0] <= target < entry[1]), None)
         if hit:
-            index, addend = section_index[hit[2]], target - hit[3]
+            index, addend = hit[2] - 1, target - hit[3]
         else:
             name = merger.defined_names[target]
             if name not in functions:
                 functions[name] = len(symbols)
-                symbols.append({"name": name, "value": 0, "section": 0, "type": 0x20, "storage": 2})
+                symbols.append(link_inputs.undefined(name))
             index, addend = functions[name], 0
-        struct.pack_into("<I", data, va - data_section["va"], addend)
-        sections[2]["relocations"].append((va - data_section["va"], index, REL_DIR32))
+        struct.pack_into("<I", data, va - data_start, addend)
+        sections[2]["relocations"].append((va - data_start, index, REL_DIR32))
     sections[2]["data"] = bytes(data)
     output = data_object_path(out)
     write_coff(output, sections, symbols)
-    return {"path": output, "symbols": len(symbols), "public_data_symbols": len(defined),
-            "bytes": match_data.summary(session, images[".data"])}
+    return {"path": output, "symbols": len(symbols), "public_data_symbols": len(defined)}
 
 
-def build_idata_object(session, _merger, out, generated_libraries):
-    """Generate .idata import objects from the period import libraries.
+def serial_variable(va):
+    return "_DAT_%08x" % va
 
-    The oracle supplies ordering facts only. Hint/name strings and ordinal values
-    come from the import-library members; the 1994 linker resolves every table
-    address from relocations in this generated object.
-    """
-    image = session.oracle.image
-    layout = oracle_import_layout(image)
-    libraries = period_import_libraries(generated_libraries)
-    members = import_member_contents(libraries)
-    imp_symbols, _direct_symbols = import_symbol_maps(generated_libraries)
 
-    name_items = []
-    for item in layout["name_items"]:
-        item = dict(item)
-        if item["kind"] == "dll":
-            item["bytes"] = members["dlls"].get(item["dll"])
-        else:
-            item["bytes"] = members["functions"].get((item["dll"], item["name"]))
-        if item["bytes"] is None:
-            raise RuntimeError("import library for %s has no hint/name bytes for %s" % (item["dll"], item["name"]))
-        name_items.append(item)
-    first_name_offset = name_items[0]["offset"]
-    name_bytes = bytearray()
-    name_offsets = {}
-    for index, item in enumerate(name_items):
-        if item["offset"] - first_name_offset != len(name_bytes):
-            raise RuntimeError("import-library hint/name sizes do not reconstruct the oracle layout at %s/%s" %
-                               (item["dll"], item["name"]))
-        name_offsets[(item["kind"], item["dll"], item["name"])] = len(name_bytes)
-        name_bytes.extend(item["bytes"])
-    expected_names = layout["raw"][first_name_offset:first_name_offset + len(name_bytes)]
-    if bytes(name_bytes) != expected_names:
-        wrong = next(index for index, pair in enumerate(zip(name_bytes, expected_names)) if pair[0] != pair[1])
-        raise RuntimeError("import-library hint/name bytes differ from the oracle at .idata+0x%x" %
-                           (first_name_offset + wrong))
+def build_library_inputs(session, merger, generated, out):
+    """[path] of everything that follows the objects on the command line, in the order of the original."""
+    oracle, linker = session.oracle, linker_path()
+    imp_symbols, direct_symbols = import_symbol_maps(generated)
+    ranks = link_inputs.import_ranks(oracle.image)
+    folder = out / "libraries"
+    folder.mkdir(exist_ok=True)
 
-    lookup = bytearray()
-    addresses = bytearray()
-    lookup_offsets = {}
-    address_offsets = {}
-    import_offsets = {}
-    for dll in layout["memory_order"]:
-        lookup_offsets[dll] = len(lookup)
-        address_offsets[dll] = len(addresses)
-        for entry in layout["entries"][dll]:
-            import_offsets[(dll, entry["key"])] = len(addresses)
-            if entry["name"] is None:
-                value = 0x80000000 | entry["ordinal"]
-                lookup.extend(struct.pack("<I", value))
-                addresses.extend(struct.pack("<I", value))
-            else:
-                lookup.extend(b"\0" * 4)
-                addresses.extend(b"\0" * 4)
-        lookup.extend(b"\0" * 4)
-        addresses.extend(b"\0" * 4)
+    def numbered(path, dll, name=None):
+        target = folder / (name or Path(path).name.lower())
+        link_inputs.numbered_library(path, target, dll, ranks, other_null_descriptor=dll == "DPLAYX.dll")
+        return target
 
-    # Nine descriptors, the terminating null descriptor, and the one additional
-    # descriptor-sized run of zeroes present before the first lookup table.
-    descriptors = bytearray(20 * (len(layout["descriptor_order"]) + 2))
-    sections = [
-        {"name": ".idata$2", "data": bytes(descriptors), "size": len(descriptors), "flags": DATA_FLAGS, "relocations": []},
-        {"name": ".idata$4", "data": bytes(lookup), "size": len(lookup), "flags": DATA_FLAGS, "relocations": []},
-        {"name": ".idata$5", "data": bytes(addresses), "size": len(addresses), "flags": DATA_FLAGS, "relocations": []},
-        {"name": ".idata$6", "data": bytes(name_bytes), "size": len(name_bytes), "flags": DATA_FLAGS, "relocations": []},
-    ]
-    symbols = [
-        {"name": ".idata$2", "value": 0, "section": 1, "type": 0, "storage": 3},
-        {"name": ".idata$4", "value": 0, "section": 2, "type": 0, "storage": 3},
-        {"name": ".idata$5", "value": 0, "section": 3, "type": 0, "storage": 3},
-        {"name": ".idata$6", "value": 0, "section": 4, "type": 0, "storage": 3},
+    exported = {va: name for name, va in merger.tail_symbols.items()
+                if link_inputs.SERIAL_CODE[0] <= va < link_inputs.SERIAL_CODE[1]}
+    sections, symbols = link_inputs.serial_object(oracle, exported, imp_symbols, direct_symbols, serial_variable)
+    serial = out / "serial.obj"
+    write_coff(serial, sections, symbols)
+    _kind, _description, compiled = match.compile_sources([link_inputs.DATA / "direct_play.c"], cache="data-obj")
+    interface, = compiled.values()
+    return [
+        numbered(library_path("USER32.LIB"), "USER32.dll"),
+        numbered(library_path("WINMM.LIB"), "WINMM.dll"),
+        numbered(library_path("KERNEL32.LIB"), "KERNEL32.dll"),
+        numbered(library_path("COMDLG32.LIB"), "comdlg32.dll"),
+        numbered(generated["wing32"], "WING32.dll"),
+        numbered(library_path("SHELL32.LIB"), "SHELL32.dll"),
+        numbered(library_path("MSVCRT.LIB"), "MSVCRT20.dll"),
+        # The start-up code of the C runtime asks for kernel32.lib itself, so the linker searches it again here.
+        numbered(library_path("KERNEL32.LIB"), "KERNEL32.dll", "kernel32-again.lib"),
+        numbered(library_path("GDI32.LIB"), "GDI32.dll"),
+        numbered(generated["dplayx"], "DPLAYX.dll"),
+        link_inputs.make_library([interface], folder / "dxguid.lib", linker),
+        link_inputs.make_library([serial], folder / "serial.lib", linker),
     ]
 
-    def add_symbol(name, value, section):
-        symbols.append({"name": name, "value": value, "section": section, "type": 0, "storage": 2})
-        return len(symbols) - 1
 
-    labels = {}
-    for index, dll in enumerate(layout["descriptor_order"]):
-        labels[("lookup", dll)] = add_symbol("$ILT%02d" % index, lookup_offsets[dll], 2)
-        labels[("addresses", dll)] = add_symbol("$IAT%02d" % index, address_offsets[dll], 3)
-        labels[("dll", dll)] = add_symbol("$DLL%02d" % index, name_offsets[("dll", dll, None)], 4)
-    for index, item in enumerate(name_items):
-        if item["kind"] == "func":
-            labels[("name", item["dll"], item["name"])] = add_symbol(
-                "$IN%04d" % index, name_offsets[("func", item["dll"], item["name"])], 4)
-
-    defined_imports = set()
-    for dll in layout["descriptor_order"]:
-        for entry in layout["entries"][dll]:
-            import_name = imp_symbols[entry["key"]]
-            if import_name in defined_imports:
-                continue
-            defined_imports.add(import_name)
-            add_symbol(import_name, import_offsets[(dll, entry["key"])], 3)
-            member_base = import_name[len("__imp__"):].split("@")[0]
-            if entry["name"] is None:
-                expected = 0x80000000 | entry["ordinal"]
-                if members["ordinals"].get((dll, member_base)) != expected:
-                    raise RuntimeError("ordinal value for %s!%s is missing or wrong" % (dll, member_base))
-            elif (dll, member_base) not in members["functions"]:
-                raise RuntimeError("import member for %s!%s is missing" % (dll, member_base))
-
-    for index, dll in enumerate(layout["descriptor_order"]):
-        sections[0]["relocations"].extend([
-            (index * 20, labels[("lookup", dll)], REL_DIR32NB),
-            (index * 20 + 12, labels[("dll", dll)], REL_DIR32NB),
-            (index * 20 + 16, labels[("addresses", dll)], REL_DIR32NB),
-        ])
-    for dll in layout["memory_order"]:
-        for entry in layout["entries"][dll]:
-            if entry["name"] is None:
-                continue
-            target = labels[("name", dll, entry["name"])]
-            offset = import_offsets[(dll, entry["key"])]
-            sections[1]["relocations"].append((offset, target, REL_DIR32NB))
-            sections[2]["relocations"].append((offset, target, REL_DIR32NB))
-
-    output = out / "imports.obj"
-    write_coff(output, sections, symbols)
-    total = sum(len(section["data"]) for section in sections)
-    return {"path": output, "symbols": len(symbols), "import_symbols": len(defined_imports), "bytes": total}
+def build_order_object(session, generated, out):
+    _imp_symbols, direct_symbols = import_symbol_maps(generated)
+    names = link_inputs.symbol_order(session.oracle, direct_symbols)
+    output = out / "order.obj"
+    write_coff(output, [{"name": ".text", "data": b"", "size": 0, "flags": TEXT_FLAGS, "relocations": []}],
+               [link_inputs.undefined(name) for name in names])
+    return output
 
 
-def build_tail_object(session, merger, out):
-    """Generate the post-game .text tail.
-
-    This is a temporary stage-2 scaffold: bytes after the first import thunk
-    are copied from the oracle and export the exact thunk/runtime symbols that
-    game objects reference. It isolates game-code comparison from the still
-    unresolved CRT/import-library reconstruction problem.
-    """
-    image = session.oracle.image
-    text = next(section for section in image.sections if section["name"] == ".text")
-    start = IMPORT_THUNK_START
-    end = text["va"] + text["virtual_size"]
-    raw = image.data[text["raw_offset"] + start - text["va"]:text["raw_offset"] + end - text["va"]]
-    sections = [{"name": ".text", "data": raw, "size": len(raw), "flags": THUNK_TEXT_FLAGS, "relocations": []}]
-    symbols = [{"name": ".text", "value": 0, "section": 1, "type": 0, "storage": 3}]
-    defined = set()
-    for name, va in sorted(merger.tail_symbols.items(), key=lambda item: item[1]):
-        if not (start <= va < end) or name in defined:
-            continue
-        defined.add(name)
-        symbols.append({"name": name, "value": va - start, "section": 1, "type": 0x20, "storage": 2})
-    entry_va = session.oracle.image.entry_va
-    if start <= entry_va < end and "_mainCRTStartup" not in defined:
-        symbols.append({"name": "_mainCRTStartup", "value": entry_va - start, "section": 1, "type": 0x20, "storage": 2})
-    output = out / "tail.obj"
-    write_coff(output, sections, symbols)
-    return {"path": output, "symbols": len(symbols), "tail_symbols": len(defined), "bytes": len(raw)}
-
-
-def write_link_response(game_objects, data_object, idata_object, tail_object, generated_libraries, out):
+def write_link_response(objects, libraries, resources, out):
     executable = out / "gpm2-relink.exe"
-    map_file = out / "gpm2-relink.map"
     arguments = [
-        "/nologo", "/machine:ix86", "/subsystem:windows", "/incremental:no", "/opt:noref",
-        "/force:unresolved", "/force:multiple", "/nodefaultlib", "/entry:mainCRTStartup",
-        "/out:" + str(executable), "/map:" + str(map_file),
+        "/nologo", "/machine:ix86", "/subsystem:windows", "/incremental:no", "/opt:noref", "/nodefaultlib", "/debug",
+        "/def:" + str(link_inputs.MODULE_DEFINITION), "/out:" + str(executable), "/map:" + str(out / "gpm2-relink.map"),
     ]
-    arguments += [str(item["path"]) for item in game_objects]
-    arguments += [str(data_object["path"]), str(idata_object["path"]), str(tail_object["path"])]
-    arguments += [str(path) for path in period_import_libraries(generated_libraries).values()]
+    arguments += [str(path) for path in objects + libraries + [resources]]
     response = out / "link.rsp"
     response.write_text("\n".join(arguments) + "\n", encoding="ascii")
-    return response, executable, map_file
+    return response, executable
 
 
 def invoke_linker(response):
+    # The linker starts CVTRES.EXE for the resource file.
+    environment = dict(os.environ, PATH=str(linker_path().parent) + os.pathsep + os.environ.get("PATH", ""))
     return subprocess.run([str(linker_path()), "@" + str(response)], capture_output=True, text=True,
-                          errors="replace", timeout=180)
+                          errors="replace", timeout=180, env=environment)
 
 
-def compare_text(oracle_path, executable):
-    oracle = PEImage(oracle_path)
-    rebuilt = PEImage(executable)
-    oracle_text = next(section for section in oracle.sections if section["name"] == ".text")
-    rebuilt_text = next((section for section in rebuilt.sections if section["name"] == ".text"), None)
-    if rebuilt_text is None:
-        return {"error": "relinked executable has no .text section"}
-    oracle_bytes = oracle.data[oracle_text["raw_offset"]:oracle_text["raw_offset"] + oracle_text["virtual_size"]]
-    rebuilt_bytes = rebuilt.data[rebuilt_text["raw_offset"]:rebuilt_text["raw_offset"] + rebuilt_text["virtual_size"]]
-    count = min(len(oracle_bytes), len(rebuilt_bytes))
-    same = 0
-    while same < count and oracle_bytes[same] == rebuilt_bytes[same]:
-        same += 1
-    first = same if same < count else None
-    differences = sum(1 for index in range(count) if oracle_bytes[index] != rebuilt_bytes[index])
-    game_end = min(IMPORT_THUNK_START - oracle_text["va"], count)
-    game_differences = sum(1 for index in range(game_end) if oracle_bytes[index] != rebuilt_bytes[index])
-    oracle_data, rebuilt_data = (oracle_section_bytes(image, ".data")[1] for image in (oracle, rebuilt))
-    oracle_idata, rebuilt_idata = (oracle_section_bytes(image, ".idata")[1] for image in (oracle, rebuilt))
-    result = {
-        "different_data_bytes": sum(a != b for a, b in zip(oracle_data, rebuilt_data)) + abs(len(oracle_data) - len(rebuilt_data)),
-        "different_idata_bytes": sum(a != b for a, b in zip(oracle_idata, rebuilt_idata)) + abs(len(oracle_idata) - len(rebuilt_idata)),
-        "oracle_text_bytes": len(oracle_bytes), "rebuilt_text_bytes": len(rebuilt_bytes),
-        "equal_prefix_bytes": same,
-        "first_difference_va": oracle_text["va"] + first if first is not None else None,
-        "different_bytes": differences + abs(len(oracle_bytes) - len(rebuilt_bytes)),
-        "game_range_end_va": IMPORT_THUNK_START, "game_range_different_bytes": game_differences,
-        "sections": [{"name": section["name"], "va": section["va"], "virtual_size": section["virtual_size"],
-                      "raw_size": section["raw_size"]} for section in rebuilt.sections],
-    }
-    if first is not None:
-        start = max(0, first - 16)
-        stop = min(count, first + 48)
-        result.update({"oracle_bytes": oracle_bytes[start:stop].hex(), "rebuilt_bytes": rebuilt_bytes[start:stop].hex(),
-                       "context_start_va": oracle_text["va"] + start})
+def image_section(image, name):
+    return next((section for section in image.sections if section["name"] == name), None)
+
+
+def link_dates(image, name):
+    """The offsets in a section that hold the time of the link, or places in the file that depend on debug records."""
+    directory = {".rdata": 6, ".edata": 0, ".rsrc": 2}.get(name)
+    if directory is None:
+        return set()
+    entry = image.directory(directory)
+    start = entry["rva"] - image_section(image, name)["rva"]
+    if name == ".rdata":
+        # The linker leaves four bytes of its own memory between the directory and the first constant.
+        return set(range(start, RDATA_START - image_section(image, name)["va"]))
+    if name == ".edata":
+        return set(range(start + 4, start + 8))
+    found, pending = set(), [0]
+    raw = oracle_section_bytes(image, name)[1]
+    while pending:
+        at = pending.pop()
+        found |= set(range(at + 4, at + 8))
+        count = sum(struct.unpack_from("<HH", raw, at + 12))
+        targets = [struct.unpack_from("<I", raw, at + 16 + index * 8 + 4)[0] for index in range(count)]
+        pending += [target & 0x7FFFFFFF for target in targets if target & 0x80000000]
+    return found
+
+
+def compare_images(oracle_path, executable):
+    """{section name: {address, size, different bytes}} for every section of the oracle."""
+    oracle, rebuilt = PEImage(oracle_path), PEImage(executable)
+    result = {}
+    for section in oracle.sections:
+        name = section["name"]
+        ours = image_section(rebuilt, name)
+        if ours is None:
+            result[name] = {"va": section["va"], "size": section["virtual_size"], "different": section["virtual_size"], "first": section["va"]}
+            continue
+        dates = link_dates(oracle, name)
+        a, b = (oracle_section_bytes(image, name)[1] if section["raw_size"] else b"" for image in (oracle, rebuilt))
+        wrong = [at for at, (x, y) in enumerate(zip(a, b)) if x != y and at not in dates]
+        moved = (section["va"], section["virtual_size"]) != (ours["va"], ours["virtual_size"])
+        result[name] = {"va": ours["va"], "size": ours["virtual_size"], "different": len(wrong) + abs(len(a) - len(b)) + moved,
+                        "first": section["va"] + (wrong[0] if wrong else 0) if wrong or moved else None}
+    result["entry"] = {"va": rebuilt.entry_va, "size": 4, "different": int(rebuilt.entry_va != oracle.entry_va), "first": None}
     return result
 
 
@@ -852,56 +685,40 @@ def relink(arguments):
     session = match.Session()
     import_libraries = build_import_libraries(OUT)
     game_objects, merger = merged_game(session, arguments.chunk_functions, import_libraries)
+    resources = extract_resources.extract(session.oracle.image)
     data_object = build_data_object(session, merger, OUT)
-    idata_object = build_idata_object(session, merger, OUT, import_libraries)
-    tail_object = build_tail_object(session, merger, OUT)
-    response, executable, _map_file = write_link_response(game_objects, data_object, idata_object, tail_object,
-                                                         import_libraries, OUT)
+    objects = [build_order_object(session, import_libraries, OUT)]
+    objects += [item["path"] for item in game_objects] + [data_object["path"]]
+    libraries = build_library_inputs(session, merger, import_libraries, OUT)
+    response, executable = write_link_response(objects, libraries, resources, OUT)
+    executable.unlink(missing_ok=True)
     completed = invoke_linker(response)
     log = completed.stdout + completed.stderr
     (OUT / "link.log").write_text(log, encoding="utf-8", errors="replace")
+    sections = compare_images(match.ORACLE, executable) if executable.is_file() else {}
     report = {"link_returncode": completed.returncode, "game_objects": game_objects, "data_object": data_object,
-              "idata_object": idata_object, "tail_object": tail_object, "warnings": merger.warnings,
-              "executable": str(executable)}
-    if executable.is_file() and executable.stat().st_size > 0x1000:
-        try:
-            report["text_comparison"] = compare_text(match.ORACLE, executable)
-        except Exception as error:
-            report["text_comparison"] = {"error": str(error)}
+              "warnings": merger.warnings, "executable": str(executable), "sections": sections}
     (OUT / "report.json").write_text(json.dumps(report, indent=1, default=str), encoding="utf-8")
-    print("game objects: %d (%d functions, %d relocations, %d symbols)" % (
+    print("game objects: %d (%d functions, %d relocations); %d variables and constants" % (
         len(game_objects), sum(item["functions"] for item in game_objects),
-        sum(item["relocations"] for item in game_objects), sum(item["symbols"] for item in game_objects)))
-    print("data object: %d public data symbols; import object: %d import symbols; tail object: %d symbols" %
-          (data_object["public_data_symbols"], idata_object["import_symbols"], tail_object["tail_symbols"]))
-    print("starting values in .data: {source} of {total} bytes from source; {artwork} artwork, {runtime} C runtime and "
-          "{missing} others from the oracle".format(**data_object["bytes"]))
+        sum(item["relocations"] for item in game_objects), data_object["public_data_symbols"]))
     print("linker exit: %s (log: %s)" % (completed.returncode, match.shown(OUT / "link.log")))
-    if "INTERNAL ERROR" in log:
-        print("linker internal error; see link.log")
-    if "text_comparison" in report:
-        comparison = report["text_comparison"]
-        if "error" in comparison:
-            print("comparison:", comparison["error"])
-        else:
-            print(".text equal prefix: %d bytes (first difference 0x%08x)" %
-                  (comparison["equal_prefix_bytes"], comparison["first_difference_va"] or 0))
-            print(".text differing bytes: %d; before import thunks: %d" %
-                  (comparison["different_bytes"], comparison["game_range_different_bytes"]))
-            print(".data differing bytes: %d; .idata differing bytes: %d" %
-                  (comparison["different_data_bytes"], comparison["different_idata_bytes"]))
-    print("report: %s" % match.shown(OUT / "report.json"))
-    comparison = report.get("text_comparison", {})
-    strict_bad = arguments.strict and (comparison.get("different_bytes") or comparison.get("different_data_bytes") or
-                                       comparison.get("different_idata_bytes"))
-    return 1 if completed.returncode not in (0, 1) or strict_bad else 0
+    if not sections:
+        print(log[-2000:])
+        return 1
+    for name, item in sections.items():
+        first = "" if item["first"] is None else ", the first at 0x%08x" % item["first"]
+        print("%-6s 0x%08x, %7d bytes: %d different%s" % (name, item["va"], item["size"], item["different"], first))
+    different = sum(item["different"] for item in sections.values())
+    print("the program is the original, apart from the date of the link" if not different else "%d bytes differ" % different)
+    return 1 if completed.returncode or (arguments.strict and different) else 0
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--chunk-functions", type=int, default=96,
                         help="number of oracle functions merged into each synthetic object")
-    parser.add_argument("--strict", action="store_true", help="exit nonzero unless all .text bytes match")
+    parser.add_argument("--strict", action="store_true", help="exit nonzero unless every section matches")
     arguments = parser.parse_args(argv)
     return relink(arguments)
 

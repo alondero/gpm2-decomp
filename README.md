@@ -32,6 +32,8 @@ The executable is an unoptimised Visual C++ 2.0 debug build, so each function's 
 python tools/match.py status
 ```
 
+`python tools/relink.py --strict` then links the whole program with the original linker. Every section equals the original, apart from link dates. The modern port is a separate repository, `gpm2x`, that builds on this source.
+
 ## Recovery atlas
 
 Generate the offline dashboard from the current checkout, then open `build/progress/index.html` in a browser.

@@ -67,19 +67,19 @@ Status (substantially recovered): the career and race systems are reconstructed 
 
 Status (started): the asset-driven vertical slice loads `.trk`/`.ttd`/`.trd` track data through reconstructed C, seeds grid positions from real supplied track assets, advances deterministic car-position and x/y movement steps, loads the PCX tile/visual track graphics and reproduces the post-load track initialization scan without executing the oracle. This is enabling evidence toward rung 4, not rung 4 completion: the full game-state shell, complete race loop, collision/contact ordering, incident/commentary side effects, menus, renderer and differential oracle harness remain open.
 
-### M7 — byte-matching build (active)
+### M7 — byte-matching build (complete 2026-12-24)
 
 - Ladder rung 5: reconstructed source compiles and links to the oracle's bytes.
 - Toolchain identified from the executable: Visual C++ 2.0, debug configuration, optimisation off. Confirm the exact compiler version and flags with the first EXACT function.
 - Stage 1 (done 2026-12-22): all 2,277 game functions (1,262,717 bytes) have exact C in `src/match/`. Check with the "decompiled to C" line of `python tools/match.py status`.
 - Scaffolds (done 2026-12-17): every function without exact C has a byte- and relocation-exact assembly scaffold in `src/scaffold/`, so the "rebuildable" line is 100%. All of them have since been replaced by C.
-- Stage 2 (in progress): `python tools/relink.py --strict` now links all 2,277 function objects, all from C, in oracle order with the original linker (`toolchain/msvc20/BIN/link.exe`, version 2.50, as in the oracle header) and reproduces the whole `.text` and `.data` sections byte for byte. The starting values come from `src/data/` (done 2026-12-24), except one picture and the C runtime's variables. The run still uses local oracle-derived scaffolds for `.idata` and the post-game runtime/import tail; replacing those with import-library and C runtime inputs is the remaining link-stage work. The relink is a whole-program check for every later C replacement.
+- Stage 2 (done 2026-12-24): `python tools/relink.py --strict` links the whole program with the original linker (`toolchain/msvc20/BIN/link.exe`, version 2.50, as in the oracle header) and reproduces every section byte for byte, apart from link dates. The game's code, variables and constants come from C, the imports and the C runtime from the original compiler's libraries. The resources, one picture and a serial port library of another company are read from the player's own copy at build time. See `docs/MATCHING.md`, "Whole-program relink check".
 
 ### M8 — modern port
 
-- Compile the matched `src/match/` sources with a current compiler.
-- Replace Windows/GDI/WinG/DirectPlay boundaries behind portable platform modules.
-- The faithful core stays unchanged; porting and modding extensions build on it.
+- Lives in its own repository, `gpm2x`. This repository stays the byte-exact reference: nothing here changes for the port.
+- `gpm2x` takes the matched sources from a pinned commit of this repository, compiles them with a current compiler, and replaces the Windows, WinG, DirectPlay and serial port boundaries behind platform modules.
+- A name, type or comment that is wrong is corrected here first, proven with `python tools/match.py check`, and then imported there.
 
 ## Working rules
 

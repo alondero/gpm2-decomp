@@ -1,8 +1,9 @@
-"""Check the starting values in src/data/ against the oracle, and show what no source defines yet.
+"""Check the variables and starting values in src/data/ against the oracle, and show what no source defines yet.
 
 The files in src/data/ define the globals that have a value before the game starts. Each is compiled with the
 original compiler; every definition must give the oracle's bytes at the address its name has in names.tsv, and a
 pointer must be a relocation to what the oracle's pointer points at. String literals follow the pointers to them.
+variables.c defines the globals without a value; together they must hold every address that the program refers to.
 """
 import argparse
 import bisect
@@ -17,7 +18,7 @@ if str(ROOT) not in sys.path:
 from tools import match, relink  # noqa: E402
 
 DATA = ROOT / "src" / "data"
-RUNTIME_DATA_START = 0x0071EAB0  # the C runtime's own variables follow the last one of the game
+RUNTIME_DATA_START = 0x0071EB6C  # variables of the C runtime and the serial library follow the last one of the game
 # Artwork stays out of Git: these bytes come from GPM2.EXE at build time (AGENTS.md, "Licence boundary").
 EXTRACTED = {"tag_player_picture": 1280}
 PADDING = 7
@@ -28,6 +29,7 @@ class Definition:
 
     def __init__(self, name, va, data, pointers=()):
         self.name, self.va, self.data, self.pointers = name, va, bytes(data), dict(pointers)
+        self.empty = False  # a variable without a starting value; data is then only as long as the variable
 
     @property
     def end(self):
@@ -65,8 +67,17 @@ def read_object(path, oracle):
                 waiting.append(item)
             else:
                 literals[index] = item
-    problems += ["%s has no starting value" % item["name"] for item in parsed["symbols"]
-                 if item["storage"] == 2 and item["section"] == 0 and item["value"]]
+    for symbol in parsed["symbols"]:
+        # The compiler gives a variable without a value no section, only a size.
+        if symbol["storage"] == 2 and symbol["section"] == 0 and symbol["value"]:
+            item = Definition(symbol["name"], match.symbol_va(symbol["name"]), bytes(symbol["value"]))
+            item.empty = True
+            if item.va is None:
+                problems.append("%s has no address in names.tsv" % item.name)
+            elif oracle.section_name(item.va) != ".bss":
+                problems.append("%s has no starting value" % item.name)
+            else:
+                definitions.append(item)
     used = set()
     while waiting:
         item = waiting.pop()
@@ -100,13 +111,15 @@ def trimmed(definitions):
     ordered = sorted(definitions, key=lambda item: (item.va, len(item.data)))
     for item, following in zip(ordered, ordered[1:]):
         extra = item.end - following.va
-        if 0 < extra <= PADDING and following.va > item.va and not any(item.data[-extra:]):
+        if not item.empty and 0 < extra <= PADDING and following.va > item.va and not any(item.data[-extra:]):
             item.data = item.data[:-extra]
     return ordered
 
 
 def compare(item, oracle):
     """Problems of one definition against the oracle."""
+    if item.empty:
+        return []
     data = bytearray(item.data)
     for offset, address in item.pointers.items():
         struct.pack_into("<I", data, offset, address)
@@ -146,6 +159,23 @@ def definitions(session, paths=None):
             problems.append("%s and %s are defined over each other" % (item.name, following.name))
     problems += ["%s is artwork and stays in the original program" % item.name for item in named if item.name.lstrip("_") in EXTRACTED]
     return found, problems
+
+
+def homeless(found, oracle):
+    """The addresses among the variables without a value that the program refers to and no definition holds."""
+    section = next(item for item in oracle.image.sections if item["name"] == ".bss")
+    start, end = section["va"], relink.RUNTIME_START[".bss"]
+    places = sorted((item.va, item.end) for item in found if item.empty)
+    starts = [place[0] for place in places]
+    left = set()
+    for site in oracle.relocation_sites():
+        word = oracle.read(site, 4)
+        target = struct.unpack("<I", word)[0] if word and len(word) == 4 else 0
+        if start <= target < end:
+            index = bisect.bisect_right(starts, target) - 1
+            if index < 0 or target >= places[index][1]:
+                left.add(target)
+    return sorted(left)
 
 
 class Image:
@@ -216,10 +246,11 @@ def main(argv=None):
     session = match.Session()
     if arguments.command == "check":
         found, problems = definitions(session)
+        problems += ["no definition holds 0x%08x" % va for va in homeless(found, session.oracle)]
         for text in problems:
             print(text)
-        print("data check: %d definitions and %d strings in %d files, %d problems" % (
-            sum(not item.name.startswith("$SG") for item in found), sum(item.name.startswith("$SG") for item in found),
+        print("data check: %d definitions (%d without a value) and %d strings in %d files, %d problems" % (
+            sum(not item.name.startswith("$SG") for item in found), sum(item.empty for item in found), sum(item.name.startswith("$SG") for item in found),
             len(source_files()), len(problems)))
         return 1 if problems else 0
     image = relink.source_images(session)[0][".data"]

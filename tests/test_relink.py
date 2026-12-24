@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from tools import match, relink
+from tools import link_inputs, match, relink
 from tools.pe_inventory import PEImage
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,12 +32,16 @@ def test_coff_writer_roundtrip(tmp_path):
     assert [entry["name"] for entry in parsed["symbols"]] == [entry["name"] for entry in symbols]
 
 
-def test_tail_text_is_packed_without_being_a_comdat():
-    # Import-library thunks use two-byte alignment and no function padding.
-    # They are COMDATs in real import libraries, but a COMDAT section symbol
-    # needs an auxiliary record; the generated tail object must not set that bit.
-    assert relink.THUNK_TEXT_FLAGS & 0x00200000
-    assert not relink.THUNK_TEXT_FLAGS & 0x00001000
+def test_library_members_are_numbered_by_their_place_in_the_import_table():
+    ranks = {("A.dll", "Second"): 0, ("A.dll", "First"): 1, ("A.dll", None): 2, ("B.dll", "Other"): 3, ("B.dll", None): 4,
+             ("DPLAYX.dll", "Ordinal_1"): 5, ("DPLAYX.dll", None): 6}
+    assert link_inputs.member_rank(["_First@4", "__imp__First@4"], "A.dll", ranks) == 1
+    assert link_inputs.member_rank(["\x7fA_NULL_THUNK_DATA"], "A.dll", ranks) == 2
+    # The descriptor finds its tables by the member name of the first entry.
+    assert link_inputs.member_rank(["B_IMPORT_DESCRIPTOR"], "B.dll", ranks) == 3
+    assert link_inputs.member_rank(["__imp__DirectPlayCreate"], "DPLAYX.dll", ranks) == 5
+    assert link_inputs.member_rank(["__imp__Unused@8"], "A.dll", ranks) is None
+    assert link_inputs.member_rank(["NULL_IMPORT_DESCRIPTOR"], "A.dll", ranks) is None
 
 
 def test_import_names_are_canonicalised_to_period_library_symbols():
@@ -65,36 +69,30 @@ def relink_prerequisites():
 
 
 @pytest.mark.skipif(not relink_prerequisites(), reason="oracle, MSVC 2.0 linker, or a source for some function missing")
-def test_oracle_order_relink_reproduces_the_whole_text_section():
+def test_the_relinked_program_is_the_original():
+    """Every section, and no input that hides copied bytes."""
     assert relink.main(["--strict"]) == 0
-    report = json.loads((ROOT / "build" / "relink" / "report.json").read_text(encoding="utf-8"))
-    comparison = report["text_comparison"]
-    assert comparison["different_bytes"] == 0
-    assert comparison["game_range_different_bytes"] == 0
-    assert comparison["different_data_bytes"] == 0
-    assert comparison["different_idata_bytes"] == 0
-    # Only the C runtime and one picture still come from the oracle; this number may only fall.
-    assert report["data_object"]["bytes"]["missing"] == 0
-    sections = {entry["name"]: entry for entry in comparison["sections"]}
-    assert (sections[".text"]["va"], sections[".text"]["virtual_size"]) == (0x00401000, 0x13CB4A)
-    assert (sections[".bss"]["va"], sections[".bss"]["virtual_size"]) == (0x0053E000, 0x1D5E88)
-    assert (sections[".rdata"]["va"], sections[".rdata"]["virtual_size"]) == (0x00714000, 0x150)
-    assert (sections[".data"]["va"], sections[".data"]["virtual_size"]) == (0x00715000, 0xAA60)
-    assert (sections[".idata"]["va"], sections[".idata"]["virtual_size"]) == (0x00720000, 0x1828)
-    rebuilt = PEImage(ROOT / "build" / "relink" / "gpm2-relink.exe")
-    assert rebuilt.entry_va == 0x00539D08
+    folder = ROOT / "build" / "relink"
+    sections = json.loads((folder / "report.json").read_text(encoding="utf-8"))["sections"]
+    assert {name: item["different"] for name, item in sections.items()} == dict.fromkeys(
+        (".text", ".bss", ".rdata", ".data", ".idata", ".edata", ".rsrc", ".reloc", "entry"), 0)
+    assert (sections[".text"]["va"], sections[".text"]["size"]) == (0x00401000, 0x13CB4A)
+    assert (sections[".bss"]["va"], sections[".bss"]["size"]) == (0x0053E000, 0x1D5E88)
+    assert (sections[".data"]["va"], sections[".data"]["size"]) == (0x00715000, 0xAA60)
+    response = (folder / "link.rsp").read_text(encoding="utf-8").lower()
+    assert "/force" not in response
+    assert "tail.obj" not in response and "imports.obj" not in response
+    log = (folder / "link.log").read_text(encoding="utf-8")
+    assert "error" not in log and "INTERNAL" not in log
 
-    def section_bytes(image, name):
-        section = next(entry for entry in image.sections if entry["name"] == name)
-        return image.data[section["raw_offset"]:section["raw_offset"] + section["virtual_size"]]
 
-    assert section_bytes(rebuilt, ".idata") == section_bytes(PEImage(match.ORACLE), ".idata")
-    response = (ROOT / "build" / "relink" / "link.rsp").read_text(encoding="utf-8")
-    inputs = [line.lower() for line in response.splitlines() if line]
-    assert not any(line.endswith("idata.obj") for line in inputs)
-    for library in ("user32.lib", "winmm.lib", "kernel32.lib", "comdlg32.lib", "wing32.lib",
-                    "shell32.lib", "msvcrt.lib", "gdi32.lib", "dplayx.lib"):
-        assert any(line.endswith(library) for line in inputs)
-    log = (ROOT / "build" / "relink" / "link.log").read_text(encoding="utf-8")
-    assert "unresolved external" not in log
-    assert "INTERNAL ERROR" not in log
+@pytest.mark.skipif(not match.ORACLE.is_file(), reason="oracle missing")
+def test_the_comparison_sees_one_changed_byte(tmp_path):
+    image = PEImage(match.ORACLE)
+    data = bytearray(match.ORACLE.read_bytes())
+    data[image.rva_to_offset(0x00715100 - image.image_base)] ^= 1
+    changed = tmp_path / "changed.exe"
+    changed.write_bytes(data)
+    result = relink.compare_images(match.ORACLE, changed)
+    assert {name: item["different"] for name, item in result.items() if item["different"]} == {".data": 1}
+    assert result[".data"]["first"] == 0x00715100

@@ -132,25 +132,44 @@ Scaffolds stay out of `src/match/`, so C work and scaffolds never overwrite each
 
 ## Whole-program relink check
 
-Run the oracle-order link harness with:
-
 ```
 python tools/relink.py --strict
 ```
 
-The harness chooses exact C first and a scaffold otherwise for all 2,277 game functions, merges their objects in oracle address order, carries their relocations into the merged objects, links them with the original Visual C++ 2.0 linker, and compares `.text` with `GPM2/GPM2.EXE`. Objects are merged in batches because the 1994 linker and library manager fail internally when given roughly a hundred or more separate objects.
+builds the complete program with the original linker and compares every section with `GPM2/GPM2.EXE`: `.text`, `.bss`, `.rdata`, `.data`, `.idata`, `.edata`, `.rsrc`, `.reloc` and the entry point. The required result is "the program is the original, apart from the date of the link". Left out of the comparison are the link dates, the debug directory (it holds places in the file and the size of debug records) and four bytes of padding behind it that the linker never sets.
 
-A green run proves the object order, 16-byte function alignment, relocation transport and cross-object symbol resolution for every game object. The run also compares `.data`. Its bytes come from `src/data/` and from the strings in `src/match/`; the line "starting values in .data" says how many still come from the oracle: one picture and the C runtime's own variables. A pointer from `src/data/` is a relocation, so a wrong target shows.
+What goes in, in this order (`build/relink/link.rsp`):
 
-It is not yet proof that imports or the C runtime have been reconstructed: the harness generates `.idata` and the post-game `.text` tail as local byte-exact scaffolds copied from the oracle, and places the variables at their oracle addresses instead of letting the linker lay them out. Those scaffolds stay in `build/relink/` and are never committed.
+| Input | Source |
+|---|---|
+| symbol order object | the library functions the game calls, in the order of their code; no code or data |
+| game objects | `src/match/`, merged in oracle order, because the 1994 linker fails when given a hundred or more separate objects |
+| variables | `src/data/` and the constants and strings of `src/match/` |
+| import libraries and C runtime | the original compiler's own; `WING32` and `DPLAYX` are made from a list of their exports |
+| `dxguid.lib` | `src/data/direct_play.c` |
+| `serial.lib` | extracted at build time, see below |
+| resources and one picture | extracted at build time by `tools/extract_resources.py` |
+| `src/data/gpm2.def` | the copyright line in `.rdata`, and the empty export table |
 
-## Starting values
+**Three parts come from the player's `GPM2.EXE`** and are never committed: the resources, `tag_player_picture`, and the serial port library. That library (virtual addresses `0x0053a060` to `0x0053daf0`, variables from `0x0071eb88`) is optimised C++ of another company with calls through registers: serial ports and ZMODEM file transfer for modem games. No library file of it is available, and a port replaces it.
 
-`src/data/*.c` defines every variable that has a value before the game starts. `python tools/match_data.py check` compiles the files and compares each definition with the oracle; `missing` lists bytes that no source gives. What may be committed is in `AGENTS.md`, "Licence boundary".
+What we learned about the linker, all in `tools/link_inputs.py`:
 
+- Library members are placed in the order in which the objects first mention them. That is the only thing the symbol order object is for.
+- `KERNEL32` is searched a second time directly after `MSVCRT`, because the start-up object of the C runtime contains `-defaultlib:kernel32.lib`. `/entry` must not be given: it pulls the start-up object in too early.
+- The import table is sorted by library member name, and every member of an import library is named after its DLL. The order inside a DLL is therefore whatever `qsort` of the period C library makes of equal keys: running that `qsort` over the members in load order gives the original table, 260 of 260 places. Our own link starts from a slightly different arrangement for a reason we did not find, so `numbered_library` gives the members of our copies their place as a name.
+- `/debug` writes the debug directory at the start of `.rdata`, and `DESCRIPTION` in the definition file writes the last line of it.
+
+## Variables and starting values
+
+`src/data/*.c` defines every variable of the game. `python tools/match_data.py check` compiles the files and compares each definition with the oracle; `missing` lists bytes that no source gives. What may be committed is in `AGENTS.md`, "Licence boundary".
+
+- `variables.c` holds the 1,026 variables without a starting value. The check proves that no two overlap and that every address the program refers to lies in one of them. That showed that `teams` and `chassis` have 15 rows and not 14.
 - The compiler starts every variable at a multiple of 4 and every array of 8 bytes or more at a multiple of 8. A name at any other address is a member: that is how `struct game_settings` was found, and why `debug_kind_names` starts at 0x0071b3a8.
+- Some names are parts of one Windows structure (`file_dialog` and the names after it). A modern compiler may put separate variables anywhere, so a port must fix the layout.
 - The strings that a table points at lie directly before the table.
 - `prepare_game_data` writes into the texts of `rating_bars`, `short_rating_bars`, `long_rating_bars` and `supplier_bars`. A modern compiler makes such texts read-only, so a port must use arrays.
+- Seven `double` constants in `unused.c` have no reader: the compiler stored them and then used another form of the calculation.
 
 ## Naming rules
 
@@ -917,7 +936,7 @@ Ghidra simplifies; the unoptimised oracle never does. Near-miss starters are usu
 
 ## What comes after functions
 
-When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`), order the object files by address, and link with the Visual C++ 2.0 linker to reproduce the whole image (roadmap milestone M7). The modern port (M8) compiles the same `src/match/` sources with a current compiler against a replacement platform layer.
+The whole image is reproduced (roadmap milestone M7, `tools/relink.py`). The modern port (M8) has its own repository, `gpm2x`, and compiles the same `src/match/` sources with a current compiler against a replacement platform layer.
 - **Ghidra's guarded infinite counter loop is often a bounded `for` loop**. When
   the oracle has the normal initializer/increment/condition layout, rewrite
   `while( true )` plus an empty lower-bound guard and final miss return as a

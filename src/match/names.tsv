@@ -1438,11 +1438,11 @@ stall_cars	0x0051eff0	"%s stalls car!" for drivers with bad luck and little expe
 ideal_centre_of_gravity	0x0046d020	(team, seat) by the weight of the car
 brake_balance_error	0x004e2630	(team, seat) 1 when the ideal is more than 2 above the setting, 2 when it is below
 centre_of_gravity_error	0x004e2b20	(team, seat) 1 when the setting is too low, 2 when it is too high
-start_game	0x00401000	creates the window, buffers and palette, then loads the common pictures (win_main)
+start_game	0x00401000	creates the window, buffers and palette, then loads the common pictures (WinMain)
 load_command_line_save	0x00401350	loads the file named on the command line, once
 set_dib_colours	0x004013c0	copies the palette to the memory picture with WinGSetDIBColorTable
 shut_down	0x00401490	frees pictures, buffers and sound after the message loop ends
-win_main	0x00401510	the message loop
+WinMain	0x00401510	the message loop
 paint_main_window	0x00401630	WinGBitBlt of the whole screen; shows mouse and page numbers when testing
 main_window_message	0x00401710	window procedure of the main window
 menu_key_pressed	0x00402590	Alt+F, Alt+O and Alt+H open the three menus
@@ -2033,7 +2033,7 @@ read_movie_frame	0x004ee820	read_movie in pieces of 0xfff0 bytes
 create_movie_dc	0x004ee8a0	WinG picture of any size
 create_movie_picture	0x004ee970	320 by 200
 free_movie_dc	0x004eea30	free_memory_dc for the movie
-show_intro	0x004eea60	starts with the MicroProse logo (win_main)
+show_intro	0x004eea60	starts with the MicroProse logo (WinMain)
 leave_microprose_logo	0x004eeb00	fades out, then the next logo
 show_edcom_logo	0x004eeb30	edcom.pcx for five seconds
 play_intro_movie	0x004eeb90	flis\intro.fli and rintrolo.wav

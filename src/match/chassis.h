@@ -41,7 +41,7 @@ struct chassis {
     char unknown_8e[2];                 /* +0x8e */
 };
 
-extern struct chassis chassis[14][3];
+extern struct chassis chassis[15][3];
 
 /* Unused. They round this header up to a whole number of the compiler's symbol blocks, so that
  * including it leaves operand order alone. `python tools/match_read.py padding` works out how many. */

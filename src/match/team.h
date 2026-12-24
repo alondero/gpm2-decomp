@@ -235,7 +235,7 @@ struct team {
     char unknown_e5b[29];               /* +0xe5b */
 };
 
-extern struct team teams[14];
+extern struct team teams[15];
 
 /* Unused. They round this header up to a whole number of the compiler's symbol blocks, so that
  * including it leaves operand order alone. `python tools/match_read.py padding` works out how many. */

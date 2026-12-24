@@ -24,3 +24,12 @@ int DAT_007191e8 = 1;
 int DAT_007193ac = -1;
 char DAT_0071be98[] = "pgmfont.edy";
 int DAT_0071c898[9] = {-1, -1, -1, -1, -1, -1, -1, -1, -1};
+
+/* Constants that no instruction reads: the compiler stored them and then used another form of the calculation. */
+const double DAT_00714080 = -1.0;
+const double DAT_00714090 = 91.0;
+const double DAT_00714098 = 108.0;
+const double DAT_007140b8 = 320.0;
+const double DAT_007140c0 = 220.0;
+const double DAT_007140c8 = 180.0 / 3.1415925;
+const double DAT_007140d0 = 3.1415925 / 180.0;

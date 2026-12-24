@@ -44,6 +44,7 @@ def test_every_definition_is_exact(session):
     ("too_long", "int chat_key[3] = {118, 1, 5};", "05000000, the oracle has 00000000"),
     ("over_another", "int chat_key[2] = {118, 1}; int chat_key_is_on = 1;", "defined over each other"),
     ("no_address", "int nobody_knows_this = 1;", "has no address in names.tsv"),
+    ("no_value", "int dde_timer_id;", "has no starting value"),
     ("static", "static int lost = 7;", "its address is unknown"),
     ("artwork", "unsigned char tag_player_picture[4] = {0xe1, 0xe1, 0xe1, 0xe1};", "stays in the original program"),
 ])
@@ -53,6 +54,21 @@ def test_what_the_check_accepts_and_refuses(session, name, text, says):
         assert problems == []
     else:
         assert any(says in problem for problem in problems), problems
+
+
+def test_every_address_among_the_variables_without_a_value_has_a_definition(session):
+    found = match_data.definitions(session, [match_data.DATA / "variables.c"])[0]
+    assert len(found) > 1000 and all(item.empty for item in found)
+    assert match_data.homeless(found, session.oracle) == []
+    without_teams = [item for item in found if item.name != "_teams"]
+    assert 0x0069EB30 in match_data.homeless(without_teams, session.oracle)
+
+
+def test_the_tables_of_teams_and_cars_have_a_fifteenth_row(session):
+    """fn_004b1fa0 and its neighbours reach row 14; with 14 rows a port would write over the variables behind them."""
+    found = {item.name: item for item in match_data.definitions(session, [match_data.DATA / "variables.c"])[0]}
+    assert found["_teams"].va <= 0x006AC066 < found["_teams"].end
+    assert found["_chassis"].va <= 0x006B6040 < found["_chassis"].end
 
 
 def test_every_data_file_says_that_the_licence_does_not_cover_it():
