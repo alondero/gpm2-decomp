@@ -3,7 +3,7 @@ name	address	evidence
 teams	0x0069eb30	FUN_004af1d0 loads 14 records of 0xe78 bytes here from a save (docs/FINANCE.md)
 cars	0x00638ba8	pointer to 39 records of 0x606 bytes (docs/RACE-CAR-STATE.md)
 drivers	0x006adb20	driver records, 78 of 0xae bytes; layout in driver.h, evidence in docs/DRIVER-SEASON-END.md
-chassis	0x006b4780	cars owned by each team, 14 x 3 of 0x90 bytes; layout in chassis.h, evidence in docs/CAR-COMPONENTS.md
+chassis	0x006b4780	cars owned by each team, 15 x 3 of 0x90 bytes; layout in chassis.h, evidence in docs/CAR-COMPONENTS.md
 app_instance	0x006f7348	first argument of every LoadStringA call
 main_window	0x006e932c	window that PostMessageA and SetFocus calls name
 text_buffer	0x006dace0	where LoadStringA and sprintf put text that is about to be drawn

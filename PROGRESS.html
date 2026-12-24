@@ -48,21 +48,21 @@ This page is the narrative milestone plan. Update it at the end of every working
   <div class="metric"><strong>1,262,717 / 1,262,717</strong>game-code bytes decompiled to C<br><span class="meta">bytes and relocations exact</span><div class="bar"><div class="fill" style="width:100%"></div></div></div>
   <div class="metric"><strong>0</strong>assembly scaffolds left<br><span class="meta">the relinked <code>.text</code> section is built from C and equals the original</span></div>
   <div class="metric"><strong>2,460 / 2,460</strong>inventory entries byte-pinned as supporting evidence</div>
-  <div class="metric"><strong>Phase 4</strong>current primary roadmap phase: byte-matching build</div>
+  <div class="metric"><strong>Phase 5</strong>current primary roadmap phase: modern port</div>
 </div>
 
 <div class="latest">
-<h2>Latest update - the import table is generated (2026-12-24)</h2>
-<p><strong>The relinked program now has the original's <code>.text</code>, <code>.data</code> and <code>.idata</code> byte for byte.</strong> The import-table scaffold is gone: <code>imports.obj</code> uses hint/name strings and ordinal values read from the nine period import libraries, and the original Visual C++ 2.0 linker resolves the table addresses. The oracle supplies layout facts for ordering, not copied import-table bytes. The reconstructed WinG library now has all ten exports, so its hint values are right.</p>
-<p>Next: the C runtime and import-thunk tail, then definitions for the variables that start empty, and a tool that reads text and pictures from the player's copy.</p>
+<h2>Latest update - the program is built from source, and the port has begun (2026-12-24)</h2>
+<p><strong>The relinked program equals the original in every section</strong> (<code>.text .bss .rdata .data .idata .edata .rsrc .reloc</code>); only the date of the link differs. The runtime comes from the original compiler's libraries, the variables that start empty are typed C, and pictures and texts are read from the player's copy at build time. The byte-matching goal is reached.</p>
+<p>The modern port lives in a repository of its own, <code>gpm2x</code>. It imports a fixed commit of this one, starts on Windows 11 without the 256-colour mode, and reaches the main desk of a new career. Next: play a whole race weekend in the port and compare it with the original.</p>
 </div>
 
 <div class="position">
 <h2>Where we are, in one minute</h2>
 <ul>
-<li><strong>Current directed work:</strong> roadmap milestone <strong>M7 — byte-matching build</strong>, per-function exact reconstruction using the original compiler.</li>
-<li><strong>Position inside M7:</strong> phase <strong>2 of 5</strong> (per-function byte matching) is complete. All objects, built from C, link in oracle order and reproduce <code>.text</code>, <code>.data</code> and <code>.idata</code>; the C runtime and import-thunk tail are the next link-stage work.</li>
-<li><strong>What 100% means:</strong> every function compiles to the original bytes. It does not mean the source is fully readable, or that the C runtime, empty variables and resources are rebuilt.</li>
+<li><strong>Current directed work:</strong> roadmap milestone <strong>M8 — modern port</strong>, in the repository <code>gpm2x</code>.</li>
+<li><strong>Position inside M7:</strong> complete. All functions and variables are built from C and link into a program that equals the original in every section.</li>
+<li><strong>What 100% means:</strong> every function compiles to the original bytes. The linked program is the original too, apart from the date of the link. It does not mean that every name in the source is known.</li>
 <li><strong>Parallel integration track:</strong> milestone <strong>M6</strong> remains useful reference evidence for names, behavior, and call meaning.</li>
 </ul>
 </div>
@@ -82,30 +82,22 @@ This page is the narrative milestone plan. Update it at the end of every working
 <tr class="phase"><td colspan="4">Phase 3 — standalone integration</td></tr>
 <tr class="active"><td>M6</td><td>Standalone faithful game</td><td><span class="badge b-active">active</span></td><td>Bootable integration shell is started and deeply evidenced, but full game-state ownership, renderer/menu integration and career-length differential validation remain open. See the six workstreams below.</td></tr>
 <tr class="phase"><td colspan="4">Phase 4 — byte-matching build</td></tr>
-<tr class="active"><td>M7</td><td>Byte-matching build</td><td><span class="badge b-active">active now</span></td><td>Stage 1 complete: every function is exact C. The stage-2 relink is green for <code>.text</code>; initialized data, import and runtime reconstruction remain open.</td></tr>
+<tr class="done"><td>M7</td><td>Byte-matching build</td><td><span class="badge b-done">complete</span></td><td>Every function is exact C, and <code>tools/relink.py --strict</code> builds a program that equals the original in every section.</td></tr>
 <tr class="phase"><td colspan="4">Phase 5 — modern port</td></tr>
-<tr class="pending"><td>M8</td><td>Modern port</td><td><span class="badge b-pending">pending</span></td><td>Compile matched sources with a current compiler and replace Windows/GDI/WinG/DirectPlay boundaries behind portable platform modules.</td></tr>
+<tr class="active"><td>M8</td><td>Modern port</td><td><span class="badge b-active">active now</span></td><td>In the repository <code>gpm2x</code>: builds with a current compiler, starts, and reaches the main desk. Its <code>docs/ROADMAP.md</code> has the next steps.</td></tr>
 </table>
 
-<h2>Active milestone M7 — five phases</h2>
-<p class="meta">This is the working breakdown for the byte-matching milestone. Phases 1 and 2 are complete; phases 3-5 are the link and whole-image work.</p>
+<h2>Milestone M7 — five phases</h2>
+<p class="meta">This is the working breakdown for the byte-matching milestone. All five phases are complete.</p>
 <table>
 <tr><th>Phase</th><th>Name</th><th>Status</th><th>Exit criteria</th></tr>
 <tr class="done"><td>1</td><td>Compiler and matcher proof</td><td><span class="badge b-done">complete</span></td><td>Microsoft Visual C++ 2.0 identified; <code>tools/match.py</code> compiles candidate C and compares exact oracle bytes.</td></tr>
 <tr class="done"><td>2</td><td>Per-function byte matching</td><td><span class="badge b-done">complete</span></td><td>Every game function in <code>0x00401000</code>-<code>0x00539845</code> has source under <code>src/match/</code> and reports EXACT.</td></tr>
-<tr class="pending"><td>3</td><td>Initialized data reconstruction</td><td><span class="badge b-pending">pending</span></td><td>Initialized <code>.data</code> contents, ordering and storage layout reproduce the oracle.</td></tr>
-<tr class="active"><td>4</td><td>Object order and original-linker build</td><td><span class="badge b-active">active — .text green from C</span></td><td>Matched objects are ordered and linked with the Visual C++ 2.0 linker. The oracle-order link reproduces <code>.text</code>; replacing data/import/runtime byte scaffolds remains open.</td></tr>
-<tr class="pending"><td>5</td><td>Whole-image byte comparison</td><td><span class="badge b-pending">pending</span></td><td>The reconstructed executable image matches the oracle, with any unavoidable assembly fragments explicitly bounded.</td></tr>
+<tr class="done"><td>3</td><td>Initialized data reconstruction</td><td><span class="badge b-done">complete</span></td><td>Initialized <code>.data</code> contents, ordering and storage layout reproduce the oracle.</td></tr>
+<tr class="done"><td>4</td><td>Object order and original-linker build</td><td><span class="badge b-done">complete</span></td><td>Matched objects are ordered and linked with the Visual C++ 2.0 linker, with the runtime and import libraries of the original compiler.</td></tr>
+<tr class="done"><td>5</td><td>Whole-image byte comparison</td><td><span class="badge b-done">complete</span></td><td>The reconstructed executable image matches the oracle, with any unavoidable assembly fragments explicitly bounded.</td></tr>
 </table>
 
-<h2>M7 phase 2 work queue — what comes next</h2>
-<table>
-<tr><th>Order</th><th>Work lane</th><th>Status</th><th>Concrete next targets</th></tr>
-<tr class="active"><td>1</td><td>Ghidra starters nearest to exact</td><td><span class="badge b-active">current lane</span></td><td><code>python tools/match.py next --closest</code>, then <code>new</code> and <code>diff</code>; fix the remaining diff using “Fixing Ghidra starters” in <code>docs/MATCHING.md</code>. 92 starters score 90% or better; split address ranges across parallel workers.</td></tr>
-<tr class="pending"><td>2</td><td>Network lane and larger control-flow shapes</td><td><span class="badge b-pending">next</span></td><td><code>FUN_00522490</code>, <code>FUN_005242b0</code>, <code>FUN_00526520</code>, and large dialog procedure <code>FUN_00536840</code>. Skip <code>0x00539830</code>: the slice includes thunks.</td></tr>
-<tr class="pending"><td>3</td><td>Parked control-flow partials</td><td><span class="badge b-pending">optional revisit</span></td><td><code>FUN_004940e0</code> 93.9%, <code>FUN_00402590</code> 91.4%, <code>FUN_004452f0</code> 91.1%, <code>FUN_00538e60</code> 88.3%, <code>FUN_0044ac50</code> 23.5%.</td></tr>
-<tr class="pending"><td>4</td><td>Matcher automation</td><td><span class="badge b-pending">continuous opportunity</span></td><td>Improve conversion rules in <code>tools/match_ghidra.py</code> (check with <code>--measure</code>) and rerun: each rule applies to every remaining function. First pass: 96 exact, 1,361 of 1,565 candidates compile.</td></tr>
-</table>
 
 <h2>Milestone M6 integration track — six parallel workstreams</h2>
 <p>This is the behavioral shell milestone, active in the current user-directed lane. “Active mid-way” means substantial genuine integration exists, but the workstream is not closed. These six workstreams are the phases inside M6.</p>
@@ -132,6 +124,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>87a5d7c8</code></td><td>2026-12-24</td><td>Whole program from source: runtime from the original libraries, 1,026 empty variables as typed C, <code>.rdata</code> and resources accounted for, picture and texts extracted at build time (<code>tools/extract_resources.py</code>); every section equals the original. <code>set_system_colours</code> keeps its palette in one record, found by the new port <code>gpm2x</code>. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-24</td><td>Import table: <code>imports.obj</code> is generated from the nine period import libraries rather than copied oracle bytes; the strict relink reproduces all 6,184 <code>.idata</code> bytes, all 260 import slots are defined, and the reconstructed WinG library has the correct ten-export hint order. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-24</td><td>Starting values: <code>src/data/</code> defines all 250 variables that have one, checked by <code>tools/match_data.py</code>; the relink builds <code>.data</code> from source and compares it. <code>game_settings</code> is one record of 0x132 bytes; five tables that no code uses are named. 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-24</td><td>Readable code, twenty-first and last part: no local contradicts its evidence (<code>match_variables.py --conflicts</code>); <code>#define</code> names for race actions, questions, pages and car states; new headers for the serial link, movies, kept packets and the settings file; global tables declared as tables (<code>tools/match_globals.py</code>); header members named, <code>unread_</code> or <code>unknown_</code>; order marks down from 27 to 19. Still 2,277/2,277 exact</td></tr>

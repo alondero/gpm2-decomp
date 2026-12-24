@@ -1,30 +1,25 @@
-# Next session: build the program without parts of the original
+# Next session: the port, in gpm2x
 
-All 2,277 game functions are exact C (1,262,717 bytes). `python tools/relink.py --strict` links every function from C and reproduces `.text`, `.data` and `.idata`. The import table is no longer copied: `imports.obj` is built from the period import libraries' member data, with oracle layout facts used only for ordering. The C runtime and import-tail code behind the game code still come from a scaffold made from the oracle.
+This repository has reached its goal. All 2,277 game functions are exact C (1,262,717 bytes), every variable is typed C in `src/data/`, and `python tools/relink.py --strict` builds a program that equals the original in every section, apart from the date of the link.
 
-## Do these, in order
+The modern port lives in `../gpm2x` (`alondero/gpm2x`, private). Start there with its `AGENTS.md` and `docs/ROADMAP.md`. It imports a fixed commit of this repository with `tools/import_decomp.py`.
 
-1. **Runtime tail.** Link the C runtime from the library of the original compiler and compare it with the oracle's bytes, with its variables from 0x0071eab0 on. This also has to replace the import-thunk part of `tail.obj` without disturbing the exact import table.
-2. **Variables without a starting value.** `.bss` is only addresses in the relink; give each variable there a C definition, as `src/data/` does for the others.
-3. **Read-only section.** `.rdata` has 336 bytes, and the relink neither compares it nor reports what it copies: the debug directory, a few `double` constants, one GUID and a copyright line. Find where each belongs.
-4. **Resources.** Write a tool that reads the text resources, dialogs, menus, icons and `tag_player_picture` from `GPM2/GPM2.EXE` at build time. What may be committed is in `AGENTS.md`, "Licence boundary".
+## When to work here
 
-Measure each step with `python tools/relink.py --strict`, and add a test for each new rule. Keep `python tools/match.py check` at 0 failures and end with `python tools/verify.py --fast` green. The modern port (M8) starts after this.
+- A name, type or comment is wrong or missing: fix it here, keep the function EXACT, then import it into the port.
+- The port shows that the source hides something the original relied on, such as a record split into locals. `tools/match_reach.py` finds those; add what it did not know to `SIZED` in `tools/match_split.py`.
+
+End with `python tools/verify.py --fast` green, and commit and push.
 
 ## Known gaps
 
 - 19 order marks in 8 files, each explained in its file, and 651 `unused_N` declarations in 134 files (`match_order.noise`).
 - About 1,500 locals end in a number or letter that only keeps their stack slot; no base word is known to be wrong. `match_variables.py --conflicts` prints three, which `NAMED_RIGHT` in `tests/test_match_variables.py` records as correct.
 - Header members called `unread_XXX` are stored and never used; `unknown_XXX` has no use by name.
-- One variable often has several types in `src/match/` (`char`, `unsigned char`, `int[]`); `src/data/` has the most common one. A port needs one declaration for each.
+- One variable often has several types in `src/match/` (`char`, `unsigned char`, `int[]`); `src/data/` has the most common one. The port needs one declaration for each.
 - `match_reach.py` does not follow calls through a pointer, and cannot size a local in three files.
+- A third-party library for the serial port and file transfers (0x0053a060 to 0x0053daf0, virtual addresses) is taken from the original at build time.
 
-## Mistakes of the original that a port must handle
+Mistakes of the original that matter to a port are in `../gpm2x/docs/ORIGINAL-BUGS.md`.
 
-- `reset_game_data` (`fn_0042cc20.c`) reads past its driver id table.
-- `race_step` (`fn_0048b350.c`) reads and writes past `stop_was_sent`.
-- `connect_to_player` (`fn_005030d0.c`) tests a local that nothing sets.
-- A refuelling problem in a pit stop shows the text about tyres (`struct pit_stop`).
-- `prepare_game_data` writes into string literals (`src/data/season.c`, `src/data/names.c`).
-- `start_season` reads up to 17 values from a row of 12 in `season_day_shifts`; all are 0.
-- `cull_packets` (`fn_0050a3d0.c`) looks for `ACTION_WEATHER` two bytes too early, so it throws weather packets away with the rest.
+Look at the licence boundary in `AGENTS.md` again before either repository becomes public.

@@ -95,7 +95,8 @@ SIZED = {"start_network_transfer": (2, 24), "request_transfer": (2, 24), "ask_ot
          "WinGRecommendDIBFormat": (0, 40), "EndPaint": (1, 64), "FillRect": (1, 16), "FrameRect": (1, 16), "GetClientRect": (1, 16),
          "GetCursorPos": (0, 8), "GetMessageA": (0, 28), "GetTextMetricsA": (1, 56), "GetUpdateRect": (1, 16),
          "GetWindowRect": (1, 16), "InvalidateRect": (1, 16), "IsDialogMessageA": (1, 28), "PeekMessageA": (0, 28),
-         "RegisterClassA": (0, 40), "ScreenToClient": (1, 8), "TranslateMessage": (0, 28)}
+         "RegisterClassA": (0, 40), "CreatePalette": (0, 1028), "GetOpenFileNameA": (0, 76), "GetSaveFileNameA": (0, 76),
+         "WinGGetDIBPointer": (1, 40), "WinGSetDIBColorTable": (3, 1024), "waveOutOpen": (0, 4), "ScreenToClient": (1, 8), "TranslateMessage": (0, 28)}
 MCI = {0x803: 20, 0x806: 12}  # the structure of mciSendCommandA depends on the command: MCI_OPEN, MCI_PLAY
 SIZED_CALL = re.compile(r"\b(%s|mciSendCommandA)\s*\(" % "|".join(SIZED))
 
