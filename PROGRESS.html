@@ -52,9 +52,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - the program is built from source, and the port has begun (2026-12-24)</h2>
+<h2>Latest update - the program is built from source, and the port has begun (2026-12-25)</h2>
 <p><strong>The relinked program equals the original in every section</strong> (<code>.text .bss .rdata .data .idata .edata .rsrc .reloc</code>); only the date of the link differs. The runtime comes from the original compiler's libraries, the variables that start empty are typed C, and pictures and texts are read from the player's copy at build time. The byte-matching goal is reached.</p>
-<p>The modern port lives in a repository of its own, <code>gpm2x</code>. It imports a fixed commit of this one, starts on Windows 11 without the 256-colour mode, and reaches the main desk of a new career. Next: play a whole race weekend in the port and compare it with the original.</p>
+<p>The modern port lives in a repository of its own, <code>gpm2x</code>. It imports a fixed commit of this one, starts on Windows 11 without the 256-colour mode, and reaches the main desk of a new career. It also builds with Clang on Linux, for cloud sessions. Next: play a whole race weekend in the port and compare it with the original.</p>
 </div>
 
 <div class="position">
@@ -124,6 +124,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>7abe8994</code></td><td>2026-12-25</td><td>Source that Clang accepts: declarations in 88 files take as many arguments as their calls pass, and nine other forms that only Visual C++ takes are gone, so <code>gpm2x</code> also builds on Linux (its <code>docs/CLOUD.md</code>). Still 2,277/2,277 exact</td></tr>
 <tr><td><code>87a5d7c8</code></td><td>2026-12-24</td><td>Whole program from source: runtime from the original libraries, 1,026 empty variables as typed C, <code>.rdata</code> and resources accounted for, picture and texts extracted at build time (<code>tools/extract_resources.py</code>); every section equals the original. <code>set_system_colours</code> keeps its palette in one record, found by the new port <code>gpm2x</code>. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-24</td><td>Import table: <code>imports.obj</code> is generated from the nine period import libraries rather than copied oracle bytes; the strict relink reproduces all 6,184 <code>.idata</code> bytes, all 260 import slots are defined, and the reconstructed WinG library has the correct ten-export hint order. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-24</td><td>Starting values: <code>src/data/</code> defines all 250 variables that have one, checked by <code>tools/match_data.py</code>; the relink builds <code>.data</code> from source and compares it. <code>game_settings</code> is one record of 0x132 bytes; five tables that no code uses are named. 2,277/2,277 exact</td></tr>
