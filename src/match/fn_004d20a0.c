@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int show_own_career_end(void);
+int show_own_career_end();
 
 void end_careers(void)
 {

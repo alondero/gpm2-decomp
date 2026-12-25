@@ -10,7 +10,7 @@ void free_race_cars(void)
 {
     if (allocated_cars != (void *)0x0) {
         free(allocated_cars);
-        (int)cars = 0;
+        *(int *)&cars = 0;
         allocated_cars = (int)&cars[0];
     }
 }
