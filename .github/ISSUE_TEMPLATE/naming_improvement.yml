@@ -1,0 +1,25 @@
+name: Naming, typing, or documentation improvement
+description: Propose a better symbol name, struct field, type, or comment in the matched source
+labels: ["enhancement"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Function or symbol (include VA if applicable)
+      placeholder: e.g. fn_004a1430 (VA 0x004A1430) or struct car field unknown_0x123
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed name, type, or documentation
+      description: Explain what the function/field does and the evidence from the matched C source.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmations
+      options:
+        - label: I have not attached any copyrighted game files or raw Ghidra/disassembly dumps.
+          required: true

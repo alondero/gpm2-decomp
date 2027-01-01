@@ -1,11 +1,13 @@
 import argparse
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VCVARS = Path(r'C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvarsall.bat')
-SDK_VERSION = '10.0.18362.0'
+if str(ROOT / 'tools') not in sys.path:
+    sys.path.insert(0, str(ROOT / 'tools'))
+from msvc_env import find_vcvars, vcvars_call  # noqa: E402
 
 
 def build_with_mingw():
@@ -42,17 +44,18 @@ def main():
     parser = argparse.ArgumentParser(description='Build the 32-bit WinG compatibility shim and its native test.')
     parser.add_argument('--keep-going-on-test-warning', action='store_true')
     args = parser.parse_args()
-    if not VCVARS.is_file():
+    vcvars = find_vcvars()
+    if vcvars is None:
         if build_with_mingw():
             return
-        raise SystemExit('MSVC vcvarsall.bat not found: %s; i686-w64-mingw32-gcc is not installed' % VCVARS)
+        raise SystemExit('Visual Studio C++ x86 build tools not found and i686-w64-mingw32-gcc is not installed')
     (ROOT / 'build').mkdir(exist_ok=True)
     (ROOT / 'runtime' / 'shim').mkdir(parents=True, exist_ok=True)
     batch = ROOT / 'build' / 'build-wing32-shim.bat'
     test_flags = '/W4' if args.keep_going_on_test_warning else '/W4 /WX'
     content = '\r\n'.join([
         '@echo off',
-        'call "%s" x86 %s >nul' % (VCVARS, SDK_VERSION),
+        vcvars_call(vcvars),
         'cl /nologo /W4 /WX /O2 /LD src\\wing32_shim\\wing32.c /link /DLL /DEF:src\\wing32_shim\\wing32.def gdi32.lib user32.lib /OUT:runtime\\shim\\WING32.DLL || exit /b 1',
         'cl /nologo %s tests\\native\\wing32_shim_test.c /link gdi32.lib user32.lib /OUT:build\\wing32-shim-test.exe || exit /b 1' % test_flags,
         'exit /b 0',

@@ -14,13 +14,17 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+from msvc_env import win32_command, win32_env  # noqa: E402
+
 FULL_GREEN = "verification green: python compile, shim build, native shim test, Python tests"
 MATCH_GREEN = "verification green (match scope): python compile, match check, match tests"
 MATCH_SCOPE = ("src/match/", "src/scaffold/", "docs/", "PROGRESS.html", "NEXT_SESSION_PROMPT.md", "README.md")
 
 
-def run(command, cwd=ROOT):
-    result = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
+def run(command, cwd=ROOT, env=None):
+    result = subprocess.run(command, cwd=cwd, capture_output=True, text=True, env=env)
     if result.returncode != 0:
         print(result.stdout, end="")
         print(result.stderr, end="", file=sys.stderr)
@@ -103,7 +107,11 @@ def main(argv=None):
         return
     run([sys.executable, "tools/build_wing32_shim.py"])
     run([sys.executable, "tools/build_boot.py"])
-    test = run([str(ROOT / "build" / "wing32-shim-test.exe")], cwd=ROOT / "runtime" / "shim")
+    test = run(
+        win32_command(ROOT / "build" / "wing32-shim-test.exe"),
+        cwd=ROOT / "runtime" / "shim",
+        env=win32_env(),
+    )
     if test.stdout.strip() != "ok":
         raise SystemExit(f"unexpected native test output: {test.stdout!r}")
     run_parts(test_parts())

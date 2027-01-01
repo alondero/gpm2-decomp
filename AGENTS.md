@@ -47,4 +47,4 @@ Adam decided on 2026-12-24 what may be committed:
 - **Extract** text resources, dialogs, menus, icons and pictures from `GPM2/GPM2.EXE` at build time. `EXTRACTED` in `tools/match_data.py` lists the pictures that lie among the variables.
 - **Generate** the import table and the C runtime with the original compiler and its libraries.
 
-Look at this again before the repository becomes public.
+See `README.md` and `src/data/README.md` for the published licence and content boundary.

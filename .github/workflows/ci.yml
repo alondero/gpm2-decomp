@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows (MSVC)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        shell: pwsh
+        run: python -m pip install -r requirements-dev.txt
+      - name: Run verification suite
+        shell: pwsh
+        run: python tools/verify.py
+
+  linux:
+    name: Linux (MinGW-w64 + Wine)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MinGW-w64, Wine, and Python dependencies
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update -q || true
+          sudo apt-get install -y -q --no-install-recommends \
+            gcc-mingw-w64-i686-win32 mingw-w64-i686-dev wine wine32:i386 xvfb xauth python3-pip
+          python3 -m pip install --break-system-packages -r requirements-dev.txt
+          unset TMPDIR
+          export WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml="
+          timeout 100 xvfb-run -a wine wineboot --init
+          timeout 30 wineserver -w || true
+      - name: Run verification suite
+        run: |
+          unset TMPDIR
+          export WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml="
+          xvfb-run -a python3 tools/verify.py

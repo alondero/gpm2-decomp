@@ -1,12 +1,32 @@
 # Supplied copyrighted game content and local media
 GPM2/
+*.pcx
+*.PCX
+*.edy
+*.EDY
+*.wtd
+*.WTD
+*.wav
+*.WAV
+*.gps
+*.GPS
+*.flc
+*.FLC
+*.fnt
+*.FNT
+*.smk
+*.SMK
+*.res
+*.RES
 
 # BuildMesh worktree containers
 .worktrees/
 
 # Local machine and agent configuration
+.agents/
 .claude/
 .devin/
+.opencode/
 CLAUDE.local.md
 
 # Original compiler installation for byte matching (see docs/MATCHING.md)
@@ -16,6 +36,7 @@ toolchain/
 build/
 runtime/
 *.exe
+*.EXE
 *.obj
 *.exp
 *.lib
