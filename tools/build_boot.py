@@ -1,11 +1,14 @@
 import argparse
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VCVARS = Path(r'C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvarsall.bat')
-SDK_VERSION = '10.0.18362.0'
+if str(ROOT / 'tools') not in sys.path:
+    sys.path.insert(0, str(ROOT / 'tools'))
+from msvc_env import find_vcvars, vcvars_call  # noqa: E402
+
 GAME_SOURCES = [
     'src/game/m2_boot.c', 'src/game/m2_startup.c', 'src/game/m2_platform_win32.c',
     'src/game/m3_loader.c', 'src/game/m2_render.c', 'src/game/m2_input.c',
@@ -34,15 +37,16 @@ def build_with_mingw():
 def main():
     parser = argparse.ArgumentParser(description='Build the bootable faithful game shell.')
     parser.parse_args()
-    if not VCVARS.is_file():
+    vcvars = find_vcvars()
+    if vcvars is None:
         if build_with_mingw():
             return
-        raise SystemExit('MSVC vcvarsall.bat not found: %s; i686-w64-mingw32-gcc is not installed' % VCVARS)
+        raise SystemExit('Visual Studio C++ x86 build tools not found and i686-w64-mingw32-gcc is not installed')
     (ROOT / 'build' / 'obj').mkdir(parents=True, exist_ok=True)
     batch = ROOT / 'build' / 'build-boot.bat'
     content = '\r\n'.join([
         '@echo off',
-        'call "%s" x86 %s >nul' % (VCVARS, SDK_VERSION),
+        vcvars_call(vcvars),
         'cl /nologo /W4 /WX /O2 /Fobuild\\obj\\ /Isrc\\game'
         ' src\\game\\m2_boot.c src\\game\\m2_startup.c src\\game\\m2_platform_win32.c src\\game\\m3_loader.c src\\game\\m2_render.c src\\game\\m2_input.c'
         ' src\\game\\m5_sim.c src\\game\\m5_career.c src\\game\\m5_race.c src\\game\\m5_track.c'

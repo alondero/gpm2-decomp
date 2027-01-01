@@ -2,7 +2,7 @@
 
 This repository has reached its goal. All 2,277 game functions are exact C (1,262,717 bytes), every variable is typed C in `src/data/`, and `python tools/relink.py --strict` builds a program that equals the original in every section, apart from the date of the link.
 
-The modern port lives in `../gpm2x` (`alondero/gpm2x`, private). Start there with its `AGENTS.md` and `docs/ROADMAP.md`. It imports a fixed commit of this repository with `tools/import_decomp.py`.
+The modern port lives in `../gpm2x` ([`alondero/gpm2x`](https://github.com/alondero/gpm2x)). Start there with its `AGENTS.md` and `docs/ROADMAP.md`. It imports a fixed commit of this repository with `tools/import_decomp.py`.
 
 ## When to work here
 
@@ -21,5 +21,3 @@ End with `python tools/verify.py --fast` green, and commit and push.
 - A third-party library for the serial port and file transfers (0x0053a060 to 0x0053daf0, virtual addresses) is taken from the original at build time.
 
 Mistakes of the original that matter to a port are in `../gpm2x/docs/ORIGINAL-BUGS.md`.
-
-Look at the licence boundary in `AGENTS.md` again before either repository becomes public.

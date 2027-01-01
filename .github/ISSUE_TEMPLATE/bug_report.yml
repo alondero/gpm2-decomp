@@ -1,0 +1,39 @@
+name: Bug or tooling issue
+description: Report a problem with matching tools, build scripts, tests, or the WinG shim
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do **not** attach `GPM2.EXE`, original game assets, MSVC 2.0 binaries, or raw Ghidra/disassembly dumps.
+        For gameplay bugs or modern port issues, please open an issue in [gpm2x](https://github.com/alondero/gpm2x/issues).
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and expected behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `python tools/...`
+        2. Observe error output
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: e.g. Windows 11 + VS 2022, Python 3.12 (or Ubuntu 24.04 + MinGW-w64 + Wine)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmations
+      options:
+        - label: I have not attached any copyrighted game files, compiler binaries, or raw disassembly dumps.
+          required: true
